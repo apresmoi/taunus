@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2b2d30" />
+    <title>Taunus engine bay</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-state="loading">
+    <canvas id="view" role="img" aria-label="3D model of the engine bay"></canvas>
+    <div id="tags"></div>
+    <div id="frame"></div>
+
+    <div id="tools">
+      <nav id="pages" aria-label="Pages">
+        <a href="./car.html">Car</a>
+        <a href="./index.html" aria-current="page">Engine</a>
+        <a href="./inside.html">Inside</a>
+        <a href="./book.html">Books</a>
+        <a href="./tune.html">Tune</a>
+      </nav>
+      <div id="look" role="group" aria-label="Show the model in">
+        <button type="button" data-look="color" aria-pressed="true">Colour</button>
+        <button type="button" data-look="surface" aria-pressed="false">Surface</button>
+      </div>
+      <div id="show" role="group" aria-label="Show on the model">
+        <button type="button" data-show="guide" aria-pressed="false">Diagnose</button>
+        <button type="button" data-show="parts" aria-pressed="false">Parts</button>
+        <button type="button" data-show="noises" aria-pressed="false">Noises</button>
+      </div>
+      <button type="button" id="reset" aria-label="Reset view"><span class="long">Reset view</span><span class="short" aria-hidden="true">↺</span></button>
+    </div>
+
+    <section id="panel" aria-label="Diagnosis"></section>
+    <nav id="parts" class="list" aria-label="Parts"></nav>
+    <nav id="noises" class="list" aria-label="Noises"></nav>
+    <section id="part" class="card" aria-label="About this part"></section>
+    <section id="noise" class="card" aria-label="About this noise">
+      <h2><button type="button" class="fold" aria-expanded="true" aria-controls="noise-more"></button></h2>
+      <audio controls></audio>
+      <div id="noise-more">
+        <p id="noise-what"></p>
+        <dl>
+          <dt>Where</dt>
+          <dd id="noise-where"></dd>
+          <dt>Could be</dt>
+          <dd id="noise-causes"></dd>
+          <dt>How to check</dt>
+          <dd id="noise-check"></dd>
+        </dl>
+        <button type="button" id="noise-cause">Find the cause step by step</button>
+      </div>
+    </section>
+
+    <div id="dock">
+      <p id="hint">
+        <span class="mouse">Drag to turn, scroll to zoom, Shift-drag to move, double-click to centre. Click a part to see its name.</span>
+        <span class="touch">Drag&nbsp;to&nbsp;turn, pinch&nbsp;to&nbsp;zoom, two&nbsp;fingers&nbsp;to&nbsp;move, double-tap&nbsp;to&nbsp;centre. Tap a part to see its name.</span>
+      </p>
+      <div id="compare" role="group" aria-label="Compare with the photo">
+        <span id="photo-name"></span>
+        <label>
+          3D
+          <input id="fade" type="range" min="0" max="100" value="0" aria-label="Fade the photo over the 3D view" />
+          Photo
+        </label>
+        <button type="button" id="close">Close</button>
+      </div>
+      <nav id="strip" aria-label="Photos"><span>Fly to a photo</span></nav>
+    </div>
+
+    <div id="status" role="status">
+      <p>Loading the model…</p>
+      <div id="bar"><div></div></div>
+      <button type="button" id="retry">Try again</button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

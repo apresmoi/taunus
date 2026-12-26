@@ -1,0 +1,10 @@
+# For the scripts in tools/ and tools/noise. The CAD models have their own, see models/*.
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+trimesh==5.2.6
+embreex==4.4.0.post1
+opencv-python-headless==5.1.0.95
+coremltools==9.0
+pycolmap==4.2.1
+soundfile==0.14.0

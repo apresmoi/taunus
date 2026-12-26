@@ -1,0 +1,51 @@
+# Rebuilt by scripts
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+/web/dist/
+/models/*/build/
+
+# This repository is public, so what follows stays on the owner's computer.
+
+# The owner's photos, videos and recordings, and pictures made from them. They tell where the car is
+# parked, and show its number plate and chassis number. models/own holds parts that a thief should
+# not know about.
+/*.jpg
+/*.mp4
+/audio/
+/photos-1614/
+/photos-flat/
+/model/
+/docs/inspection/tiles/
+/docs/alignment/measure/picks/*.jpg
+/models/*/renders/
+/models/*/pictures/
+/models/*/checks/
+/models/body/masks/
+/models/generated/
+/models/painted/
+/models/own/
+/tools/noise/PLAN.pdf
+/tools/paint/points.npz
+/web/public/car/
+/web/public/own/
+/web/public/noise/
+/web/public/engine-bay.glb
+/web/public/parts.bin
+
+# Other people's work: scans of Ford's books and what was copied from them, pictures from shops and of another car
+/docs/catalogue/
+/docs/manual/
+/docs/owner/
+/docs/shop/photos/
+/docs/circuits/sources/
+/docs/alignment/reference/
+/web/public/book/
+/web/public/manual/
+/web/public/owner/
+
+# No pictures at all from the site's folder, whatever they show
+/web/public/**/*.jpg
+/web/public/**/*.png
+/web/public/**/*.webp

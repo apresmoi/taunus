@@ -1,0 +1,940 @@
+{
+ "checked": true,
+ "findings": [
+  {
+   "id": "wheel-nuts-mixed",
+   "area": "outside",
+   "level": "urgent",
+   "sure": "certain",
+   "title": "Two different kinds of wheel nut on the right rear wheel",
+   "seen": "Two of the four nuts are wide alloy-wheel nuts, like those on the other wheels. The other two are smaller, plain hexagon nuts that sit deep in their holes. The centre cap is missing too.",
+   "matters": "A nut that doesn't match the seat in an alloy wheel can work loose. In the worst case the wheel comes off.",
+   "check": "Check now that all four are tight: 75 to 102 Nm on dry threads (Ford's owner's manual, page 106). Then take out one of the small nuts and compare its seat with a wide one. If the seats differ, fit two proper ones before you drive any distance.",
+   "photos": [
+    {
+     "time": "161450",
+     "x": 0.52,
+     "y": 0.72
+    },
+    {
+     "time": "161448",
+     "x": 0.28,
+     "y": 0.68
+    }
+   ],
+   "place": [
+    -0.801,
+    0.25,
+    -1.34
+   ]
+  },
+  {
+   "id": "passenger-belt-anchor",
+   "area": "inside",
+   "level": "urgent",
+   "sure": "unsure",
+   "title": "Lower end of the passenger's front belt may be loose",
+   "seen": "The belt disappears under a thin metal strip at the sill. The strip has come up and is bent, and no bolt can be seen. A little higher the belt has a small hole, as from a cigarette.",
+   "matters": "Every end of a belt has to be bolted to the body. If the lower one isn't, the belt holds nobody.",
+   "check": "Lift the strip and the carpet and pull hard on the lower end. A thick bolt has to go through its metal plate into the sill. Don't let anybody sit there before you have seen it.",
+   "photos": [
+    {
+     "time": "162342",
+     "x": 0.313,
+     "y": 0.8,
+     "share": 0.16,
+     "lighten": 1.6
+    },
+    {
+     "time": "162344",
+     "x": 0.6,
+     "y": 0.95
+    }
+   ],
+   "place": [
+    -0.544,
+    0.197,
+    -0.486
+   ]
+  },
+  {
+   "id": "floor-rust-hole",
+   "area": "underneath",
+   "level": "soon",
+   "sure": "likely",
+   "title": "Rust hole in the floor under the rear seat",
+   "seen": "On the passenger's side, under the front edge of the rear seat, the photos show a ragged opening in the floor, about 6 cm wide, with torn edges.",
+   "matters": "Water gets in from the road and soaks the carpet. Exhaust fumes can get in as well, and the exhaust runs close by. Rust never stops at the edge that you see.",
+   "check": "Lift the rear seat cushion and the carpet, and look at the floor from above. Push around the spot with a screwdriver until you reach sound metal. Have a new piece welded in: tape or filler is no repair for a floor.",
+   "photos": [
+    {
+     "time": "162542",
+     "x": 0.397,
+     "y": 0.484,
+     "share": 0.1,
+     "lighten": 1.9
+    },
+    {
+     "time": "162544",
+     "x": 0.737,
+     "y": 0.473
+    },
+    {
+     "time": "162549",
+     "x": 0.63,
+     "y": 0.47
+    },
+    {
+     "time": "162614",
+     "x": 0.828,
+     "y": 0.467
+    }
+   ],
+   "about": [
+    -0.255,
+    0.249,
+    -0.744
+   ],
+   "place": [
+    -0.255,
+    0.249,
+    -0.744
+   ]
+  },
+  {
+   "id": "front-seat-belts-frayed",
+   "area": "inside",
+   "level": "soon",
+   "sure": "certain",
+   "title": "Front seat belts are frayed",
+   "seen": "Near the upper guide the edge of the webbing is fuzzy, with broken threads. It shows clearly on one belt and, out of focus, on the other.",
+   "matters": "A damaged edge makes a belt weaker exactly where it is loaded in a crash. It is also a reason to fail the VTV.",
+   "check": "Pull both belts out all the way and look at both edges. Tug hard: they must lock. Replace a belt whose edge is cut or whose threads are broken.",
+   "photos": [
+    {
+     "time": "162401",
+     "x": 0.69,
+     "y": 0.49
+    },
+    {
+     "time": "162346",
+     "x": 0.5,
+     "y": 0.33
+    }
+   ],
+   "place": [
+    -0.574,
+    0.986,
+    -0.551
+   ]
+  },
+  {
+   "id": "right-rear-brake-damp",
+   "area": "underneath",
+   "level": "soon",
+   "sure": "likely",
+   "title": "Right rear brake looks damp from behind",
+   "seen": "The lower half of the brake's back plate is dark and looks oily down to its edge. On the left side the same plate is dry and dusty.",
+   "matters": "It may be brake fluid from the wheel cylinder or oil past the axle's seal. Either one ruins the brake linings, and the car then pulls to one side when you brake.",
+   "check": "Look at the level in both brake fluid pots first. Then wipe the lower edge of the plate with white paper: brake fluid is thin and clear or yellowish, axle oil thick and smelly. If the paper gets wet, take the drum off before you drive on. The guide has the steps under “Oil at the rear axle or inside a rear wheel”.",
+   "photos": [
+    {
+     "time": "162608",
+     "x": 0.61,
+     "y": 0.49
+    },
+    {
+     "time": "162542",
+     "x": 0.69,
+     "y": 0.42
+    }
+   ],
+   "place": [
+    -0.691,
+    0.172,
+    -1.318
+   ]
+  },
+  {
+   "id": "shiny-black-underside",
+   "area": "underneath",
+   "level": "soon",
+   "sure": "unsure",
+   "title": "Shiny black coating under the tunnel and on the middle silencer",
+   "seen": "The floor beside the tunnel, a chassis rail and the underside of the silencer are black and shiny, as if wet.",
+   "matters": "It can be oil thrown back from the engine or gearbox. It can also be fresh underseal, which looks the same in a photo. Oil on a hot silencer smokes and can catch fire.",
+   "check": "Exhaust cold: wipe it with a white rag. Underseal is dry or sticky and stays on, oil comes off black and greasy. If it is oil, check the levels in the engine and the gearbox, clean the area and look again after a short drive.",
+   "photos": [
+    {
+     "time": "162559",
+     "x": 0.39,
+     "y": 0.41
+    },
+    {
+     "time": "162602",
+     "x": 0.66,
+     "y": 0.45
+    },
+    {
+     "time": "162552",
+     "x": 0.63,
+     "y": 0.41
+    }
+   ],
+   "about": [
+    0.1,
+    0.25,
+    0.1
+   ],
+   "place": [
+    0.1,
+    0.25,
+    0.1
+   ]
+  },
+  {
+   "id": "lines-on-cable-ties",
+   "area": "underneath",
+   "level": "soon",
+   "sure": "certain",
+   "title": "Two lines under the floor hang on cable ties",
+   "seen": "Two parallel lines run along the right side of the floor, held only by plastic cable ties with long loose ends. In one place they hang down in a loop.",
+   "matters": "They are most likely the petrol line to the engine and its return, because the fuel filter has three hoses. They could also be left over from a gas conversion: a windscreen sticker shows that the car once ran on GNC. A kerb or a stone can tear lines that hang this low.",
+   "check": "Follow both lines to their ends and find out what they carry. Then fix them to the floor with metal clips lined with rubber, about every 30 cm.",
+   "photos": [
+    {
+     "time": "162556",
+     "x": 0.59,
+     "y": 0.4
+    },
+    {
+     "time": "162559",
+     "x": 0.62,
+     "y": 0.4
+    }
+   ],
+   "about": [
+    -0.35,
+    0.22,
+    0.1
+   ],
+   "place": [
+    -0.35,
+    0.22,
+    0.1
+   ]
+  },
+  {
+   "id": "loose-cable-under-gearbox",
+   "area": "underneath",
+   "level": "soon",
+   "sure": "certain",
+   "title": "Loose wiring tube hangs beside the gearbox",
+   "seen": "A ribbed black tube, as it is used to protect wires, hangs down next to the gearbox's crossmember. Its end is open.",
+   "matters": "It most likely belongs to the reversing light switch on the gearbox. If the driveshaft catches it, it is wound up in an instant and takes the wires with it.",
+   "check": "Car on axle stands, engine off: see whether wires end in it, and whether the reversing lights work. Tie it up well away from the shaft and the exhaust, or connect it again.",
+   "photos": [
+    {
+     "time": "162559",
+     "x": 0.38,
+     "y": 0.52,
+     "share": 0.2,
+     "lighten": 1.5
+    },
+    {
+     "time": "162556",
+     "x": 0.35,
+     "y": 0.57
+    }
+   ],
+   "about": [
+    -0.08,
+    0.2,
+    0.5
+   ],
+   "place": [
+    -0.08,
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "id": "tailpipe-gap",
+   "area": "outside",
+   "level": "soon",
+   "sure": "likely",
+   "title": "Rear silencer is open behind the tail pipe",
+   "seen": "Where the tail pipe leaves the silencer, there is a dark, jagged opening, and the metal around it is rusty. The rear skirt is broken around the pipe, with an orange layer showing at the edge.",
+   "matters": "Exhaust gas that comes out under the boot can get into the cabin. The orange layer is rust or old filler.",
+   "check": "Outside, engine cold and idling: hold your hand near the opening, without touching it, and feel for gas. Push the tail pipe: it must not move in the silencer. Press the skirt's edge to find out whether the metal is still sound.",
+   "photos": [
+    {
+     "time": "162516",
+     "x": 0.38,
+     "y": 0.29
+    },
+    {
+     "time": "162514",
+     "x": 0.39,
+     "y": 0.33
+    }
+   ],
+   "about": [
+    0.53,
+    0.35,
+    -2.02
+   ],
+   "place": [
+    0.53,
+    0.35,
+    -2.02
+   ]
+  },
+  {
+   "id": "right-rear-arch-corner-gone",
+   "area": "outside",
+   "level": "soon",
+   "sure": "certain",
+   "title": "Lower corner behind the right rear wheel is eaten away",
+   "seen": "Behind the right rear wheel, at the bottom of the wheel arch, a piece of the metal is missing. The edge that is left is jagged and thin.",
+   "matters": "Almost certainly rust from the inside, because the wheel throws water and dirt into this corner. It spreads into the wheel arch and the boot floor, and it lets water in.",
+   "check": "Press around the hole with a screwdriver to find where the metal is still firm. Look at the same corner on the left side, and at the boot floor from inside. Until it is repaired, clean it, treat the rust and seal the edge.",
+   "photos": [
+    {
+     "time": "161450",
+     "x": 0.33,
+     "y": 0.59
+    }
+   ],
+   "about": [
+    -0.79,
+    0.33,
+    -1.7
+   ],
+   "place": [
+    -0.79,
+    0.33,
+    -1.7
+   ]
+  },
+  {
+   "id": "rear-tyres-differ",
+   "area": "outside",
+   "level": "soon",
+   "sure": "certain",
+   "title": "The two rear tyres are different",
+   "seen": "The left one is a Pirelli P400 Touring like the front tyres, the right one a Formula GT1 with another tread. Both are P185/70 R13.",
+   "matters": "Two different tyres on the driven axle grip differently, above all in the wet and when you brake hard.",
+   "check": "Read the four digits of the date (week and year) in the oval on each tyre. Tyres older than about ten years should go. Then fit two equal ones at the rear.",
+   "photos": [
+    {
+     "time": "162546",
+     "x": 0.31,
+     "y": 0.55
+    },
+    {
+     "time": "161450",
+     "x": 0.42,
+     "y": 0.63
+    }
+   ],
+   "place": [
+    0.654,
+    0.148,
+    -1.411
+   ]
+  },
+  {
+   "id": "usb-plug-broken",
+   "area": "inside",
+   "level": "soon",
+   "sure": "certain",
+   "title": "Broken USB charger with bare contacts in the console",
+   "seen": "The front of a USB charger in the console's 12 volt socket is missing. Its metal contacts stand open, right beside the gear lever. A thin red wire also looks out from under the console.",
+   "matters": "A key or a coin that touches the contacts makes a short circuit.",
+   "check": "Pull the charger out. Find out with a test lamp whether the red wire is live, and insulate its end.",
+   "photos": [
+    {
+     "time": "162322",
+     "x": 0.44,
+     "y": 0.65
+    },
+    {
+     "time": "162302",
+     "x": 0.48,
+     "y": 0.63
+    }
+   ],
+   "place": [
+    -0.119,
+    0.549,
+    0.357
+   ]
+  },
+  {
+   "id": "jar-on-the-floor",
+   "area": "inside",
+   "level": "soon",
+   "sure": "certain",
+   "title": "Loose jar on the driver’s floor",
+   "seen": "A round air freshener jar stands on the floor beside the driver's seat, behind the pedals.",
+   "matters": "If it rolls forward, it can jam under the brake pedal.",
+   "check": "Take it out, or put it in the console.",
+   "photos": [
+    {
+     "time": "162325",
+     "x": 0.51,
+     "y": 0.82
+    }
+   ],
+   "about": [
+    0.2,
+    0.3,
+    0.05
+   ],
+   "place": [
+    0.2,
+    0.3,
+    0.05
+   ]
+  },
+  {
+   "id": "floor-rail-scale",
+   "area": "underneath",
+   "level": "soon",
+   "sure": "unsure",
+   "title": "Thick flaking crust on a rail under the driver's floor",
+   "seen": "The long rail under the driver's side of the floor carries a thick crust that comes off in flakes, and its front end stands open. It may be old underseal, or rust.",
+   "matters": "These rails carry the car. If the crust is rust, the rail has lost part of its strength.",
+   "check": "Car on stands: knock the crust off with a scraper and push hard with a screwdriver along the whole rail, on both sides and at the open front ends. If it goes through, or the metal gives, have the rail welded before you drive far.",
+   "photos": [
+    {
+     "time": "162602",
+     "x": 0.45,
+     "y": 0.4,
+     "share": 0.32,
+     "lighten": 1.3
+    }
+   ],
+   "about": [
+    0.4,
+    0.2,
+    0.3
+   ],
+   "place": [
+    0.4,
+    0.2,
+    0.3
+   ]
+  },
+  {
+   "id": "belt-reel-crooked",
+   "area": "inside",
+   "level": "soon",
+   "sure": "likely",
+   "title": "Passenger's belt reel hangs crooked",
+   "seen": "The black box that the passenger's front belt comes out of, beside the rear seat, is tilted by about 27 degrees.",
+   "matters": "The reel locks in a crash only if it sits upright, as it was made to. If only its cover has come loose, that is harmless.",
+   "check": "Pull the cover off and see whether the reel itself is bolted tight and upright. Then jerk the belt: it has to lock at once.",
+   "photos": [
+    {
+     "time": "162408",
+     "x": 0.27,
+     "y": 0.5,
+     "share": 0.22
+    },
+    {
+     "time": "162426",
+     "x": 0.23,
+     "y": 0.5
+    }
+   ],
+   "place": [
+    -0.67,
+    0.751,
+    -0.656
+   ]
+  },
+  {
+   "id": "rear-window-unwired",
+   "area": "inside",
+   "level": "note",
+   "sure": "likely",
+   "title": "The heated rear window isn't connected",
+   "seen": "The glass has heating wires. At the driver's edge a flat contact sticks out beside the glass, and no wire is on it. At the passenger's edge the metal strip has an orange, corroded spot, and the trim next to it is torn.",
+   "matters": "The window can't clear itself in rain or cold. The missing wire may also lie somewhere behind the trim with 12 V on it.",
+   "check": "Look behind the driver's side trim for a loose wire. Key at II, rocker switch on: measure from it to bare metal. 12 V means that only this connection is missing.",
+   "photos": [
+    {
+     "time": "162433",
+     "x": 0.163,
+     "y": 0.52
+    },
+    {
+     "time": "162430",
+     "x": 0.87,
+     "y": 0.592
+    }
+   ],
+   "place": [
+    0.608,
+    1.1,
+    -1.499
+   ]
+  },
+  {
+   "id": "windscreen-corner-sealed",
+   "area": "outside",
+   "level": "note",
+   "sure": "certain",
+   "title": "Windscreen rubber is patched with sealant",
+   "seen": "At an upper corner of the windscreen the bright strip ends early, and black sealant is smeared over the rubber.",
+   "matters": "Someone has probably stopped a leak here. Water under the rubber makes the frame rust.",
+   "check": "Let water run gently over the corner for a minute and feel inside, along the pillar and under the dashboard.",
+   "photos": [
+    {
+     "time": "161821",
+     "x": 0.71,
+     "y": 0.47
+    }
+   ],
+   "about": [
+    0.55,
+    1.25,
+    0.21
+   ],
+   "place": [
+    0.55,
+    1.25,
+    0.21
+   ]
+  },
+  {
+   "id": "axle-cover-damp",
+   "area": "underneath",
+   "level": "note",
+   "sure": "certain",
+   "title": "Slight oil trace at the rear axle’s filler plug",
+   "seen": "The cover is stained around the filler plug. No drop hangs below it.",
+   "matters": "A trace like this is common and harmless as long as the level is right.",
+   "check": "Car level: take the filler plug out. The oil must reach the lower edge of the hole.",
+   "photos": [
+    {
+     "time": "162549",
+     "x": 0.51,
+     "y": 0.28
+    }
+   ],
+   "place": [
+    -0.045,
+    0.24,
+    -1.36
+   ]
+  },
+  {
+   "id": "wire-under-rear-bumper",
+   "area": "outside",
+   "level": "note",
+   "sure": "certain",
+   "title": "Wire hangs out below the rear bumper",
+   "seen": "A loop of red and brown wire hangs below the bumper, near a number plate lamp.",
+   "matters": "It can chafe through and blow the fuse of the rear lights.",
+   "check": "See whether both number plate lamps work, look at the insulation, and clip the wire up.",
+   "photos": [
+    {
+     "time": "162520",
+     "x": 0.33,
+     "y": 0.36
+    }
+   ],
+   "place": [
+    0.117,
+    0.512,
+    -2.221
+   ]
+  },
+  {
+   "id": "windscreen-scratch",
+   "area": "outside",
+   "level": "note",
+   "sure": "certain",
+   "title": "Curved scratch in the windscreen",
+   "seen": "The wiper has scratched an arc into the glass. The nut of the driver's side wiper arm has no cap.",
+   "matters": "At night the scratch scatters the light of oncoming cars.",
+   "check": "Look at both wiper blades and replace them if metal or hard rubber touches the glass.",
+   "photos": [
+    {
+     "time": "161442",
+     "x": 0.46,
+     "y": 0.3
+    },
+    {
+     "time": "161819",
+     "x": 0.55,
+     "y": 0.49
+    }
+   ],
+   "place": [
+    -0.307,
+    1.075,
+    0.568
+   ]
+  },
+  {
+   "id": "grille-crack",
+   "area": "outside",
+   "level": "note",
+   "sure": "certain",
+   "title": "Small crack in the grille",
+   "seen": "The grey plastic is cracked at the corner between the fog lamp and the headlamp on the passenger's side.",
+   "matters": "Only looks, as long as it doesn't grow.",
+   "check": "Glue it from behind.",
+   "photos": [
+    {
+     "time": "161422",
+     "x": 0.28,
+     "y": 0.58
+    },
+    {
+     "time": "161833",
+     "x": 0.3,
+     "y": 0.19
+    }
+   ],
+   "place": [
+    -0.373,
+    0.705,
+    1.957
+   ]
+  },
+  {
+   "id": "left-tail-lamp-crack",
+   "area": "outside",
+   "level": "note",
+   "sure": "likely",
+   "title": "Fine crack in the left rear lamp",
+   "seen": "A thin vertical line runs through the faded red part of the lens.",
+   "matters": "Water can get in and corrode the lamp holders.",
+   "check": "Look inside from the boot for damp and green contacts, and try all rear lights.",
+   "photos": [
+    {
+     "time": "162512",
+     "x": 0.17,
+     "y": 0.43
+    }
+   ],
+   "about": [
+    0.76,
+    0.7,
+    -2.19
+   ],
+   "place": [
+    0.76,
+    0.7,
+    -2.19
+   ]
+  },
+  {
+   "id": "rear-belts-old",
+   "area": "inside",
+   "level": "note",
+   "sure": "certain",
+   "title": "Rear lap belts are old and don’t match",
+   "seen": "One belt is faded brown with a rusty buckle, the other black with a different buckle.",
+   "matters": "A rusty buckle can jam or let go.",
+   "check": "Close, pull and open each buckle a few times before somebody sits there.",
+   "photos": [
+    {
+     "time": "162439",
+     "x": 0.65,
+     "y": 0.53
+    }
+   ],
+   "about": [
+    -0.1,
+    0.55,
+    -0.95
+   ],
+   "place": [
+    -0.1,
+    0.55,
+    -0.95
+   ]
+  },
+  {
+   "id": "painted-over",
+   "area": "outside",
+   "level": "note",
+   "sure": "certain",
+   "title": "The car has been repainted",
+   "seen": "Black paint covers the passenger's door latch and its screws. The skirts and sills have a rough stone-chip coating. The SP5's stripes and badge are gone.",
+   "matters": "Fresh paint and thick coatings can hide filler and rust.",
+   "check": "Go along the sills, the rear wheel arches and the rear skirt with a small magnet. Where it doesn't stick, there is filler.",
+   "photos": [
+    {
+     "time": "162248",
+     "x": 0.74,
+     "y": 0.67
+    }
+   ]
+  },
+  {
+   "id": "one-piece-driveshaft",
+   "area": "underneath",
+   "level": "note",
+   "sure": "certain",
+   "title": "The driveshaft isn't Ford's original",
+   "seen": "One plain tube runs from the axle to the gearbox. Ford's drawing shows two halves with a bearing on the floor in the middle.",
+   "matters": "On a shaft in one piece both joints should bend by about the same angle. Measured in the photos it's about 2 degrees at the gearbox and 5 at the axle, give or take half a degree. A difference like that can make the car hum or shake at speed, and it wears the joints.",
+   "check": "Feel for a hum or a tremble that follows the road speed and is the same in every gear. If there is one, have a driveshaft workshop measure both angles and balance the shaft. Look at both joints for play, and at what joins the shaft to the gearbox: the photos don't show it.",
+   "photos": [
+    {
+     "time": "162544",
+     "x": 0.62,
+     "y": 0.49
+    }
+   ],
+   "about": [
+    -0.012,
+    0.27,
+    -0.4
+   ],
+   "place": [
+    -0.012,
+    0.27,
+    -0.4
+   ]
+  },
+  {
+   "id": "stickers-expired",
+   "area": "outside",
+   "level": "note",
+   "sure": "certain",
+   "title": "Old inspection stickers on the windscreen",
+   "seen": "One national inspection sticker is marked 2016, a gas (GNC) sticker 2019.",
+   "matters": "The car once ran on compressed gas. If parts of that system are still there, they need a test or must come out.",
+   "check": "Look in the boot for a gas cylinder or its brackets, and check that the vehicle papers match.",
+   "photos": [
+    {
+     "time": "161443",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "place": [
+    -0.601,
+    1.13,
+    0.41
+   ]
+  },
+  {
+   "id": "column-cover-broken",
+   "area": "inside",
+   "level": "note",
+   "sure": "certain",
+   "title": "Steering column cover is broken around the stalks",
+   "seen": "The plastic cover has pieces missing where the stalks come out.",
+   "matters": "Harmless in itself. But fingers and keys can reach the contacts of the switches.",
+   "check": "See that no bare contact can be touched. A used cover from a breaker's yard is the easiest cure.",
+   "photos": [
+    {
+     "time": "162325",
+     "x": 0.52,
+     "y": 0.3,
+     "share": 0.2
+    },
+    {
+     "time": "162328",
+     "x": 0.5,
+     "y": 0.35
+    }
+   ],
+   "about": [
+    0.285,
+    0.785,
+    0.467
+   ],
+   "place": [
+    0.285,
+    0.785,
+    0.467
+   ]
+  }
+ ],
+ "fitted": [
+  {
+   "part": "Front left tyre",
+   "what": "Pirelli P400 (outer sidewall marked 'PIRELLI'; even tread depth visible from front; exact size and DOT date code not legible)",
+   "photo": {
+    "time": "161823",
+    "x": 0.25,
+    "y": 0.76
+   }
+  },
+  {
+   "part": "Front right tyre",
+   "what": "Pirelli P400 Touring (even tread depth visible from front; exact size and DOT date code not legible)",
+   "photo": {
+    "time": "161900",
+    "x": 0.11,
+    "y": 0.65
+   }
+  },
+  {
+   "part": "Rear left tyre",
+   "what": "Pirelli P400 Touring, P185/70R13, tubeless ('SIN CAMARA'), Treadwear 420, Traction A, Temperature B; good even tread; DOT date code not legible",
+   "photo": {
+    "time": "162546",
+    "x": 0.31,
+    "y": 0.55
+   }
+  },
+  {
+   "part": "Rear right tyre",
+   "what": "Formula GT1 ('INDUSTRIA ARGENTINA'), P185/70R13, Treadwear 200, Traction A, Temperature B; mismatched to left rear with groove cracking; DOT date code not legible",
+   "photo": {
+    "time": "162608",
+    "x": 0.76,
+    "y": 0.55
+   }
+  },
+  {
+   "part": "Wheels",
+   "what": "Four 13-inch 4-lug multi-spoke alloy wheels cast with 'Ford' oval; centre caps present on FL, FR, and LR, missing on RR",
+   "photo": {
+    "time": "161450",
+    "x": 0.56,
+    "y": 0.72
+   }
+  },
+  {
+   "part": "Front and rear shock absorbers",
+   "what": "Silver aftermarket SADAR ('IND. ARGENTINA', labelled 'Ford Taunus', rear left marked 'S-64'); all four visible shocks appear dry with no oil weeping",
+   "photo": {
+    "time": "162542",
+    "x": 0.55,
+    "y": 0.31
+   }
+  },
+  {
+   "part": "Steering rack",
+   "what": "Hydraulic power-assisted rack and pinion with metal transfer lines and hydraulic hoses; both rubber rack bellows appear intact and dry",
+   "photo": {
+    "time": "161906",
+    "x": 0.35,
+    "y": 0.59
+   }
+  },
+  {
+   "part": "Rear axle and suspension",
+   "what": "Live rear axle with coil springs, trailing arms, and rear anti-roll bar; rear hard brake lines intact along axle tubes",
+   "photo": {
+    "time": "162549",
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "part": "Oil pan (sump) stamp",
+   "what": "Stamped '74BR 6675 B' (Ford Argentina 2.3L Lima oil pan engineering part number) with '9045' or '9043' above it",
+   "photo": {
+    "time": "161941",
+    "x": 0.41,
+    "y": 0.33
+   }
+  },
+  {
+   "part": "Gearbox (cabin shift pattern)",
+   "what": "Manual gear knob stamped with 5-speed pattern ('1-3-5' / '2-4' plus reverse), matching SP5 specification; gearbox casing itself is too dark/distant underneath to confirm 4- vs 5-speed directly",
+   "photo": {
+    "time": "162322",
+    "x": 0.1,
+    "y": 0.56
+   }
+  },
+  {
+   "part": "Instrument cluster and odometer",
+   "what": "Ignition OFF (no key in barrel); all 5 warning lights (left turn, oil pressure, high beam, battery, right turn) OFF; speedometer at 0 km/h, 5-digit odometer reads 58,285 km, trip meter reads 069.6, tachometer at 0, fuel and coolant temperature needles at rest",
+   "photo": {
+    "time": "162335",
+    "x": 0.55,
+    "y": 0.47
+   }
+  },
+  {
+   "part": "Dashboard switches and controls",
+   "what": "Hazard flasher and heated rear window rocker switches right of tachometer; dual right-side steering column stalks (wipers and lighting); intact heater/ventilation slider panel; woodgrain dash fascia",
+   "photo": {
+    "time": "162335",
+    "x": 0.88,
+    "y": 0.54
+   }
+  },
+  {
+   "part": "Centre console auxiliary gauges",
+   "what": "Two recessed circular dial gauges fitted in the silver lower console pod (angle and glare prevent reading their scales or needles)",
+   "photo": {
+    "time": "162302",
+    "x": 0.5,
+    "y": 0.57
+   }
+  },
+  {
+   "part": "Under-dash air conditioning",
+   "what": "NIPPONDENSO under-dash evaporator/vent housing and lower console 'COOLER' control plate (control slider knobs missing)",
+   "photo": {
+    "time": "162322",
+    "x": 0.5,
+    "y": 0.46
+   }
+  },
+  {
+   "part": "Seats, trim, and window winders",
+   "what": "Re-trimmed black vinyl seats with red-stitched diamond quilting (no tears); varnished wood upper door and rear quarter rails; manual window winders; driver-side remote mirror adjuster; black 'Taunus' ('VAPREN') rubber mats; intact black perforated headliner (minor pale scuffs)",
+   "photo": {
+    "time": "162312",
+    "x": 0.45,
+    "y": 0.78
+   }
+  },
+  {
+   "part": "Radio and speakers",
+   "what": "1-DIN CD stereo chassis (faceplate missing); uncovered speaker cut into driver's door card",
+   "photo": {
+    "time": "162312",
+    "x": 0.87,
+    "y": 0.28
+   }
+  },
+  {
+   "part": "Front lamps and exterior fittings",
+   "what": "Clear rectangular headlamps, amber front indicators, yellow auxiliary fog lamps in front grille, dual black plastic door mirrors, telescopic aerial on left front fender, Ford-stamped tempered side glass",
+   "photo": {
+    "time": "161833",
+    "x": 0.47,
+    "y": 0.25
+   }
+  },
+  {
+   "part": "Windscreen and body labels",
+   "what": "National inspection sticker marked 2016, gas (ENARGAS GNC) sticker valid to 2019, provincial parts-engraving sticker. Ford's identification plate is riveted to the front panel in the engine bay (photos 151040 and 151021): built on 17 October 1983, colour 7A (Gris Albatros), trim D12",
+   "photo": {
+    "time": "161443",
+    "x": 0.5,
+    "y": 0.3
+   }
+  }
+ ],
+ "not_visible": [
+  "Ford factory identification plate (typically riveted in the engine bay or door pillar; not seen in any outside, underneath, or inside photo—needed to read chassis number and engine, gearbox, colour, axle, and trim codes)",
+  "Gearbox casing, bellhousing, clutch fork, and front propeller shaft joint directly from underneath (to confirm 4- vs 5-speed casing and locate the source of the active tunnel/exhaust oil leak)",
+  "Outer sills, jacking points, and front floor footwells from directly underneath",
+  "Boot (trunk) interior, spare wheel well, boot floor, rear inner quarters, and whether a GNC cylinder is still fitted",
+  "Close-up of the 4-digit DOT manufacture date code oval on all four tyres, plus tyre size markings on both front tyres",
+  "Straight-on photo of the main instrument cluster and both recessed centre-console auxiliary gauges with ignition ON (engine off) and with the engine idling",
+  "Front brake discs, pads, calipers, and flexible brake hoses (with wheels turned or removed), plus rear brake drums removed (especially the wet right rear drum)",
+  "Left-hand engine mount and steering rack pinion input shaft seal from underneath",
+  "Driver-side (left) door open showing door jamb, hinges, latch, and lower door edges of both doors",
+  "Closed-bonnet front panel gaps, roof panel straight-on, and full side-profile views of both left and right sides"
+ ]
+}

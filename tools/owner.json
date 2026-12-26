@@ -1,0 +1,74 @@
+{
+  "book": {
+    "title": "Owner's manual", "subtitle": "Ford Taunus of 1981 to 1985", "search": "Tyre pressure, oil, bujías…", "example": ["55–75 lb-ft", "75–102 Nm"],
+    "about": "Ford's own manual for the owner, printed in 1982. The workshop manual describes the cars until 1980, so where the two differ, this one is right for your car.",
+    "missing": [
+      ["The five-speed gearbox, which came a year later. The book has the one with four.", "325"], ["The driveshaft in one piece. Ford's had two halves with a coupling and a bearing."],
+      ["The electronic ignition that sits in this car instead of contact points."], ["Pages 4 to 16, which were guarantee papers and coupons."]
+    ]
+  },
+  "cover": 0,
+  "in colour": true,
+  "chapters": [
+    {"name": "Cover", "page": 0, "sections": [[0, "Cover"], [1, "What is in it"]]},
+    {"name": "Keys, doors and tank", "page": 17, "sections": [
+      [17, "How to use the car"], [19, "Keys and door locks"], [20, "Child locks and windows"], [21, "Rear windows, boot and bonnet"], [22, "Fuel flap and cap"], [23, "Glovebox and steering lock"],
+      [24, "The four positions of the key"]]},
+    {"name": "Instruments and warning lamps", "page": 25, "sections": [
+      [25, "Instrument panel"], [28, "Fuel and temperature gauges"], [29, "Rev counter"], [30, "Warning lamps"], [31, "Oil, charge and brake lamps"], [32, "Oil pressure gauge and voltmeter"]]},
+    {"name": "Switches", "page": 33, "sections": [
+      [33, "Dimmer and lights"], [34, "Indicators, main beam and horn"], [35, "Choke and wipers"], [36, "Washer"], [37, "Hazard lights and heated rear window"], [38, "Lamps in the car"]]},
+    {"name": "Seats, belts and clocks", "page": 39, "sections": [
+      [39, "Seats"], [41, "Mirrors"], [42, "Seat belts"], [45, "Cigar lighter and ashtrays"], [46, "Headrests"], [47, "Clocks"]]},
+    {"name": "Radio", "page": 49, "sections": [[49, "AM and FM"], [52, "Radio with cassette player"], [56, "Radio with preset buttons"], [59, "Cassettes"], [61, "Aerial"]]},
+    {"name": "Heating and air conditioning", "page": 62, "sections": [[62, "Levers and vents"], [64, "Ventilation"], [67, "Heating and windscreen"], [68, "Air conditioning"]]},
+    {"name": "Driving", "page": 69, "sections": [
+      [69, "Power steering"], [70, "Starting the engine"], [71, "Gearbox"], [72, "Automatic gearbox"], [76, "Running in"], [77, "Brakes"], [78, "Handbrake, and saving petrol"], [80, "Towing"],
+      [81, "Engine too hot"]]},
+    {"name": "Looking after it", "page": 82, "sections": [
+      [82, "Fuel tank and cooling system"], [83, "Battery and engine oil"], [84, "Power steering fluid"], [85, "Regular service"], [86, "Air conditioning"], [87, "Long parking and washing"],
+      [88, "Fuses"], [89, "Lifting the car"], [90, "Changing a wheel"], [92, "Paint, trim and wheels"]]},
+    {"name": "When something is wrong", "page": 93, "sections": [[93, "It doesn't start"], [94, "Too hot, heavy steering, rough ride"], [95, "It wanders. Tyres"], [96, "Swapping the tyres round"]]},
+    {"name": "Oils, sizes and settings", "page": 97, "sections": [
+      [97, "Oils, filter and fluids"], [98, "Grease and lubricants"], [99, "Sizes and weights"], [100, "Engine"], [101, "Clutch, gearbox and brakes"], [102, "Axle, steering and suspension"],
+      [103, "Battery and alternator"], [104, "Fuses"], [105, "Bulbs"], [106, "Tyres, wheels and capacities"], [107, "Coolant and power steering"]]},
+    {"name": "Service plan", "page": 108, "sections": [[108, "Service plan"], [109, "What to do every 6,000 km"], [110, "Service record"], [111, "Index"]]}
+  ],
+  "last page": 112,
+  "unmarked": [109],
+  "often": [
+    [106, "Wheel nut torque"], [106, "Cold tyre pressure (up to 2 persons + 70 kg, up to 120"], [106, "Cold tyre pressure (up to 5 persons + 70 kg, up to 160"], [100, "Initial ignition timing (2.3 SP"],
+    [100, "Spark plug make and type (2.3 SP"], [100, "Spark plug electrode gap"], [106, "Engine oil sump capacity with filter"], [97, "Engine oil filter part number"], [107, "Cooling system capacity"],
+    [107, "Power steering total"], [109, "Engine oil and oil filter change"], [104, "Fuse 2"]
+  ],
+  "also": [
+    {"page": 106, "values": "Cold tyre pressure", "words": "tyre pressure, tire pressure, presion neumaticos, presion de inflado"},
+    {"page": 100, "values": "timing \\(2.3 SP", "words": "ignition timing, timing, idle speed, idle, avance del encendido, puesta a punto, ralenti"},
+    {"page": 100, "values": "make and type \\(2.3 SP", "words": "spark plugs, plugs, bujias"},
+    {"page": 106, "values": "with filter", "words": "oil capacity, engine oil, oil quantity, aceite, aceite de motor"},
+    {"page": 107, "values": "capacity \\(2.3", "words": "coolant, coolant quantity, agua, refrigerante"}
+  ],
+  "this car": [
+    {"pages": [29, 29], "values": "Maximum|zone", "says": "These are for the ordinary 2.3. Those for the SP are on page 30"},
+    {"pages": [47, 49], "whole page": true, "values": "clock|stopwatch", "book": "59/53", "says": "The roof clock is missing on this car. A plain lamp sits in its place"},
+    {"pages": [69, 69], "values": "A/C running", "book": "229/19", "says": "This car has lost the electric fan in front of the condenser, so be careful with this"},
+    {"pages": [71, 71], "values": "forward speeds", "book": "325", "says": "This car has five"},
+    {"pages": [97, 97], "values": "gearbox lubricant", "book": "325", "says": "For the four-speed gearbox. The five-speed one of this car needs GL-4 oil, never GL-5"},
+    {"pages": [100, 100], "values": "contact points", "says": "This car has an electronic module in the distributor instead of contact points"},
+    {"pages": [109, 109], "values": "Giubo|CV joint", "book": "125/3", "says": "This car has a driveshaft in one piece, without this"}
+  ],
+  "doubts": [
+    {"page": 106, "values": "Tyre size \\(GT-SP", "says": "The book prints 185/70-70 HR-13"}
+  ],
+  "other cars": {
+    "automatic": "automatic gearbox", "2.0": "2.0 only", "2.3 (non-SP)": "standard 2.3", "2.0, 2.3 (non-SP)": "2.0 and the standard 2.3", "2.3 (non-SP), manual, no A/C": "standard 2.3",
+    "2.3 (non-SP), manual, with A/C": "standard 2.3", "2.3 (non-SP), automatic, no A/C": "standard 2.3", "2.3 (non-SP), automatic, with A/C": "standard 2.3", "2.0, manual, no A/C": "2.0 only",
+    "manual steering": "steering without power", "4-speed manual": "four-speed gearbox", "L": "Taunus L", "L only": "Taunus L", "L, GHIA": "Taunus L and Ghia", "L, GHIA only": "Taunus L and Ghia",
+    "GHIA": "Taunus Ghia", "GT": "ordinary GT", "GHIA, GT": "Ghia and the ordinary GT", "standard": "Taunus without air conditioning",
+    "standard (no A/C, no heated rear window, manual)": "Taunus without air conditioning", "contact-points ignition": "ignition with contact points", "general Ford illustration": "Fords in general"
+  },
+  "units": {
+    "L": "litres", "deg": "°", "deg BTDC": "° before TDC", "A (74BR-14526-A)": "A", "A (BG-14526-C)": "A", "A (74BR-14A094-A)": "A", "W (12 V)": "W", "L/1000 km": "litres in 1000 km", "speeds (all synchronized)": "speeds",
+    "s": "seconds", "travel": "of its way", "per month": "a month"
+  }
+}

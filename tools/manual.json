@@ -1,0 +1,162 @@
+{
+  "book": {
+    "title": "Workshop manual", "subtitle": "Ford Taunus 2000 and 2300, by Arnold Clark", "search": "Torque, clearance, bujías…", "example": ["5–7 kgm", "49–69 Nm"],
+    "about": "Arnold Clark’s repair manual for the Taunus with the 2.0 and the 2.3 engine, printed in Buenos Aires in 1988. Its values, procedures and faults were taken from the scanned pages and put into English.",
+    "missing": [
+      ["The SP engine: it has its own camshaft, manifolds, carburettor settings and distributor.", "247/1"], ["The five-speed gearbox. The book has the one with four.", "325"],
+      ["Power steering.", "186"], ["The choke that opens by itself.", "274"], ["The electronic ignition that sits in this car instead of contact points."],
+      ["The brakes of 1981 and 1982: servo, master cylinder, calipers, wheel cylinders.", "148/1"]
+    ]
+  },
+  "cover": 1,
+  "chapters": [
+    {"name": "Cover and preface", "page": 1, "sections": [[1, "Cover"], [6, "Preface"]]},
+    {"name": "Engine: sizes and limits", "page": 8, "sections": [
+      [8, "Main data"], [9, "Cylinder block"], [11, "Auxiliary shaft"], [11, "Crankshaft"], [12, "Main bearings and flywheel"], [12, "Camshaft"],
+      [13, "Valve timing"], [13, "Cylinder head and gasket"], [14, "Valves, seats and guides"], [16, "Valve springs and lash adjusters"], [16, "Pistons"],
+      [18, "Gudgeon pins and piston rings"], [18, "Connecting rods"], [20, "Oil pump"]]},
+    {"name": "Engine: how it works", "page": 21, "sections": [
+      [21, "How the engines are built"], [22, "Valves and camshaft"], [24, "Hydraulic lash adjusters"], [25, "Cylinder head"], [26, "Lubrication and oil pump"],
+      [28, "Crankcase ventilation"], [29, "Differences between the 2.0 and the 2.3"], [29, "Wear"]]},
+    {"name": "Engine: checks and settings", "page": 30, "sections": [
+      [30, "Crankcase ventilation"], [31, "Compression"], [33, "Lift of the camshaft"], [33, "Clearance between cam and rocker arm"],
+      [35, "Hydraulic lash adjusters"], [38, "End play of camshaft and crankshaft"], [39, "Flywheel runout"], [40, "Valve timing: belt marks and tension"]]},
+    {"name": "Engine: taking parts off", "page": 43, "sections": [
+      [43, "Starter wiring clip"], [44, "Engine mountings"], [45, "Crankcase ventilation"], [45, "Rocker arms"], [46, "Valve springs and stem seals"],
+      [49, "Inlet manifold"], [49, "Timing belt"], [51, "Cylinder head"], [52, "Camshaft and auxiliary shaft sprockets"], [54, "Crankshaft sprocket"],
+      [54, "Front oil seals"], [57, "Auxiliary shaft"], [59, "Flywheel and starter ring gear"], [60, "Clutch pilot bearing"], [61, "Oil sump"],
+      [64, "Oil pump and oil filter"], [64, "Core plugs"]]},
+    {"name": "Engine: overhaul", "page": 64, "sections": [
+      [64, "Pistons and connecting rods out"], [69, "Crankshaft out"], [71, "Measuring the cylinders"], [73, "Flatness of the block"],
+      [75, "Crankshaft and bearings"], [76, "Preparing for new piston rings"], [77, "Pistons and rings"], [83, "Connecting rods"], [86, "Fitting the piston rings"],
+      [88, "Preparing the block"], [91, "Crankshaft in"], [93, "Pistons in"], [94, "Filling the oil circuit"], [95, "Cylinder head: taking it apart"],
+      [96, "Valve seats"], [100, "Valves, springs and rocker arms"], [101, "Camshaft bearings"], [104, "Cylinder head: putting it together"]]},
+    {"name": "Engine: drawings with torques", "page": 107, "sections": [
+      [109, "Crankshaft rear oil seal"], [110, "Auxiliary shaft"], [111, "Oil pump"], [112, "Valve guide inserts"], [114, "Cylinder head"],
+      [115, "Fuel pump, oil filter, senders"], [116, "Fuel line and crankcase ventilation"], [117, "Camshaft"], [118, "Valves and lash adjusters"],
+      [119, "Timing belt cover and crankshaft pulley"], [120, "Valve train, cut open"], [121, "Cooling system"], [122, "Lubrication system"],
+      [123, "Flywheel and clutch"]]},
+    {"name": "Fuel pump and carburettor", "page": 125, "sections": [
+      [127, "Fuel pump: how it works"], [128, "Solex carburettor: how it works"], [135, "Galileo carburettor: how it works"], [143, "Fuel pump: pressure and delivery"],
+      [145, "Galileo: float level"], [146, "Solex: float level"], [148, "Idle speed and mixture"], [149, "Cold fast idle"]]},
+    {"name": "Gearbox, four-speed", "page": 149, "sections": [
+      [149, "Ratios and teeth"], [150, "Oil"], [151, "Gear lever"], [153, "Taking it out and apart"], [164, "Putting it together"],
+      [173, "Synchronizer of third and fourth"], [176, "Synchronizer of first and second"], [180, "Input shaft"]]},
+    {"name": "Propshaft", "page": 181, "sections": [
+      [181, "How it is built"], [183, "Taking it out and fitting it"], [186, "Centre bearing"], [188, "Constant-velocity joint"], [190, "Alignment"],
+      [194, "Angle of the front shaft"], [198, "Angle of the pinion"], [201, "The level pit"]]},
+    {"name": "Rear axle", "page": 201, "sections": [
+      [201, "How it is built"], [206, "How the differential works"], [208, "Taking the axle apart"], [211, "Ring gear runout"], [212, "Backlash and tooth contact"],
+      [213, "Preload and end play"], [215, "Differential out"], [221, "Differential: putting it together"], [222, "Drive pinion and its marks"],
+      [226, "Inspecting gears and bearings"], [230, "Fitting the pinion"], [234, "Setting the backlash"], [236, "Position of the pinion"], [238, "Tooth contact patterns"]]},
+    {"name": "Ignition", "page": 239, "sections": [
+      [239, "How it works"], [243, "Spark plugs"], [246, "Ignition coil"], [247, "Distributor"], [249, "Centrifugal advance"], [251, "Vacuum advance"],
+      [252, "Distributor cap"], [253, "Ignition switch"], [254, "Testing spark and wiring"], [257, "Testing ballast resistor and contact points"],
+      [259, "Testing the coil"], [259, "Contact points"], [262, "Setting the advance"], [265, "Ignition timing"]]},
+    {"name": "Wiring and alternator", "page": 267, "sections": [
+      [267, "The wiring diagrams"], [268, "Lights"], [269, "Accessories"], [270, "Charging"], [271, "Ignition wiring"], [272, "Starting"], [273, "Wire colours"],
+      [274, "Alternator: taking it apart"], [284, "Alternator: rotor"], [289, "Alternator: diodes"], [295, "Alternator: stator"],
+      [298, "Alternator: putting it together"], [302, "Alternator: pulley and brushes"]]},
+    {"name": "Steering", "page": 304, "sections": [
+      [304, "Main data and wheel alignment"], [307, "How it works"], [314, "Steering gear out"], [314, "Track rods off"], [318, "Steering gear: overhaul"],
+      [322, "Track rods on"], [326, "Setting the steering gear"], [328, "Steering gear in"], [329, "Steering gear oil"], [329, "Steering wheel and column off"],
+      [331, "Steering column: overhaul"], [333, "Steering column and wheel on"]]},
+    {"name": "Brakes", "page": 334, "sections": [
+      [334, "Main data"], [337, "Brake pedal"], [337, "Front brake pads"], [339, "Calipers"], [343, "Brake discs"], [344, "Master cylinder"],
+      [346, "Brake servo"], [350, "Brake pipes"], [356, "Brake hoses"], [358, "Rear brakes"], [360, "Wheel cylinders"], [361, "Drums and backing plates"],
+      [361, "Handbrake"]]}
+  ],
+  "last page": 366,
+  "sideways": [268, 269, 363],
+  "misnumbered figures": {"275/250": "258"},
+  "often": [
+    [114, "Cylinder head bolt torque, stage 1"], [114, "Cylinder head bolt torque, stage 2"], [339, "Wheel nut"], [148, "Engine idle speed"], [9, "Initial ignition advance"],
+    [8, "Firing order"], [8, "Compression pressure"], [9, "Oil capacity"], [9, "Lubrication oil pressure"], [143, "Fuel pump normal"],
+    [335, "Front brake disc minimum"], [336, "Front brake pad minimum"], [336, "Rear brake drum maximum permissible diameter"], [342, "Front brake caliper mounting"]
+  ],
+  "also": [
+    {"page": 13, "values": "valve (opening|closing|overlap)", "words": "valve timing, reglaje, puesta a punto de la distribucion"},
+    {"page": 9, "values": "Initial ignition advance", "words": "ignition timing, puesta a punto del encendido"},
+    {"page": 266, "values": "timing", "words": "ignition advance"},
+    {"page": 14, "values": "Cold clearance between rocker", "words": "valve clearance, valve gap, tappet clearance, luz de valvulas"},
+    {"page": 117, "values": "Cam base circle", "words": "valve clearance, valve gap, tappet clearance, luz de valvulas"},
+    {"page": 9, "values": "Oil capacity", "words": "oil capacity, engine oil, engine oil capacity, oil quantity"},
+    {"page": 9, "values": "^Normal operating", "words": "engine temperature, coolant temperature, thermostat"},
+    {"page": 306, "values": "camber|caster|toe|kingpin", "words": "wheel alignment, alineacion"},
+    {"page": 335, "values": "minimum permissible thickness", "words": "wear limit"},
+    {"page": 343, "values": "minimum allowable thickness", "words": "wear limit"}
+  ],
+  "this car": [
+    {"pages": [8, 8], "values": "SAE power|engine torque", "book": "247/1",
+      "says": "The book knows the standard 2.3. This car has the SP engine, with its own camshaft, manifolds and carburettor"},
+    {"pages": [9, 9], "values": "Oil capacity", "book": "255/1", "says": "The SP has a sump of its own, so fill up by the dipstick"},
+    {"pages": [13, 13], "values": "valve (opening|closing|overlap)|valve lift|Camshaft code", "book": "247/1",
+      "says": "This is camshaft D4FZ-6250-A. The SP has its own, 78BR-6250-A, and the book doesn't give its timing"},
+    {"pages": [129, 130], "book": "274", "says": "This car's choke works by itself, warmed by the coolant. The book only knows the hand-operated one"},
+    {"pages": [136, 141], "says": "This car has the Solex type of carburettor, not the Galileo"},
+    {"pages": [149, 181], "values": "^(?!Solex)(?!Gearbox lubricant)", "whole page": true, "book": "325",
+      "says": "This is the four-speed gearbox. This car has the five-speed one, so its ratios, parts and sizes are different"},
+    {"pages": [150, 150], "values": "Gearbox lubricant", "book": "325",
+      "says": "For the four-speed gearbox only. The five-speed one of this car takes about 1.9 litres of SAE 80 EP. That is general knowledge, not from this book"},
+    {"pages": [185, 187], "values": "CV joint", "book": "127/23", "says": "This joint is for cars until 1975 and for the automatic gearbox. This car has universal joints"},
+    {"pages": [188, 190], "values": "CV joint", "whole page": true, "book": "127/23", "says": "This joint is for cars until 1975 and for the automatic gearbox. This car has universal joints"},
+    {"pages": [257, 262], "values": "contact (point|arm)", "whole page": true, "says": "This car has an electronic module in the distributor instead of contact points"},
+    {"pages": [262, 265], "values": "(Centrifugal|Vacuum|centrifugal|vacuum) advance", "book": "293/22",
+      "says": "For the standard distributor. The SP has one of its own, 81BR-12100-D, with other springs"},
+    {"pages": [284, 286], "values": "field winding", "book": "283/11",
+      "says": "This is the 38 amp alternator of the first years. This car's has 60 amps and another rotor, so the reading may differ"},
+    {"pages": [304, 306], "values": "\\brack\\b|pinion|reduction ratio|lock-to-lock", "book": "180/1",
+      "says": "For the steering gear without power assistance. This car has power steering, with another gear"},
+    {"pages": [308, 329], "values": "\\brack\\b|pinion|steering gear (oil|lubricant)|\\(rack|slipper", "whole page": true, "book": "180/1",
+      "says": "This is the steering gear without power assistance. This car has power steering, with another gear and another fluid"},
+    {"pages": [334, 336], "values": "caliper cylinder|wheel cylinder|master cylinder bore|servo", "book": "148/1",
+      "says": "This car has a later servo, master cylinder, calipers and wheel cylinders, so their sizes may differ"},
+    {"pages": [339, 339], "values": "Wheel nut", "book": "163/4",
+      "says": "The book doesn't say for which wheels. From 1981 the GT has aluminium ones with nuts of their own"},
+    {"pages": [344, 349], "values": "pushrod protrusion", "whole page": true, "book": "150/1", "says": "The book shows an older master cylinder and servo than this car has"}
+  ],
+  "doubts": [
+    {"page": 8, "values": "engine torque", "engine": "2.3", "instead": "19.6 at 3500 rpm", "says": "The book prints 196 kgm, without the decimal point"},
+    {"page": 12, "values": "journal-to-bearing", "engine": "2.0", "instead": "0.03-0.18", "says": "The book prints 0.30 to 0.18 here, but 0.03 to 0.18 for the 2.3"},
+    {"page": 13, "values": "bearing radial clearance", "engine": "2.0", "instead": "0.03-0.18", "says": "The book prints 0.03 to 118 here, but 0.03 to 0.18 for the 2.3"},
+    {"page": 14, "values": "flatness span", "drop": true},
+    {"page": 15, "values": "first block printed", "drop": true},
+    {"page": 15, "values": "Exhaust valve stem diameter, 0.380", "engine": "2.0", "instead": "9.045-9.063", "says": "The book prints 9.045 to 9.63 here, but 9.045 to 9.063 for the 2.3"},
+    {"page": 16, "values": "grade 2", "engine": "2.0", "instead": "89.284-89.294", "says": "The book prints 89.294 twice"},
+    {"page": 17, "values": "Repair piston diameter, grade J", "engine": "2.3", "instead": "96.480-96.490", "says": "The book prints 96.580 to 96.490"},
+    {"page": 17, "values": "0.51 mm", "engine": "2.0", "name": "Service piston diameter, 0.51 mm (0.020 in) oversize, part 74BR-6108-K", "says": "The part number is damaged in print. The parts catalogue has it"},
+    {"page": 18, "values": "ring oversizes", "instead": "0.51 (0.020 in), 0.76 (0.030 in), 1.02 (0.040 in)", "says": "The book prints 0.102 mm for the largest"},
+    {"page": 19, "values": "out-of-round", "engine": "2.0", "instead": "0.010", "says": "The book prints 0.101 here, but 0.010 for the 2.3"},
+    {"page": 116, "values": "bracket bolt torque", "without": "kgcm", "says": "The book also prints 5.0 to 7.5 kgcm, which can't be right"},
+    {"page": 116, "values": "Screw and washer", "without": "kgcm", "says": "The book also prints 4.9 to 7 kgcm, which can't be right"},
+    {"page": 119, "values": "M6 bolt torque", "without": "kgm", "says": "The book also prints 43.4 to 63.6 kgm. That is wrong and would shear the bolt"},
+    {"page": 196, "values": "shim thicknesses", "says": "The book prints 3.17 and 3.16. One of them is probably 1.58 mm"},
+    {"page": 240, "values": "tooth backlash", "says": "Blurred. Page 212 has 0.127 to 0.229 mm"},
+    {"page": 240, "values": "tooth contact length", "says": "Blurred. It looks like two thirds, and 20 or 30 mm"},
+    {"page": 240, "values": "shim transfer", "says": "Blurred. It looks like 0.076 mm (0.003 in)"},
+    {"page": 240, "values": "mounting distance", "says": "Blurred. Page 231 has 66.671 mm (2.625 in)"},
+    {"page": 240, "values": "runout", "says": "Blurred. Page 211 has 0.051 mm"},
+    {"page": 240, "values": "offset", "says": "Blurred. It looks like 38.100 mm (1.500 in)"},
+    {"page": 266, "values": "2500 rpm", "says": "Probably too low. By the book's own table on page 264 it is about 24 to 27 degrees, because the crankshaft turns twice as fast as the distributor"},
+    {"page": 285, "values": "supply voltage", "name": "Alternator rotor earth insulation test supply voltage (Fig. 276)", "instead": "110", "says": "Faint in the picture. The text on page 284 says 220 V"},
+    {"page": 286, "values": "winding resistance", "says": "The text calls a higher reading a short circuit. It is the other way round: a short circuit reads lower"},
+    {"page": 306, "values": "toe-in", "instead": "0° 1/4\"", "says": "The print makes no sense here: \"0 id 1/4 seg.\""},
+    {"page": 322, "values": "Force to move", "instead": "2-3.5 kg", "says": "The book prints kgm here, but kg on page 306"},
+    {"page": 326, "values": "turning preload", "instead": "2-6.5 kg", "says": "The book prints kgm here, but kg on page 306"},
+    {"page": 334, "values": "column clamp bolt", "says": "The last digit is missing in print. Page 328 has 1.6 to 2.1 kgm for similar bolts"},
+    {"page": 346, "values": "front piston stop screw|mounting nuts", "says": "The last digit is missing in print"},
+    {"page": 346, "values": "return stop screw", "instead": "not usable", "says": "The book prints \"30 kgm at least\", which is far too much for this screw"}
+  ],
+  "goes on": {"257": 0, "264": 0, "293": 295, "294": 0},
+  "steps": {
+    "27.60 to 30.40 (unit and lb-ft continue on next page)": "27.60-30.40 kgm (200-220 lb-ft)", "0.076 to 0.152 mm": "0.076-0.152 mm"
+  },
+  "units": {
+    "kgm": "kgm", "mkg": "kgm", "kgm (?)": "kgm", "kg-cm": "kgcm", "kgcm": "kgcm", "kg/cm2": "kg/cm²", "cm3": "cm³", "cm2": "cm²", "in Hg": "inHg", "inHg": "inHg", "mm Hg": "mmHg",
+    "L": "litres", "liters": "litres", "deg": "°", "degrees": "°", "deg BTDC": "° before TDC", "degrees BTDC": "° before TDC", "degrees ATDC": "° after TDC",
+    "degrees (distributor)": "° at the distributor", "rpm (distributor)": "rpm at the distributor", "microinch": "µin", "microinches": "µin", "arcmin": "minutes of arc",
+    "HP": "HP (SAE)", "HP SAE": "HP (SAE)", "min": "minute", "mm/in": "mm per inch", "mm/turn": "mm per turn", "V AC": "V AC", "V DC": "V DC", "throttle opening": "open",
+    "0.001 in": "(1 unit = 0.001 in)", "notch": "notches", "sections": "", "hoses": "", "bolts": "", "tabs": "", "rollers": "", "circles": "", "spacer": "", "spacers": "", "strokes": "strokes",
+    "tooth": "tooth", "teeth": "teeth", "SAE": "(SAE)"
+  }
+}

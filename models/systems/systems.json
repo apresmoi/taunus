@@ -1,0 +1,2259 @@
+{
+ "parts": {
+  "exhaust-front-flange": {
+   "name": "Exhaust flange behind the headers, with gasket and bolts",
+   "es": "Brida del múltiple tubular con junta y bulones",
+   "id": "exhaust-system",
+   "catalogue": [],
+   "material": "blackened steel",
+   "exact": "scan",
+   "source": "Bolt holes and tilt as the headers' flange; this joint is not on the original car",
+   "explode": [
+    -0.05,
+    -0.42,
+    0.1
+   ],
+   "step": 4
+  },
+  "exhaust-front-pipe": {
+   "name": "Front exhaust pipe",
+   "es": "Caño de escape delantero",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "1"
+    }
+   ],
+   "material": "blackened steel",
+   "exact": "scan",
+   "source": "Outlines in eight photos: 2 in outside, good to 10 mm where it crosses under the gearbox",
+   "explode": [
+    -0.05,
+    -0.42,
+    0.02
+   ],
+   "step": 5
+  },
+  "exhaust-front-bracket": {
+   "name": "Exhaust bracket on the gearbox with its band clamp",
+   "es": "Soporte y abrazadera de caño de escape delantero",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "8"
+    },
+    {
+     "page": 172,
+     "fig": "4"
+    },
+    {
+     "page": 172,
+     "fig": "5"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "drawing",
+   "source": "Clamp and lower end seen beside the elbow in 162556 and 161903; its way to the gearbox estimated",
+   "explode": [
+    -0.18,
+    -0.32,
+    0.08
+   ],
+   "step": 3
+  },
+  "exhaust-front-silencer": {
+   "name": "Front silencer",
+   "es": "Silenciador delantero",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "11"
+    }
+   ],
+   "material": "blackened steel",
+   "exact": "scan",
+   "source": "Both ends fitted in five photos, 163 x 117 mm over its rims and 345 mm long; shorter than the one in the catalogue, so not the original",
+   "explode": [
+    0.02,
+    -0.4,
+    -0.08
+   ],
+   "step": 7
+  },
+  "exhaust-middle-hanger": {
+   "name": "Exhaust hanger behind the front silencer: bracket, rubber and clamp",
+   "es": "Soporte, taco de goma y abrazadera de caño de escape",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "15"
+    },
+    {
+     "page": 172,
+     "fig": "18"
+    },
+    {
+     "page": 172,
+     "fig": "19"
+    },
+    {
+     "page": 172,
+     "fig": "20"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Rubber and hook in four photos, 3 mm: a block beside the middle pipe, 54 cm behind the front silencer; its bracket on the floor from the drawing",
+   "explode": [
+    0.14,
+    -0.3,
+    -0.1
+   ],
+   "step": 6
+  },
+  "exhaust-middle-pipe": {
+   "name": "Middle exhaust pipe",
+   "es": "Caño de escape intermedio",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "11"
+    },
+    {
+     "page": 172,
+     "fig": "10"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Outlines in six photos, half of the points within 2 mm: 2 in outside. The copper coloured ring is a brazed joint",
+   "explode": [
+    0.0,
+    -0.4,
+    -0.2
+   ],
+   "step": 5
+  },
+  "exhaust-joint": {
+   "name": "Exhaust joint ahead of the rear axle: two flanges, gasket and bolts",
+   "es": "Brida de unión de escape con junta y bulones",
+   "id": "exhaust-system",
+   "catalogue": [],
+   "material": "rusty steel",
+   "exact": "scan",
+   "source": "Seen in 162549, 162552 and 162614 with one of its bolts; not on the original car",
+   "explode": [
+    0.03,
+    -0.36,
+    -0.3
+   ],
+   "step": 4
+  },
+  "exhaust-rear-pipe": {
+   "name": "Exhaust pipe over the rear axle",
+   "es": "Caño de escape sobre puente trasero",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Outlines in seven photos within 5 mm; its highest part above the axle is hidden, 20 mm",
+   "explode": [
+    0.02,
+    -0.34,
+    -0.42
+   ],
+   "step": 3
+  },
+  "exhaust-rear-silencer": {
+   "name": "Rear silencer",
+   "es": "Silenciador trasero",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "rusty steel",
+   "exact": "scan",
+   "source": "122 mm across, fitted in four photos and right in two more; round, not oval, so not the original. The short pipe to the tip in four photos, 5 mm",
+   "explode": [
+    0.05,
+    -0.32,
+    -0.55
+   ],
+   "step": 2
+  },
+  "exhaust-rear-hanger": {
+   "name": "Rear silencer hanger with rubber",
+   "es": "Soporte y taco de goma de silenciador trasero",
+   "id": "exhaust-system",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "18"
+    },
+    {
+     "page": 172,
+     "fig": "21"
+    },
+    {
+     "page": 172,
+     "fig": "14"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "Hidden in every photo; form from the catalogue, view C, place between silencer and rear rail estimated",
+   "explode": [
+    0.05,
+    -0.2,
+    -0.6
+   ],
+   "step": 1
+  },
+  "fuel-tank": {
+   "name": "Fuel tank",
+   "es": "Tanque de combustible",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Floor, flange and sides in six photos, its hidden rear edge within 20 mm. The top is estimated: with it the tank holds 50 litres, the real one 54",
+   "explode": [
+    -0.1,
+    -0.45,
+    -0.35
+   ],
+   "step": 6
+  },
+  "fuel-tank-strap-left": {
+   "name": "Fuel tank strap, driver's side",
+   "es": "Cinta de sujeción de tanque izquierda",
+   "id": "fuel-tank-strap",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "8"
+    },
+    {
+     "page": 169,
+     "fig": "9"
+    },
+    {
+     "page": 169,
+     "fig": "11"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Width and place in three photos; tension bolt from the drawing",
+   "explode": [
+    -0.02,
+    -0.62,
+    -0.35
+   ],
+   "step": 4
+  },
+  "fuel-tank-strap-right": {
+   "name": "Fuel tank strap, passenger's side",
+   "es": "Cinta de sujeción de tanque derecha",
+   "id": "fuel-tank-strap",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "7"
+    },
+    {
+     "page": 169,
+     "fig": "9"
+    },
+    {
+     "page": 169,
+     "fig": "11"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Width and place in three photos; tension bolt from the drawing",
+   "explode": [
+    -0.18,
+    -0.62,
+    -0.35
+   ],
+   "step": 4
+  },
+  "fuel-filler-neck": {
+   "name": "Fuel filler neck",
+   "es": "Caño de llenado de combustible",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Between the tank's rear corner and the flap; hidden in every photo",
+   "explode": [
+    -0.42,
+    -0.1,
+    -0.35
+   ],
+   "step": 4
+  },
+  "fuel-filler-seal": {
+   "name": "Rubber seal round the filler neck, with two clamps",
+   "es": "Sello de tubo de llenado con abrazaderas",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "12"
+    },
+    {
+     "page": 169,
+     "fig": "13"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "Form from the drawing, sized to the neck",
+   "explode": [
+    -0.52,
+    -0.06,
+    -0.36
+   ],
+   "step": 3
+  },
+  "fuel-cap": {
+   "name": "Fuel tank cap with lock",
+   "es": "Tapa de tanque de combustible",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "Form from the drawing",
+   "explode": [
+    -0.66,
+    0.02,
+    -0.36
+   ],
+   "step": 1
+  },
+  "fuel-sender": {
+   "name": "Fuel level sender with float, outlet pipe and strainer",
+   "es": "Emisor de nivel de combustible con tubo de salida y filtro",
+   "id": "fuel-sender",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "2"
+    },
+    {
+     "page": 169,
+     "fig": "3"
+    },
+    {
+     "page": 169,
+     "fig": "4"
+    },
+    {
+     "page": 169,
+     "fig": "24"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "drawing",
+   "source": "Form from the drawing; its place in the front wall from the tank's drawing",
+   "explode": [
+    -0.1,
+    -0.28,
+    0.04
+   ],
+   "step": 5
+  },
+  "fuel-supply-line": {
+   "name": "Fuel line from tank to pump",
+   "es": "Conducto de combustible, tanque a bomba",
+   "id": "fuel-hoses",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "15"
+    },
+    {
+     "page": 169,
+     "fig": "23"
+    },
+    {
+     "page": 169,
+     "fig": "19"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Seen under the passenger's side in four photos: rubber hose tied with wire where Ford had a steel pipe; the crossing under the engine is estimated",
+   "explode": [
+    -0.2,
+    -0.34,
+    0.0
+   ],
+   "step": 3
+  },
+  "fuel-return-line": {
+   "name": "Fuel return line from filter to tank",
+   "es": "Retorno de combustible, filtro a tanque",
+   "id": "fuel-hoses",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "27"
+    },
+    {
+     "page": 169,
+     "fig": "28"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Seen under the passenger's side in four photos: rubber hose tied with wire where Ford had a steel pipe; the crossing under the engine is estimated",
+   "explode": [
+    -0.28,
+    -0.34,
+    0.0
+   ],
+   "step": 3
+  },
+  "fuel-filter": {
+   "name": "Fuel filter with return outlet",
+   "es": "Filtro de nafta con retorno",
+   "id": "fuel-filter",
+   "catalogue": [
+    {
+     "page": 261,
+     "fig": "17"
+    },
+    {
+     "page": 261,
+     "fig": "23"
+    }
+   ],
+   "material": "white plastic",
+   "exact": "scan",
+   "source": "Triangulated in three photos within 3 mm; three hoses, so it sits between pump and carburettor",
+   "explode": [
+    0.18,
+    0.22,
+    0.16
+   ],
+   "step": 2
+  },
+  "fuel-hose-pump-to-filter": {
+   "name": "Fuel hose from pump to filter",
+   "es": "Manguera de bomba a filtro de nafta",
+   "id": "fuel-hoses",
+   "catalogue": [
+    {
+     "page": 261,
+     "fig": "18"
+    },
+    {
+     "page": 261,
+     "fig": "19"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan near the filter, hidden towards the pump",
+   "explode": [
+    0.22,
+    0.1,
+    0.16
+   ],
+   "step": 3
+  },
+  "brake-servo": {
+   "name": "Brake servo (booster)",
+   "es": "Servofreno",
+   "id": "brake-booster",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "1"
+    },
+    {
+     "page": 150,
+     "fig": "7"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "243 mm across its clamping band, 230 mm shell, nose up 16.7 degrees. The manual (p. 334) gives 175 mm for an older one",
+   "explode": [
+    0.12,
+    0.3,
+    0.22
+   ],
+   "step": 6
+  },
+  "brake-servo-bracket": {
+   "name": "Brackets of the brake servo",
+   "es": "Soportes de servofreno",
+   "id": "brake-servo-bracket",
+   "catalogue": [
+    {
+     "page": 153,
+     "fig": "29"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Two strips bent to a U. The upper one fitted in five photos within 2 mm, the lower one from the drawing and one of its bolts",
+   "explode": [
+    0.12,
+    0.24,
+    0.08
+   ],
+   "step": 7
+  },
+  "brake-servo-check-valve": {
+   "name": "Vacuum check valve of the servo",
+   "es": "Válvula de retención de vacío",
+   "id": "booster-vacuum-hose",
+   "catalogue": [
+    {
+     "page": 150,
+     "fig": "11"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Triangulated in three photos",
+   "explode": [
+    0.18,
+    0.32,
+    0.34
+   ],
+   "step": 4
+  },
+  "brake-vacuum-hose": {
+   "name": "Vacuum hose from manifold to servo",
+   "es": "Manguera de vacío de servofreno",
+   "id": "booster-vacuum-hose",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "4"
+    },
+    {
+     "page": 152,
+     "fig": "5"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan from the valve to under the master cylinder; the last 12 cm to the manifold are hidden",
+   "explode": [
+    0.1,
+    0.22,
+    0.3
+   ],
+   "step": 3
+  },
+  "brake-master-cylinder": {
+   "name": "Brake master cylinder",
+   "es": "Bomba de freno",
+   "id": "master-cylinder",
+   "catalogue": [
+    {
+     "page": 148,
+     "fig": "1"
+    },
+    {
+     "page": 148,
+     "fig": "8"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "scan",
+   "source": "Axis and length from the scan, studs triangulated; bore 20.6 mm, manual p. 335",
+   "explode": [
+    0.06,
+    0.34,
+    0.42
+   ],
+   "step": 5
+  },
+  "brake-reservoir-front": {
+   "name": "Brake fluid reservoir, front",
+   "es": "Depósito de líquido de freno delantero",
+   "id": "brake-fluid-reservoir",
+   "catalogue": [
+    {
+     "page": 148,
+     "fig": "2"
+    }
+   ],
+   "material": "yellowed plastic",
+   "exact": "scan",
+   "source": "71 mm across, scan; mark TENSA on its cap",
+   "explode": [
+    0.12,
+    0.46,
+    0.52
+   ],
+   "step": 3
+  },
+  "brake-reservoir-cap-front": {
+   "name": "Cap of the brake fluid reservoir, front",
+   "es": "Tapa de depósito de líquido de freno delantero",
+   "id": "brake-fluid-reservoir",
+   "catalogue": [
+    {
+     "page": 148,
+     "fig": "3"
+    }
+   ],
+   "material": "yellowed plastic",
+   "exact": "scan",
+   "source": "82 mm across, 21 mm high, scan",
+   "explode": [
+    0.14,
+    0.58,
+    0.54
+   ],
+   "step": 1
+  },
+  "brake-reservoir-rear": {
+   "name": "Brake fluid reservoir, rear",
+   "es": "Depósito de líquido de freno trasero",
+   "id": "brake-fluid-reservoir",
+   "catalogue": [
+    {
+     "page": 148,
+     "fig": "2"
+    }
+   ],
+   "material": "yellowed plastic",
+   "exact": "scan",
+   "source": "71 mm across, scan; mark TENSA on its cap",
+   "explode": [
+    0.0,
+    0.46,
+    0.32
+   ],
+   "step": 3
+  },
+  "brake-reservoir-cap-rear": {
+   "name": "Cap of the brake fluid reservoir, rear",
+   "es": "Tapa de depósito de líquido de freno trasero",
+   "id": "brake-fluid-reservoir",
+   "catalogue": [
+    {
+     "page": 148,
+     "fig": "3"
+    }
+   ],
+   "material": "yellowed plastic",
+   "exact": "scan",
+   "source": "82 mm across, 21 mm high, scan",
+   "explode": [
+    -0.02,
+    0.58,
+    0.3
+   ],
+   "step": 1
+  },
+  "brake-pipe-front-circuit": {
+   "name": "Brake pipe, master cylinder to valve, front circuit",
+   "es": "Caño de bomba a válvula, circuito delantero",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 153,
+     "fig": "2"
+    }
+   ],
+   "material": "steel pipe",
+   "exact": "scan",
+   "source": "Four photos within 1 pixel; 4.76 mm, manual p. 336",
+   "explode": [
+    0.16,
+    0.3,
+    0.46
+   ],
+   "step": 4
+  },
+  "brake-pipe-rear-circuit": {
+   "name": "Brake pipe, master cylinder to valve, rear circuit",
+   "es": "Caño de bomba a válvula, circuito trasero",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 153,
+     "fig": "3"
+    }
+   ],
+   "material": "steel pipe",
+   "exact": "scan",
+   "source": "Four photos within 1 pixel; 4.76 mm, manual p. 336",
+   "explode": [
+    0.2,
+    0.3,
+    0.38
+   ],
+   "step": 4
+  },
+  "brake-pipe-adapter": {
+   "name": "Brass adapter at the rear outlet of the master cylinder",
+   "es": "Unión del caño de freno en la bomba",
+   "id": "brake-pipe-joint",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "scan",
+   "source": "Triangulated in 161642 and 161649; it is not in the catalogue",
+   "explode": [
+    0.16,
+    0.34,
+    0.4
+   ],
+   "step": 5
+  },
+  "brake-control-valve": {
+   "name": "Brake control valve with rear pressure limiter",
+   "es": "Válvula de control de frenos",
+   "id": "brake-valve",
+   "catalogue": [
+    {
+     "page": 153,
+     "fig": "30"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "scan",
+   "source": "25 corners of its casting in three photos, 1 to 3 mm; marked 81BB 2B382 as in the catalogue. The strap that carries it within 5 mm, how that stands on the wing estimated",
+   "explode": [
+    0.26,
+    0.16,
+    0.34
+   ],
+   "step": 6
+  },
+  "brake-pipe-front-left": {
+   "name": "Brake pipe to the front left wheel",
+   "es": "Caño de freno delantero izquierdo",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 153,
+     "fig": "12"
+    },
+    {
+     "page": 152,
+     "fig": "17"
+    }
+   ],
+   "material": "steel pipe",
+   "exact": "scan",
+   "source": "Five photos from the valve to its hairpin beside the front rail, 5 mm; the way on to the hose is hidden",
+   "explode": [
+    0.36,
+    0.16,
+    0.16
+   ],
+   "step": 5
+  },
+  "brake-pipe-front-right": {
+   "name": "Brake pipe to the front right wheel",
+   "es": "Caño de freno delantero derecho",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 153,
+     "fig": "11"
+    },
+    {
+     "page": 152,
+     "fig": "16"
+    }
+   ],
+   "material": "steel pipe",
+   "exact": "scan",
+   "source": "Six photos from the valve over the wing and across the front rail, 5 mm; along the bulkhead as the manual describes it on p. 351 to 353",
+   "explode": [
+    -0.1,
+    0.14,
+    0.1
+   ],
+   "step": 6
+  },
+  "brake-pipe-rear": {
+   "name": "Brake pipe along the car to the rear hose, with its union",
+   "es": "Caño de freno a flexible trasero, con unión",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 153,
+     "fig": "31"
+    },
+    {
+     "page": 152,
+     "fig": "24"
+    },
+    {
+     "page": 152,
+     "fig": "25"
+    }
+   ],
+   "material": "steel pipe",
+   "exact": "scan",
+   "source": "Seen from the valve to beside the front rail and along the driver's centre rail in 162602; between and behind hidden, order of the manual's p. 353",
+   "explode": [
+    0.24,
+    -0.22,
+    0.0
+   ],
+   "step": 5
+  },
+  "brake-hose-rear": {
+   "name": "Brake hose, rear",
+   "es": "Flexible de freno trasero",
+   "id": "brake-hoses",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "15"
+    }
+   ],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "Hidden above the axle; its lower end is where the axle's pipe comes over the tube in 162549 and 162614",
+   "explode": [
+    0.2,
+    -0.1,
+    -0.2
+   ],
+   "step": 3
+  },
+  "brake-pipe-axle-left": {
+   "name": "Brake pipe on the axle to the left rear wheel",
+   "es": "Caño de freno a rueda trasera izquierda",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "20"
+    }
+   ],
+   "material": "steel pipe",
+   "exact": "scan",
+   "source": "Triangulated in 162544 and 162546 within 5 mm",
+   "explode": [
+    0.26,
+    -0.16,
+    -0.34
+   ],
+   "step": 4
+  },
+  "brake-pipe-axle-cross": {
+   "name": "Brake pipe across the axle, left wheel to right wheel",
+   "es": "Caño de freno entre ruedas traseras",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "28"
+    },
+    {
+     "page": 152,
+     "fig": "26"
+    }
+   ],
+   "material": "steel pipe",
+   "exact": "scan",
+   "source": "Triangulated on both axle tubes; over the differential from one photo",
+   "explode": [
+    0.0,
+    -0.06,
+    -0.4
+   ],
+   "step": 4
+  },
+  "pedal-bracket": {
+   "name": "Pedal bracket",
+   "es": "Soporte de pedales",
+   "id": "pedal-bracket",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Hidden under the dashboard; form from the drawing, place from the pedals and the servo",
+   "explode": [
+    0.1,
+    0.16,
+    0.16
+   ],
+   "step": 6
+  },
+  "pedal-shaft": {
+   "name": "Pedal shaft with bushes",
+   "es": "Eje de pedales con bujes",
+   "id": "pedal-shaft",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "10"
+    },
+    {
+     "page": 143,
+     "fig": "13"
+    },
+    {
+     "page": 143,
+     "fig": "11"
+    },
+    {
+     "page": 143,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "Form from the drawing",
+   "explode": [
+    0.4,
+    0.1,
+    0.1
+   ],
+   "step": 4
+  },
+  "brake-pedal": {
+   "name": "Brake pedal",
+   "es": "Pedal de freno",
+   "id": "brake-pedal",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "16"
+    },
+    {
+     "page": 143,
+     "fig": "21"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "manual",
+   "source": "296 mm from pivot to foot and 67 mm to the push rod, manual p. 334; pad from three photos",
+   "explode": [
+    0.04,
+    0.02,
+    -0.14
+   ],
+   "step": 5
+  },
+  "brake-pedal-pad": {
+   "name": "Brake pedal rubber",
+   "es": "Goma de pedal de freno",
+   "id": "brake-pedal",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Three photos, 5 mm across and 15 mm in depth",
+   "explode": [
+    0.02,
+    -0.02,
+    -0.34
+   ],
+   "step": 1
+  },
+  "clutch-pedal": {
+   "name": "Clutch pedal",
+   "es": "Pedal de embrague",
+   "id": "clutch-pedal",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "15"
+    },
+    {
+     "page": 143,
+     "fig": "30"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Pad from three photos, the rest as the brake pedal",
+   "explode": [
+    0.14,
+    0.02,
+    -0.14
+   ],
+   "step": 5
+  },
+  "clutch-pedal-pad": {
+   "name": "Clutch pedal rubber",
+   "es": "Goma de pedal de embrague",
+   "id": "clutch-pedal",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Three photos, 5 mm across and 15 mm in depth",
+   "explode": [
+    0.16,
+    -0.02,
+    -0.34
+   ],
+   "step": 1
+  },
+  "brake-servo-pushrod": {
+   "name": "Push rod from brake pedal to servo",
+   "es": "Varilla de empuje de servofreno",
+   "id": "brake-servo-pushrod",
+   "catalogue": [
+    {
+     "page": 150,
+     "fig": "8"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "estimated",
+   "source": "Between the servo's axis and the pedal's eye",
+   "explode": [
+    0.12,
+    0.14,
+    0.06
+   ],
+   "step": 5
+  },
+  "brake-light-switch": {
+   "name": "Brake light switch",
+   "es": "Interruptor de luz de freno",
+   "id": "brake-light-switch",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "8"
+    },
+    {
+     "page": 143,
+     "fig": "9"
+    }
+   ],
+   "material": "white plastic",
+   "exact": "drawing",
+   "source": "Form from the drawing; place on its tab estimated",
+   "explode": [
+    0.02,
+    0.1,
+    -0.26
+   ],
+   "step": 2
+  },
+  "brake-pedal-spring": {
+   "name": "Return spring of the brake pedal",
+   "es": "Resorte de retorno de pedal de freno",
+   "id": "brake-pedal",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "24"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "drawing",
+   "source": "Place estimated",
+   "explode": [
+    0.08,
+    0.14,
+    0.04
+   ],
+   "step": 3
+  },
+  "clutch-pedal-spring": {
+   "name": "Assist spring of the clutch pedal",
+   "es": "Resorte de retorno de embrague",
+   "id": "clutch-pedal",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "7"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "drawing",
+   "source": "Place estimated",
+   "explode": [
+    0.2,
+    0.14,
+    0.04
+   ],
+   "step": 3
+  },
+  "accelerator-pedal": {
+   "name": "Accelerator pedal",
+   "es": "Pedal de acelerador",
+   "id": "accelerator-pedal",
+   "catalogue": [
+    {
+     "page": 139,
+     "fig": "8"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Two photos from nearly the same place: 5 mm across, 25 mm in depth",
+   "explode": [
+    -0.06,
+    -0.02,
+    -0.3
+   ],
+   "step": 1
+  },
+  "accelerator-lever": {
+   "name": "Accelerator lever with its bracket",
+   "es": "Palanca de acelerador con soporte",
+   "id": "throttle-cable",
+   "catalogue": [
+    {
+     "page": 139,
+     "fig": "5"
+    },
+    {
+     "page": 139,
+     "fig": "1"
+    },
+    {
+     "page": 139,
+     "fig": "6"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Hidden behind the console; form from the drawing",
+   "explode": [
+    -0.1,
+    0.06,
+    -0.1
+   ],
+   "step": 3
+  },
+  "accelerator-cable": {
+   "name": "Accelerator cable, cabin end",
+   "es": "Cable de acelerador, extremo interior",
+   "id": "throttle-cable",
+   "catalogue": [
+    {
+     "page": 141,
+     "fig": "1"
+    }
+   ],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "Hidden behind the dashboard; it leaves the bulkhead where the accessories group measured its engine side in three photos",
+   "explode": [
+    -0.1,
+    0.16,
+    0.06
+   ],
+   "step": 4
+  },
+  "radiator": {
+   "name": "Radiator",
+   "es": "Radiador",
+   "id": "radiator",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "1"
+    }
+   ],
+   "material": "painted brass",
+   "exact": "scan",
+   "source": "Top tank from the scan: 524 x 50 mm. 19 tubes of its core seen under the bumper in two photos: 10.1 mm apart, leaning 3.7 degrees. Its lower tank is hidden, its height comes from the lower hose",
+   "explode": [
+    0.0,
+    0.1,
+    0.34
+   ],
+   "step": 7
+  },
+  "radiator-cap": {
+   "name": "Radiator cap",
+   "es": "Tapa de radiador",
+   "id": "radiator-cap",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "5"
+    }
+   ],
+   "material": "rusty steel",
+   "exact": "scan",
+   "source": "66 mm across, 78 over its ears",
+   "explode": [
+    0.02,
+    0.36,
+    0.36
+   ],
+   "step": 1
+  },
+  "fan-shroud": {
+   "name": "Fan shroud",
+   "es": "Deflector de radiador",
+   "id": "fan-shroud",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "2"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Its arch fits a circle of 472 mm on the scan, the tapering leg on the driver's side 162014 and 161655 within 2 mm; the other leg is its mirror image",
+   "explode": [
+    0.0,
+    0.24,
+    0.22
+   ],
+   "step": 6
+  },
+  "fan": {
+   "name": "Fan, six blades",
+   "es": "Paleta de ventilador",
+   "id": "fan",
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "6"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Hidden behind the shroud in every photo; blades and proportions from a shop photo, sized to fit between belts and radiator",
+   "explode": [
+    0.0,
+    0.02,
+    0.22
+   ],
+   "step": 5
+  },
+  "fan-spacer": {
+   "name": "Spacer between fan and water pump pulley, with bolts",
+   "es": "Separador de paleta con tornillos",
+   "id": "fan-spacer",
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "8"
+    },
+    {
+     "page": 259,
+     "fig": "7"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "estimated",
+   "source": "Fills the gap between pulley and fan",
+   "explode": [
+    0.0,
+    0.02,
+    0.12
+   ],
+   "step": 4
+  },
+  "radiator-hose-upper": {
+   "name": "Upper radiator hose",
+   "es": "Manguera superior de radiador",
+   "id": "upper-radiator-hose",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Centre line fitted to 6,200 points of the scan, 1 mm",
+   "explode": [
+    -0.04,
+    0.34,
+    0.16
+   ],
+   "step": 3
+  },
+  "radiator-hose-lower": {
+   "name": "Lower radiator hose",
+   "es": "Manguera inferior de radiador",
+   "id": "lower-radiator-hose",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "7"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Outlines in six photos, half of the points within 1 mm",
+   "explode": [
+    -0.02,
+    -0.26,
+    0.2
+   ],
+   "step": 3
+  },
+  "radiator-hose-clamp-upper-engine": {
+   "name": "Hose clamp, upper hose at the engine",
+   "es": "Abrazadera de manguera superior, lado motor",
+   "id": "radiator-hose-clamp",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "8"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Worm clamp as on the upper hose",
+   "explode": [
+    -0.02,
+    0.42,
+    0.1
+   ],
+   "step": 2
+  },
+  "radiator-hose-clamp-upper-radiator": {
+   "name": "Hose clamp, upper hose at the radiator",
+   "es": "Abrazadera de manguera superior, lado radiador",
+   "id": "radiator-hose-clamp",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "8"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Worm clamp as on the upper hose",
+   "explode": [
+    -0.08,
+    0.42,
+    0.22
+   ],
+   "step": 2
+  },
+  "radiator-hose-clamp-lower-engine": {
+   "name": "Hose clamp, lower hose at the pump",
+   "es": "Abrazadera de manguera inferior, lado bomba",
+   "id": "radiator-hose-clamp",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "8"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "estimated",
+   "source": "Worm clamp as on the upper hose",
+   "explode": [
+    -0.1,
+    -0.3,
+    0.1
+   ],
+   "step": 2
+  },
+  "radiator-hose-clamp-lower-radiator": {
+   "name": "Hose clamp, lower hose at the radiator",
+   "es": "Abrazadera de manguera inferior, lado radiador",
+   "id": "radiator-hose-clamp",
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "8"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "estimated",
+   "source": "Worm clamp as on the upper hose",
+   "explode": [
+    0.06,
+    -0.3,
+    0.26
+   ],
+   "step": 2
+  },
+  "thermostat-housing": {
+   "name": "Thermostat housing (water outlet) with gasket",
+   "es": "Salida de agua con junta",
+   "id": "thermostat",
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "9"
+    },
+    {
+     "page": 257,
+     "fig": "10"
+    },
+    {
+     "page": 257,
+     "fig": "11"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "estimated",
+   "source": "Hidden in every photo; set between the cylinder head's front and the ends of its two hoses on the scan",
+   "explode": [
+    -0.12,
+    0.22,
+    0.16
+   ],
+   "step": 4
+  },
+  "thermostat": {
+   "name": "Thermostat",
+   "es": "Termostato",
+   "id": "thermostat",
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "12"
+    }
+   ],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Common 54 mm type, drawn smaller to stay inside the housing",
+   "explode": [
+    -0.12,
+    0.21,
+    0.13
+   ],
+   "step": 5
+  },
+  "overflow-tank": {
+   "name": "Coolant overflow tank with its bracket",
+   "es": "Depósito de reserva de radiador con soporte",
+   "id": "coolant-overflow-tank",
+   "catalogue": [
+    {
+     "page": 168,
+     "fig": "19"
+    },
+    {
+     "page": 168,
+     "fig": "20"
+    }
+   ],
+   "material": "yellowed plastic",
+   "exact": "scan",
+   "source": "122 x 119 mm, scan; its bottom and the bracket under it estimated. Its cap is missing on this car",
+   "explode": [
+    0.22,
+    0.22,
+    0.2
+   ],
+   "step": 3
+  },
+  "overflow-hose": {
+   "name": "Hose from radiator cap to overflow tank",
+   "es": "Manguera de radiador a depósito de reserva",
+   "id": "coolant-overflow-tank",
+   "catalogue": [],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan and photo 151125: it just hangs in the open tank",
+   "explode": [
+    0.14,
+    0.34,
+    0.28
+   ],
+   "step": 2
+  },
+  "heater-case": {
+   "name": "Heater case",
+   "es": "Carcasa de calefactor",
+   "id": "heater-box",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "2"
+    },
+    {
+     "page": 47,
+     "fig": "3"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Plan, top and front from the scan; hollow inside, as the drawing shows it",
+   "explode": [
+    -0.14,
+    0.42,
+    -0.06
+   ],
+   "step": 6
+  },
+  "heater-blower-plate": {
+   "name": "Blower mounting plate",
+   "es": "Placa de motor ventilador",
+   "id": "heater-fan",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "10"
+    },
+    {
+     "page": 47,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "204 mm across, scan",
+   "explode": [
+    -0.18,
+    0.42,
+    0.26
+   ],
+   "step": 2
+  },
+  "heater-blower-motor": {
+   "name": "Heater fan motor",
+   "es": "Motor de calefactor",
+   "id": "heater-fan",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "7"
+    },
+    {
+     "page": 47,
+     "fig": "9"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "drawing",
+   "source": "Form from the drawing, sized to the dome of its plate",
+   "explode": [
+    -0.18,
+    0.42,
+    0.17
+   ],
+   "step": 3
+  },
+  "heater-blower-wheel": {
+   "name": "Heater fan wheel",
+   "es": "Turbina de calefactor",
+   "id": "heater-fan",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "8"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "Form from the drawing, sized to the case",
+   "explode": [
+    -0.18,
+    0.42,
+    0.08
+   ],
+   "step": 4
+  },
+  "heater-core": {
+   "name": "Heater core with its cover plate",
+   "es": "Radiador de calefactor con placa",
+   "id": "heater-core",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "5a"
+    },
+    {
+     "page": 47,
+     "fig": "4"
+    },
+    {
+     "page": 47,
+     "fig": "5"
+    }
+   ],
+   "material": "painted brass",
+   "exact": "drawing",
+   "source": "It stands diagonally in the bulge of the case, which gives its height and thickness, 196 x 50 mm; its two pipes from the scan",
+   "explode": [
+    -0.1,
+    0.42,
+    0.38
+   ],
+   "step": 5
+  },
+  "heater-distribution-box": {
+   "name": "Air distribution box behind the dashboard",
+   "es": "Caja de distribución de aire",
+   "id": "heater-distribution-box",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "23"
+    },
+    {
+     "page": 47,
+     "fig": "26"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Hidden; form from the drawing",
+   "explode": [
+    -0.1,
+    0.05,
+    -0.36
+   ],
+   "step": 6
+  },
+  "heater-pipe-upper": {
+   "name": "Heater water pipe, upper (return)",
+   "es": "Tubo salida agua de calefactor",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "36"
+    }
+   ],
+   "material": "blackened steel",
+   "exact": "scan",
+   "source": "Scan, 1 mm",
+   "explode": [
+    -0.16,
+    0.4,
+    0.1
+   ],
+   "step": 3
+  },
+  "heater-pipe-lower": {
+   "name": "Heater water pipe, lower (feed)",
+   "es": "Tubo entrada agua de calefactor",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "37"
+    }
+   ],
+   "material": "blackened steel",
+   "exact": "scan",
+   "source": "Scan, 1 mm",
+   "explode": [
+    -0.22,
+    0.34,
+    0.1
+   ],
+   "step": 3
+  },
+  "heater-pipe-clips": {
+   "name": "Clips of the heater pipes",
+   "es": "Clips de tubos de calefactor",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "38"
+    },
+    {
+     "page": 47,
+     "fig": "39"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Seen in 161553 and 161555",
+   "explode": [
+    -0.28,
+    0.4,
+    0.1
+   ],
+   "step": 2
+  },
+  "heater-hose-return": {
+   "name": "Heater hose, core to upper pipe",
+   "es": "Manguera de calefactor, salida",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan, 1 mm. In two pieces with a steel tee between them, which is not in the catalogue",
+   "explode": [
+    -0.2,
+    0.52,
+    0.3
+   ],
+   "step": 2
+  },
+  "heater-hose-feed": {
+   "name": "Heater hose, lower pipe to core",
+   "es": "Manguera de calefactor, entrada",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan, 1 mm; steel tee as in the other hose",
+   "explode": [
+    -0.3,
+    0.3,
+    0.3
+   ],
+   "step": 2
+  },
+  "heater-hose-bypass": {
+   "name": "Bypass hose between the two heater hoses",
+   "es": "Manguera de derivación de calefactor",
+   "id": "heater-hoses",
+   "catalogue": [],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan, 1 mm; not in the catalogue. This car has no heater valve",
+   "explode": [
+    -0.36,
+    0.42,
+    0.34
+   ],
+   "step": 1
+  },
+  "heater-hose-feed-front": {
+   "name": "Heater hose, thermostat housing to lower pipe",
+   "es": "Manguera de termostato a tubo de calefactor",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan down to y 706",
+   "explode": [
+    -0.24,
+    0.36,
+    0.2
+   ],
+   "step": 2
+  },
+  "heater-hose-return-front": {
+   "name": "Heater hose, upper pipe to water pump",
+   "es": "Manguera de tubo de calefactor a bomba de agua",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "Hidden behind the compressor",
+   "explode": [
+    -0.3,
+    0.26,
+    0.2
+   ],
+   "step": 2
+  },
+  "choke-hose-feed": {
+   "name": "Water hose from heater pipe to automatic choke",
+   "es": "Manguera de agua a cebador",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "18"
+    },
+    {
+     "page": 168,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Scan as far as the air filter covers it, then three photos",
+   "explode": [
+    0.02,
+    0.46,
+    0.04
+   ],
+   "step": 3
+  },
+  "choke-hose-return": {
+   "name": "Second water hose of the automatic choke",
+   "es": "Segunda manguera de agua de cebador",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 168,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "First 6 cm in three photos; where it ends under the intake manifold is hidden, so that end is a guess",
+   "explode": [
+    0.12,
+    0.42,
+    0.04
+   ],
+   "step": 3
+  },
+  "heater-hose-clamps": {
+   "name": "Clamps of the heater hoses",
+   "es": "Abrazaderas de mangueras de calefactor",
+   "id": "heater-hoses",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "19"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Seen in 161551, 161553 and 161555",
+   "explode": [
+    -0.24,
+    0.56,
+    0.34
+   ],
+   "step": 1
+  },
+  "heater-control": {
+   "name": "Heater control with panel, levers and knobs",
+   "es": "Control de calefactor",
+   "id": "heater-controls",
+   "catalogue": [
+    {
+     "page": 45,
+     "fig": "1"
+    },
+    {
+     "page": 45,
+     "fig": "3"
+    },
+    {
+     "page": 45,
+     "fig": "4"
+    },
+    {
+     "page": 45,
+     "fig": "5"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Opening and two knobs triangulated within 1 mm: 166 x 44 mm; the third knob and what lies behind the panel from the drawing",
+   "explode": [
+    -0.02,
+    0.16,
+    -0.4
+   ],
+   "step": 2
+  },
+  "heater-blower-resistor": {
+   "name": "Resistor for the blower speeds",
+   "es": "Resistor de control de calefactor",
+   "id": "heater-resistor",
+   "catalogue": [
+    {
+     "page": 45,
+     "fig": "13"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "drawing",
+   "source": "On the control's lever plate, as drawn",
+   "explode": [
+    -0.02,
+    0.26,
+    -0.36
+   ],
+   "step": 4
+  },
+  "heater-control-cables": {
+   "name": "Cables of the heater control",
+   "es": "Cables de control de calefactor",
+   "id": "heater-controls",
+   "catalogue": [
+    {
+     "page": 45,
+     "fig": "6"
+    },
+    {
+     "page": 45,
+     "fig": "7"
+    },
+    {
+     "page": 45,
+     "fig": "8"
+    }
+   ],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "Hidden behind the dashboard",
+   "explode": [
+    -0.08,
+    0.12,
+    -0.3
+   ],
+   "step": 5
+  },
+  "wiper-motor": {
+   "name": "Wiper motor",
+   "es": "Motor de limpiaparabrisas",
+   "id": "wiper-motor",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "3"
+    },
+    {
+     "page": 50,
+     "fig": "4"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "drawing",
+   "source": "Hidden under its cover, which gives place and size; form from the drawing",
+   "explode": [
+    0.06,
+    0.44,
+    0.14
+   ],
+   "step": 4
+  },
+  "wiper-motor-cover": {
+   "name": "Cover of the wiper motor",
+   "es": "Protector de motor limpiaparabrisas",
+   "id": "wiper-motor",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "8"
+    },
+    {
+     "page": 50,
+     "fig": "9"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Barrel 114 mm across, from the scan",
+   "explode": [
+    0.1,
+    0.54,
+    0.24
+   ],
+   "step": 3
+  },
+  "wiper-motor-bracket": {
+   "name": "Bracket of the wiper motor",
+   "es": "Soporte de motor limpiaparabrisas",
+   "id": "wiper-motor",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "1"
+    },
+    {
+     "page": 50,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Hidden behind the motor; outline and dish from the drawing",
+   "explode": [
+    0.06,
+    0.4,
+    0.02
+   ],
+   "step": 6
+  },
+  "wiper-motor-crank": {
+   "name": "Crank of the wiper motor",
+   "es": "Leva de motor limpiaparabrisas",
+   "id": "wiper-motor",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "21"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "drawing",
+   "source": "Form from the drawing",
+   "explode": [
+    0.06,
+    0.4,
+    -0.06
+   ],
+   "step": 5
+  },
+  "wiper-link-motor": {
+   "name": "Wiper link, motor to driver's pivot",
+   "es": "Varillaje, eje a motor",
+   "id": "wiper-linkage",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "12"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Between the crank and the measured pivot",
+   "explode": [
+    0.12,
+    0.38,
+    -0.12
+   ],
+   "step": 5
+  },
+  "wiper-link-pivots": {
+   "name": "Wiper link between the two pivots",
+   "es": "Varillaje entre ejes",
+   "id": "wiper-linkage",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "11"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Between the measured pivots",
+   "explode": [
+    0.0,
+    0.34,
+    -0.18
+   ],
+   "step": 5
+  },
+  "wiper-pivot-left": {
+   "name": "Wiper pivot, driver's side",
+   "es": "Eje de mando izquierdo",
+   "id": "wiper-linkage",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "14"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Place triangulated by the body group",
+   "explode": [
+    0.1,
+    0.42,
+    -0.14
+   ],
+   "step": 4
+  },
+  "wiper-pivot-right": {
+   "name": "Wiper pivot, passenger's side",
+   "es": "Eje de mando derecho",
+   "id": "wiper-linkage",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "13"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Place triangulated by the body group",
+   "explode": [
+    -0.1,
+    0.42,
+    -0.14
+   ],
+   "step": 4
+  },
+  "washer-tank": {
+   "name": "Washer tank with its bracket",
+   "es": "Depósito de lavaparabrisas con soporte",
+   "id": "washer-tank",
+   "catalogue": [
+    {
+     "page": 53,
+     "fig": "1"
+    },
+    {
+     "page": 53,
+     "fig": "3"
+    }
+   ],
+   "material": "yellowed plastic",
+   "exact": "scan",
+   "source": "94 x 150 mm, scan; its bottom and the recess for the pump from two photos",
+   "explode": [
+    -0.26,
+    0.24,
+    0.04
+   ],
+   "step": 4
+  },
+  "washer-tank-cap": {
+   "name": "Cap of the washer tank",
+   "es": "Tapa de depósito de lavaparabrisas",
+   "id": "washer-tank",
+   "catalogue": [
+    {
+     "page": 53,
+     "fig": "2"
+    }
+   ],
+   "material": "yellowed plastic",
+   "exact": "scan",
+   "source": "40 mm across; marked 74EG 17632 BE as in the catalogue",
+   "explode": [
+    -0.28,
+    0.36,
+    0.04
+   ],
+   "step": 1
+  },
+  "washer-pump": {
+   "name": "Washer pump",
+   "es": "Bomba de lavaparabrisas",
+   "id": "washer-pump",
+   "catalogue": [
+    {
+     "page": 53,
+     "fig": "12"
+    },
+    {
+     "page": 53,
+     "fig": "6"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Barrel and plug seen in two photos, 2 mm; its lower end and its pipes estimated",
+   "explode": [
+    -0.18,
+    0.1,
+    0.02
+   ],
+   "step": 3
+  },
+  "washer-hose": {
+   "name": "Washer hose with tee",
+   "es": "Manguera de lavaparabrisas con conexión T",
+   "id": "washer-hose",
+   "catalogue": [
+    {
+     "page": 53,
+     "fig": "4"
+    },
+    {
+     "page": 53,
+     "fig": "9"
+    }
+   ],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "A coil of it lies on the inner wing in 161545; the way to the jets is hidden",
+   "explode": [
+    -0.06,
+    0.3,
+    -0.06
+   ],
+   "step": 3
+  },
+  "washer-jet-left": {
+   "name": "Washer jet, left",
+   "es": "Boquilla de lavaparabrisas izquierda",
+   "id": "washer-hose",
+   "catalogue": [
+    {
+     "page": 53,
+     "fig": "10"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "In no photo; place on the cowl from the drawing",
+   "explode": [
+    0.06,
+    0.46,
+    -0.06
+   ],
+   "step": 1
+  },
+  "washer-jet-right": {
+   "name": "Washer jet, right",
+   "es": "Boquilla de lavaparabrisas derecha",
+   "id": "washer-hose",
+   "catalogue": [
+    {
+     "page": 53,
+     "fig": "10"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "In no photo; place on the cowl from the drawing",
+   "explode": [
+    -0.06,
+    0.46,
+    -0.06
+   ],
+   "step": 1
+  }
+ }
+}

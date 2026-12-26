@@ -1,0 +1,270 @@
+{
+ "note": "Spots on the front end read by hand in the photos: pixels of the upright photo without its lens distortion, 3131 x 1464 (or 1464 x 3131). match.py compares them with the model.",
+ "spots": [
+  {
+   "spot": "tie-rod-end-cap",
+   "side": "left",
+   "pixels": {
+    "161910": [2564.6, 744.8],
+    "161914": [2465.4, 1034.1]
+   }
+  },
+  {
+   "spot": "tie-rod-end-cap",
+   "side": "right",
+   "pixels": {
+    "161857": [831.6, 567.4],
+    "161900": [480.1, 1069.2]
+   }
+  },
+  {
+   "spot": "tie-rod-lock-nut",
+   "side": "left",
+   "pixels": {
+    "161910": [2222.0, 660.4],
+    "161914": [2042.6, 933.5]
+   }
+  },
+  {
+   "spot": "tie-rod-lock-nut",
+   "side": "right",
+   "pixels": {
+    "161857": [1078.9, 482.6],
+    "161900": [799.0, 951.4]
+   }
+  },
+  {
+   "spot": "upper-ball-stud-end",
+   "side": "left",
+   "pixels": {
+    "161910": [2251.3, 481.9],
+    "161914": [2108.9, 749.6]
+   }
+  },
+  {
+   "spot": "upper-ball-stud-end",
+   "side": "right",
+   "pixels": {
+    "161857": [1024.7, 277.9],
+    "161900": [780.2, 760.9]
+   }
+  },
+  {
+   "spot": "lower-ball-nut",
+   "side": "left",
+   "pixels": {
+    "161910": [2321.4, 793.4],
+    "161914": [2197.4, 1110.3]
+   }
+  },
+  {
+   "spot": "lower-ball-nut",
+   "side": "right",
+   "pixels": {
+    "161857": [1006.8, 544.7],
+    "161900": [724.9, 1075.8]
+   }
+  },
+  {
+   "spot": "lower-ball-plate-bolt",
+   "side": "left",
+   "pixels": {
+    "161910": [2393.3, 948.2],
+    "161914": [2280.3, 1286.1]
+   }
+  },
+  {
+   "spot": "lower-ball-plate-bolt",
+   "side": "right",
+   "pixels": {
+    "161857": [970.0, 669.5],
+    "161900": [657.0, 1223.9]
+   }
+  },
+  {
+   "spot": "stabiliser-link-bolt",
+   "side": "left",
+   "pixels": {
+    "161910": [2274.5, 975.8],
+    "161914": [2133.8, 1320.3]
+   }
+  },
+  {
+   "spot": "stabiliser-link-bolt",
+   "side": "right",
+   "pixels": {
+    "161857": [1054.7, 697.9],
+    "161900": [759.2, 1244.3]
+   }
+  },
+  {
+   "spot": "stabiliser-link-top",
+   "side": "left",
+   "pixels": {
+    "161910": [2082.7, 345.4],
+    "161914": [1907.2, 586.6]
+   }
+  },
+  {
+   "spot": "upper-plate-bolt-front",
+   "side": "left",
+   "pixels": {
+    "161910": [2113.1, 221.1],
+    "161914": [1940.4, 459.5]
+   }
+  },
+  {
+   "spot": "upper-plate-bolt-rear",
+   "side": "left",
+   "pixels": {
+    "161910": [2056.2, 330.5],
+    "161914": [1885.1, 594.9]
+   }
+  },
+  {
+   "spot": "upper-plate-bolt-outer",
+   "side": "left",
+   "pixels": {
+    "161910": [2335.3, 254.2],
+    "161914": [2202.9, 500.9]
+   }
+  },
+  {
+   "spot": "shield-drain-hole",
+   "side": "left",
+   "pixels": {
+    "161910": [2514.9, 1010.1],
+    "161914": [2435.0, 1361.8]
+   }
+  },
+  {
+   "spot": "shield-drain-hole",
+   "side": "right",
+   "pixels": {
+    "161857": [874.7, 701.6],
+    "161900": [540.9, 1284.7]
+   }
+  },
+  {
+   "spot": "lower-arm-pivot-bolt",
+   "side": "right",
+   "pixels": {
+    "161857": [1811.6, 565.8],
+    "161900": [1724.4, 1039.6]
+   }
+  },
+  {
+   "spot": "strut-rod-front-end",
+   "side": "right",
+   "pixels": {
+    "161857": [2105.3, 223.7],
+    "161900": [2060.4, 381.3],
+    "161903": [529.4, 351.4]
+   }
+  },
+  {
+   "spot": "stabiliser-mounting-collar",
+   "side": "right",
+   "pixels": {
+    "161900": [1484.0, 313.0],
+    "161948": [1228.0, 1165.4]
+   }
+  },
+  {
+   "spot": "rack-clamp-bolt",
+   "side": "left",
+   "pixels": {
+    "161906": [1798.0, 839.6],
+    "161903": [2661.3, 663.8]
+   }
+  },
+  {
+   "spot": "rack-clamp-bolt-end",
+   "side": "left",
+   "pixels": {
+    "161906": [1804.0, 1034.0],
+    "161903": [2698.9, 818.2]
+   }
+  },
+  {
+   "spot": "engine-mount-stud-end",
+   "side": "right",
+   "pixels": {
+    "161903": [944.5, 390.5],
+    "161932": [485.0, 680.0]
+   }
+  },
+  {
+   "spot": "engine-mount-nut",
+   "side": "right",
+   "pixels": {
+    "161903": [985.0, 386.0],
+    "161932": [540.0, 665.0]
+   }
+  },
+  {
+   "spot": "mount-bracket-corner",
+   "side": "right",
+   "pixels": {
+    "161903": [1210.0, 492.2],
+    "161932": [835.0, 860.0]
+   }
+  },
+  {
+   "spot": "mount-bracket-rear-leg",
+   "side": "right",
+   "pixels": {
+    "161903": [1471.0, 476.0],
+    "161932": [1200.0, 868.0]
+   }
+  },
+  {
+   "spot": "mount-bracket-front-leg",
+   "side": "right",
+   "pixels": {
+    "161903": [1448.5, 150.2],
+    "161932": [1168.0, 443.0]
+   }
+  },
+  {
+   "spot": "pressure-pipe-bend",
+   "side": "left",
+   "pixels": {
+    "161906": [1566.4, 740.0],
+    "161910": [33.2, 381.3]
+   }
+  },
+  {
+   "spot": "pressure-pipe-slope",
+   "side": "left",
+   "pixels": {
+    "161906": [2008.0, 608.0],
+    "161910": [259.7, 237.6]
+   }
+  },
+  {
+   "spot": "pressure-pipe-sleeve",
+   "side": "left",
+   "pixels": {
+    "161906": [2178.4, 479.6],
+    "161910": [362.0, 93.9]
+   }
+  },
+  {
+   "spot": "return-pipe-bend",
+   "side": "left",
+   "pixels": {
+    "161906": [1702.0, 664.4],
+    "161903": [2588.3, 517.7]
+   }
+  },
+  {
+   "spot": "return-pipe-level",
+   "side": "left",
+   "pixels": {
+    "161906": [1816.0, 662.0],
+    "161903": [2776.2, 507.2]
+   }
+  }
+ ]
+}

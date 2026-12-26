@@ -1,0 +1,2152 @@
+{
+ "parts": {
+  "front-crossmember": {
+   "name": "Front crossmember",
+   "es": "Bastidor delantero (travesaño)",
+   "id": "front-crossmember",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "1"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Leg faces, lower lip, saddles and bolt holes measured in five photos from below; towers and mounting ears after the drawing",
+   "explode": [
+    0.0,
+    0.12,
+    -0.42
+   ],
+   "step": 20
+  },
+  "crossmember-tower-bush-left": {
+   "name": "Crossmember mounting bush, on the tower, left",
+   "es": "Aislador superior del bastidor, izquierdo",
+   "id": "crossmember-tower-bush",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "2"
+    },
+    {
+     "page": 165,
+     "fig": "4"
+    },
+    {
+     "page": 165,
+     "fig": "5"
+    },
+    {
+     "page": 165,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "drawing",
+   "source": "Placed after the drawing on p. 165, where it is called front upper; hidden in the photos",
+   "explode": [
+    0.06,
+    0.26,
+    -0.42
+   ],
+   "step": 19
+  },
+  "crossmember-tower-bush-right": {
+   "name": "Crossmember mounting bush, on the tower, right",
+   "es": "Aislador superior del bastidor, derecho",
+   "id": "crossmember-tower-bush",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "2"
+    },
+    {
+     "page": 165,
+     "fig": "4"
+    },
+    {
+     "page": 165,
+     "fig": "5"
+    },
+    {
+     "page": 165,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "drawing",
+   "source": "Placed after the drawing on p. 165, where it is called front upper; hidden in the photos",
+   "explode": [
+    -0.06,
+    0.26,
+    -0.42
+   ],
+   "step": 19
+  },
+  "crossmember-leg-bush-left": {
+   "name": "Crossmember mounting bush, on the front leg, left",
+   "es": "Aislador inferior del bastidor, izquierdo",
+   "id": "crossmember-leg-bush",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "3"
+    },
+    {
+     "page": 165,
+     "fig": "4"
+    },
+    {
+     "page": 165,
+     "fig": "5"
+    },
+    {
+     "page": 165,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "drawing",
+   "source": "Placed after the drawing on p. 165, where it is called rear lower although its leg points forwards",
+   "explode": [
+    0.2,
+    0.02,
+    -0.2
+   ],
+   "step": 19
+  },
+  "crossmember-leg-bush-right": {
+   "name": "Crossmember mounting bush, on the front leg, right",
+   "es": "Aislador inferior del bastidor, derecho",
+   "id": "crossmember-leg-bush",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "3"
+    },
+    {
+     "page": 165,
+     "fig": "4"
+    },
+    {
+     "page": 165,
+     "fig": "5"
+    },
+    {
+     "page": 165,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "drawing",
+   "source": "Placed after the drawing on p. 165, where it is called rear lower although its leg points forwards",
+   "explode": [
+    -0.2,
+    0.02,
+    -0.2
+   ],
+   "step": 19
+  },
+  "front-lower-arm-left": {
+   "name": "Lower arm, front, left",
+   "es": "Brazo inferior de suspensión delantera, izquierdo",
+   "id": "front-arms",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "8"
+    },
+    {
+     "page": 120,
+     "fig": "9"
+    },
+    {
+     "page": 120,
+     "fig": "10"
+    },
+    {
+     "page": 120,
+     "fig": "11"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Pivot bolt, skirt and bolts measured in four photos; collar and holes after the replacement arm FO026",
+   "explode": [
+    0.2,
+    -0.03,
+    -0.16
+   ],
+   "step": 17
+  },
+  "front-lower-arm-right": {
+   "name": "Lower arm, front, right",
+   "es": "Brazo inferior de suspensión delantera, derecho",
+   "id": "front-arms",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "8"
+    },
+    {
+     "page": 120,
+     "fig": "9"
+    },
+    {
+     "page": 120,
+     "fig": "10"
+    },
+    {
+     "page": 120,
+     "fig": "11"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Pivot bolt, skirt and bolts measured in four photos; collar and holes after the replacement arm FO026",
+   "explode": [
+    -0.2,
+    -0.03,
+    -0.16
+   ],
+   "step": 17
+  },
+  "front-upper-arm-left": {
+   "name": "Upper arm, front, left",
+   "es": "Brazo superior de suspensión delantera, izquierdo",
+   "id": "front-arms",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "1"
+    },
+    {
+     "page": 120,
+     "fig": "2"
+    },
+    {
+     "page": 120,
+     "fig": "4"
+    },
+    {
+     "page": 120,
+     "fig": "5"
+    },
+    {
+     "page": 120,
+     "fig": "6"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Outline and ball joint plate measured in photos; M14 x 227 pivot bolt from the catalogue, bushes 14 x 37 x 41 mm (RSF272)",
+   "explode": [
+    0.16,
+    0.3,
+    0.0
+   ],
+   "step": 16
+  },
+  "front-upper-arm-right": {
+   "name": "Upper arm, front, right",
+   "es": "Brazo superior de suspensión delantera, derecho",
+   "id": "front-arms",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "1"
+    },
+    {
+     "page": 120,
+     "fig": "2"
+    },
+    {
+     "page": 120,
+     "fig": "4"
+    },
+    {
+     "page": 120,
+     "fig": "5"
+    },
+    {
+     "page": 120,
+     "fig": "6"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Outline and ball joint plate measured in photos; M14 x 227 pivot bolt from the catalogue, bushes 14 x 37 x 41 mm (RSF272)",
+   "explode": [
+    -0.16,
+    0.3,
+    0.0
+   ],
+   "step": 16
+  },
+  "front-upper-ball-joint-left": {
+   "name": "Upper ball joint, front, left",
+   "es": "Rótula superior de suspensión delantera, izquierda",
+   "id": "front-ball-joints",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "1"
+    },
+    {
+     "page": 120,
+     "fig": "12"
+    },
+    {
+     "page": 120,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "Stud, nut and three plate bolts measured in two photos: a bolted replacement for the original riveted one",
+   "explode": [
+    0.26,
+    0.2,
+    0.0
+   ],
+   "step": 15
+  },
+  "front-upper-ball-joint-right": {
+   "name": "Upper ball joint, front, right",
+   "es": "Rótula superior de suspensión delantera, derecha",
+   "id": "front-ball-joints",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "1"
+    },
+    {
+     "page": 120,
+     "fig": "12"
+    },
+    {
+     "page": 120,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "Stud, nut and three plate bolts measured in two photos: a bolted replacement for the original riveted one",
+   "explode": [
+    -0.26,
+    0.2,
+    0.0
+   ],
+   "step": 15
+  },
+  "front-lower-ball-joint-left": {
+   "name": "Lower ball joint, front, left",
+   "es": "Rótula inferior de suspensión delantera, izquierda",
+   "id": "front-ball-joints",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "8"
+    },
+    {
+     "page": 120,
+     "fig": "12"
+    },
+    {
+     "page": 120,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "Stud, nut and front bolt measured in photos; plate after the replacement TRC11704",
+   "explode": [
+    0.3,
+    -0.05,
+    -0.02
+   ],
+   "step": 15
+  },
+  "front-lower-ball-joint-right": {
+   "name": "Lower ball joint, front, right",
+   "es": "Rótula inferior de suspensión delantera, derecha",
+   "id": "front-ball-joints",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "8"
+    },
+    {
+     "page": 120,
+     "fig": "12"
+    },
+    {
+     "page": 120,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "Stud, nut and front bolt measured in photos; plate after the replacement TRC11704",
+   "explode": [
+    -0.3,
+    -0.05,
+    -0.02
+   ],
+   "step": 15
+  },
+  "front-strut-rod-left": {
+   "name": "Strut rod, front, left",
+   "es": "Tensor de suspensión delantera, izquierdo",
+   "id": "strut-rods",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "16"
+    },
+    {
+     "page": 120,
+     "fig": "17"
+    },
+    {
+     "page": 120,
+     "fig": "18"
+    },
+    {
+     "page": 120,
+     "fig": "19"
+    },
+    {
+     "page": 120,
+     "fig": "20"
+    },
+    {
+     "page": 120,
+     "fig": "21"
+    },
+    {
+     "page": 120,
+     "fig": "22"
+    },
+    {
+     "page": 120,
+     "fig": "23"
+    },
+    {
+     "page": 120,
+     "fig": "24"
+    },
+    {
+     "page": 120,
+     "fig": "25"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "scan",
+   "source": "Traced in four photos; M18 x 1.5 front thread and M12 x 38 bolts from the catalogue",
+   "explode": [
+    0.1,
+    -0.02,
+    0.3
+   ],
+   "step": 13
+  },
+  "front-strut-rod-right": {
+   "name": "Strut rod, front, right",
+   "es": "Tensor de suspensión delantera, derecho",
+   "id": "strut-rods",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "16"
+    },
+    {
+     "page": 120,
+     "fig": "17"
+    },
+    {
+     "page": 120,
+     "fig": "18"
+    },
+    {
+     "page": 120,
+     "fig": "19"
+    },
+    {
+     "page": 120,
+     "fig": "20"
+    },
+    {
+     "page": 120,
+     "fig": "21"
+    },
+    {
+     "page": 120,
+     "fig": "22"
+    },
+    {
+     "page": 120,
+     "fig": "23"
+    },
+    {
+     "page": 120,
+     "fig": "24"
+    },
+    {
+     "page": 120,
+     "fig": "25"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "scan",
+   "source": "Traced in four photos; M18 x 1.5 front thread and M12 x 38 bolts from the catalogue",
+   "explode": [
+    -0.1,
+    -0.02,
+    0.3
+   ],
+   "step": 13
+  },
+  "front-spring-left": {
+   "name": "Coil spring, front, left",
+   "es": "Espiral de suspensión delantera, izquierdo",
+   "id": "front-springs",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "1"
+    }
+   ],
+   "material": "spring steel, painted",
+   "exact": "scan",
+   "source": "Seats measured in photos of both sides; 14.3 mm wire, 130 mm across, 335 mm long when free (replacement 1-072015)",
+   "explode": [
+    0.18,
+    0.06,
+    -0.3
+   ],
+   "step": 14
+  },
+  "front-spring-right": {
+   "name": "Coil spring, front, right",
+   "es": "Espiral de suspensión delantera, derecho",
+   "id": "front-springs",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "1"
+    }
+   ],
+   "material": "spring steel, painted",
+   "exact": "scan",
+   "source": "Seats measured in photos of both sides; 14.3 mm wire, 130 mm across, 335 mm long when free (replacement 1-072015)",
+   "explode": [
+    -0.18,
+    0.06,
+    -0.3
+   ],
+   "step": 14
+  },
+  "front-shock-absorber-left": {
+   "name": "Shock absorber, front, left",
+   "es": "Amortiguador delantero, izquierdo",
+   "id": "front-shock-absorbers",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "5"
+    },
+    {
+     "page": 123,
+     "fig": "6"
+    },
+    {
+     "page": 123,
+     "fig": "7"
+    },
+    {
+     "page": 123,
+     "fig": "8"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Foot measured from below; widths and 230 to 350 mm range of the replacement 99-316 062; upper bolt hidden",
+   "explode": [
+    0.18,
+    -0.06,
+    -0.46
+   ],
+   "step": 12
+  },
+  "front-shock-absorber-right": {
+   "name": "Shock absorber, front, right",
+   "es": "Amortiguador delantero, derecho",
+   "id": "front-shock-absorbers",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "5"
+    },
+    {
+     "page": 123,
+     "fig": "6"
+    },
+    {
+     "page": 123,
+     "fig": "7"
+    },
+    {
+     "page": 123,
+     "fig": "8"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Foot measured from below; widths and 230 to 350 mm range of the replacement 99-316 062; upper bolt hidden",
+   "explode": [
+    -0.18,
+    -0.06,
+    -0.46
+   ],
+   "step": 12
+  },
+  "front-bump-stop-left": {
+   "name": "Bump stop, front, left",
+   "es": "Tope de suspensión delantera, izquierdo",
+   "id": "front-bump-stop",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "2"
+    },
+    {
+     "page": 123,
+     "fig": "3"
+    },
+    {
+     "page": 123,
+     "fig": "4"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Read in one photo, to about 10 mm; shape after the drawing",
+   "explode": [
+    0.12,
+    0.2,
+    -0.2
+   ],
+   "step": 18
+  },
+  "front-bump-stop-right": {
+   "name": "Bump stop, front, right",
+   "es": "Tope de suspensión delantera, derecho",
+   "id": "front-bump-stop",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "2"
+    },
+    {
+     "page": 123,
+     "fig": "3"
+    },
+    {
+     "page": 123,
+     "fig": "4"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Read in one photo, to about 10 mm; shape after the drawing",
+   "explode": [
+    -0.12,
+    0.2,
+    -0.2
+   ],
+   "step": 18
+  },
+  "front-stabiliser": {
+   "name": "Stabiliser bar, front",
+   "es": "Barra estabilizadora delantera",
+   "id": "front-stabiliser",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "9"
+    }
+   ],
+   "material": "spring steel, painted",
+   "exact": "scan",
+   "source": "Traced in four photos; 18 mm bar of the 2.3 SP from the catalogue",
+   "explode": [
+    0.0,
+    0.05,
+    0.42
+   ],
+   "step": 11
+  },
+  "front-stabiliser-mounting-left": {
+   "name": "Stabiliser bar mounting, left",
+   "es": "Soporte y buje de barra estabilizadora, izquierdo",
+   "id": "front-stabiliser",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "15"
+    },
+    {
+     "page": 123,
+     "fig": "16"
+    },
+    {
+     "page": 123,
+     "fig": "17"
+    },
+    {
+     "page": 123,
+     "fig": "18"
+    },
+    {
+     "page": 123,
+     "fig": "19"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "scan",
+   "source": "Place measured in two photos; bracket after the drawing",
+   "explode": [
+    0.0,
+    0.14,
+    0.46
+   ],
+   "step": 10
+  },
+  "front-stabiliser-mounting-right": {
+   "name": "Stabiliser bar mounting, right",
+   "es": "Soporte y buje de barra estabilizadora, derecho",
+   "id": "front-stabiliser",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "15"
+    },
+    {
+     "page": 123,
+     "fig": "16"
+    },
+    {
+     "page": 123,
+     "fig": "17"
+    },
+    {
+     "page": 123,
+     "fig": "18"
+    },
+    {
+     "page": 123,
+     "fig": "19"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "scan",
+   "source": "Place measured in two photos; bracket after the drawing",
+   "explode": [
+    -0.0,
+    0.14,
+    0.46
+   ],
+   "step": 10
+  },
+  "front-stabiliser-link-left": {
+   "name": "Stabiliser bar link, left",
+   "es": "Bieleta de barra estabilizadora, izquierda",
+   "id": "front-stabiliser",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "10"
+    },
+    {
+     "page": 123,
+     "fig": "11"
+    },
+    {
+     "page": 123,
+     "fig": "12"
+    },
+    {
+     "page": 123,
+     "fig": "13"
+    },
+    {
+     "page": 123,
+     "fig": "14"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "scan",
+   "source": "Both ends measured, 187 mm apart; M8 x 186 bolt in the catalogue",
+   "explode": [
+    0.16,
+    0.02,
+    0.34
+   ],
+   "step": 9
+  },
+  "front-stabiliser-link-right": {
+   "name": "Stabiliser bar link, right",
+   "es": "Bieleta de barra estabilizadora, derecha",
+   "id": "front-stabiliser",
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "10"
+    },
+    {
+     "page": 123,
+     "fig": "11"
+    },
+    {
+     "page": 123,
+     "fig": "12"
+    },
+    {
+     "page": 123,
+     "fig": "13"
+    },
+    {
+     "page": 123,
+     "fig": "14"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "scan",
+   "source": "Both ends measured, 187 mm apart; M8 x 186 bolt in the catalogue",
+   "explode": [
+    -0.16,
+    0.02,
+    0.34
+   ],
+   "step": 9
+  },
+  "front-knuckle-left": {
+   "name": "Steering knuckle, front, left",
+   "es": "Punta de eje delantera, izquierda",
+   "id": "front-knuckle",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "13"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "scan",
+   "source": "Eyes and steering arm measured in photos, stub axle after the bearings; the rest after the drawing",
+   "explode": [
+    0.4,
+    0.0,
+    0.0
+   ],
+   "step": 14
+  },
+  "front-knuckle-right": {
+   "name": "Steering knuckle, front, right",
+   "es": "Punta de eje delantera, derecha",
+   "id": "front-knuckle",
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "13"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "scan",
+   "source": "Eyes and steering arm measured in photos, stub axle after the bearings; the rest after the drawing",
+   "explode": [
+    -0.4,
+    0.0,
+    0.0
+   ],
+   "step": 14
+  },
+  "engine-mount-left": {
+   "name": "Engine mount, left",
+   "es": "Soporte elástico de motor, izquierdo",
+   "id": "engine-mounts",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "9"
+    },
+    {
+     "page": 165,
+     "fig": "10"
+    },
+    {
+     "page": 165,
+     "fig": "11"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "scan",
+   "source": "Right one measured in two photos, left one taken as its mirror image; 70 mm across (replacement 70105)",
+   "explode": [
+    0.1,
+    -0.2,
+    0.04
+   ],
+   "step": 9
+  },
+  "engine-mount-right": {
+   "name": "Engine mount, right",
+   "es": "Soporte elástico de motor, derecho",
+   "id": "engine-mounts",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "9"
+    },
+    {
+     "page": 165,
+     "fig": "10"
+    },
+    {
+     "page": 165,
+     "fig": "11"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "scan",
+   "source": "Right one measured in two photos, left one taken as its mirror image; 70 mm across (replacement 70105)",
+   "explode": [
+    -0.1,
+    -0.2,
+    0.04
+   ],
+   "step": 9
+  },
+  "engine-mount-bracket-left": {
+   "name": "Engine mount bracket, left",
+   "es": "Ménsula de soporte de motor, izquierda",
+   "id": "engine-mount-bracket",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "8"
+    },
+    {
+     "page": 165,
+     "fig": "12"
+    },
+    {
+     "page": 165,
+     "fig": "13"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "estimated",
+   "source": "In no photo: shape after the drawing, fitted between the mount and the engine block",
+   "explode": [
+    0.12,
+    -0.02,
+    0.02
+   ],
+   "step": 8
+  },
+  "engine-mount-bracket-right": {
+   "name": "Engine mount bracket, right",
+   "es": "Ménsula de soporte de motor, derecha",
+   "id": "engine-mount-bracket",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "7"
+    },
+    {
+     "page": 165,
+     "fig": "12"
+    },
+    {
+     "page": 165,
+     "fig": "13"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Plate and legs measured in two photos, then made 20 mm longer to meet the engine model's block; its third bolt is left out",
+   "explode": [
+    -0.12,
+    -0.02,
+    0.02
+   ],
+   "step": 8
+  },
+  "front-hub-left": {
+   "name": "Wheel hub, front, left",
+   "es": "Maza de rueda delantera, izquierda",
+   "id": "front-hub",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "estimated",
+   "source": "Bolt circles from the catalogue and Brembo, seats after the bearings; shape after the replacement Z1187",
+   "explode": [
+    0.8,
+    0.0,
+    0.0
+   ],
+   "step": 6
+  },
+  "front-hub-right": {
+   "name": "Wheel hub, front, right",
+   "es": "Maza de rueda delantera, derecha",
+   "id": "front-hub",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "estimated",
+   "source": "Bolt circles from the catalogue and Brembo, seats after the bearings; shape after the replacement Z1187",
+   "explode": [
+    -0.8,
+    0.0,
+    0.0
+   ],
+   "step": 6
+  },
+  "front-inner-bearing-left": {
+   "name": "Inner wheel bearing and seal, front, left",
+   "es": "Rulemán interior y retén de rueda delantera, izquierdo",
+   "id": "front-wheel-bearings",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "2"
+    },
+    {
+     "page": 158,
+     "fig": "4"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "estimated",
+   "source": "L44649/10, 26.99 x 50.29 x 14.22 mm, and seal 40 x 55 x 8 mm, as sold for the Taunus",
+   "explode": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "step": 8
+  },
+  "front-inner-bearing-right": {
+   "name": "Inner wheel bearing and seal, front, right",
+   "es": "Rulemán interior y retén de rueda delantera, derecho",
+   "id": "front-wheel-bearings",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "2"
+    },
+    {
+     "page": 158,
+     "fig": "4"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "estimated",
+   "source": "L44649/10, 26.99 x 50.29 x 14.22 mm, and seal 40 x 55 x 8 mm, as sold for the Taunus",
+   "explode": [
+    -0.6,
+    0.0,
+    0.0
+   ],
+   "step": 8
+  },
+  "front-outer-bearing-left": {
+   "name": "Outer wheel bearing, front, left",
+   "es": "Rulemán exterior de rueda delantera, izquierdo",
+   "id": "front-wheel-bearings",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "3"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "estimated",
+   "source": "LM11749/10, 17.46 x 39.88 x 13.84 mm, as sold for the Taunus",
+   "explode": [
+    0.92,
+    0.0,
+    0.0
+   ],
+   "step": 5
+  },
+  "front-outer-bearing-right": {
+   "name": "Outer wheel bearing, front, right",
+   "es": "Rulemán exterior de rueda delantera, derecho",
+   "id": "front-wheel-bearings",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "3"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "estimated",
+   "source": "LM11749/10, 17.46 x 39.88 x 13.84 mm, as sold for the Taunus",
+   "explode": [
+    -0.92,
+    0.0,
+    0.0
+   ],
+   "step": 5
+  },
+  "front-hub-nut-left": {
+   "name": "Hub nut, washer, lock and grease cap, front, left",
+   "es": "Tuerca de maza y tapa de grasa, izquierda",
+   "id": "front-wheel-bearings",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "5"
+    },
+    {
+     "page": 158,
+     "fig": "6"
+    },
+    {
+     "page": 158,
+     "fig": "7"
+    },
+    {
+     "page": 158,
+     "fig": "8"
+    },
+    {
+     "page": 158,
+     "fig": "9"
+    }
+   ],
+   "material": "steel",
+   "exact": "catalogue",
+   "source": "5/8 in x 18 thread from the catalogue, the rest after the drawing",
+   "explode": [
+    1.02,
+    0.0,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-hub-nut-right": {
+   "name": "Hub nut, washer, lock and grease cap, front, right",
+   "es": "Tuerca de maza y tapa de grasa, derecha",
+   "id": "front-wheel-bearings",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "5"
+    },
+    {
+     "page": 158,
+     "fig": "6"
+    },
+    {
+     "page": 158,
+     "fig": "7"
+    },
+    {
+     "page": 158,
+     "fig": "8"
+    },
+    {
+     "page": 158,
+     "fig": "9"
+    }
+   ],
+   "material": "steel",
+   "exact": "catalogue",
+   "source": "5/8 in x 18 thread from the catalogue, the rest after the drawing",
+   "explode": [
+    -1.02,
+    0.0,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-wheel-studs-left": {
+   "name": "Wheel studs, front, left",
+   "es": "Bulones de rueda delantera, lado izquierdo",
+   "id": "front-wheel-studs",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "13"
+    }
+   ],
+   "material": "steel",
+   "exact": "catalogue",
+   "source": "Four on a 108 mm circle; length estimated",
+   "explode": [
+    0.7,
+    0.0,
+    0.0
+   ],
+   "step": 7
+  },
+  "front-wheel-studs-right": {
+   "name": "Wheel studs, front, right",
+   "es": "Bulones de rueda delantera, lado derecho",
+   "id": "front-wheel-studs",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "13"
+    }
+   ],
+   "material": "steel",
+   "exact": "catalogue",
+   "source": "Four on a 108 mm circle; length estimated",
+   "explode": [
+    -0.7,
+    0.0,
+    0.0
+   ],
+   "step": 7
+  },
+  "front-brake-disc-left": {
+   "name": "Brake disc, front, left",
+   "es": "Disco de freno delantero, izquierdo",
+   "id": "brake-discs",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "1"
+    },
+    {
+     "page": 158,
+     "fig": "14"
+    },
+    {
+     "page": 158,
+     "fig": "15"
+    }
+   ],
+   "material": "machined cast iron",
+   "exact": "manual",
+   "source": "247.7 and 139.8 mm across its working face, manual p. 335; 12.7 mm thick when new and 27 mm high, Brembo",
+   "explode": [
+    0.52,
+    0.0,
+    0.0
+   ],
+   "step": 8
+  },
+  "front-brake-disc-right": {
+   "name": "Brake disc, front, right",
+   "es": "Disco de freno delantero, derecho",
+   "id": "brake-discs",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "1"
+    },
+    {
+     "page": 158,
+     "fig": "14"
+    },
+    {
+     "page": 158,
+     "fig": "15"
+    }
+   ],
+   "material": "machined cast iron",
+   "exact": "manual",
+   "source": "247.7 and 139.8 mm across its working face, manual p. 335; 12.7 mm thick when new and 27 mm high, Brembo",
+   "explode": [
+    -0.52,
+    0.0,
+    0.0
+   ],
+   "step": 8
+  },
+  "front-brake-caliper-left": {
+   "name": "Brake caliper, front, left",
+   "es": "Cáliper de freno delantero, izquierdo",
+   "id": "brake-calipers",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "1"
+    },
+    {
+     "page": 156,
+     "fig": "3"
+    },
+    {
+     "page": 156,
+     "fig": "4"
+    },
+    {
+     "page": 156,
+     "fig": "5"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "Bore 53.97 mm, manual p. 335; upper bolt, ear and inner cylinder measured in photos, the body after the drawing, to fit round the pads and inside the wheel",
+   "explode": [
+    0.4,
+    0.02,
+    -0.42
+   ],
+   "step": 2
+  },
+  "front-brake-caliper-right": {
+   "name": "Brake caliper, front, right",
+   "es": "Cáliper de freno delantero, derecho",
+   "id": "brake-calipers",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "1"
+    },
+    {
+     "page": 156,
+     "fig": "3"
+    },
+    {
+     "page": 156,
+     "fig": "4"
+    },
+    {
+     "page": 156,
+     "fig": "5"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "Bore 53.97 mm, manual p. 335; upper bolt, ear and inner cylinder measured in photos, the body after the drawing, to fit round the pads and inside the wheel",
+   "explode": [
+    -0.4,
+    0.02,
+    -0.42
+   ],
+   "step": 2
+  },
+  "front-caliper-pistons-left": {
+   "name": "Caliper pistons, front, left",
+   "es": "Pistones de cáliper delantero, lado izquierdo",
+   "id": "brake-calipers",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "7"
+    },
+    {
+     "page": 156,
+     "fig": "8"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "manual",
+   "source": "53.97 mm bore, manual p. 335; 28.9 mm long (replacement 87841)",
+   "explode": [
+    0.4,
+    0.02,
+    -0.62
+   ],
+   "step": 3
+  },
+  "front-caliper-pistons-right": {
+   "name": "Caliper pistons, front, right",
+   "es": "Pistones de cáliper delantero, lado derecho",
+   "id": "brake-calipers",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "7"
+    },
+    {
+     "page": 156,
+     "fig": "8"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "manual",
+   "source": "53.97 mm bore, manual p. 335; 28.9 mm long (replacement 87841)",
+   "explode": [
+    -0.4,
+    0.02,
+    -0.62
+   ],
+   "step": 3
+  },
+  "front-brake-pads-left": {
+   "name": "Brake pads, front, left",
+   "es": "Pastillas de freno delanteras, lado izquierdo",
+   "id": "brake-pads",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "9"
+    }
+   ],
+   "material": "friction material on steel",
+   "exact": "estimated",
+   "source": "The large pad, 98.2 x 67.8 x 15.4 mm (Mazfren MAZ3019); that this car has it is likely, not checked",
+   "explode": [
+    0.4,
+    0.02,
+    -0.8
+   ],
+   "step": 1
+  },
+  "front-brake-pads-right": {
+   "name": "Brake pads, front, right",
+   "es": "Pastillas de freno delanteras, lado derecho",
+   "id": "brake-pads",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "9"
+    }
+   ],
+   "material": "friction material on steel",
+   "exact": "estimated",
+   "source": "The large pad, 98.2 x 67.8 x 15.4 mm (Mazfren MAZ3019); that this car has it is likely, not checked",
+   "explode": [
+    -0.4,
+    0.02,
+    -0.8
+   ],
+   "step": 1
+  },
+  "front-splash-shield-left": {
+   "name": "Brake splash shield, front, left",
+   "es": "Guardapolvo de disco delantero, izquierdo",
+   "id": "front-splash-shield",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "10"
+    },
+    {
+     "page": 158,
+     "fig": "11"
+    },
+    {
+     "page": 158,
+     "fig": "12"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Place, drain hole, front notch and opening beside the steering arm measured in photos, the rest after the drawing; the bent-up tip above the notch is left out",
+   "explode": [
+    0.46,
+    0.0,
+    0.0
+   ],
+   "step": 9
+  },
+  "front-splash-shield-right": {
+   "name": "Brake splash shield, front, right",
+   "es": "Guardapolvo de disco delantero, derecho",
+   "id": "front-splash-shield",
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "10"
+    },
+    {
+     "page": 158,
+     "fig": "11"
+    },
+    {
+     "page": 158,
+     "fig": "12"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Place, drain hole, front notch and opening beside the steering arm measured in photos, the rest after the drawing; the bent-up tip above the notch is left out",
+   "explode": [
+    -0.46,
+    0.0,
+    0.0
+   ],
+   "step": 9
+  },
+  "front-brake-hose-left": {
+   "name": "Brake hose, front, left",
+   "es": "Flexible de freno delantero, izquierdo",
+   "id": "brake-hoses",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "14"
+    }
+   ],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "420 mm long (replacement F-78187), its end at the caliper seen in photos; its other end and its curve are a guess",
+   "explode": [
+    0.22,
+    0.16,
+    -0.42
+   ],
+   "step": 2
+  },
+  "front-brake-hose-right": {
+   "name": "Brake hose, front, right",
+   "es": "Flexible de freno delantero, derecho",
+   "id": "brake-hoses",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "14"
+    }
+   ],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "420 mm long (replacement F-78187), its end at the caliper seen in photos; its other end and its curve are a guess",
+   "explode": [
+    -0.22,
+    0.16,
+    -0.42
+   ],
+   "step": 2
+  },
+  "front-brake-hose-bracket-left": {
+   "name": "Brake hose bracket on the caliper, front, left",
+   "es": "Soporte de flexible en cáliper delantero, izquierdo",
+   "id": "front-brake-hose-bracket",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "2"
+    },
+    {
+     "page": 152,
+     "fig": "16"
+    },
+    {
+     "page": 152,
+     "fig": "17"
+    },
+    {
+     "page": 152,
+     "fig": "21"
+    },
+    {
+     "page": 152,
+     "fig": "22"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Its bolts and its ear measured in four photos, the shape between them after the drawing",
+   "explode": [
+    0.28,
+    0.02,
+    -0.42
+   ],
+   "step": 2
+  },
+  "front-brake-hose-bracket-right": {
+   "name": "Brake hose bracket on the caliper, front, right",
+   "es": "Soporte de flexible en cáliper delantero, derecho",
+   "id": "front-brake-hose-bracket",
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "2"
+    },
+    {
+     "page": 152,
+     "fig": "16"
+    },
+    {
+     "page": 152,
+     "fig": "17"
+    },
+    {
+     "page": 152,
+     "fig": "21"
+    },
+    {
+     "page": 152,
+     "fig": "22"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "scan",
+   "source": "Its bolts and its ear measured in four photos, the shape between them after the drawing",
+   "explode": [
+    -0.28,
+    0.02,
+    -0.42
+   ],
+   "step": 2
+  },
+  "front-caliper-pipe-left": {
+   "name": "Brake pipe on the caliper, front, left",
+   "es": "Caño de freno de cáliper delantero, izquierdo",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "18"
+    },
+    {
+     "page": 152,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Its union on the caliper and its first bend seen in a photo; the rest a guess after the drawing",
+   "explode": [
+    0.34,
+    0.12,
+    -0.42
+   ],
+   "step": 2
+  },
+  "front-caliper-pipe-right": {
+   "name": "Brake pipe on the caliper, front, right",
+   "es": "Caño de freno de cáliper delantero, derecho",
+   "id": "brake-pipes",
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "18"
+    },
+    {
+     "page": 152,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Its union on the caliper and its first bend seen in a photo; the rest a guess after the drawing",
+   "explode": [
+    -0.34,
+    0.12,
+    -0.42
+   ],
+   "step": 2
+  },
+  "steering-wheel": {
+   "name": "Steering wheel",
+   "es": "Volante de dirección",
+   "id": "steering-wheel",
+   "catalogue": [
+    {
+     "page": 175,
+     "fig": "4"
+    },
+    {
+     "page": 175,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Fitted in three photos: 374 mm across, column leaning 24 degrees",
+   "explode": [
+    0.0,
+    0.22,
+    -0.42
+   ],
+   "step": 1
+  },
+  "steering-column-tube": {
+   "name": "Steering column tube",
+   "es": "Tubo de columna de dirección",
+   "id": "steering-column-tube",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "1"
+    },
+    {
+     "page": 177,
+     "fig": "3"
+    },
+    {
+     "page": 177,
+     "fig": "13"
+    },
+    {
+     "page": 177,
+     "fig": "14"
+    },
+    {
+     "page": 177,
+     "fig": "5"
+    }
+   ],
+   "material": "pressed steel, painted",
+   "exact": "drawing",
+   "source": "Line of the column from the steering wheel; lengths after the drawing",
+   "explode": [
+    0.0,
+    0.3,
+    -0.18
+   ],
+   "step": 3
+  },
+  "steering-column-shaft": {
+   "name": "Steering column shaft",
+   "es": "Eje de columna de dirección",
+   "id": "steering-column-shaft",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "20"
+    },
+    {
+     "page": 177,
+     "fig": "21"
+    },
+    {
+     "page": 177,
+     "fig": "22"
+    },
+    {
+     "page": 175,
+     "fig": "5"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "Line of the column from the steering wheel; lengths after the drawing",
+   "explode": [
+    0.0,
+    0.46,
+    -0.18
+   ],
+   "step": 4
+  },
+  "steering-intermediate-shaft": {
+   "name": "Intermediate steering shaft with joints",
+   "es": "Eje intermedio con cardán y acople de goma",
+   "id": "steering-joint",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "31"
+    },
+    {
+     "page": 177,
+     "fig": "32"
+    },
+    {
+     "page": 177,
+     "fig": "33"
+    },
+    {
+     "page": 177,
+     "fig": "34"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Runs from the column's line to the pinion; both ends hidden in the photos, shape after the drawing",
+   "explode": [
+    0.1,
+    0.3,
+    0.0
+   ],
+   "step": 5
+  },
+  "steering-rack-housing": {
+   "name": "Power steering rack housing",
+   "es": "Caja de dirección de potencia",
+   "id": "steering-rack",
+   "catalogue": [
+    {
+     "page": 186,
+     "fig": "1"
+    },
+    {
+     "page": 186,
+     "fig": "2"
+    },
+    {
+     "page": 186,
+     "fig": "3"
+    },
+    {
+     "page": 186,
+     "fig": "41"
+    },
+    {
+     "page": 180,
+     "fig": "1"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "scan",
+   "source": "Cylinder measured in photos: 48 mm across, y 251, z 1377; pinion and valve after the drawing",
+   "explode": [
+    0.0,
+    0.24,
+    0.3
+   ],
+   "step": 9
+  },
+  "steering-rack-clamps": {
+   "name": "Steering rack clamps",
+   "es": "Grampas de fijación de caja de dirección",
+   "id": "steering-rack",
+   "catalogue": [
+    {
+     "page": 180,
+     "fig": "2"
+    },
+    {
+     "page": 180,
+     "fig": "3"
+    },
+    {
+     "page": 180,
+     "fig": "4"
+    },
+    {
+     "page": 180,
+     "fig": "5"
+    },
+    {
+     "page": 180,
+     "fig": "6"
+    },
+    {
+     "page": 180,
+     "fig": "7"
+    }
+   ],
+   "material": "rubber and steel",
+   "exact": "scan",
+   "source": "Bolts of the driver's one measured; M10 x 25 bolts from the catalogue",
+   "explode": [
+    0.0,
+    0.4,
+    0.3
+   ],
+   "step": 8
+  },
+  "steering-rack": {
+   "name": "Steering rack",
+   "es": "Cremallera de dirección",
+   "id": "steering-rack",
+   "catalogue": [
+    {
+     "page": 186,
+     "fig": "24"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "drawing",
+   "source": "Inside the housing; length from the tie rods, 25 teeth from the manual p. 306",
+   "explode": [
+    0.0,
+    0.32,
+    0.56
+   ],
+   "step": 10
+  },
+  "steering-gaiter-left": {
+   "name": "Steering gaiter, left",
+   "es": "Fuelle de caja de dirección, izquierdo",
+   "id": "rack-gaiters",
+   "catalogue": [
+    {
+     "page": 182,
+     "fig": "25"
+    },
+    {
+     "page": 182,
+     "fig": "26"
+    },
+    {
+     "page": 182,
+     "fig": "28"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "65 mm over its folds and both ends measured in photos",
+   "explode": [
+    0.14,
+    0.1,
+    0.44
+   ],
+   "step": 8
+  },
+  "steering-gaiter-right": {
+   "name": "Steering gaiter, right",
+   "es": "Fuelle de caja de dirección, derecho",
+   "id": "rack-gaiters",
+   "catalogue": [
+    {
+     "page": 182,
+     "fig": "25"
+    },
+    {
+     "page": 182,
+     "fig": "26"
+    },
+    {
+     "page": 182,
+     "fig": "28"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "65 mm over its folds and both ends measured in photos",
+   "explode": [
+    -0.14,
+    0.1,
+    0.44
+   ],
+   "step": 8
+  },
+  "steering-tie-rod-left": {
+   "name": "Tie rod, left",
+   "es": "Barra de acoplamiento de dirección, izquierda",
+   "id": "tie-rods",
+   "catalogue": [
+    {
+     "page": 182,
+     "fig": "18"
+    },
+    {
+     "page": 180,
+     "fig": "8"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "Line measured in four photos; M14 x 2 thread from the catalogue, 230 mm from the ball to its tip (replacement 680142)",
+   "explode": [
+    0.26,
+    0.04,
+    0.44
+   ],
+   "step": 7
+  },
+  "steering-tie-rod-right": {
+   "name": "Tie rod, right",
+   "es": "Barra de acoplamiento de dirección, derecha",
+   "id": "tie-rods",
+   "catalogue": [
+    {
+     "page": 182,
+     "fig": "18"
+    },
+    {
+     "page": 180,
+     "fig": "8"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "Line measured in four photos; M14 x 2 thread from the catalogue, 230 mm from the ball to its tip (replacement 680142)",
+   "explode": [
+    -0.26,
+    0.04,
+    0.44
+   ],
+   "step": 7
+  },
+  "steering-tie-rod-end-left": {
+   "name": "Tie rod end, left",
+   "es": "Extremo de dirección, izquierdo",
+   "id": "tie-rods",
+   "catalogue": [
+    {
+     "page": 180,
+     "fig": "9"
+    },
+    {
+     "page": 180,
+     "fig": "10"
+    },
+    {
+     "page": 180,
+     "fig": "12"
+    },
+    {
+     "page": 180,
+     "fig": "13"
+    },
+    {
+     "page": 180,
+     "fig": "14"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "scan",
+   "source": "Traced in four photos; 73.5 mm from the ball to its end (replacement 5RT1821)",
+   "explode": [
+    0.4,
+    0.04,
+    0.4
+   ],
+   "step": 6
+  },
+  "steering-tie-rod-end-right": {
+   "name": "Tie rod end, right",
+   "es": "Extremo de dirección, derecho",
+   "id": "tie-rods",
+   "catalogue": [
+    {
+     "page": 180,
+     "fig": "9"
+    },
+    {
+     "page": 180,
+     "fig": "10"
+    },
+    {
+     "page": 180,
+     "fig": "12"
+    },
+    {
+     "page": 180,
+     "fig": "13"
+    },
+    {
+     "page": 180,
+     "fig": "14"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "scan",
+   "source": "Traced in four photos; 73.5 mm from the ball to its end (replacement 5RT1821)",
+   "explode": [
+    -0.4,
+    0.04,
+    0.4
+   ],
+   "step": 6
+  },
+  "steering-pump": {
+   "name": "Power steering pump",
+   "es": "Bomba de dirección de potencia",
+   "id": "power-steering-pump",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "Line of the shaft measured in five photos by the accessories group, which has the pulley; housing after the photos",
+   "explode": [
+    0.16,
+    0.34,
+    0.13
+   ],
+   "step": 7
+  },
+  "steering-pump-reservoir": {
+   "name": "Power steering reservoir and cap",
+   "es": "Depósito y tapa de la dirección hidráulica",
+   "id": "power-steering-reservoir",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "29"
+    },
+    {
+     "page": 189,
+     "fig": "31"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Tank, fin and cap from the scan of the engine bay",
+   "explode": [
+    0.16,
+    0.34,
+    0.02
+   ],
+   "step": 7
+  },
+  "steering-pump-arm": {
+   "name": "Power steering pump arm",
+   "es": "Soporte de bomba de dirección",
+   "id": "steering-pump-arm",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "16"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "scan",
+   "source": "Hinge and front face measured, outline read in two photos; the bracket on the engine belongs to the accessories",
+   "explode": [
+    0.16,
+    0.34,
+    0.2
+   ],
+   "step": 6
+  },
+  "steering-pressure-hose": {
+   "name": "Power steering pressure hose",
+   "es": "Manguera de presión de dirección",
+   "id": "steering-hoses",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "11"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Lower pipe traced in two photos; the hose above it is drawn to meet the pump",
+   "explode": [
+    0.1,
+    0.1,
+    0.44
+   ],
+   "step": 5
+  },
+  "steering-return-hose": {
+   "name": "Power steering return hose",
+   "es": "Manguera de retorno de dirección",
+   "id": "steering-hoses",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "12"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Lower pipe traced in two photos; the hose above it is drawn to meet the pump",
+   "explode": [
+    0.2,
+    0.1,
+    0.52
+   ],
+   "step": 5
+  }
+ }
+}

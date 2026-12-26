@@ -1,0 +1,1626 @@
+{
+  "geometry": [
+    {
+      "id": "arch-front-left",
+      "what": "Front wheel arch, driver's side: from the wheel's centre straight up to the edge",
+      "value": 350,
+      "unit": "mm",
+      "tolerance": 15,
+      "source": "https://www.clubtaunus.com.ar/Mecanica/Suspension.htm",
+      "sure": "likely",
+      "why": "Lower means a tired or cut spring, higher a spring for another car, and either way the front wheels' angles change too.",
+      "how": "A table of original heights that two Argentine spring makers (AG and RM) use to check springs: 350 mm in front and behind for the coupé, 375 and 370 mm for the Ghia. Checked in pictures of three original cars: a new SP5 in a road test of December 1983 stands at about 335 mm, two old ones at 340 to 380 mm. The tolerance is the spread among them."
+    },
+    {
+      "id": "arch-front-right",
+      "what": "Front wheel arch, passenger's side: from the wheel's centre straight up to the edge",
+      "value": 350,
+      "unit": "mm",
+      "tolerance": 15,
+      "source": "https://www.clubtaunus.com.ar/Mecanica/Suspension.htm",
+      "sure": "likely",
+      "why": "Lower means a tired or cut spring, higher a spring for another car, and either way the front wheels' angles change too.",
+      "how": "A table of original heights that two Argentine spring makers (AG and RM) use to check springs: 350 mm in front and behind for the coupé, 375 and 370 mm for the Ghia. Checked in pictures of three original cars: a new SP5 in a road test of December 1983 stands at about 335 mm, two old ones at 340 to 380 mm. The tolerance is the spread among them."
+    },
+    {
+      "id": "arch-rear-left",
+      "what": "Rear wheel arch, driver's side: from the wheel's centre straight up to the edge",
+      "value": 350,
+      "unit": "mm",
+      "tolerance": 15,
+      "source": "https://www.clubtaunus.com.ar/Mecanica/Suspension.htm",
+      "sure": "likely",
+      "why": "Lower means a tired spring, higher often a spring for the weight of a gas tank, and the driveshaft's angles change too.",
+      "how": "A table of original heights that two Argentine spring makers (AG and RM) use to check springs: 350 mm in front and behind for the coupé, 375 and 370 mm for the Ghia. Checked in pictures of three original cars: a new SP5 in a road test of December 1983 stands at about 335 mm, two old ones at 340 to 380 mm. The tolerance is the spread among them."
+    },
+    {
+      "id": "arch-rear-right",
+      "what": "Rear wheel arch, passenger's side: from the wheel's centre straight up to the edge",
+      "value": 350,
+      "unit": "mm",
+      "tolerance": 15,
+      "source": "https://www.clubtaunus.com.ar/Mecanica/Suspension.htm",
+      "sure": "likely",
+      "why": "Lower means a tired spring, higher often a spring for the weight of a gas tank, and the driveshaft's angles change too.",
+      "how": "A table of original heights that two Argentine spring makers (AG and RM) use to check springs: 350 mm in front and behind for the coupé, 375 and 370 mm for the Ghia. Checked in pictures of three original cars: a new SP5 in a road test of December 1983 stands at about 335 mm, two old ones at 340 to 380 mm. The tolerance is the spread among them."
+    },
+    {
+      "id": "body-roll",
+      "what": "Sideways lean of the body",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.4,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "A car that leans has a weak spring on the low side or a bent body.",
+      "how": "The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "body-pitch",
+      "what": "Slope of the body from front to rear",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.4,
+      "source": "https://www.clubtaunus.com.ar/Mecanica/Suspension.htm",
+      "sure": "unsure",
+      "why": "A nose or a tail that hangs low points to tired springs at that end.",
+      "sense": "Positive is nose up.",
+      "how": "The spring makers give the coupé the same height at both ends. Ford's books say nothing about it."
+    },
+    {
+      "id": "wheelbase-left",
+      "what": "Wheelbase, driver's side",
+      "value": 2578,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "manual 202",
+      "sure": "certain",
+      "why": "If one side is shorter, an arm is bent, a rubber bush is worn or the rear axle's toothed plates stand on different teeth.",
+      "how": "Ford's owner's manual of 1982 gives 2578.1 mm (page 99). The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "wheelbase-right",
+      "what": "Wheelbase, passenger's side",
+      "value": 2578,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "manual 202",
+      "sure": "certain",
+      "why": "If one side is shorter, an arm is bent, a rubber bush is worn or the rear axle's toothed plates stand on different teeth.",
+      "how": "Ford's owner's manual of 1982 gives 2578.1 mm (page 99). The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "track-front",
+      "what": "Front track, from the middle of one tyre to the middle of the other",
+      "value": 1422,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "manual 202",
+      "sure": "likely",
+      "why": "A wider track means other wheels, spacers or bent arms.",
+      "how": "Ford's owner's manual of 1982 gives 1422.4 mm for both axles (page 99). The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "track-rear",
+      "what": "Rear track, from the middle of one tyre to the middle of the other",
+      "value": 1422,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "manual 202",
+      "sure": "unsure",
+      "why": "A wider track means other wheels, spacers or another axle, so find out which before you buy drums, bearings or half shafts.",
+      "how": "Ford's owner's manual of 1982 gives 1422.4 mm for both axles (page 99). The tolerance isn't Ford's. It is what can be measured at home. On this car the rear rims stand about 15 mm further out on each side than the front ones, and so do the brake drums, so there are no spacers behind the wheels. Pictures of two original cars don't settle whether Ford built it that way: on one the rear wheel stands as far out as here, on the other 12 to 30 mm further in. The catalogue has one axle and one drum for all manual cars from 1981 on (pages 126 and 161)."
+    },
+    {
+      "id": "front-axle-offset",
+      "what": "Middle between the front wheels, sideways from the body's middle",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "If the front wheels stand to one side, an arm is bent or the subframe has shifted.",
+      "how": "The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "rear-axle-offset",
+      "what": "Middle between the rear wheels, sideways from the body's middle",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "Only the two slanting upper arms hold the axle sideways, so an axle that stands to one side points to their rubber bushes.",
+      "how": "The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "rear-axle-turn",
+      "what": "Rear axle askew, seen from above",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.15,
+      "source": "manual 198",
+      "sure": "certain",
+      "why": "The car then runs slightly sideways; Ford lets the toothed plates of the two sides differ by one tooth at most, which is this tolerance.",
+      "how": "One tooth moves the axle about 2.3 mm at the arm, and the two arms are 914 mm apart."
+    },
+    {
+      "id": "camber-front-left",
+      "what": "Camber of the front wheel, driver's side",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.42,
+      "source": "manual 306",
+      "sure": "certain",
+      "why": "It can't be adjusted, so a wheel that leans more has a bent arm, a worn ball joint or bush, or a sagged spring.",
+      "how": "Printed as 0 degrees plus or minus 25 minutes."
+    },
+    {
+      "id": "camber-front-right",
+      "what": "Camber of the front wheel, passenger's side",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.42,
+      "source": "manual 306",
+      "sure": "certain",
+      "why": "It can't be adjusted, so a wheel that leans more has a bent arm, a worn ball joint or bush, or a sagged spring.",
+      "how": "Printed as 0 degrees plus or minus 25 minutes."
+    },
+    {
+      "id": "camber-rear-left",
+      "what": "Camber of the rear wheel, driver's side",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.25,
+      "source": "straightness",
+      "sure": "certain",
+      "why": "The axle is one stiff piece, so a wheel that leans means a bent axle, a worn wheel bearing or a bent rim.",
+      "how": "The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "camber-rear-right",
+      "what": "Camber of the rear wheel, passenger's side",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.25,
+      "source": "straightness",
+      "sure": "certain",
+      "why": "The axle is one stiff piece, so a wheel that leans means a bent axle, a worn wheel bearing or a bent rim.",
+      "how": "The tolerance isn't Ford's. It is what can be measured at home."
+    },
+    {
+      "id": "toe-front",
+      "what": "Toe-in of the front wheels",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.25,
+      "source": "manual 306",
+      "sure": "unsure",
+      "why": "Wrong toe wears the edges of the front tyres and makes the steering wander; it is set at the track rods.",
+      "how": "The manual prints \"0 id 1/4 seg.\", which makes no sense as it stands. Going by the lines above it, 0 degrees plus or minus 1/4 degree is meant. Have the alignment workshop confirm it."
+    },
+    {
+      "id": "caster-left",
+      "what": "Caster of the front wheel, driver's side",
+      "value": 3,
+      "unit": "degrees",
+      "tolerance": 1,
+      "source": "manual 306",
+      "sure": "certain",
+      "why": "It is set at the front tension rods, and a difference between the two sides makes the car pull to one side.",
+      "sense": "Positive when the steering axis leans back at its top."
+    },
+    {
+      "id": "caster-right",
+      "what": "Caster of the front wheel, passenger's side",
+      "value": 3,
+      "unit": "degrees",
+      "tolerance": 1,
+      "source": "manual 306",
+      "sure": "certain",
+      "why": "It is set at the front tension rods, and a difference between the two sides makes the car pull to one side.",
+      "sense": "Positive when the steering axis leans back at its top."
+    },
+    {
+      "id": "steering-wheel-straight",
+      "what": "Steering wheel, when the front wheels point straight ahead",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 5,
+      "source": "manual 334",
+      "sure": "likely",
+      "why": "If its spokes stand askew on a straight road, the track rods are set unequally or the wheel sits a spline off.",
+      "how": "The manual only says that the spokes have to be well centred. The tolerance is what the eye notices."
+    },
+    {
+      "id": "engine-offset",
+      "what": "Middle of the crankshaft, sideways from the middle of the car",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 6,
+      "source": "reference",
+      "sure": "likely",
+      "why": "An engine that has moved brings the headers closer to the hoses and the fan closer to its shroud, and bends the driveshaft sideways; the studs of its mounts sit in slots, so it can be moved back when the rubber is renewed.",
+      "how": "Measured in two pictures of an unrestored GT SP of 1983 with its second owner: one of the engine bay, one from underneath. Its gearbox points straight ahead within 0.3 degrees and stands 5 mm to the driver's side at its tail, which puts the crankshaft in the middle of the car within 6 mm. The catalogue agrees: the same rubber mount on both sides, on a subframe that is the same left and right (page 165). It is one car, though, and the source is an advertisement that will disappear. The tolerance is the error of this measurement."
+    },
+    {
+      "id": "engine-turn",
+      "what": "Engine and gearbox askew, seen from above",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 0.5,
+      "source": "reference",
+      "sure": "likely",
+      "why": "Then the gearbox's tail stands off the middle, and both joints of the driveshaft have to bend sideways as well.",
+      "how": "Measured in two pictures of an unrestored GT SP of 1983 with its second owner: one of the engine bay, one from underneath. Its gearbox points straight ahead within 0.3 degrees and stands 5 mm to the driver's side at its tail, which puts the crankshaft in the middle of the car within 6 mm. The catalogue agrees: the same rubber mount on both sides, on a subframe that is the same left and right (page 165). It is one car, though, and the source is an advertisement that will disappear. The tolerance is the error of this measurement."
+    },
+    {
+      "id": "engine-lean",
+      "what": "Sideways lean of the engine",
+      "value": 0,
+      "unit": "degrees",
+      "tolerance": 1,
+      "source": "reference",
+      "sure": "likely",
+      "why": "When it pulls, the engine pushes towards the battery side, so a lean to that side points to tired mounts.",
+      "how": "Measured on the lid of the air filter in the same way on both cars: the original's stands 2.0 degrees more upright than this one's, within 0.8. Its sideways place gives 2.6 within 0.7. The carburettor of this car was changed, which could tilt the lid a little by itself."
+    },
+    {
+      "id": "engine-pitch",
+      "what": "Slope of the engine from front to rear",
+      "value": null,
+      "unit": "degrees",
+      "tolerance": null,
+      "source": "manual 184",
+      "sure": "unsure",
+      "why": "Ford's books give no figure for it, only for the angle between gearbox and driveshaft, and that is the one that matters."
+    },
+    {
+      "id": "engine-height",
+      "what": "Middle of the crankshaft above the road",
+      "value": 367,
+      "unit": "mm",
+      "tolerance": 8,
+      "source": "reference",
+      "sure": "likely",
+      "why": "An engine that has sunk on its mounts brings the sump closer to the subframe and changes the driveshaft's angle.",
+      "how": "The original car's air filter stands as high in its body as this car's, within about 6 mm, so this is the height that this car has now. Weaker springs take the engine down together with the body."
+    },
+    {
+      "id": "gearbox-tail-offset",
+      "what": "Tail of the gearbox at the driveshaft's front joint, sideways from the middle of the car",
+      "value": 5,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "reference",
+      "sure": "likely",
+      "why": "The bolts of the gearbox's crossmember sit in slots, so the tail can be moved back when its rubber mount is renewed.",
+      "sense": "Positive is towards the driver's side.",
+      "how": "Measured in two pictures of an unrestored GT SP of 1983 with its second owner: one of the engine bay, one from underneath. Its gearbox points straight ahead within 0.3 degrees and stands 5 mm to the driver's side at its tail, which puts the crankshaft in the middle of the car within 6 mm. The catalogue agrees: the same rubber mount on both sides, on a subframe that is the same left and right (page 165). It is one car, though, and the source is an advertisement that will disappear. The tolerance is the error of this measurement."
+    },
+    {
+      "id": "joint-angle-front",
+      "what": "Bend in the front joint of the driveshaft",
+      "value": 2.75,
+      "unit": "degrees",
+      "tolerance": 0.75,
+      "source": "manual 183",
+      "sure": "certain",
+      "why": "Ford's range of 2 to 3.5 degrees is for its own shaft with a rubber coupling; a universal joint should stay below 3, so 2 to 3 is right here.",
+      "how": "The manual describes the early shaft of 1974, which had a third kind of joint in the middle; the rubber coupling in front is the same as in 1983. Dana, who make universal joints, ask for at least half a degree and for no more than 3 where a car should run without vibration: https://spicerparts.com/calculators/driveline-operating-angle-calculator"
+    },
+    {
+      "id": "joint-angle-rear",
+      "what": "Bend in the rear joint of the driveshaft, car empty",
+      "value": 3.8,
+      "unit": "degrees",
+      "tolerance": 0.8,
+      "source": "https://spicerparts.com/calculators/driveline-operating-angle-calculator",
+      "sure": "likely",
+      "why": "In a one-piece shaft both joints should bend by the same angle, within one degree, with people in the car; the tail sinks then, so in the empty car the rear one has to bend about 1.5 degrees more.",
+      "how": "Ford gives no figure, because its shaft had two halves. Worked out from the places of the rear arms and the stiffness of a standard rear spring: the driver lowers the tail by about 13 mm, two people in front by 25 mm."
+    },
+    {
+      "id": "pinion-angle",
+      "what": "Slope of the pinion in the rear axle",
+      "value": 2.0,
+      "unit": "degrees",
+      "tolerance": 0.75,
+      "source": "manual 183",
+      "sure": "certain",
+      "why": "More makes the car noisy, and with less the pinion's neck can touch the floor, says the manual; for the one-piece shaft about 1.7 degrees is best.",
+      "sense": "Positive when its front end points down.",
+      "how": "Printed as 1 degree 15 minutes to 2 degrees 45 minutes, with the car at its normal height. One tooth of the toothed plates changes it by 45 to 50 minutes (page 198). With the driver alone in the car and the engine as it stands now, the one-piece shaft speeds up and slows down by about 210 rad/s² at 80 km/h and 400 at 110 km/h with the pinion at 2.5 degrees, and by 100 and 180 at 1.7 degrees. With the engine back in the middle it is 310 and 580, and 220 and 410. Dana's limit for smooth running is 300: https://spicerparts.com/calc/torsional/web-torsional-122014.pdf"
+    },
+    {
+      "id": "fan-in-shroud-x",
+      "what": "Fan sideways in the opening of its shroud",
+      "value": null,
+      "unit": "mm",
+      "tolerance": null,
+      "source": "manual 23",
+      "sure": "unsure",
+      "why": "What counts is a gap all round that the rocking engine can't close: Ford gives no figure.",
+      "how": "On this car the water pump stands above the crankshaft within 3 mm, so with the engine in the middle of the car the fan would stand in the middle as well."
+    },
+    {
+      "id": "fan-in-shroud-y",
+      "what": "Fan up or down in the opening of its shroud",
+      "value": null,
+      "unit": "mm",
+      "tolerance": null,
+      "source": "manual 23",
+      "sure": "unsure",
+      "why": "What counts is a gap all round that the rocking engine can't close: Ford gives no figure."
+    },
+    {
+      "id": "pulley-water-pump",
+      "what": "Water pump pulley, in front of or behind the crankshaft's groove for its belt",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 1.5,
+      "source": "straightness",
+      "sure": "certain",
+      "why": "A pulley out of line wears the sides of the belt, makes it squeal and can throw it off.",
+      "how": "Gates allows a tenth of an inch for every foot between two pulleys: https://acoem.us/blog/belt-alignment/v-belt-sheave-alignment-tolerances-and-why-they-matter/"
+    },
+    {
+      "id": "pulley-alternator",
+      "what": "Alternator pulley, in front of or behind the crankshaft's groove for its belt",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 2,
+      "source": "straightness",
+      "sure": "certain",
+      "why": "A pulley out of line wears the sides of the belt, makes it squeal and can throw it off.",
+      "how": "Gates allows a tenth of an inch for every foot between two pulleys: https://acoem.us/blog/belt-alignment/v-belt-sheave-alignment-tolerances-and-why-they-matter/"
+    },
+    {
+      "id": "pulley-compressor",
+      "what": "Compressor pulley, in front of or behind the crankshaft's groove for its belt",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 3,
+      "source": "straightness",
+      "sure": "certain",
+      "why": "A pulley out of line wears the sides of the belt, makes it squeal and can throw it off.",
+      "how": "Gates allows a tenth of an inch for every foot between two pulleys: https://acoem.us/blog/belt-alignment/v-belt-sheave-alignment-tolerances-and-why-they-matter/"
+    },
+    {
+      "id": "pulley-idler",
+      "what": "Idler pulley of the compressor belt, in front of or behind the crankshaft's groove for its belt",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 2.5,
+      "source": "straightness",
+      "sure": "certain",
+      "why": "A pulley out of line wears the sides of the belt, makes it squeal and can throw it off.",
+      "how": "Gates allows a tenth of an inch for every foot between two pulleys: https://acoem.us/blog/belt-alignment/v-belt-sheave-alignment-tolerances-and-why-they-matter/"
+    },
+    {
+      "id": "pulley-steering-pump",
+      "what": "Steering pump pulley, in front of or behind the crankshaft's groove for its belt",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 3,
+      "source": "straightness",
+      "sure": "certain",
+      "why": "A pulley out of line wears the sides of the belt, makes it squeal and can throw it off.",
+      "how": "Gates allows a tenth of an inch for every foot between two pulleys: https://acoem.us/blog/belt-alignment/v-belt-sheave-alignment-tolerances-and-why-they-matter/"
+    },
+    {
+      "id": "bumper-front-height",
+      "what": "Front bumper, left end higher than the right",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "If one end hangs lower, a bracket is bent, often from an old knock.",
+      "how": "Ford's books give no figure. The tolerance is what the eye notices."
+    },
+    {
+      "id": "bumper-rear-height",
+      "what": "Rear bumper, left end higher than the right",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 5,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "If one end hangs lower, a bracket is bent, often from an old knock.",
+      "how": "Ford's books give no figure. The tolerance is what the eye notices."
+    },
+    {
+      "id": "headlamp-height",
+      "what": "Headlamps, left higher than right",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 3,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "Uneven lamps point to a front that was repaired.",
+      "how": "Ford's books give no figure. The tolerance is what the eye notices."
+    },
+    {
+      "id": "hood-gap",
+      "what": "Gap beside the bonnet, left wider than right",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 2,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "If the gaps differ, the bonnet sits askew on its hinges or a wing was changed.",
+      "how": "Ford's books give no figure. The tolerance is what the eye notices."
+    },
+    {
+      "id": "boot-gap",
+      "what": "Gap beside the boot lid, left wider than right",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 2,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "If the gaps differ, the lid sits askew on its hinges or the rear was repaired.",
+      "how": "Ford's books give no figure. The tolerance is what the eye notices."
+    },
+    {
+      "id": "door-gap",
+      "what": "Gap behind the door, left wider than right",
+      "value": 0,
+      "unit": "mm",
+      "tolerance": 2,
+      "source": "symmetry",
+      "sure": "certain",
+      "why": "If the gaps differ, a door sags on its hinges or a side was repaired.",
+      "how": "Ford's books give no figure. The tolerance is what the eye notices."
+    },
+    {
+      "id": "exhaust-tip-offset",
+      "what": "End of the tail pipe",
+      "value": null,
+      "unit": "mm",
+      "tolerance": null,
+      "source": "reference",
+      "sure": "unsure",
+      "why": "Ford's thin pipe came out below the rear skirt, so its books have no place for this wide one that goes through it.",
+      "how": "On two original cars the pipe ends about 570 mm to the driver's side of the middle and 340 mm above the road, both within 30 mm."
+    },
+    {
+      "id": "exhaust-clearance",
+      "what": "Gap between the exhaust and what is next to it",
+      "value": null,
+      "unit": "mm",
+      "tolerance": null,
+      "source": "catalogue 172",
+      "sure": "unsure",
+      "why": "Ford gives no figure; it must touch nothing when the engine rocks, and hoses and wires need the most room."
+    }
+  ],
+  "changed": [
+    {
+      "id": "brake-adapters",
+      "name": "Two brass adapters at the brake master cylinder",
+      "parts": [
+        "brake-pipe-joint",
+        "master-cylinder"
+      ],
+      "now": "At the rear outlet two brass adapters are screwed one into the other, and the pipe's steel nut has rusted to a crumbling lump. The cylinder has MP08 cast into it.",
+      "ford": "A steel pipe (80BR-2B253-A) screwed straight into the cylinder (81BR-2140-E).",
+      "catalogue": [
+        {
+          "page": 153,
+          "fig": "3"
+        },
+        {
+          "page": 148,
+          "fig": "1"
+        }
+      ],
+      "effect": "Every extra joint can leak, and this one looks damp. Adapters are needed when the cylinder's thread doesn't match the pipe, so this cylinder was most likely made for another car or year. Buy cylinder and pipe as a matching pair and leave the adapters out. Shops list a bore of 22.2 mm for 1981 to 1985; the 20.6 mm in the workshop manual is for the first cars.",
+      "verdict": "put right",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161649",
+          "x": 0.595,
+          "y": 0.55
+        },
+        {
+          "time": "161649",
+          "x": 0.58,
+          "y": 0.4
+        }
+      ],
+      "reference": {
+        "picture": "engine",
+        "box": [
+          0.667,
+          0.311,
+          0.892,
+          0.521
+        ]
+      }
+    },
+    {
+      "id": "wheel-nuts",
+      "name": "Two wheel nuts of another kind, right rear",
+      "parts": [
+        "wheels"
+      ],
+      "now": "Two of the four nuts are small, plain ones that sit deep in their holes. The centre cap is missing too.",
+      "ford": "The same wide nut on every alloy wheel (75EB-1012-AB) and a centre cap (78BB-1000-AA).",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "4"
+        },
+        {
+          "page": 163,
+          "fig": "16"
+        }
+      ],
+      "effect": "A nut with the wrong seat works loose and eats into the alloy. Take a good nut along when you buy, and compare thread and seat. Ford's owner's manual asks for 75 to 102 Nm, on dry threads (pages 106 and 91). The 5 to 7 kgm (50 to 70 Nm) in the workshop manual is less than that.",
+      "verdict": "put right",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161450",
+          "x": 0.52,
+          "y": 0.72
+        }
+      ]
+    },
+    {
+      "id": "fuel-filter",
+      "name": "Plastic fuel filter between pump and carburettor",
+      "parts": [
+        "fuel-filter"
+      ],
+      "now": "A white plastic filter with three connections hangs on its hoses near the steering pump. Its middle hose is cracked.",
+      "ford": "A small filter in front of the pump (FG-2), held by a short, stiff pipe.",
+      "catalogue": [
+        {
+          "page": 261,
+          "fig": "17"
+        },
+        {
+          "page": 261,
+          "fig": "19"
+        }
+      ],
+      "effect": "A filter with three connections suits a carburettor with a return line. But here it comes after the pump, so its hoses are under pressure, and nothing holds it. Renew the hoses first. Then fix the filter to the inner wing, away from belts and headers.",
+      "verdict": "put right",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162000",
+          "x": 0.8,
+          "y": 0.65
+        }
+      ]
+    },
+    {
+      "id": "fuel-lines",
+      "name": "Rubber fuel hoses instead of steel pipes",
+      "parts": [
+        "fuel-hoses"
+      ],
+      "now": "Two rubber hoses, for supply and return, run under the floor on the passenger's side. They hang on cable ties and sag in one place.",
+      "ford": "Steel pipes in clips along the floor, with hose only at the ends: 74BR-9289-A for the supply, 82BR-9A337-A, 80BR-9D297-E and 80BR-9C318-D for the return.",
+      "catalogue": [
+        {
+          "page": 169,
+          "fig": "15"
+        },
+        {
+          "page": 169,
+          "fig": "27"
+        },
+        {
+          "page": 169,
+          "fig": "28"
+        }
+      ],
+      "effect": "Rubber perishes, and a stone or a kerb can tear a hose that hangs low. Have two pipes of the same bore bent to Ford's path and clip them every 30 cm. For the short ends buy hose that is marked for fuel.",
+      "verdict": "put right",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "162556",
+          "x": 0.59,
+          "y": 0.4
+        },
+        {
+          "time": "162559",
+          "x": 0.62,
+          "y": 0.4
+        }
+      ]
+    },
+    {
+      "id": "fuses",
+      "name": "Fuses that are too big",
+      "parts": [
+        "fuse-box",
+        "headlamp-relay"
+      ],
+      "now": "Four blue fuses, an orange one and two marked 16 in the fuse box, three blue and an orange one in the headlamp relay. On fuses of this kind blue stands for 25 A.",
+      "ford": "Fuse box, counted from the windscreen: 16, 3, 8, 8, 16, 16 and 16 A. Headlamp relay: four of 8 A by the owner's manual (pages 104 and 88), two of 16 and two of 8 A by the parts list.",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "33"
+        },
+        {
+          "page": 196,
+          "fig": "34"
+        },
+        {
+          "page": 196,
+          "fig": "35"
+        },
+        {
+          "page": 196,
+          "fig": "30"
+        }
+      ],
+      "effect": "With a fuse that is too big, the wire burns before the fuse does. The right ones cost next to nothing. If one of them blows, look for the fault and don't fit a bigger one.",
+      "verdict": "put right",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "161732",
+          "x": 0.754,
+          "y": 0.345
+        },
+        {
+          "time": "161704",
+          "x": 0.8,
+          "y": 0.42
+        }
+      ]
+    },
+    {
+      "id": "heater-t-pieces",
+      "name": "T-pieces and a bypass in the heater hoses",
+      "parts": [
+        "heater-hoses"
+      ],
+      "now": "A steel T-piece sits in each of the two heater hoses at the bulkhead, and a bent hose joins the two. The end of one hose is torn.",
+      "ford": "Two plain hoses from the heater to the steel pipes along the rocker cover (81BR-18472-A to E), without any branch.",
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "18"
+        },
+        {
+          "page": 47,
+          "fig": "36"
+        },
+        {
+          "page": 47,
+          "fig": "37"
+        }
+      ],
+      "effect": "They were almost certainly put in when the car was converted to gas, because a gas regulator is warmed with coolant. Now they only let hot water run past the heater and give the hoses more places to leak. Fit two one-piece hoses and leave the T-pieces and the bypass out.",
+      "verdict": "put right",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "161547",
+          "x": 0.31,
+          "y": 0.42
+        },
+        {
+          "time": "151105",
+          "x": 0.866,
+          "y": 0.375
+        }
+      ],
+      "reference": {
+        "picture": "engine",
+        "box": [
+          0.292,
+          0.211,
+          0.558,
+          0.46
+        ]
+      }
+    },
+    {
+      "id": "breather",
+      "name": "Breather filter missing on the oil cap",
+      "parts": [
+        "crankcase-breather",
+        "oil-filler-cap"
+      ],
+      "now": "Nothing sits on the oil filler cap's open pipe. The hole for its hose in the back of the air filter is empty as well.",
+      "ford": "A small filter with an elbow on the cap (D9FZ-6768-B), and a hose from there to the air filter (81BR-6853-A).",
+      "catalogue": [
+        {
+          "page": 279,
+          "fig": "12"
+        },
+        {
+          "page": 279,
+          "fig": "7"
+        }
+      ],
+      "effect": "Through the open cap the engine draws in dust and gives off oil mist. A small breather filter and a piece of oil-proof hose of the right width put it right.",
+      "verdict": "put right",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161812",
+          "x": 0.487,
+          "y": 0.075
+        },
+        {
+          "time": "161557",
+          "x": 0.436,
+          "y": 0.14
+        }
+      ]
+    },
+    {
+      "id": "driveshaft",
+      "name": "Driveshaft in one piece",
+      "parts": [
+        "propeller-shaft",
+        "universal-joints",
+        "flexible-coupling",
+        "centre-bearing"
+      ],
+      "now": "One steel tube, 76 mm thick, with a universal joint at each end.",
+      "ford": "Two halves with a rubber coupling at the gearbox and a bearing under the floor: 83BR-4602-A from April 1983.",
+      "catalogue": [
+        {
+          "page": 125,
+          "fig": "3"
+        },
+        {
+          "page": 127,
+          "fig": "6"
+        },
+        {
+          "page": 127,
+          "fig": "12"
+        },
+        {
+          "page": 127,
+          "fig": "13"
+        }
+      ],
+      "effect": "It runs well if both joints bend by the same angle. In the empty car the rear one bends more than twice as much as the front one. With only the driver in the car that is enough for a hum from about 90 km/h, and with a second person it should fade. One tooth on the rear axle's toothed plates, on both sides, nose up, brings the angles together. By calculation Ford's shaft would run no smoother in the middle of its settings, so there is no need to go back. Measure the old joint before you buy one.",
+      "verdict": "watch",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162544",
+          "x": 0.62,
+          "y": 0.49
+        },
+        {
+          "time": "162552",
+          "x": 0.49,
+          "y": 0.27
+        }
+      ],
+      "reference": {
+        "picture": "underside",
+        "box": [
+          0.199,
+          0.192,
+          0.819,
+          0.992
+        ]
+      }
+    },
+    {
+      "id": "exhaust-headers",
+      "name": "Exhaust headers of another make",
+      "parts": [
+        "exhaust-headers"
+      ],
+      "now": "Four pipes that join into one, with a two-bolt flange below.",
+      "ford": "Tubular headers too, but four pipes into two (81BR-9428-A), and a second piece that joins the two into one (78BR-9A479-A).",
+      "catalogue": [
+        {
+          "page": 247,
+          "fig": "48"
+        },
+        {
+          "page": 247,
+          "fig": "49"
+        }
+      ],
+      "effect": "Fine for the engine. The gasket at the cylinder head is Ford's (78BR-9448-A), but the flange below isn't, so take its old gasket along. The rearmost pipe comes within 1.5 cm of an air conditioning hose: move the hose away or put a heat sleeve on it.",
+      "verdict": "watch",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161547",
+          "x": 0.48,
+          "y": 0.6
+        }
+      ],
+      "reference": {
+        "picture": "engine",
+        "box": [
+          0.275,
+          0.344,
+          0.5,
+          0.554
+        ]
+      }
+    },
+    {
+      "id": "battery-cables",
+      "name": "Battery cables without lugs, and added wires",
+      "parts": [
+        "battery-clamps"
+      ],
+      "now": "Two earth cables are squeezed bare under a clamp plate. Several red wires were added at the positive terminal, and no fuse can be seen near them.",
+      "ford": "One earth cable (81BR-14301-A) and one cable to the starter (80BR-14300-A).",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "6"
+        },
+        {
+          "page": 196,
+          "fig": "7"
+        }
+      ],
+      "effect": "Poor contact makes the starter slow and the gauges wrong, and a wire without a fuse can burn the loom. Have lugs crimped on. Give every added wire its own fuse or take it out.",
+      "verdict": "watch",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "151118",
+          "x": 0.293,
+          "y": 0.748
+        },
+        {
+          "time": "161542",
+          "x": 0.609,
+          "y": 0.449
+        }
+      ]
+    },
+    {
+      "id": "tail-pipe",
+      "name": "Round rear silencer and a wide tail pipe through the skirt",
+      "parts": [
+        "exhaust-tip",
+        "exhaust-system"
+      ],
+      "now": "The rear silencer is round, 12 cm across. Its tail pipe, 9 cm wide, comes out through a hole broken into the rear skirt.",
+      "ford": "An oval silencer of the SP's own (78BR-5K244-C) with a thin, plain pipe below the skirt.",
+      "catalogue": [
+        {
+          "page": 172,
+          "fig": "12"
+        }
+      ],
+      "effect": "The pipe does no harm. But the skirt's broken edge rusts, and where the pipe meets the silencer, gas can escape under the boot. Close that gap first. With a silencer of Ford's pattern the skirt can be closed again.",
+      "verdict": "watch",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162514",
+          "x": 0.415,
+          "y": 0.427
+        },
+        {
+          "time": "162516",
+          "x": 0.383,
+          "y": 0.279
+        }
+      ]
+    },
+    {
+      "id": "gas-conversion",
+      "name": "Leftovers of a gas (GNC) conversion",
+      "parts": [
+        "windscreen",
+        "heater-hoses"
+      ],
+      "now": "A gas sticker on the windscreen was valid until 2019. The T-pieces in the heater hoses and a cut cable with six wires are most likely left of that system.",
+      "ford": "Petrol only.",
+      "catalogue": [],
+      "effect": "If the car is still registered with gas, it needs the yearly gas test, or a certificate that the system was taken out. Ask a gas workshop before the next inspection. Look in the boot and under the floor for brackets and open holes, and insulate the cut wires.",
+      "verdict": "watch",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "161443",
+          "x": 0.5,
+          "y": 0.3
+        },
+        {
+          "time": "161758",
+          "x": 0.127,
+          "y": 0.215
+        }
+      ]
+    },
+    {
+      "id": "condenser-fan",
+      "name": "No electric fan in front of the condenser",
+      "parts": [
+        "ac-condenser"
+      ],
+      "now": "Behind the grille there is only the condenser with its fins. Nothing stands in front of it.",
+      "ford": "An electric fan in a ring, held by four arms in front of the condenser.",
+      "catalogue": [
+        {
+          "page": 229,
+          "fig": "19"
+        },
+        {
+          "page": 229,
+          "fig": "20"
+        },
+        {
+          "page": 229,
+          "fig": "21"
+        }
+      ],
+      "effect": "With the air conditioning on, the condenser then only gets the air that the engine's own fan draws. In slow traffic the cabin gets less cold and the engine warmer. Have a flat 12 V fan fitted there, with its own relay and fuse, before you have the system filled.",
+      "verdict": "watch",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161833",
+          "x": 0.468,
+          "y": 0.255
+        }
+      ]
+    },
+    {
+      "id": "ac-refrigerant",
+      "name": "Air conditioning hose for a newer refrigerant",
+      "parts": [
+        "ac-hoses"
+      ],
+      "now": "The hose from the compressor to the condenser is new and marked for R-134a and R-1234yf. No label says what is in the system.",
+      "ford": "Ford's own air conditioning with a Nippondenso compressor and hose 80BR-19972-B, made for R-12, the refrigerant of its time.",
+      "catalogue": [
+        {
+          "page": 228,
+          "fig": "23"
+        },
+        {
+          "page": 228,
+          "fig": "16"
+        }
+      ],
+      "effect": "R-12 has not been made for years, so the system was changed to R-134a or is empty. The two and their oils must not be mixed. Before anyone tops it up, a workshop has to find out what is in it. Seals, oil and drier then go by that refrigerant.",
+      "verdict": "watch",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "161547",
+          "x": 0.455,
+          "y": 0.387
+        }
+      ]
+    },
+    {
+      "id": "compressor-belt",
+      "name": "Shorter belt for the compressor",
+      "parts": [
+        "compressor-belt"
+      ],
+      "now": "A belt marked A52, 1321 mm long inside, which makes about 1370 mm outside. It is cracked across.",
+      "ford": "R-JC-555-L. The number reads as 55.5 inches, about 1410 mm outside.",
+      "catalogue": [
+        {
+          "page": 229,
+          "fig": "29"
+        }
+      ],
+      "effect": "The idler takes up the difference, so the belt works. It needs replacing anyway: a 13 x 1400 belt is sold for the Taunus 2.3. Check that the idler can still tighten it, otherwise buy the A52 again.",
+      "verdict": "watch",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "162016",
+          "x": 0.385,
+          "y": 0.4
+        }
+      ]
+    },
+    {
+      "id": "alarm",
+      "name": "Alarm",
+      "parts": [
+        "alarm"
+      ],
+      "now": "An alarm was added later.",
+      "ford": "None.",
+      "catalogue": [],
+      "effect": "Such alarms usually interrupt the ignition or the starter, so a loose wire here can stop the car. If the engine dies or won't start for no clear reason, look here first. An electrician can take the alarm out and join the cut wires again.",
+      "verdict": "watch",
+      "sure": "certain"
+    },
+    {
+      "id": "ignition-coil",
+      "name": "Ignition coil of another make",
+      "parts": [
+        "ignition-coil"
+      ],
+      "now": "A can with a worn red label. Only parts of the words can be read.",
+      "ford": "Motorcraft R-DG-12, made for contact points and fed through a resistor wire.",
+      "catalogue": [
+        {
+          "page": 296,
+          "fig": "1"
+        }
+      ],
+      "effect": "Coil, resistor wire and electronic module have to suit each other, or the module burns out. When you buy a coil, go by what the module's maker asks for, and check whether Ford's resistor wire is still in use (workshop manual, page 257).",
+      "verdict": "watch",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161758",
+          "x": 0.52,
+          "y": 0.45
+        }
+      ],
+      "reference": {
+        "picture": "engine",
+        "box": [
+          0.6,
+          0.167,
+          0.817,
+          0.369
+        ]
+      }
+    },
+    {
+      "id": "electronic-ignition",
+      "name": "Electronic ignition inside the distributor",
+      "parts": [
+        "ignition-module"
+      ],
+      "now": "An electronic module sits in the distributor where the contact points were. Two wires lead from there to the coil.",
+      "ford": "Distributor 81BR-12100-D with contact points and a condenser.",
+      "catalogue": [
+        {
+          "page": 293,
+          "fig": "1"
+        },
+        {
+          "page": 293,
+          "fig": "15"
+        },
+        {
+          "page": 293,
+          "fig": "20"
+        }
+      ],
+      "effect": "Better than before: nothing wears or needs setting. Don't buy points or a condenser any more. A spare module in the glovebox is worth having. The timing stays as Ford set it for the SP: 14 degrees before top dead centre at 700 rpm (owner's manual, page 100).",
+      "verdict": "fine",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "161658",
+          "x": 0.632,
+          "y": 0.5
+        }
+      ]
+    },
+    {
+      "id": "ignition-leads",
+      "name": "Orange ignition leads",
+      "parts": [
+        "spark-plug-leads"
+      ],
+      "now": "Ferrazzi Competición, 9 mm.",
+      "ford": "Black leads, 80HF-12284-AA for the plugs and 80BR-12298-B for the coil.",
+      "catalogue": [
+        {
+          "page": 296,
+          "fig": "4"
+        },
+        {
+          "page": 296,
+          "fig": "8"
+        }
+      ],
+      "effect": "Harmless. Buy the next set with resistance, because leads with a plain wire core disturb the radio and can upset the ignition module. The SP has spark plugs of its own, Motorcraft AGF-22 with a gap of 0.81 to 0.91 mm.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161551",
+          "x": 0.487,
+          "y": 0.235
+        }
+      ]
+    },
+    {
+      "id": "carburettor",
+      "name": "Later Solex carburettor",
+      "parts": [
+        "carburettor"
+      ],
+      "now": "Solex 104000109. The Ford number can be read only in part, 86E?-9510-H?, and points to 1986.",
+      "ford": "Solex 104,000,070 (81BR-9510-G), with main jets 137.5 and idle jets 55 in both barrels.",
+      "catalogue": [
+        {
+          "page": 268,
+          "fig": "38"
+        },
+        {
+          "page": 268,
+          "fig": "87"
+        }
+      ],
+      "effect": "The same family, so it fits. Gaskets, jets and float go by the number on the carburettor and not by the car. If the engine runs flat or thirsty, compare the jets with Ford's: https://www.clubtaunus.com.ar/Mecanica/Especificaciones/Carburador.htm",
+      "verdict": "fine",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "162006",
+          "x": 0.47,
+          "y": 0.36
+        }
+      ]
+    },
+    {
+      "id": "front-silencer",
+      "name": "Shorter front silencer and a bolted joint",
+      "parts": [
+        "exhaust-system"
+      ],
+      "now": "The front silencer is 35 cm long and shorter than Ford's. A flange with two bolts joins the pipes ahead of the rear axle.",
+      "ford": "A long oval silencer (78BR-5K214-A). The pipes slide into each other and are held by U-bolt clamps (74BR-5252-A).",
+      "catalogue": [
+        {
+          "page": 172,
+          "fig": "11"
+        },
+        {
+          "page": 172,
+          "fig": "10"
+        }
+      ],
+      "effect": "A little louder at most. The bolted joint is handy for repairs, but it has a gasket that can blow. Parts for a standard Taunus may not fit: measure pipes and flange first.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162549",
+          "x": 0.276,
+          "y": 0.419
+        },
+        {
+          "time": "162552",
+          "x": 0.383,
+          "y": 0.382
+        }
+      ],
+      "reference": {
+        "picture": "underside",
+        "box": [
+          0.365,
+          0.192,
+          0.842,
+          0.7
+        ]
+      }
+    },
+    {
+      "id": "oil-sump",
+      "name": "Oil sump with the number of the ordinary engine",
+      "parts": [
+        "oil-sump"
+      ],
+      "now": "Stamped 74BR 6675 B.",
+      "ford": "The SP has a sump of its own, 78BR-6675-A. The other engines have 74BR-6675-C.",
+      "catalogue": [
+        {
+          "page": 255,
+          "fig": "1"
+        }
+      ],
+      "effect": "It may still be the original, because stampings often keep an older number than the parts list. The gaskets are the same for both. If you ever need a sump, compare it with the old one first.",
+      "verdict": "fine",
+      "sure": "unsure",
+      "photos": [
+        {
+          "time": "161941",
+          "x": 0.41,
+          "y": 0.33
+        }
+      ]
+    },
+    {
+      "id": "ball-joints",
+      "name": "Ball joints bolted on",
+      "parts": [
+        "front-ball-joints"
+      ],
+      "now": "The ball joints are separate and held by bolts.",
+      "ford": "Joint and arm in one: 74BR-3392-C above, 74BR-3051-E below.",
+      "catalogue": [
+        {
+          "page": 120,
+          "fig": "1"
+        },
+        {
+          "page": 120,
+          "fig": "8"
+        }
+      ],
+      "effect": "The usual repair, and it saves the arm. Buy the joint alone, and use the bolts and nuts that come with it.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161914",
+          "x": 0.66,
+          "y": 0.335
+        }
+      ]
+    },
+    {
+      "id": "shock-absorbers",
+      "name": "SADAR shock absorbers",
+      "parts": [
+        "rear-shock-absorbers",
+        "front-shock-absorbers"
+      ],
+      "now": "Silver ones from SADAR, made in Argentina.",
+      "ford": "A set of its own for the SP, R-AW-1 in front and R-AW-2 behind.",
+      "catalogue": [
+        {
+          "page": 123,
+          "fig": "5"
+        },
+        {
+          "page": 137,
+          "fig": "4"
+        }
+      ],
+      "effect": "Fine while they are dry. Standard ones fit, but may feel softer than the SP's. Always change both on an axle.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162542",
+          "x": 0.55,
+          "y": 0.31
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "name": "Black instead of Albatross grey",
+      "parts": [
+        "hood",
+        "front-fender",
+        "front-door",
+        "rear-fender",
+        "roof",
+        "boot-lid"
+      ],
+      "now": "Shiny black with a red pearl, engine bay included. In the passenger's door opening it has chipped off in places, and the first light grey still shows there.",
+      "ford": "Gris Albatros, a light metallic grey, with red stripes and black lower sides. That is what the colour code 7A on Ford's plate stands for. The plate also gives the day it was built, 17 October 1983.",
+      "catalogue": [
+        {
+          "page": 236,
+          "fig": "7A"
+        }
+      ],
+      "effect": "Harmless. The SP5 came in four colours, and black was not one of them. New paint can hide filler, so go over the sills and arches with a magnet. The number stamped into the inner wing, under the washer tank, is the same as on the plate. The car's papers should have it too.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162320",
+          "x": 0.775,
+          "y": 0.538,
+          "share": 0.09,
+          "lighten": 1.3
+        },
+        {
+          "time": "151040",
+          "x": 0.955,
+          "y": 0.68
+        }
+      ],
+      "as new": true
+    },
+    {
+      "id": "stripes-badges",
+      "name": "Stripes and SP badges gone",
+      "parts": [
+        "boot-badges",
+        "fuel-flap"
+      ],
+      "now": "No stripes, no SP5 on the fuel flap, no SP badges on the front wings and no 2.3 GT on the boot lid. TAUNUS and the Ford oval are still there.",
+      "ford": "Red stripes and red SP5 letters on a grey car, black pinstripes, SP badges (BAD3DZ-16228-C) and 2.3 GT on the boot lid.",
+      "catalogue": [
+        {
+          "page": 233,
+          "fig": "9"
+        },
+        {
+          "page": 233,
+          "fig": "10"
+        },
+        {
+          "page": 233,
+          "fig": "11"
+        },
+        {
+          "page": 233,
+          "fig": "12"
+        },
+        {
+          "page": 36,
+          "fig": "22"
+        },
+        {
+          "page": 94,
+          "fig": "35"
+        }
+      ],
+      "effect": "Looks only. A sign maker can cut the stripes from photos and measurements of an original car. Ford's numbers for the red set begin with the letters, 83BR-16720-A03.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162510",
+          "x": 0.37,
+          "y": 0.71
+        },
+        {
+          "time": "161450",
+          "x": 0.08,
+          "y": 0.44
+        }
+      ],
+      "as new": true
+    },
+    {
+      "id": "driving-lamps",
+      "name": "Yellow driving lamps in a dark grille",
+      "parts": [
+        "fog-lamp",
+        "grille"
+      ],
+      "now": "The SP5's grille with its two lamps, but dark grey, and the lamps are yellow.",
+      "ford": "The grille in the car's colour, with two clear halogen lamps that light up with main beam: 83BR-8150-B05 for a grey car.",
+      "catalogue": [
+        {
+          "page": 28,
+          "fig": "3"
+        },
+        {
+          "page": 201,
+          "fig": "11"
+        }
+      ],
+      "effect": "Harmless. They are driving lamps and dazzle, so check that they go out when you dip the lights.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "161833",
+          "x": 0.337,
+          "y": 0.25
+        }
+      ],
+      "as new": true
+    },
+    {
+      "id": "roof-clock",
+      "name": "Clock in the roof gone",
+      "parts": [
+        "interior-lamp"
+      ],
+      "now": "A plain lamp sits in the clock's larger opening.",
+      "ford": "A digital clock with a lamp (81AB-15000-BBW).",
+      "catalogue": [
+        {
+          "page": 59,
+          "fig": "53"
+        }
+      ],
+      "effect": "No harm. The clock's wire can still be live behind the lamp, so insulate it when the lamp is out.",
+      "verdict": "fine",
+      "sure": "likely",
+      "photos": [
+        {
+          "time": "162316",
+          "x": 0.34,
+          "y": 0.313
+        }
+      ]
+    },
+    {
+      "id": "seats",
+      "name": "New seat covers",
+      "parts": [
+        "front-seat-cushion",
+        "front-seat-backrest",
+        "rear-seat-cushion",
+        "rear-seat-backrest"
+      ],
+      "now": "Black vinyl, quilted, with red stitching.",
+      "ford": "Corduroy with leather-look edges in slate grey, code D12 on the plate.",
+      "catalogue": [
+        {
+          "page": 113,
+          "fig": "14"
+        }
+      ],
+      "effect": "Looks only. For a return to the original, photos of another SP5 are the pattern for an upholsterer.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162302",
+          "x": 0.25,
+          "y": 0.9
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "CD radio without its front, open speakers",
+      "parts": [
+        "radio",
+        "door-speaker"
+      ],
+      "now": "The radio's front is missing. A speaker without a grille sits in the driver's door.",
+      "ford": "A cassette radio with four speakers behind grilles, and an electric aerial.",
+      "catalogue": [
+        {
+          "page": 209,
+          "fig": "1a"
+        },
+        {
+          "page": 210,
+          "fig": "36"
+        }
+      ],
+      "effect": "No harm. Any radio of the standard size (1 DIN) fits the slot. A grille keeps feet off the speaker.",
+      "verdict": "fine",
+      "sure": "certain",
+      "photos": [
+        {
+          "time": "162322",
+          "x": 0.51,
+          "y": 0.31
+        },
+        {
+          "time": "162305",
+          "x": 0.41,
+          "y": 0.47
+        }
+      ]
+    }
+  ],
+  "unchanged": [
+    {
+      "id": "brake-servo",
+      "name": "Brake servo",
+      "parts": [
+        "brake-booster"
+      ],
+      "why": "Larger than the 175 mm in the workshop manual, but that describes the first cars. Ford fitted this one from 1981 on (80BR-2005-B, on two strap brackets), and an original GT SP has the same size in the same place.",
+      "sure": "certain",
+      "catalogue": [
+        {
+          "page": 152,
+          "fig": "1"
+        },
+        {
+          "page": 153,
+          "fig": "29"
+        }
+      ]
+    },
+    {
+      "id": "heater-valve",
+      "name": "No heater valve",
+      "parts": [
+        "heater-valve"
+      ],
+      "why": "The parts list names a valve, but its drawing of the hoses from 1981 on has none, and none can be seen in an original GT SP. So it was most likely never there.",
+      "sure": "likely",
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "33"
+        },
+        {
+          "page": 47,
+          "fig": "18"
+        }
+      ]
+    },
+    {
+      "id": "tubular-headers",
+      "name": "Tubular headers as such",
+      "parts": [
+        "exhaust-headers"
+      ],
+      "why": "Only the ordinary 2.3 has a cast manifold. The SP left the factory with tubular headers.",
+      "sure": "certain",
+      "catalogue": [
+        {
+          "page": 247,
+          "fig": "33"
+        },
+        {
+          "page": 247,
+          "fig": "48"
+        }
+      ]
+    },
+    {
+      "id": "air-conditioning",
+      "name": "Air conditioning",
+      "parts": [
+        "ac-compressor"
+      ],
+      "why": "Ford's own. Its plate is riveted to the front panel, next to the car's.",
+      "sure": "certain",
+      "catalogue": [
+        {
+          "page": 228,
+          "fig": "16"
+        }
+      ]
+    },
+    {
+      "id": "headlamp-relay",
+      "name": "Headlamp relay with fuses, on the inner wing",
+      "parts": [
+        "headlamp-relay"
+      ],
+      "why": "Ford's own type and place (owner's manual, page 88). The parts list ends it in March 1983, though, and this car was built in October. Either Ford used up older parts, or the wiring comes from an earlier car. So compare the old part before you buy anything electrical.",
+      "sure": "likely",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "30"
+        }
+      ]
+    },
+    {
+      "id": "wheels",
+      "name": "Alloy wheels and tyre size",
+      "parts": [
+        "wheels"
+      ],
+      "why": "13 x 5 1/2 inch rims (81BR-1007-A) with 185/70 R13 tyres, as on every GT SP of the time.",
+      "sure": "certain",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "1"
+        }
+      ]
+    },
+    {
+      "id": "cabin",
+      "name": "Steering wheel, instruments, console, wooden panel, gear knob and mirrors",
+      "parts": [
+        "steering-wheel",
+        "dash-panel",
+        "console"
+      ],
+      "why": "All as in an original SP5.",
+      "sure": "likely",
+      "catalogue": []
+    }
+  ]
+}

@@ -1,0 +1,1057 @@
+{
+ "checked": true,
+ "findings": [
+  {
+   "id": "fuel-hose-cracked",
+   "title": "Fuel hose at the filter is cracked",
+   "seen": "The middle one of the three hoses on the white plastic fuel filter is covered in cracks along its whole visible length. Some of them stand open with pale edges. The two hoses beside it are smooth. No wet patch can be seen.",
+   "matters": "Petrol runs through these hoses. A hose this perished can start to weep or split without warning while the engine runs, which is how engine bay fires start.",
+   "check": "Do not start the engine before this hose is replaced. Engine cold, no flame and no hot lamp nearby: bend the hose gently and wipe it with a white paper towel. A smell of petrol, a damp spot or cracks that open up confirm it. Fit fuel-rated hose of the same inner diameter with new clamps, and look at the short hoses at the fuel pump and the tank too.",
+   "sure": "certain",
+   "level": "urgent",
+   "photos": [
+    {
+     "time": "162000",
+     "x": 0.5,
+     "y": 0.475
+    },
+    {
+     "time": "161957",
+     "x": 0.69,
+     "y": 0.44
+    },
+    {
+     "time": "151122",
+     "x": 0.735,
+     "y": 0.58
+    }
+   ],
+   "spot": [
+    0.5571,
+    0.4039,
+    0.3636
+   ],
+   "place": [
+    0.394,
+    0.585,
+    1.518
+   ]
+  },
+  {
+   "id": "brake-union-rusted",
+   "title": "Brake pipe joint on the master cylinder is rusted and looks damp",
+   "seen": "At the rear outlet of the brake master cylinder the pipe is joined through two stacked brass adapters. The steel pipe nut has rusted to a crumbling lump. Where the adapter enters the cylinder there is a thick ring of dark, shiny crust. The front outlet has only light, dry rust. The plating of the brake servo below the cylinder is stripped bare, with brown run marks.",
+   "matters": "Dark, shiny crust at a brake joint usually means that brake fluid has been seeping out, and brake fluid also strips plating and paint. If this joint lets go, one of the two brake circuits is lost. The adapters look like a later repair.",
+   "check": "Before driving: check the level in both reservoirs. Wipe the joint and the cylinder dry, press the brake pedal hard for a minute with the engine off, then touch the joint with clean white paper. A damp spot, or a pedal that slowly sinks, means do not drive. Do not try to turn the rusted nut yourself: it can round off or twist the pipe.",
+   "sure": "likely",
+   "level": "urgent",
+   "photos": [
+    {
+     "time": "161649",
+     "x": 0.595,
+     "y": 0.55
+    },
+    {
+     "time": "161640",
+     "x": 0.279,
+     "y": 0.568
+    },
+    {
+     "time": "151053",
+     "x": 0.696,
+     "y": 0.536
+    }
+   ],
+   "spot": [
+    0.6839,
+    0.6632,
+    -0.0038
+   ],
+   "place": [
+    0.455,
+    0.76,
+    1.287
+   ]
+  },
+  {
+   "id": "brake-valve-deposits",
+   "title": "Yellow deposits on the brake valve on the wheel arch",
+   "seen": "The metal block where the brake pipes meet has crumbly yellow deposits around its end plug, its screws and a pipe nut. The panel around it is darker than the rest. The brake pipes above it have lost their coating and show light, even rust.",
+   "matters": "It may be dried brake fluid from a slow leak, or only corrosion of the metal. Light rust on the pipes does not matter yet, deep pits do.",
+   "check": "Wipe the block and its nuts dry with white paper, press the brake pedal hard for a minute with the engine off, and wipe again. Damp paper means a leak. Run a fingernail along the pipes and feel for pits.",
+   "sure": "unsure",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161642",
+     "x": 0.3,
+     "y": 0.865
+    },
+    {
+     "time": "161647",
+     "x": 0.4,
+     "y": 0.87
+    },
+    {
+     "time": "151053",
+     "x": 0.59,
+     "y": 0.84
+    }
+   ],
+   "spot": [
+    0.7932,
+    0.5438,
+    0.1622
+   ],
+   "place": [
+    0.532,
+    0.679,
+    1.381
+   ]
+  },
+  {
+   "id": "heater-hose-torn",
+   "title": "Heater hose is torn at its T-piece",
+   "seen": "At the T-piece in the heater hose, near the bulkhead on the battery side, the end of the hose that comes from the engine is frayed and stands away from the pipe in front of its clamp. Both hoses there have yellow-brown stains at their clamps. The steel pipe next to it is flaking with rust.",
+   "matters": "Hot coolant runs through here under pressure. If the hose slips off, the engine loses its coolant quickly and overheats. The stains suggest that it has already wept.",
+   "check": "Engine cold: pull and twist the hose at the T-piece, it must not move. Look for damp or crust under both clamps. If the hose is long enough, cut the frayed end off and clamp the sound part, otherwise replace it.",
+   "sure": "likely",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "151105",
+     "x": 0.866,
+     "y": 0.375
+    },
+    {
+     "time": "161551",
+     "x": 0.318,
+     "y": 0.415
+    },
+    {
+     "time": "161622",
+     "x": 0.185,
+     "y": 0.6
+    }
+   ],
+   "spot": [
+    -0.3906,
+    0.6803,
+    -0.3325
+   ],
+   "place": [
+    -0.242,
+    0.784,
+    1.142
+   ]
+  },
+  {
+   "id": "ac-belt-cracked",
+   "title": "Air conditioning belt is cracked across",
+   "seen": "At least six cracks run across the full width of the belt's back, some only about a centimetre apart. They show at the idler pulley and at the compressor.",
+   "matters": "The belt is close to breaking. When it goes at speed, the pieces can hit the fan, the shroud and the wires and hoses above it. As far as the photos show, it drives only the compressor.",
+   "check": "Engine off, key out: turn the belt on by hand a little at a time and bend it backwards. Cracks that open, or missing pieces on the inner side, mean replace it now. The belt fitted is marked A52. Ford's number for cars with power steering is R-JC-555-L (catalogue page 230).",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "162016",
+     "x": 0.18,
+     "y": 0.18
+    },
+    {
+     "time": "151105",
+     "x": 0.314,
+     "y": 0.95
+    },
+    {
+     "time": "162022",
+     "x": 0.663,
+     "y": 0.537
+    }
+   ],
+   "spot": [
+    0.024,
+    0.5767,
+    0.4739
+   ],
+   "place": [
+    0.065,
+    0.693,
+    1.623
+   ]
+  },
+  {
+   "id": "coolant-bottle-open",
+   "title": "Coolant bottle is open, its hose tied with a wire",
+   "seen": "The filler neck of the brown coolant bottle has no cap. The hose from the radiator is pushed onto a cream-coloured plastic elbow, tied with a loose black wire, and lies in the neck. Inside are what look like the remains of an old cap, and rust-brown deposits. In some photos a thin dark line runs from the neck towards the bottle's edge.",
+   "matters": "Coolant can splash out and dirt gets in. If the hose does not reach below the fluid, the radiator sucks in air instead of coolant every time it cools down, and the level falls a little with each drive. The dark line may be a crack or only the moulding seam.",
+   "check": "Engine cold: lift the elbow and see whether a tube reaches down close to the bottom. Open the radiator cap: the radiator should be full to the neck. Press the bottle gently and watch whether the dark line opens. Never open the radiator while the engine is warm.",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "151123",
+     "x": 0.73,
+     "y": 0.625
+    },
+    {
+     "time": "151112",
+     "x": 0.788,
+     "y": 0.558
+    },
+    {
+     "time": "151050",
+     "x": 0.678,
+     "y": 0.52
+    }
+   ],
+   "spot": [
+    0.7163,
+    0.7637,
+    0.5651
+   ],
+   "place": [
+    0.508,
+    0.806,
+    1.646
+   ]
+  },
+  {
+   "id": "battery-plus-bare",
+   "title": "Battery's positive terminal is uncovered",
+   "seen": "The red cover stands open in every photo that shows it. Under it the brass clamp, a wing nut and a cable lug are bare, and the tape on a red wire's lug is falling apart. The thick black cable and the red wires share this clamp. No fuse can be seen near it.",
+   "matters": "A spanner or a loose part that touches the terminal and any other metal causes a heavy short circuit with sparks. If the red wires have no fuse further along, a chafed wire can burn the loom.",
+   "check": "Key off: take off the negative cable first. Clean and tighten the clamp, replace the crumbling tape with heat-shrink, put the negative back last and close the cover. Then follow each red wire and see whether it has a fuse close to the battery.",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161542",
+     "x": 0.609,
+     "y": 0.449
+    },
+    {
+     "time": "161549",
+     "x": 0.647,
+     "y": 0.605
+    },
+    {
+     "time": "151103",
+     "x": 0.482,
+     "y": 0.708
+    }
+   ],
+   "spot": [
+    -0.5907,
+    0.6829,
+    0.1457
+   ],
+   "place": [
+    -0.34,
+    0.772,
+    1.455
+   ]
+  },
+  {
+   "id": "loom-hole-no-grommet",
+   "title": "Cables pass through a bare metal hole",
+   "seen": "Below the ignition coil, two black cable bundles bend over the edge of a round hole in the sheet metal. No rubber grommet can be seen in it. The larger hole beside it has one.",
+   "matters": "The metal edge slowly saws through the insulation as the car shakes. The result can be a short circuit in the main loom.",
+   "check": "Battery disconnected: pull the bundles gently aside and look at the insulation where it lay on the edge. Wrap any damage, and fit a split rubber grommet or a piece of slit hose over the edge.",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161606",
+     "x": 0.219,
+     "y": 0.782
+    },
+    {
+     "time": "161758",
+     "x": 0.41,
+     "y": 0.665
+    },
+    {
+     "time": "161603",
+     "x": 0.3,
+     "y": 0.16
+    }
+   ],
+   "spot": [
+    0.4311,
+    0.6587,
+    -0.5906
+   ],
+   "place": [
+    0.261,
+    0.775,
+    0.932
+   ]
+  },
+  {
+   "id": "cut-cable-loose-connector",
+   "title": "Cut cable with two loose plugs near the coil",
+   "seen": "A black cable with six cores comes out of the cabin below the ignition coil. Four of them, green, blue, white and black, lie cut off on the wiper motor's cover with bare copper at their ends. The brown one ends in a bare double connector, and the yellow one in a small plug beside the oil pressure sender. Both are plugged into nothing.",
+   "matters": "It is most likely left over from the gas system that the car once had. If one of the wires is live and touches metal, it blows a fuse at best and overheats the loom at worst.",
+   "check": "Clip a test lamp to the battery's negative post and touch each bare end and both plugs, key off and key on. Note which ones light it. If none does, the whole cable can come out. Otherwise disconnect the battery and insulate every end separately.",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161810",
+     "x": 0.73,
+     "y": 0.587
+    },
+    {
+     "time": "161758",
+     "x": 0.127,
+     "y": 0.215
+    },
+    {
+     "time": "161601",
+     "x": 0.213,
+     "y": 0.13
+    },
+    {
+     "time": "161603",
+     "x": 0.37,
+     "y": 0.39
+    }
+   ],
+   "at": [
+    0.29,
+    0.8,
+    -0.62
+   ],
+   "spot": [
+    0.29,
+    0.8,
+    -0.62
+   ],
+   "place": [
+    0.172,
+    0.866,
+    0.925
+   ]
+  },
+  {
+   "id": "ac-hose-near-header",
+   "title": "Air conditioning hose almost touches the exhaust header",
+   "seen": "The thinner air conditioning hose crosses the header pipe nearest the bulkhead with about 1 to 1.5 cm of air between them, measured on the 3D model and from four photos. It has no heat sleeve. No burn marks can be seen.",
+   "matters": "Header pipes get hot enough to harden rubber until it bursts. That would release the refrigerant and its oil onto the hot pipe. The gap can close when the engine rocks on its worn mounts.",
+   "check": "Engine cold: feel the underside of the hose for hard, shiny or cracked rubber. Tie the hose away from the header or fit a heat sleeve. Do not loosen its fittings, the system is under pressure.",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161547",
+     "x": 0.437,
+     "y": 0.36
+    },
+    {
+     "time": "161622",
+     "x": 0.485,
+     "y": 0.68
+    },
+    {
+     "time": "151105",
+     "x": 0.73,
+     "y": 0.35
+    }
+   ],
+   "spot": [
+    -0.3611,
+    0.5204,
+    -0.2276
+   ],
+   "place": [
+    -0.218,
+    0.68,
+    1.202
+   ]
+  },
+  {
+   "id": "engine-mounts-cracked",
+   "title": "Both front engine mounts are cracked",
+   "seen": "The rubber of both front engine mounts is crazed all over with open cracks. The mount on the battery side shows from below, ahead of the starter motor. The other one can be seen beneath the oil filter in photo 162003.",
+   "matters": "Tired mounts let the engine rock. That can cause knocks when you start, stop or pull away, bring the fan into its shroud and pull on hoses and pipes.",
+   "check": "Level ground, handbrake on, gearbox in neutral, nobody in front of the car: a helper blips the throttle while you watch from the side. The engine should move only a little and without a knock. Mounts are replaced with the engine held up by a jack and a block of wood under the sump (manual page 44).",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161903",
+     "x": 0.352,
+     "y": 0.24
+    },
+    {
+     "time": "161934",
+     "x": 0.415,
+     "y": 0.88
+    }
+   ],
+   "place": [
+    -0.224,
+    0.359,
+    1.36
+   ]
+  },
+  {
+   "id": "manifold-coolant-crust",
+   "title": "Dried crust at the inlet manifold joint",
+   "seen": "White, yellow and rust-brown crust sits on the joint between the cylinder head and the inlet manifold, beside the carburettor. A thin rusty line follows the joint upwards from it. Only one photo shows the spot.",
+   "matters": "Coolant warms this manifold (manual page 121), and seeping coolant leaves such crust when it dries. A bad gasket there loses coolant and can also let in air, which upsets the idle.",
+   "check": "Engine cold: note the coolant level in the radiator and wipe the crust off with a damp cloth. Look again with a lamp after two or three drives. New crust or a falling level confirms it.",
+   "sure": "likely",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "162006",
+     "x": 0.3,
+     "y": 0.465
+    }
+   ],
+   "spot": [
+    0.1864,
+    0.5541,
+    0.1002
+   ],
+   "place": [
+    0.146,
+    0.689,
+    1.378
+   ]
+  },
+  {
+   "id": "front-oil-leak",
+   "title": "Oil at the front of the engine, under the crank pulley",
+   "seen": "From below, the lower front cover and the front edge of the sump behind the crank pulley are coated in black, shiny, oily dirt.",
+   "matters": "Most likely the front crankshaft seal or the front end of the sump gasket weeps. It costs oil and softens the belts that run right there.",
+   "check": "Check the oil level. Engine cold and off: clean the area with a rag, put cardboard under the front of the engine overnight and look again after a short drive. Fresh oil around the pulley's hub points to the seal, oil along the lower edge to the sump gasket.",
+   "sure": "likely",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161934",
+     "x": 0.805,
+     "y": 0.3
+    },
+    {
+     "time": "161923",
+     "x": 0.207,
+     "y": 0.225
+    }
+   ],
+   "place": [
+    -0.057,
+    0.284,
+    1.617
+   ]
+  },
+  {
+   "id": "fuses-too-big",
+   "title": "Fuses that look too big",
+   "seen": "The fuse box holds four blue fuses, one orange and two brown-red ones marked 16. One clip is green with corrosion and three terminals are empty. The headlamp relay on the wheel arch holds three blue fuses and an orange one.",
+   "matters": "Blue normally means 25 A on this type of fuse. Ford's owner's manual (page 104) wants 16 A in places 1, 5, 6 and 7, 8 A in 3 and 4, and only 3 A in 2, which feeds the thin wires of the instrument lights. A fuse that is too big lets the wire burn before it blows. The headlamp relay should hold four of 8 A (page 88).",
+   "check": "Key off: take the fuses out one at a time and read the number on the metal strip. Start with number 2, the second from the windscreen. Fit the right sizes and clean the green clip.",
+   "sure": "likely",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161732",
+     "x": 0.754,
+     "y": 0.345
+    },
+    {
+     "time": "161704",
+     "x": 0.6,
+     "y": 0.19
+    }
+   ],
+   "spot": [
+    0.8496,
+    0.7373,
+    -0.5334
+   ],
+   "place": [
+    0.529,
+    0.821,
+    0.946
+   ]
+  },
+  {
+   "id": "oil-cap-breather-missing",
+   "title": "Breather hose is missing on the oil cap",
+   "seen": "The spigot on the oil filler cap is open, with nothing on it, and the rear wall of the air filter housing has an empty round hole. The rocker cover around the cap is speckled with black oil.",
+   "matters": "On cars from 1982 on, a small filter and a hose lead from the cap to that hole (catalogue page 279). Without them the engine breathes unfiltered air through the cap, and oil mist and smell get out. This wears the engine slowly but is not dangerous.",
+   "check": "Engine idling, hands and sleeves clear of the belts and the fan: lay a small card on the open spigot for a minute. It should be sucked on (manual page 31). If mist or smoke puffs out instead, have the ventilation valve and the compression checked. Then fit the hose or a small breather filter.",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161557",
+     "x": 0.436,
+     "y": 0.14
+    },
+    {
+     "time": "161810",
+     "x": 0.866,
+     "y": 0.047
+    },
+    {
+     "time": "151044",
+     "x": 0.187,
+     "y": 0.395
+    },
+    {
+     "time": "161812",
+     "x": 0.487,
+     "y": 0.075
+    }
+   ],
+   "spot": [
+    0.0042,
+    0.7474,
+    -0.3266
+   ],
+   "place": [
+    0.008,
+    0.825,
+    1.125
+   ]
+  },
+  {
+   "id": "open-hose-air-filter",
+   "title": "Hose from the air filter ends in the open",
+   "seen": "A thick rubber hose, open about 18 mm wide, is clamped to a stub under the air filter housing. Its other end is cut clean and hangs free at the front of the engine, next to the ignition leads on the distributor.",
+   "matters": "If the stub opens inside the filter ring, the engine swallows unfiltered air and dust through this hose. If it opens outside the ring, it does no harm. It may be left over from an attempt to replace the breather hose.",
+   "check": "Take off the air filter lid and see whether the stub opens inside or outside the paper ring. If it opens inside, close it with a plug, or use this hose for the oil cap's breather if it reaches.",
+   "sure": "certain",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161658",
+     "x": 0.29,
+     "y": 0.17
+    },
+    {
+     "time": "151120",
+     "x": 0.805,
+     "y": 0.44
+    },
+    {
+     "time": "151056",
+     "x": 0.38,
+     "y": 0.76
+    }
+   ],
+   "spot": [
+    0.176,
+    0.6719,
+    0.2768
+   ],
+   "place": [
+    0.151,
+    0.759,
+    1.493
+   ]
+  },
+  {
+   "id": "oil-gauge-unwired",
+   "title": "No wire on the sender of the oil pressure gauge",
+   "seen": "The large can at the back of the engine, on the driver's side, is the sender of the oil pressure gauge. The rubber cap on it ends in a closed tip, and no wire comes out. Right beside it a yellow wire with a small black plug hangs loose, plugged into nothing. It may belong here, but nothing proves it.",
+   "matters": "Without a wire the gauge in the console shows nothing. The red oil lamp is then the only warning, and it hangs on the small brass switch beside the sender.",
+   "check": "Key at II, engine off: the red oil lamp must light. If it doesn't, mend that before you drive. Then hold the loose yellow wire on bare metal through a small 12 V bulb, key at II. If the needle of the gauge moves, that is its wire: pull the rubber cap off the can and plug it on.",
+   "sure": "likely",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161614",
+     "x": 0.5,
+     "y": 0.36
+    },
+    {
+     "time": "161615",
+     "x": 0.458,
+     "y": 0.14
+    },
+    {
+     "time": "161603",
+     "x": 0.523,
+     "y": 0.588
+    }
+   ],
+   "spot": [
+    0.198,
+    0.4756,
+    -0.3765
+   ],
+   "place": [
+    0.126,
+    0.654,
+    1.075
+   ]
+  },
+  {
+   "id": "brake-switch-no-wire",
+   "title": "No wire on the brake valve's warning switch",
+   "seen": "A brown barrel, most likely the switch of the brake failure lamp, sits in the front end of the brake valve on the driver's inner wing. None of the photos shows a wire on it.",
+   "matters": "This switch lights the red lamp in the dashboard when one half of the brakes loses its pressure. Without the wire the lamp stays dark, and nothing warns you.",
+   "check": "Engine running: press the red lamp in the dashboard, it must light. Then look for a loose wire near the valve and hold its end on bare metal: the lamp must light without pressing.",
+   "sure": "unsure",
+   "level": "soon",
+   "photos": [
+    {
+     "time": "161642",
+     "x": 0.272,
+     "y": 0.79
+    },
+    {
+     "time": "161647",
+     "x": 0.31,
+     "y": 0.76
+    }
+   ],
+   "spot": [
+    0.7293,
+    0.502,
+    0.2105
+   ],
+   "place": [
+    0.494,
+    0.651,
+    1.414
+   ]
+  },
+  {
+   "id": "battery-minus-strands",
+   "title": "Negative cables end in bare strands",
+   "seen": "Two thick negative cables have no lug that can be seen. Their bare, browned copper strands are squeezed under a clamp plate, and some strands stick out. One of the cables is wrapped in tape at a bend.",
+   "matters": "A poor connection here gives slow starting, dim lights and wrong gauge readings.",
+   "check": "Set a multimeter to DC volts and measure between the battery's negative post and bare metal on the engine while a helper cranks it. More than about 0.5 V means a bad connection. Have proper lugs crimped on.",
+   "sure": "certain",
+   "level": "note",
+   "photos": [
+    {
+     "time": "151118",
+     "x": 0.293,
+     "y": 0.748
+    },
+    {
+     "time": "151057",
+     "x": 0.177,
+     "y": 0.256
+    }
+   ],
+   "spot": [
+    -0.6697,
+    0.6915,
+    0.4958
+   ],
+   "place": [
+    -0.37,
+    0.768,
+    1.68
+   ]
+  },
+  {
+   "id": "loom-tied-with-wire",
+   "title": "Loom behind the header is tied up with steel wire",
+   "seen": "Near the starter motor, a corrugated loom hangs from a twisted steel wire that is looped round the heater hose. The loom passes about 5 cm from the header pipes. Cream-coloured foam has been sprayed in beside it.",
+   "matters": "The wire can cut into the hose and the loom. If it breaks, the loom can fall against the hot header. It probably carries the starter's cables.",
+   "check": "Engine cold: replace the wire with clips fixed to the body and make sure that the loom cannot reach the header. Look for cuts in the hose and the loom where the wire sat.",
+   "sure": "certain",
+   "level": "note",
+   "photos": [
+    {
+     "time": "161545",
+     "x": 0.432,
+     "y": 0.42
+    },
+    {
+     "time": "161547",
+     "x": 0.31,
+     "y": 0.694
+    }
+   ],
+   "spot": [
+    -0.2369,
+    0.0772,
+    -0.3948
+   ],
+   "place": [
+    -0.152,
+    0.404,
+    1.077
+   ]
+  },
+  {
+   "id": "fan-shroud-torn",
+   "title": "Pieces are missing from the fan shroud's edge",
+   "seen": "The rear edge of the fan shroud has several torn bites with rough, pale edges near the top radiator hose.",
+   "matters": "The fan or a tool has hit it at some time. If it was the fan, the worn engine mounts are the likely reason.",
+   "check": "Engine off, key out: turn the fan by hand through a full turn and watch how close each blade comes to the shroud. Look for fresh scratches on the blade tips.",
+   "sure": "certain",
+   "level": "note",
+   "photos": [
+    {
+     "time": "151120",
+     "x": 0.125,
+     "y": 0.638
+    },
+    {
+     "time": "151056",
+     "x": 0.2,
+     "y": 0.335
+    }
+   ],
+   "spot": [
+    -0.133,
+    0.6256,
+    0.4443
+   ],
+   "place": [
+    -0.035,
+    0.726,
+    1.615
+   ]
+  },
+  {
+   "id": "distributor-cable-sheath",
+   "title": "Cable at the distributor has lost its sheath",
+   "seen": "Where a cable enters its rubber boot at the distributor, the black sheath has pulled back and the red core shows.",
+   "matters": "The red core has its own insulation, so it works for now. The cable seems to run to the ignition coil. If it chafes through or breaks, the engine stops.",
+   "check": "Engine off: look for cuts in the red core and pull on the cable lightly. Cover the gap with heat-shrink or self-sealing tape, and fix the cable so that it does not pull.",
+   "sure": "certain",
+   "level": "note",
+   "photos": [
+    {
+     "time": "161658",
+     "x": 0.632,
+     "y": 0.5
+    },
+    {
+     "time": "161957",
+     "x": 0.383,
+     "y": 0.242
+    }
+   ],
+   "spot": [
+    0.3772,
+    0.4894,
+    0.1474
+   ],
+   "place": [
+    0.269,
+    0.646,
+    1.394
+   ]
+  },
+  {
+   "id": "ac-switch-wires",
+   "title": "Loose wires on the air conditioning switch, above the belt",
+   "seen": "The connectors on the pressure switch on top of the compressor are half bare, with loose sleeves and tape. The wire then runs unfixed about 3 to 4 cm above the compressor's belt.",
+   "matters": "If the two connectors touch each other, the switch no longer protects the compressor. If the wire drops, the belt cuts it.",
+   "check": "Engine off: tie the wire back so that it cannot reach the belt, and cover both connectors with heat-shrink.",
+   "sure": "certain",
+   "level": "note",
+   "photos": [
+    {
+     "time": "162022",
+     "x": 0.525,
+     "y": 0.402
+    },
+    {
+     "time": "161549",
+     "x": 0.836,
+     "y": 0.265
+    }
+   ],
+   "spot": [
+    -0.4376,
+    0.6871,
+    0.335
+   ],
+   "place": [
+    -0.233,
+    0.769,
+    1.565
+   ]
+  },
+  {
+   "id": "core-plug-resealed",
+   "title": "Core plug in the engine block has been resealed",
+   "seen": "A core plug in the side of the block, behind the exhaust header, is bare metal with black sealant round it. There are rust runs below it. It looks dry.",
+   "matters": "Someone has probably stopped a coolant leak here. As long as it stays dry it does not matter.",
+   "check": "After a drive, with the engine off, look under the plug with a lamp for damp or a drip. Do not touch the header, it stays hot for a long time.",
+   "sure": "likely",
+   "level": "note",
+   "photos": [
+    {
+     "time": "162039",
+     "x": 0.6,
+     "y": 0.72
+    },
+    {
+     "time": "161622",
+     "x": 0.56,
+     "y": 0.45
+    }
+   ],
+   "spot": [
+    -0.1169,
+    0.2067,
+    -0.196
+   ],
+   "place": [
+    -0.064,
+    0.48,
+    1.199
+   ]
+  },
+  {
+   "id": "radiator-corner-crust",
+   "title": "Green crust on a corner of the radiator",
+   "seen": "The corner of the radiator's top tank next to the coolant bottle has green-white crust, and brown run marks follow the tank's rear edge.",
+   "matters": "Green crust is corroded copper or brass. It may mark a tiny leak at the seam, or just old spills from the cap.",
+   "check": "Engine cold: wipe the corner clean and dry. After the next drive, once it has cooled down, press white paper on it. A damp or coloured spot means a leak that a radiator shop can solder.",
+   "sure": "unsure",
+   "level": "note",
+   "photos": [
+    {
+     "time": "161655",
+     "x": 0.12,
+     "y": 0.205
+    },
+    {
+     "time": "151054",
+     "x": 0.093,
+     "y": 0.52
+    },
+    {
+     "time": "151122",
+     "x": 0.215,
+     "y": 0.815
+    }
+   ],
+   "spot": [
+    0.2939,
+    0.6517,
+    0.6507
+   ],
+   "place": [
+    0.246,
+    0.735,
+    1.721
+   ]
+  },
+  {
+   "id": "front-rail-rust",
+   "level": "note",
+   "sure": "certain",
+   "title": "Surface rust on the front rail beside the battery",
+   "seen": "The top of the rail between the battery and the washer tank has lost its paint and is brown.",
+   "matters": "It is only on the surface now. Battery acid and washer water make it go deeper with time.",
+   "check": "Take the battery out, brush the rail to bare metal and paint it with rust primer. Look at the tray under the battery too.",
+   "photos": [
+    {
+     "time": "151040",
+     "x": 0.435,
+     "y": 0.396,
+     "share": 0.25
+    }
+   ],
+   "spot": [
+    -0.615,
+    0.3293,
+    -0.1562
+   ],
+   "place": [
+    -0.375,
+    0.558,
+    1.256
+   ]
+  }
+ ],
+ "fitted": [
+  {
+   "part": "Ignition system",
+   "what": "Most likely electronic. One sheath with a red and a black wire runs between the distributor and the two terminals of the coil, and no condenser or separate module can be seen. Not proven: look under the distributor cap.",
+   "photo": {
+    "time": "161606",
+    "x": 0.24,
+    "y": 0.485
+   }
+  },
+  {
+   "part": "Ignition coil",
+   "what": "Silver can with a worn red label. Only parts of the words can be read (\"...TENCIA\", \"IGNITION\"), no brand",
+   "photo": {
+    "time": "161758",
+    "x": 0.605,
+    "y": 0.42
+   }
+  },
+  {
+   "part": "Ignition leads",
+   "what": "Ferrazzi Competición, 9 mm, orange",
+   "photo": {
+    "time": "161551",
+    "x": 0.487,
+    "y": 0.235
+   }
+  },
+  {
+   "part": "Battery",
+   "what": "Uboldi, 12 V, 65 Ah, 480 A cold cranking at -18 °C, maintenance-free, made in Argentina",
+   "photo": {
+    "time": "161540",
+    "x": 0.628,
+    "y": 0.486
+   }
+  },
+  {
+   "part": "Carburettor",
+   "what": "Stamped 104000109 and, only partly readable, 86E?-9510-H?. The 86 suggests a part from 1986, so a replacement",
+   "photo": {
+    "time": "162006",
+    "x": 0.47,
+    "y": 0.36
+   }
+  },
+  {
+   "part": "Inlet manifold",
+   "what": "Cast number 82BR-9425-B",
+   "photo": {
+    "time": "161658",
+    "x": 0.46,
+    "y": 0.24
+   }
+  },
+  {
+   "part": "Exhaust header",
+   "what": "Tubular, four pipes into one. Ford's header for the SP is tubular too, but joins into two outlets (catalogue page 247, number 48), so this one seems to be a replacement",
+   "photo": {
+    "time": "161545",
+    "x": 0.478,
+    "y": 0.5
+   }
+  },
+  {
+   "part": "Fuel filter",
+   "what": "White plastic, three connections, no brand readable. It hangs on its hoses",
+   "photo": {
+    "time": "162000",
+    "x": 0.8,
+    "y": 0.65
+   }
+  },
+  {
+   "part": "Fuel hose beside the cracked one",
+   "what": "Marked NORFLEX, Fuel Injection, looks new",
+   "photo": {
+    "time": "151122",
+    "x": 0.797,
+    "y": 0.577
+   }
+  },
+  {
+   "part": "Oil filter",
+   "what": "Motorcraft, white with red stripes. The name can be read in photo 162003",
+   "photo": {
+    "time": "161617",
+    "x": 0.5,
+    "y": 0.7
+   }
+  },
+  {
+   "part": "Crankcase ventilation valve",
+   "what": "Green plastic, clamped into the hoses below the carburettor",
+   "photo": {
+    "time": "162000",
+    "x": 0.235,
+    "y": 0.1
+   }
+  },
+  {
+   "part": "Air conditioning compressor",
+   "what": "Nippondenso. The type on its plate cannot be read, Ford's catalogue lists a 6P148A",
+   "photo": {
+    "time": "161551",
+    "x": 0.918,
+    "y": 0.745
+   }
+  },
+  {
+   "part": "Air conditioning hose",
+   "what": "Galaxy SLE 4890, 1/2 in (13 mm), marked R-134a / R-1234yf, so newer than the car. No label shows which refrigerant is in the system",
+   "photo": {
+    "time": "161547",
+    "x": 0.455,
+    "y": 0.387
+   }
+  },
+  {
+   "part": "Air conditioning belt",
+   "what": "Yule Shakti Top Notch Premium, A52, 1321, made in India",
+   "photo": {
+    "time": "162016",
+    "x": 0.385,
+    "y": 0.4
+   }
+  },
+  {
+   "part": "Air conditioning pressure switch",
+   "what": "Marked PY203, 23A",
+   "photo": {
+    "time": "162022",
+    "x": 0.525,
+    "y": 0.402
+   }
+  },
+  {
+   "part": "Power steering belt",
+   "what": "Keilriemen Automotive, AVX13x1100, looks good",
+   "photo": {
+    "time": "162016",
+    "x": 0.35,
+    "y": 0.64
+   }
+  },
+  {
+   "part": "Brake master cylinder",
+   "what": "Cast letters look like MP08. Two reservoirs with Tensa caps, made in Argentina",
+   "photo": {
+    "time": "161640",
+    "x": 0.243,
+    "y": 0.47
+   }
+  },
+  {
+   "part": "Brake servo hose",
+   "what": "Motorcraft, made in Argentina, no damage seen",
+   "photo": {
+    "time": "161704",
+    "x": 0.15,
+    "y": 0.633
+   }
+  }
+ ],
+ "not_visible": [
+  "Fan belt (water pump and alternator): only a blurred strip shows, its cracks and tension cannot be judged",
+  "Alternator, its cables and its bracket",
+  "Brake fluid level: the yellowed reservoirs hide it, photograph them with the caps off",
+  "Power steering pump from behind: both hose connections and the fluid level",
+  "Distributor inside: contact points or electronic pickup, rotor and cap contacts",
+  "Distributor's vacuum capsule and its hose",
+  "Fuel pump with both hose ends, seen close up",
+  "Clamp at the foot of the battery that holds it in its tray",
+  "Lower radiator hose at both ends, with its clamps",
+  "Both ends of the earth strap between engine and body: the middle of a flat braid shows behind the header",
+  "Exhaust header at the cylinder nearest the radiator, where the compressor hides the joint and its bolts",
+  "Engine oil on the dipstick",
+  "Spark plugs",
+  "Engine mount on the brake servo side from below"
+ ]
+}

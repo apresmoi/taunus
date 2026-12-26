@@ -1,0 +1,536 @@
+/* The books: their contents, a page, and what is known about it. The colours and sizes are those of
+   style.css; `.book` can stand in any element. */
+
+.book {
+  --number: ui-monospace, 'SF Mono', Menlo, Consolas, 'Roboto Mono', monospace;
+  container: book / size;
+  width: 100%;
+  height: 100%;
+}
+
+/* As a page of its own */
+#book {
+  position: fixed;
+  inset: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.book .layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.book :is(h2, h3, p, ul, ol) {
+  margin: 0;
+}
+
+.book :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.book :is(.parts, .about, header) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.book a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.book .number {
+  font-family: var(--number);
+}
+
+.book button:disabled {
+  opacity: 0.4;
+}
+
+/* Contents and search */
+
+.book .contents {
+  grid-area: contents;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: var(--gap);
+}
+
+.book input {
+  flex: none;
+  height: var(--control);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: #0000004d;
+}
+
+.book .contents .list {
+  position: static;
+  display: block;
+  min-height: 0;
+  max-height: none;
+}
+
+.book .contents p {
+  padding: 10px 8px;
+}
+
+.book .list button {
+  display: grid;
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  padding: 5px 8px;
+  white-space: normal;
+}
+
+.book .list .title,
+.book .list .title[aria-expanded='true'] {
+  align-items: center;
+  color: var(--text);
+}
+
+.book .list [aria-expanded='true'] + div {
+  padding-bottom: 8px;
+}
+
+.book .list .group {
+  grid-template-columns: 50px 1fr;
+  align-items: baseline;
+  align-content: center;
+  padding-left: 14px;
+}
+
+/* A chapter of one section */
+.book .list .lone {
+  grid-template-columns: 1fr;
+  padding-left: 8px;
+}
+
+.book .list .lone small {
+  display: none;
+}
+
+.book .list small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.book .list .other {
+  color: #ededeb80;
+}
+
+.book .list .other small {
+  color: inherit;
+}
+
+.book .list [aria-current] small {
+  color: inherit;
+}
+
+/* The page */
+
+.book header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 var(--gap);
+}
+
+.book header h2 {
+  font-size: 15px;
+}
+
+.book header p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.book header > div {
+  min-width: 0;
+}
+
+.book .back {
+  flex: none;
+  height: var(--control);
+  margin-left: calc(-1 * var(--gap));
+  padding: 0 10px 0 var(--gap);
+}
+
+.book .stage {
+  grid-area: stage;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.book .drawing {
+  position: absolute;
+  inset: 0;
+}
+
+.book canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.book canvas:active {
+  cursor: grabbing;
+}
+
+.book .missing::after {
+  content: 'This page could not be loaded.';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #1c1d1f;
+}
+
+.book .spots {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.book .spots span {
+  --size: var(--ring);
+  position: absolute;
+  width: calc(var(--size) + var(--letters) * var(--letter));
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc((var(--size) + var(--letters) * var(--letter)) / -2);
+  border-radius: 100px;
+  background: #ff7f4526;
+}
+
+.book .spots .leads {
+  background: #2f7fd12b;
+}
+
+.book .spots .pointed {
+  outline: 2px solid #1c1d1f99;
+}
+
+.book .spots .chosen {
+  --size: var(--chosen);
+  z-index: 1;
+  background: #ff7f4538;
+  outline: 3px solid #f0561d;
+}
+
+/* A frame around something on the page */
+.book .spots i {
+  position: absolute;
+  border-radius: 2px;
+  background: #ff7f4533;
+  outline: 2px solid #f0561d;
+  outline-offset: 2px;
+}
+
+.book :is(.pages, .reset, .note) {
+  position: absolute;
+  top: var(--gap);
+  border-radius: 8px;
+  background: #1c1d1ff2;
+}
+
+.book .pages {
+  left: var(--gap);
+  display: flex;
+  max-width: calc(100% - 2 * var(--gap));
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.book .pages[hidden],
+.book .reset[hidden],
+.book .note:empty {
+  display: none;
+}
+
+.book .pages button {
+  flex: none;
+  height: calc(var(--control) - 6px);
+  white-space: nowrap;
+  color: var(--quiet);
+}
+
+.book .pages [aria-pressed='true'] {
+  color: var(--text);
+  background: #ffffff24;
+}
+
+.book .reset {
+  right: var(--gap);
+}
+
+.book .note {
+  top: auto;
+  bottom: var(--gap);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--gap));
+  padding: 6px 12px;
+}
+
+/* What is known about the page */
+
+.book .side {
+  grid-area: side;
+  min-height: 0;
+  background: #232528;
+}
+
+.book :is(.parts, .about) {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.book .about {
+  padding: 16px;
+}
+
+.book .about h2 {
+  font-size: 15px;
+}
+
+.book .about h3 {
+  margin: 18px 0 2px;
+  font-size: 13px;
+}
+
+.book .about p,
+.book .key {
+  margin-top: 8px;
+}
+
+.book .key li {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 3px solid #ffffff26;
+}
+
+.book .key .yes {
+  border-color: var(--fits);
+}
+
+.book .key .depends {
+  border-color: var(--depends);
+}
+
+/* What could not be read with certainty */
+.book .doubt {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.book .doubt b {
+  color: #ff9d8a;
+}
+
+.book summary {
+  width: max-content;
+  min-height: var(--control);
+  align-content: center;
+  color: var(--quiet);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .book :is(.title, .copy, .back, .reset, .pages button, .list button):hover {
+    background-color: #ffffff1f;
+  }
+
+  .book .reset:hover {
+    background-color: #35373a;
+  }
+
+  .book .list [aria-current]:hover {
+    background-color: var(--accent);
+  }
+}
+
+@media (pointer: coarse) {
+  .book input {
+    font-size: 16px; /* Safari on phones zooms into fields with smaller text */
+  }
+
+  .book .list button {
+    min-height: 42px;
+  }
+
+  .book .title {
+    min-height: 46px;
+  }
+}
+
+/* Narrow: the contents, or a page with what is known about it below, and a bar to divide the height */
+
+.book .layout {
+  grid-template: auto minmax(0, var(--drawing, 1.1fr)) 18px minmax(0, 1fr) / 100%;
+  grid-template-areas: 'header' 'stage' 'divider' 'side';
+}
+
+.book .layout[data-show='contents'] {
+  grid-template: minmax(0, 1fr) / 100%;
+  grid-template-areas: 'contents';
+}
+
+.book [data-show='contents'] :is(header, .stage, .divider, .side),
+.book [data-show='page'] .contents {
+  display: none;
+}
+
+.book .divider {
+  grid-area: divider;
+  display: grid;
+  place-items: center;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: #232528;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.book .divider::before {
+  content: '';
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ffffff4d;
+}
+
+@container book (max-width: 899px) {
+  .book header {
+    min-height: calc(var(--control) + 10px);
+    padding-block: 4px;
+  }
+}
+
+/* A phone held sideways, or a window as low as that */
+@container book (min-width: 560px) and (max-width: 899px) and (max-height: 560px) {
+  .book .layout[data-show='page'] {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 300px;
+    grid-template-areas: 'stage header' 'stage side';
+  }
+
+  .book [data-show] .divider {
+    display: none;
+  }
+}
+
+/* Wide: all of it side by side */
+@container book (min-width: 900px) {
+  .book .layout,
+  .book .layout[data-show='contents'] {
+    grid-template: auto minmax(0, 1fr) / 280px minmax(0, 1fr) 340px;
+    grid-template-areas: 'contents stage header' 'contents stage side';
+  }
+
+  .book [data-show] :is(.contents, header, .side) {
+    display: flex;
+  }
+
+  .book [data-show] .stage {
+    display: block;
+  }
+
+  .book .side > * {
+    flex: 1;
+  }
+
+  .book header {
+    align-items: flex-start;
+    padding: 14px 16px 10px;
+    background: #232528;
+  }
+
+  .book header p {
+    white-space: normal;
+  }
+
+  .book [data-show] :is(.back, .divider) {
+    display: none;
+  }
+}
+
+@container book (min-width: 1300px) {
+  .book .layout,
+  .book .layout[data-show='contents'] {
+    grid-template-columns: 310px minmax(0, 1fr) 400px;
+  }
+}
+
+/* On the sheet over a 3D page the button that closes it stands in the corner. */
+.book-sheet .book header {
+  padding-right: calc(var(--control) + 14px);
+}
+
+/* On a page of its own the switches lie on top of the book, above its contents. */
+
+#tools:has(#books) {
+  right: auto;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#books {
+  display: flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+  pointer-events: auto;
+}
+
+#books a {
+  display: grid;
+  align-items: center;
+  height: calc(var(--control) - 6px);
+  padding: 0 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+#books [aria-current] {
+  color: var(--text);
+  background: #ffffff24;
+}
+
+#book .contents {
+  padding-top: calc(2 * var(--control) + 2 * var(--gap) + 8px);
+}
+
+@media (max-width: 899px) {
+  #book [data-show='page'] {
+    padding-top: calc(var(--control) + 2 * var(--gap));
+  }
+
+  body:has(#book [data-show='page']) #books {
+    display: none;
+  }
+}
+
+body:not([data-state='ready']) #book {
+  visibility: hidden;
+}

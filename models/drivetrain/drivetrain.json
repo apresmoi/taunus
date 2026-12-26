@@ -1,0 +1,3127 @@
+{
+ "gearbox": {
+  "type": "Ford type 9 (N), five speeds, part 839T-7003-MD",
+  "why": [
+   "The gear knob in the photos 162322 and 162325 shows R 1 3 5 over 2 4.",
+   "The catalogue lists a five-speed box from 1983, pages 325 to 331, printed 28-1-83, and its gear lever (p. 192) for the Ghia and the GT SP.",
+   "Its drawings show the layout of Ford's type 9: fifth gear in the extension behind the case, and one selector rail.",
+   "In the photos the gear lever stands and the propshaft ends where the length of a type 9 puts them; the four-speed box is 82 to 85 mm shorter.",
+   "Ford presented the SP5 on 5 April 1983 with a five-speed box as standard: 3.65, 1.97, 1.37, 1.00, 0.82, reverse 3.66.",
+   "No photo shows the gearbox itself, so its number has not been read."
+  ]
+ },
+ "wheel-faces": {
+  "left": [
+   0.767,
+   0.28,
+   -1.289
+  ],
+  "right": [
+   -0.767,
+   0.28,
+   -1.289
+  ]
+ },
+ "parts": {
+  "clutch-disc": {
+   "name": "Clutch driven plate",
+   "es": "Disco de embrague",
+   "id": "clutch-disc",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "18"
+    }
+   ],
+   "material": "friction material",
+   "exact": "catalogue",
+   "source": "215 mm, six springs, 23 splines x 1 in: Wobron 67066, docs/shop/more.json",
+   "explode": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "step": 9
+  },
+  "clutch-pressure-plate": {
+   "name": "Clutch cover and pressure plate",
+   "es": "Placa de presión del embrague",
+   "id": "clutch-pressure-plate",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "19"
+    },
+    {
+     "page": 298,
+     "fig": "15"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "drawing, scaled with the 215.9 mm plate; bolt circle estimated",
+   "explode": [
+    0.0,
+    0.0,
+    -0.28
+   ],
+   "step": 8
+  },
+  "clutch-release-bearing": {
+   "name": "Clutch release bearing",
+   "es": "Collar y cojinete de desembrague",
+   "id": "clutch-release-bearing",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "16"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "catalogue",
+   "source": "33.5 x 64 x 43 mm: VKC 5008, docs/shop/more.json",
+   "explode": [
+    0.0,
+    0.0,
+    -0.38
+   ],
+   "step": 7
+  },
+  "clutch-fork": {
+   "name": "Clutch release fork",
+   "es": "Horquilla de desembrague",
+   "id": "clutch-fork",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "11"
+    },
+    {
+     "page": 298,
+     "fig": "13"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "drawing, scaled with the 215.9 mm plate",
+   "explode": [
+    0.12,
+    -0.04,
+    -0.43
+   ],
+   "step": 7
+  },
+  "clutch-fork-boot": {
+   "name": "Clutch fork gaiter",
+   "es": "Guardapolvo de la horquilla",
+   "id": "clutch-fork-boot",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "drawing; fits the window in the bell housing",
+   "explode": [
+    0.3,
+    0.0,
+    -0.44
+   ],
+   "step": 5
+  },
+  "clutch-cable": {
+   "name": "Clutch cable",
+   "es": "Cable de embrague",
+   "id": "clutch-cable",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "25"
+    }
+   ],
+   "material": "plastic",
+   "exact": "scan",
+   "source": "route measured where it shows, beside the pan, over the front rail and at the bulkhead, 3 to 10 mm; under the brake servo it is estimated. Its sheath is 1250 mm long this way, about 100 more than the cable that shops sell would leave (1335 mm with its bare ends, Fremec 187, docs/shop/more.json)",
+   "explode": [
+    0.22,
+    0.1,
+    -0.05
+   ],
+   "step": 3
+  },
+  "engine-rear-plate": {
+   "name": "Engine rear plate",
+   "es": "Placa trasera de motor",
+   "id": "engine-rear-plate",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "5"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "outline of the bell housing; the openings from the drawing",
+   "explode": [
+    0.0,
+    -0.01,
+    -0.16
+   ],
+   "step": 10
+  },
+  "bell-housing": {
+   "name": "Bell housing",
+   "es": "Cubrevolante (campana)",
+   "id": "bell-housing",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "1"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "170 mm deep so that the standard input shaft reaches the crankshaft; bolts to the engine as in engine/dimensions.json; shape from the drawing",
+   "explode": [
+    0.0,
+    -0.02,
+    -0.56
+   ],
+   "step": 6
+  },
+  "gearbox-case": {
+   "name": "Gearbox case",
+   "es": "Carcasa de la caja",
+   "id": "gearbox-case",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "2"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "proportions of the section in the manual, p. 152, and of the catalogue's drawing; length follows from published distances to mount and lever",
+   "explode": [
+    0.0,
+    -0.06,
+    -0.76
+   ],
+   "step": 14
+  },
+  "gearbox-cover": {
+   "name": "Gearbox top cover",
+   "es": "Tapa de la caja",
+   "id": "gearbox-cover",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "3"
+    },
+    {
+     "page": 325,
+     "fig": "5"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "drawing; ten bolts, catalogue p. 326",
+   "explode": [
+    0.0,
+    0.62,
+    -0.76
+   ],
+   "step": 7
+  },
+  "gearbox-extension": {
+   "name": "Gearbox extension housing",
+   "es": "Extensión de la caja",
+   "id": "gearbox-extension",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "11"
+    },
+    {
+     "page": 325,
+     "fig": "21"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "777 mm overall, 730 to the lever and 533 to the mount are published for this gearbox (locust.org.uk); shape from the drawing",
+   "explode": [
+    0.0,
+    -0.06,
+    -1.0
+   ],
+   "step": 8
+  },
+  "input-bearing-retainer": {
+   "name": "Front bearing retainer and guide sleeve",
+   "es": "Manguito de guía",
+   "id": "input-bearing-retainer",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "8"
+    },
+    {
+     "page": 325,
+     "fig": "9"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "sleeve for the 33.5 mm release bearing, seal 28 x 40 x 8.2 mm (DBH 6682-5, docs/shop/more.json); the rest from the drawing",
+   "explode": [
+    0.0,
+    -0.02,
+    -0.64
+   ],
+   "step": 9
+  },
+  "gearbox-rear-seal": {
+   "name": "Gearbox rear oil seal",
+   "es": "Retén de aceite trasero",
+   "id": "gearbox-rear-seal",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "19"
+    }
+   ],
+   "material": "rubber",
+   "exact": "catalogue",
+   "source": "34.93 x 49.6 x 13 mm: DBH 6683-0, docs/shop/more.json",
+   "explode": [
+    0.0,
+    -0.06,
+    -1.13
+   ],
+   "step": 5
+  },
+  "reverse-light-switch": {
+   "name": "Reversing light switch",
+   "es": "Interruptor de luz de retroceso",
+   "id": "reverse-light-switch",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "23"
+    }
+   ],
+   "material": "plastic",
+   "exact": "drawing",
+   "source": "place from the manual, p. 154",
+   "explode": [
+    0.14,
+    0.02,
+    -1.0
+   ],
+   "step": 5
+  },
+  "speedometer-gear": {
+   "name": "Speedometer driven gear",
+   "es": "Engranaje conducido del velocímetro",
+   "id": "speedometer-gear",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "25"
+    },
+    {
+     "page": 325,
+     "fig": "26"
+    }
+   ],
+   "material": "plastic",
+   "exact": "drawing",
+   "source": "510 mm behind the engine; tooth count estimated",
+   "explode": [
+    0.16,
+    -0.08,
+    -1.0
+   ],
+   "step": 5
+  },
+  "input-shaft": {
+   "name": "Input shaft with fourth gear, 18 teeth",
+   "es": "Árbol primario",
+   "id": "input-shaft",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "2"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "1 in shaft with 23 splines and 18 teeth, published for the type 9 box; layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.3,
+    -0.58
+   ],
+   "step": 11
+  },
+  "input-shaft-bearing": {
+   "name": "Input shaft ball bearing",
+   "es": "Cojinete de bolas del primario",
+   "id": "input-shaft-bearing",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "3"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "drawing",
+   "source": "standard size nearest to the section in the manual, p. 152",
+   "explode": [
+    0.0,
+    0.3,
+    -0.52
+   ],
+   "step": 11
+  },
+  "main-shaft": {
+   "name": "Main shaft with synchroniser hubs",
+   "es": "Árbol secundario",
+   "id": "main-shaft",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "6"
+    },
+    {
+     "page": 325,
+     "fig": "24"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.3,
+    -0.76
+   ],
+   "step": 13
+  },
+  "gear-third": {
+   "name": "Third gear, 21 teeth",
+   "es": "Piñón de 3ª velocidad",
+   "id": "gear-third",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "13"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "manual",
+   "source": "teeth counted in the manual, p. 149-150; together they give the ratios Ford printed for the SP5. Size from the distance between the shafts, 72 mm, which is scaled from the section in the manual, p. 152",
+   "explode": [
+    0.0,
+    0.42,
+    -0.718
+   ],
+   "step": 12
+  },
+  "gear-second": {
+   "name": "Second gear, 25 teeth",
+   "es": "Piñón de 2ª velocidad",
+   "id": "gear-second",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "10"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "manual",
+   "source": "teeth counted in the manual, p. 149-150; together they give the ratios Ford printed for the SP5. Size from the distance between the shafts, 72 mm, which is scaled from the section in the manual, p. 152",
+   "explode": [
+    0.0,
+    0.42,
+    -0.752
+   ],
+   "step": 12
+  },
+  "gear-first": {
+   "name": "First gear, 29 teeth",
+   "es": "Piñón de 1ª velocidad",
+   "id": "gear-first",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "22"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "manual",
+   "source": "teeth counted in the manual, p. 149-150; together they give the ratios Ford printed for the SP5. Size from the distance between the shafts, 72 mm, which is scaled from the section in the manual, p. 152",
+   "explode": [
+    0.0,
+    0.42,
+    -0.87
+   ],
+   "step": 12
+  },
+  "gear-fifth": {
+   "name": "Fifth gear, 19 teeth, with its synchroniser hub",
+   "es": "Piñón de 5ª velocidad",
+   "id": "gear-fifth",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "27"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "estimated",
+   "source": "the tooth count is not in any source: 19/44 gives the printed 0.82, and with a 19/33 input pair the 0.75 sold for the same gears",
+   "explode": [
+    0.0,
+    0.42,
+    -0.96
+   ],
+   "step": 10
+  },
+  "synchro-third-fourth": {
+   "name": "Synchroniser sleeve, third and fourth gear",
+   "es": "Sincronizador de 3ª y 4ª",
+   "id": "synchro-third-fourth",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "16"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.42,
+    -0.66
+   ],
+   "step": 12
+  },
+  "synchro-first-second": {
+   "name": "Synchroniser sleeve, first and second gear, with the reverse gear, 31 teeth",
+   "es": "Sincronizador de 1ª y 2ª con engranaje de retroceso",
+   "id": "synchro-first-second",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "7"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "manual",
+   "source": "teeth counted in the manual, p. 149-150; together they give the ratios Ford printed for the SP5. Size from the distance between the shafts, 72 mm, which is scaled from the section in the manual, p. 152",
+   "explode": [
+    0.0,
+    0.42,
+    -0.8
+   ],
+   "step": 12
+  },
+  "synchro-fifth": {
+   "name": "Synchroniser sleeve, fifth gear",
+   "es": "Sincronizador de 5ª",
+   "id": "synchro-fifth",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "29"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.42,
+    -1.012
+   ],
+   "step": 10
+  },
+  "baulk-rings-third-fourth": {
+   "name": "Synchroniser rings, third and fourth gear",
+   "es": "Anillos sincronizadores de 3ª y 4ª",
+   "id": "baulk-rings-third-fourth",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "14"
+    }
+   ],
+   "material": "bronze",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.54,
+    -0.674
+   ],
+   "step": 12
+  },
+  "baulk-rings-first-second": {
+   "name": "Synchroniser rings, first and second gear",
+   "es": "Anillos sincronizadores de 1ª y 2ª",
+   "id": "baulk-rings-first-second",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "8"
+    }
+   ],
+   "material": "bronze",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.54,
+    -0.805
+   ],
+   "step": 12
+  },
+  "baulk-ring-fifth": {
+   "name": "Synchroniser ring, fifth gear",
+   "es": "Anillo sincronizador de 5ª",
+   "id": "baulk-ring-fifth",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "32"
+    }
+   ],
+   "material": "bronze",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.42,
+    -1.04
+   ],
+   "step": 10
+  },
+  "fifth-cone": {
+   "name": "Synchroniser cone, fifth gear",
+   "es": "Cono sincronizador de 5ª",
+   "id": "fifth-cone",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "33"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.42,
+    -1.08
+   ],
+   "step": 10
+  },
+  "main-shaft-bearing": {
+   "name": "Main shaft ball bearing",
+   "es": "Cojinete de bolas del secundario",
+   "id": "main-shaft-bearing",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "24"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "drawing",
+   "source": "standard size nearest to the section in the manual, p. 152",
+   "explode": [
+    0.0,
+    0.42,
+    -0.915
+   ],
+   "step": 11
+  },
+  "layshaft": {
+   "name": "Layshaft gear cluster: 34, 29, 24, 16 and 15 teeth",
+   "es": "Tren fijo de engranajes",
+   "id": "layshaft",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "36"
+    },
+    {
+     "page": 327,
+     "fig": "35"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "manual",
+   "source": "teeth counted in the manual, p. 149-150; together they give the ratios Ford printed for the SP5. Size from the distance between the shafts, 72 mm, which is scaled from the section in the manual, p. 152",
+   "explode": [
+    0.3,
+    0.02,
+    -0.76
+   ],
+   "step": 13
+  },
+  "layshaft-pin": {
+   "name": "Layshaft spindle",
+   "es": "Árbol intermediario",
+   "id": "layshaft-pin",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "37"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.42,
+    0.02,
+    -0.76
+   ],
+   "step": 13
+  },
+  "layshaft-bearing": {
+   "name": "Layshaft ball bearing",
+   "es": "Cojinete de bolas del tren fijo",
+   "id": "layshaft-bearing",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "38"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "drawing",
+   "source": "standard size nearest to the drawing",
+   "explode": [
+    0.3,
+    0.02,
+    -0.85
+   ],
+   "step": 11
+  },
+  "layshaft-fifth-gear": {
+   "name": "Fifth gear on the layshaft, 44 teeth, with its nut",
+   "es": "Engranaje de 5ª del tren fijo",
+   "id": "layshaft-fifth-gear",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "40"
+    },
+    {
+     "page": 327,
+     "fig": "42"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "estimated",
+   "source": "tooth count: see gear-fifth",
+   "explode": [
+    0.3,
+    0.02,
+    -0.9
+   ],
+   "step": 10
+  },
+  "reverse-idler": {
+   "name": "Reverse idler gear",
+   "es": "Piñón intermedio de marcha atrás",
+   "id": "reverse-idler",
+   "catalogue": [
+    {
+     "page": 327,
+     "fig": "43"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "estimated",
+   "source": "18 teeth estimated, they do not change the ratio; module chosen so that its two partners pass each other",
+   "explode": [
+    0.2,
+    -0.02,
+    -0.76
+   ],
+   "step": 13
+  },
+  "selector-rail": {
+   "name": "Selector rail",
+   "es": "Eje de cambios",
+   "id": "selector-rail",
+   "catalogue": [
+    {
+     "page": 330,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing; height from the manual, p. 152",
+   "explode": [
+    0.0,
+    0.54,
+    -0.76
+   ],
+   "step": 10
+  },
+  "selector-fork-third-fourth": {
+   "name": "Selector fork, third and fourth gear",
+   "es": "Horquilla de 3ª y 4ª",
+   "id": "selector-fork-third-fourth",
+   "catalogue": [
+    {
+     "page": 330,
+     "fig": "6"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.66,
+    -0.689
+   ],
+   "step": 11
+  },
+  "selector-fork-first-second": {
+   "name": "Selector fork, first and second gear",
+   "es": "Horquilla de 1ª y 2ª",
+   "id": "selector-fork-first-second",
+   "catalogue": [
+    {
+     "page": 330,
+     "fig": "5"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.66,
+    -0.79
+   ],
+   "step": 11
+  },
+  "selector-fork-fifth": {
+   "name": "Selector fork, fifth gear",
+   "es": "Horquilla de 5ª",
+   "id": "selector-fork-fifth",
+   "catalogue": [
+    {
+     "page": 330,
+     "fig": "7"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.66,
+    -0.93
+   ],
+   "step": 10
+  },
+  "reverse-lever": {
+   "name": "Reverse relay lever",
+   "es": "Palanca intermedia de marcha atrás",
+   "id": "reverse-lever",
+   "catalogue": [
+    {
+     "page": 330,
+     "fig": "9"
+    },
+    {
+     "page": 330,
+     "fig": "10"
+    },
+    {
+     "page": 330,
+     "fig": "8"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.3,
+    0.16,
+    -0.76
+   ],
+   "step": 12
+  },
+  "selector-interlock": {
+   "name": "Selector block and interlock plate",
+   "es": "Palanca selectora y placa de bloqueo",
+   "id": "selector-interlock",
+   "catalogue": [
+    {
+     "page": 330,
+     "fig": "16"
+    },
+    {
+     "page": 330,
+     "fig": "18"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "layout and proportions from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.66,
+    -0.74
+   ],
+   "step": 11
+  },
+  "gear-lever": {
+   "name": "Gear lever",
+   "es": "Palanca de cambios",
+   "id": "gear-lever",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "the stick is measured in the photos 162302, 162305 and 162325; the ball joint from the drawing",
+   "explode": [
+    -0.35,
+    0.34,
+    0.0
+   ],
+   "step": 2
+  },
+  "gear-knob": {
+   "name": "Gear knob: R 1 3 5 / 2 4",
+   "es": "Perilla de la palanca de cambios",
+   "id": "gear-knob",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "3"
+    }
+   ],
+   "material": "plastic",
+   "exact": "scan",
+   "source": "photos 162302, 162305, 162322 and 162325",
+   "explode": [
+    -0.35,
+    0.46,
+    0.0
+   ],
+   "step": 1
+  },
+  "gearbox-mount": {
+   "name": "Gearbox rubber mount",
+   "es": "Aislador del soporte trasero",
+   "id": "gearbox-mount",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "15"
+    },
+    {
+     "page": 165,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "533 mm behind the engine (published); shape from the drawing and the photo of Gacri 70108, docs/shop/more.json",
+   "explode": [
+    0.0,
+    -0.16,
+    -1.0
+   ],
+   "step": 5
+  },
+  "gearbox-crossmember": {
+   "name": "Gearbox crossmember",
+   "es": "Soporte trasero de motor",
+   "id": "gearbox-crossmember",
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "14"
+    },
+    {
+     "page": 165,
+     "fig": "21"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "shape from the drawing; its length is estimated",
+   "explode": [
+    0.0,
+    -0.24,
+    -1.0
+   ],
+   "step": 4
+  },
+  "propshaft": {
+   "name": "Propeller shaft",
+   "es": "Árbol de transmisión (cardán)",
+   "id": "propshaft",
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "31"
+    }
+   ],
+   "material": "silver paint",
+   "exact": "scan",
+   "source": "76 mm tube, its line and both its ends measured in eight photos, 162542 to 162608; the forks from the drawing",
+   "explode": [
+    -0.42,
+    -0.05,
+    0.0
+   ],
+   "step": 3,
+   "note": "The catalogue shows a shaft in two halves with a centre bearing and a rubber coupling (83BR-4602-A). In this car's photos one plain tube runs from the axle to the gearbox."
+  },
+  "propshaft-joint-front": {
+   "name": "Universal joint, front",
+   "es": "Cruceta delantera",
+   "id": "propshaft-joint",
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "32"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "catalogue",
+   "source": "27 mm cups, 61.85 mm across them: ETMA CR1042, docs/shop/more.json. This one is hidden in the photos",
+   "explode": [
+    -0.28,
+    -0.02,
+    0.02
+   ],
+   "step": 3
+  },
+  "propshaft-joint-rear": {
+   "name": "Universal joint, rear",
+   "es": "Cruceta trasera",
+   "id": "propshaft-joint",
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "32"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "catalogue",
+   "source": "27 mm cups, 61.85 mm across them: ETMA CR1042, docs/shop/more.json; place from the photos",
+   "explode": [
+    -0.28,
+    -0.02,
+    0.0
+   ],
+   "step": 3
+  },
+  "propshaft-slip-yoke": {
+   "name": "Slip yoke on the gearbox",
+   "es": "Horquilla deslizante",
+   "id": "propshaft-slip-yoke",
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "2"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "hidden in the photos; 34.9 mm neck to suit the seal, the splines are estimated",
+   "explode": [
+    -0.16,
+    -0.04,
+    -1.24
+   ],
+   "step": 4,
+   "note": "The catalogue shows a shaft in two halves with a centre bearing and a rubber coupling (83BR-4602-A). In this car's photos one plain tube runs from the axle to the gearbox."
+  },
+  "rear-axle-housing": {
+   "name": "Rear axle housing",
+   "es": "Cañonera del eje trasero",
+   "id": "rear-axle-housing",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "scan",
+   "source": "tubes, brackets, cover joint and nose measured in the photos, good to 3 mm; inside from the manual's section, p. 203",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step": 20
+  },
+  "rear-axle-cover": {
+   "name": "Differential cover",
+   "es": "Tapa del diferencial",
+   "id": "rear-axle-cover",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "17"
+    },
+    {
+     "page": 131,
+     "fig": "19"
+    },
+    {
+     "page": 131,
+     "fig": "20"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "outline, eight of its ten bolts and its depth (about 6000 points) measured in the photos, good to 2 mm",
+   "explode": [
+    0.0,
+    0.0,
+    -0.42
+   ],
+   "step": 6
+  },
+  "pinion": {
+   "name": "Drive pinion, 13 teeth",
+   "es": "Piñón de mando",
+   "id": "pinion",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "9"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "manual",
+   "source": "2.250 in from the axis, head 1.375 in, 1.125 in below the crown wheel: manual p. 223-224; 43/13 = 3.31",
+   "explode": [
+    0.0,
+    -0.22,
+    0.25
+   ],
+   "step": 12
+  },
+  "crown-wheel": {
+   "name": "Crown wheel, 43 teeth",
+   "es": "Corona",
+   "id": "crown-wheel",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "9"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "181 mm across as in every Dana 30; ratio 3.31 from the catalogue, p. 132, for the manual gearbox from 1981",
+   "explode": [
+    0.1,
+    0.0,
+    -0.26
+   ],
+   "step": 12
+  },
+  "pinion-bearing-rear": {
+   "name": "Pinion rear bearing",
+   "es": "Cojinete trasero del piñón",
+   "id": "pinion-bearing-rear",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "15"
+    },
+    {
+     "page": 131,
+     "fig": "16"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "drawing",
+   "source": "manual's section, p. 203",
+   "explode": [
+    0.0,
+    -0.22,
+    0.4
+   ],
+   "step": 13
+  },
+  "pinion-bearing-front": {
+   "name": "Pinion front bearing",
+   "es": "Cojinete delantero del piñón",
+   "id": "pinion-bearing-front",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "26"
+    },
+    {
+     "page": 131,
+     "fig": "27"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "drawing",
+   "source": "manual's section, p. 203",
+   "explode": [
+    0.0,
+    -0.22,
+    0.44
+   ],
+   "step": 12
+  },
+  "pinion-seal": {
+   "name": "Pinion oil seal",
+   "es": "Retén de aceite del piñón",
+   "id": "pinion-seal",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "24"
+    }
+   ],
+   "material": "rubber",
+   "exact": "catalogue",
+   "source": "39.42 x 80.26 x 14.25 mm: DBH 5205-5, docs/shop/more.json; place from the photos",
+   "explode": [
+    0.0,
+    -0.22,
+    0.48
+   ],
+   "step": 10
+  },
+  "pinion-flange": {
+   "name": "Pinion flange",
+   "es": "Brida de acople del cardán",
+   "id": "pinion-flange",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "21"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "joint 279 mm ahead of the axle in the photos; the fork from the manual's section, p. 203",
+   "explode": [
+    0.0,
+    -0.22,
+    0.54
+   ],
+   "step": 9
+  },
+  "differential-case": {
+   "name": "Differential case with the crown wheel's bolts",
+   "es": "Portacorona",
+   "id": "differential-case",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "3"
+    },
+    {
+     "page": 131,
+     "fig": "6"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "manual's section, p. 203; ten bolts",
+   "explode": [
+    0.0,
+    0.0,
+    -0.26
+   ],
+   "step": 11
+  },
+  "differential-bearing-left": {
+   "name": "Differential bearing, left",
+   "es": "Cojinete del diferencial izquierdo",
+   "id": "differential-bearing",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "10"
+    },
+    {
+     "page": 131,
+     "fig": "11"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "estimated",
+   "source": "size of Timken LM501349/310, which suits the manual's section, p. 203; no source names the bearing of this axle",
+   "explode": [
+    0.16,
+    0.0,
+    -0.26
+   ],
+   "step": 12
+  },
+  "side-gear-left": {
+   "name": "Differential side gear, left, 16 teeth",
+   "es": "Planetario izquierdo",
+   "id": "side-gear",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "4"
+    },
+    {
+     "page": 131,
+     "fig": "5"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "manual's section, p. 203; tooth count estimated",
+   "explode": [
+    0.09,
+    0.16,
+    -0.26
+   ],
+   "step": 14
+  },
+  "differential-bearing-right": {
+   "name": "Differential bearing, right",
+   "es": "Cojinete del diferencial derecho",
+   "id": "differential-bearing",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "10"
+    },
+    {
+     "page": 131,
+     "fig": "11"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "estimated",
+   "source": "size of Timken LM501349/310, which suits the manual's section, p. 203; no source names the bearing of this axle",
+   "explode": [
+    -0.16,
+    0.0,
+    -0.26
+   ],
+   "step": 12
+  },
+  "side-gear-right": {
+   "name": "Differential side gear, right, 16 teeth",
+   "es": "Planetario derecho",
+   "id": "side-gear",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "4"
+    },
+    {
+     "page": 131,
+     "fig": "5"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "manual's section, p. 203; tooth count estimated",
+   "explode": [
+    -0.09,
+    0.16,
+    -0.26
+   ],
+   "step": 14
+  },
+  "cross-pin": {
+   "name": "Differential pin",
+   "es": "Eje de satélites",
+   "id": "cross-pin",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "8"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "manual's section, p. 203",
+   "explode": [
+    0.0,
+    0.3,
+    -0.26
+   ],
+   "step": 13
+  },
+  "spider-gear-upper": {
+   "name": "Differential spider gear, upper, 10 teeth",
+   "es": "Satélite superior",
+   "id": "spider-gear",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "4"
+    },
+    {
+     "page": 131,
+     "fig": "7"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "manual's section, p. 203; tooth count estimated",
+   "explode": [
+    0.0,
+    0.22,
+    -0.26
+   ],
+   "step": 14
+  },
+  "spider-gear-lower": {
+   "name": "Differential spider gear, lower, 10 teeth",
+   "es": "Satélite inferior",
+   "id": "spider-gear",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "4"
+    },
+    {
+     "page": 131,
+     "fig": "7"
+    }
+   ],
+   "material": "gear steel",
+   "exact": "drawing",
+   "source": "manual's section, p. 203; tooth count estimated",
+   "explode": [
+    0.0,
+    0.1,
+    -0.26
+   ],
+   "step": 14
+  },
+  "half-shaft-left": {
+   "name": "Half shaft, left",
+   "es": "Palier izquierdo",
+   "id": "half-shaft",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "33"
+    },
+    {
+     "page": 131,
+     "fig": "31"
+    },
+    {
+     "page": 131,
+     "fig": "34"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "flange at the drum measured in the photos; the rest from the drawing",
+   "explode": [
+    0.46,
+    0.0,
+    0.0
+   ],
+   "step": 9
+  },
+  "wheel-bearing-left": {
+   "name": "Rear wheel bearing, left",
+   "es": "Cojinete del palier izquierdo",
+   "id": "wheel-bearing",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "30"
+    },
+    {
+     "page": 131,
+     "fig": "32"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "catalogue",
+   "source": "35 x 72 x 21.46 mm: Eva RW-507, docs/shop/more.json",
+   "explode": [
+    0.38,
+    0.0,
+    0.0
+   ],
+   "step": 9
+  },
+  "rear-brake-drum-left": {
+   "name": "Rear brake drum, left",
+   "es": "Campana de freno trasera izquierda",
+   "id": "rear-brake-drum",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "7"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "catalogue",
+   "source": "228.6 mm, 229.4 at most (manual p. 336); 70.5 mm high, friction face 53 mm wide: Raybestos AR6616, docs/shop/more.json; its open edge measured in the photos",
+   "explode": [
+    0.62,
+    0.0,
+    0.0
+   ],
+   "step": 1
+  },
+  "rear-brake-back-plate-left": {
+   "name": "Rear brake back plate, left",
+   "es": "Plato de freno trasero izquierdo",
+   "id": "rear-brake-back-plate",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "place, inspection hole and cable entry measured in the photos; shape from the drawing",
+   "explode": [
+    0.1,
+    0.0,
+    0.0
+   ],
+   "step": 10
+  },
+  "rear-brake-shoe-front-left": {
+   "name": "Rear brake shoe, left, front",
+   "es": "Zapata de freno trasera izquierda, delantera",
+   "id": "rear-brake-shoe",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "5"
+    },
+    {
+     "page": 160,
+     "fig": "6"
+    }
+   ],
+   "material": "friction material",
+   "exact": "manual",
+   "source": "lining 44.15 mm wide over 110 degrees, for a 228.6 mm drum: manual p. 336",
+   "explode": [
+    0.24,
+    0.0,
+    0.09
+   ],
+   "step": 3
+  },
+  "rear-brake-shoe-rear-left": {
+   "name": "Rear brake shoe, left, rear",
+   "es": "Zapata de freno trasera izquierda, trasera",
+   "id": "rear-brake-shoe",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "5"
+    },
+    {
+     "page": 160,
+     "fig": "6"
+    }
+   ],
+   "material": "friction material",
+   "exact": "manual",
+   "source": "lining 44.15 mm wide over 110 degrees, for a 228.6 mm drum: manual p. 336",
+   "explode": [
+    0.24,
+    0.0,
+    -0.09
+   ],
+   "step": 3
+  },
+  "rear-wheel-cylinder-left": {
+   "name": "Rear wheel cylinder, left",
+   "es": "Cilindro de rueda trasero izquierdo",
+   "id": "rear-wheel-cylinder",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "2"
+    },
+    {
+     "page": 160,
+     "fig": "25"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "catalogue",
+   "source": "20.63 mm bore, from 1981 on: Imbasa 980301, docs/shop/more.json; shape from the photo of 12032. The manual's 19 mm is for earlier cars",
+   "explode": [
+    0.24,
+    0.12,
+    0.0
+   ],
+   "step": 5
+  },
+  "rear-brake-springs-left": {
+   "name": "Rear brake shoe springs, left",
+   "es": "Resortes de zapatas izquierdas",
+   "id": "rear-brake-springs",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "14"
+    },
+    {
+     "page": 160,
+     "fig": "15"
+    },
+    {
+     "page": 160,
+     "fig": "9"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "shape from the drawing and the photo of kit K-207, docs/shop/more.json; scaled with the drum",
+   "explode": [
+    0.36,
+    0.0,
+    0.0
+   ],
+   "step": 2
+  },
+  "rear-brake-adjuster-left": {
+   "name": "Rear brake adjuster and handbrake lever, left",
+   "es": "Registro y palanca de freno de mano izquierdo",
+   "id": "rear-brake-adjuster",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "11"
+    },
+    {
+     "page": 160,
+     "fig": "12"
+    },
+    {
+     "page": 160,
+     "fig": "13"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "lever and pawl traced from the photos of Chaja 1288 and 1289, docs/shop/more.json; strut and handbrake lever from the drawing, scaled with the drum",
+   "explode": [
+    0.31,
+    0.0,
+    0.0
+   ],
+   "step": 3
+  },
+  "rear-lower-arm-left": {
+   "name": "Rear lower arm, left",
+   "es": "Brazo inferior trasero izquierdo",
+   "id": "rear-lower-arm",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "both pivots and the lower edge measured in the photos (1 to 2 mm); shape from the drawing",
+   "explode": [
+    0.06,
+    -0.17,
+    0.1
+   ],
+   "step": 6
+  },
+  "rear-lower-arm-bushes-left": {
+   "name": "Rear lower arm bushes and bolts, left",
+   "es": "Bujes del brazo inferior izquierdo",
+   "id": "rear-lower-arm-bushes",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "3"
+    },
+    {
+     "page": 135,
+     "fig": "5"
+    },
+    {
+     "page": 135,
+     "fig": "7"
+    },
+    {
+     "page": 135,
+     "fig": "8"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "bolts M12 x 105 and M12 x 145, catalogue p. 136; ends measured in the photos",
+   "explode": [
+    0.2,
+    -0.17,
+    0.1
+   ],
+   "step": 7
+  },
+  "rear-upper-arm-left": {
+   "name": "Rear upper arm, left",
+   "es": "Brazo superior trasero izquierdo",
+   "id": "rear-upper-arm",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "rear pivot and direction measured in the photos; its length, 400 mm, from the drawing",
+   "explode": [
+    0.0,
+    0.22,
+    0.1
+   ],
+   "step": 6
+  },
+  "rear-upper-arm-bushes-left": {
+   "name": "Rear upper arm bushes and bolts, left",
+   "es": "Bujes del brazo superior izquierdo",
+   "id": "rear-upper-arm-bushes",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "4"
+    },
+    {
+     "page": 135,
+     "fig": "6"
+    },
+    {
+     "page": 135,
+     "fig": "8"
+    },
+    {
+     "page": 135,
+     "fig": "10"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "bolts M12 x 76 and M12 x 108, catalogue p. 136",
+   "explode": [
+    0.1,
+    0.32,
+    0.1
+   ],
+   "step": 7
+  },
+  "rear-spring-left": {
+   "name": "Rear coil spring, left",
+   "es": "Espiral trasero izquierdo",
+   "id": "rear-spring",
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "catalogue",
+   "source": "13.5 mm wire, 129 mm outside, 315 mm long when free: AG 1-072016, docs/shop/more.json; place and the small coil at the bottom from the photos, height of the upper end estimated",
+   "explode": [
+    0.02,
+    0.26,
+    0.02
+   ],
+   "step": 5
+  },
+  "rear-shock-left": {
+   "name": "Rear shock absorber, left",
+   "es": "Amortiguador trasero izquierdo",
+   "id": "rear-shock",
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "4"
+    }
+   ],
+   "material": "silver paint",
+   "exact": "scan",
+   "source": "lower eye, direction and 43 mm tube measured in the photos; 303 to 492 mm long, eyes 16 x 37 and 10 x 32 mm: Corven 42040, docs/shop/more.json. Its upper end is hidden, so it stands half way",
+   "explode": [
+    0.14,
+    0.12,
+    -0.22
+   ],
+   "step": 4
+  },
+  "rear-bump-rubber-left": {
+   "name": "Rear bump rubber, left",
+   "es": "Tope de suspensión trasero izquierdo",
+   "id": "rear-bump-rubber",
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "3"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "above its saddle on the axle tube, which is measured in the photos; shape from the drawing",
+   "explode": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "step": 5
+  },
+  "half-shaft-right": {
+   "name": "Half shaft, right",
+   "es": "Palier derecho",
+   "id": "half-shaft",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "33"
+    },
+    {
+     "page": 131,
+     "fig": "31"
+    },
+    {
+     "page": 131,
+     "fig": "34"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "flange at the drum measured in the photos; the rest from the drawing",
+   "explode": [
+    -0.46,
+    0.0,
+    0.0
+   ],
+   "step": 9
+  },
+  "wheel-bearing-right": {
+   "name": "Rear wheel bearing, right",
+   "es": "Cojinete del palier derecho",
+   "id": "wheel-bearing",
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "30"
+    },
+    {
+     "page": 131,
+     "fig": "32"
+    }
+   ],
+   "material": "bearing steel",
+   "exact": "catalogue",
+   "source": "35 x 72 x 21.46 mm: Eva RW-507, docs/shop/more.json",
+   "explode": [
+    -0.38,
+    0.0,
+    0.0
+   ],
+   "step": 9
+  },
+  "rear-brake-drum-right": {
+   "name": "Rear brake drum, right",
+   "es": "Campana de freno trasera derecha",
+   "id": "rear-brake-drum",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "7"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "catalogue",
+   "source": "228.6 mm, 229.4 at most (manual p. 336); 70.5 mm high, friction face 53 mm wide: Raybestos AR6616, docs/shop/more.json; its open edge measured in the photos",
+   "explode": [
+    -0.62,
+    0.0,
+    0.0
+   ],
+   "step": 1
+  },
+  "rear-brake-back-plate-right": {
+   "name": "Rear brake back plate, right",
+   "es": "Plato de freno trasero derecho",
+   "id": "rear-brake-back-plate",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "place, inspection hole and cable entry measured in the photos; shape from the drawing",
+   "explode": [
+    -0.1,
+    0.0,
+    0.0
+   ],
+   "step": 10
+  },
+  "rear-brake-shoe-front-right": {
+   "name": "Rear brake shoe, right, front",
+   "es": "Zapata de freno trasera derecha, delantera",
+   "id": "rear-brake-shoe",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "5"
+    },
+    {
+     "page": 160,
+     "fig": "6"
+    }
+   ],
+   "material": "friction material",
+   "exact": "manual",
+   "source": "lining 44.15 mm wide over 110 degrees, for a 228.6 mm drum: manual p. 336",
+   "explode": [
+    -0.24,
+    0.0,
+    0.09
+   ],
+   "step": 3
+  },
+  "rear-brake-shoe-rear-right": {
+   "name": "Rear brake shoe, right, rear",
+   "es": "Zapata de freno trasera derecha, trasera",
+   "id": "rear-brake-shoe",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "5"
+    },
+    {
+     "page": 160,
+     "fig": "6"
+    }
+   ],
+   "material": "friction material",
+   "exact": "manual",
+   "source": "lining 44.15 mm wide over 110 degrees, for a 228.6 mm drum: manual p. 336",
+   "explode": [
+    -0.24,
+    0.0,
+    -0.09
+   ],
+   "step": 3
+  },
+  "rear-wheel-cylinder-right": {
+   "name": "Rear wheel cylinder, right",
+   "es": "Cilindro de rueda trasero derecho",
+   "id": "rear-wheel-cylinder",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "2"
+    },
+    {
+     "page": 160,
+     "fig": "25"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "catalogue",
+   "source": "20.63 mm bore, from 1981 on: Imbasa 980301, docs/shop/more.json; shape from the photo of 12032. The manual's 19 mm is for earlier cars",
+   "explode": [
+    -0.24,
+    0.12,
+    0.0
+   ],
+   "step": 5
+  },
+  "rear-brake-springs-right": {
+   "name": "Rear brake shoe springs, right",
+   "es": "Resortes de zapatas derechas",
+   "id": "rear-brake-springs",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "14"
+    },
+    {
+     "page": 160,
+     "fig": "15"
+    },
+    {
+     "page": 160,
+     "fig": "9"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "shape from the drawing and the photo of kit K-207, docs/shop/more.json; scaled with the drum",
+   "explode": [
+    -0.36,
+    0.0,
+    0.0
+   ],
+   "step": 2
+  },
+  "rear-brake-adjuster-right": {
+   "name": "Rear brake adjuster and handbrake lever, right",
+   "es": "Registro y palanca de freno de mano derecho",
+   "id": "rear-brake-adjuster",
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "11"
+    },
+    {
+     "page": 160,
+     "fig": "12"
+    },
+    {
+     "page": 160,
+     "fig": "13"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "lever and pawl traced from the photos of Chaja 1288 and 1289, docs/shop/more.json; strut and handbrake lever from the drawing, scaled with the drum",
+   "explode": [
+    -0.31,
+    0.0,
+    0.0
+   ],
+   "step": 3
+  },
+  "rear-lower-arm-right": {
+   "name": "Rear lower arm, right",
+   "es": "Brazo inferior trasero derecho",
+   "id": "rear-lower-arm",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "both pivots and the lower edge measured in the photos (1 to 2 mm); shape from the drawing",
+   "explode": [
+    -0.06,
+    -0.17,
+    0.1
+   ],
+   "step": 6
+  },
+  "rear-lower-arm-bushes-right": {
+   "name": "Rear lower arm bushes and bolts, right",
+   "es": "Bujes del brazo inferior derecho",
+   "id": "rear-lower-arm-bushes",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "3"
+    },
+    {
+     "page": 135,
+     "fig": "5"
+    },
+    {
+     "page": 135,
+     "fig": "7"
+    },
+    {
+     "page": 135,
+     "fig": "8"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "bolts M12 x 105 and M12 x 145, catalogue p. 136; ends measured in the photos",
+   "explode": [
+    -0.2,
+    -0.17,
+    0.1
+   ],
+   "step": 7
+  },
+  "rear-upper-arm-right": {
+   "name": "Rear upper arm, right",
+   "es": "Brazo superior trasero derecho",
+   "id": "rear-upper-arm",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "rear pivot and direction measured in the photos; its length, 400 mm, from the drawing",
+   "explode": [
+    0.0,
+    0.22,
+    0.1
+   ],
+   "step": 6
+  },
+  "rear-upper-arm-bushes-right": {
+   "name": "Rear upper arm bushes and bolts, right",
+   "es": "Bujes del brazo superior derecho",
+   "id": "rear-upper-arm-bushes",
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "4"
+    },
+    {
+     "page": 135,
+     "fig": "6"
+    },
+    {
+     "page": 135,
+     "fig": "8"
+    },
+    {
+     "page": 135,
+     "fig": "10"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "bolts M12 x 76 and M12 x 108, catalogue p. 136",
+   "explode": [
+    -0.1,
+    0.32,
+    0.1
+   ],
+   "step": 7
+  },
+  "rear-spring-right": {
+   "name": "Rear coil spring, right",
+   "es": "Espiral trasero derecho",
+   "id": "rear-spring",
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "catalogue",
+   "source": "13.5 mm wire, 129 mm outside, 315 mm long when free: AG 1-072016, docs/shop/more.json; place and the small coil at the bottom from the photos, height of the upper end estimated",
+   "explode": [
+    -0.02,
+    0.26,
+    0.02
+   ],
+   "step": 5
+  },
+  "rear-shock-right": {
+   "name": "Rear shock absorber, right",
+   "es": "Amortiguador trasero derecho",
+   "id": "rear-shock",
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "4"
+    }
+   ],
+   "material": "silver paint",
+   "exact": "scan",
+   "source": "lower eye, direction and 43 mm tube measured in the photos; 303 to 492 mm long, eyes 16 x 37 and 10 x 32 mm: Corven 42040, docs/shop/more.json. Its upper end is hidden, so it stands half way",
+   "explode": [
+    -0.14,
+    0.12,
+    -0.22
+   ],
+   "step": 4
+  },
+  "rear-bump-rubber-right": {
+   "name": "Rear bump rubber, right",
+   "es": "Tope de suspensión trasero derecho",
+   "id": "rear-bump-rubber",
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "3"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "above its saddle on the axle tube, which is measured in the photos; shape from the drawing",
+   "explode": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "step": 5
+  },
+  "rear-anti-roll-bar": {
+   "name": "Rear anti-roll bar",
+   "es": "Barra estabilizadora trasera",
+   "id": "rear-anti-roll-bar",
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "11"
+    },
+    {
+     "page": 137,
+     "fig": "12"
+    },
+    {
+     "page": 137,
+     "fig": "13"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "14 mm bar, measured in the photos 162542 to 162614",
+   "explode": [
+    0.0,
+    -0.06,
+    -0.3
+   ],
+   "step": 4
+  },
+  "handbrake-lever": {
+   "name": "Handbrake lever",
+   "es": "Palanca de freno de mano",
+   "id": "handbrake-lever",
+   "catalogue": [
+    {
+     "page": 146,
+     "fig": "1"
+    },
+    {
+     "page": 146,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "grip measured in the interior photos; the mechanism under its boot from the drawing",
+   "explode": [
+    -0.46,
+    0.2,
+    -0.3
+   ],
+   "step": 2
+  },
+  "handbrake-cable": {
+   "name": "Handbrake cable and equaliser",
+   "es": "Cable de freno de mano y compensador",
+   "id": "handbrake-cable",
+   "catalogue": [
+    {
+     "page": 146,
+     "fig": "7"
+    }
+   ],
+   "material": "wire",
+   "exact": "scan",
+   "source": "sheaths, clips and entries to the back plates measured in the photos; the front end is estimated",
+   "explode": [
+    0.0,
+    -0.13,
+    0.0
+   ],
+   "step": 3
+  }
+ },
+ "motions": {
+  "how": "For one turn of the crankshaft in its running direction a part in 'turns' makes that many turns about its axis: right-handed about 'direction', point and direction in metres in the car's frame, clutch engaged, car driving straight. 'slides' move a part (metres, car's frame) and 'swings' tilt one (degrees, right-handed about an axis) when a gear is chosen. The parts in drivetrain.glb stand in neutral with all teeth meshing; if every part turns from there, they keep meshing. teeth: [driven, driving] of each pair in the power's way. N is neutral, R reverse.",
+  "gears": {
+   "N": {
+    "ratio": null,
+    "power": []
+   },
+   "1": {
+    "ratio": 3.6519,
+    "printed": 3.65,
+    "teeth": [
+     [
+      34,
+      18
+     ],
+     [
+      29,
+      15
+     ]
+    ],
+    "overall": 12.079,
+    "power": [
+     "input-shaft",
+     "layshaft",
+     "gear-first",
+     "synchro-first-second",
+     "main-shaft"
+    ]
+   },
+   "2": {
+    "ratio": 1.9676,
+    "printed": 1.97,
+    "teeth": [
+     [
+      34,
+      18
+     ],
+     [
+      25,
+      24
+     ]
+    ],
+    "overall": 6.508,
+    "power": [
+     "input-shaft",
+     "layshaft",
+     "gear-second",
+     "synchro-first-second",
+     "main-shaft"
+    ]
+   },
+   "3": {
+    "ratio": 1.3678,
+    "printed": 1.37,
+    "teeth": [
+     [
+      34,
+      18
+     ],
+     [
+      21,
+      29
+     ]
+    ],
+    "overall": 4.524,
+    "power": [
+     "input-shaft",
+     "layshaft",
+     "gear-third",
+     "synchro-third-fourth",
+     "main-shaft"
+    ]
+   },
+   "4": {
+    "ratio": 1.0,
+    "printed": 1.0,
+    "teeth": [],
+    "overall": 3.308,
+    "power": [
+     "input-shaft",
+     "synchro-third-fourth",
+     "main-shaft"
+    ]
+   },
+   "5": {
+    "ratio": 0.8157,
+    "printed": 0.82,
+    "teeth": [
+     [
+      34,
+      18
+     ],
+     [
+      19,
+      44
+     ]
+    ],
+    "overall": 2.698,
+    "power": [
+     "input-shaft",
+     "layshaft",
+     "layshaft-fifth-gear",
+     "gear-fifth",
+     "synchro-fifth",
+     "fifth-cone",
+     "main-shaft"
+    ]
+   },
+   "R": {
+    "ratio": 3.6597,
+    "printed": 3.66,
+    "teeth": [
+     [
+      34,
+      18
+     ],
+     [
+      18,
+      16
+     ],
+     [
+      31,
+      18
+     ]
+    ],
+    "overall": 12.105,
+    "power": [
+     "input-shaft",
+     "layshaft",
+     "reverse-idler",
+     "synchro-first-second",
+     "main-shaft"
+    ]
+   }
+  },
+  "final-drive": {
+   "ratio": 3.3077,
+   "teeth": [
+    [
+     43,
+     13
+    ]
+   ]
+  },
+  "differential": {
+   "note": "In a bend the side gears turn at different speeds; the spider gears then turn on the pin.",
+   "teeth": {
+    "side-gear": 16,
+    "spider-gear": 10
+   }
+  },
+  "axes": {
+   "gearbox": {
+    "point": [
+     0.01168,
+     0.34846,
+     1.06053
+    ],
+    "direction": [
+     -0.024424,
+     -0.07079,
+     -0.997192
+    ]
+   },
+   "layshaft": {
+    "point": [
+     0.01456,
+     0.2767,
+     1.06555
+    ],
+    "direction": [
+     -0.024424,
+     -0.07079,
+     -0.997192
+    ]
+   },
+   "reverse-idler": {
+    "point": [
+     0.05615,
+     0.29791,
+     1.06303
+    ],
+    "direction": [
+     -0.024424,
+     -0.07079,
+     -0.997192
+    ]
+   },
+   "speedometer": {
+    "point": [
+     0.00047,
+     0.28146,
+     0.55412
+    ],
+    "direction": [
+     0.998901,
+     0.03818,
+     -0.027176
+    ]
+   },
+   "propshaft": {
+    "point": [
+     -0.00881,
+     0.28907,
+     0.22388
+    ],
+    "direction": [
+     -0.005817,
+     -0.040269,
+     -0.999172
+    ]
+   },
+   "pinion": {
+    "point": [
+     -0.016,
+     0.25145,
+     -1.29025
+    ],
+    "direction": [
+     -0.0,
+     0.043619,
+     -0.999048
+    ]
+   },
+   "rear-axle": {
+    "point": [
+     0.0,
+     0.28,
+     -1.289
+    ],
+    "direction": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "universal-joints": {
+   "how": "A joint's cross stands in two forks at once. Turn 'propshaft-fork' (a direction, as the GLB shows it) with the propshaft: that is the cross's own x axis. Its y axis is the partner's axis crossed with x, made one long, where the partner's axis is 'direction' in 'axes' with its sign turned round. Its z axis is x crossed with y. Its middle stays at 'centre'.",
+   "propshaft-joint-front": {
+    "centre": [
+     -0.00881,
+     0.28907,
+     0.22388
+    ],
+    "propshaft-fork": [
+     0.999983,
+     -0.000234,
+     -0.005813
+    ],
+    "partner": "gearbox"
+   },
+   "propshaft-joint-rear": {
+    "centre": [
+     -0.016,
+     0.23928,
+     -1.01151
+    ],
+    "propshaft-fork": [
+     0.999983,
+     -0.000234,
+     -0.005813
+    ],
+    "partner": "pinion"
+   }
+  },
+  "swings": {
+   "reverse-lever": {
+    "point": [
+     0.06763,
+     0.36275,
+     0.74527
+    ],
+    "direction": [
+     -0.998901,
+     -0.03818,
+     0.027176
+    ],
+    "degrees": {
+     "R": 22.02
+    }
+   }
+  },
+  "turns": {
+   "clutch-disc": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0,
+     "4": 1.0,
+     "5": 1.0,
+     "R": 1.0
+    }
+   },
+   "clutch-pressure-plate": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0,
+     "4": 1.0,
+     "5": 1.0,
+     "R": 1.0
+    }
+   },
+   "input-shaft": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0,
+     "4": 1.0,
+     "5": 1.0,
+     "R": 1.0
+    }
+   },
+   "layshaft": {
+    "axis": "layshaft",
+    "per_crank_turn": {
+     "N": -0.529412,
+     "1": -0.529412,
+     "2": -0.529412,
+     "3": -0.529412,
+     "4": -0.529412,
+     "5": -0.529412,
+     "R": -0.529412
+    }
+   },
+   "layshaft-fifth-gear": {
+    "axis": "layshaft",
+    "per_crank_turn": {
+     "N": -0.529412,
+     "1": -0.529412,
+     "2": -0.529412,
+     "3": -0.529412,
+     "4": -0.529412,
+     "5": -0.529412,
+     "R": -0.529412
+    }
+   },
+   "gear-first": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.273834,
+     "1": 0.273834,
+     "2": 0.273834,
+     "3": 0.273834,
+     "4": 0.273834,
+     "5": 0.273834,
+     "R": 0.273834
+    }
+   },
+   "gear-second": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.508235,
+     "1": 0.508235,
+     "2": 0.508235,
+     "3": 0.508235,
+     "4": 0.508235,
+     "5": 0.508235,
+     "R": 0.508235
+    }
+   },
+   "gear-third": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.731092,
+     "1": 0.731092,
+     "2": 0.731092,
+     "3": 0.731092,
+     "4": 0.731092,
+     "5": 0.731092,
+     "R": 0.731092
+    }
+   },
+   "gear-fifth": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 1.226006,
+     "1": 1.226006,
+     "2": 1.226006,
+     "3": 1.226006,
+     "4": 1.226006,
+     "5": 1.226006,
+     "R": 1.226006
+    }
+   },
+   "synchro-fifth": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 1.226006,
+     "1": 1.226006,
+     "2": 1.226006,
+     "3": 1.226006,
+     "4": 1.226006,
+     "5": 1.226006,
+     "R": 1.226006
+    }
+   },
+   "baulk-ring-fifth": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 1.226006,
+     "1": 1.226006,
+     "2": 1.226006,
+     "3": 1.226006,
+     "4": 1.226006,
+     "5": 1.226006,
+     "R": 1.226006
+    }
+   },
+   "reverse-idler": {
+    "axis": "reverse-idler",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "R": 0.470588
+    }
+   },
+   "speedometer-gear": {
+    "axis": "speedometer",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.176036,
+     "2": 0.326723,
+     "3": 0.469988,
+     "4": 0.642857,
+     "5": 0.788147,
+     "R": -0.175657
+    }
+   },
+   "main-shaft": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "synchro-first-second": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "synchro-third-fourth": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "baulk-rings-first-second": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "baulk-rings-third-fourth": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "fifth-cone": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "propshaft-slip-yoke": {
+    "axis": "gearbox",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "propshaft": {
+    "axis": "propshaft",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "pinion": {
+    "axis": "pinion",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "pinion-flange": {
+    "axis": "pinion",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.273834,
+     "2": 0.508235,
+     "3": 0.731092,
+     "4": 1.0,
+     "5": 1.226006,
+     "R": -0.273245
+    }
+   },
+   "crown-wheel": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "differential-case": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "cross-pin": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "spider-gear-upper": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "spider-gear-lower": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "side-gear-left": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "side-gear-right": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "half-shaft-left": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "half-shaft-right": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "rear-brake-drum-left": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   },
+   "rear-brake-drum-right": {
+    "axis": "rear-axle",
+    "per_crank_turn": {
+     "N": 0.0,
+     "1": 0.082787,
+     "2": 0.153653,
+     "3": 0.221028,
+     "4": 0.302326,
+     "5": 0.370653,
+     "R": -0.082609
+    }
+   }
+  },
+  "slides": {
+   "synchro-first-second": {
+    "1": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "2": [
+     0.00022,
+     0.00064,
+     0.00897
+    ]
+   },
+   "selector-fork-first-second": {
+    "1": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "2": [
+     0.00022,
+     0.00064,
+     0.00897
+    ]
+   },
+   "synchro-third-fourth": {
+    "3": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "4": [
+     0.00022,
+     0.00064,
+     0.00897
+    ]
+   },
+   "selector-fork-third-fourth": {
+    "3": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "4": [
+     0.00022,
+     0.00064,
+     0.00897
+    ]
+   },
+   "synchro-fifth": {
+    "5": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ]
+   },
+   "selector-fork-fifth": {
+    "5": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ]
+   },
+   "selector-rail": {
+    "1": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "2": [
+     0.00022,
+     0.00064,
+     0.00897
+    ],
+    "3": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "4": [
+     0.00022,
+     0.00064,
+     0.00897
+    ],
+    "5": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "R": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ]
+   },
+   "selector-interlock": {
+    "1": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "2": [
+     0.00022,
+     0.00064,
+     0.00897
+    ],
+    "3": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "4": [
+     0.00022,
+     0.00064,
+     0.00897
+    ],
+    "5": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ],
+    "R": [
+     -0.00022,
+     -0.00064,
+     -0.00897
+    ]
+   },
+   "reverse-idler": {
+    "R": [
+     0.00065,
+     0.00188,
+     0.02643
+    ]
+   }
+  },
+  "gear-lever": {
+   "pivot": [
+    -0.0095,
+    0.38052,
+    0.32672
+   ],
+   "pattern": [
+    [
+     "R",
+     "1",
+     "3",
+     "5"
+    ],
+    [
+     null,
+     "2",
+     "4",
+     null
+    ]
+   ],
+   "degrees_fore_and_aft": 9,
+   "degrees_between_gates": 6
+  },
+  "joint-angles": {
+   "front": 2.1,
+   "rear": 4.8,
+   "note": "degrees, measured in the photos to about 0.5"
+  },
+  "tooth-counts-from": "1, 2, 3 and R: manual p. 149-150 (four-speed box, same pairs); input pair 18/34: published for the 2-litre type 9 and confirmed by the ratios; 5: inferred from the ratio"
+ }
+}

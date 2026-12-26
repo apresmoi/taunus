@@ -1,0 +1,901 @@
+{
+ "recorders": {
+  "phone": {
+   "file": "../../20261224_151748.mp4",
+   "channels": [
+    {
+     "name": "phone bottom",
+     "position": [
+      -0.347,
+      1.586,
+      0.421
+     ]
+    },
+    {
+     "name": "phone top",
+     "position": [
+      -0.093,
+      1.644,
+      0.462
+     ]
+    }
+   ]
+  },
+  "left": {
+   "file": "../../audio/LEFT-SIDE - DJI_01_20260124_223725.WAV",
+   "position": [
+    -0.948,
+    0.754,
+    -0.338
+   ],
+   "start": 2302560,
+   "drift": -0.41,
+   "drift_zero": 150
+  },
+  "right": {
+   "file": "../../audio/RIGHT-SIDE - DJI_10_20260124_223720.WAV",
+   "position": [
+    0.929,
+    0.765,
+    -0.154
+   ],
+   "start": 2483520,
+   "drift": -0.38,
+   "drift_zero": 150
+  }
+ },
+ "master": "phone",
+ "listen": [
+  "left",
+  "right"
+ ],
+ "metres_per_unit": 0.62,
+ "scale_error": 0.03,
+ "clock_offsets": [
+  {
+   "weight": 0.75,
+   "pairs": [
+    {
+     "later": "right",
+     "than": "left",
+     "samples": -200,
+     "error": 8
+    },
+    {
+     "later": "right",
+     "than": "phone",
+     "samples": 95,
+     "error": 12
+    }
+   ]
+  },
+  {
+   "weight": 0.25,
+   "pairs": [
+    {
+     "later": "right",
+     "than": "left",
+     "samples": -200,
+     "error": 8
+    },
+    {
+     "later": "right",
+     "than": "phone",
+     "samples": 95,
+     "error": 35
+    }
+   ]
+  }
+ ],
+ "model": "../../web/public/engine-bay.glb",
+ "parts": "../../model/noise/parts.npz",
+ "output": "../../model/noise",
+ "engine": {
+  "running": [
+   [
+    20.9,
+    194.6
+   ],
+   [
+    197.6,
+    279.4
+   ]
+  ],
+  "calm": [
+   242.0,
+   279.4
+  ]
+ },
+ "notes": [
+  "Times are seconds in the main phone video. Angles are degrees of crank within one engine cycle (720 degrees), counted from the hissing tick.",
+  "No sound at a known spot was recorded, so the clock offsets are estimates. Left to right is good to roughly 5-10 cm. Front to back and height depend on the phone's offset. It must lie between +40 and +150 samples, because otherwise the regular knock could not come from the engine. +95 fits all clues best.",
+  "Parts are candidates from arrival times only. Hidden parts, such as those under the air filter, are not in the model and cannot get a score."
+ ],
+ "otherSounds": [
+  {
+   "what": "Vehicles passing",
+   "times": [
+    [
+     8,
+     18
+    ],
+    [
+     61,
+     73.5
+    ],
+    [
+     96,
+     100.5
+    ],
+    [
+     113,
+     118.5
+    ],
+    [
+     249,
+     266
+    ]
+   ]
+  },
+  {
+   "what": "Birds and footsteps",
+   "times": [
+    [
+     0.5,
+     18
+    ]
+   ]
+  },
+  {
+   "what": "Whistle of about 18 kHz close to the phone, not from the engine",
+   "times": [
+    [
+     195.75,
+     197.8
+    ]
+   ]
+  }
+ ],
+ "noises": [
+  {
+   "id": "hiss-tick",
+   "name": "Hissing tick",
+   "how": "given",
+   "angle": 0,
+   "spans": [
+    [
+     125.6,
+     131.0
+    ],
+    [
+     139.6,
+     145.6
+    ],
+    [
+     186.5,
+     194.0
+    ],
+    [
+     208.5,
+     211.0
+    ],
+    [
+     219.2,
+     221.8
+    ],
+    [
+     224.8,
+     236.8
+    ],
+    [
+     242.2,
+     279.2
+    ]
+   ],
+   "times": [
+    [
+     125.6,
+     131.0
+    ],
+    [
+     139.6,
+     145.6
+    ],
+    [
+     186.5,
+     194.0
+    ],
+    [
+     208.5,
+     211.0
+    ],
+    [
+     219.2,
+     221.8
+    ],
+    [
+     224.8,
+     236.8
+    ],
+    [
+     242.2,
+     279.2
+    ]
+   ],
+   "delays": {
+    "left": [
+     0,
+     3
+    ],
+    "right": [
+     78,
+     14
+    ],
+    "phone bottom": [
+     60,
+     22
+    ],
+    "phone top": [
+     70,
+     20
+    ]
+   },
+   "description": "A short puff, like \"tss\", once per camshaft turn. It lasts about 25 ms and is clearest at idle. It is a new burst of random noise every time, as escaping gas makes, not the same metallic click repeated.",
+   "sound": {
+    "bandHz": [
+     6000,
+     20000
+    ],
+    "lengthMs": 25,
+    "rhythm": "once per camshaft turn (every second crank turn), always at the same point of the engine cycle",
+    "louderOnTheLeftDb": 9.5
+   },
+   "evidence": [
+    "Of 246 intervals between ticks at idle, 181 are one camshaft turn (median 0.996, spread 2.5%), 22 are two turns (a missed tick) and 25 half a turn.",
+    "About 9-10 dB louder on the left mic than on the right.",
+    "The loud pop at 274.37 s falls at the same point of the cycle, so it is probably an extra-loud tick.",
+    "The direct sound is weak in all mics, which fits a source low down behind other parts. Three ways to time it agree only within about 20 samples (0.4 ms), so the position is broad."
+   ],
+   "candidates": [
+    "Exhaust headers: the welds where the four pipes meet, which have pale deposits in photo 161630, the flange below them, or the joint of one cylinder at the head",
+    "Spark plug seat of one cylinder on the header side"
+   ],
+   "wouldConfirm": "Find the cylinder first: engine off, put a spare plug into one lead and clamp it to bare metal, then start. The tick is nearly gone on the cylinder it belongs to. Pulling the lead at idle worked with contact points, but this car has an electronic module, which an open lead can burn out. Then find the spot: start the engine cold and move one end of a garden hose along the welds where the four header pipes meet, the flange below them and the joints at the head, with the other end at your ear. Keep hands and sleeves clear of the fan and belts.",
+   "excerpt": {
+    "spans": [
+     [
+      267.5,
+      273.5
+     ]
+    ],
+    "band": [
+     6000,
+     18000
+    ],
+    "gate": 10,
+    "open": [
+     -0.005,
+     0.035
+    ]
+   }
+  },
+  {
+   "id": "steady-knock",
+   "name": "Regular knock",
+   "how": "knock",
+   "angle": 348,
+   "band": [
+    1200,
+    5000
+   ],
+   "spans": [
+    [
+     242.2,
+     279.2
+    ],
+    [
+     224.8,
+     236.8
+    ],
+    [
+     186.5,
+     194.0
+    ]
+   ],
+   "times": [
+    [
+     125.6,
+     131.0
+    ],
+    [
+     139.6,
+     145.6
+    ],
+    [
+     186.5,
+     194.0
+    ],
+    [
+     208.5,
+     211.0
+    ],
+    [
+     219.2,
+     221.8
+    ],
+    [
+     224.8,
+     236.8
+    ],
+    [
+     242.2,
+     279.2
+    ]
+   ],
+   "description": "A dull metallic knock once per camshaft turn, half a cycle away from the hissing tick. Its waveform is the same every time, so something solid hits at a fixed point of the cycle.",
+   "sound": {
+    "bandHz": [
+     1200,
+     5000
+    ],
+    "lengthMs": 10,
+    "rhythm": "once per camshaft turn",
+    "louderOnTheRightDb": 6
+   },
+   "evidence": [
+    "The same waveform returns in all four channels (likeness 0.7 where unrelated noise gives 0.3).",
+    "It arrives at the right mic first, then at the phone, then at the left mic. Readings with five different time windows agree within 2 samples (0.04 ms).",
+    "It stays at the same point of the cycle at 830, 900 and 1130 rpm."
+   ],
+   "candidates": [
+    "A tired hydraulic lash adjuster on one valve. This engine has them (manual, page 14), and a leaking one ticks once per camshaft turn",
+    "The mechanical fuel pump, which is worked once per camshaft turn from the auxiliary shaft on this side"
+   ],
+   "wouldConfirm": "With the engine idling, touch the fuel pump, then the valve cover above each cylinder, with a mechanic's stethoscope or a long screwdriver held to your ear. Keep sleeves, hair and the tool well away from the fan and belts. If it is a lash adjuster, the manual gives 0.89 to 1.40 mm between rocker and cam with the adjuster pressed flat, engine cold and off.",
+   "excerpt": {
+    "spans": [
+     [
+      267.5,
+      273.5
+     ]
+    ],
+    "band": [
+     1300,
+     4000
+    ],
+    "gate": 12,
+    "open": [
+     -0.004,
+     0.02
+    ]
+   }
+  },
+  {
+   "id": "left-tick",
+   "name": "Metallic tick on the battery side",
+   "how": "given",
+   "angle": 480,
+   "band": [
+    2500,
+    9000
+   ],
+   "spans": [
+    [
+     242.2,
+     279.2
+    ],
+    [
+     224.8,
+     236.8
+    ],
+    [
+     186.5,
+     194.0
+    ]
+   ],
+   "times": [
+    [
+     37.5,
+     44.0
+    ],
+    [
+     125.6,
+     131.0
+    ],
+    [
+     139.6,
+     145.6
+    ],
+    [
+     186.5,
+     194.0
+    ],
+    [
+     208.5,
+     211.0
+    ],
+    [
+     219.2,
+     221.8
+    ],
+    [
+     224.8,
+     236.8
+    ],
+    [
+     242.2,
+     279.2
+    ]
+   ],
+   "delays": {
+    "left": [
+     0,
+     4
+    ],
+    "phone bottom": [
+     46,
+     9
+    ],
+    "phone top": [
+     62,
+     15
+    ],
+    "right": [
+     58,
+     35
+    ]
+   },
+   "description": "A small, bright \"tik\" that rings at about 4 kHz for a few milliseconds, once per camshaft turn. Practically only the left mic hears it. The waveform repeats, so it is metal on metal, unlike the hissing tick.",
+   "sound": {
+    "bandHz": [
+     3000,
+     6500
+    ],
+    "lengthMs": 5,
+    "rhythm": "once per camshaft turn, about a third of a cycle before the next hissing tick"
+   },
+   "evidence": [
+    "Likeness of the repeated waveform on the left mic is 0.71, where unrelated noise gives 0.36.",
+    "In the other mics it barely stands out, so their arrival times are uncertain."
+   ],
+   "candidates": [
+    "A hydraulic lash adjuster or rocker on the header side",
+    "The exhaust headers, or something touching them, struck by the pulse of one cylinder"
+   ],
+   "wouldConfirm": "With the engine off and cold, look for anything loose that touches the headers. Then listen along the header side with a mechanic's stethoscope, away from the fan and belts.",
+   "excerpt": {
+    "spans": [
+     [
+      267.5,
+      273.5
+     ]
+    ],
+    "band": [
+     3000,
+     6500
+    ],
+    "gate": 12,
+    "open": [
+     -0.004,
+     0.012
+    ]
+   }
+  },
+  {
+   "id": "throttle-roar",
+   "name": "Roar when the throttle opens",
+   "how": "given",
+   "angle": [
+    172,
+    352,
+    532
+   ],
+   "spans": [
+    [
+     26.0,
+     26.5
+    ],
+    [
+     28.4,
+     28.8
+    ],
+    [
+     35.3,
+     35.7
+    ],
+    [
+     37.4,
+     41.0
+    ],
+    [
+     46.9,
+     49.4
+    ],
+    [
+     52.4,
+     55.6
+    ],
+    [
+     56.6,
+     58.9
+    ],
+    [
+     60.6,
+     61.7
+    ],
+    [
+     63.0,
+     64.4
+    ],
+    [
+     65.9,
+     68.3
+    ],
+    [
+     72.9,
+     73.5
+    ],
+    [
+     77.2,
+     78.1
+    ],
+    [
+     82.0,
+     82.4
+    ],
+    [
+     93.6,
+     94.7
+    ],
+    [
+     102.4,
+     105.5
+    ],
+    [
+     108.9,
+     109.3
+    ],
+    [
+     123.1,
+     123.5
+    ],
+    [
+     151.3,
+     157.5
+    ],
+    [
+     171.0,
+     175.0
+    ],
+    [
+     178.1,
+     179.2
+    ],
+    [
+     201.4,
+     202.8
+    ],
+    [
+     217.2,
+     218.8
+    ],
+    [
+     222.2,
+     223.6
+    ]
+   ],
+   "times": [
+    [
+     26.0,
+     26.5
+    ],
+    [
+     28.4,
+     28.8
+    ],
+    [
+     35.3,
+     35.7
+    ],
+    [
+     37.4,
+     41.0
+    ],
+    [
+     46.9,
+     49.4
+    ],
+    [
+     52.4,
+     55.6
+    ],
+    [
+     56.6,
+     58.9
+    ],
+    [
+     60.6,
+     61.7
+    ],
+    [
+     63.0,
+     64.4
+    ],
+    [
+     65.9,
+     68.3
+    ],
+    [
+     72.9,
+     73.5
+    ],
+    [
+     77.2,
+     78.1
+    ],
+    [
+     82.0,
+     82.4
+    ],
+    [
+     93.6,
+     94.7
+    ],
+    [
+     102.4,
+     105.5
+    ],
+    [
+     108.9,
+     109.3
+    ],
+    [
+     123.1,
+     123.5
+    ],
+    [
+     151.3,
+     157.5
+    ],
+    [
+     171.0,
+     175.0
+    ],
+    [
+     178.1,
+     179.2
+    ],
+    [
+     201.4,
+     202.8
+    ],
+    [
+     217.2,
+     218.8
+    ],
+    [
+     222.2,
+     223.6
+    ]
+   ],
+   "delays": {
+    "right": [
+     0,
+     5
+    ],
+    "left": [
+     38,
+     18
+    ],
+    "phone bottom": [
+     32,
+     20
+    ],
+    "phone top": [
+     35,
+     20
+    ]
+   },
+   "description": "A rushing roar in four pulses per engine cycle, one per cylinder, whenever the throttle is opened. At steady idle it is barely there.",
+   "sound": {
+    "bandHz": [
+     3000,
+     14000
+    ],
+    "rhythm": "four times per camshaft turn (every firing)",
+    "louderOnTheRightDb": 8
+   },
+   "evidence": [
+    "The right mic hears each pulse first and about 8 dB louder than the left between 3 and 6 kHz.",
+    "It is loudest while the throttle opens and clearly weaker when the engine coasts down at the same speed."
+   ],
+   "candidates": [
+    "Air filter and its open intake snorkel, with the carburettor underneath: ordinary intake noise"
+   ],
+   "wouldConfirm": "Nothing to check: this is the normal sound of the engine breathing in.",
+   "excerpt": {
+    "spans": [
+     [
+      51.5,
+      56.5
+     ]
+    ],
+    "band": [
+     2500,
+     14000
+    ]
+   }
+  },
+  {
+   "id": "starter-clunk",
+   "name": "Starter clunk",
+   "how": "single",
+   "times": [
+    18.565,
+    197.163
+   ],
+   "reach": 0.012,
+   "description": "One hard clunk at each of the two starts, followed by the whirr of the starter (2 seconds the first time, half a second the second).",
+   "sound": {
+    "bandHz": [
+     300,
+     20000
+    ],
+    "rhythm": "once per start"
+   },
+   "evidence": [
+    "The left mic hears it first both times, by far the loudest, 54-55 samples (1.1 ms) before the phone."
+   ],
+   "candidates": [
+    "Starter relay on the battery-side inner fender, or the solenoid on the starter motor"
+   ],
+   "wouldConfirm": "Put a finger on the relay while someone turns the key: a relay that clunks can be felt.",
+   "excerpt": {
+    "spans": [
+     [
+      18.4,
+      19.3
+     ],
+     [
+      197.0,
+      197.9
+     ]
+    ],
+    "band": [
+     300,
+     14000
+    ],
+    "pause": 0.4,
+    "times": 2
+   }
+  },
+  {
+   "id": "stop-clicks",
+   "name": "Clicks after switching off",
+   "how": "single",
+   "times": [
+    195.031,
+    195.213,
+    195.456
+   ],
+   "reach": 0.012,
+   "description": "A handful of light clicks within a second after the engine is switched off at about 195 s.",
+   "sound": {
+    "bandHz": [
+     2000,
+     20000
+    ],
+    "rhythm": "irregular, about seven clicks in 0.6 s"
+   },
+   "evidence": [
+    "The right mic hears every one of them first and loudest."
+   ],
+   "candidates": [
+    "A relay or electrical part in the rear corner on the brake booster side",
+    "The brake booster or its hoses as the vacuum settles"
+   ],
+   "wouldConfirm": "Switch off with a hand on the parts in that corner.",
+   "excerpt": {
+    "spans": [
+     [
+      194.95,
+      195.7
+     ]
+    ],
+    "band": [
+     2000,
+     16000
+    ],
+    "pause": 0.5,
+    "times": 3
+   }
+  },
+  {
+   "id": "alarm-beeps",
+   "name": "Alarm beeps",
+   "how": "single",
+   "times": [
+    -42.66,
+    -42.36,
+    -42.07,
+    -36.91,
+    -36.62
+   ],
+   "reach": 0.03,
+   "description": "Three beeps and later two more, before the main video starts. They sound like an alarm being switched on and off.",
+   "sound": {
+    "bandHz": [
+     2000,
+     9000
+    ],
+    "rhythm": "0.3 s apart"
+   },
+   "evidence": [
+    "Loud enough to overload the right mic. The delay between the two fender mics is the same for all five within 7 samples.",
+    "Only the two fender mics were running, so only the distance to each is known."
+   ],
+   "candidates": [
+    "The alarm's siren"
+   ],
+   "wouldConfirm": "Listen while someone presses the remote.",
+   "excerpt": {
+    "spans": [
+     [
+      -42.75,
+      -41.9
+     ],
+     [
+      -37.0,
+      -36.4
+     ]
+    ],
+    "band": [
+     1800,
+     9000
+    ],
+    "pause": 0.3,
+    "times": 2
+   }
+  },
+  {
+   "id": "engine-note",
+   "name": "Engine drone",
+   "how": "none",
+   "times": [
+    [
+     20.9,
+     194.6
+    ],
+    [
+     197.6,
+     279.4
+    ]
+   ],
+   "description": "The low hum of the engine itself, two beats per crank turn. Its waves are several metres long, so three microphones cannot tell where it comes from.",
+   "sound": {
+    "bandHz": [
+     25,
+     400
+    ],
+    "rhythm": "every firing"
+   },
+   "evidence": [
+    "At idle (830 rpm) it hums at 28 Hz, at 1600 rpm at 53 Hz."
+   ],
+   "candidates": [],
+   "wouldConfirm": "",
+   "excerpt": {
+    "spans": [
+     [
+      266.5,
+      272.5
+     ]
+    ],
+    "band": [
+     25,
+     500
+    ]
+   }
+  }
+ ]
+}

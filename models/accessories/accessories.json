@@ -1,0 +1,2565 @@
+{
+ "parts": {
+  "air-filter-lid": {
+   "name": "Air filter lid",
+   "es": "Tapa de filtro de aire",
+   "id": "air-filter",
+   "catalogue": [
+    {
+     "page": 277,
+     "fig": "1"
+    }
+   ],
+   "material": "blue painted steel",
+   "exact": "scan",
+   "source": "fitted to the scan, 1 mm off on 2300 faces",
+   "explode": [
+    0.0,
+    0.52,
+    0.0
+   ],
+   "step": 2
+  },
+  "air-filter-wing-nuts": {
+   "name": "Air filter nuts: two wing nuts and a hexagon nut",
+   "es": "Mariposas y tuerca de filtro de aire",
+   "id": "air-filter",
+   "catalogue": [
+    {
+     "page": 277,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "places from the scan, shapes from photos 151122, 161601 and 151120. The third wing nut is missing on this car, a hexagon nut on a ribbed washer sits in its place",
+   "explode": [
+    0.0,
+    0.64,
+    0.0
+   ],
+   "step": 1
+  },
+  "air-filter-element": {
+   "name": "Air filter element",
+   "es": "Elemento de filtro de aire",
+   "id": "air-filter",
+   "catalogue": [
+    {
+     "page": 277,
+     "fig": "11"
+    }
+   ],
+   "material": "paper",
+   "exact": "catalogue",
+   "source": "314 x 253 x 62 mm: Wega WR-400, listed for this car; 5 mm lower here, squeezed by the lid",
+   "explode": [
+    0.0,
+    0.44,
+    0.0
+   ],
+   "step": 3
+  },
+  "air-filter-housing": {
+   "name": "Air filter housing with inlet",
+   "es": "Carcasa de filtro de aire",
+   "id": "air-filter",
+   "catalogue": [
+    {
+     "page": 277,
+     "fig": "1"
+    }
+   ],
+   "material": "blue painted steel",
+   "exact": "scan",
+   "source": "side and inlet from the scan, 2 mm off, lower edge measured in six photos; its floor from photo 162006, 3 mm",
+   "explode": [
+    0.0,
+    0.34,
+    0.0
+   ],
+   "step": 4
+  },
+  "carburettor-cover": {
+   "name": "Carburettor cover with air horn",
+   "es": "Tapa de cuba de carburador",
+   "id": "carburettor-cover",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "84"
+    }
+   ],
+   "material": "zinc casting",
+   "exact": "scan",
+   "source": "seam, nose and plug measured in photos 162003 and 162006, 2 to 3 mm off; the rest from the drawing",
+   "explode": [
+    0.06,
+    0.25,
+    0.0
+   ],
+   "step": 6
+  },
+  "carburettor-cover-gasket": {
+   "name": "Carburettor cover gasket",
+   "es": "Junta de cuerpo principal de carburador",
+   "id": "carburettor",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "21"
+    }
+   ],
+   "material": "gasket",
+   "exact": "drawing",
+   "source": "outline of the cover",
+   "explode": [
+    0.06,
+    0.215,
+    0.0
+   ],
+   "step": 7
+  },
+  "carburettor-body": {
+   "name": "Carburettor main body with float bowl",
+   "es": "Cuerpo principal y cuba de carburador",
+   "id": "carburettor",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "86"
+    }
+   ],
+   "material": "zinc casting",
+   "exact": "scan",
+   "source": "Solex type for the 2.3 SP; front and battery side measured, the rest from the drawing",
+   "explode": [
+    0.06,
+    0.17,
+    0.0
+   ],
+   "step": 9
+  },
+  "carburettor-throttle-body": {
+   "name": "Carburettor base with throttle bores",
+   "es": "Base de mariposas de carburador",
+   "id": "carburettor",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "86"
+    }
+   ],
+   "material": "zinc casting",
+   "exact": "drawing",
+   "source": "cast in one with the main body, shown apart; height and two studs measured, 2 to 5 mm off",
+   "explode": [
+    0.06,
+    0.11,
+    0.0
+   ],
+   "step": 12
+  },
+  "throttle-valves": {
+   "name": "Throttle shafts and valves",
+   "es": "Ejes y mariposas de aceleración",
+   "id": "carburettor",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "23"
+    },
+    {
+     "page": 268,
+     "fig": "25"
+    },
+    {
+     "page": 268,
+     "fig": "26"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "the shaft on the driver's side measured in two photos, 1 mm off; the other one estimated",
+   "explode": [
+    0.06,
+    0.07,
+    -0.1
+   ],
+   "step": 11
+  },
+  "throttle-linkage": {
+   "name": "Throttle linkage with geared sectors",
+   "es": "Mando y engranajes de aceleración",
+   "id": "throttle-cable",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "24"
+    },
+    {
+     "page": 268,
+     "fig": "28"
+    },
+    {
+     "page": 268,
+     "fig": "91"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "lever, slot and ball stud measured in two photos, 1 to 2 mm off",
+   "explode": [
+    0.06,
+    0.09,
+    -0.19
+   ],
+   "step": 8
+  },
+  "carburettor-idle-screws": {
+   "name": "Idle speed screw and mixture screw",
+   "es": "Tornillos de ralentí y de mezcla",
+   "id": "carburettor",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "15"
+    },
+    {
+     "page": 268,
+     "fig": "31"
+    }
+   ],
+   "material": "brass",
+   "exact": "scan",
+   "source": "idle speed screw measured in two photos, 1 mm off; the mixture screw is not seen in any photo, its place is estimated",
+   "explode": [
+    0.06,
+    0.09,
+    0.12
+   ],
+   "step": 8
+  },
+  "carburettor-power-valve": {
+   "name": "Power valve",
+   "es": "Válvula de potencia de carburador",
+   "id": "power-valve",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "112"
+    }
+   ],
+   "material": "zinc casting",
+   "exact": "scan",
+   "source": "screws measured in three photos, 2 mm off",
+   "explode": [
+    0.06,
+    0.14,
+    0.19
+   ],
+   "step": 7
+  },
+  "carburettor-accelerator-pump": {
+   "name": "Accelerator pump",
+   "es": "Bomba de aceleración (pique)",
+   "id": "accelerator-pump",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "85"
+    }
+   ],
+   "material": "zinc casting",
+   "exact": "scan",
+   "source": "cover, lever and rod with its nut and spring measured in photo 162006, 1 mm off across it, 10 mm in depth",
+   "explode": [
+    -0.09,
+    0.17,
+    0.06
+   ],
+   "step": 7
+  },
+  "automatic-choke": {
+   "name": "Automatic choke, heated by coolant, with its valves",
+   "es": "Cebador automático con cámara de agua y mariposas",
+   "id": "automatic-choke",
+   "catalogue": [
+    {
+     "page": 274,
+     "fig": "1"
+    },
+    {
+     "page": 274,
+     "fig": "5"
+    },
+    {
+     "page": 268,
+     "fig": "2"
+    }
+   ],
+   "material": "zinc casting",
+   "exact": "scan",
+   "source": "water cover, one ear and both necks measured in two to three photos, 1 to 5 mm off; the housing behind it from the drawing",
+   "explode": [
+    -0.12,
+    0.19,
+    -0.13
+   ],
+   "step": 6
+  },
+  "throttle-cable": {
+   "name": "Accelerator cable, engine side",
+   "es": "Cable de acelerador, lado motor",
+   "id": "throttle-cable",
+   "catalogue": [
+    {
+     "page": 141,
+     "fig": "1"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "its end with sleeve and spring measured in four photos, its sheath from the bulkhead to the holder in three, 1 to 2 mm off; the loop between them is hidden",
+   "explode": [
+    0.06,
+    0.15,
+    -0.26
+   ],
+   "step": 5
+  },
+  "carburettor-base-gasket": {
+   "name": "Spacer between carburettor and manifold",
+   "es": "Separador de carburador a múltiple",
+   "id": "inlet-manifold",
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "2.10"
+    },
+    {
+     "page": 247,
+     "fig": "39"
+    }
+   ],
+   "material": "dark red plastic",
+   "exact": "scan",
+   "source": "height and front edge measured in photos 162003 and 162006, 2 mm off; rear edge estimated",
+   "explode": [
+    0.06,
+    0.06,
+    0.0
+   ],
+   "step": 13
+  },
+  "intake-manifold": {
+   "name": "Intake manifold (82BR-9425-B cast in)",
+   "es": "Múltiple de admisión",
+   "id": "inlet-manifold",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "26"
+    }
+   ],
+   "material": "cast aluminium",
+   "exact": "scan",
+   "source": "front and rear runner fitted in two and four photos, 1 to 4 mm off, five bolts and the pad measured; the middle runners from the drawing, underside estimated",
+   "explode": [
+    0.15,
+    0.02,
+    0.0
+   ],
+   "step": 14
+  },
+  "intake-manifold-fittings": {
+   "name": "Vacuum fittings on the intake manifold",
+   "es": "Conexiones de vacío en múltiple de admisión",
+   "id": "inlet-manifold",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "scan",
+   "source": "seen in photos 162000 and 162003, 2 to 5 mm off; shape estimated",
+   "explode": [
+    0.24,
+    0.02,
+    0.0
+   ],
+   "step": 13
+  },
+  "engine-lifting-eye": {
+   "name": "Engine lifting eye",
+   "es": "Placa de izaje de motor",
+   "id": "engine-lifting-eye",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "13"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "lower half measured in photo 161658, 2 mm off; its top hidden under the air filter",
+   "explode": [
+    0.3,
+    0.16,
+    0.0
+   ],
+   "step": 12
+  },
+  "intake-manifold-bolts": {
+   "name": "Intake manifold bolts",
+   "es": "Tornillos de múltiple de admisión",
+   "id": "inlet-manifold",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "28"
+    }
+   ],
+   "material": "steel",
+   "exact": "catalogue",
+   "source": "eight M8, catalogue p. 249; five and the rear stud measured, 1 to 5 mm off",
+   "explode": [
+    0.26,
+    0.04,
+    0.0
+   ],
+   "step": 13
+  },
+  "intake-manifold-gasket": {
+   "name": "Intake manifold gasket",
+   "es": "Junta de múltiple de admisión",
+   "id": "inlet-manifold",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "27"
+    }
+   ],
+   "material": "gasket",
+   "exact": "drawing",
+   "source": "outline of the ports",
+   "explode": [
+    0.07,
+    0.01,
+    0.0
+   ],
+   "step": 15
+  },
+  "fuel-pump": {
+   "name": "Mechanical fuel pump",
+   "es": "Bomba de combustible mecánica",
+   "id": "fuel-pump",
+   "catalogue": [
+    {
+     "page": 261,
+     "fig": "1"
+    }
+   ],
+   "material": "zinc casting",
+   "exact": "scan",
+   "source": "cup, rims and screws measured in four photos from underneath, 1 to 2 mm off against each other, 3 mm in the car; housing and flange from the drawing on p. 261. Its neck is about 30 mm too long: the photos put the engine's side further out than models/engine",
+   "explode": [
+    0.24,
+    -0.08,
+    0.06
+   ],
+   "step": 6
+  },
+  "fuel-hose": {
+   "name": "Fuel hose from filter to carburettor",
+   "es": "Manguera de filtro a carburador",
+   "id": "fuel-hoses",
+   "catalogue": [
+    {
+     "page": 261,
+     "fig": "20"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured in nine photos, 1 to 2 mm off",
+   "explode": [
+    0.26,
+    0.2,
+    0.06
+   ],
+   "step": 4
+  },
+  "oil-separator": {
+   "name": "Crankcase oil separator",
+   "es": "Separador de aceite",
+   "id": "crankcase-breather",
+   "catalogue": [
+    {
+     "page": 279,
+     "fig": "3"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "hidden on this car; shape from catalogue p. 279, its socket in the block from manual p. 115, fig. 99, 15 mm; turned so that the measured hose meets its outlet",
+   "explode": [
+    0.22,
+    -0.02,
+    -0.06
+   ],
+   "step": 16
+  },
+  "pcv-valve": {
+   "name": "Crankcase ventilation valve (PCV)",
+   "es": "Válvula de ventilación de cárter",
+   "id": "crankcase-breather",
+   "catalogue": [
+    {
+     "page": 279,
+     "fig": "4"
+    }
+   ],
+   "material": "green plastic",
+   "exact": "scan",
+   "source": "axis and diameter fitted in four photos, 0.5 mm off; ends hidden in the hoses",
+   "explode": [
+    0.26,
+    0.13,
+    -0.08
+   ],
+   "step": 15
+  },
+  "pcv-hoses": {
+   "name": "Crankcase ventilation hoses",
+   "es": "Mangueras de ventilación de cárter",
+   "id": "crankcase-breather",
+   "catalogue": [
+    {
+     "page": 279,
+     "fig": "5"
+    },
+    {
+     "page": 279,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "loop to the manifold measured in two photos, 1 to 3 mm off; the large hose on both its edges in four, 0.5 mm; its last 8 cm are hidden",
+   "explode": [
+    0.3,
+    0.12,
+    -0.08
+   ],
+   "step": 15
+  },
+  "pcv-hose-clamps": {
+   "name": "Clamps of the crankcase ventilation hoses",
+   "es": "Abrazaderas de ventilación de cárter",
+   "id": "crankcase-breather",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "scan",
+   "source": "seen in photos 162000 and 162003, 1 to 2 mm off",
+   "explode": [
+    0.33,
+    0.13,
+    -0.08
+   ],
+   "step": 14
+  },
+  "breather-hose": {
+   "name": "Breather hose, hangs loose on this car",
+   "es": "Manguera de respiradero, suelta en este auto",
+   "id": "crankcase-breather",
+   "catalogue": [
+    {
+     "page": 279,
+     "fig": "7"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured in three photos, 0.5 mm off; its last centimetres under the air filter hidden",
+   "explode": [
+    -0.04,
+    0.3,
+    0.12
+   ],
+   "step": 5
+  },
+  "distributor-cap": {
+   "name": "Distributor cap",
+   "es": "Tapa de distribuidor",
+   "id": "distributor",
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "10"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "axis and towers measured in four photos, 3 mm off; shape from shop photo GEN4040",
+   "explode": [
+    0.16,
+    0.3,
+    0.06
+   ],
+   "step": 3
+  },
+  "distributor-rotor": {
+   "name": "Distributor rotor",
+   "es": "Rotor de distribuidor",
+   "id": "distributor",
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "18"
+    }
+   ],
+   "material": "brown plastic",
+   "exact": "drawing",
+   "source": "drawing and shop photo GEN107, fitted to the cap",
+   "explode": [
+    0.16,
+    0.23,
+    0.06
+   ],
+   "step": 4
+  },
+  "distributor-housing": {
+   "name": "Distributor housing",
+   "es": "Cuerpo de distribuidor",
+   "id": "distributor",
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "1"
+    }
+   ],
+   "material": "cast aluminium",
+   "exact": "drawing",
+   "source": "axis measured; drawing scaled by the cap",
+   "explode": [
+    0.16,
+    0.06,
+    0.06
+   ],
+   "step": 8
+  },
+  "distributor-pickup": {
+   "name": "Electronic pick-up module inside the distributor",
+   "es": "Módulo captor de encendido electrónico",
+   "id": "distributor-pickup",
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "19"
+    },
+    {
+     "page": 293,
+     "fig": "20"
+    }
+   ],
+   "material": "dark steel",
+   "exact": "estimated",
+   "source": "not visible: the plug and its red and black wires show that it is there, in place of the points",
+   "explode": [
+    0.16,
+    0.16,
+    0.06
+   ],
+   "step": 5
+  },
+  "distributor-shaft": {
+   "name": "Distributor shaft",
+   "es": "Eje de distribuidor",
+   "id": "distributor",
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "6"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "drawing; its gear is part of the engine model",
+   "explode": [
+    0.16,
+    -0.06,
+    0.06
+   ],
+   "step": 9
+  },
+  "distributor-vacuum-unit": {
+   "name": "Vacuum advance unit",
+   "es": "Avance por vacío de distribuidor",
+   "id": "vacuum-advance",
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "16"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "drawing; its direction follows from its hose, the unit itself is hidden",
+   "explode": [
+    0.26,
+    0.09,
+    0.06
+   ],
+   "step": 6
+  },
+  "distributor-clamp": {
+   "name": "Distributor clamp, bolt and cap clips",
+   "es": "Abrazadera y grapas de distribuidor",
+   "id": "distributor",
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "2"
+    },
+    {
+     "page": 293,
+     "fig": "3"
+    },
+    {
+     "page": 293,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "drawing",
+   "explode": [
+    0.23,
+    0.02,
+    0.06
+   ],
+   "step": 7
+  },
+  "spark-plug-lead-1": {
+   "name": "Spark plug lead, cylinder 1",
+   "es": "Cable de bujía, cilindro 1",
+   "id": "spark-plug-leads",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "4"
+    }
+   ],
+   "material": "orange silicone",
+   "exact": "scan",
+   "source": "measured along its whole length in seven to fourteen photos, 1 mm off, at worst 2.6 mm; where it crosses another lead moved up to 3.6 mm away from it",
+   "explode": [
+    -0.06,
+    0.355,
+    0.0
+   ],
+   "step": 2
+  },
+  "spark-plug-lead-2": {
+   "name": "Spark plug lead, cylinder 2",
+   "es": "Cable de bujía, cilindro 2",
+   "id": "spark-plug-leads",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "5"
+    }
+   ],
+   "material": "orange silicone",
+   "exact": "scan",
+   "source": "measured along its whole length in seven to fourteen photos, 1 mm off, at worst 2.6 mm; where it crosses another lead moved up to 3.6 mm away from it",
+   "explode": [
+    -0.06,
+    0.38,
+    0.0
+   ],
+   "step": 2
+  },
+  "spark-plug-lead-3": {
+   "name": "Spark plug lead, cylinder 3",
+   "es": "Cable de bujía, cilindro 3",
+   "id": "spark-plug-leads",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "6"
+    }
+   ],
+   "material": "orange silicone",
+   "exact": "scan",
+   "source": "measured along its whole length in seven to fourteen photos, 1 mm off, at worst 2.6 mm; where it crosses another lead moved up to 3.6 mm away from it",
+   "explode": [
+    -0.06,
+    0.405,
+    0.0
+   ],
+   "step": 2
+  },
+  "spark-plug-lead-4": {
+   "name": "Spark plug lead, cylinder 4",
+   "es": "Cable de bujía, cilindro 4",
+   "id": "spark-plug-leads",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "7"
+    }
+   ],
+   "material": "orange silicone",
+   "exact": "scan",
+   "source": "measured along its whole length in seven to fourteen photos, 1 mm off, at worst 2.6 mm; where it crosses another lead moved up to 3.6 mm away from it",
+   "explode": [
+    -0.06,
+    0.43,
+    0.0
+   ],
+   "step": 2
+  },
+  "spark-plug-lead-comb": {
+   "name": "Comb of the spark plug leads",
+   "es": "Separador de cables de bujía",
+   "id": "spark-plug-leads",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "9"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "seen in photos 151105 and 161553",
+   "explode": [
+    -0.06,
+    0.47,
+    0.0
+   ],
+   "step": 1
+  },
+  "coil-lead": {
+   "name": "Lead from coil to distributor",
+   "es": "Cable de bobina a distribuidor",
+   "id": "spark-plug-leads",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "8"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured along its whole length in sixteen photos, 1 to 3 mm off; lifted up to 7 mm where it crosses the throttle cable",
+   "explode": [
+    0.12,
+    0.36,
+    -0.12
+   ],
+   "step": 2
+  },
+  "distributor-vacuum-hose": {
+   "name": "Vacuum hose from carburettor to distributor",
+   "es": "Manguera de avance por vacío",
+   "id": "vacuum-hoses",
+   "catalogue": [],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured in eight photos, 1 to 2 mm off; its last 5 cm hidden",
+   "explode": [
+    0.3,
+    0.15,
+    0.06
+   ],
+   "step": 4
+  },
+  "ignition-coil": {
+   "name": "Ignition coil",
+   "es": "Bobina de encendido",
+   "id": "ignition-coil",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "1"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "scan",
+   "source": "cylinder fitted to the scan, 1 mm off; a silver can with the rest of a red label",
+   "explode": [
+    0.06,
+    0.32,
+    -0.2
+   ],
+   "step": 5
+  },
+  "ignition-coil-top": {
+   "name": "Coil top with terminals",
+   "es": "Tapa y bornes de bobina",
+   "id": "ignition-coil",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "1"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "place from the scan, shape from shop photo BO0084",
+   "explode": [
+    -0.03,
+    0.32,
+    -0.2
+   ],
+   "step": 4
+  },
+  "ignition-coil-bracket": {
+   "name": "Coil bracket",
+   "es": "Abrazadera de bobina",
+   "id": "ignition-coil-bracket",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "2"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "band, foot and screws measured in photo 161758, 1 mm off",
+   "explode": [
+    0.06,
+    0.4,
+    -0.2
+   ],
+   "step": 4
+  },
+  "ignition-module-cable": {
+   "name": "Module cable from distributor to coil",
+   "es": "Cable de módulo a bobina",
+   "id": "ignition-module-cable",
+   "catalogue": [],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured along its length in five photos, 0.4 mm off at the plug, 1 to 2 mm behind, there moved up to 9 mm away from the brake servo; 10 cm beside that hidden. Its plug beside the distributor measured in four, 1 mm; the plug's foot is hidden",
+   "explode": [
+    0.2,
+    0.33,
+    -0.12
+   ],
+   "step": 3
+  },
+  "battery": {
+   "name": "Battery 12 V 65 Ah (Uboldi)",
+   "es": "Batería 12 V 65 Ah",
+   "id": "battery",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "1"
+    }
+   ],
+   "material": "battery case",
+   "exact": "scan",
+   "source": "rim and lid measured on the scan, 1 to 2 mm off, its case in three photos, 2 mm; its lower edge estimated",
+   "explode": [
+    -0.16,
+    0.42,
+    0.06
+   ],
+   "step": 1
+  },
+  "battery-positive-cover": {
+   "name": "Plus terminal cover",
+   "es": "Tapa del borne positivo",
+   "id": "battery-clamps",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "scan",
+   "source": "stands open on this car; corners measured in four photos, 1 mm off",
+   "explode": [
+    -0.16,
+    0.56,
+    0.06
+   ],
+   "step": 1
+  },
+  "battery-clamp-positive": {
+   "name": "Battery clamp, plus",
+   "es": "Borne positivo",
+   "id": "battery-clamps",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "scan",
+   "source": "post, stud, wing nut and bolt measured in three photos, 1 mm off",
+   "explode": [
+    -0.16,
+    0.62,
+    0.06
+   ],
+   "step": 1
+  },
+  "battery-clamp-negative": {
+   "name": "Battery clamp, minus",
+   "es": "Borne negativo",
+   "id": "battery-clamps",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "scan",
+   "source": "its bolt seen in two photos, 2 mm off; the rest hidden under its cover and taken to be like the other one",
+   "explode": [
+    -0.16,
+    0.62,
+    0.06
+   ],
+   "step": 1
+  },
+  "battery-cable-positive": {
+   "name": "Cable from battery to starter",
+   "es": "Cable positivo de batería a arranque",
+   "id": "battery-clamps",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "7"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "upper half measured in six photos, 1 mm off; hidden below, its way over the chassis rail to the starter is estimated",
+   "explode": [
+    -0.3,
+    0.16,
+    0.0
+   ],
+   "step": 2
+  },
+  "battery-cable-negative": {
+   "name": "Earth cable from battery to block",
+   "es": "Cable de masa de batería a block",
+   "id": "engine-earth-cable",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured in three photos, 3 mm off; place of its bolt on the block good to 15 mm",
+   "explode": [
+    -0.3,
+    0.06,
+    0.16
+   ],
+   "step": 2
+  },
+  "alternator-housing": {
+   "name": "Alternator housing with diodes",
+   "es": "Tapas de alternador con diodos",
+   "id": "alternator",
+   "catalogue": [
+    {
+     "page": 281,
+     "fig": "1"
+    },
+    {
+     "page": 283,
+     "fig": "6"
+    },
+    {
+     "page": 283,
+     "fig": "23"
+    }
+   ],
+   "material": "cast aluminium",
+   "exact": "scan",
+   "source": "axis, seams and bolt measured in two photos from underneath, 1 to 3 mm off",
+   "explode": [
+    -0.3,
+    -0.16,
+    0.12
+   ],
+   "step": 9
+  },
+  "alternator-stator": {
+   "name": "Alternator stator",
+   "es": "Estator de alternador",
+   "id": "alternator",
+   "catalogue": [
+    {
+     "page": 283,
+     "fig": "15"
+    }
+   ],
+   "material": "dark steel",
+   "exact": "scan",
+   "source": "outer size measured with the housing, inside estimated",
+   "explode": [
+    -0.3,
+    -0.16,
+    0.26
+   ],
+   "step": 10
+  },
+  "alternator-rotor": {
+   "name": "Alternator rotor",
+   "es": "Rotor de alternador",
+   "id": "alternator",
+   "catalogue": [
+    {
+     "page": 283,
+     "fig": "11"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "inside the housing; proportions of the drawing",
+   "explode": [
+    -0.3,
+    -0.16,
+    0.42
+   ],
+   "step": 11
+  },
+  "alternator-fan": {
+   "name": "Alternator fan",
+   "es": "Ventilador de alternador",
+   "id": "alternator",
+   "catalogue": [
+    {
+     "page": 283,
+     "fig": "5"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "scan",
+   "source": "seen in photo 161934",
+   "explode": [
+    -0.3,
+    -0.16,
+    0.54
+   ],
+   "step": 8
+  },
+  "alternator-pulley": {
+   "name": "Alternator pulley",
+   "es": "Polea de alternador",
+   "id": "alternator",
+   "catalogue": [
+    {
+     "page": 283,
+     "fig": "4"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "in the plane of the measured belt; its radius follows from the belt's length of 993 mm",
+   "explode": [
+    -0.3,
+    -0.16,
+    0.62
+   ],
+   "step": 7
+  },
+  "alternator-bracket": {
+   "name": "Alternator bracket",
+   "es": "Soporte de alternador",
+   "id": "alternator-bracket",
+   "catalogue": [
+    {
+     "page": 281,
+     "fig": "5"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "scan",
+   "source": "outline and underside measured in two photos from underneath, 2 to 4 mm off; its foot on the block is hidden",
+   "explode": [
+    -0.15,
+    -0.16,
+    0.06
+   ],
+   "step": 13
+  },
+  "alternator-strap": {
+   "name": "Belt adjusting strap, with the alternator's bolts",
+   "es": "Soporte de ajuste de correa y tornillos de alternador",
+   "id": "alternator-strap",
+   "catalogue": [
+    {
+     "page": 281,
+     "fig": "7"
+    },
+    {
+     "page": 281,
+     "fig": "1"
+    },
+    {
+     "page": 281,
+     "fig": "9"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "strap from the drawing, hidden on the car; lower bolt M10 x 110 (catalogue p. 282) measured from underneath",
+   "explode": [
+    -0.26,
+    0.04,
+    0.16
+   ],
+   "step": 8
+  },
+  "starter-motor": {
+   "name": "Starter motor body",
+   "es": "Motor de arranque, carcasa",
+   "id": "starter-motor",
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "1"
+    },
+    {
+     "page": 286,
+     "fig": "3"
+    }
+   ],
+   "material": "dark steel",
+   "exact": "scan",
+   "source": "Indiel; end cover measured in three photos from underneath, good to 12 mm; length from the drawing",
+   "explode": [
+    -0.26,
+    -0.22,
+    0.06
+   ],
+   "step": 8
+  },
+  "starter-nose": {
+   "name": "Starter drive housing",
+   "es": "Cubreimpulsor de arranque",
+   "id": "starter-motor",
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "12"
+    },
+    {
+     "page": 286,
+     "fig": "2"
+    }
+   ],
+   "material": "cast aluminium",
+   "exact": "drawing",
+   "source": "shop photo DIP101165 and the drawing; its flange stands on the engine's rear plate",
+   "explode": [
+    -0.26,
+    -0.22,
+    -0.16
+   ],
+   "step": 10
+  },
+  "starter-drive": {
+   "name": "Starter pinion with clutch",
+   "es": "Impulsor (bendix) de arranque",
+   "id": "starter-motor",
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "10"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "shop photo Z238; tooth size as on the ring gear, estimated",
+   "explode": [
+    -0.26,
+    -0.22,
+    -0.28
+   ],
+   "step": 11
+  },
+  "starter-armature": {
+   "name": "Starter armature",
+   "es": "Inducido de arranque",
+   "id": "starter-motor",
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "9"
+    }
+   ],
+   "material": "copper",
+   "exact": "estimated",
+   "source": "inside the body; proportions of the drawing",
+   "explode": [
+    -0.26,
+    -0.22,
+    0.26
+   ],
+   "step": 9
+  },
+  "starter-solenoid": {
+   "name": "Starter solenoid",
+   "es": "Solenoide de arranque",
+   "id": "starter-motor",
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "axis from its stud, seen in two photos from underneath",
+   "explode": [
+    -0.33,
+    -0.12,
+    0.06
+   ],
+   "step": 7
+  },
+  "starter-solenoid-cap": {
+   "name": "Solenoid cap with terminals",
+   "es": "Tapa y bornes de solenoide",
+   "id": "starter-motor",
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "shop photo DIPCS1009, place from two photos",
+   "explode": [
+    -0.33,
+    -0.12,
+    0.16
+   ],
+   "step": 6
+  },
+  "voltage-regulator": {
+   "name": "Voltage regulator",
+   "es": "Regulador de voltaje",
+   "id": "voltage-regulator",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "14"
+    }
+   ],
+   "material": "green-grey painted steel",
+   "exact": "scan",
+   "source": "under the washer tank; its face, terminal block and screws measured in three photos, 1 to 2 mm off; base plate from shop photo REAZ12V, 6 mm in depth",
+   "explode": [
+    -0.12,
+    0.3,
+    0.0
+   ],
+   "step": 4
+  },
+  "crankshaft-pulley": {
+   "name": "Crankshaft pulley, three grooves",
+   "es": "Polea de cigüeñal de tres canales",
+   "id": "crankshaft-pulley",
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "2"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "seen from underneath in two photos: rims, spacing and centre; radius good to 4 mm, the front groove's radius follows from the belt AVX13x1100",
+   "explode": [
+    0.0,
+    0.0,
+    0.33
+   ],
+   "step": 9
+  },
+  "water-pump-pulley": {
+   "name": "Water pump pulley",
+   "es": "Polea de bomba de agua",
+   "id": "water-pump",
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "top of its rims measured in one photo, 2 mm off; its radius of 68 mm is the largest that clears the crankshaft pulley",
+   "explode": [
+    -0.02,
+    0.0,
+    0.25
+   ],
+   "step": 8
+  },
+  "idler-pulley": {
+   "name": "Idler pulley, tightens the A/C belt",
+   "es": "Polea tensora de correa A/A",
+   "id": "idler-pulley",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "9"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "both lips measured in five photos, 1 mm off",
+   "explode": [
+    0.06,
+    0.0,
+    0.33
+   ],
+   "step": 7
+  },
+  "idler-bracket": {
+   "name": "Idler eccentric",
+   "es": "Soporte excéntrico de polea tensora",
+   "id": "idler-bracket",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "10"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "scan",
+   "source": "place and outline from the photos",
+   "explode": [
+    0.11,
+    0.04,
+    0.26
+   ],
+   "step": 8
+  },
+  "pump-bracket": {
+   "name": "Bracket for idler and steering pump",
+   "es": "Soporte de bomba de dirección y tensor",
+   "id": "pump-bracket",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "2"
+    }
+   ],
+   "material": "rough aluminium",
+   "exact": "scan",
+   "source": "outline from the scan; foot at the head estimated",
+   "explode": [
+    0.2,
+    0.12,
+    0.2
+   ],
+   "step": 11
+  },
+  "steering-pump-pulley": {
+   "name": "Power steering pump pulley",
+   "es": "Polea de bomba de dirección",
+   "id": "power-steering-belt",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "36"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "rims, hub and web measured in four photos, 1 mm off",
+   "explode": [
+    0.16,
+    0.0,
+    0.33
+   ],
+   "step": 7
+  },
+  "fan-belt": {
+   "name": "Belt for water pump and alternator, 10 mm",
+   "es": "Correa de ventilador y alternador",
+   "id": "alternator-belt",
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "5"
+    }
+   ],
+   "material": "belt rubber",
+   "exact": "scan",
+   "source": "runs round the measured pulleys; width from catalogue p. 260",
+   "explode": [
+    -0.06,
+    -0.03,
+    0.3
+   ],
+   "step": 6
+  },
+  "ac-belt": {
+   "name": "Air conditioning belt, 13 mm (A 52 / 1321)",
+   "es": "Correa de compresor A/A",
+   "id": "ac-belt",
+   "catalogue": [
+    {
+     "page": 230,
+     "fig": "29"
+    }
+   ],
+   "material": "belt rubber",
+   "exact": "scan",
+   "source": "runs round the measured pulleys; size printed on the belt",
+   "explode": [
+    -0.06,
+    0.04,
+    0.38
+   ],
+   "step": 5
+  },
+  "steering-belt": {
+   "name": "Power steering belt, AVX 13 x 1100",
+   "es": "Correa de dirección hidráulica",
+   "id": "power-steering-belt",
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "17"
+    }
+   ],
+   "material": "belt rubber",
+   "exact": "scan",
+   "source": "runs round the measured pulleys; size printed on the belt",
+   "explode": [
+    0.1,
+    -0.02,
+    0.44
+   ],
+   "step": 4
+  },
+  "ac-compressor": {
+   "name": "Air conditioning compressor (Nippondenso 6P148)",
+   "es": "Compresor de aire acondicionado",
+   "id": "ac-compressor",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "16"
+    }
+   ],
+   "material": "cast aluminium",
+   "exact": "scan",
+   "source": "axis, length, lugs and top measured on the scan and in four photos, 1 to 3 mm off; underside estimated",
+   "explode": [
+    -0.33,
+    0.26,
+    0.06
+   ],
+   "step": 8
+  },
+  "ac-pressure-switch": {
+   "name": "Pressure switch",
+   "es": "Interruptor de presión",
+   "id": "ac-pressure-switch",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "10"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "axis measured in four photos, 1 mm off; steps and widths from one of them",
+   "explode": [
+    -0.33,
+    0.46,
+    0.06
+   ],
+   "step": 5
+  },
+  "ac-clutch-pulley": {
+   "name": "Compressor pulley, two grooves",
+   "es": "Polea de compresor",
+   "id": "ac-clutch",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "5"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "belt groove measured in four photos, 1 mm off",
+   "explode": [
+    -0.33,
+    0.26,
+    0.26
+   ],
+   "step": 6
+  },
+  "ac-clutch-plate": {
+   "name": "Compressor clutch plate",
+   "es": "Plato de embrague magnético",
+   "id": "ac-clutch",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "5"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "photos 162022 and 162024",
+   "explode": [
+    -0.33,
+    0.26,
+    0.38
+   ],
+   "step": 5
+  },
+  "ac-clutch-coil": {
+   "name": "Compressor clutch coil",
+   "es": "Bobina de embrague magnético",
+   "id": "ac-clutch",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "5"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "drawing",
+   "source": "hidden behind the pulley; drawing",
+   "explode": [
+    -0.33,
+    0.26,
+    0.16
+   ],
+   "step": 7
+  },
+  "ac-compressor-bracket": {
+   "name": "Compressor main bracket",
+   "es": "Soporte principal de compresor",
+   "id": "ac-compressor-bracket",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "6"
+    },
+    {
+     "page": 228,
+     "fig": "4"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "drawing",
+   "source": "hidden below the compressor; drawing, fitted between compressor, block and first header tube",
+   "explode": [
+    -0.23,
+    0.06,
+    0.06
+   ],
+   "step": 9
+  },
+  "ac-compressor-bracket-front": {
+   "name": "Compressor bracket, upper front",
+   "es": "Soporte superior delantero de compresor",
+   "id": "ac-compressor-bracket-front",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "2"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "upper edge and bolt measured in photos 151105 and 161625, 1 to 2 mm off; its foot on the head hidden",
+   "explode": [
+    -0.2,
+    0.33,
+    0.16
+   ],
+   "step": 7
+  },
+  "ac-compressor-bracket-rear": {
+   "name": "Compressor bracket, upper rear",
+   "es": "Soporte superior trasero de compresor",
+   "id": "ac-compressor-bracket-rear",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "3"
+    },
+    {
+     "page": 228,
+     "fig": "30"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "round end measured in two photos, 1 mm off, the angle in three, 2 mm",
+   "explode": [
+    -0.2,
+    0.33,
+    -0.06
+   ],
+   "step": 7
+  },
+  "ac-suction-hose": {
+   "name": "Suction hose, evaporator to compressor",
+   "es": "Manguera de evaporador a compresor",
+   "id": "ac-hoses",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "Z 1.40"
+    },
+    {
+     "page": 226,
+     "fig": "22"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "traced on the scan, 0.4 mm off, and behind the brake servo in seven photos, 1 to 2 mm; its end at the bulkhead hidden",
+   "explode": [
+    -0.06,
+    0.46,
+    -0.16
+   ],
+   "step": 4
+  },
+  "ac-discharge-hose": {
+   "name": "Discharge hose, compressor to condenser",
+   "es": "Manguera de compresor a condensador",
+   "id": "ac-hoses",
+   "catalogue": [
+    {
+     "page": 228,
+     "fig": "23"
+    },
+    {
+     "page": 229,
+     "fig": "23"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured in six photos, 1 to 2 mm off, down to the headers; from there to the condenser estimated",
+   "explode": [
+    -0.42,
+    0.16,
+    0.06
+   ],
+   "step": 4
+  },
+  "ac-liquid-hose": {
+   "name": "Hose from receiver-drier to evaporator",
+   "es": "Manguera de deshidratador a evaporador",
+   "id": "ac-hoses",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "Z 1.40"
+    },
+    {
+     "page": 226,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "traced on the scan, 0.4 mm off; its end at the bulkhead estimated",
+   "explode": [
+    0.24,
+    0.34,
+    0.0
+   ],
+   "step": 3
+  },
+  "ac-condenser-pipe": {
+   "name": "Line from condenser to receiver-drier",
+   "es": "Manguera de condensador a deshidratador",
+   "id": "ac-hoses",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "18"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "from the scan, along its line in three photos, 5 mm off; its last 20 cm to the condenser are hidden and estimated",
+   "explode": [
+    0.3,
+    0.06,
+    0.16
+   ],
+   "step": 3
+  },
+  "ac-receiver-drier": {
+   "name": "Receiver-drier",
+   "es": "Deshidratador",
+   "id": "ac-receiver-drier",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "22"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "scan",
+   "source": "cylinder fitted to the scan, 1 mm off; its head measured in up to four photos, 1 to 4 mm off",
+   "explode": [
+    0.26,
+    0.2,
+    0.06
+   ],
+   "step": 5
+  },
+  "ac-sight-glass": {
+   "name": "Sight glass of the receiver-drier",
+   "es": "Mirilla de deshidratador",
+   "id": "ac-receiver-drier",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "22"
+    }
+   ],
+   "material": "green plastic",
+   "exact": "scan",
+   "source": "measured in five photos, 1 mm off",
+   "explode": [
+    0.26,
+    0.26,
+    0.06
+   ],
+   "step": 5
+  },
+  "ac-receiver-drier-bracket": {
+   "name": "Receiver-drier bracket",
+   "es": "Soporte de deshidratador",
+   "id": "ac-receiver-drier",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "15"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "sleeve and plate measured in up to four photos, 1 mm off; the second plate behind it 3 mm",
+   "explode": [
+    0.32,
+    0.16,
+    0.06
+   ],
+   "step": 6
+  },
+  "ac-condenser": {
+   "name": "Condenser",
+   "es": "Condensador",
+   "id": "ac-condenser",
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "17"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "scan",
+   "source": "fins, lower edge and passenger end seen through grille and bumper in photos 161833 and 161839, 10 mm off; the other end and its depth estimated",
+   "explode": [
+    0.0,
+    0.06,
+    0.7
+   ],
+   "step": 9
+  },
+  "water-pump": {
+   "name": "Water pump housing",
+   "es": "Cuerpo de bomba de agua",
+   "id": "water-pump",
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "1"
+    },
+    {
+     "page": 257,
+     "fig": "3"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "centre measured in the manual's photo p. 23, size from the 82 mm bore, shape from shop photo DOLF615",
+   "explode": [
+    -0.12,
+    0.06,
+    0.17
+   ],
+   "step": 11
+  },
+  "water-pump-shaft": {
+   "name": "Water pump shaft, hub and impeller",
+   "es": "Eje, maza e impulsor de bomba de agua",
+   "id": "water-pump",
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "4"
+    },
+    {
+     "page": 257,
+     "fig": "5"
+    },
+    {
+     "page": 257,
+     "fig": "7"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "shop photo DOLF615",
+   "explode": [
+    -0.12,
+    0.06,
+    0.24
+   ],
+   "step": 10
+  },
+  "water-pump-gasket": {
+   "name": "Water pump gasket",
+   "es": "Junta de bomba de agua",
+   "id": "water-pump",
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "2"
+    }
+   ],
+   "material": "gasket",
+   "exact": "drawing",
+   "source": "outline of the housing",
+   "explode": [
+    -0.12,
+    0.06,
+    0.11
+   ],
+   "step": 12
+  },
+  "oil-filter": {
+   "name": "Oil filter",
+   "es": "Filtro de aceite",
+   "id": "oil-filter",
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "2"
+    }
+   ],
+   "material": "white painted steel",
+   "exact": "scan",
+   "source": "smooth white can with red Motorcraft print; its sides, end and print measured in four photos, 2 to 4 mm off, its lean anywhere from 0 to 7 degrees. The Wega WO-300 listed for this car is 93 x 130 mm",
+   "explode": [
+    0.26,
+    -0.06,
+    -0.04
+   ],
+   "step": 7
+  },
+  "dipstick-tube": {
+   "name": "Dipstick tube",
+   "es": "Tubo de varilla de aceite",
+   "id": "engine-oil",
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "14"
+    }
+   ],
+   "material": "dark steel",
+   "exact": "scan",
+   "source": "collar and upper two thirds measured in four photos, 1 mm off, its strap too; the end at the block estimated",
+   "explode": [
+    0.2,
+    0.08,
+    -0.06
+   ],
+   "step": 9
+  },
+  "dipstick": {
+   "name": "Oil dipstick",
+   "es": "Varilla de nivel de aceite",
+   "id": "engine-oil",
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "15"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "handle measured in three photos, 0.4 mm off; its blade follows the tube",
+   "explode": [
+    0.2,
+    0.26,
+    -0.06
+   ],
+   "step": 3
+  },
+  "oil-pressure-gauge": {
+   "name": "Oil pressure sender for the gauge, on its T-piece",
+   "es": "Bulbo de presión de aceite del manómetro, con conector T",
+   "id": "oil-pressure-gauge",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "44"
+    },
+    {
+     "page": 247,
+     "fig": "45"
+    }
+   ],
+   "material": "dark steel",
+   "exact": "scan",
+   "source": "can, thread and T-piece measured in three to four photos, 1 mm off across them, 3 mm in height. No wire leaves its rubber cap on this car",
+   "explode": [
+    0.2,
+    0.13,
+    -0.14
+   ],
+   "step": 7
+  },
+  "oil-pressure-switch": {
+   "name": "Oil pressure switch for the warning lamp",
+   "es": "Interruptor de presión de aceite de la luz testigo",
+   "id": "oil-pressure-gauge",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "10"
+    }
+   ],
+   "material": "brass",
+   "exact": "scan",
+   "source": "measured in photos 161611 and 161615, 2 to 4 mm off; its pink wire in four photos, 0.2 mm, but laid on the valve cover",
+   "explode": [
+    0.12,
+    0.13,
+    -0.23
+   ],
+   "step": 6
+  },
+  "temperature-gauge": {
+   "name": "Coolant temperature sender with adapter",
+   "es": "Bulbo de temperatura de agua con adaptador",
+   "id": "temperature-gauge",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "8"
+    }
+   ],
+   "material": "brass",
+   "exact": "drawing",
+   "source": "hidden on this car; place from manual p. 115, fig. 99, good to about 15 mm",
+   "explode": [
+    0.26,
+    0.0,
+    -0.06
+   ],
+   "step": 8
+  },
+  "exhaust-headers": {
+   "name": "Exhaust headers, four into one",
+   "es": "Múltiple de escape tubular 4 en 1",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "48"
+    }
+   ],
+   "material": "painted steel tube",
+   "exact": "scan",
+   "source": "centre lines of all four tubes measured in five photos, 1 to 2 mm off; their lower ends and the collector good to 15 mm",
+   "explode": [
+    -0.42,
+    0.06,
+    0.0
+   ],
+   "step": 6
+  },
+  "exhaust-port-flange-1": {
+   "name": "Exhaust port flange, cylinder 1",
+   "es": "Brida de escape, cilindro 1",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "48"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "bolts measured in up to ten photos, 1 mm off; outline from the photos",
+   "explode": [
+    -0.33,
+    0.06,
+    0.0
+   ],
+   "step": 5
+  },
+  "exhaust-port-flange-2": {
+   "name": "Exhaust port flange, cylinder 2",
+   "es": "Brida de escape, cilindro 2",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "48"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "bolts measured in up to ten photos, 1 mm off; outline from the photos",
+   "explode": [
+    -0.33,
+    0.06,
+    0.0
+   ],
+   "step": 5
+  },
+  "exhaust-port-flange-3": {
+   "name": "Exhaust port flange, cylinder 3",
+   "es": "Brida de escape, cilindro 3",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "48"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "bolts measured in up to ten photos, 1 mm off; outline from the photos",
+   "explode": [
+    -0.33,
+    0.06,
+    0.0
+   ],
+   "step": 5
+  },
+  "exhaust-port-flange-4": {
+   "name": "Exhaust port flange, cylinder 4",
+   "es": "Brida de escape, cilindro 4",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "48"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "bolts measured in up to ten photos, 1 mm off; outline from the photos",
+   "explode": [
+    -0.33,
+    0.06,
+    0.0
+   ],
+   "step": 5
+  },
+  "exhaust-gasket": {
+   "name": "Exhaust gasket",
+   "es": "Junta de múltiple de escape",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "47"
+    }
+   ],
+   "material": "gasket",
+   "exact": "scan",
+   "source": "outline from the flanges, thickness estimated",
+   "explode": [
+    -0.23,
+    0.06,
+    0.0
+   ],
+   "step": 7
+  },
+  "exhaust-flange-bolts": {
+   "name": "Exhaust flange bolts, M10",
+   "es": "Tornillos de brida de escape M10",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "53"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "places measured in the photos; M10 from catalogue p. 250, 16 mm socket heads",
+   "explode": [
+    -0.52,
+    0.06,
+    0.0
+   ],
+   "step": 4
+  },
+  "fuse-box": {
+   "name": "Fuse box",
+   "es": "Caja de fusibles",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "17"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in photos 161719 and 161727, taken without its black cover, 1 mm off; the type with seven fuses, from 1983",
+   "explode": [
+    0.12,
+    0.33,
+    -0.16
+   ],
+   "step": 5
+  },
+  "fuse-box-cover": {
+   "name": "Fuse box cover, clear, with labels",
+   "es": "Tapa transparente de caja de fusibles",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "18"
+    }
+   ],
+   "material": "clear plastic",
+   "exact": "scan",
+   "source": "corners measured in the same two photos, 0.5 mm off",
+   "explode": [
+    0.12,
+    0.48,
+    -0.16
+   ],
+   "step": 2
+  },
+  "fuse-box-splash-cover": {
+   "name": "Black cover over the fuse box",
+   "es": "Cubierta de caja de fusibles",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "19"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "corners measured in four photos, 1 to 3 mm off, and on the scan; 71BG 14A076 CA is cast on it",
+   "explode": [
+    0.12,
+    0.64,
+    -0.16
+   ],
+   "step": 1
+  },
+  "fuse-1": {
+   "name": "Fuse 1: hazard lights, cigar lighter, interior lamp",
+   "es": "Fusible 1: balizas, encendedor de cigarrillos, luz interior",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "place and circuits read through the cover in photo 161727; torpedo fuse, 25 mm; catalogue p. 199: five of 16 A and two of 8 A",
+   "explode": [
+    0.12,
+    0.42,
+    -0.16
+   ],
+   "step": 3
+  },
+  "fuse-2": {
+   "name": "Fuse 2: instrument lighting",
+   "es": "Fusible 2: iluminación de instrumentos",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "place and circuits read through the cover in photo 161727; torpedo fuse, 25 mm; catalogue p. 199: five of 16 A and two of 8 A",
+   "explode": [
+    0.12,
+    0.42,
+    -0.16
+   ],
+   "step": 3
+  },
+  "fuse-3": {
+   "name": "Fuse 3: number plate and rear side lights",
+   "es": "Fusible 3: luz de patente y de posición traseras",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "place and circuits read through the cover in photo 161727; torpedo fuse, 25 mm; catalogue p. 199: five of 16 A and two of 8 A",
+   "explode": [
+    0.12,
+    0.42,
+    -0.16
+   ],
+   "step": 3
+  },
+  "fuse-4": {
+   "name": "Fuse 4: front side lights",
+   "es": "Fusible 4: luces de posición delanteras",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "place and circuits read through the cover in photo 161727; torpedo fuse, 25 mm; catalogue p. 199: five of 16 A and two of 8 A",
+   "explode": [
+    0.12,
+    0.42,
+    -0.16
+   ],
+   "step": 3
+  },
+  "fuse-5": {
+   "name": "Fuse 5: horn, heater fan",
+   "es": "Fusible 5: bocina, ventilador de calefactor",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "place and circuits read through the cover in photo 161727; torpedo fuse, 25 mm; catalogue p. 199: five of 16 A and two of 8 A",
+   "explode": [
+    0.12,
+    0.42,
+    -0.16
+   ],
+   "step": 3
+  },
+  "fuse-6": {
+   "name": "Fuse 6: reversing lights, wiper motor",
+   "es": "Fusible 6: luz de retroceso, motor limpiaparabrisas",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "place and circuits read through the cover in photo 161727; torpedo fuse, 25 mm; catalogue p. 199: five of 16 A and two of 8 A",
+   "explode": [
+    0.12,
+    0.42,
+    -0.16
+   ],
+   "step": 3
+  },
+  "fuse-7": {
+   "name": "Fuse 7: indicators, brake lights",
+   "es": "Fusible 7: luces de giro y de freno",
+   "id": "fuse-box",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "place and circuits read through the cover in photo 161727; torpedo fuse, 25 mm; catalogue p. 199: five of 16 A and two of 8 A",
+   "explode": [
+    0.12,
+    0.42,
+    -0.16
+   ],
+   "step": 3
+  },
+  "headlamp-relay": {
+   "name": "Headlamp relay (13K047-A), its can and strap",
+   "es": "Relay de faros con soporte",
+   "id": "headlamp-relay",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "30"
+    }
+   ],
+   "material": "green-grey painted steel",
+   "exact": "scan",
+   "source": "corners measured in photos 161704 and 161708, 1 mm off",
+   "explode": [
+    0.26,
+    0.26,
+    0.0
+   ],
+   "step": 4
+  },
+  "headlamp-relay-plate": {
+   "name": "Base plate of the headlamp relay",
+   "es": "Placa base del relay de faros",
+   "id": "headlamp-relay",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "30"
+    }
+   ],
+   "material": "dark red plastic",
+   "exact": "scan",
+   "source": "place measured in the same two photos, 1 mm off",
+   "explode": [
+    0.2,
+    0.29,
+    0.0
+   ],
+   "step": 3
+  },
+  "headlamp-relay-terminals": {
+   "name": "Terminals of the headlamp relay",
+   "es": "Terminales del relay de faros",
+   "id": "headlamp-relay",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "30"
+    }
+   ],
+   "material": "brass",
+   "exact": "scan",
+   "source": "the front ones measured in the same two photos, under 1 mm off, the rear ones in one of them",
+   "explode": [
+    0.13,
+    0.32,
+    0.0
+   ],
+   "step": 2
+  },
+  "headlamp-relay-fuses": {
+   "name": "Four 8 A fuses of the headlamps, in their relay",
+   "es": "Cuatro fusibles de 8 A de los faros, en el relay",
+   "id": "headlamp-relay",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "material": "ceramic",
+   "exact": "scan",
+   "source": "the front two measured in the same two photos, 1 mm off; the owner's manual has four of 8 A here",
+   "explode": [
+    0.06,
+    0.35,
+    0.0
+   ],
+   "step": 1
+  },
+  "horn-high": {
+   "name": "Horn, high tone",
+   "es": "Bocina, tono alto",
+   "id": "horns",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "38"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "hidden in every photo; place and size estimated, shape from the drawing",
+   "explode": [
+    -0.16,
+    0.06,
+    0.7
+   ],
+   "step": 9
+  },
+  "horn-low": {
+   "name": "Horn, low tone",
+   "es": "Bocina, tono bajo",
+   "id": "horns",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "39"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "hidden in every photo; place and size estimated, shape from the drawing",
+   "explode": [
+    0.16,
+    0.06,
+    0.7
+   ],
+   "step": 9
+  }
+ }
+}

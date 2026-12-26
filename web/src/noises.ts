@@ -1,0 +1,98 @@
+// The noises that were located from the recordings, drawn as heat on the engine.
+
+import { BufferAttribute, type BufferGeometry, Color, Mesh, ShaderMaterial } from 'three';
+
+/** An entry of noise.json, as far as it is shown here. */
+export interface Noise {
+  id: string;
+  name: string;
+  description: string;
+  candidates: string[];
+  wouldConfirm: string;
+  heat: string;
+  audio: string;
+  /** Missing for noises that could not be located. */
+  position: { leftRight?: { cmFromMiddle: number; uncertaintyCm: number } } | null;
+}
+
+export class Noises {
+  /** Add this to the scene. */
+  readonly map: Mesh<BufferGeometry, ShaderMaterial>;
+
+  private readonly heats = new Map<string, Promise<Uint8Array>>();
+
+  private constructor(
+    readonly list: Noise[],
+    private readonly folder: string,
+    geometry: BufferGeometry,
+  ) {
+    const heat = new BufferAttribute(new Uint8Array(geometry.getAttribute('position').count), 1, true);
+    const own = geometry.clone().setAttribute('heat', heat);
+    this.map = new Mesh(
+      own,
+      new ShaderMaterial({
+        uniforms: { cool: { value: new Color(0xffc83d) }, hot: { value: new Color(0xff2a12) } },
+        vertexShader: `
+          attribute float heat;
+          varying float vHeat;
+          void main() {
+            vHeat = heat;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }`,
+        // The files hold how well each spot explains the noise. A vague position is pale all over.
+        fragmentShader: `
+          uniform vec3 cool;
+          uniform vec3 hot;
+          varying float vHeat;
+          void main() {
+            float strength = smoothstep(0.08, 0.75, vHeat);
+            gl_FragColor = vec4(mix(cool, hot, strength), 0.85 * smoothstep(0.05, 0.6, vHeat));
+            #include <colorspace_fragment>
+          }`,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      }),
+    );
+    this.map.visible = false;
+  }
+
+  static async load(folder: string, geometry: BufferGeometry): Promise<Noises> {
+    const response = await fetch(`${folder}noise.json`);
+    if (!response.ok) throw new Error(`${folder}noise.json: ${response.status}`);
+    const { noises }: { noises: Noise[] } = await response.json();
+    return new Noises(noises, folder, geometry);
+  }
+
+  audioOf(noise: Noise): string {
+    return this.folder + noise.audio;
+  }
+
+  /** Shows where a noise comes from, or hides the map. */
+  async show(noise: Noise | null) {
+    if (!noise) {
+      this.map.visible = false;
+      return;
+    }
+    const file = this.folder + noise.heat;
+    if (!this.heats.has(file)) {
+      this.heats.set(file, fetch(file).then(async (response) => new Uint8Array(await response.arrayBuffer())));
+    }
+    const heat = this.map.geometry.getAttribute('heat') as BufferAttribute;
+    heat.array.set(await this.heats.get(file)!);
+    heat.needsUpdate = true;
+    this.map.visible = true;
+  }
+}
+
+/** Where a noise is, in words. */
+export function placeInWords({ position }: Noise): string {
+  const side = position?.leftRight;
+  if (!side) return 'Too low a sound to locate.';
+  const { cmFromMiddle, uncertaintyCm } = side;
+  const range = `, give or take ${Math.round(uncertaintyCm)} cm`;
+  const towards = cmFromMiddle < 0 ? 'the battery side' : 'the brake booster side';
+  return `${Math.abs(cmFromMiddle)} cm from the middle, towards ${towards}${range}. How far front to back is not known yet.`;
+}

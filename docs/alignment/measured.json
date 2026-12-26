@@ -1,0 +1,1060 @@
+{
+ "frame": "Middle plane and sideways level: fourteen pairs of equal features left and right (six bolts on each inner wing, headlamps, tail lamps, windscreen, cowl, boot lid). Their middles lie within 2.5 mm of one plane, only a corner of the headlamps is 3.6 mm off; leaving out groups of photos moves the plane by about 1 mm at the engine and up to 5 mm at the rear axle. Height and fore-and-aft level are those of the 3D bodywork, by the bolts on the inner wings. Values that count from the wheels or the road say so. The cameras were solved again for this from the original photos, each photo with its own focal length, image centre and small movement during the exposure. The scale is the published wheelbase of 2578 mm; the engine's bore spacing would make everything 0.4 % larger. error: two cases out of three, all told. spread: how much the value moves when a group of photos is left out. doubt: what the method as a whole can be wrong by.",
+ "values": [
+  {
+   "id": "arch-front-left",
+   "what": "Front wheel, driver's side: centre up to the arch",
+   "value": 349,
+   "unit": "mm",
+   "error": 5,
+   "sense": "Larger: the car stands higher over this wheel.",
+   "how": "The rim's edge as a circle in space and the arch's edge above it, in five photos.",
+   "photos": [
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823"
+   ],
+   "spread": 3,
+   "doubt": "4 mm: it moves by that much when one photo is left out"
+  },
+  {
+   "id": "arch-front-right",
+   "what": "Front wheel, passenger's side: centre up to the arch",
+   "value": 358,
+   "unit": "mm",
+   "error": 5,
+   "sense": "Larger: the car stands higher over this wheel.",
+   "how": "The rim's edge as a circle in space and the arch's edge above it, in three photos.",
+   "photos": [
+    "161418",
+    "161442",
+    "161439"
+   ],
+   "spread": 1.5,
+   "doubt": "5 mm: only three photos show this arch, all from above or in front"
+  },
+  {
+   "id": "arch-rear-left",
+   "what": "Rear wheel, driver's side: centre up to the arch",
+   "value": 364,
+   "unit": "mm",
+   "error": 11,
+   "sense": "Larger: the car stands higher over this wheel.",
+   "how": "The rim's edge and the arch's edge in three photos taken from almost the same side. They make this rim 2.5 % too small: 356 as they stand, 375 once the rim has its true size.",
+   "photos": [
+    "161510",
+    "161513",
+    "161515"
+   ],
+   "spread": 2,
+   "doubt": "10 mm: the three photos hardly tell how far away the wheel is"
+  },
+  {
+   "id": "arch-rear-right",
+   "what": "Rear wheel, passenger's side: centre up to the arch",
+   "value": 375,
+   "unit": "mm",
+   "error": 5,
+   "sense": "Larger: the car stands higher over this wheel.",
+   "how": "The rim's edge as a circle in space and the arch's edge above it, in four photos.",
+   "photos": [
+    "161448",
+    "161450",
+    "161451",
+    "161459"
+   ],
+   "spread": 5,
+   "doubt": "3 mm"
+  },
+  {
+   "id": "body-roll",
+   "what": "Sideways lean of the body on its wheels",
+   "value": 0.4,
+   "unit": "degrees",
+   "error": 0.2,
+   "sense": "Against the line through the wheels' centres. Positive leans towards the driver's side: the body sits lower over the driver's wheels.",
+   "how": "Wheels' centres against the pairs of equal features on the body, checked with the wheel arches: 9 mm lower on the driver's side in front, 11 behind. A road that falls 2 to 3 % towards the kerb on the driver's side would explain about 3 to 5 mm of that.",
+   "photos": [
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823",
+    "161418",
+    "161442",
+    "161439",
+    "161510",
+    "161513",
+    "161515",
+    "161448",
+    "161450",
+    "161451",
+    "161459",
+    "161900",
+    "161857",
+    "161910",
+    "161914"
+   ],
+   "spread": 0.1
+  },
+  {
+   "id": "body-roll-front",
+   "what": "Sideways lean of the body on the front wheels",
+   "value": 0.4,
+   "unit": "degrees",
+   "error": 0.15,
+   "sense": "Positive leans towards the driver's side.",
+   "how": "Wheels' centres against the body's level: 0.2 to 0.5 with other photos left out. The two arches alone say 0.3, give or take 0.25.",
+   "photos": [
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823",
+    "161418",
+    "161442",
+    "161439",
+    "161900",
+    "161857",
+    "161910",
+    "161914"
+   ],
+   "spread": 0.09
+  },
+  {
+   "id": "body-roll-rear",
+   "what": "Sideways lean of the body on the rear wheels",
+   "value": 0.45,
+   "unit": "degrees",
+   "error": 0.35,
+   "sense": "Positive leans towards the driver's side.",
+   "how": "Wheels' centres against the body's level: 0.4 to 0.75 in four solves, -0.5 in the one without the photos of the driver's side. The two arches alone say 0.4, give or take 0.4.",
+   "photos": [
+    "161510",
+    "161513",
+    "161515",
+    "161448",
+    "161450",
+    "161451",
+    "161459",
+    "162542",
+    "162608",
+    "162540",
+    "162546",
+    "162611",
+    "162614",
+    "162544"
+   ],
+   "spread": 0.42,
+   "cannot tell": "The error is nearly as large as the value."
+  },
+  {
+   "id": "body-pitch",
+   "what": "Nose up or down of the body on its wheels",
+   "value": -0.35,
+   "unit": "degrees",
+   "error": 0.3,
+   "sense": "Negative is nose down: the tail stands higher over its wheels than the nose.",
+   "how": "Arches: 16 mm higher over the rear wheels than over the front ones, where Ford's are equal. By the level of the 3D bodywork the same car stands 0.4 degrees nose up, so what counts as level decides it.",
+   "photos": [
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823",
+    "161418",
+    "161442",
+    "161439",
+    "161510",
+    "161513",
+    "161515",
+    "161448",
+    "161450",
+    "161451",
+    "161459"
+   ],
+   "spread": 0.1,
+   "doubt": "0.3 degrees: which part of the body is level by Ford's drawing",
+   "cannot tell": "The error is nearly as large as the value, and another way to define level turns the sign round."
+  },
+  {
+   "id": "wheelbase-left",
+   "what": "Wheelbase, driver's side",
+   "value": 2575,
+   "unit": "mm",
+   "error": 10,
+   "sense": "Longer: front wheel further forward or rear wheel further back.",
+   "how": "Wheels' centres. The mean of both sides is set to 2578, so only the difference is measured: this side is 5 mm shorter, give or take 8.",
+   "photos": [
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823",
+    "161510",
+    "161513",
+    "161515",
+    "161900",
+    "161857",
+    "161910",
+    "161914",
+    "162542",
+    "162608",
+    "162540",
+    "162546",
+    "162611",
+    "162614",
+    "162544"
+   ],
+   "spread": 4,
+   "doubt": "10 mm: the scale",
+   "cannot tell": "The difference between the sides is smaller than its error, and the length itself was not measured but set."
+  },
+  {
+   "id": "wheelbase-right",
+   "what": "Wheelbase, passenger's side",
+   "value": 2581,
+   "unit": "mm",
+   "error": 10,
+   "sense": "Longer: front wheel further forward or rear wheel further back.",
+   "how": "Wheels' centres; see the driver's side.",
+   "photos": [
+    "161418",
+    "161442",
+    "161439",
+    "161448",
+    "161450",
+    "161451",
+    "161459",
+    "161900",
+    "161857",
+    "161910",
+    "161914",
+    "162542",
+    "162608",
+    "162540",
+    "162546",
+    "162611",
+    "162614",
+    "162544"
+   ],
+   "spread": 4,
+   "doubt": "10 mm: the scale",
+   "cannot tell": "The difference between the sides is smaller than its error, and the length itself was not measured but set."
+  },
+  {
+   "id": "track-front",
+   "what": "Track in front",
+   "value": 1417,
+   "unit": "mm",
+   "error": 8,
+   "sense": "Between the middles of the two rims.",
+   "how": "Rims' outer edges from outside and inner edges from below.",
+   "photos": [
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823",
+    "161418",
+    "161442",
+    "161439",
+    "161900",
+    "161857",
+    "161910",
+    "161914"
+   ],
+   "spread": 4,
+   "doubt": "6 mm: the scale"
+  },
+  {
+   "id": "track-rear",
+   "what": "Track behind",
+   "value": 1416,
+   "unit": "mm",
+   "error": 10,
+   "sense": "Between the middles of the two rims.",
+   "how": "Rims' outer edges from outside and inner edges from below.",
+   "photos": [
+    "161510",
+    "161513",
+    "161515",
+    "161448",
+    "161450",
+    "161451",
+    "161459",
+    "162542",
+    "162608",
+    "162540",
+    "162546",
+    "162611",
+    "162614",
+    "162544"
+   ],
+   "spread": 7,
+   "doubt": "6 mm: the scale"
+  },
+  {
+   "id": "front-axle-offset",
+   "what": "Middle between the front wheels, sideways from the body's middle",
+   "value": 3.5,
+   "unit": "mm",
+   "error": 3,
+   "sense": "Positive is towards the driver's side.",
+   "how": "Both front rims, from outside and from below.",
+   "photos": [
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823",
+    "161418",
+    "161442",
+    "161439",
+    "161900",
+    "161857",
+    "161910",
+    "161914"
+   ],
+   "spread": 0.7,
+   "doubt": "3 mm: the body's middle plane",
+   "cannot tell": "The error is as large as the value: the front wheels may well stand in the middle."
+  },
+  {
+   "id": "rear-axle-offset",
+   "what": "Middle between the rear wheels, sideways from the body's middle",
+   "value": -4,
+   "unit": "mm",
+   "error": 5,
+   "sense": "Negative is towards the passenger's side.",
+   "how": "Both rear rims, from outside and from below: 2 to 12 mm to the passenger's side with other photos left out.",
+   "photos": [
+    "161510",
+    "161513",
+    "161515",
+    "161448",
+    "161450",
+    "161451",
+    "161459",
+    "162542",
+    "162608",
+    "162540",
+    "162546",
+    "162611",
+    "162614",
+    "162544"
+   ],
+   "spread": 3.8,
+   "doubt": "3 mm: the body's middle plane",
+   "cannot tell": "The error is larger than the value: the rear axle may well stand in the middle."
+  },
+  {
+   "id": "rear-axle-turn",
+   "what": "Turn of the rear axle seen from above",
+   "value": 0.2,
+   "unit": "degrees",
+   "error": 0.35,
+   "sense": "Positive: the driver's wheel stands further forward.",
+   "how": "Line through the rear wheels' centres against the middle plane: 0.5 to -0.3 with other photos left out.",
+   "photos": [
+    "161510",
+    "161513",
+    "161515",
+    "161448",
+    "161450",
+    "161451",
+    "161459",
+    "162542",
+    "162608",
+    "162540",
+    "162546",
+    "162611",
+    "162614",
+    "162544"
+   ],
+   "spread": 0.29,
+   "cannot tell": "The error is larger than the value and than Ford's tolerance."
+  },
+  {
+   "id": "engine-lean",
+   "what": "Sideways lean of the engine",
+   "value": -1.2,
+   "unit": "degrees",
+   "error": 0.6,
+   "sense": "Against the body. Negative leans towards the passenger's side, where the battery is; positive towards the driver's side.",
+   "how": "Valve cover, header bolts, spark plug boots and camshaft drive from above, crankshaft pulley from below. Leaving out one kind of mark or one photo gives 0.9 to 1.8, but the two photos of the pulley only work together: with one of them alone it is 0.5 or 2.4. The same marks give 2.0 to 2.3 with the first cameras, which miss the bolts on the inner wings by more than twice as much.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934"
+   ],
+   "spread": 0.2,
+   "doubt": "0.6 degrees: how well the marks fit the engine model"
+  },
+  {
+   "id": "engine-lean-road",
+   "what": "Sideways lean of the engine against the road",
+   "value": -0.8,
+   "unit": "degrees",
+   "error": 0.6,
+   "sense": "Negative leans towards the passenger's side, where the battery is.",
+   "how": "Lean against the body, less the body's own lean of 0.4 degrees the other way on its front wheels. The road is taken as the line through the wheels' centres.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934",
+    "161426",
+    "161428",
+    "161522",
+    "161520",
+    "161823",
+    "161418",
+    "161442",
+    "161439"
+   ],
+   "spread": 0.2,
+   "doubt": "0.6 degrees, as for the lean against the body"
+  },
+  {
+   "id": "engine-offset",
+   "what": "Engine sideways from the body's middle",
+   "value": 7.5,
+   "unit": "mm",
+   "error": 3,
+   "sense": "Crankshaft at the middle main bearing. Positive is towards the driver's side.",
+   "how": "Same marks as for the lean. The first cameras give 14: 1 mm of the difference is their frame, whose middle lay beside that of the inner wings, and 6 mm come from their larger lean, because most marks sit 30 cm above the crankshaft.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934"
+   ],
+   "spread": 1.4,
+   "doubt": "3 mm: the lean and the body's middle plane"
+  },
+  {
+   "id": "engine-offset-front",
+   "what": "Crankshaft's front end sideways from the body's middle",
+   "value": 10.5,
+   "unit": "mm",
+   "error": 3.5,
+   "sense": "At the crankshaft pulley. Positive is towards the driver's side.",
+   "how": "Same fit as the engine's sideways place.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934"
+   ],
+   "spread": 1.5
+  },
+  {
+   "id": "engine-offset-rear",
+   "what": "Crankshaft's rear end sideways from the body's middle",
+   "value": 4,
+   "unit": "mm",
+   "error": 3.5,
+   "sense": "At the flywheel. Positive is towards the driver's side.",
+   "how": "Same fit as the engine's sideways place.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934"
+   ],
+   "spread": 1.3
+  },
+  {
+   "id": "engine-turn",
+   "what": "Turn of the engine seen from above",
+   "value": 0.7,
+   "unit": "degrees",
+   "error": 0.4,
+   "sense": "Positive: its front points towards the driver's side.",
+   "how": "Header bolts and valve cover edges along the engine; 0.25 without the edges. The inner wings alone run 0.35 degrees the other way against the middle of the whole car.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934"
+   ],
+   "spread": 0.03,
+   "doubt": "0.4 degrees: the body's middle plane and how well the marks fit the engine model"
+  },
+  {
+   "id": "engine-pitch",
+   "what": "Nose up of the engine",
+   "value": 3.7,
+   "unit": "degrees",
+   "error": 0.4,
+   "sense": "Against the body. Positive is nose up. Against the line through the wheels' centres it is 4.1.",
+   "how": "Header bolts and valve cover edges along the engine, against the row of bolts on the inner wings.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934"
+   ],
+   "spread": 0.03,
+   "doubt": "0.4 degrees: the body's level and how well the marks fit the engine model"
+  },
+  {
+   "id": "engine-height",
+   "what": "Height of the crankshaft at the middle main bearing",
+   "value": 368,
+   "unit": "mm",
+   "error": 3,
+   "sense": "In the car's frame, so against the bodywork.",
+   "how": "It lies 443 mm below the bolts on the inner wings, with the first cameras as with the new ones. Above the wheels' centres it stands 15 mm higher than in the 3D model, and so does the whole front of the body.",
+   "photos": [
+    "161553",
+    "161555",
+    "161551",
+    "161549",
+    "161547",
+    "161614",
+    "161658",
+    "162035",
+    "161923",
+    "161934"
+   ],
+   "spread": 0.3,
+   "doubt": "3 mm: the bodywork model's own height"
+  },
+  {
+   "id": "gearbox-tail-offset",
+   "what": "Tail of the gearbox sideways from the body's middle",
+   "value": -10,
+   "unit": "mm",
+   "error": 5,
+   "sense": "At the driveshaft's front joint. Negative is towards the passenger's side.",
+   "how": "Two ways to it: the crankshaft's line drawn on backwards passes 7 mm beside the middle, the driveshaft's own tube 17 mm.",
+   "photos": [
+    "162542",
+    "162544",
+    "162549",
+    "162552",
+    "162556",
+    "162559",
+    "162602"
+   ],
+   "spread": 4.7,
+   "doubt": "5 mm: front and rear come from different photos"
+  },
+  {
+   "id": "joint-angle-front",
+   "what": "Bend in the driveshaft's front joint",
+   "value": 2.2,
+   "unit": "degrees",
+   "error": 0.5,
+   "sense": "Between the gearbox's shaft, taken as the crankshaft's line, and the driveshaft.",
+   "how": "Driveshaft's tube by its outlines in eight photos from behind.",
+   "photos": [
+    "162542",
+    "162544",
+    "162549",
+    "162552",
+    "162556",
+    "162559",
+    "162602",
+    "162608"
+   ],
+   "spread": 0.1,
+   "doubt": "0.5 degrees: front and rear come from different photos"
+  },
+  {
+   "id": "joint-angle-rear",
+   "what": "Bend in the driveshaft's rear joint",
+   "value": 5,
+   "unit": "degrees",
+   "error": 1.7,
+   "sense": "Between the driveshaft and the pinion.",
+   "how": "Driveshaft's tube by its outlines, and the round end of the axle's nose, which only two photos show: 4.0 to 5.8 in four solves, 1.9 in the one without the photos of the driver's side.",
+   "photos": [
+    "162542",
+    "162544"
+   ],
+   "spread": 1.4,
+   "doubt": "1 degree: the nose shows in two photos only"
+  },
+  {
+   "id": "pinion-angle",
+   "what": "Pinion's angle, nose down",
+   "value": 3,
+   "unit": "degrees",
+   "error": 1.6,
+   "sense": "Against the road, taken as the line through the wheels' centres. Positive points down towards the front.",
+   "how": "Round end of the axle's nose, 18 points in two photos: 2.0 to 3.6 in four solves, 0 in the one without the photos of the driver's side.",
+   "photos": [
+    "162542",
+    "162544"
+   ],
+   "spread": 1.3,
+   "doubt": "1 degree: the nose shows in two photos only"
+  },
+  {
+   "id": "fan-in-shroud-x",
+   "what": "Fan sideways from the middle of its shroud",
+   "value": 9,
+   "unit": "mm",
+   "error": 6,
+   "sense": "Positive: nearer the driver's side of the shroud.",
+   "how": "The fan itself is hidden. Its axis is that of the water pump, from the pump's pulley in seven photos; the opening is a circle through the shroud's rear edge, which shows from above only: 0 to 14 mm with different photos.",
+   "photos": [
+    "151105",
+    "151107",
+    "151053",
+    "151054",
+    "151056",
+    "161625",
+    "162016",
+    "151044",
+    "151046",
+    "151036",
+    "151042",
+    "151120",
+    "151119"
+   ],
+   "spread": 4
+  },
+  {
+   "id": "fan-in-shroud-y",
+   "what": "Fan above or below the middle of its shroud",
+   "value": 5,
+   "unit": "mm",
+   "error": 11,
+   "sense": "Positive: above the middle.",
+   "how": "Same axis and circle.",
+   "photos": [
+    "151105",
+    "151107",
+    "151053",
+    "151054",
+    "151056",
+    "161625",
+    "162016",
+    "151044",
+    "151046",
+    "151036",
+    "151042",
+    "151120",
+    "151119"
+   ],
+   "spread": 10,
+   "cannot tell": "The error is larger than the value: only the upper third of the opening shows."
+  },
+  {
+   "id": "pulley-water-pump",
+   "what": "Water pump's pulley along the crankshaft",
+   "value": 4.5,
+   "unit": "mm",
+   "error": 1.5,
+   "sense": "Positive: further forward than the crankshaft's groove for the same belt.",
+   "how": "Edges of the fan belt and of the pulley's rims in seven photos from above, against the belt's groove on the crankshaft in two photos from below: 2.7 to 5.2 mm in five solves. Against the compressor's belt, which is in line, it is 4.2 mm in every one of them: the two belts lie 16 mm apart on the crankshaft and 12 mm apart above it. On its way to the alternator the same belt runs back by 3 to 6 mm.",
+   "photos": [
+    "151105",
+    "151056",
+    "151054",
+    "151053",
+    "151107",
+    "161625",
+    "162016",
+    "161923",
+    "161934"
+   ],
+   "spread": 0.9,
+   "doubt": "1.2 mm: photos from above and from below have to agree, and the crankshaft's direction counts"
+  },
+  {
+   "id": "pulley-compressor",
+   "what": "Compressor's pulley along the crankshaft",
+   "value": 1,
+   "unit": "mm",
+   "error": 1.5,
+   "sense": "Positive: further forward than the crankshaft's groove for the same belt.",
+   "how": "Both edges of the belt on the pulley in four photos, within 0.2 mm of each other, against its groove on the crankshaft in two photos from below.",
+   "photos": [
+    "151040",
+    "151036",
+    "151103",
+    "151105",
+    "161923",
+    "161934"
+   ],
+   "spread": 0.8,
+   "cannot tell": "The error is larger than the value: it is in line as far as the photos tell."
+  },
+  {
+   "id": "pulley-idler",
+   "what": "Idler pulley along the crankshaft",
+   "value": 0,
+   "unit": "mm",
+   "error": 1.5,
+   "sense": "Positive: further forward than the crankshaft's groove for the same belt.",
+   "how": "Both edges of the belt on the pulley in five photos, within 0.6 mm of each other, against its groove on the crankshaft in two photos from below.",
+   "photos": [
+    "151046",
+    "151044",
+    "151056",
+    "151047",
+    "162016",
+    "161923",
+    "161934"
+   ],
+   "spread": 0.9,
+   "cannot tell": "It is in line as far as the photos tell."
+  },
+  {
+   "id": "bumper-front-height",
+   "what": "Front bumper: driver's end against passenger's end",
+   "value": 9,
+   "unit": "mm",
+   "error": 2.5,
+   "sense": "Positive: the driver's end is higher.",
+   "how": "Rubber strip and lower edge near both ends in a photo taken straight from the front, 8.8 and 9.5 mm. The seams at the ends, placed with three photos a side, give 9.4.",
+   "photos": [
+    "161833",
+    "161418",
+    "161420",
+    "161426",
+    "161428"
+   ],
+   "spread": 0.4,
+   "doubt": "2 mm: the body's level"
+  },
+  {
+   "id": "bumper-rear-height",
+   "what": "Rear bumper: driver's end against passenger's end",
+   "value": -1,
+   "unit": "mm",
+   "error": 2.5,
+   "sense": "Positive: the driver's end is higher.",
+   "how": "The bright line on the bumper near both ends, each against the middle of the bumper in the same photo; three photos taken straight from behind.",
+   "photos": [
+    "162518",
+    "162520",
+    "162521"
+   ],
+   "spread": 1,
+   "doubt": "2 mm: the body's level",
+   "cannot tell": "The error is larger than the value: it is level as far as the photos tell."
+  },
+  {
+   "id": "headlamp-height",
+   "what": "Headlamps: driver's side against passenger's side",
+   "value": 0,
+   "unit": "mm",
+   "error": 2.5,
+   "sense": "Positive: the driver's one is higher.",
+   "how": "Lower edges in a photo taken straight from the front, and the inner corners in four photos. The driver's lamp is turned by about one degree in itself, its outer end up.",
+   "photos": [
+    "161833",
+    "161418",
+    "161420",
+    "161422",
+    "161424",
+    "161426"
+   ],
+   "spread": 0.1,
+   "doubt": "2.5 mm: the edges themselves"
+  },
+  {
+   "id": "boot-gap",
+   "what": "Gap between boot lid and tail lamp: driver's side against passenger's side",
+   "value": -1,
+   "unit": "mm",
+   "error": 1.5,
+   "sense": "Negative: narrower on the driver's side.",
+   "how": "Width of the dark line beside each lamp, in photos that look almost straight at it: 2.4 to 3.3 mm on the driver's side, 3.7 to 4.1 on the passenger's.",
+   "photos": [
+    "162512",
+    "162510",
+    "162529"
+   ],
+   "spread": 0.8,
+   "cannot tell": "The error is larger than the value."
+  },
+  {
+   "id": "exhaust-tip-offset",
+   "what": "Exhaust tip sideways from the car's middle",
+   "value": 510,
+   "unit": "mm",
+   "error": 4,
+   "sense": "Middle of its opening. Towards the driver's side.",
+   "how": "Its round edge in five photos, within a millimetre. It is 90 mm across.",
+   "photos": [
+    "162514",
+    "162516",
+    "162518",
+    "161505",
+    "161507"
+   ],
+   "spread": 3
+  },
+  {
+   "id": "exhaust-clearance",
+   "what": "Air between the exhaust tip and the rear skirt",
+   "value": 4,
+   "unit": "mm",
+   "error": 3,
+   "sense": "The smallest gap, above the tip.",
+   "how": "Skirt's torn lower edge against the top of the tip, seen from just below and from just above it. The metal round it is rusted through and torn.",
+   "photos": [
+    "162514",
+    "162518"
+   ],
+   "doubt": "3 mm: only one photo looks into the gap"
+  }
+ ],
+ "missing": [
+  {
+   "id": "hood-gap",
+   "what": "Gaps on both sides of the hood",
+   "why": "The hood stands open in every photo of the front.",
+   "how": "Close it and measure the gap to each wing in front, in the middle and at the windscreen, with a drill of known size as a gauge."
+  },
+  {
+   "id": "door-gap",
+   "what": "Gaps of the two doors",
+   "why": "The driver's side shows only at a grazing angle, where a gap looks narrower than it is: 4 to 6 mm there, 2.6 to 3.7 on the passenger's side.",
+   "how": "Measure the gap in front of and behind each door at handle height, with a drill of known size as a gauge."
+  },
+  {
+   "id": "camber-front-left",
+   "what": "Lean of the front wheel, driver's side",
+   "why": "The photos give -0.6 degrees (top inwards), give or take 0.5: more than Ford's tolerance.",
+   "how": "On level ground, tyres at the same pressure: hold a phone as a level upright against the rim, once in the usual place and once with the wheel turned half a turn, and take the mean."
+  },
+  {
+   "id": "camber-front-right",
+   "what": "Lean of the front wheel, passenger's side",
+   "why": "The photos give -0.5 degrees (top inwards), give or take 0.5: more than Ford's tolerance.",
+   "how": "On level ground, tyres at the same pressure: hold a phone as a level upright against the rim, once in the usual place and once with the wheel turned half a turn, and take the mean."
+  },
+  {
+   "id": "camber-rear-left",
+   "what": "Lean of the rear wheel, driver's side",
+   "why": "The photos give anything from -0.7 to 1 degree.",
+   "how": "On level ground, tyres at the same pressure: hold a phone as a level upright against the rim, once in the usual place and once with the wheel turned half a turn, and take the mean."
+  },
+  {
+   "id": "camber-rear-right",
+   "what": "Lean of the rear wheel, passenger's side",
+   "why": "The photos give anything from -0.8 to 1.7 degrees.",
+   "how": "On level ground, tyres at the same pressure: hold a phone as a level upright against the rim, once in the usual place and once with the wheel turned half a turn, and take the mean."
+  },
+  {
+   "id": "toe-front",
+   "what": "Toe of the front wheels",
+   "why": "Ford's tolerance is a quarter of a degree, and the photos from outside and from below differ by two degrees.",
+   "how": "Wheels straight ahead, car rolled forward a metre: measure between the same tread groove of both front tyres at hub height, in front of and behind the axle. The difference is the toe."
+  },
+  {
+   "id": "caster-left",
+   "what": "Caster of the front wheel, driver's side",
+   "why": "The two ball joints don't both show.",
+   "how": "Only a workshop with a wheel alignment bench measures it well."
+  },
+  {
+   "id": "caster-right",
+   "what": "Caster of the front wheel, passenger's side",
+   "why": "The two ball joints don't both show.",
+   "how": "Only a workshop with a wheel alignment bench measures it well."
+  },
+  {
+   "id": "steering-wheel-straight",
+   "what": "Steering wheel when driving straight",
+   "why": "Nothing shows whether the front wheels stood straight ahead.",
+   "how": "Drive straight on a level road, let the wheel settle and take a photo of it."
+  },
+  {
+   "id": "pulley-alternator",
+   "what": "Alternator's pulley along the crankshaft",
+   "why": "The edge of the only photo that shows its groove cuts it off. By the way the belt runs to it from the water pump it stands level with the crankshaft's groove, give or take 2.5 mm.",
+   "how": "Engine off and key out: lay a straight edge or a tight string across the front of both pulleys and look for a gap."
+  },
+  {
+   "id": "pulley-steering-pump",
+   "what": "Steering pump's pulley along the crankshaft",
+   "why": "No photo shows this belt on the crankshaft's pulley. From the belt's free run the pump may sit 3 mm too far back, give or take 4.",
+   "how": "Engine off and key out: lay a straight edge or a tight string across the front of both pulleys and look for a gap."
+  },
+  {
+   "id": "engine-mounts-height",
+   "what": "Height of the rubber in both engine mounts",
+   "why": "The passenger's side shows from below, the driver's side is hidden behind the oil filter and hoses.",
+   "how": "From below: measure each rubber between its two metal plates, at its outer edge. More than 3 mm difference explains a lean of about half a degree."
+  }
+ ],
+ "models": {
+  "about": "For the 3D models, in the frame of models/FORMAT.md, metres and degrees. turn: engine's front towards the driver's side. pitch: nose up. lean: top towards the driver's side.",
+  "engine": {
+   "point": "crankshaft's axis at the middle main bearing",
+   "now": {
+    "origin": [
+     0.014833,
+     0.36685,
+     1.30582
+    ],
+    "turn": 0.74,
+    "pitch": 4.29,
+    "lean": -2.3
+   },
+   "best": {
+    "origin": [
+     0.0075,
+     0.3675,
+     1.307
+    ],
+    "turn": 0.7,
+    "pitch": 3.65,
+    "lean": -1.2,
+    "axes": {
+     "x": [
+      0.999707,
+      0.020083,
+      -0.013496
+     ],
+     "y": [
+      -0.0209,
+      0.997769,
+      -0.063398
+     ],
+     "z": [
+      0.012192,
+      0.063661,
+      0.997897
+     ]
+    }
+   },
+   "error": {
+    "origin": [
+     0.003,
+     0.003,
+     0.005
+    ],
+    "turn": 0.4,
+    "pitch": 0.4,
+    "lean": 0.6
+   }
+  },
+  "water_pump": {
+   "point": "axis of the water pump and the fan in the engine's own frame, millimetres; belt: middle of the fan belt on its pulley, in front of the middle main bearing",
+   "now": {
+    "x": -19,
+    "y": 150.5,
+    "rim_radius": 68.5,
+    "belt": 321
+   },
+   "best": {
+    "x": -1,
+    "y": 156,
+    "rim_radius": 77,
+    "belt": 325.3
+   },
+   "error": {
+    "x": 3,
+    "y": 3,
+    "rim_radius": 2,
+    "belt": 1
+   },
+   "crankshaft": {
+    "fan_belt": 320.5,
+    "compressor_belt": 336.7
+   }
+  },
+  "wheels": {
+   "point": "middle of each rim",
+   "now": {
+    "y": 0.28,
+    "z": 1.289
+   },
+   "best": {
+    "front-left": [
+     0.711,
+     0.271,
+     1.287
+    ],
+    "front-right": [
+     -0.704,
+     0.262,
+     1.286
+    ],
+    "rear-left": [
+     0.702,
+     0.29,
+     -1.286
+    ],
+    "rear-right": [
+     -0.712,
+     0.283,
+     -1.289
+    ]
+   },
+   "error": {
+    "front": [
+     0.003,
+     0.004,
+     0.004
+    ],
+    "rear": [
+     0.006,
+     0.01,
+     0.007
+    ]
+   }
+  },
+  "notes": [
+   "The oil pan needs no change: its flat bottom lies within 2 mm of the model once the engine stands as above.",
+   "The crankshaft pulley's rims come out at a radius of 79 mm, give or take 2, so the engine model's 81.5 can stay.",
+   "The water pump and the fan stand almost straight above the crankshaft, not 19 mm to the battery side: photo 162016 alone, from which they were placed, can't tell a pulley further to the side from one further forward.",
+   "The bodywork's front wheel arches are right within 2 mm. Its rear ones are too low, by 14 mm on the driver's and 21 mm on the passenger's side, give or take 10."
+  ]
+ }
+}

@@ -1,0 +1,3847 @@
+{
+  "version": 1,
+  "title": "Get the SP engine running right",
+  "intro": [
+    "Fix fuel leaks first. Then check the engine, charging, spark and air leaks before changing the carburettor.",
+    "Note the test conditions. Repeat them after each repair. If a tool is missing, save the check as pending. Clear safety stops before cranking, running or driving.",
+    "The recording suggested about 830 rpm, wandering from 750 to 870. Use a tachometer to check it. A hiss with a tick, a steady knock and a metallic tick each have their own guide checks."
+  ],
+  "stages": [
+    {
+      "id": "safe-to-run",
+      "title": "Make it safe to start",
+      "steps": [
+        {
+          "id": "fuel-safety",
+          "title": "Replace the cracked fuel hose",
+          "why": "Petrol can leak onto the engine as soon as you crank it.",
+          "engineState": "off",
+          "tools": [
+            "basic"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [],
+          "instructions": [
+            "Replace the cracked hose between the pump and carburettor before using the starter.",
+            "Match the original hose bore to the fittings. Use hose rated for petrol with ethanol and smooth fuel-hose clamps. Route it clear of the headers and belts.",
+            "Check the pump, filter, inlet fitting and all remaining fuel hoses. Trace the old GNC connections. If any gas hardware is still live or smells of gas, leave it to a GNC workshop.",
+            "Check for fresh wetness again during the first short start. Stop immediately if any joint weeps."
+          ],
+          "care": "Work in open air with the engine cold. Keep petrol away from sparks, cigarettes and hot parts. Wipe up spills before reconnecting power.",
+          "readings": [
+            {
+              "id": "fuel-condition",
+              "name": "Fuel hoses and joints",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "All connections dry. All hoses sound.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "dry",
+                  "label": "Sound and dry"
+                },
+                {
+                  "id": "unsafe",
+                  "label": "Cracked, wet or smells of fuel"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "ready",
+              "when": "Sound and dry.",
+              "means": "The initial fuel inspection is clear.",
+              "next": "Check oil, coolant and controls.",
+              "parts": [
+                "fuel-hoses",
+                "fuel-filter",
+                "fuel-pump",
+                "carburettor"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "unsafe",
+              "when": "Any crack, wet joint or persistent fuel smell.",
+              "means": "Fuel can reach a spark or hot exhaust.",
+              "next": "Leave the engine off. Fix the leak and recheck.",
+              "parts": [
+                "fuel-hoses",
+                "fuel-filter",
+                "fuel-pump",
+                "float-valve"
+              ],
+              "problems": [
+                "smell-petrol"
+              ],
+              "stop": true
+            }
+          ],
+          "sources": [
+            "general",
+            "photos"
+          ]
+        },
+        {
+          "id": "preflight",
+          "title": "Check oil, coolant and throttle return",
+          "why": "Check these before the first warm-up.",
+          "engineState": "off-cold",
+          "tools": [
+            "basic"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "fuel-safety"
+          ],
+          "instructions": [
+            "On level ground, check the oil on the dipstick and the coolant in the cold system.",
+            "Check the fan, shroud and accessory belts. Open the throttle by hand with the engine off. It must snap back to its stop.",
+            "Check the inlet hoses and the missing oil-cap breather hose and filter. Restore the proper breather and PCV routing. Trace and seal confirmed unused manifold take-offs.",
+            "Turn the key to ignition. Check that the oil-pressure warning lights. Start only after the fuel check. Verify the oil light goes out immediately and listen for a deep knock."
+          ],
+          "care": "Run outdoors. Exhaust gas can kill in a closed space. Keep sleeves, hands and test leads clear of the fan and belts. Open the cooling system only when cold.",
+          "readings": [
+            {
+              "id": "fluids-controls",
+              "name": "Fluids, belts and throttle",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Oil between marks. Coolant at the correct cold mark. Belts sound. Throttle returns freely.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "ready",
+                  "label": "Levels correct and controls free"
+                },
+                {
+                  "id": "unsafe",
+                  "label": "One or more checks failed"
+                }
+              ]
+            },
+            {
+              "id": "oil-light",
+              "name": "Oil warning lamp",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Lights at ignition on and goes out immediately after starting.",
+                  "source": "owner's manual 31"
+                }
+              ],
+              "options": [
+                {
+                  "id": "normal",
+                  "label": "Lights with key on and goes out after starting"
+                },
+                {
+                  "id": "on-running",
+                  "label": "Stays on while running"
+                },
+                {
+                  "id": "no-bulb-test",
+                  "label": "Does not light before starting"
+                },
+                {
+                  "id": "pending",
+                  "label": "Start still pending"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "ready",
+              "when": "Levels and controls good. Oil light works.",
+              "means": "You can warm up for the baseline tests.",
+              "next": "Listen at the first idle and stop for a deep knock.",
+              "parts": [],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "unsafe",
+              "when": "Low fluid, unsafe belt or throttle, failed oil-light check or deep knock.",
+              "means": "Continuing may damage the engine or leave the throttle stuck.",
+              "next": "Keep it off or shut it down. Find the cause before warm-up.",
+              "parts": [
+                "engine-oil",
+                "oil-pressure-gauge",
+                "radiator",
+                "throttle-cable",
+                "alternator-belt",
+                "crankcase-breather"
+              ],
+              "problems": [
+                "low-oil-pressure",
+                "deep-knock",
+                "loses-coolant",
+                "fast-idle"
+              ],
+              "stop": true
+            }
+          ],
+          "sources": [
+            "general",
+            "owner's manual 31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-health",
+      "title": "Check the engine itself",
+      "steps": [
+        {
+          "id": "compression",
+          "title": "Measure dry compression",
+          "why": "A weak cylinder can make both vacuum and mixture readings misleading.",
+          "engineState": "warm-cranking",
+          "tools": [
+            "basic",
+            "compression-gauge"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Warm only after the safety checks. If it cranks slowly, resolve the battery and cables first. If it is unsafe to warm, leave the warm comparison pending and log any cold readings separately.",
+            "Set neutral and the handbrake. Disable the module and coil at their low-voltage feeds with the key off. Isolate the mechanical pump from fuel with suitable petrol-rated plugs and contain spills. Hold the choke and throttle open. Remove all four plugs.",
+            "Screw in the gauge. Crank on a charged battery for at least five compression strokes and use the same count for all four. Record the peak for each and subtract the lowest from the highest.",
+            "Repeat a low result. Refit the plugs and fuel connections and recheck for leaks before starting."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "dry-pressure",
+              "name": "Dry compression",
+              "unit": "psi",
+              "scope": "cylinder",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "130–160 psi warm at sea level on the older 8.4:1 2.3. Use this for comparison only. The SP is 9.0:1.",
+                  "source": "manual 8",
+                  "min": 130,
+                  "max": 160
+                }
+              ]
+            },
+            {
+              "id": "spread",
+              "name": "Highest minus lowest",
+              "unit": "psi",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Up to about 15 psi on the older 2.3. A repeatable wider spread merits a leak-down test.",
+                  "source": "manual 9",
+                  "max": 15
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "even",
+              "when": "Pressures close together and no other sign of poor sealing.",
+              "means": "The cylinders are broadly even.",
+              "next": "Continue with electrics.",
+              "parts": [
+                "pistons",
+                "valves"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "all-low",
+              "when": "All are low on a repeat test.",
+              "means": "Cranking speed, a closed throttle, the gauge, altitude or cam timing can affect all four.",
+              "next": "Repeat under the specified conditions. Check timing-belt alignment and consider a leak-down test.",
+              "parts": [
+                "battery",
+                "timing-belt",
+                "valves",
+                "pistons"
+              ],
+              "problems": [
+                "no-power"
+              ],
+              "stop": false
+            },
+            {
+              "id": "uneven",
+              "when": "One or two cylinders are low.",
+              "means": "One low cylinder can be rings or valves. Two adjacent low cylinders can share a head-gasket leak.",
+              "next": "Use leak-down to locate the leak before tuning.",
+              "parts": [
+                "pistons",
+                "valves",
+                "head-gasket",
+                "lash-adjusters"
+              ],
+              "problems": [
+                "misfire",
+                "rough-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "high",
+              "when": "All read higher than the older reference.",
+              "means": "Compression ratio, gauge variation, oil or deposits can raise the readings.",
+              "next": "Confirm the gauge and test setup. Judge the spread and symptoms together.",
+              "parts": [
+                "pistons"
+              ],
+              "problems": [],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "manual 8",
+            "manual 9",
+            "manual 32",
+            "owner's manual 100"
+          ]
+        },
+        {
+          "id": "leak-down",
+          "title": "Find where a low cylinder leaks",
+          "why": "Compressed air can distinguish rings from valves and a head-gasket leak.",
+          "engineState": "off-warm",
+          "tools": [
+            "basic",
+            "leak-down-kit"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "With the engine off, put the cylinder at top dead centre on its compression stroke. Secure the crank and keep clear of moving parts. Air can turn the engine.",
+            "Zero the tester as its maker specifies. Apply air gradually. Use the same inlet pressure and tester for each cylinder.",
+            "Listen at the carburettor, exhaust and oil filler. Look for bubbles only with the cooling system safely cold and open, or for air at the adjacent plug hole."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "leakage",
+              "name": "Leak-down",
+              "unit": "%",
+              "scope": "cylinder",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use the tester maker’s scale and compare cylinders. Ford SP limit unverified.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "exit",
+              "name": "Air escape",
+              "unit": "",
+              "scope": "cylinder",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Little leakage with a similar reading in each cylinder.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "even",
+                  "label": "Mild and similar"
+                },
+                {
+                  "id": "inlet",
+                  "label": "Carburettor"
+                },
+                {
+                  "id": "outlet",
+                  "label": "Exhaust"
+                },
+                {
+                  "id": "filler",
+                  "label": "Oil filler"
+                },
+                {
+                  "id": "coolant",
+                  "label": "Coolant or next plug hole"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "even",
+              "when": "Low and similar on this tester.",
+              "means": "Static sealing looks similar.",
+              "next": "Compare with compression. Check timing if all were low.",
+              "parts": [
+                "timing-belt"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "leak",
+              "when": "One cylinder leaks much more, or air reaches the cooling system or next cylinder.",
+              "means": "Intake or exhaust noise points to that valve. Oil filler noise points toward rings. Cooling-system or adjacent-cylinder air suggests a gasket or casting leak.",
+              "next": "Have the source confirmed before carburettor work.",
+              "parts": [
+                "valves",
+                "pistons",
+                "head-gasket"
+              ],
+              "problems": [
+                "misfire",
+                "white-smoke"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general"
+          ]
+        },
+        {
+          "id": "oil-pressure",
+          "title": "Measure oil pressure hot",
+          "why": "A pressure reading is worth getting for the steady knock or a suspect dash gauge.",
+          "engineState": "warm-idle-and-2000",
+          "tools": [
+            "basic",
+            "oil-gauge",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Confirm the sender port thread. Fit a known mechanical gauge and a hot-oil-rated hose with the engine off.",
+            "Warm the oil fully if the engine is safe to run. Note oil grade and temperature conditions.",
+            "Log hot idle and then 2,000 rpm. Stop for a steady oil warning, a deep knock or pressure that collapses."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "idle",
+              "name": "Oil pressure at hot idle",
+              "unit": "psi",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Trend reading. There is no verified SP idle-pressure limit.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "at-2000",
+              "name": "Oil pressure at 2,000 rpm hot",
+              "unit": "psi",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "65–80 psi in the older 2.3 book. Use as a comparison while confirming the SP specification.",
+                  "source": "manual 9",
+                  "min": 65,
+                  "max": 80
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "stable",
+              "when": "Pressure rises with speed and stays stable.",
+              "means": "The oil system responds under this test.",
+              "next": "Keep the reading. Continue the noise diagnosis if the knock persists.",
+              "parts": [
+                "oil-pressure-gauge"
+              ],
+              "problems": [
+                "steady-knock",
+                "left-tick"
+              ],
+              "stop": false
+            },
+            {
+              "id": "low",
+              "when": "Pressure is very low, falls away or the warning stays on.",
+              "means": "Oil supply or bearing clearance needs checking.",
+              "next": "Stop and confirm the reading with a known gauge before running again.",
+              "parts": [
+                "oil-pump",
+                "oil-filter",
+                "crank-bearings"
+              ],
+              "problems": [
+                "low-oil-pressure",
+                "deep-knock"
+              ],
+              "stop": true
+            },
+            {
+              "id": "high",
+              "when": "Hot reading above the older reference.",
+              "means": "Gauge accuracy, oil viscosity or a relief valve can affect this reading.",
+              "next": "Verify gauge, oil grade and applicable specification.",
+              "parts": [
+                "engine-oil",
+                "oil-pump"
+              ],
+              "problems": [],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "manual 9",
+            "owner's manual 31"
+          ]
+        },
+        {
+          "id": "warm-up",
+          "title": "Watch coolant temperature rise",
+          "why": "A cold engine and a stuck choke can imitate a rich carburettor.",
+          "engineState": "cold-to-warm",
+          "tools": [
+            "basic"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Use the dash gauge for the first run. If available, log a separate coolant sender or a contact probe on the thermostat housing.",
+            "From cold, watch for a steady rise. The radiator inlet should warm more rapidly when the thermostat opens.",
+            "Record the stable hot temperature or dash position. A surface probe or infrared reading is only a comparison with coolant temperature.",
+            "If the pattern is wrong, test the removed thermostat in heated water with a thermometer. Compare when it starts to open with its stamped rating or its maker’s spec."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "dash",
+              "name": "Temperature trend",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Rises and settles in the normal dash range.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "normal",
+                  "label": "Rises and settles"
+                },
+                {
+                  "id": "cold",
+                  "label": "Slow rise or stays cold"
+                },
+                {
+                  "id": "hot",
+                  "label": "Keeps climbing"
+                },
+                {
+                  "id": "erratic",
+                  "label": "Jumps or disagrees with probe"
+                }
+              ]
+            },
+            {
+              "id": "temperature",
+              "name": "Stable coolant temperature, if measured",
+              "unit": "°C",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "86–91 °C is the older 2.3 running reference. Compare a coolant reading. Use the thermostat maker’s own opening spec.",
+                  "source": "manual 9",
+                  "min": 86,
+                  "max": 91
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "normal",
+              "when": "Temperature rises and settles.",
+              "means": "Warm tests should be repeatable.",
+              "next": "Check that the choke is fully open.",
+              "parts": [
+                "thermostat",
+                "automatic-choke"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "cold",
+              "when": "Slow warm-up or stays cold.",
+              "means": "Thermostat may be open or the sender may read low.",
+              "next": "Cross-check at the housing. Test the stamped thermostat.",
+              "parts": [
+                "thermostat",
+                "temperature-gauge"
+              ],
+              "problems": [
+                "slow-warm-up"
+              ],
+              "stop": false
+            },
+            {
+              "id": "hot",
+              "when": "Keeps climbing or enters the red and stays there.",
+              "means": "Cooling may be inadequate.",
+              "next": "Stop the test. Check the cold coolant level, thermostat, radiator airflow and belt.",
+              "parts": [
+                "radiator",
+                "fan-shroud",
+                "thermostat",
+                "water-pump"
+              ],
+              "problems": [
+                "runs-hot"
+              ],
+              "stop": true
+            },
+            {
+              "id": "erratic",
+              "when": "Gauge jumps or differs greatly from a separate measurement.",
+              "means": "The sender, wiring or coolant contact may be unreliable.",
+              "next": "Check wiring, grounds and coolant level cold.",
+              "parts": [
+                "temperature-gauge"
+              ],
+              "problems": [
+                "loses-coolant"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "manual 9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrics",
+      "title": "Check starting and charging",
+      "steps": [
+        {
+          "id": "battery-voltage",
+          "title": "Read the battery at rest and while cranking",
+          "why": "Slow cranking skews compression. Low voltage can also weaken the ignition.",
+          "engineState": "off-and-cranking",
+          "tools": [
+            "basic",
+            "multimeter"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "fuel-safety"
+          ],
+          "instructions": [
+            "With the car parked for several hours, take a DC reading on the lead posts, not the clamps.",
+            "Leave the meter on the posts and record the lowest sustained cranking reading. Note the temperature and whether it cranks slowly.",
+            "If it is low, charge and retest. Check cable drops before buying a battery."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "rest",
+              "name": "Rested battery",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "About 12.6–12.8 V for a charged conventional lead-acid battery at room temperature.",
+                  "source": "general",
+                  "min": 12.6,
+                  "max": 12.8
+                }
+              ]
+            },
+            {
+              "id": "cranking",
+              "name": "Sustained cranking minimum",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "About 9.6 V or higher near 21 °C is a screening figure. A proper battery load test uses its own time, load and temperature correction.",
+                  "source": "general",
+                  "min": 9.6
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Charged at rest and holds voltage during cranking.",
+              "means": "The battery passes this quick check.",
+              "next": "Measure cable drops if the starter is slow.",
+              "parts": [],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "low",
+              "when": "Low rested or cranking voltage.",
+              "means": "Low charge, a failing battery or excessive starter draw can cause this.",
+              "next": "Charge, retest, then check voltage drops and get a load test.",
+              "parts": [
+                "battery",
+                "battery-clamps",
+                "starter-motor"
+              ],
+              "problems": [
+                "battery-flat",
+                "starter-slow"
+              ],
+              "stop": false
+            },
+            {
+              "id": "high",
+              "when": "Unusually high reading at rest.",
+              "means": "It may still have surface charge.",
+              "next": "Let it rest with charger off and compare again.",
+              "parts": [
+                "battery",
+                "voltage-regulator"
+              ],
+              "problems": [],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "https://www.delcoremy.com/documents/diagnostic-manual.aspx#page=16"
+          ]
+        },
+        {
+          "id": "voltage-drop",
+          "title": "Check the starter and alternator cables",
+          "why": "A corroded connection can look fine and still lose voltage under load.",
+          "engineState": "cranking-and-warm-2000",
+          "tools": [
+            "basic",
+            "multimeter",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Clip the meter leads on with the engine off. On the starter positive side, measure from battery positive post to starter B+ while cranking.",
+            "For the starter earth, measure from starter case to battery negative post while cranking.",
+            "At about 2,000 rpm with lights and blower on, measure alternator B+ to battery positive post and battery negative post to the alternator case. Record absolute values.",
+            "If a path loses voltage, measure across each clamp, joint and strap while the same load is on."
+          ],
+          "care": "The starter and alternator B+ studs are live with the key off. Use insulated clips and keep metal tools from bridging a stud to earth.",
+          "readings": [
+            {
+              "id": "starter-positive",
+              "name": "Starter positive drop",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Aim for no more than about 0.3 V as a workshop screen.",
+                  "source": "general",
+                  "max": 0.3
+                }
+              ]
+            },
+            {
+              "id": "starter-earth",
+              "name": "Starter earth drop",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Aim for no more than about 0.2 V as a workshop screen.",
+                  "source": "general",
+                  "max": 0.2
+                }
+              ]
+            },
+            {
+              "id": "charging-positive",
+              "name": "Alternator positive drop",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Aim for about 0.2 V or less under the available load.",
+                  "source": "general",
+                  "max": 0.2
+                }
+              ]
+            },
+            {
+              "id": "charging-earth",
+              "name": "Alternator earth drop",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Aim for about 0.2 V or less under the available load.",
+                  "source": "general",
+                  "max": 0.2
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Drops are small under load.",
+              "means": "The cables are carrying current without much loss.",
+              "next": "Compare charging voltage at the posts.",
+              "parts": [
+                "battery-clamps",
+                "engine-earth-cable"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "high",
+              "when": "One path drops more than expected.",
+              "means": "A cable, earth strap or terminal may be resistive.",
+              "next": "Clean and tighten the joint or replace the failed cable. Retest under load.",
+              "parts": [
+                "battery-clamps",
+                "engine-earth-cable",
+                "starter-motor",
+                "alternator"
+              ],
+              "problems": [
+                "starter-slow",
+                "not-charging"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "https://www.delcoremy.com/the-latest/2013/june/tech-tip-checking-voltage-drops"
+          ]
+        },
+        {
+          "id": "alternator-output",
+          "title": "Measure charging voltage and ripple",
+          "why": "A weak or noisy alternator can upset the electronic ignition and any new instruments.",
+          "engineState": "warm-idle-and-2000",
+          "tools": [
+            "basic",
+            "multimeter",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Measure DC at the battery posts at warm idle and about 2,000 rpm. Repeat with headlamps, blower and heated rear window on.",
+            "With a meter that can read small AC volts over a DC supply, measure AC at the posts at 2,000 rpm with loads on.",
+            "If ripple is high or the lights flicker, have B+ ripple checked at the alternator with a scope. The battery can damp the signal."
+          ],
+          "care": "Keep the battery connected while the engine runs. Disconnecting it can create a damaging voltage spike.",
+          "readings": [
+            {
+              "id": "idle",
+              "name": "Warm idle voltage, loads off",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Record the baseline. It may be lower than the raised-speed reading.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "raised-unloaded",
+              "name": "At 2,000 rpm, loads off",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "About 13.8–14.5 V is a general warm regulated range. Compare with the fitted regulator.",
+                  "source": "general",
+                  "min": 13.8,
+                  "max": 14.5
+                }
+              ]
+            },
+            {
+              "id": "raised-loaded",
+              "name": "At 2,000 rpm, electrical loads on",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "About 13.8–14.5 V warm is a general comparison. Near rested battery voltage under ordinary load calls for investigation.",
+                  "source": "general",
+                  "min": 13.8,
+                  "max": 14.5
+                }
+              ]
+            },
+            {
+              "id": "ripple",
+              "name": "AC ripple at the battery under load",
+              "unit": "V AC RMS",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Prefer below 0.30 V AC. Confirm 0.30–0.50 V or higher. Meter bandwidth, grounding and test point affect the reading.",
+                  "source": "https://www.fluke.com/en-au/learn/blog/digital-multimeters/how-to-test-alternator-ripple-voltage-with-a-multimeter",
+                  "max": 0.3
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Voltage regulates, stays up under load and ripple is low.",
+              "means": "Charging looks sound for the fitted loads.",
+              "next": "Record the baseline.",
+              "parts": [
+                "alternator",
+                "voltage-regulator"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "low",
+              "when": "Voltage stays close to resting battery voltage at raised speed.",
+              "means": "Belt slip, wiring loss, poor excitation or low alternator output are possible.",
+              "next": "Check the belt, warning lamp and cable drops. Test alternator output if those pass.",
+              "parts": [
+                "alternator-belt",
+                "alternator",
+                "charge-lamp",
+                "voltage-regulator"
+              ],
+              "problems": [
+                "not-charging"
+              ],
+              "stop": false
+            },
+            {
+              "id": "high",
+              "when": "Voltage remains high after warm-up.",
+              "means": "The regulator or its earth may be faulty.",
+              "next": "Check the fitted regulator and its earth before powering a wideband or logger.",
+              "parts": [
+                "voltage-regulator",
+                "alternator",
+                "engine-earth-cable"
+              ],
+              "problems": [
+                "overcharging"
+              ],
+              "stop": false
+            },
+            {
+              "id": "ripple",
+              "when": "AC ripple is high or rises with load.",
+              "means": "A diode, stator or connection may be faulty.",
+              "next": "Confirm at a shop before replacing the alternator.",
+              "parts": [
+                "alternator"
+              ],
+              "problems": [
+                "not-charging"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "https://www.fluke.com/en-au/learn/blog/digital-multimeters/how-to-test-alternator-ripple-voltage-with-a-multimeter",
+            "owner's manual 103"
+          ]
+        },
+        {
+          "id": "charging-current",
+          "title": "Measure alternator current if voltage is suspect",
+          "why": "Current helps distinguish an overloaded system from an alternator that cannot supply its load.",
+          "engineState": "warm-2000",
+          "tools": [
+            "basic",
+            "dc-clamp",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Zero a DC clamp meter and clamp just the alternator output cable, if it is accessible safely.",
+            "At about 2,000 engine rpm, record current and voltage under the same electrical load. Use the fitted unit’s tag to identify its rated current.",
+            "If capacity is in doubt, have a shop perform a controlled load test at the maker’s speed. A clamp on the battery cable shows net battery charge or discharge."
+          ],
+          "care": "Use a clamp around one cable. A handheld meter in series at the alternator can blow its fuse or overheat the leads.",
+          "readings": [
+            {
+              "id": "alternator-amps",
+              "name": "Alternator output with accessories on",
+              "unit": "A DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Ford lists 60 A at 14.2 V for the factory A/C or heated-window version. It is a rated figure. Actual current follows demand and alternator speed.",
+                  "source": "owner's manual 103"
+                }
+              ]
+            },
+            {
+              "id": "load-voltage",
+              "name": "Battery voltage at that load",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare with the charging voltage test under the same load.",
+                  "source": "general"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "expected",
+              "when": "Current increases with extra loads and voltage holds.",
+              "means": "Output follows demand in this test.",
+              "next": "Keep the result. Use a bench test if rated output matters.",
+              "parts": [
+                "alternator"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "weak",
+              "when": "Voltage drops and proven extra load draws little additional alternator current.",
+              "means": "Supply, belt or cable loss could be limiting it.",
+              "next": "Check cable drops and confirm capacity at a shop.",
+              "parts": [
+                "alternator",
+                "alternator-belt",
+                "voltage-regulator"
+              ],
+              "problems": [
+                "not-charging"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "owner's manual 103"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ignition",
+      "title": "Get the spark right",
+      "steps": [
+        {
+          "id": "spark-and-module",
+          "title": "Check plugs, spark and module supply",
+          "why": "A missed spark sends unused oxygen into the exhaust and can look lean.",
+          "engineState": "off-and-cranking",
+          "tools": [
+            "basic",
+            "multimeter",
+            "spark-tester"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Label the leads and read the plugs cylinder by cylinder. Check the gap, cap, rotor and lead fit. Verify firing order 1–3–4–2.",
+            "Use a grounded, insulated adjustable spark tester while cranking. Ford’s original field check used about 5 mm. Look for a regular spark on each lead.",
+            "Identify the fitted module and coil. Back-probe the module supply and earth, and coil positive, in RUN and START. Record which pin you measured. Compare with battery voltage at the same moment.",
+            "With power off and the coil disconnected, measure primary and secondary resistance at its specified terminals. Subtract meter-lead resistance from the primary reading.",
+            "Use the module and coil makers’ limits. Trace any original resistance wire and cranking bypass. Keep the original circuit until the module/coil requirements are known."
+          ],
+          "care": "Ignition voltage can shock. Use an insulated tester and secure its earth before cranking. Keep sparks away from plug holes and fuel.",
+          "readings": [
+            {
+              "id": "gap",
+              "name": "Spark-plug gap",
+              "unit": "mm",
+              "scope": "cylinder",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "0.81–0.91 mm for the SP Motorcraft R-AGF-22.",
+                  "source": "owner's manual 100",
+                  "min": 0.81,
+                  "max": 0.91
+                }
+              ]
+            },
+            {
+              "id": "spark",
+              "name": "Spark at the tester",
+              "unit": "",
+              "scope": "cylinder",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Regular spark across the original field-test gap. A cranking test does not prove it fires under load.",
+                  "source": "owner's manual 93"
+                }
+              ],
+              "options": [
+                {
+                  "id": "regular",
+                  "label": "Regular across about 5 mm"
+                },
+                {
+                  "id": "weak",
+                  "label": "Weak or intermittent"
+                },
+                {
+                  "id": "none",
+                  "label": "None"
+                }
+              ]
+            },
+            {
+              "id": "supply-run",
+              "name": "Module supply in RUN",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use the fitted module spec or compare to battery on a confirmed direct feed.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "supply-start",
+              "name": "Module supply in START",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use the fitted module’s minimum. Check a drop against battery during the same crank.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "coil-supply-run",
+              "name": "Coil positive voltage in RUN",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Check the fitted coil and ballast requirements. Measure with the coil connected during running or its documented loaded test.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "coil-supply-start",
+              "name": "Coil positive voltage in START",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare with battery cranking voltage. A fitted ballast bypass should supply the coil as specified during START.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "earth-drop",
+              "name": "Module earth drop under load",
+              "unit": "V DC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Aim for 0.1 V or less as a general screen. Use the maker’s limit if given.",
+                  "source": "general",
+                  "max": 0.1
+                }
+              ]
+            },
+            {
+              "id": "primary",
+              "name": "Coil primary resistance",
+              "unit": "Ω",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use the fitted coil and module specifications.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "secondary",
+              "name": "Coil secondary resistance",
+              "unit": "kΩ",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use the fitted coil specification.",
+                  "source": "general"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Gap and spark are even. Supply and coil match the maker’s requirements.",
+              "means": "The ignition is ready for a timing check.",
+              "next": "Measure base timing.",
+              "parts": [
+                "spark-plugs",
+                "ignition-module",
+                "ignition-coil"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "one-weak",
+              "when": "Only one lead has a weak or missing spark.",
+              "means": "The fault may be in that plug, lead or cap terminal.",
+              "next": "Inspect and test that branch first. Compare header heat.",
+              "parts": [
+                "spark-plugs",
+                "spark-plug-leads",
+                "distributor"
+              ],
+              "problems": [
+                "misfire",
+                "rough-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "all-weak",
+              "when": "Several weak sparks, or low module supply.",
+              "means": "A shared supply, earth, coil or module may be at fault.",
+              "next": "Identify the parts, confirm wiring and compare values before replacing anything.",
+              "parts": [
+                "ignition-module",
+                "ignition-coil",
+                "ignition-switch",
+                "engine-earth-cable"
+              ],
+              "problems": [
+                "cranks-no-start",
+                "misfire"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "owner's manual 93",
+            "owner's manual 100"
+          ]
+        },
+        {
+          "id": "base-timing",
+          "title": "Set the SP base timing",
+          "why": "Set the starting point before judging advance or manifold vacuum.",
+          "engineState": "warm-idle",
+          "tools": [
+            "basic",
+            "timing-light",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Warm the engine. Turn A/C off and confirm the choke and fast-idle cam are off. Use the throttle stop temporarily if needed to reach 700 rpm.",
+            "Disconnect the vacuum hose at the distributor and plug the hose. Clip the lamp to lead 1. Read crank degrees before top dead centre (APMS).",
+            "If the marks are suspect, verify true top dead centre with the engine off. Adjust to 14°, tighten the distributor and recheck at 700 rpm.",
+            "Restore the hose. Recheck after the final idle adjustment."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "speed",
+              "name": "Speed with vacuum hose plugged",
+              "unit": "rpm",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "700 rpm at the SP timing check. Use it as the warm idle set point with A/C off.",
+                  "source": "owner's manual 100",
+                  "target": 700
+                }
+              ]
+            },
+            {
+              "id": "advance",
+              "name": "Base timing",
+              "unit": "° BTDC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "14° before top dead centre at 700 rpm for 2.3 SP. The older 10° ± 2° is for the earlier engine.",
+                  "source": "owner's manual 100",
+                  "target": 14
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Timing is steady at 14° at 700 rpm.",
+              "means": "Base timing matches the SP book.",
+              "next": "Check mechanical and vacuum advance.",
+              "parts": [
+                "ignition-timing",
+                "vacuum-advance"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "off",
+              "when": "Timing is stable but early or late.",
+              "means": "Base timing or the reference marks need checking.",
+              "next": "Verify the marks and adjust. If it pings afterward, check the fuel, advance curve and temperature.",
+              "parts": [
+                "ignition-timing",
+                "crankshaft-pulley"
+              ],
+              "problems": [
+                "pinking",
+                "no-power"
+              ],
+              "stop": false
+            },
+            {
+              "id": "unsteady",
+              "when": "Mark jumps or flashes drop out.",
+              "means": "Speed, lead pickup, distributor shaft, timing belt or module may be at fault.",
+              "next": "Check rpm and pickup. Resolve scatter or misfire before tuning.",
+              "parts": [
+                "distributor",
+                "ignition-module",
+                "timing-belt"
+              ],
+              "problems": [
+                "misfire",
+                "rough-idle"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "owner's manual 100",
+            "manual 9",
+            "manual 265",
+            "general"
+          ]
+        },
+        {
+          "id": "advance-curve",
+          "title": "Plot advance against rpm and vacuum",
+          "why": "Correct idle timing can hide a stuck or over-active advance mechanism.",
+          "engineState": "warm-varied-rpm",
+          "tools": [
+            "basic",
+            "timing-light",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "base-timing"
+          ],
+          "instructions": [
+            "Use a verified degree scale or compatible dial-back light. With the hose plugged, record crank timing at idle and at 1,500, 2,000, 2,500 and 3,000 rpm. Check that it returns to base.",
+            "Reconnect the hose and repeat at a fixed speed if the carburettor port supplies vacuum. A hand pump is better: apply vacuum in small steps at fixed rpm and log the added crank degrees.",
+            "With a hand pump, hold vacuum and note whether it leaks away. Check the hose and the vacuum actuator (pulmón) separately.",
+            "Compare the curve only with a specification matched to the distributor tag, including whether it uses distributor or crank units."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "at-1500",
+              "name": "Combined base and mechanical at 1,500 rpm",
+              "unit": "° BTDC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Smooth increase as weights come in. Exact SP curve unverified.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "at-2000",
+              "name": "Combined base and mechanical at 2,000 rpm",
+              "unit": "° BTDC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare with adjacent readings and the distributor tag.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "at-2500",
+              "name": "Combined base and mechanical at 2,500 rpm",
+              "unit": "° BTDC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare with adjacent readings and the distributor tag.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "at-3000",
+              "name": "Combined base and mechanical at 3,000 rpm",
+              "unit": "° BTDC",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare with adjacent readings and the distributor tag.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "test-vacuum",
+              "name": "Applied vacuum, if you have a hand pump",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Record the applied value alongside the added advance.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "added",
+              "name": "Advance added at that vacuum",
+              "unit": "° crank",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Should move smoothly and hold. The older curve is not verified for this distributor.",
+                  "source": "general"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "smooth",
+              "when": "Mechanical advance rises and returns. Vacuum adds timing and holds.",
+              "means": "The mechanisms respond.",
+              "next": "Keep the graph and compare to the tagged distributor’s curve if available.",
+              "parts": [
+                "ignition-timing",
+                "vacuum-advance"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "stuck",
+              "when": "Little movement, steps, scatter or failure to return.",
+              "means": "Weights, springs, shaft or pickup may be worn or sticking.",
+              "next": "Inspect the distributor before changing base timing or jets.",
+              "parts": [
+                "distributor",
+                "ignition-module"
+              ],
+              "problems": [
+                "pinking",
+                "no-power"
+              ],
+              "stop": false
+            },
+            {
+              "id": "leaks",
+              "when": "Vacuum will not hold or adds no timing.",
+              "means": "A hose, capsule or moving plate may have failed.",
+              "next": "Test with a hand pump directly at the capsule.",
+              "parts": [
+                "vacuum-hoses",
+                "vacuum-advance"
+              ],
+              "problems": [
+                "hesitation",
+                "no-power"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "manual 265"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-and-cylinders",
+      "title": "Find leaks and compare cylinders",
+      "steps": [
+        {
+          "id": "manifold-vacuum",
+          "title": "Read manifold vacuum and watch the needle",
+          "why": "The reading and needle movement narrow down leaks, timing and cylinder faults.",
+          "engineState": "warm-idle-and-2000",
+          "tools": [
+            "basic",
+            "vacuum-gauge"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Zero the gauge with the engine off. Tee into a confirmed manifold port below the throttle plates. Leave working accessories connected. A distributor port above the plates can read near zero at idle.",
+            "Connect with the engine off, then warm up and switch off A/C. Note rpm from the dash if available. Record the idle vacuum and the size and rhythm of any needle movement.",
+            "Briefly open and release the throttle. Record the drop and rebound. Then hold around 2,000 rpm for several seconds and watch whether vacuum settles or keeps falling.",
+            "Use the patterns as clues. Repeat after addressing any spark, timing or hose fault."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "idle-vacuum",
+              "name": "Warm idle vacuum",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "16–18 inHg at sea level on the older 2.3. Gauge vacuum falls with altitude. Compare stability and this car’s own baseline.",
+                  "source": "manual 9",
+                  "min": 16,
+                  "max": 18
+                }
+              ]
+            },
+            {
+              "id": "swing",
+              "name": "Idle needle swing (highest minus lowest)",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Small steady movement is typical. Note whether a swing follows a regular or irregular rhythm. Record the steady range after warm-up.",
+                  "source": "https://www.motor.com/wp-content/uploads/Vacuum-Gauge-Transducer-Testing-July-2006.pdf#page=3"
+                }
+              ]
+            },
+            {
+              "id": "held-vacuum",
+              "name": "Vacuum at about 2,000 rpm after settling",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Should settle and hold. Watch for a fall that continues at steady rpm.",
+                  "source": "https://www.motor.com/wp-content/uploads/Vacuum-Gauge-Transducer-Testing-July-2006.pdf#page=3"
+                }
+              ]
+            },
+            {
+              "id": "needle",
+              "name": "Needle pattern",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "A sharp fall on opening and a brief rebound on release are normal. Repeat once for each pattern you want to record.",
+                  "source": "https://www.motor.com/wp-content/uploads/Vacuum-Gauge-Transducer-Testing-July-2006.pdf#page=3"
+                }
+              ],
+              "options": [
+                {
+                  "id": "steady",
+                  "label": "Steady at warm idle"
+                },
+                {
+                  "id": "steady-low",
+                  "label": "Steady but low"
+                },
+                {
+                  "id": "regular-flick",
+                  "label": "Regular downward flick"
+                },
+                {
+                  "id": "irregular-flick",
+                  "label": "Irregular sharp drops"
+                },
+                {
+                  "id": "slow-drift",
+                  "label": "Slow drift or repeated slow swing"
+                },
+                {
+                  "id": "fast-vibration",
+                  "label": "Fast vibration grows with speed"
+                },
+                {
+                  "id": "smooths",
+                  "label": "Fast flutter at idle smooths with speed"
+                },
+                {
+                  "id": "snap-rebounds",
+                  "label": "Drops on opening and rebounds above idle on release"
+                },
+                {
+                  "id": "held-fall",
+                  "label": "Drops and keeps falling at held speed"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "steady",
+              "when": "Steady and close to the older reference, or a healthy repeatable baseline.",
+              "means": "No strong vacuum clue to a fault.",
+              "next": "Check the suspected exhaust hiss and compare cylinder heat.",
+              "parts": [
+                "inlet-manifold",
+                "exhaust-headers"
+              ],
+              "problems": [
+                "hiss-tick"
+              ],
+              "stop": false
+            },
+            {
+              "id": "steady-low",
+              "when": "Steady but low at idle.",
+              "means": "A manifold leak, retarded timing or late cam timing can lower vacuum.",
+              "next": "Confirm the port, smoke-test the inlet and recheck timing marks.",
+              "parts": [
+                "vacuum-hoses",
+                "inlet-manifold",
+                "timing-belt",
+                "ignition-timing"
+              ],
+              "problems": [
+                "rough-idle",
+                "fast-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "regular-flick",
+              "when": "Needle drops at regular intervals.",
+              "means": "One cylinder may miss or a valve may leak.",
+              "next": "Compare plugs, header heat and compression. Confirm a weak cylinder with leak-down.",
+              "parts": [
+                "spark-plugs",
+                "exhaust-headers",
+                "valves"
+              ],
+              "problems": [
+                "misfire",
+                "steady-knock"
+              ],
+              "stop": false
+            },
+            {
+              "id": "irregular-flick",
+              "when": "Needle drops at irregular intervals.",
+              "means": "An intermittent spark or sticking valve is possible.",
+              "next": "Watch the timing-light flashes and compare cylinders before condemning a valve.",
+              "parts": [
+                "ignition-module",
+                "spark-plug-leads",
+                "valves",
+                "lash-adjusters"
+              ],
+              "problems": [
+                "misfire",
+                "left-tick"
+              ],
+              "stop": false
+            },
+            {
+              "id": "slow-drift",
+              "when": "Needle drifts or hunts slowly.",
+              "means": "Idle mixture, a changing choke position, fuel level or a varying air leak may be involved.",
+              "next": "Record rpm and pressure as it drifts. Check choke, hoses and bowl before adjusting mixture.",
+              "parts": [
+                "carburettor",
+                "automatic-choke",
+                "float-valve",
+                "vacuum-hoses"
+              ],
+              "problems": [
+                "rough-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "fast-vibration",
+              "when": "Fast vibration grows with increasing speed.",
+              "means": "Weak valve springs or ignition breakdown are possible.",
+              "next": "Check ignition first and have the valve gear checked if it persists.",
+              "parts": [
+                "valves",
+                "camshaft",
+                "spark-plug-leads"
+              ],
+              "problems": [
+                "no-power",
+                "left-tick"
+              ],
+              "stop": false
+            },
+            {
+              "id": "smooths",
+              "when": "Rapid flutter at idle clears when revved.",
+              "means": "Valve guides, idle mixture or intermittent ignition can cause this pattern.",
+              "next": "Compare compression, spark and idle response.",
+              "parts": [
+                "valves",
+                "carburettor",
+                "ignition-module"
+              ],
+              "problems": [
+                "rough-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "normal-snap",
+              "when": "Drops on quick opening, rises above idle on release and settles.",
+              "means": "The normal snap response is present.",
+              "next": "Use the held-speed test separately.",
+              "parts": [],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "held-fall",
+              "when": "Reading keeps falling while holding the same raised rpm.",
+              "means": "The exhaust may be restricted.",
+              "next": "Confirm with a low-range exhaust pressure test if the loss of power agrees.",
+              "parts": [
+                "exhaust-system"
+              ],
+              "problems": [
+                "no-power"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "manual 9",
+            "https://www.motor.com/wp-content/uploads/Vacuum-Gauge-Transducer-Testing-July-2006.pdf#page=3"
+          ]
+        },
+        {
+          "id": "air-and-exhaust-leaks",
+          "title": "Trace the hiss and check both manifolds",
+          "why": "Intake leaks change the mixture. Exhaust leaks can make a wideband report excess oxygen.",
+          "engineState": "off-cold-and-idle",
+          "tools": [
+            "basic",
+            "vacuum-gauge"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "With the engine cold, inspect the carburettor base, intake joints, throttle shafts, brake-servo hose, PCV plumbing and blanked GNC nipples.",
+            "Look for soot at the header flanges, collector and joints. Use a cold, low-pressure smoke test if the source is unclear. Borrow a smoke tester or use a shop.",
+            "At a stationary idle, isolate suspect rubber vacuum branches one at a time with a suitable pinch tool or cap the manifold branch briefly. Restore every connection before driving. Prove a leak with smoke or a separate hold test.",
+            "Listen from a safe distance after a cold start. A tick that changes as the header warms can be an exhaust leak. If it persists, follow the knock and tick guide checks."
+          ],
+          "care": "Use smoke with the engine off. Avoid spraying flammable cleaner onto a running engine.",
+          "readings": [
+            {
+              "id": "leak",
+              "name": "Leak result",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Seal unwanted inlet openings and any exhaust leak near or ahead of the sensor.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "none",
+                  "label": "No leak found"
+                },
+                {
+                  "id": "intake",
+                  "label": "Intake leak"
+                },
+                {
+                  "id": "exhaust",
+                  "label": "Exhaust leak"
+                },
+                {
+                  "id": "unclear",
+                  "label": "Tick or hiss still unlocated"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "clear",
+              "when": "Checks find no leaks.",
+              "means": "The vacuum and exhaust reading are more useful.",
+              "next": "Compare the four header pipes.",
+              "parts": [
+                "inlet-manifold",
+                "exhaust-headers"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "intake",
+              "when": "Smoke or a repeatable isolation test finds a leaking branch.",
+              "means": "Unmetered air can lean idle and lower vacuum.",
+              "next": "Repair the leak and restore PCV and servo operation. Recheck idle vacuum.",
+              "parts": [
+                "vacuum-hoses",
+                "crankcase-breather",
+                "carburettor",
+                "inlet-manifold"
+              ],
+              "problems": [
+                "hiss-tick",
+                "rough-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "exhaust",
+              "when": "Soot, smoke or a pulsing sound reveals an exhaust leak.",
+              "means": "Air may enter between pressure pulses and show false lean.",
+              "next": "Repair the flange, gasket or joint before reading lambda.",
+              "parts": [
+                "exhaust-headers",
+                "exhaust-system"
+              ],
+              "problems": [
+                "hiss-tick",
+                "exhaust-blowing"
+              ],
+              "stop": false
+            },
+            {
+              "id": "unclear",
+              "when": "Tick or knock persists without a proven leak.",
+              "means": "A valve-train or other mechanical noise is still possible.",
+              "next": "Use the linked checks before sustained running.",
+              "parts": [
+                "lash-adjusters",
+                "exhaust-headers"
+              ],
+              "problems": [
+                "hiss-tick",
+                "steady-knock",
+                "left-tick"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general"
+          ]
+        },
+        {
+          "id": "header-temperature",
+          "title": "Compare all four header pipes",
+          "why": "One cool pipe can expose the cylinder behind a flicking needle or a lean-looking wideband.",
+          "engineState": "cold-start-idle",
+          "tools": [
+            "basic",
+            "infrared"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Measure from cold at matching spots equally far from the head. Keep the same distance, angle and surface finish. Use a spot small enough to fit on the pipe.",
+            "Take all four readings at the same repeatable time soon after starting. Repeat in reverse order on another cold start if one pipe differs.",
+            "Record elapsed time. Shiny pipes can reflect surrounding heat. Compare matching dull surfaces or use suitable contact probes."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "pipe-temperature",
+              "name": "Header surface temperature",
+              "unit": "°C",
+              "scope": "cylinder",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare cylinders. Surface and warm-up differences prevent a universal temperature or spread limit.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "elapsed",
+              "name": "Time after a cold start",
+              "unit": "s",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare runs at the same elapsed time.",
+                  "source": "general"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "even",
+              "when": "All four heat up in a similar way.",
+              "means": "No obvious cold cylinder at idle.",
+              "next": "Proceed to fuel supply.",
+              "parts": [
+                "exhaust-headers"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "uneven",
+              "when": "One pipe is repeatedly much cooler or hotter.",
+              "means": "A cool pipe points to weak combustion. A hot surface may reflect finish, timing or flow.",
+              "next": "Verify the measurement. Check that cylinder’s plug, lead and compression.",
+              "parts": [
+                "spark-plugs",
+                "spark-plug-leads",
+                "valves",
+                "exhaust-headers"
+              ],
+              "problems": [
+                "misfire",
+                "steady-knock"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general"
+          ]
+        },
+        {
+          "id": "exhaust-pressure",
+          "title": "Check for a restricted exhaust if vacuum falls",
+          "why": "A blocked silencer or collapsed pipe can rob power and imitate a fuelling fault.",
+          "engineState": "warm-idle-and-2000",
+          "tools": [
+            "basic",
+            "exhaust-gauge",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Have a shop fit a low-pressure gauge through a sealed port ahead of the suspect restriction. Prefer a port near the collector.",
+            "Record warm idle pressure and the reading at steady 2,000 rpm. Watch whether pressure keeps building.",
+            "If it is high, test further downstream to locate the blocked section."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "idle",
+              "name": "Exhaust pressure at warm idle",
+              "unit": "psi gauge",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "About 1–1.5 psi or less is a general screen. Ford SP limit unverified.",
+                  "source": "general",
+                  "max": 1.5
+                }
+              ]
+            },
+            {
+              "id": "held",
+              "name": "Exhaust pressure at 2,000 rpm",
+              "unit": "psi gauge",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "About 3 psi or less is a general screen. A continued rise at steady rpm warrants a closer look.",
+                  "source": "general",
+                  "max": 3
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "clear",
+              "when": "Low and stable pressure.",
+              "means": "No large restriction is apparent at this test flow.",
+              "next": "If power still drops under load, check fuel supply and advance.",
+              "parts": [
+                "exhaust-system",
+                "fuel-pump",
+                "ignition-timing"
+              ],
+              "problems": [
+                "no-power"
+              ],
+              "stop": false
+            },
+            {
+              "id": "restricted",
+              "when": "Pressure high or rising at constant rpm.",
+              "means": "Flow may be restricted after the test port.",
+              "next": "Locate and fix the obstruction before interpreting load readings.",
+              "parts": [
+                "exhaust-system"
+              ],
+              "problems": [
+                "no-power"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "https://www.walkerexhaust.com/support/diagnosing-converter-issues/correct-exhaust-system-leaks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuel-supply",
+      "title": "Check fuel delivery and bowl level",
+      "steps": [
+        {
+          "id": "fuel-pressure",
+          "title": "Measure pressure at the Solex inlet",
+          "why": "Pressure at the needle changes the bowl level. Low delivery can empty the bowl under load.",
+          "engineState": "warm-idle-and-2000",
+          "tools": [
+            "basic",
+            "fuel-gauge",
+            "rpm"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "fuel-safety",
+            "preflight"
+          ],
+          "instructions": [
+            "With the engine cold and off, tee a petrol-rated low-pressure gauge into the feed close to the carburettor. Leave the carburettor connected.",
+            "Secure the gauge and hose under the bonnet. Check for leaks. Warm up and log pressure at idle and near 2,000 rpm.",
+            "If it leans out only after sustained load, ask a shop to check delivery under load. Keep fuel and mechanical fuel-gauge lines outside the cabin.",
+            "The older pump test calls for 3.5–5.5 psi warm. Use the fitted needle and carburettor spec for an actual inlet limit. A higher reading with overflow calls for a pressure and needle check."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "idle-pressure",
+              "name": "Pressure at carburettor inlet, warm idle",
+              "unit": "psi gauge",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "3.5–5.5 psi is the older Ford Taunus mechanical-pump reference. The 104000109 needle limit is unverified.",
+                  "source": "manual 143",
+                  "min": 3.5,
+                  "max": 5.5
+                }
+              ]
+            },
+            {
+              "id": "held-pressure",
+              "name": "Pressure at about 2,000 rpm",
+              "unit": "psi gauge",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare the warm readings. A steady no-load reading cannot prove full delivery on the road.",
+                  "source": "manual 143"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "stable",
+              "when": "Pressure is steady and the carburettor shows no flooding or starvation.",
+              "means": "Delivery passes a stationary screen.",
+              "next": "Check the float, needle and bowl vent.",
+              "parts": [
+                "float-valve",
+                "fuel-pump"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "low",
+              "when": "Pressure is low or falls as demand rises.",
+              "means": "A filter, tank vent, hose, pump or suction leak may restrict delivery.",
+              "next": "Check the supply side and have flow tested before changing jets.",
+              "parts": [
+                "fuel-filter",
+                "fuel-hoses",
+                "fuel-tank",
+                "fuel-pump"
+              ],
+              "problems": [
+                "no-power",
+                "hesitation"
+              ],
+              "stop": false
+            },
+            {
+              "id": "high",
+              "when": "Pressure is high for the fitted needle, or fuel drips from the boosters.",
+              "means": "The needle may be overwhelmed, leaking or held open by the float.",
+              "next": "If it floods, shut down. Check the pump, needle seal and float before restarting.",
+              "parts": [
+                "fuel-pump",
+                "float-valve",
+                "carburettor"
+              ],
+              "problems": [
+                "smell-petrol",
+                "hard-start-hot",
+                "black-smoke"
+              ],
+              "stop": true
+            }
+          ],
+          "sources": [
+            "general",
+            "manual 143"
+          ]
+        },
+        {
+          "id": "fuel-flow",
+          "title": "Check pump flow if it goes lean on load",
+          "why": "A pump can make pressure at idle while delivering too little fuel at speed.",
+          "engineState": "warm-2000",
+          "tools": [
+            "basic",
+            "fuel-flow-shop"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "fuel-pressure"
+          ],
+          "instructions": [
+            "Have a shop use Ford’s selector-style setup with a graduated petrol-safe receiver. Ask for the measured volume and time.",
+            "The earlier book tests warm at 2,000 rpm for 15 seconds. A different setup can give a different figure."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "pump-volume",
+              "name": "Delivery in 15 seconds at 2,000 rpm",
+              "unit": "mL",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "At least 350 mL in the older workshop setup.",
+                  "source": "manual 144",
+                  "min": 350
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Flow reaches the older reference on a comparable setup.",
+              "means": "Supply is less likely to explain sustained starvation.",
+              "next": "Check needle flow, bowl vent and the main circuit.",
+              "parts": [
+                "float-valve",
+                "carburettor"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "low",
+              "when": "Flow is low.",
+              "means": "The pump or its supply path is restricted or weak.",
+              "next": "Check the filter, tank vent, pickup, lines and pump.",
+              "parts": [
+                "fuel-filter",
+                "fuel-tank",
+                "fuel-hoses",
+                "fuel-pump"
+              ],
+              "problems": [
+                "no-power"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "manual 144"
+          ]
+        },
+        {
+          "id": "float-level",
+          "title": "Check float, needle and fuel level",
+          "why": "A small level change affects several circuits. Set the bowl before tuning screws or jets.",
+          "engineState": "off-cold",
+          "tools": [
+            "basic"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "fuel-safety"
+          ],
+          "instructions": [
+            "Check inlet pressure first. Photograph the stamp and lid. With fuel safely isolated, remove the cold lid without bending the float arm.",
+            "Check float condition, free movement, hinge, needle tip, seat washer and bowl vent. Look for fuel inside a hollow float or fuel absorption in a solid one.",
+            "Record the measured dry gap and write down the measuring face, gasket and lid position. The older Solex uses Ford fixture T74G-9550-BAS with the lid inverted and the arm just closing the needle.",
+            "Find the float gauge and gap for this exact body, lid and needle. Use the specified gasket and lid orientation. Avoid compressing a spring pin if fitted. Change the tab only with a verified setting. If there is a specified wet test, use a level bench, matched inlet pressure and the maker’s fuel-level datum.",
+            "Reassemble and verify that the bowl fills and seals, that it does not drip into the throats at warm idle, and that there is no seepage after shutdown."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "dry-gap",
+              "name": "Dry float gap (note where you measured)",
+              "unit": "mm",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "No verified gap for 104000109. The older method uses a fixture. Record a baseline only.",
+                  "source": "manual 148"
+                }
+              ]
+            },
+            {
+              "id": "bowl",
+              "name": "Bowl and needle condition",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Sound float and needle. Correct inlet pressure. Compare with a verified setting before bending the tab.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "sound",
+                  "label": "Float free, needle seals, no visible drip"
+                },
+                {
+                  "id": "high",
+                  "label": "Overflow or rich symptoms"
+                },
+                {
+                  "id": "low",
+                  "label": "Fuel level or refill looks low"
+                },
+                {
+                  "id": "unknown",
+                  "label": "Exact level still unverified"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "sound",
+              "when": "No binding or leak. Level verified or baseline recorded.",
+              "means": "The bowl is stable enough for the corresponding checks.",
+              "next": "If level remains unverified, keep it pending before changing jets.",
+              "parts": [
+                "float-valve",
+                "carburettor"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "high",
+              "when": "Overflow, booster drip or rich hot restart.",
+              "means": "High level, excess pressure, or a leaking needle or float is possible.",
+              "next": "Fix the pressure or leak before adjustment.",
+              "parts": [
+                "float-valve",
+                "fuel-pump"
+              ],
+              "problems": [
+                "hard-start-hot",
+                "black-smoke",
+                "smell-petrol"
+              ],
+              "stop": false
+            },
+            {
+              "id": "low",
+              "when": "Bowl empties or refills slowly.",
+              "means": "Low level, blocked vent, small or sticking needle, or weak delivery is possible.",
+              "next": "Verify pressure, delivery and vent. Check where to measure the float on this model.",
+              "parts": [
+                "float-valve",
+                "carburettor",
+                "fuel-filter",
+                "fuel-pump"
+              ],
+              "problems": [
+                "hesitation",
+                "no-power"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "manual 146",
+            "manual 147",
+            "manual 148"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carburettor-idle",
+      "title": "Set up the Solex and warm idle",
+      "steps": [
+        {
+          "id": "choke",
+          "title": "Check the automatic choke (cebador)",
+          "why": "A partly shut choke enriches the whole carburettor and can hold the throttle open.",
+          "engineState": "cold-to-warm",
+          "tools": [
+            "basic"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "After an overnight cool-down, inspect the choke plate and fast-idle cam. Record the cold position after the linkage has settled.",
+            "Ford’s 2.3 automatic-choke start uses about a quarter pedal while cranking. Observe the choke from the side. Its pull-off, if fitted, should crack the plate open after start.",
+            "As coolant warms, the plate should move fully open. A brief release of the throttle should let the fast-idle cam drop free.",
+            "Check both small coolant hoses and coolant circulation to the housing. Mark its original setting before moving it. Use the fitted choke data if a pull-off gap or cold speed needs setting."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "cold",
+              "name": "Plate cold",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Closes cold.",
+                  "source": "owner's manual 94"
+                }
+              ],
+              "options": [
+                {
+                  "id": "closed",
+                  "label": "Closes for cold start"
+                },
+                {
+                  "id": "open",
+                  "label": "Stays open or binds"
+                }
+              ]
+            },
+            {
+              "id": "warm",
+              "name": "Plate and cam hot",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Fully open at normal temperature.",
+                  "source": "owner's manual 94"
+                }
+              ],
+              "options": [
+                {
+                  "id": "open",
+                  "label": "Fully open and cam released"
+                },
+                {
+                  "id": "stays-on",
+                  "label": "Partly shut or cam holds throttle"
+                },
+                {
+                  "id": "sticks",
+                  "label": "Motion binds"
+                }
+              ]
+            },
+            {
+              "id": "fast-idle",
+              "name": "Cold fast-idle speed, if measured",
+              "unit": "rpm",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Record the cold baseline. Exact 104000109 fast-idle and pull-off settings are unverified.",
+                  "source": "general"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Closes cold, cracks open after firing if fitted and releases fully hot.",
+              "means": "The warm idle can be set cleanly.",
+              "next": "Continue to the throttle and pump check.",
+              "parts": [
+                "automatic-choke"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "cold-open",
+              "when": "Plate stays open cold.",
+              "means": "The engine can be too lean to start cold.",
+              "next": "Check spring, linkage and index marks.",
+              "parts": [
+                "automatic-choke"
+              ],
+              "problems": [
+                "hard-start-cold",
+                "starts-and-dies"
+              ],
+              "stop": false
+            },
+            {
+              "id": "warm-closed",
+              "when": "Plate stays partly shut or idle cam stays on hot.",
+              "means": "The carburettor can run rich or idle too fast.",
+              "next": "Check housing coolant flow, pull-off and free cam movement.",
+              "parts": [
+                "automatic-choke",
+                "thermostat"
+              ],
+              "problems": [
+                "black-smoke",
+                "fast-idle",
+                "high-consumption"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "owner's manual 71",
+            "owner's manual 94"
+          ]
+        },
+        {
+          "id": "barrels-and-pump",
+          "title": "Check both throttle plates and the pump shot",
+          "why": "Uneven opening or a late squirt can create a stumble that jets will not fix.",
+          "engineState": "off-cool",
+          "tools": [
+            "basic"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "fuel-safety",
+            "preflight"
+          ],
+          "instructions": [
+            "With the engine off, cool and the bowl filled from the last safe run, remove the air cleaner. Hold the choke open and take a photo of the linkage.",
+            "Open the throttle slowly by hand. Both plates should begin moving together and return to their stops. Check for slack, shaft play, rubbing and uneven plate gaps.",
+            "Open the throttle once briskly while watching from the side. The pump (bomba de pique) should squirt as the linkage moves. Check each fitted discharge and where the jet lands. Refit the air cleaner before running.",
+            "If the plates disagree, check linkage and plate centring on the bench. An airflow meter with a matching adapter can compare identical bores, but the common-linkage carburettor may have no separate balance screw."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "movement",
+              "name": "Throttle plate movement",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Both plates start together and close freely.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "even",
+                  "label": "Open together and return freely"
+                },
+                {
+                  "id": "uneven",
+                  "label": "Uneven openings or excess play"
+                },
+                {
+                  "id": "stuck",
+                  "label": "Binding or poor return"
+                }
+              ]
+            },
+            {
+              "id": "shot",
+              "name": "Accelerator pump shot",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "An immediate, directed stream from each fitted discharge. Exact volume unverified.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "clean",
+                  "label": "Immediate clean stream from each fitted discharge"
+                },
+                {
+                  "id": "none",
+                  "label": "Absent or delayed"
+                },
+                {
+                  "id": "drips",
+                  "label": "Drips or hits the wall"
+                },
+                {
+                  "id": "one-weak",
+                  "label": "One fitted discharge is weaker"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Plates move together and the shot is immediate.",
+              "means": "There is no obvious mechanical tip-in fault.",
+              "next": "Check warm idle and then compare a gradual roll-on with a quick pedal move.",
+              "parts": [
+                "accelerator-pump",
+                "carburettor"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "uneven",
+              "when": "One plate lags or sticks.",
+              "means": "A bent link, worn shaft or miscentred butterfly can change one barrel’s flow.",
+              "next": "Inspect on the bench. Do not twist shafts or use the fast-idle screw to balance.",
+              "parts": [
+                "carburettor",
+                "throttle-cable"
+              ],
+              "problems": [
+                "fast-idle",
+                "hesitation"
+              ],
+              "stop": false
+            },
+            {
+              "id": "weak-shot",
+              "when": "No shot, delay, drip or mismatched discharge.",
+              "means": "Pump diaphragm, check valve, nozzle or stroke may be at fault.",
+              "next": "Confirm a full bowl. Check linkage clearance and clean the nozzle without drilling it. Use a matched bench-volume specification if available.",
+              "parts": [
+                "accelerator-pump",
+                "float-valve"
+              ],
+              "problems": [
+                "hesitation",
+                "backfire"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "manual 131",
+            "manual 134"
+          ]
+        },
+        {
+          "id": "vacuum-idle",
+          "title": "Adjust warm idle using the vacuum gauge",
+          "why": "You can make this first adjustment with the vacuómetro before buying a wideband.",
+          "engineState": "warm-idle",
+          "tools": [
+            "basic",
+            "vacuum-gauge"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "preflight",
+            "air-and-exhaust-leaks"
+          ],
+          "instructions": [
+            "Warm up, switch off A/C and electrical loads, and verify that the choke cam is free. Confirm the base timing and reconnect its vacuum hose.",
+            "Find the idle-speed screw by following the throttle lever to its fixed stop. Turning it in normally opens the plates and raises speed. Keep it clear of the separate fast-idle cam adjustment.",
+            "Find the tapered idle-mixture screw low in the base. In the older Solex drawing it is D and the stop is C. For a confirmed fuel-metering needle, clockwise in is leaner and out is richer. Count and record the original turns to gentle contact only. Return to the original position before starting. If two needles are present, mark both and move them in small equal increments initially.",
+            "With the gauge on manifold vacuum and the air cleaner in place where access allows, move the mixture needle about an eighth turn at a time and pause. Find the highest stable vacuum and smoothest idle. If a slight inward turn starts to drop vacuum or roughen idle, undo that turn to the smooth side.",
+            "Reset the speed stop near 700 rpm and repeat until speed and mixture settle together. Use the dash tach for a provisional setting and a precise tach for the final check. Recheck timing at 700 rpm with the hose plugged, then restore it.",
+            "Check warm restart, return to idle after a light rev and idle with A/C on briefly. If a mixture screw barely changes rpm or vacuum, find the cause instead of opening the throttle stop farther."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "idle-speed",
+              "name": "Warm idle speed",
+              "unit": "rpm",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use 700 rpm, Ford’s SP timing-check speed with or without A/C. The older Solex procedure uses 750 rpm at its own setting.",
+                  "source": "owner's manual 100",
+                  "target": 700
+                }
+              ]
+            },
+            {
+              "id": "idle-vacuum",
+              "name": "Best steady warm vacuum",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use the highest stable reading with the speed reset. Earlier 2.3 sea-level reference is 16–18 inHg.",
+                  "source": "manual 9",
+                  "min": 16,
+                  "max": 18
+                }
+              ]
+            },
+            {
+              "id": "needle-turns",
+              "name": "Mixture needle turns out, each",
+              "unit": "turns",
+              "scope": "barrel",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Baseline only. No verified preset for this unit.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "response",
+              "name": "Response to small mixture adjustment",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Clear response to small turns and stable return to idle.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "good",
+                  "label": "Clear smooth peak"
+                },
+                {
+                  "id": "flat",
+                  "label": "Very little response"
+                },
+                {
+                  "id": "hunt",
+                  "label": "Keeps hunting"
+                },
+                {
+                  "id": "too-fast",
+                  "label": "Idle will not come down"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Smooth response and stable near 700 rpm.",
+              "means": "A good provisional warm idle is possible by vacuum.",
+              "next": "Record the settings. Use wideband or four-gas readings when available.",
+              "parts": [
+                "carburettor",
+                "ignition-timing"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "unresponsive",
+              "when": "Screw barely affects idle.",
+              "means": "The plates may uncover progression holes, or a passage, needle or gasket may be faulty.",
+              "next": "Recheck stop position, choke, leaks and blocked idle passages.",
+              "parts": [
+                "carburettor",
+                "automatic-choke",
+                "inlet-manifold",
+                "float-valve"
+              ],
+              "problems": [
+                "rough-idle",
+                "fast-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "hunt",
+              "when": "Needle or rpm still hunts.",
+              "means": "An ignition, air leak, choke or bowl problem can override the mixture screw.",
+              "next": "Restore the baseline turns and work through vacuum patterns and fuel pressure.",
+              "parts": [
+                "vacuum-hoses",
+                "float-valve",
+                "ignition-module",
+                "automatic-choke"
+              ],
+              "problems": [
+                "rough-idle"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "owner's manual 100",
+            "manual 9",
+            "manual 131",
+            "manual 148"
+          ]
+        },
+        {
+          "id": "wideband-install",
+          "title": "Fit a wideband after the four pipes join",
+          "why": "One sensor there samples all four cylinders. Manifold vacuum is the useful intake measurement.",
+          "engineState": "off-cold-and-warm-idle",
+          "tools": [
+            "basic",
+            "wideband"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "preflight",
+            "air-and-exhaust-leaks"
+          ],
+          "instructions": [
+            "Repair header and collector leaks first. Have a sensor bung welded after the four pipes join and away from a slip joint or tailpipe tip.",
+            "Use the kit maker’s distance, heat, thread and angle instructions. Fit it on the upper side with the wire end above the tip so water drains away. Keep the harness away from heat and ignition leads.",
+            "Use the supplied controller with its specified fused feed and earth. Follow its heater and calibration sequence. If the sensor is installed, keep its controller working whenever the engine runs.",
+            "Read lambda once the controller shows ready. Lambda 1 means just enough air for the fuel. Below 1 is rich. Above 1 is lean. A misfire or exhaust leak can also leave oxygen in the exhaust.",
+            "Read warm idle with the air cleaner fitted. If the value seems lean while it smells of fuel or shakes, check spark, header heat and exhaust leaks first."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "sensor",
+              "name": "Wideband status",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Use readings only with a ready controller and a clean exhaust sample.",
+                  "source": "https://www.bosch-motorsport.com/content/downloads/Raceparts/en-GB/51865867208058251.html"
+                }
+              ],
+              "options": [
+                {
+                  "id": "ready",
+                  "label": "Warm and reading steadily"
+                },
+                {
+                  "id": "error",
+                  "label": "Error, warm-up or erratic"
+                },
+                {
+                  "id": "suspect",
+                  "label": "Lean reading with a miss or exhaust leak"
+                }
+              ]
+            },
+            {
+              "id": "idle-lambda",
+              "name": "Warm idle lambda",
+              "unit": "λ",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "0.92–0.99 is a provisional working band. Prefer the smooth stable setting and verify CO and HC when needed.",
+                  "source": "general",
+                  "min": 0.92,
+                  "max": 0.99
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Ready and steady. No leaks or misfire found.",
+              "means": "The measurement is usable for idle and road comparisons.",
+              "next": "Record the vacuum and rpm with lambda.",
+              "parts": [
+                "exhaust-headers",
+                "carburettor"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "rich",
+              "when": "Lambda low and engine runs smoothly or smokes black.",
+              "means": "Excess fuel is likely.",
+              "next": "Check choke and bowl first. Use small mixture-screw trims at idle only.",
+              "parts": [
+                "automatic-choke",
+                "float-valve",
+                "carburettor"
+              ],
+              "problems": [
+                "black-smoke",
+                "high-consumption"
+              ],
+              "stop": false
+            },
+            {
+              "id": "lean",
+              "when": "Lambda high after verifying sensor, ignition and exhaust.",
+              "means": "Idle fuel may be too low or unmetered air is getting in.",
+              "next": "Fix any intake leak first. Check response to a small outward turn of the fuel needle.",
+              "parts": [
+                "vacuum-hoses",
+                "carburettor",
+                "inlet-manifold"
+              ],
+              "problems": [
+                "rough-idle"
+              ],
+              "stop": false
+            },
+            {
+              "id": "invalid",
+              "when": "Controller error, erratic reading, cold sensor or lean with a miss.",
+              "means": "Bad supply, wiring, sensor installation or combustion can skew the result.",
+              "next": "Fix the signal or combustion before altering jets.",
+              "parts": [
+                "alternator",
+                "engine-earth-cable",
+                "spark-plugs",
+                "exhaust-headers"
+              ],
+              "problems": [
+                "misfire",
+                "exhaust-blowing"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "https://www.bosch-motorsport.com/content/downloads/Raceparts/en-GB/51865867208058251.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-and-verification",
+      "title": "Test under load and verify",
+      "steps": [
+        {
+          "id": "road-test",
+          "title": "Log mixture at several loads",
+          "why": "The same rpm can use different circuits depending on throttle and vacuum.",
+          "engineState": "road-warm",
+          "tools": [
+            "basic",
+            "rpm",
+            "wideband"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": false,
+          "requires": [
+            "preflight",
+            "base-timing",
+            "air-and-exhaust-leaks",
+            "fuel-pressure",
+            "vacuum-idle",
+            "wideband-install"
+          ],
+          "instructions": [
+            "Before driving, confirm safe brakes, tyres and throttle return. Use petrol with the GNC hardware isolated. Leave load testing until any steady knock or fuel leak is resolved.",
+            "After the safety, ignition, leak, fuel and idle checks, warm up and use a legal route with predictable traffic. Refit the air cleaner.",
+            "Ask a passenger to record rpm, manifold vacuum and lambda, or use a logger. Secure the equipment. Use a MAP sensor under the bonnet if logging. Keep the driver’s eyes on the road.",
+            "Record light cruise at two speeds. Compare a gentle roll-on and a quick tip-in from the same speed. Use a short moderate-load roll-on above lugging speed. Save full-load development for a dyno.",
+            "Record the gear, speed, fuel and symptoms. If there is no road vacuum signal, record the load by pedal and road gradient. A parked 2,000 rpm reading cannot stand in for loaded cruise.",
+            "Lift off for pinking, repeated hesitation, overheating or sustained lean mixture under load. Check the mixture table before opening the carburettor."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "rpm",
+              "name": "Engine speed",
+              "unit": "rpm",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Record the speed for each pass. Compare like with like.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "vacuum",
+              "name": "Manifold vacuum, if available",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use same rpm and falling vacuum to identify increasing load.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "lambda",
+              "name": "Lambda in the selected window",
+              "unit": "λ",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "idle — 0.92–0.99 as a starting band. Smooth idle and good CO/HC take priority.",
+                  "source": "general",
+                  "min": 0.92,
+                  "max": 0.99
+                },
+                {
+                  "label": "progression — About 0.95–1.02 during a gentle, steady roll-on.",
+                  "source": "general",
+                  "min": 0.95,
+                  "max": 1.02
+                },
+                {
+                  "label": "cruise — About 0.97–1.03 in stable light cruise. Use the rich side if it surges.",
+                  "source": "general",
+                  "min": 0.97,
+                  "max": 1.03
+                },
+                {
+                  "label": "roll-on — About 0.90–0.97 once enrichment begins under moderate load.",
+                  "source": "general",
+                  "min": 0.9,
+                  "max": 0.97
+                },
+                {
+                  "label": "tip-in — No fixed lambda for a brief transient. A repeatable lean spike with a stumble after a quick opening is useful.",
+                  "source": "general"
+                },
+                {
+                  "label": "heavy — About 0.85–0.90 is a conservative starting band for verified full load on a naturally aspirated petrol engine. Confirm on a dyno.",
+                  "source": "general",
+                  "min": 0.85,
+                  "max": 0.9
+                },
+                {
+                  "label": "overrun — No overrun lambda target for tuning.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "window",
+              "name": "Test window",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Use a steady warm window for jet changes. Save one record per window.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "idle",
+                  "label": "Closed throttle, warm, accessories off"
+                },
+                {
+                  "id": "progression",
+                  "label": "Very light, gently open pedal"
+                },
+                {
+                  "id": "cruise",
+                  "label": "Level road, light pedal, relatively high vacuum"
+                },
+                {
+                  "id": "roll-on",
+                  "label": "Moderate increasing load and falling vacuum"
+                },
+                {
+                  "id": "tip-in",
+                  "label": "Brief quick pedal movement"
+                },
+                {
+                  "id": "heavy",
+                  "label": "Low vacuum, high load, full throttle only on a dyno"
+                },
+                {
+                  "id": "overrun",
+                  "label": "Closed throttle, high vacuum"
+                }
+              ]
+            },
+            {
+              "id": "symptom",
+              "name": "What it did",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Smooth pull, no pinking or overheating.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "clear",
+                  "label": "Pulled cleanly"
+                },
+                {
+                  "id": "hesitated",
+                  "label": "Hesitated or surged"
+                },
+                {
+                  "id": "pinged",
+                  "label": "Pinged or rattled under load"
+                },
+                {
+                  "id": "hot",
+                  "label": "Temperature rose"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Cruise and roll-on repeat cleanly. Lambda suits the load.",
+              "means": "The road baseline is good.",
+              "next": "Check hot restart and gases if needed.",
+              "parts": [
+                "carburettor",
+                "ignition-timing"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "cruise-lean",
+              "when": "Lean or surges at steady cruise.",
+              "means": "Check whether the main jets have begun flowing and whether fuel delivery holds.",
+              "next": "Use the table and verify the relevant circuit before changing jets.",
+              "parts": [
+                "carburettor",
+                "fuel-filter",
+                "fuel-pump"
+              ],
+              "problems": [
+                "hesitation",
+                "no-power"
+              ],
+              "stop": false
+            },
+            {
+              "id": "tip-in",
+              "when": "Hesitates only on a quick throttle opening.",
+              "means": "An accelerator-pump delay or excess shot is possible.",
+              "next": "Check pump and linkage before touching main jets.",
+              "parts": [
+                "accelerator-pump",
+                "carburettor"
+              ],
+              "problems": [
+                "hesitation"
+              ],
+              "stop": false
+            },
+            {
+              "id": "load-stop",
+              "when": "Persistent lean under load, pinking, overheating or repeated stumble.",
+              "means": "Fuel delivery, ignition or enrichment may be unsafe under this load.",
+              "next": "End the pull. Verify the cause before repeating.",
+              "parts": [
+                "ignition-timing",
+                "power-valve",
+                "fuel-pump",
+                "thermostat"
+              ],
+              "problems": [
+                "pinking",
+                "hesitation",
+                "runs-hot"
+              ],
+              "stop": true
+            }
+          ],
+          "sources": [
+            "general"
+          ]
+        },
+        {
+          "id": "jets-and-power",
+          "title": "Isolate the circuit before changing jets",
+          "why": "Change one thing at a time so you can repeat or undo it.",
+          "engineState": "off-cold-and-road-warm",
+          "tools": [
+            "basic",
+            "rpm",
+            "wideband"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "road-test",
+            "float-level"
+          ],
+          "instructions": [
+            "Use the road table to find where the error starts. If a lean trend worsens after several seconds at load, verify pressure and delivery first.",
+            "Photograph and log jets, air correctors and emulsion tubes by barrel. Keep the previous parts. Use the Club Taunus stock figures as a comparison.",
+            "For the fitted power valve, check that the diaphragm or actuator moves and holds vacuum where tested, its passage is open and its valve seats. Use the exact valve’s spec if known. Record vacuum where load enrichment starts.",
+            "If one fuel circuit is proven wrong, change one matched pair by one size. Keep the other circuits and test conditions fixed. Apply the diameter estimate only to a fuel jet whose numbering really is diameter.",
+            "If cruise is right but mixture slopes with rpm at the same load, inspect air correctors and emulsion tubes. Larger air correctors generally lean higher-airflow operation and can alter where the mains begin. Leave detailed high-load changes to a dyno."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "main-jet",
+              "name": "Main fuel jet marking",
+              "unit": "stamp",
+              "scope": "barrel",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "137.5 per barrel on the original 104000070. Record what is actually fitted.",
+                  "source": "https://www.clubtaunus.com.ar/Mecanica/Especificaciones/Carburador.htm"
+                }
+              ]
+            },
+            {
+              "id": "idle-jet",
+              "name": "Idle fuel jet marking",
+              "unit": "stamp",
+              "scope": "barrel",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "55 per barrel on the original 104000070. Record what is actually fitted.",
+                  "source": "https://www.clubtaunus.com.ar/Mecanica/Especificaciones/Carburador.htm"
+                }
+              ]
+            },
+            {
+              "id": "corrector",
+              "name": "Air corrector marking",
+              "unit": "stamp",
+              "scope": "barrel",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "The stock table leaves the air-jet columns blank. An exact value for the fitted carburettor is unverified.",
+                  "source": "https://www.clubtaunus.com.ar/Mecanica/Especificaciones/Carburador.htm"
+                }
+              ]
+            },
+            {
+              "id": "enrichment",
+              "name": "Power enrichment",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Look for repeatable enrichment with load. Exact opening vacuum for 104000109 is unverified.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "works",
+                  "label": "Enriches repeatably as load rises"
+                },
+                {
+                  "id": "late-none",
+                  "label": "Late or absent"
+                },
+                {
+                  "id": "early",
+                  "label": "Rich at unusually light load"
+                },
+                {
+                  "id": "unknown",
+                  "label": "Still unverified"
+                }
+              ]
+            },
+            {
+              "id": "power-vacuum",
+              "name": "Vacuum where enrichment starts",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Log the observed point. The older book’s vacuum threshold on page 139 describes the Galileo. Do not use it for this Solex.",
+                  "source": "manual 139"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Mixture repeats in the useful bands and the car drives cleanly.",
+              "means": "The tune suits the conditions tested.",
+              "next": "Record the fitted parts and final settings.",
+              "parts": [
+                "carburettor"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "lean-light",
+              "when": "Lean only just off idle or during light cruise.",
+              "means": "Progression or main fuel may be insufficient.",
+              "next": "Separate those ranges using the load table. Identify the circuit before changing jets.",
+              "parts": [
+                "carburettor"
+              ],
+              "problems": [
+                "hesitation"
+              ],
+              "stop": false
+            },
+            {
+              "id": "load",
+              "when": "Only wrong when vacuum falls at comparable rpm.",
+              "means": "The power circuit or bowl delivery may be responsible.",
+              "next": "Test enrichment and fuel supply. Restore the previous jet set if the trial worsened it.",
+              "parts": [
+                "power-valve",
+                "float-valve",
+                "fuel-pump"
+              ],
+              "problems": [
+                "no-power"
+              ],
+              "stop": false
+            },
+            {
+              "id": "slope",
+              "when": "Lambda drifts with rpm at comparable load after supply is verified.",
+              "means": "Main air correction, emulsion or a separate high-speed feed may shape the curve.",
+              "next": "Inspect the fitted hardware and verify on a dyno before changing air correction.",
+              "parts": [
+                "carburettor"
+              ],
+              "problems": [
+                "high-consumption",
+                "no-power"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "https://www.clubtaunus.com.ar/Mecanica/Especificaciones/Carburador.htm",
+            "manual 139"
+          ]
+        },
+        {
+          "id": "exhaust-gases",
+          "title": "Get warm-idle CO and HC at a workshop",
+          "why": "A four-gas test can show excess fuel or missed combustion that lambda alone cannot separate.",
+          "engineState": "warm-idle",
+          "tools": [
+            "gas-shop"
+          ],
+          "withVacuumGaugeOnly": false,
+          "optional": true,
+          "requires": [
+            "preflight"
+          ],
+          "instructions": [
+            "Ask for a warm-idle printout of CO, HC, CO₂ and O₂. Record rpm. Have the shop note any exhaust leaks or dilution.",
+            "If using a VTV result, ask which edition of the local inspection method and limits apply. The Buenos Aires Province manual uses the figures below for its older model-year group.",
+            "Repeat after a repair if the first test showed high CO or HC."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "co",
+              "name": "Carbon monoxide (CO)",
+              "unit": "% vol",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Buenos Aires Province VTV maximum shown for models through 1991 is 4.5% at warm idle. Use the local rule for inspection.",
+                  "source": "https://www.vtv.gba.gob.ar/assets/manual_procedimiento_VTV-DnvC_otR.pdf#page=192",
+                  "max": 4.5
+                }
+              ]
+            },
+            {
+              "id": "hc",
+              "name": "Unburnt hydrocarbons (HC)",
+              "unit": "ppm",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Buenos Aires Province VTV maximum shown for models through 1991 is 900 ppm at warm idle.",
+                  "source": "https://www.vtv.gba.gob.ar/assets/manual_procedimiento_VTV-DnvC_otR.pdf#page=193",
+                  "max": 900
+                }
+              ]
+            },
+            {
+              "id": "co2",
+              "name": "Carbon dioxide (CO₂)",
+              "unit": "% vol",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use with oxygen to check sample quality. Ask the shop to interpret dilution.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "o2",
+              "name": "Oxygen (O₂)",
+              "unit": "% vol",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Use with HC and CO to tell excess air from missed combustion.",
+                  "source": "general"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "CO and HC are comfortably within local limits and idle is stable.",
+              "means": "The warm idle burns reasonably cleanly.",
+              "next": "Record the printout with rpm and vacuum.",
+              "parts": [
+                "carburettor"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "high-co",
+              "when": "CO is high.",
+              "means": "An over-rich idle, stuck choke or high bowl level can raise CO.",
+              "next": "Check choke and bowl. Adjust idle mixture only after these pass.",
+              "parts": [
+                "carburettor",
+                "automatic-choke",
+                "float-valve"
+              ],
+              "problems": [
+                "black-smoke"
+              ],
+              "stop": false
+            },
+            {
+              "id": "high-hc",
+              "when": "HC high, especially with high oxygen or rough running.",
+              "means": "A misfire, lean misfire or diluted exhaust sample may be involved.",
+              "next": "Check plugs, leads, compression and exhaust leaks before leaning further.",
+              "parts": [
+                "spark-plugs",
+                "spark-plug-leads",
+                "valves",
+                "exhaust-system"
+              ],
+              "problems": [
+                "misfire",
+                "exhaust-blowing"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general",
+            "https://www.vtv.gba.gob.ar/assets/manual_procedimiento_VTV-DnvC_otR.pdf#page=192",
+            "https://www.vtv.gba.gob.ar/assets/manual_procedimiento_VTV-DnvC_otR.pdf#page=193"
+          ]
+        },
+        {
+          "id": "final-recheck",
+          "title": "Repeat cold start, hot restart and idle",
+          "why": "The engine should behave on the next drive as well as it did while tuning.",
+          "engineState": "cold-to-warm-and-hot-restart",
+          "tools": [
+            "basic",
+            "vacuum-gauge"
+          ],
+          "withVacuumGaugeOnly": true,
+          "optional": false,
+          "requires": [
+            "preflight",
+            "vacuum-idle"
+          ],
+          "instructions": [
+            "Cold start on another day. Note choke release and warm-up.",
+            "Repeat warm rpm and manifold vacuum at the same conditions, with A/C off first. Check return to idle after a light rev and with A/C briefly on.",
+            "Stop and check again after a brief hot soak. Look for fuel or coolant leaks and any returning smells or noises.",
+            "Save the baseline with timing, fuel, jets and mixture settings. Add the road lambda and gas results when available."
+          ],
+          "care": "",
+          "readings": [
+            {
+              "id": "rpm",
+              "name": "Repeat warm idle speed",
+              "unit": "rpm",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "700 rpm is the SP timing-check speed used as the idle set point.",
+                  "source": "owner's manual 100",
+                  "target": 700
+                }
+              ]
+            },
+            {
+              "id": "vacuum",
+              "name": "Repeat warm idle vacuum",
+              "unit": "inHg",
+              "scope": "single",
+              "type": "number",
+              "limits": [
+                {
+                  "label": "Compare to your earlier stable reading at the same rpm and altitude.",
+                  "source": "general"
+                }
+              ]
+            },
+            {
+              "id": "restart",
+              "name": "Cold and hot restarts",
+              "unit": "",
+              "scope": "single",
+              "type": "choice",
+              "limits": [
+                {
+                  "label": "Clean re-starts and stable idle after warm-up.",
+                  "source": "general"
+                }
+              ],
+              "options": [
+                {
+                  "id": "good",
+                  "label": "Both clean"
+                },
+                {
+                  "id": "cold",
+                  "label": "Cold start still difficult"
+                },
+                {
+                  "id": "hot",
+                  "label": "Hot restart still difficult"
+                },
+                {
+                  "id": "rough",
+                  "label": "Rough idle or noise returns"
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "good",
+              "when": "Starts cleanly cold and hot and returns to idle consistently.",
+              "means": "The baseline is repeatable.",
+              "next": "Keep the readings to compare when a symptom changes.",
+              "parts": [
+                "carburettor",
+                "ignition-timing"
+              ],
+              "problems": [],
+              "stop": false
+            },
+            {
+              "id": "cold",
+              "when": "Only cold start is poor.",
+              "means": "Choke, cold ignition or bowl drain-back may be involved.",
+              "next": "Repeat the cold choke and spark checks.",
+              "parts": [
+                "automatic-choke",
+                "float-valve",
+                "ignition-coil"
+              ],
+              "problems": [
+                "hard-start-cold"
+              ],
+              "stop": false
+            },
+            {
+              "id": "hot",
+              "when": "Only hot start is poor.",
+              "means": "Fuel soak, flooding, weak hot spark or slow hot cranking are possible.",
+              "next": "Compare fuel drip, spark and battery voltage hot.",
+              "parts": [
+                "float-valve",
+                "ignition-coil",
+                "starter-motor"
+              ],
+              "problems": [
+                "hard-start-hot"
+              ],
+              "stop": false
+            },
+            {
+              "id": "rough",
+              "when": "Noise, leak, low vacuum or roughness returns.",
+              "means": "An underlying fault may be intermittent.",
+              "next": "Return to the corresponding guide check before further tuning.",
+              "parts": [
+                "exhaust-headers",
+                "valves",
+                "carburettor"
+              ],
+              "problems": [
+                "hiss-tick",
+                "steady-knock",
+                "left-tick",
+                "rough-idle"
+              ],
+              "stop": false
+            }
+          ],
+          "sources": [
+            "general"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixture": {
+    "title": "Read lambda by engine load",
+    "notes": [
+      {
+        "text": "The stamp reads 104000109. The rest of the Ford number is only partly readable (86E?-9510-H?). The fitted throttles open together. Confirm the body, lid, jets and choke on the bench before ordering a calibration kit.",
+        "sources": [
+          "photos"
+        ]
+      },
+      {
+        "text": "The factory SP manual-transmission reference is Ford 81BR-9510-G. The 1983 five-speed row lists Solex 104,000,070 with 137.5 main and 55 idle jets in each barrel. The emulsion-tube entry is 111-115 for each barrel. The air-jet columns are blank. Those figures describe the original, and the fitted 104000109 needs its own baseline.",
+        "sources": [
+          "catalogue 269",
+          "https://www.clubtaunus.com.ar/Mecanica/Especificaciones/Carburador.htm"
+        ]
+      },
+      {
+        "text": "Argentina’s Law 27.640 specified 12% bioethanol by volume in petrol. December 2026 reporting on the replacement law also gives an initial minimum of 12%. Actual blends and rules can change. Use lambda and keep the same fuel during comparisons.",
+        "sources": [
+          "https://www.boletinoficial.gob.ar/detalleAviso/primera/247667/20240405",
+          "https://www.ambito.com/energia/biocombustibles-cortes-nafta-y-gasoil-y-otros-cambios-que-establece-la-ley-n6356922"
+        ]
+      },
+      {
+        "text": "At the same fuel flow, an ethanol blend can run a little leaner than straight petrol because it needs less air per gram for lambda 1. Test at a steady speed on the fuel you use before changing jets.",
+        "sources": [
+          "general"
+        ]
+      },
+      {
+        "text": "The speed and lambda windows are general starting points. The circuits overlap. Match vacuum and pedal position as well as rpm. If you can see fuel dripping from a booster at warm closed-throttle idle, check bowl level, fuel pressure and throttle position first.",
+        "sources": [
+          "general"
+        ]
+      },
+      {
+        "text": "Use the collector reading to see the whole engine. It can hide a single rich or lean cylinder. Compare the plugs, compression and header temperatures before blaming a jet.",
+        "sources": [
+          "general",
+          "https://www.bosch-motorsport.com/content/downloads/Raceparts/en-GB/51865867208058251.html"
+        ]
+      }
+    ],
+    "table": [
+      {
+        "id": "idle",
+        "speed": "About 700 rpm, parked",
+        "load": "Closed throttle, warm, accessories off",
+        "circuit": "Idle screw and idle jet",
+        "limits": [
+          {
+            "label": "0.92–0.99 as a starting band. Smooth idle and good CO/HC take priority.",
+            "source": "general",
+            "min": 0.92,
+            "max": 0.99
+          }
+        ],
+        "check": "If lean here alone, look for a vacuum leak or low idle fuel. If rich here alone, check the screw and fuel drip."
+      },
+      {
+        "id": "progression",
+        "speed": "Just off idle to roughly 1,500–2,000 rpm",
+        "load": "Very light, gently open pedal",
+        "circuit": "Idle jet and progression holes, then main overlap",
+        "limits": [
+          {
+            "label": "About 0.95–1.02 during a gentle, steady roll-on.",
+            "source": "general",
+            "min": 0.95,
+            "max": 1.02
+          }
+        ],
+        "check": "If it hesitates with a slow opening, inspect progression holes, idle jets and plate position. Avoid lugging in a high gear."
+      },
+      {
+        "id": "cruise",
+        "speed": "Roughly 2,000–3,000 rpm",
+        "load": "Level road, light pedal, relatively high vacuum",
+        "circuit": "Main jets and emulsion once the boosters are flowing. Progression can overlap at very light throttle.",
+        "limits": [
+          {
+            "label": "About 0.97–1.03 in stable light cruise. Use the rich side if it surges.",
+            "source": "general",
+            "min": 0.97,
+            "max": 1.03
+          }
+        ],
+        "check": "Compare more than one steady point. If it is uniformly lean on the main circuit, verify bowl supply before trying larger main fuel jets."
+      },
+      {
+        "id": "roll-on",
+        "speed": "Repeat at about the same rpm as cruise",
+        "load": "Moderate increasing load and falling vacuum",
+        "circuit": "Main circuit plus power enrichment as it opens",
+        "limits": [
+          {
+            "label": "About 0.90–0.97 once enrichment begins under moderate load.",
+            "source": "general",
+            "min": 0.9,
+            "max": 0.97
+          }
+        ],
+        "check": "If cruise is clean but it fails to enrich as load rises, check power-valve motion and its vacuum passage. Compare rpm and vacuum together."
+      },
+      {
+        "id": "tip-in",
+        "speed": "Use the same start rpm as a slow roll-on",
+        "load": "Brief quick pedal movement",
+        "circuit": "Accelerator pump on top of the other circuits",
+        "limits": [
+          {
+            "label": "No fixed lambda for a brief transient. A repeatable lean spike with a stumble after a quick opening is useful.",
+            "source": "general"
+          }
+        ],
+        "check": "If a slow opening is clean, check the pump shot, then verify sensor delay. A rich bog with a dip in lambda can mean too much shot or already-rich fuelling."
+      },
+      {
+        "id": "heavy",
+        "speed": "Prefer controlled load, above lugging speed",
+        "load": "Low vacuum, high load, full throttle only on a dyno",
+        "circuit": "Main plus power enrichment. At higher airflow, air correction and any separate high-speed feed also matter.",
+        "limits": [
+          {
+            "label": "About 0.85–0.90 is a conservative starting band for verified full load on a naturally aspirated petrol engine. Confirm on a dyno.",
+            "source": "general",
+            "min": 0.85,
+            "max": 0.9
+          }
+        ],
+        "check": "Lift for pinking, repeated hesitation, overheating or a persistent lean trend. Check fuel flow, power enrichment and timing before another pull."
+      },
+      {
+        "id": "overrun",
+        "speed": "Above idle with the pedal released",
+        "load": "Closed throttle, high vacuum",
+        "circuit": "Idle discharge with low air flow. Misfire or exhaust air can dominate the oxygen reading.",
+        "limits": [
+          {
+            "label": "No overrun lambda target for tuning.",
+            "source": "general"
+          }
+        ],
+        "check": "Use it to note popping or slow return to idle. Leave jet sizing to steady loaded measurements."
+      }
+    ],
+    "jetSizing": {
+      "title": "Estimate a small fuel-jet change",
+      "instructions": [
+        "Use a steady reading from a circuit known to be supplied mainly by that jet. Keep airflow, fuel head and fuel blend the same. Do not use the estimate for accelerator-pump, power-valve or air-corrector sizing.",
+        "Required fuel-flow multiplier ≈ measured lambda ÷ target lambda. If the marking is proportional to actual orifice diameter, new diameter ≈ old diameter × square root of that multiplier. If the maker uses a flow code, use its chart instead.",
+        "Example. A stable 1.05 measured against a 0.98 target suggests about 7.1% more fuel. The diameter estimate is about 3.5% larger. A true 1.375 mm orifice estimates 1.423 mm, about a 142.3 diameter mark if marked in hundredths of a millimetre.",
+        "Start with the smallest available matched step, such as the next genuine 140 pair if 137.5 is fitted and the marking convention is verified. Retest before trying 142.5. Changes in bowl head, discharge and circuit overlap can change the result.",
+        "An idle jet affects progression too. For a problem at closed throttle alone, try the idle needle after ruling out leaks and fuel drip. Leave the air correctors and emulsion tubes in place until tests show a repeatable slope with rpm."
+      ],
+      "source": "general"
+    }
+  }
+}

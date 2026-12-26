@@ -1,0 +1,3370 @@
+{
+ "source": "Shops and makers in Argentina, read on 2026-12-24",
+ "parts": [
+  {
+   "code": "3PF3294",
+   "maker": "Corven",
+   "name": "Pastilla Hi-Tech, Delantera",
+   "name_en": "Front brake pads",
+   "for": [
+    "brake-pads"
+   ],
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "9"
+    }
+   ],
+   "fits": "certain",
+   "why": "The maker names this exact version, 2.3 8v SP5. The page gives no size: expect the large pad, about 98 mm wide.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "FORD TAUNUS 2.3 8v SP5, 77/86 (also 2.0 8v and 2.3 8v)",
+   "shop": "Corven Autopartes (maker's catalogue: choose Ford, Taunus)",
+   "url": "https://corvenautopartes.com.ar/catalogo/catalogo.php",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "MAZ3019",
+   "maker": "Mazfren",
+   "name": "PASTILLA DE FRENO FORD TAUNUS GHIA (GRANDE) MAZFREN MAZ3019",
+   "name_en": "Front brake pads, large shape",
+   "for": [
+    "brake-pads"
+   ],
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "9"
+    }
+   ],
+   "fits": "likely",
+   "why": "The page names the Ghia, not the SP5. The lining on Mazfren's drawing measures about 43 cm² per pad, 86 per wheel, close to the 92.25 cm² in the workshop manual. The small Taunus pad (MAZ3020, 78.3 mm wide) has only about 32 cm² and is for older cars.",
+   "sizes": {
+    "width": "98.2 mm",
+    "height": "67.8 mm",
+    "thickness": "15.4 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus Ghia, large pad",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/pastilla-de-freno-ford-taunus-ghia-grande-mazfren-maz3019",
+   "photos": [
+    "MAZ3019-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "37271",
+   "maker": "Litton",
+   "name": "Pastilla Freno Delantera Ford Taunus Kombi Vw",
+   "name_en": "Front brake pads, large shape",
+   "for": [
+    "brake-pads"
+   ],
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "9"
+    }
+   ],
+   "fits": "likely",
+   "why": "Same outline as MAZ3019, with three holes in the backing plate. AH Frenos lists the number as \"FORD TAUNUS GHIA 055\". Shown in stock. The small pad is 37280: do not take that one.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus, VW Kombi",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/pastilla-freno-delantera-ford-taunus-kombi-vw/",
+   "photos": [
+    "LITTON37271-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "22020",
+   "maker": "Raybestos",
+   "name": "Pastillas de Freno Ford Taunus Raybestos",
+   "name_en": "Front brake pads, large shape",
+   "for": [
+    "brake-pads"
+   ],
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "9"
+    }
+   ],
+   "fits": "likely",
+   "why": "The photo shows the large pad with three holes; the pads in it are marked Mazfren 33019. The page gives no size or years. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Casa Savestra",
+   "url": "https://savestra.ar/producto/pastillas-de-freno-ford-taunus-raybestos/",
+   "photos": [
+    "RAYBESTOS22020-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "HF9058",
+   "maker": "Hipper Freios",
+   "name": "Disco Sólido, Delantero",
+   "name_en": "Front brake disc, solid",
+   "for": [
+    "brake-discs"
+   ],
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "1"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page names this exact version but gives no size. The sizes here come from Brembo's page for the European Taunus 2.3 and from the workshop manual, which agree.",
+   "sizes": {
+    "diameter": "248 mm (Brembo, European Taunus 2.3); 247.7 mm (workshop manual)",
+    "thickness": "12.7 mm new (Brembo)",
+    "minimum thickness": "11.4 mm (Brembo and workshop manual)",
+    "height": "27 mm (Brembo)",
+    "centre hole": "68 mm (Brembo)",
+    "holes": "4 (Brembo)"
+   },
+   "ford": [],
+   "listed_for": "FORD TAUNUS 2.3 8v SP5, 77/86 (also 2.0 8v and 2.3 8v)",
+   "shop": "Corven Autopartes (maker's catalogue: choose Ford, Taunus)",
+   "url": "https://corvenautopartes.com.ar/catalogo/catalogo.php",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DB8312",
+   "maker": "Cilbrake",
+   "name": "DISCO DE FRENO DELANTERO FORD TAUNUS (1977>>) CILBRAKE DB8312",
+   "name_en": "Front brake disc",
+   "for": [
+    "brake-discs"
+   ],
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "The years cover the car, but the page gives no size. Measure against the sizes listed under HF9058.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus from 1977",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/disco-de-freno-delantero-ford-taunus-1977-cilbrake-db8312",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "85289",
+   "maker": null,
+   "name": "Mordaza Ford Taunus 54 mm.",
+   "name_en": "Brake caliper seal kit",
+   "for": [
+    "brake-calipers"
+   ],
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "8"
+    }
+   ],
+   "fits": "likely",
+   "why": "The workshop manual gives a caliper bore of 53.97 mm, the same size. Disfren lists the same number for Taunus and VW Kombi. Measure the piston first: calipers from 1982 have their own Ford number.",
+   "sizes": {
+    "piston": "54 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, 54 mm",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "87841",
+   "maker": null,
+   "name": "PISTON CALIPER - FORD TAUNUS | VW KOMBI PICK-UP - DIAM. 54 | ALT. 28.90",
+   "name_en": "Brake caliper piston",
+   "for": [
+    "brake-calipers"
+   ],
+   "catalogue": [
+    {
+     "page": 156,
+     "fig": "7"
+    }
+   ],
+   "fits": "likely",
+   "why": "The diameter matches the caliper bore in the workshop manual, 53.97 mm. Compare the height with the old piston.",
+   "sizes": {
+    "diameter": "54 mm",
+    "height": "28.90 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, VW Kombi, pick-up",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [
+    "PISTON87841-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "F-78187",
+   "maker": null,
+   "name": "DEL 420mm TAUNUS L GXL COUPE GHIA",
+   "name_en": "Front brake hose",
+   "for": [
+    "brake-hoses"
+   ],
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "14"
+    }
+   ],
+   "fits": "ask",
+   "why": "Ford gave the front hose a new number for 1983, 82BR-2078-A. Compare the length and both ends with the old hose.",
+   "sizes": {
+    "length": "420 mm"
+   },
+   "ford": [],
+   "listed_for": "Taunus L, GXL, Coupe, Ghia, front",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "F-78188",
+   "maker": null,
+   "name": "Taunus L, GXL, Coupe, Ghia--Trasero",
+   "name_en": "Rear brake hose",
+   "for": [
+    "brake-hoses"
+   ],
+   "catalogue": [
+    {
+     "page": 152,
+     "fig": "15"
+    }
+   ],
+   "fits": "ask",
+   "why": "Ford gave the rear hose a new number for 1983, 82BR-2282-A. Compare the length and both ends with the old hose.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus L, GXL, Coupe, Ghia, rear",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "201112",
+   "maker": "Raybestos",
+   "name": "Kit 2 Campanas de Freno Traseras Ford Taunus",
+   "name_en": "Rear brake drums, pair",
+   "for": [
+    "brake-drums"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "7"
+    }
+   ],
+   "fits": "likely",
+   "why": "The diameter matches the workshop manual: 228.6 to 228.85 mm new, 229.4 mm at most. Ford used one drum, 76BR-1126-A, from 1974 on. Shown in stock.",
+   "sizes": {
+    "diameter": "228.60 mm",
+    "centre hole": "63.50 mm",
+    "holes": "4"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/kit-2-campanas-de-freno-traseras-ford-taunus/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "AR6616",
+   "maker": "Raybestos (Armetal)",
+   "name": "CAMPANA FORD Taunus 74/ Trasera 228-70.5-53-4",
+   "name_en": "Rear brake drum",
+   "for": [
+    "brake-drums"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "7"
+    }
+   ],
+   "fits": "certain",
+   "why": "Listed from 1974 on, and Ford used one drum from 1974 on. The manual asks for a friction surface at least 49 mm wide, which 53 mm covers.",
+   "sizes": {
+    "diameter": "228 mm",
+    "height": "70.5 mm",
+    "width": "53 mm",
+    "holes": "4"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, rear, 1974 on",
+   "shop": "Frenosol",
+   "url": "http://frenosol.com.ar/Catalogo/Details/2537901",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "980301",
+   "maker": "IMBASA",
+   "name": "Cilindro de rueda Taunus",
+   "name_en": "Rear wheel cylinder, plain",
+   "for": [
+    "wheel-cylinders"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "2"
+    }
+   ],
+   "fits": "ask",
+   "why": "Right bore for the years: the manual's 19 mm is for earlier cars. There is also a self-adjusting one, 982501. From 1981 Ford lists adjusting levers on the shoes, which points to this plain one, but look at the old cylinder first.",
+   "sizes": {
+    "bore": "20.63 mm"
+   },
+   "ford": [],
+   "listed_for": "Taunus Ghia, rear, central connection, from 1981",
+   "shop": "IMBASA (maker's catalogue)",
+   "url": "https://frenosimbasa.com.ar/producto/980301/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "982501",
+   "maker": "IMBASA",
+   "name": "Cilindro de rueda Taunus",
+   "name_en": "Rear wheel cylinder, self-adjusting",
+   "for": [
+    "wheel-cylinders"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "2"
+    }
+   ],
+   "fits": "ask",
+   "why": "Same bore as 980301, but with self-adjusting pistons. Take the type that is on the car, the same on both sides.",
+   "sizes": {
+    "bore": "20.63 mm"
+   },
+   "ford": [],
+   "listed_for": "Taunus, rear, central connection, self-adjusting, from 1981",
+   "shop": "IMBASA (maker's catalogue)",
+   "url": "https://frenosimbasa.com.ar/producto/982501/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "12032",
+   "maker": null,
+   "name": "Cil. Ford Taunus A.R. Trasero 20,64",
+   "name_en": "Rear wheel cylinder, self-adjusting",
+   "for": [
+    "wheel-cylinders"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "2"
+    }
+   ],
+   "fits": "ask",
+   "why": "The bore is right for 1981 on. The plain version is 12032/1, \"Pistón común 20,64\". The shop shows one photo for all its Taunus cylinders.",
+   "sizes": {
+    "bore": "20.64 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, rear",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [
+    "AH12032-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "WC8848",
+   "maker": "Cilbrake",
+   "name": "CILINDRO DE FRENO FORD TAUNUS GHIA TRAS- AÑO 81>- CILBRAKE WC8848",
+   "name_en": "Rear wheel cylinder",
+   "for": [
+    "wheel-cylinders"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "2"
+    }
+   ],
+   "fits": "ask",
+   "why": "The years cover the car, but the page gives no bore and does not say plain or self-adjusting. Ask for 20.63 mm (13/16\").",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus Ghia, rear, from 1981",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/cilindro-de-freno-ford-taunus-ghia-tras-ano-81-cilbrake-wc8848",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "K-207",
+   "maker": "Chaja",
+   "name": "Ford Taunus (Kits Resortes de Patín)",
+   "name_en": "Rear brake shoe spring kit",
+   "for": [
+    "rear-brake-shoes"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "14"
+    },
+    {
+     "page": 160,
+     "fig": "15"
+    }
+   ],
+   "fits": "ask",
+   "why": "The page gives no years, and Ford changed several of these springs in 1981. Compare the pieces with the photo.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [
+    "CHAJA-K207-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "1288",
+   "maker": "Chaja",
+   "name": "Leva Registro Automático Renault Trafic - Ford Taunus",
+   "name_en": "Rear brake self-adjuster lever",
+   "for": [
+    "brake-adjusters"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "29"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford lists such levers for the Taunus only from 1981 (80BR-2A176-A and -B). The page gives no years: compare the shape.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Renault Trafic, Ford Taunus",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [
+    "CHAJA1288-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "1289",
+   "maker": "Chaja",
+   "name": "Gatillo Conjunto Registro Automático Renault Trafic - Ford Taunus",
+   "name_en": "Rear brake self-adjuster pawl",
+   "for": [
+    "brake-adjusters"
+   ],
+   "catalogue": [
+    {
+     "page": 160,
+     "fig": "30"
+    }
+   ],
+   "fits": "likely",
+   "why": "Works together with lever 1288. The page gives no years: compare the shape.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Renault Trafic, Ford Taunus",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [
+    "CHAJA1289-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "960201",
+   "maker": "IMBASA",
+   "name": "Cilindro maestro de freno Taunus",
+   "name_en": "Brake master cylinder, dual circuit",
+   "for": [
+    "master-cylinder"
+   ],
+   "catalogue": [
+    {
+     "page": 148,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "The years cover the car. Ford used three numbers for it between 1981 and 1983, so compare the outlets, the reservoir and the pushrod. The manual's 20.6 mm bore is for earlier cars.",
+   "sizes": {
+    "bore": "22.22 mm"
+   },
+   "ford": [],
+   "listed_for": "Taunus – Ghia, 81/85",
+   "shop": "IMBASA (maker's catalogue)",
+   "url": "https://frenosimbasa.com.ar/producto/960201/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DC 60201",
+   "maker": null,
+   "name": "BBA DC Ford Taunus Ghia FD (81/85) Ts. 22,22 mm- 1690",
+   "name_en": "Brake master cylinder, dual circuit",
+   "for": [
+    "master-cylinder"
+   ],
+   "catalogue": [
+    {
+     "page": 148,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "Same bore and years as IMBASA 960201; Disfren also lists 7/8\" from 1981. Compare the outlets, the reservoir and the pushrod.",
+   "sizes": {
+    "bore": "22.22 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus Ghia, 81/85",
+   "shop": "AH Frenos",
+   "url": "https://www.ahfrenos.com.ar/?buscar=taunus",
+   "photos": [
+    "DC60201-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "R2121628",
+   "maker": "ATONOR",
+   "name": "R2121628 (servos remanufacturados)",
+   "name_en": "Brake servo, rebuilt",
+   "for": [
+    "brake-booster"
+   ],
+   "catalogue": [
+    {
+     "page": 150,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "The page gives no years or size. Ford changed the servo in 1981. Measure the can and compare the pushrod and studs with the photo. The same shop sells a 225 mm guide plate for the Taunus servo, CC2127332.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "FORD TAUNUS",
+   "shop": "ATONOR",
+   "url": "https://atonor.com.ar/producto/r2121628/",
+   "photos": [
+    "R2121628-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "188",
+   "maker": "Fremec",
+   "name": "freno entre ruedas a campana con compensador",
+   "name_en": "Handbrake cable with equaliser",
+   "for": [
+    "handbrake-cable"
+   ],
+   "catalogue": [
+    {
+     "page": 146,
+     "fig": "7"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 74BR-2A603-A, the only one in the parts catalogue from 1974 on.",
+   "sizes": {
+    "length": "3180 mm"
+   },
+   "ford": [
+    "74BR2A603A",
+    "71BB2A603ABB",
+    "1505906",
+    "1505907"
+   ],
+   "listed_for": "FORD TAUNUS",
+   "shop": "Fremec (maker's catalogue)",
+   "url": "https://www.fremec.com.ar/catalogo.html?q=188",
+   "photos": [
+    "FREMEC188-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "WO-300",
+   "maker": "Wega",
+   "name": "WO-300 (aceite, unidad sellada)",
+   "name_en": "Oil filter",
+   "for": [
+    "oil-filter"
+   ],
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "2"
+    }
+   ],
+   "fits": "certain",
+   "why": "The maker lists the Taunus from 1982. Same as Fram PH2823, Mann W 940/1 and Mahle OC261.",
+   "sizes": {
+    "height": "130 mm",
+    "outer diameter": "93 mm",
+    "thread": "3/4\"-16",
+    "gasket": "72 x 62 mm"
+   },
+   "ford": [],
+   "listed_for": "FORD Taunus until 1981 and from 1982; Ford Sierra 2.3",
+   "shop": "Wega Argentina (maker's catalogue)",
+   "url": "https://www.wega.com.ar/catalogo/filtros/detalle/wo-300",
+   "photos": [
+    "WO300-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "WR-400",
+   "maker": "Wega",
+   "name": "WR-400 (aire)",
+   "name_en": "Air filter, round",
+   "for": [
+    "air-filter"
+   ],
+   "catalogue": [
+    {
+     "page": 277,
+     "fig": "11"
+    }
+   ],
+   "fits": "certain",
+   "why": "Listed from 1982, when Ford moved to one round element for all engines. Same as Fram CA4352, Mann C3254 and Mareno MR033.",
+   "sizes": {
+    "outer diameter": "314 mm",
+    "inner diameter": "253 mm",
+    "height": "62 mm"
+   },
+   "ford": [],
+   "listed_for": "FORD Taunus from 1982; FORD Falcon from 1982",
+   "shop": "Wega Argentina (maker's catalogue)",
+   "url": "https://www.wega.com.ar/catalogo/filtros/detalle/wr-400",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "AR1220",
+   "maker": "Tecneco",
+   "name": "AR1220 - [FORD TAUNUS- FALCON GH..]",
+   "name_en": "Air filter, round",
+   "for": [
+    "air-filter"
+   ],
+   "catalogue": [
+    {
+     "page": 277,
+     "fig": "11"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page prints BAE2A29601-B, clearly Ford's BAE2AZ-9601-B, the element in the parts catalogue from 1982 on. Shown out of stock here: ask for Wega WR-400 or Fram CA4352.",
+   "sizes": {
+    "outer diameter": "315 mm",
+    "inner diameter": "257 mm",
+    "height": "61 mm"
+   },
+   "ford": [
+    "82DR-9601-B",
+    "86DR-9601-A",
+    "BAE2A29601-B"
+   ],
+   "listed_for": "FORD TAUNUS / FALCON GHIA / RANCHERO, from 1982",
+   "shop": "Todofiltros",
+   "url": "https://todofiltros.com.ar/aire/944-ar1220.html",
+   "photos": [
+    "AR1220-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "129S220",
+   "maker": "Dayco",
+   "name": "CORREA DE DISTRIBUCIÓN DAYCO TAUNUS 2.3",
+   "name_en": "Timing belt",
+   "for": [
+    "timing-belt"
+   ],
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "10"
+    }
+   ],
+   "fits": "certain",
+   "why": "Club Taunus gives the same size, and Esslinger, an American specialist in this engine, also gives 129 teeth. Do not take a belt with 122 teeth: HB e Hijos lists that one for the Sierra 1.6 and Regatta.",
+   "sizes": {
+    "teeth": "129",
+    "width": "22 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3, Sierra 2.3 (also XR4), Falcon 2.3; also Taunus 2.0",
+   "shop": "Petrone Motor",
+   "url": "https://www.petronemotor.com/productos/correa-de-distribucion-dayco-taunus-2-3/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "44573",
+   "maker": "INA",
+   "name": "Tensor Distribucion Ford Taunus Sierra 2.3",
+   "name_en": "Timing belt tensioner",
+   "for": [
+    "timing-belt"
+   ],
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "12"
+    }
+   ],
+   "fits": "certain",
+   "why": "Names the engine, and Ford kept one tensioner, D4FZ-6K254-A, from 1974 on. Pesefa sells it as INA F-44573. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus, Sierra 2.3",
+   "shop": "Casa Savestra",
+   "url": "https://savestra.ar/producto/tensor-distribucion-ford-taunus-sierra-2-3/",
+   "photos": [
+    "INA44573-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DBR565",
+   "maker": "DBR",
+   "name": "JUEGO DE ENGRANAJE DE DISTRIBUCION FORD TAUNUS/SIE DBR DBR565",
+   "name_en": "Timing sprocket set: crankshaft, camshaft, auxiliary shaft",
+   "for": [
+    "timing-belt"
+   ],
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "1"
+    },
+    {
+     "page": 245,
+     "fig": "2"
+    }
+   ],
+   "fits": "likely",
+   "why": "The label in the photo says Taunus/Sierra 2.3. Only needed when the teeth are worn.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus / Sierra",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/juego-de-engranaje-de-distribucion-ford-taunus-sie-dbr-dbr565",
+   "photos": [
+    "DBR565-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "10AV1000",
+   "maker": "Hutchinson",
+   "name": "CORREA TRAPEZOIDAL FORD TAUNUS SIERRA 2.0 2.3 -PER HUTCHINSON 10AV1000LA",
+   "name_en": "V-belt, water pump and alternator",
+   "for": [
+    "alternator-belt"
+   ],
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "5"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford's number R-JJ-391-L reads as 39.1 inches, 993 mm. The sizes here come from the code, not from the page.",
+   "sizes": {
+    "width": "10 mm (from the code)",
+    "length": "1000 mm (from the code)"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, Sierra 2.0 and 2.3",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/correa-trapezoidal-ford-taunus-sierra-2-0-2-3-per-hutchinson-10av1000la",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "13AV1115",
+   "maker": "Dayco",
+   "name": "CORREA AUTOMOTOR DAYCO DAYCO 13AV1115",
+   "name_en": "V-belt, power steering pump",
+   "for": [
+    "power-steering-belt"
+   ],
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "17"
+    }
+   ],
+   "fits": "ask",
+   "why": "Chosen by size only. Ford's number R-JC-436-L reads as 43.6 inches, 1107 mm, and Ford lists two per car. 13AV1100 is the next size down. Measure the old belts and see how much adjustment is left.",
+   "sizes": {
+    "width": "13 mm (from the code)",
+    "length": "1115 mm (from the code)"
+   },
+   "ford": [],
+   "listed_for": "No car named",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/correa-automotor-dayco-dayco-13av1115",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "13AV1400",
+   "maker": "Hutchinson",
+   "name": "CORREA TRAPEZOIDAL FORD FALCON 221- TAUNUS 2.3 – M HUTCHINSON 13AV1400LA",
+   "name_en": "V-belt, air conditioning compressor",
+   "for": [
+    "compressor-belt"
+   ],
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "29"
+    }
+   ],
+   "fits": "ask",
+   "why": "The page does not say which belt it is. By length it is the compressor belt: Ford's number R-JC-555-L, with power steering, reads as 55.5 inches (1410 mm), and R-JC-550-L, without, as 55.0 inches (1397 mm). This car has power steering, so check that 1400 mm still reaches.",
+   "sizes": {
+    "width": "13 mm (from the code)",
+    "length": "1400 mm (from the code)"
+   },
+   "ford": [],
+   "listed_for": "Ford Falcon 221, Taunus 2.3",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/correa-trapezoidal-ford-falcon-221-taunus-2-3-m-hutchinson-13av1400la",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BP6EFS",
+   "maker": "NGK",
+   "name": "BUJIA NGK BP6EFS FORD TAUNUS SIERRA NGK BP6EFS",
+   "name_en": "Spark plug (four)",
+   "for": [
+    "spark-plugs"
+   ],
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "10"
+    }
+   ],
+   "fits": "likely",
+   "why": "The SP has a colder plug than the other 2.3 engines: Motorcraft AGF-22. NGK pairs AGF-12, one step colder still, with BP7EFS, which points to BP6EFS here. BP5EFS, also sold for the Taunus, is a step hotter. Gap 0.81 to 0.91 mm.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus, Sierra",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/bujia-ngk-bp6efs-ford-taunus-sierra-ngk-bp6efs",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "01-2910 S",
+   "maker": "Meyro",
+   "name": "JUNTA TAPA DE CILINDROS MEYRO TAUNUS 2.3",
+   "name_en": "Cylinder head gasket",
+   "for": [
+    "head-gasket"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "11"
+    }
+   ],
+   "fits": "certain",
+   "why": "Names the 2.3 with 96 mm bore; the shop sells a different one for the 2.0, as Ford did. The shop also has Taranto for this engine.",
+   "sizes": {
+    "for cylinder bore": "96 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3, Sierra 2.3 (also XR4), Falcon 2.3",
+   "shop": "Petrone Motor",
+   "url": "https://www.petronemotor.com/productos/junta-tapa-de-cilindros-meyro-taunus-2-3/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "TC42115",
+   "maker": "Illinois",
+   "name": "JUNTA TAPA DE CILINDROS FORD SIERRA – COUPE TAUNUS ILLINOIS TC42115",
+   "name_en": "Cylinder head gasket",
+   "for": [
+    "head-gasket"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "11"
+    }
+   ],
+   "fits": "likely",
+   "why": "The Taunus coupé and the Sierra both have the 2.3, but the page does not name the engine. Ford has different gaskets for 2.0 and 2.3: insist on the 2.3, with 96 mm bore.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Sierra, Taunus Coupe",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/junta-tapa-de-cilindros-ford-sierra-coupe-taunus-illinois-tc42115",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "09fo0199",
+   "maker": "Seeger Reno",
+   "name": "BULONES DE TAPA DE CILINDROS SEEGER RENO TAUNUS 2.3",
+   "name_en": "Cylinder head bolts, set of 10",
+   "for": [
+    "head-gasket"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "12"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford also lists ten bolts. The shop says to renew them whenever the head comes off. Compare one with an old bolt. The photo on the page is of a Renault set.",
+   "sizes": {
+    "thread": "M12 x 1.75",
+    "length": "100 mm",
+    "grade": "10.9"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3, Sierra 2.3, Falcon 2.3; also Taunus 2.0",
+   "shop": "Petrone Motor",
+   "url": "https://www.petronemotor.com/productos/bulones-de-tapa-de-cilindros-seeger-reno-taunus-2-3/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "300310",
+   "maker": "Taranto",
+   "name": "JUNTA DE TAPA DE VÁLVULAS PARA FORD TAUNUS 2.0 Y 2.3 / FALCON 2.3 / SIERRA 2.3 / RANGER 2.5 NAFTA",
+   "name_en": "Valve cover gasket",
+   "for": [
+    "valve-cover"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "22"
+    }
+   ],
+   "fits": "certain",
+   "why": "Names the engine and the years. Ford uses one gasket for all covers, also the SP's. Shown in stock. Sabo's number is 11426.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus 2.0-2.3, Falcon 2.3, Sierra 2.3, 1983 to 1995",
+   "shop": "Casa Valdes Repuestos",
+   "url": "https://cvrepuestos.com/shop/?s=300310&post_type=product",
+   "photos": [
+    "TARANTO300310-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "300417",
+   "maker": "Taranto",
+   "name": "JUNTA DE MÚLTIPLE DE ADMISIÓN PARA FORD TAUNUS 2.3 / FALCON 2.3 / SIERRA 2.3",
+   "name_en": "Intake manifold gasket",
+   "for": [
+    "inlet-manifold"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "27"
+    }
+   ],
+   "fits": "certain",
+   "why": "Names the engine and the years. The SP has its own manifold but the same gasket number, 74BR-9439-A. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus 2.0-2.3, Falcon 2.3, Sierra 2.3, 1983 to 1995",
+   "shop": "Casa Valdes Repuestos",
+   "url": "https://cvrepuestos.com/shop/producto/mul-admision-sierra-2-3/",
+   "photos": [
+    "TARANTO300417-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "11416",
+   "maker": "Sabo",
+   "name": "Junta 11416 - Sabo",
+   "name_en": "Sump gasket",
+   "for": [
+    "oil-sump"
+   ],
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "4"
+    },
+    {
+     "page": 255,
+     "fig": "5"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the engine. The SP has its own sump, 78BR-6675-A, but Ford lists the same gaskets for it. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford OHC 2.3L four-cylinder, Taunus / F100, 1975 on",
+   "shop": "Autopiezas Warnes",
+   "url": "https://autopiezaswarnes.com.ar/product/junta-11416-sabo/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "6680-5-DBH",
+   "maker": "DBH",
+   "name": "Reten Distribucion Ford Taunus Sierra 2.0 2.3",
+   "name_en": "Front oil seal: crankshaft, auxiliary shaft and camshaft",
+   "for": [
+    "front-oil-seals"
+   ],
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "16"
+    },
+    {
+     "page": 247,
+     "fig": "5"
+    },
+    {
+     "page": 251,
+     "fig": "5"
+    },
+    {
+     "page": 251,
+     "fig": "6"
+    }
+   ],
+   "fits": "certain",
+   "why": "Ford uses one seal, D4FZ-6700-A, in all three places, so the engine needs three.",
+   "sizes": {
+    "inner diameter": "43.4 mm",
+    "outer diameter": "56.1 mm",
+    "height": "9.0 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus: timing, front crankshaft. Ford Sierra: camshaft",
+   "shop": "Distribuidora Veck",
+   "url": "https://www.distribuidoraveck.com.ar/reten-distribucion-ford-taunus-sierra-2-0-2-3--det--6680-5-DBH",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "5213",
+   "maker": "Ten-Up",
+   "name": "RETÉN DE ÁRBOL DE LEVAS (43,4 X 56 X 1,6) TAUNUS 2.3",
+   "name_en": "Front oil seal: camshaft, auxiliary shaft and crankshaft",
+   "for": [
+    "front-oil-seals"
+   ],
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "16"
+    },
+    {
+     "page": 247,
+     "fig": "5"
+    },
+    {
+     "page": 251,
+     "fig": "5"
+    },
+    {
+     "page": 251,
+     "fig": "6"
+    }
+   ],
+   "fits": "certain",
+   "why": "Same seal as DBH 6680. The 1.6 mm is the thickness of the flange. Sabo 1943 gives 43.4 x 56 x 9.0/1.6 mm.",
+   "sizes": {
+    "inner diameter": "43.4 mm",
+    "outer diameter": "56 mm",
+    "flange": "1.6 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3, Sierra 2.3, Falcon 2.3; also Taunus 2.0",
+   "shop": "Petrone Motor",
+   "url": "https://www.petronemotor.com/productos/reten-de-arbol-de-levas-434-x-56-x-16-taunus-2-3/",
+   "photos": [
+    "TENUP5213-1.jpg",
+    "TENUP5213-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "8010-4-DBH",
+   "maker": "DBH",
+   "name": "Reten Bancada Sierra / Taunus 1983 En Adel.",
+   "name_en": "Rear crankshaft oil seal, one piece",
+   "for": [
+    "rear-oil-seal"
+   ],
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "17"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford changed from a two-piece to a one-piece rear seal in October 1982, before the first SP5 (April 1983). If the engine was ever swapped for an older one it takes the other type.",
+   "sizes": {
+    "inner diameter": "92.0 mm",
+    "outer diameter": "108.0 mm",
+    "height": "9.8 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus and Sierra, rear crankshaft, 1983 on",
+   "shop": "Distribuidora Veck",
+   "url": "https://www.distribuidoraveck.com.ar/reten-bancada-sierra-taunus-1983-en-adel---det--8010-4-DBH",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "5267",
+   "maker": "Ten-Up",
+   "name": "RETÉN DE BANCADA (92,1 X 107,7 X 10) TAUNUS 2.3",
+   "name_en": "Rear crankshaft oil seal, one piece",
+   "for": [
+    "rear-oil-seal"
+   ],
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "17"
+    }
+   ],
+   "fits": "likely",
+   "why": "Same size as DBH 8010, the seal for 1983 on. The shop also sells 5236, 91.5 x 106.5 x 5.5 mm, labelled \"Taunus reforma\": that one is for converting older engines.",
+   "sizes": {
+    "inner diameter": "92.1 mm",
+    "outer diameter": "107.7 mm",
+    "height": "10 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3, Sierra 2.3, Falcon 2.3; also Taunus 2.0",
+   "shop": "Petrone Motor",
+   "url": "https://www.petronemotor.com/productos/reten-de-bancada-921-x-1077-x-10-taunus-2-3/",
+   "photos": [
+    "TENUP5267-1.jpg",
+    "TENUP5267-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "4641",
+   "maker": "Ten-Up",
+   "name": "RETÉN DE VÁLVULA TAUNUS 2.3",
+   "name_en": "Valve stem seals (eight)",
+   "for": [
+    "valve-stem-seals"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "fits": "likely",
+   "why": "For valves with standard stems. Ford has other seals for oversize stems, which a rebuilt head may have.",
+   "sizes": {
+    "stem": "8.76 mm",
+    "housing": "15.8 / 34 mm",
+    "height": "17.1 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3, Sierra 2.3, Falcon 2.3; also Taunus 2.0",
+   "shop": "Petrone Motor",
+   "url": "https://www.petronemotor.com/productos/reten-de-valvula-taunus-2-3/",
+   "photos": [
+    "TENUP4641-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "FFF12111316M",
+   "maker": "MLH",
+   "name": "Termostato Ford Taunus 89°",
+   "name_en": "Thermostat",
+   "for": [
+    "thermostat"
+   ],
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "12"
+    }
+   ],
+   "fits": "likely",
+   "why": "The page gives no years, and Ford changed the thermostat in 1982. Poynal lists MLH 7011.89, also 89 °C, for the Taunus L, GXL, GT and Ghia 2.3 of 1981. Shown in stock.",
+   "sizes": {
+    "opens at": "89 °C"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Casa Savestra",
+   "url": "https://savestra.ar/producto/termostato-ford-taunus-89/",
+   "photos": [
+    "FFF12111316M-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "FFF 121133 2",
+   "maker": null,
+   "name": "Cuerpo Termostato Ford Taunus C/AA",
+   "name_en": "Thermostat housing with hose outlets, for cars with air conditioning",
+   "for": [
+    "thermostat"
+   ],
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "9"
+    }
+   ],
+   "fits": "ask",
+   "why": "Ford changed this housing in 1981 and again in 1982 (81BR-8594-B). Compare the outlets with the photo. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus with air conditioning",
+   "shop": "Casa Savestra",
+   "url": "https://savestra.ar/producto/cuerpo-termostato-ford-taunus-c-aa/",
+   "photos": [
+    "FFF1211332-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BA019",
+   "maker": "VMG",
+   "name": "BOMBA DE AGUA (COMÚN) VMG TAUNUS 2.3",
+   "name_en": "Water pump",
+   "for": [
+    "water-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Right engine and years. VMG also makes BA059, whose hub has a thread for a viscous fan. Look at the fan: bolted straight on takes BA019, on a viscous coupling takes BA059.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus L, GXL and Ghia 2.0 and 2.3, 1974 to 1985",
+   "shop": "Petrone Motor",
+   "url": "https://www.petronemotor.com/productos/bomba-de-agua-comun-vmg-taunus-2-3/",
+   "photos": [
+    "BA019-1.jpg",
+    "BA019-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BA059",
+   "maker": "VMG",
+   "name": "BOMBA DE AGUA FORD TAUNUS 2.3 (MAZA CON ROSCA PARA VMG BA059",
+   "name_en": "Water pump, threaded hub for viscous fan",
+   "for": [
+    "water-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Only for a car with a viscous fan coupling. Petrone Motor lists it for the Taunus GLX and Ghia 2.3 and the Falcon 2.3, 1982 to 1985.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3, threaded hub",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/bomba-de-agua-ford-taunus-2-3-maza-con-rosca-para-vmg-ba059",
+   "photos": [
+    "BA059-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "300314",
+   "maker": "Taranto",
+   "name": "JUNTA DE BOMBA DE AGUA PARA PARA FORD TAUNUS 2.0 Y 2.3 / FALCON 2.3 / SIERRA 2.3",
+   "name_en": "Water pump gasket",
+   "for": [
+    "water-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "2"
+    }
+   ],
+   "fits": "certain",
+   "why": "Names the engine and the years. Ford kept one gasket from 1974 on. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus 2.0-2.3, Falcon 2.3, Sierra 2.3, 1983 to 1995",
+   "shop": "Casa Valdes Repuestos",
+   "url": "https://cvrepuestos.com/shop/producto/junta-de-bomba-de-agua-2/",
+   "photos": [
+    "TARANTO300314-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BOT 417/1",
+   "maker": "Pesefa",
+   "name": "BOTADOR HIDRAULICO IMPORTADO",
+   "name_en": "Hydraulic lash adjuster (eight)",
+   "for": [
+    "lash-adjusters"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "fits": "likely",
+   "why": "The page gives no size. The workshop manual wants 21.392 to 21.405 mm across. A 0.508 mm oversize exists, so measure one old adjuster.",
+   "sizes": {
+    "diameter": "21.392 to 21.405 mm (workshop manual)"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus 2.0 / 2.3",
+   "shop": "Pesefa",
+   "url": "https://pesefa.com.ar/catalogo/taunus-2-0-2-4/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "70105",
+   "maker": "Gacri",
+   "name": "SOPORTE DE MOTOR DELANTERO D.70 MM",
+   "name_en": "Engine mount, front (two)",
+   "for": [
+    "engine-mounts"
+   ],
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "9"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 74BR-6038-A, the only front mount in the parts catalogue from 1974 on.",
+   "sizes": {
+    "diameter": "70 mm"
+   },
+   "ford": [
+    "74BR6038A"
+   ],
+   "listed_for": "Taunus, engines 2.0 and 2.3",
+   "shop": "Gacri (maker's catalogue)",
+   "url": "https://gacri.com.ar/producto/70105",
+   "photos": [
+    "GAC70105-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "VA-1878",
+   "maker": "Pesefa",
+   "name": "SIERRA 2.3 – TAUNUS 82 CON CODO Y JUNTA",
+   "name_en": "Oil filler cap with elbow and gasket",
+   "for": [
+    "oil-filler-cap"
+   ],
+   "catalogue": [
+    {
+     "page": 279,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford changed the filler cap in 1982, and this one names the Taunus 82. An old cap that no longer seals lets oil mist out.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Sierra 2.3, Taunus 82",
+   "shop": "Pesefa",
+   "url": "https://pesefa.com.ar/catalogo/sierra-2-3-taunus-82-con-tapa-y-junta/",
+   "photos": [
+    "VA-1878-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "M-552",
+   "maker": "Traxion",
+   "name": "FORD TAUNUS 2.0 LTS. Y 2.3 LTS. / SIERRA 2.3 LTS. (CORONAS DE ARRANQUE)",
+   "name_en": "Starter ring gear",
+   "for": [
+    "flywheel"
+   ],
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "22"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the engine. The parts catalogue gives another number, D4FZ-6384-A, so count the 132 teeth.",
+   "sizes": {
+    "teeth": "132",
+    "outer diameter": "286 mm",
+    "inner diameter": "257.50 mm",
+    "thickness": "9.50 mm"
+   },
+   "ford": [
+    "75BR-6384A/02"
+   ],
+   "listed_for": "Ford Taunus 2.0 and 2.3, Sierra 2.3",
+   "shop": "Traxion (maker's catalogue)",
+   "url": "http://traxionargentina.com/producto/51",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RT 10020",
+   "maker": "RoyalTek",
+   "name": "Distribuidor Electronico Ford Sierra 2.3 Taunus Enc. Indiel - RoyalTek",
+   "name_en": "Electronic distributor, Indiel type",
+   "for": [
+    "ignition-module",
+    "distributor"
+   ],
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Ford built the car with contact points, so its electronic ignition is a later change. Compare the cap, the plug and the shaft end with the one you have: RoyalTek gives an 8 mm hexagonal hole. Ask if the module is included. Shown in stock.",
+   "sizes": {
+    "shaft hole": "8 mm hexagon (RoyalTek's page)"
+   },
+   "ford": [],
+   "listed_for": "Ford Sierra 2.3, Taunus",
+   "shop": "McCars",
+   "url": "https://www.mccars.com.ar/tienda/producto/distribuidor-electronico-ford-sierra-23-taunus-enc-indiel-MLA745552146/",
+   "photos": [
+    "RT10020-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "HED1907",
+   "maker": "Hellux",
+   "name": "HED1907 (módulos de encendido)",
+   "name_en": "Ignition module",
+   "for": [
+    "ignition-module"
+   ],
+   "catalogue": [],
+   "fits": "ask",
+   "why": "Distributors of this kind came with different modules, so go by the number on the old one. This one replaces 16010888, Bosch 1227022003 and Bosch 1237010014.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Falcon / Taunus / Sierra",
+   "shop": "Hellux (maker's catalogue, PDF page 43)",
+   "url": "https://hellux.com.ar/wp-content/uploads/2024/02/hellux-catalogo.pdf",
+   "photos": [
+    "HED1907-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "GR40",
+   "maker": "Genoud",
+   "name": "ROTOR DE DISTRIBUIDOR FORD TAUNUS – SIERRA – FALCON – F100 6 CILINDROS DISTRIBUIDOR INDIEL GENOUD GR40",
+   "name_en": "Distributor rotor, Indiel",
+   "for": [
+    "distributor"
+   ],
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "18"
+    }
+   ],
+   "fits": "likely",
+   "why": "Goes with the cap GEN4040 at Campomar. Only for an Indiel distributor: read the name on the body.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus, Sierra, Falcon, F100, Indiel distributor",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/rotor-de-distribuidor-ford-taunus-sierra-falcon-f100-6-cilindros-distribuidor-indiel-genoud-gr40",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BAC 235",
+   "maker": "DZE",
+   "name": "Bobinas en Aceite, Ford Sierra Enc. Electronico",
+   "name_en": "Ignition coil for electronic ignition",
+   "for": [
+    "ignition-coil"
+   ],
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Right for an electronic distributor on this engine, not for points. It works without a ballast resistor, so a resistor wire left from the points must be bypassed. Follow what the module maker asks.",
+   "sizes": {
+    "voltage": "12 V",
+    "ballast resistor": "none"
+   },
+   "ford": [
+    "79BB12024 AA"
+   ],
+   "listed_for": "Ford Sierra",
+   "shop": "DZE (maker's catalogue)",
+   "url": "https://dze.com.ar/buscador?prod=235",
+   "photos": [
+    "BAC235-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "4089",
+   "maker": "Rofil",
+   "name": "AVANCE AL VACIO TAUNUS MOTOR 2300 BR12370B ROFIL 4089",
+   "name_en": "Distributor vacuum advance",
+   "for": [
+    "vacuum-advance"
+   ],
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "16"
+    }
+   ],
+   "fits": "ask",
+   "why": "The number is that of 1976 to 1981. From 1982 Ford lists 81BR-12370-A for the 2.3. Compare the arm and the hose end, and only for the original points distributor.",
+   "sizes": {},
+   "ford": [
+    "BR12370B"
+   ],
+   "listed_for": "Taunus 2300 engine",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/avance-al-vacio-taunus-motor-2300-br12370b-rofil-4089",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "N1552",
+   "maker": "NQD",
+   "name": "REGULADOR DE VOLTAJE INDUSTRIA ARGENTINA REGULADOR DE VOLTAJE 12V 4 TERMINALES FORD FALCON, TAUNUS / PEUGEOT 504 DIESEL NQD N1552",
+   "name_en": "Voltage regulator, four terminals",
+   "for": [
+    "voltage-regulator"
+   ],
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "14"
+    }
+   ],
+   "fits": "likely",
+   "why": "For the Motorcraft alternator with a separate regulator, terminals I, A, S and F. A different alternator, for example one with the regulator built in, does not use it.",
+   "sizes": {
+    "voltage": "12 V",
+    "terminals": "4"
+   },
+   "ford": [],
+   "listed_for": "Ford Falcon, Taunus, Peugeot 504 diesel",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/regulador-de-voltaje-industria-argentina-regulador-de-voltaje-12v-4-terminales-ford-falcon-taunus-peugeot-504-diesel-nqd-n1552",
+   "photos": [
+    "N1552-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "SAR 774",
+   "maker": "DZE",
+   "name": "Solenoides de arranque, Ford Taunus 2.3",
+   "name_en": "Starter solenoid",
+   "for": [
+    "starter-motor"
+   ],
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "14"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the engine and the years. Replaces Indiel 35640381 and ZM 822, so it needs the original Indiel-type starter. Cadis shows it in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus 2.3 and Sierra 2.3, from 1977",
+   "shop": "DZE (maker's catalogue)",
+   "url": "https://dze.com.ar/buscador?prod=774",
+   "photos": [
+    "SAR774-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "TEM 9046",
+   "maker": "DZE",
+   "name": "Temporizadores, Ford Taunus",
+   "name_en": "Intermittent wiper relay",
+   "for": [
+    "wiper-relay"
+   ],
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "22"
+    },
+    {
+     "page": 197,
+     "fig": "70"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives 77FG 17C499 AA; the parts catalogue has 77FG-17C499-A for this relay from 1981 on.",
+   "sizes": {},
+   "ford": [
+    "77FG 17C499 AA"
+   ],
+   "listed_for": "Ford Taunus",
+   "shop": "DZE (maker's catalogue)",
+   "url": "https://dze.com.ar/buscador?prod=9046",
+   "photos": [
+    "TEM9046-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "5RT0609",
+   "maker": "Corven",
+   "name": "Rótula, Inferior",
+   "name_en": "Lower ball joint",
+   "for": [
+    "front-ball-joints"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "8"
+    }
+   ],
+   "fits": "certain",
+   "why": "The years cover the car, and Ford kept one lower arm from 1974 on.",
+   "sizes": {
+    "taper diameter": "16.3 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, 74/84",
+   "shop": "Corven Autopartes (maker's catalogue: choose Ford, Taunus)",
+   "url": "https://corvenautopartes.com.ar/catalogo/catalogo.php",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "TRC11704",
+   "maker": "TRC",
+   "name": "ROTULA INFERIOR FORD TAUNUS RE4428 TRC TRC11704",
+   "name_en": "Lower ball joint",
+   "for": [
+    "front-ball-joints"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "8"
+    }
+   ],
+   "fits": "certain",
+   "why": "Same part as Cilbrake RE4428, which HB e Hijos lists for 1974 to 1984, both sides.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/rotula-inferior-ford-taunus-re4428-trc-trc11704",
+   "photos": [
+    "TRC11704-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RE4429",
+   "maker": "Cilbrake",
+   "name": "ROTULA AMBOS LADOS SUPERIOR FORD TAUNUS (74>84) L- CILBRAKE RE4429",
+   "name_en": "Upper ball joint, both sides",
+   "for": [
+    "front-ball-joints"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "1"
+    }
+   ],
+   "fits": "certain",
+   "why": "The years cover the car, and Ford kept one upper arm from 1974 on. TRC's version is TRC11703.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus, 74 to 84",
+   "shop": "HB e Hijos",
+   "url": "https://hbehijos.com.ar/producto/rotula-ambos-lados-superior-ford-taunus-7484-l-cilbrake-re4429",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "5RT1821",
+   "maker": "Corven",
+   "name": "Extremo, Exterior",
+   "name_en": "Outer tie rod end",
+   "for": [
+    "tie-rods"
+   ],
+   "catalogue": [
+    {
+     "page": 180,
+     "fig": "9"
+    }
+   ],
+   "fits": "certain",
+   "why": "Ford used one tie rod end, 71BB-3289-AB, on manual and power steering from 1974 on.",
+   "sizes": {
+    "length": "73.5 mm",
+    "thread": "M14 x 2"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, 74/84",
+   "shop": "Corven Autopartes (maker's catalogue: choose Ford, Taunus)",
+   "url": "https://corvenautopartes.com.ar/catalogo/catalogo.php",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "FB32",
+   "maker": "Fabila",
+   "name": "EXTREMO DE DIRECCION FABILA FORD TAUNUS",
+   "name_en": "Outer tie rod end",
+   "for": [
+    "tie-rods"
+   ],
+   "catalogue": [
+    {
+     "page": 180,
+     "fig": "9"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page names Corven 5RT1821 as its equal. The makers measure the length differently (95 against 73.5 mm); the thread is the same. Shown in stock.",
+   "sizes": {
+    "total length": "95 mm",
+    "thread": "M14 x 2"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus; same as Corven 5RT1821",
+   "shop": "Repuestos Roma",
+   "url": "https://www.repuestosroma.com.ar/tienda/articulo.php?cod_articulo=10FB0000032",
+   "photos": [
+    "FB32-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "680142/43/44",
+   "maker": "Viemar",
+   "name": "Precap Axial Cremallera Direccion Ford Taunus",
+   "name_en": "Inner tie rod, three versions",
+   "for": [
+    "tie-rods"
+   ],
+   "catalogue": [
+    {
+     "page": 182,
+     "fig": "18"
+    }
+   ],
+   "fits": "ask",
+   "why": "The versions differ in the thread at the rack: 680142 M14 x 1.5, 680143 M21 x 1.25 (Burman rack), 680144 M19 x 1.25. The Taunus had racks from several makers, and this car has power steering. Measure that thread first. Shown in stock.",
+   "sizes": {
+    "length": "260.5 mm (680142, 680143), 259 mm (680144)",
+    "outer thread": "M14 x 2"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/precap-axial-cremallera-direccion-ford-taunus/",
+   "photos": [
+    "VIEMAR680142-1.jpg",
+    "VIEMAR680143-1.jpg",
+    "VIEMAR680144-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "KITFD9045",
+   "maker": "DP Hidráulica",
+   "name": "Kit X2 Fuelle Cremallera Direccion Hidraulica Ford Taunus / Sierra / Escort",
+   "name_en": "Power steering rack gaiters, pair",
+   "for": [
+    "rack-gaiters"
+   ],
+   "catalogue": [
+    {
+     "page": 182,
+     "fig": "25"
+    }
+   ],
+   "fits": "ask",
+   "why": "Made for the power rack. Ford lists one gaiter for the 1982 rack and another for 1983 (82BR-3K661-B), the same on both sides. Measure both ends of the old one. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Escort, Sierra, Taunus, power steering",
+   "shop": "DP Hidráulica",
+   "url": "https://dphidraulica.com.ar/productos/kit-x2-fuelle-cremallera-direccion-hidraulica-ford-taunus-sierra-escort-0cpb7/",
+   "photos": [
+    "KITFD9045-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "R2168",
+   "maker": null,
+   "name": "FUELLE DIR. HIDR. FORD TAUNUS-SIERRA-ESCORT D-I",
+   "name_en": "Power steering rack gaiter, left or right",
+   "for": [
+    "rack-gaiters"
+   ],
+   "catalogue": [
+    {
+     "page": 182,
+     "fig": "25"
+    }
+   ],
+   "fits": "ask",
+   "why": "As with KITFD9045: measure both ends first, because the 1983 rack has its own gaiter. The manual rack takes others. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus, Sierra, Escort, power steering",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/fuelle-dir-hidr-ford-taunus-sierra-escort-d-i/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "9BH0120",
+   "maker": "Corven",
+   "name": "Bomba de dirección, CON POLEA",
+   "name_en": "Power steering pump with pulley",
+   "for": [
+    "power-steering-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 189,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford lists one pump for the Taunus, from 1982 on (BAE1DZ-3A674-B). Compare the pulley and the hose ends.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford TAUNUS",
+   "shop": "Corven Autopartes (maker's catalogue: choose Ford, Taunus)",
+   "url": "https://corvenautopartes.com.ar/catalogo/catalogo.php",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RSF272",
+   "maker": "RSF",
+   "name": "BUJE DE PARRILLA DELANTERO SUPERIOR RSF Ford Taunus 74/...",
+   "name_en": "Front upper arm bush (four)",
+   "for": [
+    "front-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "2"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 74BR-3068-B, the only one in the parts catalogue. Casa Valdes gives the size for the equal Capemi 650.",
+   "sizes": {
+    "inner diameter": "14 mm (Capemi 650)",
+    "outer diameter": "37 mm (Capemi 650)",
+    "length": "41 mm (Capemi 650)"
+   },
+   "ford": [
+    "74BR-3068 B"
+   ],
+   "listed_for": "Ford Taunus, 1974 on",
+   "shop": "Repuestos Roma",
+   "url": "https://www.repuestosroma.com.ar/tienda/articulo.php?cod_articulo=17FBRSF0000272",
+   "photos": [
+    "RSF272-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RSF274",
+   "maker": "RSF",
+   "name": "BUJE DE PARRILLA DELANTERO INFERIOR RSF Ford Taunus 74/...",
+   "name_en": "Front lower arm bush (two)",
+   "for": [
+    "front-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "9"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 74BR-3069-B, the only one in the parts catalogue. Same as Capemi 808. Shown in stock.",
+   "sizes": {},
+   "ford": [
+    "74BR-3069 B"
+   ],
+   "listed_for": "Ford Taunus, 1974 on",
+   "shop": "Repuestos Roma",
+   "url": "https://www.repuestosroma.com.ar/tienda/articulo.php?cod_articulo=17FBRSF0000274",
+   "photos": [
+    "RSF274-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RSF270",
+   "maker": "RSF",
+   "name": "BUJE DE TENSOR DELANTERO RSF Ford Taunus 74/... (corto, suspension trasera)",
+   "name_en": "Rear upper arm bush, front end (two)",
+   "for": [
+    "rear-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "6"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 74BR-5A638-B, the only one in the parts catalogue. Same as Capemi 809.",
+   "sizes": {},
+   "ford": [
+    "74BR-5A638 B"
+   ],
+   "listed_for": "Ford Taunus, 1974 on",
+   "shop": "Repuestos Roma",
+   "url": "https://www.repuestosroma.com.ar/tienda/articulo.php?cod_articulo=18FBRSF0000270",
+   "photos": [
+    "RSF270-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RSF271",
+   "maker": "RSF",
+   "name": "BUJE DE TENSOR DELANTERO RSF Ford Taunus 74/... (corto, suspension trasera)",
+   "name_en": "Rear upper arm bush, axle end (two)",
+   "for": [
+    "rear-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "4"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 74BR-5K789-B, the only one in the parts catalogue. Same as Capemi 810. Shown in stock.",
+   "sizes": {},
+   "ford": [
+    "74BR-5K789 B"
+   ],
+   "listed_for": "Ford Taunus, 1974 on",
+   "shop": "Repuestos Roma",
+   "url": "https://www.repuestosroma.com.ar/tienda/articulo.php?cod_articulo=18FBRSF0000271",
+   "photos": [
+    "RSF271-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RSF273",
+   "maker": "RSF",
+   "name": "BUJE DE TENSOR DELANTERO RSF Ford Taunus 74/... (largo, suspension trasera)",
+   "name_en": "Rear lower arm bush, axle end (two)",
+   "for": [
+    "rear-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "3"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives 74BR-5K790; the parts catalogue has 74BR-5K790-C, the only one. Same as Capemi 648. Shown in stock.",
+   "sizes": {},
+   "ford": [
+    "74BR-5K 790"
+   ],
+   "listed_for": "Ford Taunus, 1974 on",
+   "shop": "Repuestos Roma",
+   "url": "https://www.repuestosroma.com.ar/tienda/articulo.php?cod_articulo=18FBRSF0000273",
+   "photos": [
+    "RSF273-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RSF275",
+   "maker": "RSF",
+   "name": "BUJE DE TENSOR DELANTERO RSF Ford Taunus 74/... (largo, suspension trasera)",
+   "name_en": "Rear lower arm bush, front end (two)",
+   "for": [
+    "rear-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 135,
+     "fig": "5"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives 74BR-5K792; the parts catalogue has 74BR-5K792-B, the only one. Same as Capemi 649.",
+   "sizes": {},
+   "ford": [
+    "74BR-5K792"
+   ],
+   "listed_for": "Ford Taunus, 1974 on",
+   "shop": "Repuestos Roma",
+   "url": "https://www.repuestosroma.com.ar/tienda/articulo.php?cod_articulo=18FBRSF0000275",
+   "photos": [
+    "RSF275-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "26041",
+   "maker": "Teodoro Barth",
+   "name": "Kit Bujes Tren Delantero Ford Taunus",
+   "name_en": "Front suspension bush kit",
+   "for": [
+    "front-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "2"
+    },
+    {
+     "page": 120,
+     "fig": "9"
+    }
+   ],
+   "fits": "ask",
+   "why": "Holds 4 upper and 2 lower arm bushes, 2 anti-roll bar bushes, 8 link bushes and 4 body mounts. The SP has an 18 mm anti-roll bar with its own bushes; other Taunus have 16 mm. Ask which bar the kit is for. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/kit-bujes-tren-delantero-ford-taunus/",
+   "photos": [
+    "TB26041-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "FO026",
+   "maker": "Aston",
+   "name": "Parrilla Suspension Inferior Delantera C/buje Ford Taunus",
+   "name_en": "Front lower arm with bush",
+   "for": [
+    "front-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "8"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford kept one lower arm from 1974 on. The page gives no years. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/parrilla-suspension-inferior-delantera-c-buje-ford-taunus/",
+   "photos": [
+    "FO026-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "FO034",
+   "maker": "Aston",
+   "name": "Parrilla Suspension Superior Delantera C/bujes Ford Taunus",
+   "name_en": "Front upper arm with bushes",
+   "for": [
+    "front-arms"
+   ],
+   "catalogue": [
+    {
+     "page": 120,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford kept one upper arm from 1974 on. The page gives no years. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/parrilla-suspension-superior-delantera-c-bujes-ford-taunus/",
+   "photos": [
+    "FO034-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "3074",
+   "maker": "Pana General",
+   "name": "Bieleta Taunus estabilizadora delantera completa 74/84",
+   "name_en": "Front anti-roll bar link with bushes",
+   "for": [
+    "front-stabiliser"
+   ],
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "13"
+    }
+   ],
+   "fits": "certain",
+   "why": "The years cover the car, and Ford used one link for every bar, also the SP's. Ford's bolt is M8 x 186 mm; this one has a 3/8 inch thread, so keep its own nuts. Difrani's version is D2194. Shown in stock.",
+   "sizes": {
+    "length": "184 mm",
+    "thread": "3/8\""
+   },
+   "ford": [],
+   "listed_for": "Taunus, 74/84",
+   "shop": "REPS",
+   "url": "https://reps.com.ar/productos/bieleta-taunus-estabilizadora-delantera-comp/",
+   "photos": [
+    "PG3074-1.jpg",
+    "PG3074-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "99-316 062",
+   "maker": "Sachs",
+   "name": "Amortiguadores TAUNUS BERLINA y COUPE delanteros SACHS (set x 2)",
+   "name_en": "Front shock absorbers, pair",
+   "for": [
+    "front-shock-absorbers"
+   ],
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "5"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the coupé. Ford gave the GT \"SP\" its own shock set, R-AW-1, so a standard one fits but may feel softer. Equals Corven 42039, Fric Rot 59101, Cofap L12527 and Monroe 38857MI. Shown in stock.",
+   "sizes": {
+    "open": "350 mm",
+    "closed": "230 mm",
+    "travel": "120 mm",
+    "upper mount": "bush 10 x 58 mm",
+    "lower mount": "cross bar 8 x 77 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus saloon and coupé",
+   "shop": "REPS",
+   "url": "https://reps.com.ar/productos/juego-x2-amortiguadores-taunus-berlina-y-coupe-del/",
+   "photos": [
+    "SACHS316062-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "L12527",
+   "maker": "Cofap",
+   "name": "Kit 2 Amortiguadores Delanteros Ford Taunus Cofap",
+   "name_en": "Front shock absorbers, pair",
+   "for": [
+    "front-shock-absorbers"
+   ],
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "5"
+    }
+   ],
+   "fits": "likely",
+   "why": "Same part as Sachs 99-316 062, by the cross-reference at REPS. Standard Taunus part, not the SP set. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/kit-2-amortiguadores-delanteros-ford-taunus-cofap/",
+   "photos": [
+    "L12527-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "42040",
+   "maker": "Corven",
+   "name": "Kit X2 Amortiguadores Traseros Corven Ford Taunus",
+   "name_en": "Rear shock absorbers, pair",
+   "for": [
+    "rear-shock-absorbers"
+   ],
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "4"
+    }
+   ],
+   "fits": "likely",
+   "why": "Listed for all years, and in Corven's own catalogue. Ford gave the GT \"SP\" its own set, R-AW-2, so a standard one fits but may feel softer. Shown in stock.",
+   "sizes": {
+    "open": "492 mm",
+    "closed": "303 mm",
+    "upper mount": "10 x 32 mm",
+    "lower mount": "16 x 37 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, all years",
+   "shop": "DP Hidráulica",
+   "url": "https://dphidraulica.com.ar/productos/kit-x2-amortiguadores-traseros-corven-ford-taunus-gm3tf/",
+   "photos": [
+    "CORVEN42040-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "1-072015",
+   "maker": "AG",
+   "name": "Setx2 Espirales delanteros Taunus 83/85",
+   "name_en": "Front springs, pair",
+   "for": [
+    "front-springs"
+   ],
+   "catalogue": [
+    {
+     "page": 123,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "The years cover the car, and Ford lists one front spring for every version. Club Taunus gives 350 mm, front and rear, as the original height of a coupé, which seems to be wheel centre to arch edge: measure that first. Shown in stock.",
+   "sizes": {
+    "height": "335 mm",
+    "wire": "14.3 mm",
+    "outer diameter": "130 mm",
+    "inner diameter": "101 mm",
+    "compressed": "114 mm"
+   },
+   "ford": [],
+   "listed_for": "Taunus, 83/85",
+   "shop": "REPS",
+   "url": "https://reps.com.ar/productos/setx2-espirales-delanteros-taunus-83-85/",
+   "photos": [
+    "AG1-072015-1.jpg",
+    "AG1-072015-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "1-072016",
+   "maker": "AG",
+   "name": "Setx2 Espirales traseros Taunus 83/85",
+   "name_en": "Rear springs, pair",
+   "for": [
+    "rear-springs"
+   ],
+   "catalogue": [
+    {
+     "page": 137,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "The years cover the car, and Ford lists one rear spring from 1982 on. 1-072016TP is the heavy-duty version for cars with a gas tank. Shown in stock.",
+   "sizes": {
+    "height": "315 mm",
+    "wire": "13.5 mm",
+    "outer diameter": "129 mm",
+    "inner diameter": "102 mm",
+    "compressed": "103 mm"
+   },
+   "ford": [],
+   "listed_for": "Taunus, 83/85",
+   "shop": "REPS",
+   "url": "https://reps.com.ar/productos/setx2-espirales-traseros-taunus-83-85/",
+   "photos": [
+    "AG1-072016-1.jpg",
+    "AG1-072016-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "4RR4649",
+   "maker": "Corven",
+   "name": "Cono y Cubeta, Delantera",
+   "name_en": "Front wheel bearing, inner",
+   "for": [
+    "front-wheel-bearings"
+   ],
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "2"
+    }
+   ],
+   "fits": "certain",
+   "why": "Listed for every Taunus, 74/85. By its number and size this is the standard bearing L44649/L44610, which PFI also lists for the Taunus front wheel.",
+   "sizes": {
+    "inner diameter": "26.98 mm (PFI L44649/10)",
+    "outer diameter": "50.29 mm (PFI L44649/10)",
+    "width": "14.22 mm (PFI L44649/10)"
+   },
+   "ford": [],
+   "listed_for": "FORD TAUNUS Todos, 74/85",
+   "shop": "Corven Autopartes (maker's catalogue: choose Ford, Taunus)",
+   "url": "https://corvenautopartes.com.ar/catalogo/catalogo.php",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "4RR1749",
+   "maker": "Corven",
+   "name": "Cono y Cubeta, Delantera",
+   "name_en": "Front wheel bearing, outer",
+   "for": [
+    "front-wheel-bearings"
+   ],
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "3"
+    }
+   ],
+   "fits": "certain",
+   "why": "Listed for every Taunus, 74/85. By its number this should be the standard bearing LM11749/LM11710, whose bore suits the 5/8\" stub axle nut: check the number on the old one.",
+   "sizes": {
+    "inner diameter": "17.462 mm (PFI LM11749/10)",
+    "outer diameter": "39.88 mm (PFI LM11749/10)",
+    "width": "13.84 mm (PFI LM11749/10)"
+   },
+   "ford": [],
+   "listed_for": "FORD TAUNUS Todos, 74/85",
+   "shop": "Corven Autopartes (maker's catalogue: choose Ford, Taunus)",
+   "url": "https://corvenautopartes.com.ar/catalogo/catalogo.php",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "5175-0-DBH",
+   "maker": "DBH",
+   "name": "Reten R.delantera Ford Taunus Caja Mercedes 710",
+   "name_en": "Front wheel hub seal",
+   "for": [
+    "front-wheel-bearings"
+   ],
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "4"
+    }
+   ],
+   "fits": "certain",
+   "why": "Ford kept one seal, 74BR-1190-A, from 1974 on. Sabo 2972, sold for the same place, has the same size.",
+   "sizes": {
+    "inner diameter": "40.0 mm",
+    "outer diameter": "55.0 mm",
+    "height": "8.0 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, front wheel",
+   "shop": "Distribuidora Veck",
+   "url": "https://www.distribuidoraveck.com.ar/reten-r-delantera-ford-taunus-caja-mercedes-710--det--5175-0-DBH",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "Z1187",
+   "maker": null,
+   "name": "Maza Rueda Delantera Ford Taunus",
+   "name_en": "Front wheel hub",
+   "for": [
+    "front-wheel-bearings"
+   ],
+   "catalogue": [
+    {
+     "page": 158,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford kept one hub and disc set from 1974 on. The page gives no years. Shown in stock.",
+   "sizes": {
+    "holes": "4"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, front, 4 holes",
+   "shop": "Adrián Fantinatto Repuestos",
+   "url": "https://www.adrianfantinatto.com.ar/productos/maza-rueda-delantera-ford-taunus/",
+   "photos": [
+    "Z1187-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RW-507-EVA",
+   "maker": "Eva",
+   "name": "Rodam.rueda Trasera Taunus Dodge Gtx/Ford",
+   "name_en": "Rear wheel bearing with seal",
+   "for": [
+    "axle-shaft-bearings"
+   ],
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "30"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number D8DZ-1225-C, the one in the parts catalogue. Corven sells it as 4RRRW507, NBC as RW207.",
+   "sizes": {
+    "inner diameter": "35.0 mm",
+    "outer diameter": "72.0 mm",
+    "width": "21.46 mm"
+   },
+   "ford": [
+    "D8DZ1225C",
+    "DBAZ1225C"
+   ],
+   "listed_for": "Ford Taunus, Falcon, Fairlane; Chevrolet; Dodge",
+   "shop": "Distribuidora Veck",
+   "url": "https://www.distribuidoraveck.com.ar/rodam-rueda-trasera-taunus-dodge-gtx-ford--det--RW-507-EVA",
+   "photos": [
+    "RW-507-EVA-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "77040",
+   "maker": "Wobron",
+   "name": "Conjunto a Diafragma",
+   "name_en": "Clutch set: cover and disc",
+   "for": [
+    "pressure-plate",
+    "clutch-disc"
+   ],
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "18"
+    },
+    {
+     "page": 298,
+     "fig": "19"
+    }
+   ],
+   "fits": "ask",
+   "why": "The disc fits (see 67066). The cover may not suit: Ford gave the 2.3 \"SP\" its own, 81BR-7563-B. The page names only the four-speed Saginaw gearbox; this car has five speeds. Compare the old cover.",
+   "sizes": {
+    "diameter": "215 mm",
+    "splines": "23 x 1\""
+   },
+   "ford": [],
+   "listed_for": "TAUNUS 2,3L, SAGINAW gearbox, 74/84; TAUNUS 2,0L; FALCON 2,3L 83/85",
+   "shop": "Wobron (maker's catalogue)",
+   "url": "https://wobron.com.ar/product/detail/1356",
+   "photos": [
+    "WOBRON77040-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "67066",
+   "maker": "Wobron",
+   "name": "Disco con 6 Resortes",
+   "name_en": "Clutch disc",
+   "for": [
+    "clutch-disc"
+   ],
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "18"
+    }
+   ],
+   "fits": "certain",
+   "why": "Ford lists one clutch disc for every manual 2.3, and Club Taunus gives 215.9 mm for the SP5. It also fits the later gearbox of the Sierra 2.3, so the splines suit either box.",
+   "sizes": {
+    "diameter": "215 mm",
+    "splines": "23 x 1\""
+   },
+   "ford": [],
+   "listed_for": "TAUNUS 2,3L, SAGINAW gearbox, 74/84; SIERRA 2,3L, 84/93; FALCON 2,3L",
+   "shop": "Wobron (maker's catalogue)",
+   "url": "https://wobron.com.ar/product/detail/1358",
+   "photos": [
+    "WOBRON67066-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "VKC-5008",
+   "maker": null,
+   "name": "Crapodina Embrague Ford Falcon Taunus",
+   "name_en": "Clutch release bearing",
+   "for": [
+    "release-bearing"
+   ],
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "16"
+    }
+   ],
+   "fits": "certain",
+   "why": "Ford kept one release bearing for manual cars from 1974 on. HB e Hijos sells the same number from NBC for the Taunus.",
+   "sizes": {
+    "inner diameter": "33.5 mm",
+    "outer diameter": "64.0 mm",
+    "height": "43.0 mm"
+   },
+   "ford": [
+    "C7AZ7580A"
+   ],
+   "listed_for": "Ford Falcon 2.3, Ford Taunus",
+   "shop": "Distribuidora Veck",
+   "url": "https://www.distribuidoraveck.com.ar/crapodina-embrague-ford-falcon-taunus--det--VKC-5008",
+   "photos": [
+    "VKC-5008-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "70017",
+   "maker": "Gacri",
+   "name": "GUARDAPOLVO HORQUILLA EMBRAGUE",
+   "name_en": "Clutch fork boot",
+   "for": [
+    "release-fork"
+   ],
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "6"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford kept one fork boot, 74BR-7513-C, for manual cars from 1974 on. The page gives no number.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus",
+   "shop": "Gacri (maker's catalogue)",
+   "url": "https://gacri.com.ar/producto/70017",
+   "photos": [
+    "GAC70017-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "187",
+   "maker": "Fremec",
+   "name": "embrague 81/...",
+   "name_en": "Clutch cable",
+   "for": [
+    "clutch-cable"
+   ],
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "25"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 80BR-7K553-B, the one in the parts catalogue from 1981 on.",
+   "sizes": {
+    "length": "1335 mm"
+   },
+   "ford": [
+    "80BR7K553B"
+   ],
+   "listed_for": "FORD TAUNUS, from 1981",
+   "shop": "Fremec (maker's catalogue)",
+   "url": "https://www.fremec.com.ar/catalogo.html?q=187",
+   "photos": [
+    "FREMEC187-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "1252",
+   "maker": "Fremec",
+   "name": "velocímetro con guardapolvo 5 vel. con boquilla y acople original",
+   "name_en": "Speedometer cable, five-speed",
+   "for": [
+    "speedometer-cable"
+   ],
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "30"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 83BR-17260-A, the one in the parts catalogue for the five-speed. The four-speed cable, 1250, is 40 mm shorter.",
+   "sizes": {
+    "length": "1930 mm"
+   },
+   "ford": [
+    "83BR17260A"
+   ],
+   "listed_for": "FORD TAUNUS 1983, five-speed gearbox",
+   "shop": "Fremec (maker's catalogue)",
+   "url": "https://www.fremec.com.ar/catalogo.html?q=1252",
+   "photos": [
+    "FREMEC1252-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "70108",
+   "maker": "Gacri",
+   "name": "SOPORTE DE CAJA DE VELOCIDADES",
+   "name_en": "Gearbox mount",
+   "for": [
+    "gearbox-mount"
+   ],
+   "catalogue": [
+    {
+     "page": 165,
+     "fig": "15"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 74BR-6068-A, one rubber for four and five-speed cars. Only the steel bracket differs.",
+   "sizes": {},
+   "ford": [
+    "74BR6068A"
+   ],
+   "listed_for": "Taunus, engines 2.0 and 2.3",
+   "shop": "Gacri (maker's catalogue)",
+   "url": "https://gacri.com.ar/producto/70108",
+   "photos": [
+    "GAC70108-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "6683-0-DBH",
+   "maker": "DBH",
+   "name": "Reten Salida Caja Ford Taunus / Sierra",
+   "name_en": "Gearbox output seal",
+   "for": [
+    "gearbox-rear-seal"
+   ],
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "19"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names both cars and both gearboxes. Check against the old seal, because five-speed cars got new shaft parts in 1983.",
+   "sizes": {
+    "inner diameter": "34.93 mm",
+    "outer diameter": "49.6 mm",
+    "height": "13.0 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus; Ford Sierra four and five-speed",
+   "shop": "Distribuidora Veck",
+   "url": "https://www.distribuidoraveck.com.ar/reten-salida-caja-ford-taunus-sierra--det--6683-0-DBH",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "6682-5-DBH",
+   "maker": "DBH",
+   "name": "Reten Caja De Vel.directa Taunus Sierra",
+   "name_en": "Gearbox input seal",
+   "for": [
+    "gearbox-front-seal"
+   ],
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "6"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names both cars. Check against the old seal: the page does not say which gearbox.",
+   "sizes": {
+    "inner diameter": "28.0 mm",
+    "outer diameter": "40.0 mm",
+    "height": "8.2 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, Ford Sierra",
+   "shop": "Distribuidora Veck",
+   "url": "https://www.distribuidoraveck.com.ar/reten-caja-de-vel-directa-taunus-sierra--det--6682-5-DBH",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "70007",
+   "maker": "Gacri",
+   "name": "MANCHON DE CARDAN",
+   "name_en": "Propeller shaft rubber coupling",
+   "for": [
+    "flexible-coupling"
+   ],
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "6"
+    }
+   ],
+   "fits": "ask",
+   "why": "Ford's coupling for the two-piece shaft: the page prints the number as 72664684-BA, a misprint of 72GG-4684-BA. Your car has a one-piece shaft, and the photos don't show how it is joined to the gearbox. Look there first.",
+   "sizes": {},
+   "ford": [
+    "72664684-BA"
+   ],
+   "listed_for": "Taunus",
+   "shop": "Gacri (maker's catalogue)",
+   "url": "https://gacri.com.ar/producto/70007",
+   "photos": [
+    "GAC70007-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "CR1042",
+   "maker": "ETMA",
+   "name": "Cruceta, 4 Cubetas Lisas",
+   "name_en": "Propeller shaft universal joint",
+   "for": [
+    "universal-joints"
+   ],
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "32"
+    }
+   ],
+   "fits": "ask",
+   "why": "Right for Ford's shaft of 1974 to 1985. Yours is not Ford's, so measure the old joint first: 27 mm across the cups, 61.85 mm over both. HB e Hijos lists the same size, Spicer 5-310X, for all Taunus. Search the code on the page. ETMA's stronger version is EP1-042.",
+   "sizes": {
+    "cup diameter": "27 mm",
+    "width across cups": "61.85 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, 1974 to 1985; Ford Sierra, 1984 to 1993",
+   "shop": "ETMA (maker's catalogue)",
+   "url": "https://etma.ar/catalogo-online/busqueda-codigo.html",
+   "photos": [
+    "CR1042-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "R2054/1",
+   "maker": null,
+   "name": "PORTARULEMAN C/GOMA TAUNUS",
+   "name_en": "Propeller shaft centre support with rubber",
+   "for": [
+    "centre-bearing"
+   ],
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "13"
+    }
+   ],
+   "fits": "ask",
+   "why": "Only for Ford's two-piece shaft. Your car has a one-piece shaft without this support.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/portaruleman-c-goma-taunus/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "TU-710",
+   "maker": "Pesefa",
+   "name": "SOPORTE CARDAN TAUNUS SIN GOMA",
+   "name_en": "Propeller shaft centre support, metal only",
+   "for": [
+    "centre-bearing"
+   ],
+   "catalogue": [
+    {
+     "page": 127,
+     "fig": "13"
+    }
+   ],
+   "fits": "ask",
+   "why": "Only for Ford's two-piece shaft. Your car has a one-piece shaft without this support.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Pesefa",
+   "url": "https://pesefa.com.ar/catalogo/soporte-cardan-taunus-sin-goma/",
+   "photos": [
+    "TU-710-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "5205-5-DBH",
+   "maker": "DBH",
+   "name": "Reten Piñon Ford/Vw/Peug",
+   "name_en": "Rear axle pinion seal",
+   "for": [
+    "pinion-seal"
+   ],
+   "catalogue": [
+    {
+     "page": 131,
+     "fig": "24"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the Taunus among many cars. Check against the old seal and the pinion flange.",
+   "sizes": {
+    "inner diameter": "39.42 mm",
+    "outer diameter": "80.26 mm",
+    "height": "14.25 mm"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus, Falcon, Fairlane, F-100; Chevrolet; Torino; VW 1500",
+   "shop": "Distribuidora Veck",
+   "url": "https://distribuidoraveck.com.ar/reten-piNon-ford-vw-peug--det--5205-5-DBH",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "300421",
+   "maker": "Taranto",
+   "name": "JUEGO DE JUNTAS DE CARBURADOR SOLEX EIES 34 – 2 BOCAS – PARA FORD TAUNUS GHIA / FALCON / SIERRA, MOTOR 2.3",
+   "name_en": "Carburettor gasket set, Solex EIES 34, two barrels",
+   "for": [
+    "carburettor"
+   ],
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "92"
+    }
+   ],
+   "fits": "ask",
+   "why": "Right make: Club Taunus gives the five-speed SP of 1983 a two-barrel Solex, number 104.000.070. But Ford has a separate gasket set for the SP. Read the number on the carburettor and compare the base gasket with the drawing. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus Ghia, Falcon, Sierra, 2.3",
+   "shop": "Casa Valdes Repuestos",
+   "url": "https://cvrepuestos.com/shop/producto/jgojtassolex-taunus-ghia-2-b/",
+   "photos": [
+    "TARANTO300421-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DBP 13",
+   "maker": null,
+   "name": "DIAFRAGMA BOMBA DE PIQUE CARBURADOR FORD TAUNUS",
+   "name_en": "Carburettor accelerator pump diaphragm",
+   "for": [
+    "accelerator-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 268,
+     "fig": "44"
+    }
+   ],
+   "fits": "ask",
+   "why": "The page does not say for which carburettor. Ford has a separate diaphragm for the SP, 78BR-9B544-A. Compare with the old one. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus",
+   "shop": "Casa Valdes Repuestos",
+   "url": "https://cvrepuestos.com/shop/producto/diafragma-taunus/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RC2448FA",
+   "maker": "Facorsa",
+   "name": "Radiador Ford Taunus Ghia desde 1981",
+   "name_en": "Radiator, copper and brass",
+   "for": [
+    "radiator"
+   ],
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "Right years, gearbox and air conditioning. Facorsa uses the same core, 0009, in parts it lists for \"Taunus Ghia - SP5\". Ford changed the radiator number in 1983, so compare hose ends and brackets.",
+   "sizes": {
+    "core": "350 x 495 mm",
+    "core thickness": "42 mm, 3 rows"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus Ghia, from 1981, manual gearbox, with air conditioning",
+   "shop": "Facorsa",
+   "url": "https://facorsa.com/articulo/RC2448FA",
+   "photos": [
+    "RC2448FA-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "TP0171PY",
+   "maker": "Facorsa",
+   "name": "Tapa Tapas Varios GT16 Ford Falcon Fairlane Taunus 1982 a 1990 Chrysler 1979 a 1982",
+   "name_en": "Radiator cap",
+   "for": [
+    "radiator-cap"
+   ],
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "5"
+    }
+   ],
+   "fits": "ask",
+   "why": "The years cover the car. Ford changed the cap in 1983, when the expansion tank came in. Read the pressure on the old cap first.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Falcon, Fairlane, Taunus, 1982 to 1990",
+   "shop": "Facorsa",
+   "url": "https://facorsa.com/articulo/TP0171PY",
+   "photos": [
+    "TP0171PY-1.jpg",
+    "TP0171PY-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "C4184",
+   "maker": null,
+   "name": "MANG.RAD.SUP.TAUNUS 2/2,3 GHIA 81 =AG3119",
+   "name_en": "Radiator hose, upper",
+   "for": [
+    "upper-radiator-hose"
+   ],
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "6"
+    }
+   ],
+   "fits": "ask",
+   "why": "Ford changed the upper hose in 1982. Compare the bends with the old hose. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus 2.0 and 2.3, Ghia 81",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/mang-rad-sup-taunus-2-23-ghia-81-ag3119/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "C4164",
+   "maker": null,
+   "name": "MANG.RAD.INF.TAUNUS 2/2,3 V6 81 =AG3120",
+   "name_en": "Radiator hose, lower",
+   "for": [
+    "lower-radiator-hose"
+   ],
+   "catalogue": [
+    {
+     "page": 167,
+     "fig": "7"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford kept one lower hose from 1981 on. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus 2.0 and 2.3, 81",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/mang-rad-inf-taunus-2-23-v6-81-ag3120/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "C4439",
+   "maker": null,
+   "name": "MANG.CALEF.ENTRAD.TAUNUS 2/2,3",
+   "name_en": "Heater hose, inlet",
+   "for": [
+    "heater-hoses"
+   ],
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "18"
+    }
+   ],
+   "fits": "ask",
+   "why": "The page gives no years. Compare the length and bends. The outlet hose is C4440. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus 2.0 and 2.3",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/mang-calef-entrad-taunus-2-23/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "C4185",
+   "maker": null,
+   "name": "MANG.CARTER ACEITE TAUNUS 2/2,3 =AG3267",
+   "name_en": "Crankcase breather hose",
+   "for": [
+    "crankcase-breather"
+   ],
+   "catalogue": [],
+   "fits": "ask",
+   "why": "The page gives no years, and Ford changed one of these hoses in 1982. Compare with the old one. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus 2.0 and 2.3",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/mang-carter-aceite-taunus-2-23-ag3267/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "CA2502TE",
+   "maker": "Thermium",
+   "name": "Calefactor Ford Taunus Ghia desde 1981",
+   "name_en": "Heater core, aluminium and plastic",
+   "for": [
+    "heater-core"
+   ],
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "5a"
+    }
+   ],
+   "fits": "likely",
+   "why": "Right years and air conditioning. The copper version is CC2502FA, core 170 x 190 mm.",
+   "sizes": {
+    "core": "175 x 195 mm",
+    "core thickness": "42 mm, 2 rows"
+   },
+   "ford": [],
+   "listed_for": "Ford Taunus Ghia, from 1981, with air conditioning",
+   "shop": "Facorsa",
+   "url": "https://facorsa.com/articulo/CA2502TE",
+   "photos": [
+    "CA2502TE-1.jpg",
+    "CA2502TE-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "CO2303CA",
+   "maker": null,
+   "name": "Condensador Ford Taunus Ghia",
+   "name_en": "Air conditioning condenser",
+   "for": [
+    "ac-condenser"
+   ],
+   "catalogue": [
+    {
+     "page": 229,
+     "fig": "17"
+    }
+   ],
+   "fits": "ask",
+   "why": "The page gives no years or size. Ford lists one condenser for the rotary compressor (from 1981) and others before. Compare the fittings with the photo.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Ford Taunus Ghia",
+   "shop": "Facorsa",
+   "url": "https://facorsa.com/articulo/CO2303CA",
+   "photos": [
+    "CO2303CA-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "R2090",
+   "maker": null,
+   "name": "SOP. CAÑO DE ESCAPE TAUNUS",
+   "name_en": "Exhaust hanger, rubber (three)",
+   "for": [
+    "exhaust-system"
+   ],
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "18"
+    }
+   ],
+   "fits": "likely",
+   "why": "Ford kept one hanger, 70GB-5281-AA, from 1974 on, three per car. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/sop-cano-de-escape-taunus/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "JB1004",
+   "maker": "Burkool",
+   "name": "JGO BTE FUEGO-TAUNUS COUPE",
+   "name_en": "Door seals, pair",
+   "for": [
+    "door-seals"
+   ],
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "40"
+    }
+   ],
+   "fits": "likely",
+   "why": "Burkool's own list says Taunus coupé, two doors, all years. Ford changed the number of this seal in 1981, so compare the profile. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Renault Fuego, Taunus Coupe",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/jgo-bte-fuego-taunus-coupe/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BB110",
+   "maker": "Burkool",
+   "name": "BURLETE BAÚL TAUNUS L - GHIA - COUPÉ",
+   "name_en": "Boot seal",
+   "for": [
+    "boot-lock"
+   ],
+   "catalogue": [
+    {
+     "page": 94,
+     "fig": "10"
+    }
+   ],
+   "fits": "certain",
+   "why": "Names the coupé, all years, and Ford kept one seal for it from 1975 on: 3650 mm long.",
+   "sizes": {
+    "length": "3650 mm (Ford's parts catalogue)"
+   },
+   "ford": [],
+   "listed_for": "Taunus L, Ghia and coupé, all years",
+   "shop": "Burkool (maker's price list, PDF page 12)",
+   "url": "https://bsbsrl.com.ar/assets/img/productos/LISTA_DE_PRECIOS_BURKOOL_NUEVA.pdf",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "JC194",
+   "maker": "Burkool",
+   "name": "JUEGO DE COLISAS Y MEDIAS COLISAS TAUNUS COUPÉ",
+   "name_en": "Window channel set for both doors",
+   "for": [
+    "window-channels"
+   ],
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "15"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the coupé, all years. Marked with an asterisk that the list does not explain: ask if it is still made.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus coupé, all years",
+   "shop": "Burkool (maker's price list, PDF page 12)",
+   "url": "https://bsbsrl.com.ar/assets/img/productos/LISTA_DE_PRECIOS_BURKOOL_NUEVA.pdf",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "136-155",
+   "maker": null,
+   "name": "JUEGO COLISA COUPE TAUNUS",
+   "name_en": "Window channel set",
+   "for": [
+    "window-channels"
+   ],
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "15"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the coupé. The page gives no years. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus Coupe",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/juego-colisa-coupe-taunus/",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "MC247 / MC248",
+   "maker": "Burkool",
+   "name": "MEDIA COLISA VENTANILLA PUERTA DER. / IZQ. - EXT TAUNUS COUPÉ",
+   "name_en": "Outer window felt, right / left door",
+   "for": [
+    "window-channels"
+   ],
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "19"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the coupé, all years. Ford changed the number of these felts in 1981, so compare the clips. Marked with an asterisk that the list does not explain.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus coupé, all years",
+   "shop": "Burkool (maker's price list, PDF page 12)",
+   "url": "https://bsbsrl.com.ar/assets/img/productos/LISTA_DE_PRECIOS_BURKOOL_NUEVA.pdf",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "MC239",
+   "maker": "Burkool",
+   "name": "MEDIA COLISA VENT PUERTA DER./IZQ - INT TAUNUS COUPÉ",
+   "name_en": "Inner window felt, either door",
+   "for": [
+    "window-channels"
+   ],
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "18"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the coupé, all years. Ford changed the number of these felts in 1981, so compare the clips. Marked with an asterisk that the list does not explain.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus coupé, all years",
+   "shop": "Burkool (maker's price list, PDF page 12)",
+   "url": "https://bsbsrl.com.ar/assets/img/productos/LISTA_DE_PRECIOS_BURKOOL_NUEVA.pdf",
+   "photos": [],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "148-348/1",
+   "maker": null,
+   "name": "LTA TAUNUS COUPE",
+   "name_en": "Rear window rubber",
+   "for": [
+    "window-seals"
+   ],
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "2"
+    }
+   ],
+   "fits": "ask",
+   "why": "Names the coupé, but from 1981 Ford has one rubber for the GT (80BR-C42084-C) and another for the \"SP\" (-D). Ask how they differ and compare the groove for the trim. Shown in stock.",
+   "sizes": {},
+   "ford": [],
+   "listed_for": "Taunus Coupe",
+   "shop": "Arce Goma",
+   "url": "https://arcegoma.com/producto/lta-taunus-coupe/",
+   "photos": [],
+   "seen": "2026-12-24"
+  }
+ ]
+}

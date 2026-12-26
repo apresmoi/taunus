@@ -1,0 +1,906 @@
+{
+ "parts": {
+  "loom-engine-bay-driver": {
+   "name": "Main loom, driver's side of the engine bay",
+   "es": "Mazo principal del vano motor, lado conductor",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "13"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "scan",
+   "source": "17.5 mm black sleeve, the same line in ten photos, among them 161704, 161708, 161713, 161642, 161647 and 151123, 1 to 5 mm. The brake pipe to the right front wheel lies on it. Further on it is hidden below the coolant's overflow tank",
+   "explode": [
+    0.3,
+    0.45,
+    0
+   ],
+   "step": 4
+  },
+  "loom-headlamp-relay": {
+   "name": "Branch to the headlamp relay",
+   "es": "Ramal al relé de faros",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "13"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "scan",
+   "source": "Wires, colours and spades from photos 161704 and 161708, 10 mm. None of these colours is Ford's: this loom was made new",
+   "explode": [
+    0.36,
+    0.42,
+    0
+   ],
+   "step": 3
+  },
+  "loom-front": {
+   "name": "Loom across the front, behind the grille",
+   "es": "Mazo delantero, detrás de la parrilla",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "13"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "Its first 20 cm beside the driver's headlamp in photos 151047, 151050 and 151123, 1 to 4 mm. The way across the car is seen in no photo and follows Ford's drawings (catalogue p. 196, manual p. 268): a step down beside the headlamp, then along the lower edge of the grille, in front of the condenser",
+   "explode": [
+    0,
+    0.1,
+    0.7
+   ],
+   "step": 4
+  },
+  "loom-lamps-left": {
+   "name": "Wires to the headlamp, front lamp and spotlamp on the driver's side",
+   "es": "Cables a faro, luz de posición y giro y faro auxiliar, lado conductor",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 201,
+     "fig": "26"
+    },
+    {
+     "page": 205,
+     "fig": "32"
+    },
+    {
+     "page": 201,
+     "fig": "20"
+    }
+   ],
+   "material": "pale violet wire",
+   "exact": "scan",
+   "source": "Behind the headlamp a violet wire is joined to an orange one that goes into a cream-coloured plug, and a green wire to two yellow ones: photos 151047, 151050, 151107 and 151110, 1 to 2 mm. A thin black cable leaves the front loom there, another one runs along the wing in photo 151123. Further on they are hidden: they end at the lamps of the body model",
+   "explode": [
+    0.15,
+    0.2,
+    0.6
+   ],
+   "step": 3
+  },
+  "loom-lamps-right": {
+   "name": "Cable to the lamps on the passenger's side",
+   "es": "Cable a las luces delanteras, lado acompañante",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 201,
+     "fig": "26"
+    },
+    {
+     "page": 205,
+     "fig": "32"
+    },
+    {
+     "page": 201,
+     "fig": "20"
+    }
+   ],
+   "material": "cloth tape",
+   "exact": "scan",
+   "source": "Black taped cable from the bundle behind the battery to the lamp panel in photos 151031, 151040, 151059 and 151103, 3 to 6 mm. In front of the lamp panel it is hidden: the ends are the lamps of the body model",
+   "explode": [
+    -0.15,
+    0.3,
+    0.5
+   ],
+   "step": 4
+  },
+  "loom-horns": {
+   "name": "Wires to the horn relay and the two horns",
+   "es": "Cables al relé de bocina y a las bocinas",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "36"
+    },
+    {
+     "page": 196,
+     "fig": "38"
+    },
+    {
+     "page": 196,
+     "fig": "39"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "Hidden in every photo. From the loom on the driver's side to the relay of the inside group, from the front loom down to the horns of the accessories group, as in Ford's drawings (catalogue 196, views H and I; manual p. 269, inset 14)",
+   "explode": [
+    0.05,
+    0.15,
+    0.7
+   ],
+   "step": 5
+  },
+  "loom-bulkhead": {
+   "name": "Bundle along the bulkhead, from the coil to the battery side",
+   "es": "Mazo sobre el panel parallamas, de la bobina al lado de la batería",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "11"
+    },
+    {
+     "page": 196,
+     "fig": "13"
+    }
+   ],
+   "material": "black cable",
+   "exact": "scan",
+   "source": "A black cable through a bare hole and a ribbed tube through a rubber grommet, below the coil; photos 161812, 161758, 161601, 161603, 161606 and 161557, 1 to 5 mm to the cable tie, then 161545 and 161547, 5 to 10 mm. Hidden for 25 cm below the thick hose of the air conditioning. Below the heater box the ribbed tube ends and its cables run on bare",
+   "explode": [
+    -0.05,
+    0.5,
+    -0.05
+   ],
+   "step": 3
+  },
+  "loom-engine-bay-passenger": {
+   "name": "Main loom, passenger's side of the engine bay",
+   "es": "Mazo principal del vano motor, lado acompañante",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "11"
+    },
+    {
+     "page": 196,
+     "fig": "13"
+    }
+   ],
+   "material": "grey corrugated tube",
+   "exact": "scan",
+   "source": "Grey ribbed tube of 22 mm in photos 161545, 151059 and 151031, 5 to 10 mm. Hidden for 15 cm behind the washer tank",
+   "explode": [
+    -0.3,
+    0.5,
+    0
+   ],
+   "step": 4
+  },
+  "loom-heater-fan": {
+   "name": "Branch to the heater fan",
+   "es": "Ramal al motor de calefacción",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "9"
+    }
+   ],
+   "material": "black corrugated tube",
+   "exact": "scan",
+   "source": "Grey flat plug and black ribbed tube of 12 mm, photo 161545 on the scan, checked in 161547, 10 mm",
+   "explode": [
+    -0.3,
+    0.5,
+    0.1
+   ],
+   "step": 3
+  },
+  "loom-regulator": {
+   "name": "Branch to the voltage regulator",
+   "es": "Ramal al regulador de voltaje",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "14"
+    },
+    {
+     "page": 196,
+     "fig": "11"
+    }
+   ],
+   "material": "black corrugated tube",
+   "exact": "scan",
+   "source": "Black ribbed tube of 15 mm in photos 161545 and 151059, the same line in both, 1 mm. An orange, a red and a blue wire show at the plug",
+   "explode": [
+    -0.32,
+    0.5,
+    0.05
+   ],
+   "step": 3
+  },
+  "loom-starter": {
+   "name": "Loom to the starter motor",
+   "es": "Ramal al motor de arranque",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "12"
+    }
+   ],
+   "material": "black corrugated tube",
+   "exact": "scan",
+   "source": "Black ribbed tube behind the headers, tied up with steel wire: photos 161545, 161547 and 161630, 3 to 8 mm. A red and a yellow wire come out of its end above the starter, photo 161551. The yellow one ends on the small terminal of the solenoid, photos 161903 and 161906, 2 mm; the red one makes a loop and most likely ends at the big stud, where a small red terminal sits (photo 161932)",
+   "explode": [
+    -0.35,
+    0.3,
+    0
+   ],
+   "step": 5
+  },
+  "loom-alternator": {
+   "name": "Loom to the alternator",
+   "es": "Mazo del alternador",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "11"
+    }
+   ],
+   "material": "black corrugated tube",
+   "exact": "scan",
+   "source": "Black ribbed tube from the battery's corner down behind the compressor: photos 151059, 161542, 162022 and 151118, 10 mm. Its wires at the alternator in photos 161934 and 161940, 3 mm: two thick red ones, a thin orange and a thin black one",
+   "explode": [
+    -0.35,
+    0.1,
+    0.15
+   ],
+   "step": 5
+  },
+  "loom-battery-plus": {
+   "name": "Red wires on the battery's positive clamp",
+   "es": "Cables rojos en el borne positivo",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "7"
+    }
+   ],
+   "material": "black corrugated tube",
+   "exact": "scan",
+   "source": "Ribbed tube with three red wires, one with tape falling apart at its lug: photos 151059, 161542 and 161549, 5 to 10 mm",
+   "explode": [
+    -0.25,
+    0.5,
+    0.2
+   ],
+   "step": 1
+  },
+  "loom-ac-clutch": {
+   "name": "Wires of the compressor's clutch and pressure switch",
+   "es": "Cables del embrague y del presostato del compresor",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "11a"
+    },
+    {
+     "page": 228,
+     "fig": "5"
+    }
+   ],
+   "material": "grey cable",
+   "exact": "scan",
+   "source": "Grey two-core cable from the switch down between battery and compressor, two thin wires at the clutch: photos 162022 and 151118, 5 to 10 mm. It meets the alternator's loom below the compressor",
+   "explode": [
+    -0.35,
+    0.45,
+    0.2
+   ],
+   "step": 3
+  },
+  "loom-washer-pump": {
+   "name": "Wires to the washer pump",
+   "es": "Cables a la bomba del lavaparabrisas",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 53,
+     "fig": "6"
+    },
+    {
+     "page": 53,
+     "fig": "12"
+    }
+   ],
+   "material": "light blue wire",
+   "exact": "scan",
+   "source": "A light blue and a grey wire come out of a black sleeve with a white band and go up to the plug on the pump: photos 151057 and 151059, 1 to 3 mm. The sleeve comes from behind the tank, where it is hidden. From there to the main loom it is an estimate",
+   "explode": [
+    -0.3,
+    0.5,
+    0.15
+   ],
+   "step": 2
+  },
+  "loom-senders": {
+   "name": "Wires to the oil pressure switch and the temperature sender",
+   "es": "Cables al interruptor de presión de aceite y al bulbo de temperatura",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "13"
+    }
+   ],
+   "material": "pink wire",
+   "exact": "estimated",
+   "source": "The pink wire of the oil switch, which the switch in the accessories group brings along, goes behind the thick hose in photos 161611 and 161812, towards the bundle at the bulkhead. The rest and the whole wire of the temperature sender are hidden. Ford's drawing has both in one small loom (manual p. 269, inset 15). No wire leads to the big sender of the oil pressure gauge",
+   "explode": [
+    0.15,
+    0.5,
+    -0.1
+   ],
+   "step": 4
+  },
+  "loom-coil": {
+   "name": "Supply wires of the ignition coil",
+   "es": "Cables de alimentación de la bobina",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "1"
+    }
+   ],
+   "material": "white wire",
+   "exact": "scan",
+   "source": "White and pale violet wire on the coil's + stud, the first 5 cm of the violet one in a white sleeve: photos 161758, 161433 and 161435. All three look the same way, so the line is good to 2 mm but its depth only to 20 mm. They vanish behind the coil, most likely into the black sleeve that runs from there to the recess beside the fuse box",
+   "explode": [
+    0.1,
+    0.5,
+    -0.1
+   ],
+   "step": 3
+  },
+  "loom-gearbox": {
+   "name": "Ribbed tubes beside and below the gearbox, for the reversing light switch",
+   "es": "Tubos corrugados junto a la caja, para el interruptor de marcha atrás",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 325,
+     "fig": "23"
+    }
+   ],
+   "material": "black corrugated tube",
+   "exact": "scan",
+   "source": "A thin tube comes down behind the engine, most likely from the bundle there, and goes under the floor on the passenger's side: photos 161545, 161547, 161622 and 161630, 1 to 3 mm. Further on it can't be followed. A second one hangs down from the gearbox with an open end, 15 cm above the road: photos 162542, 162544, 162546 and 162556, 10 to 40 mm. Most likely it comes from the reversing light switch of the drivetrain group, and the two once belonged together",
+   "explode": [
+    -0.2,
+    -0.25,
+    0
+   ],
+   "step": 7
+  },
+  "added-cables-coil": {
+   "name": "Cut cable with six cores and its loose brown wire, below the coil",
+   "es": "Cable de seis hilos cortado y su cable marrón suelto",
+   "id": "wiring",
+   "catalogue": [],
+   "material": "black cable",
+   "exact": "scan",
+   "source": "The same lines in photos 161601, 161603, 161606, 161758 and 161812, 1 to 4 mm. The cable comes out of the cabin through the bare hole, is folded back at the cable tie and ends cut on the wiper motor's cover: green, blue, white and black. Its brown core leaves it through a slit below the coil and ends in a double spade connector that is plugged into nothing. For the yellow core see added-wire-yellow",
+   "explode": [
+    0.05,
+    0.6,
+    -0.05
+   ],
+   "step": 2
+  },
+  "added-wire-yellow": {
+   "name": "Yellow wire of the cut cable, coiled up behind the engine, its plug hangs free",
+   "es": "Cable amarillo del cable cortado, enrollado detrás del motor, con la ficha suelta",
+   "id": "wiring",
+   "catalogue": [],
+   "material": "yellow wire",
+   "exact": "scan",
+   "source": "The same line in photos 161603, 161605, 161606, 161615, 161617, 161758 and 161812, 1 to 4 mm. The wire leaves the cable through its slit and runs in one black sleeve of 1 m: past the sender of the oil pressure gauge, round the dipstick's tube, back to the hole below the coil, and round once more. Its small black plug hangs 6 cm beside that sender and is plugged into nothing, see photos 161615 and 161617",
+   "explode": [
+    0.15,
+    0.6,
+    0
+   ],
+   "step": 2
+  },
+  "added-fuse-box-wires": {
+   "name": "Added wires on the fuse box",
+   "es": "Cables agregados en la caja de fusibles",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "17"
+    }
+   ],
+   "material": "light blue wire",
+   "exact": "scan",
+   "source": "Four light blue wires from fuses 1, 2 (two of them) and 3 and a red one from fuse 7: photos 161719, 161732 and 161808, 3 to 10 mm. They dive together under the thick air hose; where they end is not visible",
+   "explode": [
+    0.3,
+    0.6,
+    -0.05
+   ],
+   "step": 2
+  },
+  "earth-engine-strap": {
+   "name": "Earth braid from the engine to the bodywork",
+   "es": "Malla de masa del motor a la carrocería",
+   "id": "body-earth",
+   "catalogue": [],
+   "material": "bare copper braid",
+   "exact": "scan",
+   "source": "Flat bare braid, about 13 mm wide, from the bulkhead behind the engine down to the bell housing: photos 161545, 161547 and 161622, 3 to 10 mm. Its two bolts are hidden",
+   "explode": [
+    -0.3,
+    0.25,
+    -0.1
+   ],
+   "step": 6
+  },
+  "earth-battery-body": {
+   "name": "Earth cable from the battery to the bodywork",
+   "es": "Cable de masa de batería a carrocería",
+   "id": "body-earth",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "5"
+    },
+    {
+     "page": 196,
+     "fig": "6"
+    }
+   ],
+   "material": "black cable",
+   "exact": "scan",
+   "source": "Thinner cables under the negative clamp: photo 151103 on the scan, 10 mm. They run behind the front panel; their bolt is not visible. Ford's drawing (catalogue 196, view A) puts it on the front panel",
+   "explode": [
+    -0.2,
+    0.35,
+    0.35
+   ],
+   "step": 2
+  },
+  "plug-bulkhead-a": {
+   "name": "Multiple plug at the bulkhead, 8 ways: lamps, wipers, temperature, charge lamp",
+   "es": "Conector múltiple del parallamas, 8 vías (A)",
+   "id": "wiring",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "Hidden behind the dashboard. Ford's two eight-way plugs sit one above the other at the bulkhead beside the fuse box (manual p. 267 and 268, inset 10); whether this car still has them can't be seen",
+   "explode": [
+    0.2,
+    0.25,
+    -0.5
+   ],
+   "step": 7
+  },
+  "plug-bulkhead-b": {
+   "name": "Multiple plug at the bulkhead, 8 ways: battery, starter, coil, indicators, horn",
+   "es": "Conector múltiple del parallamas, 8 vías (B)",
+   "id": "wiring",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "Hidden behind the dashboard, below the other one",
+   "explode": [
+    0.2,
+    0.1,
+    -0.5
+   ],
+   "step": 7
+  },
+  "loom-dashboard": {
+   "name": "Main loom behind the dashboard",
+   "es": "Mazo principal detrás del tablero",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "24"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "Hidden. Route of Ford's drawing (catalogue 196, no. 24): from the bulkhead and the fuse box to the driver's end of the dashboard, then along its crossmember to the passenger's side",
+   "explode": [
+    0,
+    0.35,
+    -0.6
+   ],
+   "step": 7
+  },
+  "loom-column": {
+   "name": "Branch to the steering column switches and the ignition switch",
+   "es": "Ramal a las llaves de la columna y a la llave de contacto",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "8"
+    },
+    {
+     "page": 177,
+     "fig": "9"
+    },
+    {
+     "page": 177,
+     "fig": "10"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "From the main loom under the dashboard's crossmember to the column and along it under its cover (manual p. 331, catalogue 177); ends at the switches of the inside group",
+   "explode": [
+    0.1,
+    -0.15,
+    -0.5
+   ],
+   "step": 6
+  },
+  "loom-instruments": {
+   "name": "Branch to the instruments",
+   "es": "Ramal al tablero de instrumentos",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "25"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "One plug in the middle of the printed circuit (manual p. 270, inset 22; catalogue 59, no. 25). It passes the crossmember between the pedal bracket and the demister's duct",
+   "explode": [
+    0,
+    0.3,
+    -0.5
+   ],
+   "step": 6
+  },
+  "loom-dash-switches": {
+   "name": "Wires to the switches, relays, lighter, dimmer and brake lamp in the dashboard",
+   "es": "Cables a teclas, relés, encendedor, reóstato y luz de falla de freno",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "38"
+    },
+    {
+     "page": 59,
+     "fig": "37"
+    },
+    {
+     "page": 59,
+     "fig": "45"
+    },
+    {
+     "page": 59,
+     "fig": "41"
+    },
+    {
+     "page": 55,
+     "fig": "34"
+    },
+    {
+     "page": 196,
+     "fig": "28"
+    },
+    {
+     "page": 50,
+     "fig": "22"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "Hidden. From the main loom under or past the crossmember to the parts of the inside group: hazard and heated window switch, cigar lighter, flasher unit, wiper relay, dimmer, brake failure lamp",
+   "explode": [
+    0.05,
+    0.3,
+    -0.55
+   ],
+   "step": 6
+  },
+  "loom-console": {
+   "name": "Wires to the radio, the heater control, the A/C unit and the console's gauges",
+   "es": "Cables a radio, comandos de calefacción, aire y relojes de consola",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "52"
+    },
+    {
+     "page": 225,
+     "fig": "3"
+    },
+    {
+     "page": 45,
+     "fig": "13"
+    },
+    {
+     "page": 226,
+     "fig": "7"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "Hidden. From the main loom to the parts of the inside and systems groups; the gauges' places are measured in photos 162305 and 162322",
+   "explode": [
+    0,
+    0.1,
+    -0.6
+   ],
+   "step": 6
+  },
+  "loom-brake-light": {
+   "name": "Wires to the brake light switch",
+   "es": "Cables al interruptor de luz de freno",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 143,
+     "fig": "8"
+    }
+   ],
+   "material": "black cable",
+   "exact": "drawing",
+   "source": "From the main loom to the switch above the brake pedal (manual p. 268, inset 5)",
+   "explode": [
+    0,
+    -0.2,
+    -0.45
+   ],
+   "step": 6
+  },
+  "loom-door-driver": {
+   "name": "Wires to the driver's door switch and door speaker",
+   "es": "Cables al interruptor y al parlante de la puerta del conductor",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "25"
+    },
+    {
+     "page": 196,
+     "fig": "26"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "Over the kick panel into the front pillar, where the switch sits; the speaker is measured by the inside group. Where the speaker's wires go through the pillar can't be seen. Ford's looms: catalogue 196, no. 26, and page 213",
+   "explode": [
+    0.45,
+    0.1,
+    0
+   ],
+   "step": 7
+  },
+  "loom-door-passenger": {
+   "name": "Wires to the passenger's door switch and door speaker",
+   "es": "Cables al interruptor y al parlante de la puerta del acompañante",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "25"
+    },
+    {
+     "page": 196,
+     "fig": "26"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "The hole of the switch is seen in photo 162320. The rest as on the driver's side",
+   "explode": [
+    -0.45,
+    0.1,
+    0
+   ],
+   "step": 7
+  },
+  "loom-roof-lamps": {
+   "name": "Wires to the two interior lamps in the roof",
+   "es": "Cables a las luces interiores de techo",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": "43"
+    },
+    {
+     "page": 197,
+     "fig": "45"
+    },
+    {
+     "page": 197,
+     "fig": "26"
+    }
+   ],
+   "material": "black cable",
+   "exact": "drawing",
+   "source": "Hidden. They end at the lamps of the inside group, which are measured in photos. Between them Ford's route: up inside the driver's windscreen pillar to the front lamp, and through the hole in the shelf panel and up the driver's rear pillar to the rear one (catalogue 197, views J and K)",
+   "explode": [
+    0,
+    0.45,
+    0
+   ],
+   "step": 7
+  },
+  "loom-sill": {
+   "name": "Main loom along the driver's sill to the rear",
+   "es": "Mazo principal por el zócalo izquierdo hacia atrás",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "24"
+    },
+    {
+     "page": 204,
+     "fig": "8"
+    }
+   ],
+   "material": "cloth tape",
+   "exact": "drawing",
+   "source": "Hidden under kick panel, sill plate and side trim. Ford's route (manual p. 267, catalogue 196 and 197, view Z): inside the driver's sill, over the wheel arch, through the opening beside the rear seat into the boot",
+   "explode": [
+    0.5,
+    0.05,
+    0
+   ],
+   "step": 7
+  },
+  "loom-tail": {
+   "name": "Loom across the boot to the lamp on the passenger's side",
+   "es": "Ramal por el baúl a la luz trasera derecha",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "24"
+    },
+    {
+     "page": 204,
+     "fig": "8"
+    }
+   ],
+   "material": "cloth tape",
+   "exact": "drawing",
+   "source": "Behind the boot's rear panel, as on Ford's drawing (manual p. 268); laid along the body model",
+   "explode": [
+    0,
+    0.3,
+    -0.45
+   ],
+   "step": 7
+  },
+  "loom-number-plate": {
+   "name": "Wires to the number plate lamps",
+   "es": "Cables a las luces de patente",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 204,
+     "fig": "15"
+    },
+    {
+     "page": 205,
+     "fig": "15"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "scan",
+   "source": "The lamps stand on the rear bumper. The loop of red wire that hangs below it: photos 162514, 162518, 162520 and 162521, 10 mm. Where it goes into the boot is hidden",
+   "explode": [
+    0,
+    -0.1,
+    -0.6
+   ],
+   "step": 5
+  },
+  "loom-tank-sender": {
+   "name": "Wires to the fuel gauge sender",
+   "es": "Cables al medidor de nafta",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "47"
+    },
+    {
+     "page": 169,
+     "fig": "2"
+    }
+   ],
+   "material": "black cable",
+   "exact": "drawing",
+   "source": "Ford's lead (catalogue 196, no. 47; manual p. 269, inset 16), from the wheel arch across the car behind the rear seat and down through the floor to the sender of the systems group in the tank's front wall",
+   "explode": [
+    -0.1,
+    0.2,
+    -0.3
+   ],
+   "step": 7
+  },
+  "loom-rear-window": {
+   "name": "Wires of the heated rear window",
+   "es": "Cables de la luneta térmica",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": "71"
+    },
+    {
+     "page": 197,
+     "fig": "68"
+    },
+    {
+     "page": 197,
+     "fig": "65"
+    }
+   ],
+   "material": "black PVC sleeve",
+   "exact": "drawing",
+   "source": "The two ends at the glass from photos 162428, 162430 and 162433, 5 mm. The feed runs from the relay at the driver's end of the dashboard with the sill's loom and through the hole in the shelf panel (catalogue 197, no. 71, view Y), the earth goes to a screw at the pillar in the boot (no. 68, view W)",
+   "explode": [
+    0.2,
+    0.35,
+    -0.3
+   ],
+   "step": 7
+  },
+  "loom-speakers": {
+   "name": "Wires to the rear speakers",
+   "es": "Cables a los parlantes traseros",
+   "id": "wiring",
+   "catalogue": [],
+   "material": "black cable",
+   "exact": "estimated",
+   "source": "The two speakers in the rear shelf are measured by the inside group. Their wires are hidden, their route is a guess: the passenger's sill and the hole in the shelf panel",
+   "explode": [
+    0,
+    0.4,
+    -0.2
+   ],
+   "step": 7
+  }
+ }
+}

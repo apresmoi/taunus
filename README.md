@@ -1,0 +1,69 @@
+# Taunus
+
+A 3D diagnosis system for one car: a black 1983 Ford Taunus coupé GT SP5, 2.3 litre, built in Argentina.
+
+## Open it
+
+```
+cd web && npm install && npm run build && npm run preview
+```
+
+Vite prints the address. The pages: **Car** (every part, to look through and take apart), **Engine** (a photographic scan of the real engine bay, with its parts, noises and photos), **Inside** (the cabin), **Books** (Ford's parts catalogue with the numbers for this car, the workshop manual with its values and procedures, and Ford's manual for the owner). **Diagnose** on the first two pages leads from what you notice to the cause. **Compare** on the car page shows what is out of line and what was changed.
+
+**Tune** walks through engine and carburettor checks with the tools you have. Readings stay in this browser at this address. Save a file under **Readings** to back them up or move them to another device.
+
+Everything runs on this computer. The photos and scanned books are private, so don't put `web/dist` on a public server.
+
+## What is not in this repository
+
+It is public, so the owner's photos, videos and recordings stay on their computer, and with them what is made from them: the painted surfaces, the scan of the engine bay, the close-ups. So do the scans of Ford's books and the pictures from shops, which belong to others. `.gitignore` lists it all.
+
+A copy from here shows the Car and Tune pages, without pictures. The Engine, Inside and Books pages need what is missing.
+
+## What is where
+
+| Folder | What |
+| --- | --- |
+| `web/` | the website (Vite, TypeScript, three.js). `npm run build` updates `web/dist` |
+| `models/` | true-size models of the car's parts, built by scripts. Start with `models/FORMAT.md` |
+| `docs/catalogue`, `docs/manual`, `docs/owner` | Ford's parts catalogue, a workshop manual and Ford's owner's manual: page images and the data taken from them |
+| `docs/guide/` | the diagnosis guide: problems, checks, parts. `docs/guide/FORMAT.md` |
+| `docs/tuning/` | engine checks, mixture, tools and prices. `docs/tuning/FORMAT.md` |
+| `docs/inspection/` | what the photos of 24 December 2026 show that needs attention |
+| `docs/shop/` | parts for this car that shops sell. `docs/shop/FORMAT.md` |
+| `docs/alignment/` | how the car stands, how Ford built it, and what was changed. `docs/alignment/FORMAT.md` |
+| `docs/circuits/` | the electrical circuits. `docs/circuits/FORMAT.md` |
+| `docs/car.json` | what this car is, for choosing the right part numbers |
+| `audio/`, `*.mp4` | recordings of the running engine |
+| `photos-1614/`, `*.jpg` | the original photos |
+| `model/` | results of the photo reconstruction and of the noise analysis |
+| `tools/` | the scripts that make all this |
+
+## Change something
+
+The website shows copies. After changing a source, run its script and then `npm run build` in `web/`:
+
+| Changed | Run |
+| --- | --- |
+| `docs/guide`, `docs/inspection` | `python3 docs/guide/check.py`, then `python tools/guide.py` |
+| `docs/tuning` | `python3 tools/tuning.py` (includes the data check) |
+| `docs/shop` | `python tools/shop.py` |
+| `docs/alignment` | `python tools/alignment.py` |
+| `docs/circuits` | `python3 docs/circuits/check.py`, then `python tools/circuits.py` |
+| `docs/catalogue`, `docs/car.json` | `python3 docs/check.py catalogue`, then `python tools/book.py` |
+| `docs/manual`, `docs/owner`, `docs/car.json` | `python3 docs/check.py manual` or `owner`, then `python tools/manual.py manual` or `owner`. After new scans, `swift tools/numbers.swift manual` or `owner` first |
+| a model in `models/` | its own build script, then `python3 tools/models.py` |
+| new engine recordings | `tools/noise/README.md` says how to record and locate them |
+| new photos | see below |
+
+The scripts need Python 3.12 with the packages in `tools/requirements.txt`. Whatever needs much memory goes through `tools/heavy`, which runs one such job at a time.
+
+## From photos to 3D
+
+1. On Google Colab: `tools/colab/solve.py` finds where each photo was taken, `prepare.py` brings that into the engine model's coordinates.
+2. `tools/photos.py` makes the lens-corrected copies and camera files for the website.
+3. `tools/reconstruct.swift` builds the scan of the engine bay on a Mac, `tools/to_glb.py` makes it fit for the web, `tools/calibrate.py` brings its cameras in line with it, and `tools/parts.py` finds the parts on it.
+4. `tools/colab/train.py` trains the cabin scene. The black bodywork cannot be reconstructed from photos, because it mirrors its surroundings, so `models/body` is modelled by hand and fitted to the photos.
+5. `tools/colab/shapes.sh` turns single pictures into 3D shapes, for parts that no photo shows all around.
+
+Each script explains its arguments at the top.

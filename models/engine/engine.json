@@ -1,0 +1,3623 @@
+{
+ "parts": {
+  "oil-filler-cap": {
+   "name": "Oil filler cap",
+   "es": "Tapa de llenado de aceite",
+   "id": "oil-filler-cap",
+   "catalogue": [
+    {
+     "page": 279,
+     "fig": "1"
+    }
+   ],
+   "material": "plastic",
+   "exact": "scan",
+   "source": "place and size measured on the scan",
+   "explode": [-0.0341, 0.847, -0.063],
+   "step": 1
+  },
+  "spark-plug-1": {
+   "name": "Spark plug, cylinder 1",
+   "es": "Bujía, cilindro 1",
+   "id": "spark-plugs",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "10"
+    }
+   ],
+   "material": "ceramic and steel",
+   "exact": "manual",
+   "source": "14 mm thread manual p. 32, 16 mm hexagon manual p. 420, angle and reach from the drawing on manual p. 113",
+   "explode": [-0.1117, 0.1144, -0.0071],
+   "step": 1
+  },
+  "spark-plug-2": {
+   "name": "Spark plug, cylinder 2",
+   "es": "Bujía, cilindro 2",
+   "id": "spark-plugs",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "10"
+    }
+   ],
+   "material": "ceramic and steel",
+   "exact": "manual",
+   "source": "14 mm thread manual p. 32, 16 mm hexagon manual p. 420, angle and reach from the drawing on manual p. 113",
+   "explode": [-0.1117, 0.1144, -0.0071],
+   "step": 1
+  },
+  "spark-plug-3": {
+   "name": "Spark plug, cylinder 3",
+   "es": "Bujía, cilindro 3",
+   "id": "spark-plugs",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "10"
+    }
+   ],
+   "material": "ceramic and steel",
+   "exact": "manual",
+   "source": "14 mm thread manual p. 32, 16 mm hexagon manual p. 420, angle and reach from the drawing on manual p. 113",
+   "explode": [-0.1117, 0.1144, -0.0071],
+   "step": 1
+  },
+  "spark-plug-4": {
+   "name": "Spark plug, cylinder 4",
+   "es": "Bujía, cilindro 4",
+   "id": "spark-plugs",
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "10"
+    }
+   ],
+   "material": "ceramic and steel",
+   "exact": "manual",
+   "source": "14 mm thread manual p. 32, 16 mm hexagon manual p. 420, angle and reach from the drawing on manual p. 113",
+   "explode": [-0.1117, 0.1144, -0.0071],
+   "step": 1
+  },
+  "oil-filter": {
+   "name": "Oil filter",
+   "es": "Filtro de aceite",
+   "id": "oil-filter",
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "place measured in three photos, good to 2 mm; 93 x 130 mm, the shop's Wega WO-300",
+   "explode": [0.1698, 0.0066, -0.0027],
+   "step": 1
+  },
+  "distributor": {
+   "name": "Distributor (simplified)",
+   "es": "Distribuidor (simplificado)",
+   "id": "distributor",
+   "catalogue": [
+    {
+     "page": 290,
+     "fig": "1"
+    }
+   ],
+   "material": "plastic",
+   "exact": "scan",
+   "source": "top of the cap measured on the scan, the rest simplified",
+   "explode": [0.3237, 0.1623, -0.0163],
+   "step": 1
+  },
+  "distributor-gear": {
+   "name": "Distributor gear, drives the oil pump",
+   "es": "Engranaje del distribuidor, mueve la bomba de aceite",
+   "id": "distributor-gear",
+   "catalogue": [
+    {
+     "page": 290,
+     "fig": "28"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "place from the scan, size from the drawing on catalogue p. 290",
+   "explode": [0.3273, 0.0727, -0.0096],
+   "step": 1
+  },
+  "pulley-bolt": {
+   "name": "Crankshaft pulley bolt and washer",
+   "es": "Bulón y arandela de la polea del cigüeñal",
+   "id": "pulley-bolt",
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "4"
+    },
+    {
+     "page": 259,
+     "fig": "3"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "catalogue p. 259",
+   "explode": [0.0054, 0.0314, 0.4188],
+   "step": 2
+  },
+  "crankshaft-pulley": {
+   "name": "Crankshaft pulley",
+   "es": "Polea del cigüeñal",
+   "id": "crankshaft-pulley",
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "2"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "scan",
+   "source": "simplified; rim and grooves measured in the photos",
+   "explode": [0.0044, 0.0254, 0.339],
+   "step": 2
+  },
+  "timing-cover-plug": {
+   "name": "Plug over the timing mark",
+   "es": "Tapón de la marca de distribución",
+   "id": "timing-cover-plug",
+   "catalogue": [
+    {
+     "page": 251,
+     "fig": "12"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "catalogue p. 251, manual p. 41",
+   "explode": [0.0037, 0.0217, 0.2892],
+   "step": 3
+  },
+  "timing-cover": {
+   "name": "Timing belt cover",
+   "es": "Tapa de la correa de distribución",
+   "id": "timing-cover",
+   "catalogue": [
+    {
+     "page": 251,
+     "fig": "8"
+    }
+   ],
+   "material": "chromed sheet steel",
+   "exact": "scan",
+   "source": "depth and clearance round the belt measured on the scan, outline follows the belt",
+   "explode": [0.0032, 0.0187, 0.2493],
+   "step": 3
+  },
+  "belt-guide-front": {
+   "name": "Timing belt guide disc, crankshaft",
+   "es": "Disco guía de la correa, cigüeñal",
+   "id": "belt-guide-front",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "11"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "drawing",
+   "source": "catalogue p. 245",
+   "explode": [0.0026, 0.0149, 0.1994],
+   "step": 4
+  },
+  "timing-belt": {
+   "name": "Timing belt",
+   "es": "Correa de distribución",
+   "id": "timing-belt",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "10"
+    }
+   ],
+   "material": "belt rubber",
+   "exact": "catalogue",
+   "source": "129 teeth and 22 mm from the shop listing G41129X22, path from the photo on manual p. 23",
+   "explode": [0.0021, 0.0123, 0.1645],
+   "step": 4
+  },
+  "tensioner-bolts": {
+   "name": "Belt tensioner bolts",
+   "es": "Bulones del tensor",
+   "id": "tensioner-bolts",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "13"
+    },
+    {
+     "page": 245,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "place from the photo on manual p. 23",
+   "explode": [0.0019, 0.0112, 0.1496],
+   "step": 5
+  },
+  "tensioner-roller": {
+   "name": "Belt tensioner roller",
+   "es": "Rodillo tensor de la correa",
+   "id": "tensioner-roller",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "photo on manual p. 23, good to 2 mm",
+   "explode": [0.0016, 0.0093, 0.1246],
+   "step": 5
+  },
+  "tensioner-plate": {
+   "name": "Belt tensioner arm",
+   "es": "Placa del tensor de la correa",
+   "id": "tensioner-plate",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "photo on manual p. 23 and catalogue p. 245",
+   "explode": [0.0012, 0.0067, 0.0897],
+   "step": 5
+  },
+  "camshaft-sprocket-bolt": {
+   "name": "Bolt and washer, camshaft sprocket",
+   "es": "Bulón y arandela, piñón del árbol de levas",
+   "id": "sprocket-bolt",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "8"
+    },
+    {
+     "page": 245,
+     "fig": "7"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "catalogue p. 245",
+   "explode": [0.0017, 0.0097, 0.1296],
+   "step": 5
+  },
+  "camshaft-sprocket": {
+   "name": "Belt sprocket, camshaft",
+   "es": "Piñón del árbol de levas",
+   "id": "large-sprocket",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "2"
+    }
+   ],
+   "material": "sintered steel",
+   "exact": "manual",
+   "source": "38 teeth counted in the photo on manual p. 23",
+   "explode": [0.001, 0.006, 0.0798],
+   "step": 6
+  },
+  "auxiliary-shaft-sprocket-bolt": {
+   "name": "Bolt and washer, auxiliary shaft sprocket",
+   "es": "Bulón y arandela, piñón del árbol auxiliar",
+   "id": "sprocket-bolt",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "6"
+    },
+    {
+     "page": 245,
+     "fig": "5"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "catalogue p. 245",
+   "explode": [0.0017, 0.0097, 0.1296],
+   "step": 5
+  },
+  "auxiliary-shaft-sprocket": {
+   "name": "Belt sprocket, auxiliary shaft",
+   "es": "Piñón del árbol auxiliar",
+   "id": "large-sprocket",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "2"
+    }
+   ],
+   "material": "sintered steel",
+   "exact": "manual",
+   "source": "38 teeth counted in the photo on manual p. 23",
+   "explode": [0.001, 0.006, 0.0798],
+   "step": 6
+  },
+  "belt-guide-rear": {
+   "name": "Timing belt guide disc, camshaft",
+   "es": "Guía de la correa, árbol de levas",
+   "id": "belt-guide-rear",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "3"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "scan",
+   "source": "62 mm radius measured on the scan",
+   "explode": [0.0006, 0.0037, 0.0499],
+   "step": 6
+  },
+  "crankshaft-sprocket": {
+   "name": "Belt sprocket, crankshaft",
+   "es": "Piñón del cigüeñal",
+   "id": "crankshaft-sprocket",
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "1"
+    }
+   ],
+   "material": "sintered steel",
+   "exact": "manual",
+   "source": "19 teeth counted in the photo on manual p. 23",
+   "explode": [0.0015, 0.0086, 0.1147],
+   "step": 6
+  },
+  "valve-cover": {
+   "name": "Valve cover",
+   "es": "Tapa de balancines",
+   "id": "valve-cover",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "21"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "scan",
+   "source": "walls, flange, bolts and rounded ends measured in five photos and on the scan, good to 3 mm; its rear end stands 5 mm too far back, to clear the camshaft",
+   "explode": [-0.0289, 0.7174, -0.0534],
+   "step": 7
+  },
+  "valve-cover-gasket": {
+   "name": "Valve cover gasket",
+   "es": "Junta de la tapa de balancines",
+   "id": "valve-cover-gasket",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "22"
+    }
+   ],
+   "material": "cork",
+   "exact": "estimated",
+   "source": "follows the rail of the head",
+   "explode": [-0.0277, 0.6875, -0.0512],
+   "step": 7
+  },
+  "cam-follower-exhaust-1": {
+   "name": "Cam follower, exhaust, cylinder 1",
+   "es": "Balancín, escape, cilindro 1",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-exhaust-1": {
+   "name": "Hydraulic lash adjuster, exhaust, cylinder 1",
+   "es": "Compensador hidráulico (botador), escape, cilindro 1",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-exhaust-1": {
+   "name": "Valve keepers, exhaust, cylinder 1",
+   "es": "Trabas del resorte, escape, cilindro 1",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0339, 0.5168, -0.0383],
+   "step": 9
+  },
+  "valve-spring-retainer-exhaust-1": {
+   "name": "Valve spring retainer, exhaust, cylinder 1",
+   "es": "Retén del resorte, escape, cilindro 1",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0305, 0.4971, -0.0369],
+   "step": 9
+  },
+  "valve-spring-exhaust-1": {
+   "name": "Valve spring, exhaust, cylinder 1",
+   "es": "Resorte de válvula, escape, cilindro 1",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0262, 0.4726, -0.0351],
+   "step": 9
+  },
+  "valve-stem-seal-exhaust-1": {
+   "name": "Valve stem seal, exhaust, cylinder 1",
+   "es": "Sello del vástago, escape, cilindro 1",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0228, 0.4529, -0.0337],
+   "step": 9
+  },
+  "valve-exhaust-1": {
+   "name": "Exhaust valve, cylinder 1",
+   "es": "Válvula de escape, cilindro 1",
+   "id": "valve-exhaust",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "16"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "38.1 mm across, stem 8.67 mm, manual p. 14 and p. 15",
+   "explode": [-0.0041, 0.3448, -0.0258],
+   "step": 9
+  },
+  "cam-follower-intake-1": {
+   "name": "Cam follower, intake, cylinder 1",
+   "es": "Balancín, admisión, cilindro 1",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-intake-1": {
+   "name": "Hydraulic lash adjuster, intake, cylinder 1",
+   "es": "Compensador hidráulico (botador), admisión, cilindro 1",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-intake-1": {
+   "name": "Valve keepers, intake, cylinder 1",
+   "es": "Trabas del resorte, admisión, cilindro 1",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0078, 0.5178, -0.0387],
+   "step": 9
+  },
+  "valve-spring-retainer-intake-1": {
+   "name": "Valve spring retainer, intake, cylinder 1",
+   "es": "Retén del resorte, admisión, cilindro 1",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0096, 0.4979, -0.0372],
+   "step": 9
+  },
+  "valve-spring-intake-1": {
+   "name": "Valve spring, intake, cylinder 1",
+   "es": "Resorte de válvula, admisión, cilindro 1",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0119, 0.4731, -0.0353],
+   "step": 9
+  },
+  "valve-stem-seal-intake-1": {
+   "name": "Valve stem seal, intake, cylinder 1",
+   "es": "Sello del vástago, admisión, cilindro 1",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0137, 0.4533, -0.0338],
+   "step": 9
+  },
+  "valve-intake-1": {
+   "name": "Intake valve, cylinder 1",
+   "es": "Válvula de admisión, cilindro 1",
+   "id": "valve-intake",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "14"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "44.6 mm across, stem 8.70 mm, manual p. 14 and p. 15",
+   "explode": [-0.0207, 0.3768, -0.028],
+   "step": 9
+  },
+  "cam-follower-exhaust-2": {
+   "name": "Cam follower, exhaust, cylinder 2",
+   "es": "Balancín, escape, cilindro 2",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-exhaust-2": {
+   "name": "Hydraulic lash adjuster, exhaust, cylinder 2",
+   "es": "Compensador hidráulico (botador), escape, cilindro 2",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-exhaust-2": {
+   "name": "Valve keepers, exhaust, cylinder 2",
+   "es": "Trabas del resorte, escape, cilindro 2",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0339, 0.5168, -0.0383],
+   "step": 9
+  },
+  "valve-spring-retainer-exhaust-2": {
+   "name": "Valve spring retainer, exhaust, cylinder 2",
+   "es": "Retén del resorte, escape, cilindro 2",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0305, 0.4971, -0.0369],
+   "step": 9
+  },
+  "valve-spring-exhaust-2": {
+   "name": "Valve spring, exhaust, cylinder 2",
+   "es": "Resorte de válvula, escape, cilindro 2",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0262, 0.4726, -0.0351],
+   "step": 9
+  },
+  "valve-stem-seal-exhaust-2": {
+   "name": "Valve stem seal, exhaust, cylinder 2",
+   "es": "Sello del vástago, escape, cilindro 2",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0228, 0.4529, -0.0337],
+   "step": 9
+  },
+  "valve-exhaust-2": {
+   "name": "Exhaust valve, cylinder 2",
+   "es": "Válvula de escape, cilindro 2",
+   "id": "valve-exhaust",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "16"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "38.1 mm across, stem 8.67 mm, manual p. 14 and p. 15",
+   "explode": [-0.0041, 0.3448, -0.0258],
+   "step": 9
+  },
+  "cam-follower-intake-2": {
+   "name": "Cam follower, intake, cylinder 2",
+   "es": "Balancín, admisión, cilindro 2",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-intake-2": {
+   "name": "Hydraulic lash adjuster, intake, cylinder 2",
+   "es": "Compensador hidráulico (botador), admisión, cilindro 2",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-intake-2": {
+   "name": "Valve keepers, intake, cylinder 2",
+   "es": "Trabas del resorte, admisión, cilindro 2",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0078, 0.5178, -0.0387],
+   "step": 9
+  },
+  "valve-spring-retainer-intake-2": {
+   "name": "Valve spring retainer, intake, cylinder 2",
+   "es": "Retén del resorte, admisión, cilindro 2",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0096, 0.4979, -0.0372],
+   "step": 9
+  },
+  "valve-spring-intake-2": {
+   "name": "Valve spring, intake, cylinder 2",
+   "es": "Resorte de válvula, admisión, cilindro 2",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0119, 0.4731, -0.0353],
+   "step": 9
+  },
+  "valve-stem-seal-intake-2": {
+   "name": "Valve stem seal, intake, cylinder 2",
+   "es": "Sello del vástago, admisión, cilindro 2",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0137, 0.4533, -0.0338],
+   "step": 9
+  },
+  "valve-intake-2": {
+   "name": "Intake valve, cylinder 2",
+   "es": "Válvula de admisión, cilindro 2",
+   "id": "valve-intake",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "14"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "44.6 mm across, stem 8.70 mm, manual p. 14 and p. 15",
+   "explode": [-0.0207, 0.3768, -0.028],
+   "step": 9
+  },
+  "cam-follower-exhaust-3": {
+   "name": "Cam follower, exhaust, cylinder 3",
+   "es": "Balancín, escape, cilindro 3",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-exhaust-3": {
+   "name": "Hydraulic lash adjuster, exhaust, cylinder 3",
+   "es": "Compensador hidráulico (botador), escape, cilindro 3",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-exhaust-3": {
+   "name": "Valve keepers, exhaust, cylinder 3",
+   "es": "Trabas del resorte, escape, cilindro 3",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0339, 0.5168, -0.0383],
+   "step": 9
+  },
+  "valve-spring-retainer-exhaust-3": {
+   "name": "Valve spring retainer, exhaust, cylinder 3",
+   "es": "Retén del resorte, escape, cilindro 3",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0305, 0.4971, -0.0369],
+   "step": 9
+  },
+  "valve-spring-exhaust-3": {
+   "name": "Valve spring, exhaust, cylinder 3",
+   "es": "Resorte de válvula, escape, cilindro 3",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0262, 0.4726, -0.0351],
+   "step": 9
+  },
+  "valve-stem-seal-exhaust-3": {
+   "name": "Valve stem seal, exhaust, cylinder 3",
+   "es": "Sello del vástago, escape, cilindro 3",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0228, 0.4529, -0.0337],
+   "step": 9
+  },
+  "valve-exhaust-3": {
+   "name": "Exhaust valve, cylinder 3",
+   "es": "Válvula de escape, cilindro 3",
+   "id": "valve-exhaust",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "16"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "38.1 mm across, stem 8.67 mm, manual p. 14 and p. 15",
+   "explode": [-0.0041, 0.3448, -0.0258],
+   "step": 9
+  },
+  "cam-follower-intake-3": {
+   "name": "Cam follower, intake, cylinder 3",
+   "es": "Balancín, admisión, cilindro 3",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-intake-3": {
+   "name": "Hydraulic lash adjuster, intake, cylinder 3",
+   "es": "Compensador hidráulico (botador), admisión, cilindro 3",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-intake-3": {
+   "name": "Valve keepers, intake, cylinder 3",
+   "es": "Trabas del resorte, admisión, cilindro 3",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0078, 0.5178, -0.0387],
+   "step": 9
+  },
+  "valve-spring-retainer-intake-3": {
+   "name": "Valve spring retainer, intake, cylinder 3",
+   "es": "Retén del resorte, admisión, cilindro 3",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0096, 0.4979, -0.0372],
+   "step": 9
+  },
+  "valve-spring-intake-3": {
+   "name": "Valve spring, intake, cylinder 3",
+   "es": "Resorte de válvula, admisión, cilindro 3",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0119, 0.4731, -0.0353],
+   "step": 9
+  },
+  "valve-stem-seal-intake-3": {
+   "name": "Valve stem seal, intake, cylinder 3",
+   "es": "Sello del vástago, admisión, cilindro 3",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0137, 0.4533, -0.0338],
+   "step": 9
+  },
+  "valve-intake-3": {
+   "name": "Intake valve, cylinder 3",
+   "es": "Válvula de admisión, cilindro 3",
+   "id": "valve-intake",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "14"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "44.6 mm across, stem 8.70 mm, manual p. 14 and p. 15",
+   "explode": [-0.0207, 0.3768, -0.028],
+   "step": 9
+  },
+  "cam-follower-exhaust-4": {
+   "name": "Cam follower, exhaust, cylinder 4",
+   "es": "Balancín, escape, cilindro 4",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-exhaust-4": {
+   "name": "Hydraulic lash adjuster, exhaust, cylinder 4",
+   "es": "Compensador hidráulico (botador), escape, cilindro 4",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-exhaust-4": {
+   "name": "Valve keepers, exhaust, cylinder 4",
+   "es": "Trabas del resorte, escape, cilindro 4",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0339, 0.5168, -0.0383],
+   "step": 9
+  },
+  "valve-spring-retainer-exhaust-4": {
+   "name": "Valve spring retainer, exhaust, cylinder 4",
+   "es": "Retén del resorte, escape, cilindro 4",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0305, 0.4971, -0.0369],
+   "step": 9
+  },
+  "valve-spring-exhaust-4": {
+   "name": "Valve spring, exhaust, cylinder 4",
+   "es": "Resorte de válvula, escape, cilindro 4",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0262, 0.4726, -0.0351],
+   "step": 9
+  },
+  "valve-stem-seal-exhaust-4": {
+   "name": "Valve stem seal, exhaust, cylinder 4",
+   "es": "Sello del vástago, escape, cilindro 4",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0228, 0.4529, -0.0337],
+   "step": 9
+  },
+  "valve-exhaust-4": {
+   "name": "Exhaust valve, cylinder 4",
+   "es": "Válvula de escape, cilindro 4",
+   "id": "valve-exhaust",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "16"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "38.1 mm across, stem 8.67 mm, manual p. 14 and p. 15",
+   "explode": [-0.0041, 0.3448, -0.0258],
+   "step": 9
+  },
+  "cam-follower-intake-4": {
+   "name": "Cam follower, intake, cylinder 4",
+   "es": "Balancín, admisión, cilindro 4",
+   "id": "cam-follower",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "6"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "shape from the drawing on manual p. 120, lever ratio 1.64",
+   "explode": [-0.0219, 0.5431, -0.0404],
+   "step": 8
+  },
+  "lash-adjuster-intake-4": {
+   "name": "Hydraulic lash adjuster, intake, cylinder 4",
+   "es": "Compensador hidráulico (botador), admisión, cilindro 4",
+   "id": "lash-adjusters",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "7"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "21.40 mm across manual p. 16, shape from the drawing on manual p. 25",
+   "explode": [-0.0199, 0.4932, -0.0367],
+   "step": 9
+  },
+  "valve-keepers-intake-4": {
+   "name": "Valve keepers, intake, cylinder 4",
+   "es": "Trabas del resorte, admisión, cilindro 4",
+   "id": "valve-keepers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "20"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "estimated",
+   "source": "fit the stem and the retainer",
+   "explode": [-0.0078, 0.5178, -0.0387],
+   "step": 9
+  },
+  "valve-spring-retainer-intake-4": {
+   "name": "Valve spring retainer, intake, cylinder 4",
+   "es": "Retén del resorte, admisión, cilindro 4",
+   "id": "valve-spring-retainer",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "fits the spring",
+   "explode": [-0.0096, 0.4979, -0.0372],
+   "step": 9
+  },
+  "valve-spring-intake-4": {
+   "name": "Valve spring, intake, cylinder 4",
+   "es": "Resorte de válvula, admisión, cilindro 4",
+   "id": "valve-spring",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "18"
+    }
+   ],
+   "material": "spring steel",
+   "exact": "manual",
+   "source": "installed length manual p. 118; wire and coil follow from the loads on manual p. 16",
+   "explode": [-0.0119, 0.4731, -0.0353],
+   "step": 9
+  },
+  "valve-stem-seal-intake-4": {
+   "name": "Valve stem seal, intake, cylinder 4",
+   "es": "Sello del vástago, admisión, cilindro 4",
+   "id": "valve-stem-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 118",
+   "explode": [-0.0137, 0.4533, -0.0338],
+   "step": 9
+  },
+  "valve-intake-4": {
+   "name": "Intake valve, cylinder 4",
+   "es": "Válvula de admisión, cilindro 4",
+   "id": "valve-intake",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "14"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "44.6 mm across, stem 8.70 mm, manual p. 14 and p. 15",
+   "explode": [-0.0207, 0.3768, -0.028],
+   "step": 9
+  },
+  "camshaft-plate": {
+   "name": "Camshaft retaining plate",
+   "es": "Placa retén del árbol de levas",
+   "id": "camshaft-plate",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "3"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "manual p. 117",
+   "explode": [-0.0176, 0.414, -0.091],
+   "step": 8
+  },
+  "camshaft-seal": {
+   "name": "Front oil seal, camshaft",
+   "es": "Sello de aceite delantero, árbol de levas",
+   "id": "front-oil-seals",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "5"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "catalogue p. 247",
+   "explode": [-0.0161, 0.423, 0.0287],
+   "step": 8
+  },
+  "camshaft": {
+   "name": "Camshaft",
+   "es": "Árbol de levas",
+   "id": "camshaft",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "1"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "journals manual p. 12; lobes worked out from the lift and timing on manual p. 13, which belong to the camshaft D4FZ-6250-A. The SP engine has its own, 78BR-6250-A, catalogue p. 248, for which neither book gives them",
+   "explode": [-0.0243, 0.6028, -0.0449],
+   "step": 8
+  },
+  "camshaft-bearing-1": {
+   "name": "Camshaft bearing 1",
+   "es": "Cojinete del árbol de levas 1",
+   "id": "camshaft-bearing",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "45.05 mm bore, manual p. 13",
+   "explode": [-0.0195, 0.4833, -0.036],
+   "step": 9
+  },
+  "camshaft-bearing-2": {
+   "name": "Camshaft bearing 2",
+   "es": "Cojinete del árbol de levas 2",
+   "id": "camshaft-bearing",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "45.05 mm bore, manual p. 13",
+   "explode": [-0.0195, 0.4833, -0.036],
+   "step": 9
+  },
+  "camshaft-bearing-3": {
+   "name": "Camshaft bearing 3",
+   "es": "Cojinete del árbol de levas 3",
+   "id": "camshaft-bearing",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "45.05 mm bore, manual p. 13",
+   "explode": [-0.0195, 0.4833, -0.036],
+   "step": 9
+  },
+  "camshaft-bearing-4": {
+   "name": "Camshaft bearing 4",
+   "es": "Cojinete del árbol de levas 4",
+   "id": "camshaft-bearing",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "45.05 mm bore, manual p. 13",
+   "explode": [-0.0195, 0.4833, -0.036],
+   "step": 9
+  },
+  "head-bolts": {
+   "name": "Cylinder head bolts (10)",
+   "es": "Bulones de la tapa de cilindros (10)",
+   "id": "head-bolts",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "ten bolts manual p. 51, places from the drawings on catalogue p. 240 and p. 247",
+   "explode": [-0.0261, 0.6477, -0.0482],
+   "step": 9
+  },
+  "cylinder-head": {
+   "name": "Cylinder head",
+   "es": "Tapa de cilindros",
+   "id": "cylinder-head",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "8"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "section on manual p. 113; chamber 65.2 cm3 manual p. 9; bearings, guides and seats manual p. 13 and p. 14; ports where the manifolds in the photos meet the head",
+   "explode": [-0.0168, 0.4185, -0.0312],
+   "step": 9
+  },
+  "head-gasket": {
+   "name": "Cylinder head gasket",
+   "es": "Junta de la tapa de cilindros",
+   "id": "head-gasket",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "11"
+    }
+   ],
+   "material": "steel and asbestos",
+   "exact": "manual",
+   "source": "1.2 mm thick, manual p. 13",
+   "explode": [-0.0154, 0.3836, -0.0286],
+   "step": 9
+  },
+  "oil-pan-bolts": {
+   "name": "Oil pan bolts",
+   "es": "Tornillos del cárter",
+   "id": "oil-pan-bolts",
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "9"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "sizes catalogue p. 256, places estimated",
+   "explode": [0.0188, -0.4683, 0.0349],
+   "step": 10
+  },
+  "oil-pan": {
+   "name": "Oil pan",
+   "es": "Cárter",
+   "id": "oil-sump",
+   "catalogue": [
+    {
+     "page": 255,
+     "fig": "1"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "drawing",
+   "source": "catalogue p. 255",
+   "explode": [0.016, -0.3986, 0.0297],
+   "step": 10
+  },
+  "oil-pickup": {
+   "name": "Oil pump pickup and strainer",
+   "es": "Colector de la bomba de aceite",
+   "id": "oil-pump",
+   "catalogue": [
+    {
+     "page": 253,
+     "fig": "13"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "catalogue p. 253, path estimated",
+   "explode": [0.0692, -0.2268, 0.0161],
+   "step": 11
+  },
+  "oil-pump-cover": {
+   "name": "Oil pump cover",
+   "es": "Tapa de la bomba de aceite",
+   "id": "oil-pump",
+   "catalogue": [
+    {
+     "page": 253,
+     "fig": "4"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "catalogue p. 253",
+   "explode": [0.0523, -0.1968, 0.0141],
+   "step": 11
+  },
+  "oil-pump-outer-rotor": {
+   "name": "Oil pump outer rotor",
+   "es": "Rotor exterior de la bomba de aceite",
+   "id": "oil-pump",
+   "catalogue": [
+    {
+     "page": 253,
+     "fig": "3"
+    }
+   ],
+   "material": "sintered steel",
+   "exact": "manual",
+   "source": "40 mm high manual p. 20, five hollows manual p. 26, width estimated",
+   "explode": [0.0656, -0.1593, 0.0111],
+   "step": 11
+  },
+  "oil-pump-inner-rotor": {
+   "name": "Oil pump inner rotor and shaft",
+   "es": "Rotor interior y eje de la bomba de aceite",
+   "id": "oil-pump",
+   "catalogue": [
+    {
+     "page": 253,
+     "fig": "3"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "40 mm high manual p. 20, four lobes manual p. 26, width estimated",
+   "explode": [0.0823, -0.1123, 0.0074],
+   "step": 11
+  },
+  "oil-pump-body": {
+   "name": "Oil pump body",
+   "es": "Cuerpo de la bomba de aceite",
+   "id": "oil-pump",
+   "catalogue": [
+    {
+     "page": 253,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "catalogue p. 253",
+   "explode": [0.1023, -0.0559, 0.0029],
+   "step": 11
+  },
+  "oil-pump-bolts": {
+   "name": "Oil pump bolts (2)",
+   "es": "Bulones de la bomba de aceite (2)",
+   "id": "oil-pump",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "two bolts manual p. 64, places from the drawing on manual p. 110",
+   "explode": [0.0356, -0.2438, 0.0178],
+   "step": 11
+  },
+  "oil-pump-shaft": {
+   "name": "Oil pump drive shaft",
+   "es": "Eje intermedio de la bomba de aceite",
+   "id": "oil-pump",
+   "catalogue": [
+    {
+     "page": 253,
+     "fig": "7"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "catalogue p. 253, manual p. 65",
+   "explode": [0.1207, -0.0042, -0.0012],
+   "step": 11
+  },
+  "piston-1": {
+   "name": "Piston, cylinder 1",
+   "es": "Pistón, cilindro 1",
+   "id": "piston",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "10"
+    }
+   ],
+   "material": "aluminium alloy",
+   "exact": "manual",
+   "source": "95.96 mm across manual p. 16, weight manual p. 18; heights estimated",
+   "explode": [-0.0138, 0.3418, -0.0254],
+   "step": 12
+  },
+  "piston-pin-1": {
+   "name": "Piston pin, cylinder 1",
+   "es": "Perno de pistón, cilindro 1",
+   "id": "piston-pin",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "4"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "diameter, length and weight manual p. 18",
+   "explode": [-0.0117, 0.29, -0.0216],
+   "step": 12
+  },
+  "compression-ring-1": {
+   "name": "Top compression ring, cylinder 1",
+   "es": "Aro de compresión superior, cilindro 1",
+   "id": "compression-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0162, 0.4036, -0.03],
+   "step": 12
+  },
+  "compression-ring-second-1": {
+   "name": "Second compression ring, cylinder 1",
+   "es": "Aro de compresión inferior, cilindro 1",
+   "id": "compression-ring-second",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0157, 0.3896, -0.029],
+   "step": 12
+  },
+  "oil-ring-1": {
+   "name": "Oil control ring, cylinder 1",
+   "es": "Aro de control de aceite, cilindro 1",
+   "id": "oil-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "manual p. 91; gap manual p. 18",
+   "explode": [-0.0151, 0.3757, -0.028],
+   "step": 12
+  },
+  "connecting-rod-1": {
+   "name": "Connecting rod, cylinder 1",
+   "es": "Biela, cilindro 1",
+   "id": "connecting-rod",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "length and bores manual p. 18 and p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0102, 0.2541, -0.0189],
+   "step": 12
+  },
+  "rod-bearing-upper-1": {
+   "name": "Connecting rod bearing, upper half, cylinder 1",
+   "es": "Cojinete de biela, mitad superior, cilindro 1",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.0099, 0.2451, -0.0182],
+   "step": 12
+  },
+  "rod-bearing-lower-1": {
+   "name": "Connecting rod bearing, lower half, cylinder 1",
+   "es": "Cojinete de biela, mitad inferior, cilindro 1",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.0093, 0.2322, -0.0173],
+   "step": 12
+  },
+  "rod-cap-1": {
+   "name": "Connecting rod cap, cylinder 1",
+   "es": "Tapa de biela, cilindro 1",
+   "id": "rod-cap",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "bore manual p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0089, 0.2222, -0.0165],
+   "step": 12
+  },
+  "rod-bolts-1": {
+   "name": "Connecting rod bolts and nuts, cylinder 1",
+   "es": "Bulones y tuercas de biela, cilindro 1",
+   "id": "rod-bolts",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "13"
+    },
+    {
+     "page": 242,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 242",
+   "explode": [-0.0084, 0.2083, -0.0155],
+   "step": 12
+  },
+  "piston-2": {
+   "name": "Piston, cylinder 2",
+   "es": "Pistón, cilindro 2",
+   "id": "piston",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "10"
+    }
+   ],
+   "material": "aluminium alloy",
+   "exact": "manual",
+   "source": "95.96 mm across manual p. 16, weight manual p. 18; heights estimated",
+   "explode": [-0.0169, 0.4209, -0.0313],
+   "step": 12
+  },
+  "piston-pin-2": {
+   "name": "Piston pin, cylinder 2",
+   "es": "Perno de pistón, cilindro 2",
+   "id": "piston-pin",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "4"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "diameter, length and weight manual p. 18",
+   "explode": [-0.0149, 0.3691, -0.0275],
+   "step": 12
+  },
+  "compression-ring-2": {
+   "name": "Top compression ring, cylinder 2",
+   "es": "Aro de compresión superior, cilindro 2",
+   "id": "compression-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0194, 0.4827, -0.0359],
+   "step": 12
+  },
+  "compression-ring-second-2": {
+   "name": "Second compression ring, cylinder 2",
+   "es": "Aro de compresión inferior, cilindro 2",
+   "id": "compression-ring-second",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0189, 0.4687, -0.0349],
+   "step": 12
+  },
+  "oil-ring-2": {
+   "name": "Oil control ring, cylinder 2",
+   "es": "Aro de control de aceite, cilindro 2",
+   "id": "oil-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "manual p. 91; gap manual p. 18",
+   "explode": [-0.0183, 0.4548, -0.0339],
+   "step": 12
+  },
+  "connecting-rod-2": {
+   "name": "Connecting rod, cylinder 2",
+   "es": "Biela, cilindro 2",
+   "id": "connecting-rod",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "length and bores manual p. 18 and p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0134, 0.3332, -0.0248],
+   "step": 12
+  },
+  "rod-bearing-upper-2": {
+   "name": "Connecting rod bearing, upper half, cylinder 2",
+   "es": "Cojinete de biela, mitad superior, cilindro 2",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.013, 0.3242, -0.0241],
+   "step": 12
+  },
+  "rod-bearing-lower-2": {
+   "name": "Connecting rod bearing, lower half, cylinder 2",
+   "es": "Cojinete de biela, mitad inferior, cilindro 2",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.0125, 0.3113, -0.0232],
+   "step": 12
+  },
+  "rod-cap-2": {
+   "name": "Connecting rod cap, cylinder 2",
+   "es": "Tapa de biela, cilindro 2",
+   "id": "rod-cap",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "bore manual p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0121, 0.3013, -0.0224],
+   "step": 12
+  },
+  "rod-bolts-2": {
+   "name": "Connecting rod bolts and nuts, cylinder 2",
+   "es": "Bulones y tuercas de biela, cilindro 2",
+   "id": "rod-bolts",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "13"
+    },
+    {
+     "page": 242,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 242",
+   "explode": [-0.0116, 0.2874, -0.0214],
+   "step": 12
+  },
+  "piston-3": {
+   "name": "Piston, cylinder 3",
+   "es": "Pistón, cilindro 3",
+   "id": "piston",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "10"
+    }
+   ],
+   "material": "aluminium alloy",
+   "exact": "manual",
+   "source": "95.96 mm across manual p. 16, weight manual p. 18; heights estimated",
+   "explode": [-0.0169, 0.4209, -0.0313],
+   "step": 12
+  },
+  "piston-pin-3": {
+   "name": "Piston pin, cylinder 3",
+   "es": "Perno de pistón, cilindro 3",
+   "id": "piston-pin",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "4"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "diameter, length and weight manual p. 18",
+   "explode": [-0.0149, 0.3691, -0.0275],
+   "step": 12
+  },
+  "compression-ring-3": {
+   "name": "Top compression ring, cylinder 3",
+   "es": "Aro de compresión superior, cilindro 3",
+   "id": "compression-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0194, 0.4827, -0.0359],
+   "step": 12
+  },
+  "compression-ring-second-3": {
+   "name": "Second compression ring, cylinder 3",
+   "es": "Aro de compresión inferior, cilindro 3",
+   "id": "compression-ring-second",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0189, 0.4687, -0.0349],
+   "step": 12
+  },
+  "oil-ring-3": {
+   "name": "Oil control ring, cylinder 3",
+   "es": "Aro de control de aceite, cilindro 3",
+   "id": "oil-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "manual p. 91; gap manual p. 18",
+   "explode": [-0.0183, 0.4548, -0.0339],
+   "step": 12
+  },
+  "connecting-rod-3": {
+   "name": "Connecting rod, cylinder 3",
+   "es": "Biela, cilindro 3",
+   "id": "connecting-rod",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "length and bores manual p. 18 and p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0134, 0.3332, -0.0248],
+   "step": 12
+  },
+  "rod-bearing-upper-3": {
+   "name": "Connecting rod bearing, upper half, cylinder 3",
+   "es": "Cojinete de biela, mitad superior, cilindro 3",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.013, 0.3242, -0.0241],
+   "step": 12
+  },
+  "rod-bearing-lower-3": {
+   "name": "Connecting rod bearing, lower half, cylinder 3",
+   "es": "Cojinete de biela, mitad inferior, cilindro 3",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.0125, 0.3113, -0.0232],
+   "step": 12
+  },
+  "rod-cap-3": {
+   "name": "Connecting rod cap, cylinder 3",
+   "es": "Tapa de biela, cilindro 3",
+   "id": "rod-cap",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "bore manual p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0121, 0.3013, -0.0224],
+   "step": 12
+  },
+  "rod-bolts-3": {
+   "name": "Connecting rod bolts and nuts, cylinder 3",
+   "es": "Bulones y tuercas de biela, cilindro 3",
+   "id": "rod-bolts",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "13"
+    },
+    {
+     "page": 242,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 242",
+   "explode": [-0.0116, 0.2874, -0.0214],
+   "step": 12
+  },
+  "piston-4": {
+   "name": "Piston, cylinder 4",
+   "es": "Pistón, cilindro 4",
+   "id": "piston",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "10"
+    }
+   ],
+   "material": "aluminium alloy",
+   "exact": "manual",
+   "source": "95.96 mm across manual p. 16, weight manual p. 18; heights estimated",
+   "explode": [-0.0138, 0.3418, -0.0254],
+   "step": 12
+  },
+  "piston-pin-4": {
+   "name": "Piston pin, cylinder 4",
+   "es": "Perno de pistón, cilindro 4",
+   "id": "piston-pin",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "4"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "diameter, length and weight manual p. 18",
+   "explode": [-0.0117, 0.29, -0.0216],
+   "step": 12
+  },
+  "compression-ring-4": {
+   "name": "Top compression ring, cylinder 4",
+   "es": "Aro de compresión superior, cilindro 4",
+   "id": "compression-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0162, 0.4036, -0.03],
+   "step": 12
+  },
+  "compression-ring-second-4": {
+   "name": "Second compression ring, cylinder 4",
+   "es": "Aro de compresión inferior, cilindro 4",
+   "id": "compression-ring-second",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "1.97 mm thick, gap 0.38 mm, manual p. 18",
+   "explode": [-0.0157, 0.3896, -0.029],
+   "step": 12
+  },
+  "oil-ring-4": {
+   "name": "Oil control ring, cylinder 4",
+   "es": "Aro de control de aceite, cilindro 4",
+   "id": "oil-ring",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "11"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "manual p. 91; gap manual p. 18",
+   "explode": [-0.0151, 0.3757, -0.028],
+   "step": 12
+  },
+  "connecting-rod-4": {
+   "name": "Connecting rod, cylinder 4",
+   "es": "Biela, cilindro 4",
+   "id": "connecting-rod",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "length and bores manual p. 18 and p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0102, 0.2541, -0.0189],
+   "step": 12
+  },
+  "rod-bearing-upper-4": {
+   "name": "Connecting rod bearing, upper half, cylinder 4",
+   "es": "Cojinete de biela, mitad superior, cilindro 4",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.0099, 0.2451, -0.0182],
+   "step": 12
+  },
+  "rod-bearing-lower-4": {
+   "name": "Connecting rod bearing, lower half, cylinder 4",
+   "es": "Cojinete de biela, mitad inferior, cilindro 4",
+   "id": "rod-bearing",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "15"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "clearance and bores manual p. 19",
+   "explode": [-0.0093, 0.2322, -0.0173],
+   "step": 12
+  },
+  "rod-cap-4": {
+   "name": "Connecting rod cap, cylinder 4",
+   "es": "Tapa de biela, cilindro 4",
+   "id": "rod-cap",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "12"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "bore manual p. 19; outline made to match the weight on manual p. 19",
+   "explode": [-0.0089, 0.2222, -0.0165],
+   "step": 12
+  },
+  "rod-bolts-4": {
+   "name": "Connecting rod bolts and nuts, cylinder 4",
+   "es": "Bulones y tuercas de biela, cilindro 4",
+   "id": "rod-bolts",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "13"
+    },
+    {
+     "page": 242,
+     "fig": "14"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 242",
+   "explode": [-0.0084, 0.2083, -0.0155],
+   "step": 12
+  },
+  "flywheel-bolts": {
+   "name": "Flywheel bolts (6)",
+   "es": "Bulones del volante (6)",
+   "id": "flywheel-bolts",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "21"
+    }
+   ],
+   "material": "steel",
+   "exact": "manual",
+   "source": "six bolts manual p. 59, size estimated",
+   "explode": [-0.0036, -0.0209, -0.2792],
+   "step": 13
+  },
+  "ring-gear": {
+   "name": "Starter ring gear",
+   "es": "Corona de arranque",
+   "id": "ring-gear",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "22"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "catalogue",
+   "source": "132 teeth, 286 mm across: Traxion M-552, sold for the Taunus 2.0 and 2.3",
+   "explode": [-0.0024, -0.0142, -0.1895],
+   "step": 13
+  },
+  "flywheel": {
+   "name": "Flywheel",
+   "es": "Volante",
+   "id": "flywheel",
+   "catalogue": [
+    {
+     "page": 298,
+     "fig": "20"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "drawing",
+   "source": "catalogue p. 298, size estimated",
+   "explode": [-0.0018, -0.0105, -0.1396],
+   "step": 13
+  },
+  "pilot-bearing": {
+   "name": "Clutch pilot bearing",
+   "es": "Cojinete piloto",
+   "id": "pilot-bearing",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "manual",
+   "source": "21.0 mm bore manual p. 12, 4.25 mm deep manual p. 123",
+   "explode": [-0.0012, -0.0067, -0.0897],
+   "step": 13
+  },
+  "front-seal": {
+   "name": "Front oil seal, crankshaft",
+   "es": "Sello de aceite delantero, cigüeñal",
+   "id": "front-oil-seals",
+   "catalogue": [
+    {
+     "page": 251,
+     "fig": "6"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "catalogue p. 251, the same seal as on the camshaft",
+   "explode": [0.0014, 0.0082, 0.1097],
+   "step": 14
+  },
+  "front-cover": {
+   "name": "Crankshaft seal cover",
+   "es": "Placa soporte del sello del cigüeñal",
+   "id": "front-cover",
+   "catalogue": [
+    {
+     "page": 251,
+     "fig": "1"
+    }
+   ],
+   "material": "aluminium alloy",
+   "exact": "drawing",
+   "source": "catalogue p. 251",
+   "explode": [0.0009, 0.0052, 0.0698],
+   "step": 14
+  },
+  "auxiliary-shaft-seal": {
+   "name": "Front oil seal, auxiliary shaft",
+   "es": "Sello de aceite delantero, árbol auxiliar",
+   "id": "front-oil-seals",
+   "catalogue": [
+    {
+     "page": 251,
+     "fig": "5"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "catalogue p. 251, the same seal as on the camshaft",
+   "explode": [0.2226, 0.0247, 0.2109],
+   "step": 14
+  },
+  "auxiliary-shaft-cover": {
+   "name": "Auxiliary shaft seal cover",
+   "es": "Placa soporte del sello del árbol auxiliar",
+   "id": "auxiliary-shaft-cover",
+   "catalogue": [
+    {
+     "page": 251,
+     "fig": "2"
+    }
+   ],
+   "material": "aluminium alloy",
+   "exact": "drawing",
+   "source": "catalogue p. 251",
+   "explode": [0.2222, 0.0228, 0.186],
+   "step": 14
+  },
+  "main-cap-bolts-1": {
+   "name": "Main bearing cap bolts 1",
+   "es": "Bulones de la tapa de bancada 1",
+   "id": "main-cap-bolts",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "3"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 240",
+   "explode": [0.0132, -0.3288, 0.0245],
+   "step": 15
+  },
+  "main-cap-1": {
+   "name": "Main bearing cap 1",
+   "es": "Tapa de bancada 1",
+   "id": "main-cap",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "bore manual p. 10; outline from the drawing on catalogue p. 240",
+   "explode": [0.0098, -0.2441, 0.0182],
+   "step": 15
+  },
+  "main-bearing-lower-1": {
+   "name": "Main bearing 1, lower half",
+   "es": "Cojinete de bancada 1, mitad inferior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.0086, -0.2142, 0.0159],
+   "step": 15
+  },
+  "main-bearing-upper-1": {
+   "name": "Main bearing 1, upper half",
+   "es": "Cojinete de bancada 1, mitad superior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.003, -0.0747, 0.0056],
+   "step": 15
+  },
+  "main-cap-bolts-2": {
+   "name": "Main bearing cap bolts 2",
+   "es": "Bulones de la tapa de bancada 2",
+   "id": "main-cap-bolts",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "3"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 240",
+   "explode": [0.0132, -0.3288, 0.0245],
+   "step": 15
+  },
+  "main-cap-2": {
+   "name": "Main bearing cap 2",
+   "es": "Tapa de bancada 2",
+   "id": "main-cap",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "bore manual p. 10; outline from the drawing on catalogue p. 240",
+   "explode": [0.0098, -0.2441, 0.0182],
+   "step": 15
+  },
+  "main-bearing-lower-2": {
+   "name": "Main bearing 2, lower half",
+   "es": "Cojinete de bancada 2, mitad inferior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.0086, -0.2142, 0.0159],
+   "step": 15
+  },
+  "main-bearing-upper-2": {
+   "name": "Main bearing 2, upper half",
+   "es": "Cojinete de bancada 2, mitad superior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.003, -0.0747, 0.0056],
+   "step": 15
+  },
+  "main-cap-bolts-3": {
+   "name": "Main bearing cap bolts 3",
+   "es": "Bulones de la tapa de bancada 3",
+   "id": "main-cap-bolts",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "3"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 240",
+   "explode": [0.0132, -0.3288, 0.0245],
+   "step": 15
+  },
+  "main-cap-3": {
+   "name": "Main bearing cap 3",
+   "es": "Tapa de bancada 3",
+   "id": "main-cap",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "bore manual p. 10; outline from the drawing on catalogue p. 240",
+   "explode": [0.0098, -0.2441, 0.0182],
+   "step": 15
+  },
+  "main-bearing-lower-3": {
+   "name": "Main bearing 3, takes the thrust, lower half",
+   "es": "Cojinete de bancada central, mitad inferior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "3"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.0086, -0.2142, 0.0159],
+   "step": 15
+  },
+  "main-bearing-upper-3": {
+   "name": "Main bearing 3, takes the thrust, upper half",
+   "es": "Cojinete de bancada central, mitad superior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "3"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.003, -0.0747, 0.0056],
+   "step": 15
+  },
+  "main-cap-bolts-4": {
+   "name": "Main bearing cap bolts 4",
+   "es": "Bulones de la tapa de bancada 4",
+   "id": "main-cap-bolts",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "3"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 240",
+   "explode": [0.0132, -0.3288, 0.0245],
+   "step": 15
+  },
+  "main-cap-4": {
+   "name": "Main bearing cap 4",
+   "es": "Tapa de bancada 4",
+   "id": "main-cap",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "bore manual p. 10; outline from the drawing on catalogue p. 240",
+   "explode": [0.0098, -0.2441, 0.0182],
+   "step": 15
+  },
+  "main-bearing-lower-4": {
+   "name": "Main bearing 4, lower half",
+   "es": "Cojinete de bancada 4, mitad inferior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.0086, -0.2142, 0.0159],
+   "step": 15
+  },
+  "main-bearing-upper-4": {
+   "name": "Main bearing 4, upper half",
+   "es": "Cojinete de bancada 4, mitad superior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.003, -0.0747, 0.0056],
+   "step": 15
+  },
+  "main-cap-bolts-5": {
+   "name": "Main bearing cap bolts 5",
+   "es": "Bulones de la tapa de bancada 5",
+   "id": "main-cap-bolts",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "3"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "catalogue p. 240",
+   "explode": [0.0132, -0.3288, 0.0245],
+   "step": 15
+  },
+  "main-cap-5": {
+   "name": "Main bearing cap 5",
+   "es": "Tapa de bancada 5",
+   "id": "main-cap",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "bore manual p. 10; outline from the drawing on catalogue p. 240",
+   "explode": [0.0098, -0.2441, 0.0182],
+   "step": 15
+  },
+  "main-bearing-lower-5": {
+   "name": "Main bearing 5, lower half",
+   "es": "Cojinete de bancada 5, mitad inferior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.0086, -0.2142, 0.0159],
+   "step": 15
+  },
+  "main-bearing-upper-5": {
+   "name": "Main bearing 5, upper half",
+   "es": "Cojinete de bancada 5, mitad superior",
+   "id": "crank-bearings",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "2"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "bores and clearance manual p. 10 to p. 12, oil groove in the upper half manual p. 12",
+   "explode": [0.003, -0.0747, 0.0056],
+   "step": 15
+  },
+  "rear-seal": {
+   "name": "Crankshaft rear oil seal",
+   "es": "Sello trasero del cigüeñal",
+   "id": "rear-oil-seal",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "17"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "manual p. 94, catalogue p. 242",
+   "explode": [-0.001, -0.006, -0.0798],
+   "step": 15
+  },
+  "crankshaft": {
+   "name": "Crankshaft",
+   "es": "Cigüeñal",
+   "id": "crankshaft",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "1"
+    }
+   ],
+   "material": "forged steel",
+   "exact": "manual",
+   "source": "journals, stroke and endplay manual p. 11; webs and counterweights from the drawing on catalogue p. 242",
+   "explode": [0.006, -0.1495, 0.0111],
+   "step": 15
+  },
+  "auxiliary-shaft-plate": {
+   "name": "Auxiliary shaft retaining plate",
+   "es": "Placa retén del árbol auxiliar",
+   "id": "auxiliary-shaft-plate",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "7"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "manual p. 110",
+   "explode": [0.222, 0.0213, 0.166],
+   "step": 16
+  },
+  "auxiliary-shaft": {
+   "name": "Auxiliary shaft: drives distributor, oil pump and fuel pump",
+   "es": "Árbol auxiliar: mueve distribuidor, bomba de aceite y bomba de nafta",
+   "id": "auxiliary-shaft",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "5"
+    }
+   ],
+   "material": "hardened steel",
+   "exact": "manual",
+   "source": "journals manual p. 11; order of its parts manual p. 110; place from the photo on manual p. 23 and the scan",
+   "explode": [0.2211, 0.0161, 0.0962],
+   "step": 16
+  },
+  "auxiliary-bearing-front": {
+   "name": "Auxiliary shaft bearing, front",
+   "es": "Cojinete delantero del árbol auxiliar",
+   "id": "auxiliary-bearing-front",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "9"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "42.02 mm bore, manual p. 11",
+   "explode": [0.2194, 0.0063, -0.0334],
+   "step": 16
+  },
+  "auxiliary-bearing-rear": {
+   "name": "Auxiliary shaft bearing, rear",
+   "es": "Cojinete trasero del árbol auxiliar",
+   "id": "auxiliary-bearing-rear",
+   "catalogue": [
+    {
+     "page": 242,
+     "fig": "6"
+    }
+   ],
+   "material": "white metal on steel",
+   "exact": "manual",
+   "source": "42.02 mm bore, manual p. 11",
+   "explode": [0.2198, 0.0086, -0.0035],
+   "step": 16
+  },
+  "core-plug-side-1": {
+   "name": "Core plug, side, front",
+   "es": "Tapón del bloque, lateral delantero",
+   "id": "core-plugs",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "4"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "drawing",
+   "source": "38 mm bore manual p. 10; hidden in the photos, place from the drawing on catalogue p. 240",
+   "explode": [-0.0699, -0.0027, 0.0011],
+   "step": 17
+  },
+  "core-plug-side-2": {
+   "name": "Core plug, side, middle",
+   "es": "Tapón del bloque, lateral central",
+   "id": "core-plugs",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "4"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "scan",
+   "source": "38 mm bore manual p. 10; place measured in the photos",
+   "explode": [-0.0699, -0.0027, 0.0011],
+   "step": 17
+  },
+  "core-plug-side-3": {
+   "name": "Core plug, side, rear",
+   "es": "Tapón del bloque, lateral trasero",
+   "id": "core-plugs",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "4"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "scan",
+   "source": "38 mm bore manual p. 10; place measured in the photos",
+   "explode": [-0.0699, -0.0027, 0.0011],
+   "step": 17
+  },
+  "core-plug-rear": {
+   "name": "Core plug, rear face",
+   "es": "Tapón del bloque, cara trasera",
+   "id": "core-plugs",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "5"
+    }
+   ],
+   "material": "sheet steel",
+   "exact": "manual",
+   "source": "52 mm bore manual p. 10",
+   "explode": [-0.0009, -0.0052, -0.0698],
+   "step": 17
+  },
+  "cylinder-block": {
+   "name": "Cylinder block",
+   "es": "Bloque de cilindros",
+   "id": "cylinder-block",
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "1"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "manual",
+   "source": "bores and bearing seats manual p. 8 to p. 10; outside simplified from catalogue p. 240",
+   "explode": [0.0, 0.0, 0.0],
+   "step": 18
+  }
+ },
+ "motion": {
+  "about": "Everything here is in millimetres and degrees in the engine's own frame: x across the engine towards the driver's side, y up along the cylinders, z forward along the crankshaft, origin on the crankshaft's axis at main bearing 3. `frame` gives that frame in the car's. The crank angle runs from 0 to 720; at 0 cylinder 1 stands at the top and fires, which is how the GLB shows the engine. motion.mjs reads this file and returns every node's place at any angle.",
+  "frame": {
+   "origin": [0.014833, 0.36685, 1.30582],
+   "x": [0.99911354, 0.0390391, -0.01575095],
+   "y": [-0.0401039, 0.99643879, -0.07417151],
+   "z": [0.01279927, 0.07473744, 0.9971211]
+  },
+  "turns": "clockwise seen from the front: by -angle about z",
+  "firing_order": [1, 3, 4, 2],
+  "fires_at": {
+   "1": 0.0,
+   "2": 540.0,
+   "3": 180.0,
+   "4": 360.0
+  },
+  "crank": {
+   "throw": 39.7,
+   "rod": 132.2,
+   "throw_angle": {
+    "1": 0.0,
+    "2": 180.0,
+    "3": 180.0,
+    "4": 0.0
+   },
+   "cylinder_z": {
+    "1": 159.0,
+    "2": 53.0,
+    "3": -53.0,
+    "4": -159.0
+   },
+   "pin": "a = angle + throw_angle: x = throw sin a, y = throw cos a",
+   "piston": "height of the piston pin = throw cos a + sqrt(rod^2 - x^2)",
+   "lean": "the rod turns about its big end by asin(x / rod) about z"
+  },
+  "ratios": {
+   "crankshaft": 1,
+   "camshaft": 0.5,
+   "auxiliary_shaft": 0.5,
+   "distributor_and_oil_pump": 0.5,
+   "belt_mm_per_degree": -0.502708
+  },
+  "valves": {
+   "max_lift": 10.16,
+   "step": 2,
+   "from": -160,
+   "lift": [0.0, 0.0, 0.0001, 0.0005, 0.0016, 0.004, 0.008, 0.0144, 0.0234, 0.0358, 0.0521, 0.0726, 0.098, 0.1286, 0.165, 0.2074, 0.2563, 0.312, 0.3748, 0.4448, 0.5224, 0.6077, 0.7008, 0.8019, 0.9109, 1.0279, 1.1528, 1.2857, 1.4263, 1.5747, 1.7305, 1.8937, 2.0639, 2.2409, 2.4244, 2.6142, 2.8098, 3.0109, 3.2171, 3.428, 3.6431, 3.8621, 4.0844, 4.3096, 4.5371, 4.7665, 4.9973, 5.2289, 5.4608, 5.6925, 5.9234, 6.1531, 6.3809, 6.6064, 6.829, 7.0483, 7.2636, 7.4745, 7.6805, 7.8811, 8.0758, 8.2642, 8.4458, 8.6202, 8.787, 8.9457, 9.0961, 9.2377, 9.3702, 9.4933, 9.6067, 9.7101, 9.8033, 9.8861, 9.9583, 10.0196, 10.07, 10.1093, 10.1374, 10.1544, 10.16, 10.1544, 10.1374, 10.1093, 10.07, 10.0196, 9.9583, 9.8861, 9.8033, 9.7101, 9.6067, 9.4933, 9.3702, 9.2377, 9.0961, 8.9457, 8.787, 8.6202, 8.4458, 8.2642, 8.0758, 7.8811, 7.6805, 7.4745, 7.2636, 7.0483, 6.829, 6.6064, 6.3809, 6.1531, 5.9234, 5.6925, 5.4608, 5.2289, 4.9973, 4.7665, 4.5371, 4.3096, 4.0844, 3.8621, 3.6431, 3.428, 3.2171, 3.0109, 2.8098, 2.6142, 2.4244, 2.2409, 2.0639, 1.8937, 1.7305, 1.5747, 1.4263, 1.2857, 1.1528, 1.0279, 0.9109, 0.8019, 0.7008, 0.6077, 0.5224, 0.4448, 0.3748, 0.312, 0.2563, 0.2074, 0.165, 0.1286, 0.098, 0.0726, 0.0521, 0.0358, 0.0234, 0.0144, 0.008, 0.004, 0.0016, 0.0005, 0.0001, 0.0, 0.0],
+   "follower_turn": [0.0, 0.0, 0.0001, 0.0004, 0.0015, 0.0036, 0.0073, 0.0131, 0.0214, 0.0326, 0.0474, 0.0661, 0.0892, 0.1171, 0.1502, 0.1889, 0.2334, 0.284, 0.3411, 0.4047, 0.4752, 0.5527, 0.6372, 0.7289, 0.8278, 0.9338, 1.047, 1.1672, 1.2945, 1.4286, 1.5693, 1.7166, 1.8701, 2.0296, 2.1949, 2.3656, 2.5414, 2.722, 2.907, 3.0961, 3.2887, 3.4846, 3.6834, 3.8844, 4.0875, 4.292, 4.4975, 4.7036, 4.9097, 5.1155, 5.3205, 5.5241, 5.726, 5.9257, 6.1226, 6.3164, 6.5066, 6.6928, 6.8745, 7.0513, 7.2229, 7.3887, 7.5485, 7.7019, 7.8485, 7.988, 8.1201, 8.2444, 8.3607, 8.4686, 8.5681, 8.6588, 8.7405, 8.813, 8.8762, 8.9299, 8.9741, 9.0085, 9.0331, 9.0479, 9.0529, 9.0479, 9.0331, 9.0085, 8.9741, 8.9299, 8.8762, 8.813, 8.7405, 8.6588, 8.5681, 8.4686, 8.3607, 8.2444, 8.1201, 7.988, 7.8485, 7.7019, 7.5485, 7.3887, 7.2229, 7.0513, 6.8745, 6.6928, 6.5066, 6.3164, 6.1226, 5.9257, 5.726, 5.5241, 5.3205, 5.1155, 4.9097, 4.7036, 4.4975, 4.292, 4.0875, 3.8844, 3.6834, 3.4846, 3.2887, 3.0961, 2.907, 2.722, 2.5414, 2.3656, 2.1949, 2.0296, 1.8701, 1.7166, 1.5693, 1.4286, 1.2945, 1.1672, 1.047, 0.9338, 0.8278, 0.7289, 0.6372, 0.5527, 0.4752, 0.4047, 0.3411, 0.284, 0.2334, 0.1889, 0.1502, 0.1171, 0.0892, 0.0661, 0.0474, 0.0326, 0.0214, 0.0131, 0.0073, 0.0036, 0.0015, 0.0004, 0.0001, 0.0, 0.0],
+   "about": "both curves start `from` degrees of crank angle before a valve is fully open and have an entry every `step` degrees; outside them the valve is shut",
+   "full_lift_at": {
+    "intake-1": 474.0,
+    "exhaust-1": 252.0,
+    "intake-2": 294.0,
+    "exhaust-2": 72.0,
+    "intake-3": 654.0,
+    "exhaust-3": 432.0,
+    "intake-4": 114.0,
+    "exhaust-4": 612.0
+   },
+   "along": {
+    "intake": [0.130526, 0.991445, 0],
+    "exhaust": [-0.130526, 0.991445, 0]
+   },
+   "spring_length": 39.7
+  },
+  "belt": {
+   "length": 1228.725,
+   "teeth": 129,
+   "pitch": 9.525,
+   "z": 267.0,
+   "pieces": [
+    {
+     "line": [13.36684, -25.51361, 145.23368, 43.57279]
+    },
+    {
+     "arc": [118.5, 94.6, 57.60613, -62.349495, 85.273957]
+    },
+    {
+     "line": [171.55635, 117.03858, 53.05635, 397.23358]
+    },
+    {
+     "arc": [0.0, 374.795, 57.60613, 22.924462, 208.635079]
+    },
+    {
+     "line": [-35.81379, 329.67473, 80.65061, 237.2322]
+    },
+    {
+     "arc": [64.29428, 216.62556, 26.309, 51.559541, -82.206984]
+    },
+    {
+     "line": [86.92845, 203.21444, -24.77986, 14.68248]
+    },
+    {
+     "arc": [0, 0, 28.80307, 149.352557, 148.297948]
+    }
+   ],
+   "about": "the pitch line, counter-clockwise seen from the front: lines (x, y of both ends) and arcs (x, y of the middle, radius, start and sweep in degrees), one after the other. The belt moves along it by belt_mm_per_degree for each degree, which is negative as it runs clockwise. beltRunner in motion.mjs moves the points of the node's mesh"
+  },
+  "moves": {
+   "turn": "about the node's own origin, ratio x crank angle, right-hand rule round `axis`",
+   "piston": "up and down with its piston pin",
+   "rod": "origin on the crankpin, leaning with the rod",
+   "valve": "along the valve's axis by the lift, down when it opens",
+   "spring": "stretched along the node's own y by 1 - lift / spring_length",
+   "follower": "about the node's own origin: intake by -follower_turn about z, exhaust by +follower_turn",
+   "belt": "the node keeps its place while its mesh runs along `belt.pieces`"
+  },
+  "nodes": {
+   "distributor-gear": {
+    "move": "turn",
+    "axis": [0.371229, 0.928541, 0.0],
+    "ratio": -0.5
+   },
+   "pulley-bolt": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "crankshaft-pulley": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "belt-guide-front": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "timing-belt": {
+    "move": "belt"
+   },
+   "tensioner-roller": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": 1.094799
+   },
+   "camshaft-sprocket-bolt": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -0.5
+   },
+   "camshaft-sprocket": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -0.5
+   },
+   "auxiliary-shaft-sprocket-bolt": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -0.5
+   },
+   "auxiliary-shaft-sprocket": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -0.5
+   },
+   "belt-guide-rear": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -0.5
+   },
+   "crankshaft-sprocket": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "cam-follower-exhaust-1": {
+    "move": "follower",
+    "cylinder": 1,
+    "valve": "exhaust"
+   },
+   "valve-keepers-exhaust-1": {
+    "move": "valve",
+    "cylinder": 1,
+    "valve": "exhaust"
+   },
+   "valve-spring-retainer-exhaust-1": {
+    "move": "valve",
+    "cylinder": 1,
+    "valve": "exhaust"
+   },
+   "valve-spring-exhaust-1": {
+    "move": "spring",
+    "cylinder": 1,
+    "valve": "exhaust"
+   },
+   "valve-exhaust-1": {
+    "move": "valve",
+    "cylinder": 1,
+    "valve": "exhaust"
+   },
+   "cam-follower-intake-1": {
+    "move": "follower",
+    "cylinder": 1,
+    "valve": "intake"
+   },
+   "valve-keepers-intake-1": {
+    "move": "valve",
+    "cylinder": 1,
+    "valve": "intake"
+   },
+   "valve-spring-retainer-intake-1": {
+    "move": "valve",
+    "cylinder": 1,
+    "valve": "intake"
+   },
+   "valve-spring-intake-1": {
+    "move": "spring",
+    "cylinder": 1,
+    "valve": "intake"
+   },
+   "valve-intake-1": {
+    "move": "valve",
+    "cylinder": 1,
+    "valve": "intake"
+   },
+   "cam-follower-exhaust-2": {
+    "move": "follower",
+    "cylinder": 2,
+    "valve": "exhaust"
+   },
+   "valve-keepers-exhaust-2": {
+    "move": "valve",
+    "cylinder": 2,
+    "valve": "exhaust"
+   },
+   "valve-spring-retainer-exhaust-2": {
+    "move": "valve",
+    "cylinder": 2,
+    "valve": "exhaust"
+   },
+   "valve-spring-exhaust-2": {
+    "move": "spring",
+    "cylinder": 2,
+    "valve": "exhaust"
+   },
+   "valve-exhaust-2": {
+    "move": "valve",
+    "cylinder": 2,
+    "valve": "exhaust"
+   },
+   "cam-follower-intake-2": {
+    "move": "follower",
+    "cylinder": 2,
+    "valve": "intake"
+   },
+   "valve-keepers-intake-2": {
+    "move": "valve",
+    "cylinder": 2,
+    "valve": "intake"
+   },
+   "valve-spring-retainer-intake-2": {
+    "move": "valve",
+    "cylinder": 2,
+    "valve": "intake"
+   },
+   "valve-spring-intake-2": {
+    "move": "spring",
+    "cylinder": 2,
+    "valve": "intake"
+   },
+   "valve-intake-2": {
+    "move": "valve",
+    "cylinder": 2,
+    "valve": "intake"
+   },
+   "cam-follower-exhaust-3": {
+    "move": "follower",
+    "cylinder": 3,
+    "valve": "exhaust"
+   },
+   "valve-keepers-exhaust-3": {
+    "move": "valve",
+    "cylinder": 3,
+    "valve": "exhaust"
+   },
+   "valve-spring-retainer-exhaust-3": {
+    "move": "valve",
+    "cylinder": 3,
+    "valve": "exhaust"
+   },
+   "valve-spring-exhaust-3": {
+    "move": "spring",
+    "cylinder": 3,
+    "valve": "exhaust"
+   },
+   "valve-exhaust-3": {
+    "move": "valve",
+    "cylinder": 3,
+    "valve": "exhaust"
+   },
+   "cam-follower-intake-3": {
+    "move": "follower",
+    "cylinder": 3,
+    "valve": "intake"
+   },
+   "valve-keepers-intake-3": {
+    "move": "valve",
+    "cylinder": 3,
+    "valve": "intake"
+   },
+   "valve-spring-retainer-intake-3": {
+    "move": "valve",
+    "cylinder": 3,
+    "valve": "intake"
+   },
+   "valve-spring-intake-3": {
+    "move": "spring",
+    "cylinder": 3,
+    "valve": "intake"
+   },
+   "valve-intake-3": {
+    "move": "valve",
+    "cylinder": 3,
+    "valve": "intake"
+   },
+   "cam-follower-exhaust-4": {
+    "move": "follower",
+    "cylinder": 4,
+    "valve": "exhaust"
+   },
+   "valve-keepers-exhaust-4": {
+    "move": "valve",
+    "cylinder": 4,
+    "valve": "exhaust"
+   },
+   "valve-spring-retainer-exhaust-4": {
+    "move": "valve",
+    "cylinder": 4,
+    "valve": "exhaust"
+   },
+   "valve-spring-exhaust-4": {
+    "move": "spring",
+    "cylinder": 4,
+    "valve": "exhaust"
+   },
+   "valve-exhaust-4": {
+    "move": "valve",
+    "cylinder": 4,
+    "valve": "exhaust"
+   },
+   "cam-follower-intake-4": {
+    "move": "follower",
+    "cylinder": 4,
+    "valve": "intake"
+   },
+   "valve-keepers-intake-4": {
+    "move": "valve",
+    "cylinder": 4,
+    "valve": "intake"
+   },
+   "valve-spring-retainer-intake-4": {
+    "move": "valve",
+    "cylinder": 4,
+    "valve": "intake"
+   },
+   "valve-spring-intake-4": {
+    "move": "spring",
+    "cylinder": 4,
+    "valve": "intake"
+   },
+   "valve-intake-4": {
+    "move": "valve",
+    "cylinder": 4,
+    "valve": "intake"
+   },
+   "camshaft": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -0.5
+   },
+   "oil-pump-outer-rotor": {
+    "move": "turn",
+    "axis": [0.371229, 0.928541, 0.0],
+    "ratio": -0.4
+   },
+   "oil-pump-inner-rotor": {
+    "move": "turn",
+    "axis": [0.371229, 0.928541, 0.0],
+    "ratio": -0.5
+   },
+   "oil-pump-shaft": {
+    "move": "turn",
+    "axis": [0.371229, 0.928541, 0.0],
+    "ratio": -0.5
+   },
+   "piston-1": {
+    "move": "piston",
+    "cylinder": 1
+   },
+   "piston-pin-1": {
+    "move": "piston",
+    "cylinder": 1
+   },
+   "compression-ring-1": {
+    "move": "piston",
+    "cylinder": 1
+   },
+   "compression-ring-second-1": {
+    "move": "piston",
+    "cylinder": 1
+   },
+   "oil-ring-1": {
+    "move": "piston",
+    "cylinder": 1
+   },
+   "connecting-rod-1": {
+    "move": "rod",
+    "cylinder": 1
+   },
+   "rod-bearing-upper-1": {
+    "move": "rod",
+    "cylinder": 1
+   },
+   "rod-bearing-lower-1": {
+    "move": "rod",
+    "cylinder": 1
+   },
+   "rod-cap-1": {
+    "move": "rod",
+    "cylinder": 1
+   },
+   "rod-bolts-1": {
+    "move": "rod",
+    "cylinder": 1
+   },
+   "piston-2": {
+    "move": "piston",
+    "cylinder": 2
+   },
+   "piston-pin-2": {
+    "move": "piston",
+    "cylinder": 2
+   },
+   "compression-ring-2": {
+    "move": "piston",
+    "cylinder": 2
+   },
+   "compression-ring-second-2": {
+    "move": "piston",
+    "cylinder": 2
+   },
+   "oil-ring-2": {
+    "move": "piston",
+    "cylinder": 2
+   },
+   "connecting-rod-2": {
+    "move": "rod",
+    "cylinder": 2
+   },
+   "rod-bearing-upper-2": {
+    "move": "rod",
+    "cylinder": 2
+   },
+   "rod-bearing-lower-2": {
+    "move": "rod",
+    "cylinder": 2
+   },
+   "rod-cap-2": {
+    "move": "rod",
+    "cylinder": 2
+   },
+   "rod-bolts-2": {
+    "move": "rod",
+    "cylinder": 2
+   },
+   "piston-3": {
+    "move": "piston",
+    "cylinder": 3
+   },
+   "piston-pin-3": {
+    "move": "piston",
+    "cylinder": 3
+   },
+   "compression-ring-3": {
+    "move": "piston",
+    "cylinder": 3
+   },
+   "compression-ring-second-3": {
+    "move": "piston",
+    "cylinder": 3
+   },
+   "oil-ring-3": {
+    "move": "piston",
+    "cylinder": 3
+   },
+   "connecting-rod-3": {
+    "move": "rod",
+    "cylinder": 3
+   },
+   "rod-bearing-upper-3": {
+    "move": "rod",
+    "cylinder": 3
+   },
+   "rod-bearing-lower-3": {
+    "move": "rod",
+    "cylinder": 3
+   },
+   "rod-cap-3": {
+    "move": "rod",
+    "cylinder": 3
+   },
+   "rod-bolts-3": {
+    "move": "rod",
+    "cylinder": 3
+   },
+   "piston-4": {
+    "move": "piston",
+    "cylinder": 4
+   },
+   "piston-pin-4": {
+    "move": "piston",
+    "cylinder": 4
+   },
+   "compression-ring-4": {
+    "move": "piston",
+    "cylinder": 4
+   },
+   "compression-ring-second-4": {
+    "move": "piston",
+    "cylinder": 4
+   },
+   "oil-ring-4": {
+    "move": "piston",
+    "cylinder": 4
+   },
+   "connecting-rod-4": {
+    "move": "rod",
+    "cylinder": 4
+   },
+   "rod-bearing-upper-4": {
+    "move": "rod",
+    "cylinder": 4
+   },
+   "rod-bearing-lower-4": {
+    "move": "rod",
+    "cylinder": 4
+   },
+   "rod-cap-4": {
+    "move": "rod",
+    "cylinder": 4
+   },
+   "rod-bolts-4": {
+    "move": "rod",
+    "cylinder": 4
+   },
+   "flywheel-bolts": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "ring-gear": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "flywheel": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "pilot-bearing": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "crankshaft": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -1
+   },
+   "auxiliary-shaft": {
+    "move": "turn",
+    "axis": [0.0, 0.0, 1.0],
+    "ratio": -0.5
+   }
+  }
+ },
+ "fit": {
+  "about": "how far the model is from the places measured in the photos, in millimetres: across the engine, up, along it",
+  "inside": "The photos show only the outside. Crankshaft, pistons and valves probably belong 10 mm further forward, give or take 4: engine.inside_forward in dimensions.json.",
+  "stance": {
+   "about": "degrees, and millimetres of the engine's origin in the car's frame; each with how far this fit may have it wrong, to which the error of the car's frame itself adds. lean: of the cylinders towards the driver's side. turn: of the engine's front towards the driver's side.",
+   "lean": [-2.3, 0.26],
+   "nose_up": [4.29, 0.4],
+   "turn": [0.74, 0.26],
+   "x": [14.83, 1.23],
+   "y": [366.85, 0.94],
+   "z": [1305.82, 5.91]
+  },
+  "rms": 2.3,
+  "points": {
+   "plug_boot_1": [1.5, 1.9, -0.3],
+   "plug_boot_2": [0.1, 1.4, 2.4],
+   "plug_boot_3": [1.3, 0.2, -3.3],
+   "plug_boot_4": [3.9, 2.1, -0.7],
+   "flange_bolt_4_rear": [0.5, -0.2, -0.8],
+   "flange_bolt_3_rear": [0.2, -0.6, -0.2],
+   "flange_bolt_2_rear": [-0.8, 1.0, 1.2],
+   "flange_bolt_4_front": [2.6, -2.2, -1.7],
+   "flange_bolt_3_front": [0.0, -0.1, 0.2],
+   "flange_bolt_2_front": [-3.3, 9.3, 0.9],
+   "cover_bolt_exhaust": [
+    -0.3,
+    -1.3,
+    null
+   ],
+   "cover_bolt_intake": [
+    2.1,
+    -5.6,
+    null
+   ],
+   "cover_edge_battery_rear": [
+    -2.6,
+    1.8,
+    null
+   ],
+   "cover_edge_battery_front": [
+    1.5,
+    -1.5,
+    null
+   ],
+   "cover_edge_driver_rear": [
+    -1.3,
+    3.8,
+    null
+   ],
+   "cover_edge_driver_front": [
+    0.8,
+    -1.4,
+    null
+   ],
+   "guide_disc": [-0.7, -1.0, 2.8],
+   "pulley": [
+    0.1,
+    -1.8,
+    null
+   ],
+   "cover_edge_battery_2_rear": [
+    0.2,
+    -1.2,
+    null
+   ],
+   "cover_edge_battery_2_front": [
+    -1.1,
+    2.3,
+    null
+   ],
+   "cover_edge_driver_2_rear": [
+    -1.7,
+    5.5,
+    null
+   ],
+   "cover_edge_driver_2_front": [
+    0.8,
+    -1.7,
+    null
+   ],
+   "pulley_2": [
+    1.2,
+    -1.1,
+    null
+   ]
+  }
+ },
+ "checks": {
+  "shapes_with_holes": [],
+  "volumes": {
+   "displacement_cm3": 2298.9,
+   "chamber_cm3": 65.2,
+   "gasket_cm3": 9.11,
+   "over_piston_cm3": 3.85,
+   "compression_ratio": 8.35,
+   "ratio_with_slit_above_top_ring": 8.27,
+   "ratio_within_the_manuals_tolerances": [7.99, 8.76],
+   "chamber_needed_for_9.0_cm3": 58.9,
+   "chamber_needed_for_8.4_cm3": 64.7
+  },
+  "weights": {
+   "connecting_rod_g": [634, 634],
+   "piston_g": [544, 545],
+   "piston_pin_g": [142, 143]
+  },
+  "clearances": {
+   "crankshaft in main bearings": [0.043, 0.02, 0.066],
+   "rods on crankpins": [0.043, 0.02, 0.066],
+   "rods sideways": [0.178, 0.089, 0.267],
+   "crankshaft endways": [0.15, 0.1, 0.2],
+   "pistons in bores": [0.04, 0.036, 0.056],
+   "pins in pistons": [0.0075, 0.005, 0.01],
+   "pins pressed into rods": [0.0335, 0.02, 0.05],
+   "rings in grooves": [0.076, 0.051, 0.101],
+   "camshaft in bearings": [0.0505, 0.03, 0.18],
+   "auxiliary shaft in bearings": [0.04, 0.015, 0.065],
+   "intake stems in guides": [0.0325, 0.025, 0.069],
+   "exhaust stems in guides": [0.0595, 0.038, 0.081],
+   "lash adjusters in head": [0.038, 0.018, 0.069],
+   "lobes through camshaft bearings": [0.6603, 0.1, 9],
+   "spring shorter than coils allow": [1.2173, 0, 9]
+  },
+  "valve_timing": {
+   "intake": {
+    "opens_deg": [21.7, 21.7, 22],
+    "closes_deg": [65.9, 65.9, 66],
+    "lift_mm": [10.159, 10.159, 10.16]
+   },
+   "exhaust": {
+    "opens_deg": [63.8, 63.8, 64],
+    "closes_deg": [23.9, 23.9, 24],
+    "lift_mm": [10.156, 10.156, 10.16]
+   }
+  },
+  "valve_to_piston": {
+   "intake": {
+    "least_mm": 9.57,
+    "at_deg": 364,
+    "belt_broken_mm": 1.85
+   },
+   "exhaust": {
+    "least_mm": 9.59,
+    "at_deg": 356,
+    "belt_broken_mm": 2.01
+   }
+  },
+  "collisions": {
+   "positions_tried": 360,
+   "pairs_that_touch": 222,
+   "deepest_touch_mm": 0.118,
+   "springs_deepest_mm": 0.0,
+   "pairs_that_collide": []
+  },
+  "motion_mjs_off_mm": 0.0018
+ }
+}

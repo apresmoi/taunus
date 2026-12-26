@@ -1,0 +1,59 @@
+# 3D models of the car
+
+Each folder holds one group of parts, built to true size by scripts, so that a corrected measurement only means running them again.
+
+| Folder | What | Made with |
+| --- | --- | --- |
+| `body/` | bodywork, doors, glass, lamps, bumpers | Blender |
+| `engine/` | the engine, inside and out | CadQuery |
+| `front/` | front suspension, steering, front brakes, wheels | CadQuery or Blender |
+| `drivetrain/` | clutch, gearbox, driveshaft, rear axle and its suspension, rear brakes | CadQuery or Blender |
+| `systems/` | exhaust, fuel tank and lines, brake hydraulics, handbrake, pedals, radiator and hoses, heater, wipers | CadQuery or Blender |
+| `accessories/` | what is bolted to the engine or wired up around it: carburettor, air filter, ignition, starter, alternator, belts, air conditioning, battery, fuses | generated shapes, CadQuery or Blender |
+| `inside/` | dashboard, instruments, switches, relays, seats, belts, door mechanisms | CadQuery or Blender |
+| `structure/` | floor, rails, bulkhead, inner wings, spare wheel | CadQuery or Blender |
+| `wiring/` | wiring looms, plugs, earth points. The circuits are in `docs/circuits` | CadQuery or Blender |
+
+## The car's frame
+
+Metres. **+X is the driver's side** (the car's left), **+Y is up, +Z is forward**. The origin is on the road, midway between the four wheels. `body/measurements.py` defines it and holds the measured places of the wheels.
+
+`frame.py` converts to and from the photographic scan (`web/public/engine-bay.glb`, `web/public/cameras.json`) and the whole-car photo cameras (`web/public/car/cameras.json`).
+
+`photos.py` measures in the owner's photos: it shows parts of them with a pixel ruler, and tells where in the car a spot lies that two or more photos show. It uses the better cameras in `cameras.json` for the photos from underneath.
+
+## Files
+
+`<folder>/<folder>.glb`: one named node per part, in metres in the car's frame, so it needs no placing. One plain material per part, no textures and no gloss: the website gives each material its real look by its name (`web/src/look/finishes.ts`), and `tools/paint` lays the owner's photos over the parts. Several equal parts (four pistons) are separate nodes that share one mesh.
+
+`<folder>/<folder>.json`:
+
+```json
+{
+  "parts": {
+    "front-disc-left": {
+      "name": "Brake disc, front left",
+      "es": "Disco de freno delantero izquierdo",
+      "id": "front-brake-disc",
+      "catalogue": [{"page": 155, "fig": "3"}],
+      "material": "cast iron",
+      "exact": "catalogue",
+      "source": "247 mm across, manual p. 301",
+      "explode": [0.35, 0, 0],
+      "step": 3
+    }
+  }
+}
+```
+
+- `id` is the same for equal parts on different corners or cylinders. Where the diagnosis guide has the part, use the guide's `id`: then a problem there lights the part up.
+- `catalogue` gives the page of the drawing (`docs/catalogue/pages`) and the number on it.
+- `exact` says where the size comes from: `manual`, `catalogue`, `scan` (measured in the photos or the scan), `drawing` (proportions of a drawing with a known size in it) or `estimated`.
+- `explode` is how far the part moves, in metres, when the car is taken apart. `step` is the order in which it comes off, 1 first.
+- Left and right are the car's own: the driver sits on the left.
+
+## Rules
+
+- Every size goes into one measurements file per folder, with its source. Never pass off a guess as a measurement.
+- Run Blender, CadQuery and anything else that needs much memory through `tools/heavy <command>`. It lets one such job run at a time: this Mac has 16 GB, and several agents share it.
+- Look at renders critically, next to the drawing or the photo, before calling a part done.

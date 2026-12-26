@@ -1,0 +1,290 @@
+{
+ "note": "Cameras of the photos taken under the front of the car, solved again together (15 photos, 15,702 points, half of them within 0.6 px at 3131 x 1464) and held close to web/public/car/cameras.json. Four photos that had no camera there are added. Position in millimetres in the car's frame before UNDERSIDE_SHIFT (measurements.py) is applied; quaternion x, y, z, w, camera to car, looking along its own -Z, for the photo as the sensor saw it, without lens distortion.",
+ "cameras": {
+  "161857": {
+   "file": "20261224_161857.jpg",
+   "position": [
+    -352.12,
+    142.53,
+    2086.46
+   ],
+   "quaternion": [
+    -0.0070785,
+    0.0351643,
+    -0.0147438,
+    0.9992477
+   ],
+   "focal": 2201.4,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161900": {
+   "file": "20261224_161900.jpg",
+   "position": [
+    -356.91,
+    84.4,
+    1941.53
+   ],
+   "quaternion": [
+    0.1533816,
+    0.004994,
+    -0.0428617,
+    0.9872244
+   ],
+   "focal": 2208.3,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161903": {
+   "file": "20261224_161903.jpg",
+   "position": [
+    -151.03,
+    95.91,
+    1923.61
+   ],
+   "quaternion": [
+    0.1276359,
+    -0.0383141,
+    -0.0327173,
+    0.9905406
+   ],
+   "focal": 2196.2,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161906": {
+   "file": "20261224_161906.jpg",
+   "position": [
+    149.63,
+    99.79,
+    1846.76
+   ],
+   "quaternion": [
+    0.1729395,
+    0.0335338,
+    -0.0029148,
+    0.9843571
+   ],
+   "focal": 2193.0,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161910": {
+   "file": "20261224_161910.jpg",
+   "position": [
+    397.94,
+    75.66,
+    1861.47
+   ],
+   "quaternion": [
+    0.1253145,
+    -0.0203086,
+    0.0198272,
+    0.991711
+   ],
+   "focal": 2201.1,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161914": {
+   "file": "20261224_161914.jpg",
+   "position": [
+    452.56,
+    87.76,
+    1784.41
+   ],
+   "quaternion": [
+    0.2011728,
+    -0.0259209,
+    0.0190478,
+    0.9790275
+   ],
+   "focal": 2218.6,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": true
+  },
+  "161923": {
+   "file": "20261224_161923.jpg",
+   "position": [
+    164.43,
+    96.97,
+    1729.3
+   ],
+   "quaternion": [
+    0.3788357,
+    0.0846556,
+    -0.0158027,
+    0.9214484
+   ],
+   "focal": 2206.2,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161932": {
+   "file": "20261224_161932.jpg",
+   "position": [
+    -39.44,
+    66.62,
+    1729.46
+   ],
+   "quaternion": [
+    0.304311,
+    -0.0141274,
+    0.0009164,
+    0.9524675
+   ],
+   "focal": 2174.6,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161934": {
+   "file": "20261224_161934.jpg",
+   "position": [
+    -171.05,
+    76.47,
+    1740.61
+   ],
+   "quaternion": [
+    0.4339092,
+    -0.0091903,
+    -0.0132942,
+    0.9008116
+   ],
+   "focal": 2182.2,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": false
+  },
+  "161936": {
+   "file": "20261224_161936.jpg",
+   "position": [
+    -337.13,
+    85.84,
+    1754.32
+   ],
+   "quaternion": [
+    0.3987743,
+    0.0232435,
+    -0.0127858,
+    0.9166653
+   ],
+   "focal": 2257.5,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 1,
+   "new": true
+  },
+  "161940": {
+   "file": "20261224_161940.jpg",
+   "position": [
+    -139.36,
+    44.08,
+    1571.53
+   ],
+   "quaternion": [
+    0.3836043,
+    -0.2999294,
+    0.6401322,
+    0.5942397
+   ],
+   "focal": 2158.2,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 8,
+   "new": false
+  },
+  "161941": {
+   "file": "20261224_161941.jpg",
+   "position": [
+    70.68,
+    62.9,
+    1549.12
+   ],
+   "quaternion": [
+    0.3263632,
+    -0.3991044,
+    0.6650941,
+    0.5402338
+   ],
+   "focal": 2164.5,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 8,
+   "new": false
+  },
+  "161943": {
+   "file": "20261224_161943.jpg",
+   "position": [
+    171.58,
+    61.83,
+    1552.72
+   ],
+   "quaternion": [
+    0.3212706,
+    -0.3984395,
+    0.6717621,
+    0.5355062
+   ],
+   "focal": 2223.2,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 8,
+   "new": false
+  },
+  "161945": {
+   "file": "20261224_161945.jpg",
+   "position": [
+    454.15,
+    107.16,
+    1601.21
+   ],
+   "quaternion": [
+    0.2972526,
+    -0.4021494,
+    0.7058071,
+    0.5017501
+   ],
+   "focal": 2176.2,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 8,
+   "new": true
+  },
+  "161948": {
+   "file": "20261224_161948.jpg",
+   "position": [
+    -374.82,
+    65.46,
+    1633.05
+   ],
+   "quaternion": [
+    0.4030042,
+    -0.2662348,
+    0.631344,
+    0.6067219
+   ],
+   "focal": 2176.3,
+   "width": 3131,
+   "height": 1464,
+   "exifOrientation": 8,
+   "new": true
+  }
+ }
+}

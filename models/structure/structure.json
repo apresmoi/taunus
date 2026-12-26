@@ -1,0 +1,1545 @@
+{
+ "parts": {
+  "floor-front-left": {
+   "name": "Front floor pan, left",
+   "es": "Panel de piso delantero izquierdo",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Height from four drains seen in three photos each and from the mats inside; its climb to the sill from the outline against the light in three photos; beads and holes from the pressing sold for the Cortina, laid over those drains",
+   "explode": [
+    0.12,
+    -0.55,
+    0.0
+   ],
+   "step": 6
+  },
+  "floor-front-right": {
+   "name": "Front floor pan, right",
+   "es": "Panel de piso delantero derecho",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Height from four drains seen in three photos each and from the mats inside; its climb to the sill from the outline against the light in three photos; beads and holes from the pressing sold for the Cortina, laid over those drains",
+   "explode": [
+    -0.12,
+    -0.55,
+    0.0
+   ],
+   "step": 6
+  },
+  "gearbox-tunnel": {
+   "name": "Tunnel with the opening for the gear lever",
+   "es": "Túnel de caja de cambios y cardan",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Crest at the rear seat from two photos, foot and hump from the pressing; the opening is estimated",
+   "explode": [
+    0.0,
+    0.42,
+    0.0
+   ],
+   "step": 5
+  },
+  "gear-lever-cover": {
+   "name": "Cover over the gear lever's opening",
+   "es": "Tapa de abertura palanca de cambios",
+   "id": "gear-lever-cover",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "28"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Hidden under the console; the lever comes through where the photos show it",
+   "explode": [
+    0.0,
+    0.62,
+    0.0
+   ],
+   "step": 2
+  },
+  "floor-rear-seat": {
+   "name": "Floor under the rear seat",
+   "es": "Piso bajo asiento trasero",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Step and slope from the hole and three scratches seen in four photos, within 5 mm; how it rises behind the seat is estimated. The hole in it is this car's rust",
+   "explode": [
+    0.0,
+    -0.55,
+    -0.1
+   ],
+   "step": 6
+  },
+  "floor-boot": {
+   "name": "Boot floor",
+   "es": "Piso de baúl",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form and ribs from the pressing sold for the Cortina; its height is estimated from the fuel tank below it",
+   "explode": [
+    0.0,
+    -0.42,
+    -0.35
+   ],
+   "step": 6
+  },
+  "floor-boot-left": {
+   "name": "Raised side of the boot floor with its side extension, left",
+   "es": "Lateral y extensión de piso de baúl izquierdos",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "2"
+    },
+    {
+     "page": 21,
+     "fig": "13"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Raised side from the pressing sold for the Cortina; the extension bridges the gap to the fender's lower edge, form after the catalogue's drawing. Not seen in any photo",
+   "explode": [
+    0.3,
+    -0.42,
+    -0.35
+   ],
+   "step": 6
+  },
+  "floor-boot-right": {
+   "name": "Raised side of the boot floor with its side extension and the fuel filler's tube, right",
+   "es": "Lateral y extensión de piso de baúl derechos, con tubo de llenado",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "2"
+    },
+    {
+     "page": 21,
+     "fig": "13"
+    },
+    {
+     "page": 21,
+     "fig": "18"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Raised side from the pressing sold for the Cortina; tube and extension after the catalogue's drawing, the tube round the neck of the tank. Not seen in any photo",
+   "explode": [
+    -0.3,
+    -0.42,
+    -0.35
+   ],
+   "step": 6
+  },
+  "spare-wheel-well": {
+   "name": "Well of the spare wheel",
+   "es": "Alojamiento de rueda de auxilio",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Outline in four photos within 6 pixels, its three drains triangulated",
+   "explode": [
+    0.0,
+    -0.62,
+    -0.35
+   ],
+   "step": 5
+  },
+  "floor-plugs": {
+   "name": "Rubber plugs of the floor",
+   "es": "Tapones de goma de piso",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "21"
+    },
+    {
+     "page": 21,
+     "fig": "22"
+    }
+   ],
+   "material": "rubber",
+   "exact": "catalogue",
+   "source": "1.50 in and 1.25 in holes, catalogue p. 23; where they sit from the photos and the pressing",
+   "explode": [
+    0.0,
+    0.22,
+    0.0
+   ],
+   "step": 1
+  },
+  "floor-plugs-boot": {
+   "name": "Rubber plugs of the boot floor, the wheel well and the side extensions",
+   "es": "Tapones de goma de piso de baúl",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "21"
+    },
+    {
+     "page": 21,
+     "fig": "22"
+    },
+    {
+     "page": 21,
+     "fig": "25"
+    }
+   ],
+   "material": "rubber",
+   "exact": "catalogue",
+   "source": "1.50 in and 1.25 in holes, catalogue p. 23; the well's three from the photos; those of the side extensions estimated",
+   "explode": [
+    0.0,
+    0.22,
+    -0.35
+   ],
+   "step": 1
+  },
+  "floor-crossmember-front": {
+   "name": "Crossmember under the front seats",
+   "es": "Travesaño de piso delantero",
+   "id": "floor-crossmember",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "9"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, place from the pressing",
+   "explode": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "step": 4
+  },
+  "floor-crossmember-rear": {
+   "name": "Crossmember in front of the rear seat",
+   "es": "Travesaño de piso trasero",
+   "id": "floor-crossmember",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "10"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing; it stands before the step that the photos show from below",
+   "explode": [
+    0.0,
+    0.3,
+    -0.05
+   ],
+   "step": 4
+  },
+  "seat-rail-plates": {
+   "name": "Plates under the front seats' rails",
+   "es": "Placas de sujeción de corredera de asiento",
+   "id": "seat-rail-plates",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "7"
+    },
+    {
+     "page": 21,
+     "fig": "8"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden under the carpet; form from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.26,
+    0.0
+   ],
+   "step": 3
+  },
+  "handbrake-cable-guides": {
+   "name": "Guides of the handbrake cable",
+   "es": "Soportes guía de cable de freno de mano",
+   "id": "handbrake-cable-guides",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "5"
+    },
+    {
+     "page": 21,
+     "fig": "6"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Where the cable passes in five photos",
+   "explode": [
+    0.0,
+    -0.66,
+    0.0
+   ],
+   "step": 4
+  },
+  "gearbox-mount-brackets": {
+   "name": "Brackets for the gearbox crossmember",
+   "es": "Refuerzos de montaje trasero de motor",
+   "id": "gearbox-mount-brackets",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "3"
+    },
+    {
+     "page": 21,
+     "fig": "4"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Meet the ends of the gearbox crossmember; form from the catalogue's drawing",
+   "explode": [
+    0.0,
+    -0.62,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-hanger-plate": {
+   "name": "Reinforcement of the floor at the exhaust's hanger",
+   "es": "Refuerzo panel de piso, soporte de escape",
+   "id": "exhaust-hanger-plate",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "13"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden inside the rear crossmember; where the hanger is bolted through the floor, form after the catalogue's drawing",
+   "explode": [
+    0.1,
+    0.44,
+    -0.05
+   ],
+   "step": 3
+  },
+  "floor-bolts-right": {
+   "name": "Bolts through the passenger's floor",
+   "es": "Bulones pasantes en piso del acompañante",
+   "id": "floor-bolts",
+   "catalogue": [],
+   "material": "zinc plated steel",
+   "exact": "scan",
+   "source": "Triangulated in five photos; most likely the anchors of a seat belt buckle",
+   "explode": [
+    -0.12,
+    -0.72,
+    0.0
+   ],
+   "step": 3
+  },
+  "front-rail-left": {
+   "name": "Front rail, left",
+   "es": "Larguero delantero izquierdo",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "4"
+    },
+    {
+     "page": 19,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Top and both edges on the scan, 201 mm of its length seen bare on the passenger's side; underside set by the crossmember's rubbers, leg and bracket from the catalogue's drawing",
+   "explode": [
+    0.16,
+    -0.05,
+    0.1
+   ],
+   "step": 5
+  },
+  "front-rail-right": {
+   "name": "Front rail, right",
+   "es": "Larguero delantero derecho",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "3"
+    },
+    {
+     "page": 19,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Top and both edges on the scan, 201 mm of its length seen bare on the passenger's side; underside set by the crossmember's rubbers, leg and bracket from the catalogue's drawing",
+   "explode": [
+    -0.16,
+    -0.05,
+    0.1
+   ],
+   "step": 5
+  },
+  "centre-rail-left": {
+   "name": "Centre rail, left",
+   "es": "Larguero central izquierdo",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "6"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Lower edges traced in four photos, front end in eight; the passenger's lies up to 20 mm further out and was measured on its own. Ford's drawing has the front end turned up along the toe panel; here both end open and straight",
+   "explode": [
+    0.1,
+    -0.7,
+    0.0
+   ],
+   "step": 4
+  },
+  "centre-rail-right": {
+   "name": "Centre rail, right",
+   "es": "Larguero central derecho",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "5"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Lower edges traced in four photos, front end in eight; the passenger's lies up to 20 mm further out and was measured on its own. Ford's drawing has the front end turned up along the toe panel; here both end open and straight",
+   "explode": [
+    -0.1,
+    -0.7,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-rail-left": {
+   "name": "Rear rail with spring seat, arm pivots and shock absorber mount, left",
+   "es": "Larguero trasero con asiento de espiral y soportes de brazos y amortiguador izquierdo",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "8"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, held by the arms, the spring, the bump rubber and the shock absorber of the drivetrain group; the photos show only its front edge. The brackets of upper arm and shock absorber are estimated",
+   "explode": [
+    0.1,
+    -0.62,
+    -0.1
+   ],
+   "step": 4
+  },
+  "rear-rail-right": {
+   "name": "Rear rail with spring seat, arm pivots and shock absorber mount, right",
+   "es": "Larguero trasero con asiento de espiral y soportes de brazos y amortiguador derecho",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "7"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, held by the arms, the spring, the bump rubber and the shock absorber of the drivetrain group; the photos show only its front edge. The brackets of upper arm and shock absorber are estimated",
+   "explode": [
+    -0.1,
+    -0.62,
+    -0.1
+   ],
+   "step": 4
+  },
+  "rear-rail-extension-left": {
+   "name": "Rear end of the rear rail, left",
+   "es": "Extensión larguero trasero izquierdo",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "10"
+    },
+    {
+     "page": 19,
+     "fig": "12"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden by the fuel tank and the silencer. Its end lies where the bumper's arm comes through the skirt in two photos; the tow eye on the driver's side is seen in one",
+   "explode": [
+    0.1,
+    -0.58,
+    -0.35
+   ],
+   "step": 4
+  },
+  "rear-rail-extension-right": {
+   "name": "Rear end of the rear rail, right",
+   "es": "Extensión larguero trasero derecho",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "9"
+    },
+    {
+     "page": 19,
+     "fig": "12"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden by the fuel tank and the silencer. Its end lies where the bumper's arm comes through the skirt in two photos; the tow eye on the driver's side is seen in one",
+   "explode": [
+    -0.1,
+    -0.58,
+    -0.35
+   ],
+   "step": 4
+  },
+  "sill-inner-left": {
+   "name": "Inner sill, left",
+   "es": "Refuerzo lateral de zócalo izquierdo",
+   "id": "sills",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "12"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Inner wall and top edge in three photos, lower edge from the bodywork; holes from the pressing sold for the Cortina",
+   "explode": [
+    0.3,
+    -0.22,
+    0.0
+   ],
+   "step": 5
+  },
+  "sill-inner-right": {
+   "name": "Inner sill, right",
+   "es": "Refuerzo lateral de zócalo derecho",
+   "id": "sills",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "12"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Inner wall and top edge in three photos, lower edge from the bodywork; holes from the pressing sold for the Cortina",
+   "explode": [
+    -0.3,
+    -0.22,
+    0.0
+   ],
+   "step": 5
+  },
+  "sill-step-left": {
+   "name": "Outer sill with the step under the door, left",
+   "es": "Zócalo con apoyo de puerta izquierdo",
+   "id": "sills",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "14"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Nine ridges across the step placed in four photos; the step itself lies 32 mm lower than measured, under the bodywork's door",
+   "explode": [
+    0.38,
+    -0.2,
+    0.0
+   ],
+   "step": 6
+  },
+  "sill-step-right": {
+   "name": "Outer sill with the step under the door, right",
+   "es": "Zócalo con apoyo de puerta derecho",
+   "id": "sills",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "14"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Nine ridges across the step placed in four photos; the step itself lies 32 mm lower than measured, under the bodywork's door",
+   "explode": [
+    -0.38,
+    -0.2,
+    0.0
+   ],
+   "step": 6
+  },
+  "jacking-points-left": {
+   "name": "Jacking points, front and rear, left",
+   "es": "Apoyos de crique, lado izquierdo",
+   "id": "sills",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "27"
+    },
+    {
+     "page": 21,
+     "fig": "30"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Stand inside the closed sill; form from the catalogue's drawing, place from the notches in the inner sill sold for the Cortina",
+   "explode": [
+    0.24,
+    -0.4,
+    0.0
+   ],
+   "step": 4
+  },
+  "jacking-points-right": {
+   "name": "Jacking points, front and rear, right",
+   "es": "Apoyos de crique, lado derecho",
+   "id": "sills",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "27"
+    },
+    {
+     "page": 21,
+     "fig": "30"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Stand inside the closed sill; form from the catalogue's drawing, place from the notches in the inner sill sold for the Cortina",
+   "explode": [
+    -0.24,
+    -0.4,
+    0.0
+   ],
+   "step": 4
+  },
+  "bulkhead": {
+   "name": "Bulkhead between engine bay and cabin",
+   "es": "Panel parallamas (torpedo)",
+   "id": "bulkhead",
+   "catalogue": [
+    {
+     "page": 36,
+     "fig": "1"
+    },
+    {
+     "page": 39,
+     "fig": "1"
+    },
+    {
+     "page": 39,
+     "fig": "31"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Wall and both shelves on the scan within 5 mm; the toe panel follows the footwells as far as the mats show it; openings from the catalogue's drawing and from what passes through them",
+   "explode": [
+    0.0,
+    0.34,
+    0.55
+   ],
+   "step": 5
+  },
+  "water-channel": {
+   "name": "Water channel under the windscreen",
+   "es": "Canal de desagüe bajo parabrisas",
+   "id": "cowl",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Hidden under the slotted panel; it meets the measured wall in front and the windscreen's edge behind, and leaves room for the wiper linkage",
+   "explode": [
+    0.0,
+    0.62,
+    0.3
+   ],
+   "step": 4
+  },
+  "cowl-drains": {
+   "name": "Drains of the water channel",
+   "es": "Desagües de torpedo",
+   "id": "cowl",
+   "catalogue": [],
+   "material": "rubber",
+   "exact": "estimated",
+   "source": "Not seen in any photo",
+   "explode": [
+    0.0,
+    0.36,
+    0.42
+   ],
+   "step": 3
+  },
+  "dashboard-crossmember": {
+   "name": "Crossmember that carries the dashboard",
+   "es": "Travesaño de tablero",
+   "id": "dashboard-crossmember",
+   "catalogue": [],
+   "material": "painted steel",
+   "exact": "estimated",
+   "source": "Hidden behind the dashboard and not in the catalogue's drawings",
+   "explode": [
+    0.0,
+    0.5,
+    -0.12
+   ],
+   "step": 4
+  },
+  "hinge-pillar-left": {
+   "name": "Panel beside the footwell, left",
+   "es": "Pilar exterior, panel lateral de torpedo, izquierdo",
+   "id": "hinge-pillar",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "6"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, between door frame, sill and wheel arch",
+   "explode": [
+    0.34,
+    0.06,
+    0.16
+   ],
+   "step": 5
+  },
+  "hinge-pillar-right": {
+   "name": "Panel beside the footwell, right",
+   "es": "Pilar exterior, panel lateral de torpedo, derecho",
+   "id": "hinge-pillar",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "5"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, between door frame, sill and wheel arch",
+   "explode": [
+    -0.34,
+    0.06,
+    0.16
+   ],
+   "step": 5
+  },
+  "inner-wing-left": {
+   "name": "Inner wing, left",
+   "es": "Guardapolvo delantero izquierdo",
+   "id": "wings-arches",
+   "catalogue": [
+    {
+     "page": 36,
+     "fig": "3"
+    },
+    {
+     "page": 19,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Rail edge, slope, arch and outer wall on the scan, about 5 mm where it is bare and 15 mm behind tanks and hoses; behind the wheel it is estimated",
+   "explode": [
+    0.2,
+    0.22,
+    0.08
+   ],
+   "step": 6
+  },
+  "inner-wing-right": {
+   "name": "Inner wing, right",
+   "es": "Guardapolvo delantero derecho",
+   "id": "wings-arches",
+   "catalogue": [
+    {
+     "page": 36,
+     "fig": "2"
+    },
+    {
+     "page": 19,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Rail edge, slope, arch and outer wall on the scan, about 5 mm where it is bare and 15 mm behind tanks and hoses; behind the wheel it is estimated",
+   "explode": [
+    -0.2,
+    0.22,
+    0.08
+   ],
+   "step": 6
+  },
+  "hood-hinge-plates": {
+   "name": "Plates for the hood hinges",
+   "es": "Soportes de bisagra de capó",
+   "id": "hood-hinge-plates",
+   "catalogue": [
+    {
+     "page": 36,
+     "fig": "4"
+    },
+    {
+     "page": 36,
+     "fig": "5"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Outline from the catalogue's drawing, on the wall that the scan shows; front edge and the hinge's two bolts placed in 162136",
+   "explode": [
+    0.0,
+    0.4,
+    0.06
+   ],
+   "step": 4
+  },
+  "battery-tray": {
+   "name": "Battery tray with its brace",
+   "es": "Bandeja de batería con refuerzo",
+   "id": "battery-tray",
+   "catalogue": [
+    {
+     "page": 36,
+     "fig": "6"
+    },
+    {
+     "page": 36,
+     "fig": "7"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Set under the battery that the scan shows; the tray itself is hidden, the brace down to the rail is estimated",
+   "explode": [
+    -0.12,
+    0.46,
+    0.14
+   ],
+   "step": 3
+  },
+  "radiator-support-top": {
+   "name": "Crossmember over the radiator",
+   "es": "Travesaño superior de radiador",
+   "id": "radiator-support-top",
+   "catalogue": [
+    {
+     "page": 25,
+     "fig": "2"
+    },
+    {
+     "page": 24,
+     "fig": "2"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Edges, height and the lock's plate on the scan",
+   "explode": [
+    0.0,
+    0.26,
+    0.36
+   ],
+   "step": 3
+  },
+  "radiator-support-left": {
+   "name": "Lamp panel and radiator mounting, left",
+   "es": "Placa de montaje de radiador y faro izquierdo",
+   "id": "radiator-support",
+   "catalogue": [
+    {
+     "page": 25,
+     "fig": "4"
+    },
+    {
+     "page": 25,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, set between radiator, headlamp and inner wing",
+   "explode": [
+    0.12,
+    0.02,
+    0.4
+   ],
+   "step": 4
+  },
+  "radiator-support-right": {
+   "name": "Lamp panel and radiator mounting, right",
+   "es": "Placa de montaje de radiador y faro derecho",
+   "id": "radiator-support",
+   "catalogue": [
+    {
+     "page": 25,
+     "fig": "3"
+    },
+    {
+     "page": 25,
+     "fig": "1"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, set between radiator, headlamp and inner wing",
+   "explode": [
+    -0.12,
+    0.02,
+    0.4
+   ],
+   "step": 4
+  },
+  "radiator-support-bottom": {
+   "name": "Crossmember under the radiator, with its tray",
+   "es": "Travesaño inferior de radiador",
+   "id": "radiator-support-bottom",
+   "catalogue": [
+    {
+     "page": 25,
+     "fig": "5"
+    },
+    {
+     "page": 24,
+     "fig": "5"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Its three openings, six ovals and edges triangulated through the slots of the skirt in four photos: 2 mm in height, 15 in depth. What lies behind it and its end plates are hidden and left out",
+   "explode": [
+    0.0,
+    -0.2,
+    0.34
+   ],
+   "step": 4
+  },
+  "front-bumper-arms": {
+   "name": "Arms of the front bumper",
+   "es": "Brazos de paragolpe delantero",
+   "id": "front-bumper-arms",
+   "catalogue": [
+    {
+     "page": 28,
+     "fig": "20"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Underside and both edges triangulated in three photos, through the notch in the skirt, 2 pixels; height and end plate from the catalogue's drawing",
+   "explode": [
+    0.0,
+    -0.04,
+    0.56
+   ],
+   "step": 2
+  },
+  "parcel-shelf": {
+   "name": "Parcel shelf",
+   "es": "Panel portapaquetes",
+   "id": "parcel-shelf",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "13"
+    },
+    {
+     "page": 91,
+     "fig": "10"
+    },
+    {
+     "page": 91,
+     "fig": "12"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing, height under the measured trim; two loudspeakers are let into it on this car (162430)",
+   "explode": [
+    0.0,
+    0.72,
+    -0.12
+   ],
+   "step": 4
+  },
+  "parcel-shelf-end-left": {
+   "name": "End of the parcel shelf and panel for the boot lid's hinge, left",
+   "es": "Extremo de panel portapaquetes y panel de bisagra de baúl izquierdo",
+   "id": "parcel-shelf-end",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "14"
+    },
+    {
+     "page": 91,
+     "fig": "15"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden behind the trim; from the catalogue's drawing, between shelf, side panel and wheel arch",
+   "explode": [
+    0.22,
+    0.6,
+    -0.18
+   ],
+   "step": 4
+  },
+  "parcel-shelf-end-right": {
+   "name": "End of the parcel shelf and panel for the boot lid's hinge, right",
+   "es": "Extremo de panel portapaquetes y panel de bisagra de baúl derecho",
+   "id": "parcel-shelf-end",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "14"
+    },
+    {
+     "page": 91,
+     "fig": "15"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden behind the trim; from the catalogue's drawing, between shelf, side panel and wheel arch",
+   "explode": [
+    -0.22,
+    0.6,
+    -0.18
+   ],
+   "step": 4
+  },
+  "backrest-panel": {
+   "name": "Board behind the rear backrest",
+   "es": "Panel base de respaldo trasero",
+   "id": "backrest-panel",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "16"
+    }
+   ],
+   "material": "fibreboard",
+   "exact": "drawing",
+   "source": "Hidden behind the seat; outline from the catalogue's drawing, between floor and parcel shelf",
+   "explode": [
+    0.0,
+    0.5,
+    0.22
+   ],
+   "step": 2
+  },
+  "parcel-shelf-braces": {
+   "name": "Braces of the parcel shelf",
+   "es": "Tirantes de panel portapaquetes",
+   "id": "parcel-shelf-braces",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "17"
+    },
+    {
+     "page": 91,
+     "fig": "18"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden behind the seat; from the catalogue's drawing",
+   "explode": [
+    0.0,
+    0.46,
+    0.34
+   ],
+   "step": 1
+  },
+  "quarter-inner-panel-left": {
+   "name": "Inner panel under the rear side window, left",
+   "es": "Panel interior trasero izquierdo",
+   "id": "quarter-inner-panel",
+   "catalogue": [
+    {
+     "page": 82,
+     "fig": "16"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden behind the trim; from the catalogue's drawing, between trim, wheel arch and window",
+   "explode": [
+    0.42,
+    0.24,
+    -0.1
+   ],
+   "step": 5
+  },
+  "quarter-inner-panel-right": {
+   "name": "Inner panel under the rear side window, right",
+   "es": "Panel interior trasero derecho",
+   "id": "quarter-inner-panel",
+   "catalogue": [
+    {
+     "page": 82,
+     "fig": "16"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden behind the trim; from the catalogue's drawing, between trim, wheel arch and window",
+   "explode": [
+    -0.42,
+    0.24,
+    -0.1
+   ],
+   "step": 5
+  },
+  "quarter-inner-braces-left": {
+   "name": "Channel and strut from the door post to the wheel arch, left",
+   "es": "Refuerzos de pilar a pasarrueda izquierdo",
+   "id": "wings-arches",
+   "catalogue": [
+    {
+     "page": 82,
+     "fig": "17"
+    },
+    {
+     "page": 82,
+     "fig": "18"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden behind the trim; from the catalogue's drawing",
+   "explode": [
+    0.58,
+    0.12,
+    0.0
+   ],
+   "step": 6
+  },
+  "quarter-inner-braces-right": {
+   "name": "Channel and strut from the door post to the wheel arch, right",
+   "es": "Refuerzos de pilar a pasarrueda derecho",
+   "id": "wings-arches",
+   "catalogue": [
+    {
+     "page": 82,
+     "fig": "17"
+    },
+    {
+     "page": 82,
+     "fig": "18"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Hidden behind the trim; from the catalogue's drawing",
+   "explode": [
+    -0.58,
+    0.12,
+    0.0
+   ],
+   "step": 6
+  },
+  "rear-beam": {
+   "name": "Inner panel across the rear end of the boot floor",
+   "es": "Travesaño de panel de piso trasero",
+   "id": "rear-beam",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "11"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "drawing",
+   "source": "Form from the pressing sold for the Cortina (C3F14) and the catalogue's drawing; hidden behind the rear skirt",
+   "explode": [
+    0.0,
+    -0.1,
+    -0.62
+   ],
+   "step": 4
+  },
+  "rear-bumper-arms": {
+   "name": "Arms of the rear bumper",
+   "es": "Brazos de paragolpe trasero",
+   "id": "rear-bumper-arms",
+   "catalogue": [
+    {
+     "page": 99,
+     "fig": "21"
+    },
+    {
+     "page": 99,
+     "fig": "9"
+    },
+    {
+     "page": 99,
+     "fig": "20"
+    },
+    {
+     "page": 99,
+     "fig": "10"
+    }
+   ],
+   "material": "painted steel",
+   "exact": "scan",
+   "source": "Where they come through the skirt in two photos, within 20 mm; form from the catalogue's drawing",
+   "explode": [
+    0.0,
+    -0.06,
+    -0.8
+   ],
+   "step": 2
+  },
+  "spare-tyre": {
+   "name": "Spare tyre",
+   "es": "Cubierta de auxilio",
+   "id": "spare-wheel",
+   "catalogue": [
+    {
+     "page": 163,
+     "fig": "12"
+    }
+   ],
+   "material": "tyre rubber",
+   "exact": "estimated",
+   "source": "The boot was not photographed; size as the tyres on the road, plain tread",
+   "explode": [
+    0.0,
+    0.42,
+    -0.95
+   ],
+   "step": 2
+  },
+  "spare-wheel": {
+   "name": "Spare wheel",
+   "es": "Llanta de auxilio",
+   "id": "spare-wheel",
+   "catalogue": [
+    {
+     "page": 163,
+     "fig": "1"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "estimated",
+   "source": "The boot was not photographed; Ford lists five alloy wheels for the GT from 1981, so it is drawn like the four on the road",
+   "explode": [
+    0.0,
+    0.2,
+    -0.95
+   ],
+   "step": 3
+  },
+  "spare-wheel-bracket": {
+   "name": "Bracket, plate and bolt of the spare wheel",
+   "es": "Soporte, retén y bulón de rueda de auxilio",
+   "id": "spare-wheel-bracket",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "20"
+    },
+    {
+     "page": 163,
+     "fig": "13"
+    },
+    {
+     "page": 163,
+     "fig": "14"
+    }
+   ],
+   "material": "zinc plated steel",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawings; not seen in any photo",
+   "explode": [
+    0.0,
+    0.64,
+    -0.95
+   ],
+   "step": 1
+  },
+  "jack": {
+   "name": "Jack with its bracket and clamp",
+   "es": "Crique con soporte y fijación",
+   "id": "jack",
+   "catalogue": [
+    {
+     "page": 163,
+     "fig": "7"
+    },
+    {
+     "page": 163,
+     "fig": "17"
+    },
+    {
+     "page": 163,
+     "fig": "18"
+    },
+    {
+     "page": 163,
+     "fig": "15"
+    },
+    {
+     "page": 163,
+     "fig": "10"
+    },
+    {
+     "page": 21,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "Not seen in any photo. Form, place and lean from Ford's view of the boot; the clamp is the one used from 1981",
+   "explode": [
+    -0.6,
+    0.3,
+    -0.45
+   ],
+   "step": 1
+  },
+  "wheel-wrench": {
+   "name": "Wheel wrench with its clips",
+   "es": "Llave de ruedas y retenes",
+   "id": "wheel-wrench",
+   "catalogue": [
+    {
+     "page": 163,
+     "fig": "8"
+    },
+    {
+     "page": 163,
+     "fig": "21"
+    },
+    {
+     "page": 163,
+     "fig": "19"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "Not seen in any photo; form and place from Ford's view of the boot",
+   "explode": [
+    -0.6,
+    0.1,
+    -0.3
+   ],
+   "step": 1
+  },
+  "door-drains-left": {
+   "name": "Rubber flaps of the door's drain slots, left",
+   "es": "Desagües de puerta izquierdo",
+   "id": "door-drains",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "23"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing; the slots don't show in the photos, their places are estimated",
+   "explode": [
+    0.7,
+    -0.05,
+    0.0
+   ],
+   "step": 3
+  },
+  "door-drains-right": {
+   "name": "Rubber flaps of the door's drain slots, right",
+   "es": "Desagües de puerta derecho",
+   "id": "door-drains",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "23"
+    }
+   ],
+   "material": "rubber",
+   "exact": "drawing",
+   "source": "Form from the catalogue's drawing; the slots don't show in the photos, their places are estimated",
+   "explode": [
+    -0.7,
+    -0.05,
+    0.0
+   ],
+   "step": 3
+  },
+  "windscreen-seal": {
+   "name": "Windscreen seal",
+   "es": "Burlete de parabrisas",
+   "id": "window-seals",
+   "catalogue": [
+    {
+     "page": 43,
+     "fig": "2"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Follows the opening traced in three photos; section from the catalogue",
+   "explode": [
+    0.0,
+    0.44,
+    0.5
+   ],
+   "step": 5
+  },
+  "rear-window-seal": {
+   "name": "Rear window seal",
+   "es": "Burlete de luneta",
+   "id": "window-seals",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "2"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Follows the opening traced in four photos; section from the catalogue",
+   "explode": [
+    0.0,
+    0.56,
+    -0.28
+   ],
+   "step": 5
+  },
+  "rear-side-window-seal-left": {
+   "name": "Rear side window seal, left",
+   "es": "Burlete de ventilete izquierdo",
+   "id": "window-seals",
+   "catalogue": [
+    {
+     "page": 88,
+     "fig": "3"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Follows the opening traced in three photos; section from the catalogue",
+   "explode": [
+    0.36,
+    0.08,
+    0.0
+   ],
+   "step": 5
+  },
+  "rear-side-window-seal-right": {
+   "name": "Rear side window seal, right",
+   "es": "Burlete de ventilete derecho",
+   "id": "window-seals",
+   "catalogue": [
+    {
+     "page": 88,
+     "fig": "3"
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "Follows the opening traced in three photos; section from the catalogue",
+   "explode": [
+    -0.36,
+    0.08,
+    0.0
+   ],
+   "step": 5
+  }
+ }
+}

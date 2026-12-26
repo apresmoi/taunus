@@ -1,0 +1,81 @@
+{
+  "output": "../../model/noise-runs/dec24",
+  "runs": [
+    {
+      "id": "dec24-1",
+      "fixed": {
+        "file": "../../audio/LEFT-SIDE - DJI_01_20260124_223725.WAV",
+        "position": [
+          -0.59278,
+          0.83289,
+          1.17282
+        ]
+      },
+      "moving": {
+        "file": "../../audio/RIGHT-SIDE - DJI_10_20260124_223720.WAV",
+        "position": [
+          0.60103,
+          0.82747,
+          1.18089
+        ]
+      },
+      "notes": "Same fender pair, no clicks",
+      "between": [
+        61.97,
+        244.77
+      ],
+      "calm": [
+        173.57,
+        178.97
+      ],
+      "clock": {
+        "offset": 180754.0609,
+        "drift": 0.03,
+        "error": 8,
+        "method": "24 December estimate, no clicks"
+      },
+      "running": [
+        66.54,
+        242.57
+      ]
+    },
+    {
+      "id": "dec24-2",
+      "fixed": {
+        "file": "../../audio/LEFT-SIDE - DJI_01_20260124_223725.WAV",
+        "position": [
+          -0.59278,
+          0.83289,
+          1.17282
+        ]
+      },
+      "moving": {
+        "file": "../../audio/RIGHT-SIDE - DJI_10_20260124_223720.WAV",
+        "position": [
+          0.60103,
+          0.82747,
+          1.18089
+        ]
+      },
+      "notes": "Same fender pair, no clicks",
+      "between": [
+        243.97,
+        339.97
+      ],
+      "calm": [
+        289.97,
+        322.97
+      ],
+      "clock": {
+        "offset": 180754.0609,
+        "drift": 0.03,
+        "error": 8,
+        "method": "24 December estimate, no clicks"
+      },
+      "running": [
+        245.13,
+        327.37
+      ]
+    }
+  ]
+}

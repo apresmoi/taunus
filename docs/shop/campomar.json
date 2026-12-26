@@ -1,0 +1,1064 @@
+{
+ "source": "https://www.campomarsa.com.ar/catalogue (Taunus coupé, 1983-1985), read on 2026-12-24",
+ "parts": [
+  {
+   "code": "CHPRS9YC",
+   "name": "BUJIA DE NAFTA CHEVROLET / CITROEN / DAIHATSU / RENAULT FUEGO / 18 / TRAFIC RS9YC",
+   "photos": [
+    "CHPRS9YC-1.jpg",
+    "CHPRS9YC-2.jpg",
+    "CHPRS9YC-3.jpg",
+    "CHPRS9YC-4.jpg"
+   ]
+  },
+  {
+   "code": "WIUB730AGD",
+   "name": "BATERIA / 12 x 75 / MED 242 X 175 X 188 / SAE  -18ºC  570 (DER)",
+   "photos": [
+    "WIUB730AGD-1.jpg"
+   ]
+  },
+  {
+   "code": "CHPS9YC",
+   "name": "BUJIA DE NAFTA FORD TAUNUS / M.BENZ / P505 2.2 / FUEGO / 18 2.0 S9YC",
+   "photos": [
+    "CHPS9YC-1.jpg",
+    "CHPS9YC-2.jpg",
+    "CHPS9YC-3.jpg",
+    "CHPS9YC-4.jpg"
+   ]
+  },
+  {
+   "code": "BOSCH0242235661",
+   "name": "BUJIA DE ENCENDIDO - HR7DC+ (PRECIO X UNID)",
+   "photos": [
+    "BOSCH0242235661-1.jpg",
+    "BOSCH0242235661-2.jpg",
+    "BOSCH0242235661-3.jpg",
+    "BOSCH0242235661-4.jpg"
+   ]
+  },
+  {
+   "code": "CHPS12YC",
+   "name": "BUJIA DE NAFTA PARA AUTOMOVILES  1 ELECTRODO S12YC",
+   "photos": [
+    "CHPS12YC-1.jpg",
+    "CHPS12YC-2.jpg",
+    "CHPS12YC-3.jpg",
+    "CHPS12YC-4.jpg"
+   ]
+  },
+  {
+   "code": "CHPRS12YC",
+   "name": "BUJIA DE NAFTA PARA AUTOMOVILES  1 ELECTRODO RESISTIVA RS12YC",
+   "photos": [
+    "CHPRS12YC-1.jpg",
+    "CHPRS12YC-2.jpg",
+    "CHPRS12YC-3.jpg"
+   ]
+  },
+  {
+   "code": "ELOD1803",
+   "name": "LLAVE TECLA LUCES FORD FALCON ´83 EN ADELANTE",
+   "photos": [
+    "ELOD1803-1.jpg",
+    "ELOD1803-2.jpg"
+   ]
+  },
+  {
+   "code": "GEN4040",
+   "maker": null,
+   "name": "TAPAS DE DISTRIBUIDOR FORD TAUNUS-SIERRA DISTRIBUIDOR INDIEL",
+   "name_en": "Distributor cap, Indiel",
+   "for": [
+    "distributor"
+   ],
+   "catalogue": [
+    {
+     "page": 293,
+     "fig": "10"
+    }
+   ],
+   "fits": "likely",
+   "why": "Only for an Indiel distributor. The tall tower in the middle of the cap in your photos looks like this type, not like the Motorcraft one. Read the name on the body first.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "GEN4040-1.jpg",
+    "GEN4040-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "Z238",
+   "maker": null,
+   "name": "IMPULSOR DE ARRANQUE FORD TAUNUS - SIERRA 2.3",
+   "name_en": "Starter drive",
+   "for": [
+    "starter-motor"
+   ],
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "10"
+    }
+   ],
+   "fits": "likely",
+   "why": "Names the Taunus and the Sierra 2.3. Ford kept one starter from 1974 on. Count the teeth of the old one.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "Z238-2.jpg",
+    "Z238-1.jpg",
+    "Z238-3.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "GEN12010",
+   "maker": null,
+   "name": "CABLES PARA BUJIAS FORD TAUNUS L-GHIA 81/85 BOBINA LARGA",
+   "name_en": "Set of spark plug leads with the long coil lead",
+   "for": [
+    "spark-plug-leads"
+   ],
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "4-7"
+    }
+   ],
+   "fits": "certain",
+   "why": "Listed for the Taunus of 1981 to 1985. They are black.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "GEN12010-2.jpg",
+    "GEN12010-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BOSCH0242229655",
+   "name": "BUJIA DE ENCENDIDO - HR8DC+ (PRECIO X UNID)",
+   "photos": [
+    "BOSCH0242229655-1.jpg",
+    "BOSCH0242229655-2.jpg",
+    "BOSCH0242229655-3.jpg",
+    "BOSCH0242229655-4.jpg"
+   ]
+  },
+  {
+   "code": "FUSM10",
+   "maker": null,
+   "name": "FUSIBLE CILINDRICO FORD TAUNUS",
+   "name_en": "Fuses, round type",
+   "for": [
+    "fuse-box"
+   ],
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "33"
+    },
+    {
+     "page": 196,
+     "fig": "34"
+    }
+   ],
+   "fits": "ask",
+   "why": "Named for the Taunus. Ask for 8 and 16 amps.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "FUSM10-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "PRE1008",
+   "maker": null,
+   "name": "CABLES PARA BUJIAS FORD TAUNUS L - GHIA 2.0/2.3 (´81/´85) - CABLE BOBINA LARGO PRE1008",
+   "name_en": "Set of spark plug leads with the long coil lead",
+   "for": [
+    "spark-plug-leads"
+   ],
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "4-7"
+    }
+   ],
+   "fits": "certain",
+   "why": "Listed for the 2.0 and 2.3 of 1981 to 1985. They are black.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "PRE1008-2.jpg",
+    "PRE1008-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "RERNI1715",
+   "name": "REGULADOR DE VOLTAJE FORD SIERRA 2.3 CON AIRE ACONDICIONADO - F-100 NAFTA 6 CILINDROS HASTA ´91",
+   "photos": [
+    "RERNI1715-1.jpg",
+    "RERNI1715-2.jpg",
+    "RERNI1715-3.jpg",
+    "RERNI1715-4.jpg"
+   ]
+  },
+  {
+   "code": "DENT20EPU",
+   "name": "BUJIA DE NAFTA FORD SIERRA - TAUNUS - RENAULT 18 - 21 / ROSCA FINA",
+   "photos": [
+    "DENT20EPU-1.jpg",
+    "DENT20EPU-2.jpg"
+   ]
+  },
+  {
+   "code": "MD18065",
+   "maker": null,
+   "name": "BULBO DE PRESION DE ACEITE FORD COURIER - ESCORT - FALCON - FAIRLANE - FIESTA - FOCUS - F-100 - F-150 - F-250 - GALAXY - MONDEO - ORION - SIERRA / CON TEFLON EN LA ROSCA",
+   "name_en": "Oil pressure switch for the warning lamp",
+   "for": [
+    "oil-pressure-gauge"
+   ],
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "10"
+    }
+   ],
+   "fits": "ask",
+   "why": "Listed for many Fords with this engine, but not for the Taunus by name. It works a warning lamp. The gauge of the SP needs its own, larger sender.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "MD18065-1.jpg",
+    "MD18065-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "MD24039",
+   "name": "BULBO DE TEMPERATURA DE AGUA FORD FALCON - PICK-UP 6 CILINDROS ´62/4-´86 MD24039",
+   "photos": [
+    "MD24039-1.jpg",
+    "MD24039-2.jpg"
+   ]
+  },
+  {
+   "code": "PRE1000",
+   "name": "CABLES PARA BUJIAS FORD TAUNUS L - GHIA 2.0/2.3 (´74/´80)  / CABLE BOBINA CORTO PRE1000",
+   "photos": [
+    "PRE1000-1.jpg",
+    "PRE1000-2.jpg",
+    "PRE1000-3.jpg"
+   ]
+  },
+  {
+   "code": "DIPCS1009-1",
+   "name": "TAPA DE SOLENOIDE FORD TAUNUS (A28)",
+   "photos": [
+    "DIPCS1009-1-1.jpg",
+    "DIPCS1009-1-2.jpg"
+   ]
+  },
+  {
+   "code": "ELOD1802",
+   "name": "LLAVE TECLA LIMPIAPARABRISAS FORD FALCON ´83 EN ADELANTE",
+   "photos": [
+    "ELOD1802-1.jpg",
+    "ELOD1802-2.jpg",
+    "ELOD1802-3.jpg"
+   ]
+  },
+  {
+   "code": "AX9143",
+   "maker": null,
+   "name": "BOMBA DE NAFTA FORD TAUNUS 83' AL 85'",
+   "name_en": "Fuel pump",
+   "for": [
+    "fuel-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 261,
+     "fig": "1"
+    }
+   ],
+   "fits": "certain",
+   "why": "Listed for the Taunus of 1983 to 1985.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "AX9143-2.jpg",
+    "AX9143-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "BO0084",
+   "name": "BOBINA DE IGNICION FORD FALCON. FAIRLANE. PICK-UP F-100 Y CAMIËN SIN ENCENDIDO ELECTRONICO.",
+   "photos": [
+    "BO0084-1.jpg",
+    "BO0084-2.jpg",
+    "BO0084-3.jpg"
+   ]
+  },
+  {
+   "code": "ELOD1801",
+   "name": "LLAVE TECLA LAVAPARABRISAS FORD FALCON ´83 EN ADELANTE",
+   "photos": [
+    "ELOD1801-1.jpg",
+    "ELOD1801-2.jpg"
+   ]
+  },
+  {
+   "code": "GEN852",
+   "name": "CONDENSADOR FORD TAUNUS DISTRIBUIDOR INDIEL",
+   "photos": [
+    "GEN852-1.jpg"
+   ]
+  },
+  {
+   "code": "DIPCS1009",
+   "maker": null,
+   "name": "CABEZAL DE SOLENOIDE FORD TAUNUS FRONTAL",
+   "name_en": "Starter solenoid cap with contacts",
+   "for": [
+    "starter-motor"
+   ],
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "14"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the Taunus. Compare the terminals with the old one.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DIPCS1009-2.jpg",
+    "DIPCS1009-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DENIT16",
+   "name": "BUJIA DE ENCENDIDO FORD F-10 3.0 MAX ECONO - FALCON 2.3/MAX ECONO - KA 1.3 8V ENDURA - RANGER 2.3/2.5 8 BUJIAS - SIERRA 2.3 14 MM. - TAUNUS 2.0/2.3",
+   "photos": [
+    "DENIT16-1.jpg",
+    "DENIT16-2.jpg",
+    "DENIT16-3.jpg",
+    "DENIT16-4.jpg"
+   ]
+  },
+  {
+   "code": "GEN107",
+   "name": "ROTOR DE DISTRIBUIDOR FORD TAUNUS 58/76 DISTRIBUIDOR MOTORCRAFT",
+   "photos": [
+    "GEN107-1.jpg"
+   ]
+  },
+  {
+   "code": "GEN12005",
+   "name": "CABLES PARA BUJIAS FORD TAUNUS L-GHIA 74/80 BOBINA CORTA",
+   "photos": [
+    "GEN12005-1.jpg",
+    "GEN12005-2.jpg",
+    "GEN12005-3.jpg"
+   ]
+  },
+  {
+   "code": "VE2073",
+   "maker": null,
+   "name": "PALETA DE VENTILADOR FORD TAUNUS ´74/´84 - COLOR NARANJA 6 ASPAS ASPIRANTE",
+   "name_en": "Fan with six blades, orange",
+   "for": [
+    "fan-shroud"
+   ],
+   "catalogue": [
+    {
+     "page": 259,
+     "fig": "6"
+    }
+   ],
+   "fits": "ask",
+   "why": "Listed for the Taunus of 1974 to 1984. Compare the diameter and the four holes with the old fan.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "VE2073-3.jpg",
+    "VE2073-1.jpg",
+    "VE2073-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DENT16EPR-U",
+   "name": "BUJIA DE NAFTA FORD FIESTA - KA 1.3 MOTOR ENDURA - FORD F-100",
+   "photos": [
+    "DENT16EPR-U-1.jpg",
+    "DENT16EPR-U-2.jpg"
+   ]
+  },
+  {
+   "code": "DZE559",
+   "name": "CONDENSADOR FORD TAUNUS / TIPO INDIEL",
+   "photos": [
+    "DZE559-1.jpg",
+    "DZE559-2.jpg"
+   ]
+  },
+  {
+   "code": "GEN836",
+   "name": "PLATINO FORD TAUNUS DISTRIBUIDOR INDIEL 79",
+   "photos": [
+    "GEN836-1.jpg"
+   ]
+  },
+  {
+   "code": "V-264",
+   "name": "FLOTANTE DE COMBUSTIBLE FORD TAUNUS HASTA `94 (1TUBO - 5V - 74BR9275B)",
+   "photos": [
+    "V-264-1.jpg",
+    "V-264-2.jpg",
+    "V-264-3.jpg"
+   ]
+  },
+  {
+   "code": "DZE910",
+   "maker": null,
+   "name": "RELAY DE LUNETA TERMINCA Y ALZACRISTALES FORD FALCON - SIERRA - TAUNUS / 12V - 40 AMPERES - 4 TERMINALES",
+   "name_en": "Relay with four terminals, 40 A",
+   "for": [
+    "heated-window-relay"
+   ],
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": "65"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the heated rear window of the Taunus. Ford's relay carries 25 A, so 40 A is enough.",
+   "sizes": {
+    "current": "40 A"
+   },
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DZE910-2.jpg",
+    "DZE910-1.jpg",
+    "DZE910-3.jpg",
+    "DZE910-4.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "ELE5041",
+   "name": "DISTRIBUIDOR ELECTRONICO FORD TAUNUS 2.3",
+   "photos": []
+  },
+  {
+   "code": "V-265",
+   "maker": null,
+   "name": "FLOTANTE DE COMBUSTIBLE FORD TAUNUS DESDE `80 ( 2 TUBOS 80BR9275A)",
+   "name_en": "Fuel gauge sender with two pipes",
+   "for": [
+    "fuel-sender"
+   ],
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "2"
+    }
+   ],
+   "fits": "certain",
+   "why": "The page gives Ford's number 80BR-9275-A, the one for the GT SP from 1981 on.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "V-265-1.jpg",
+    "V-265-2.jpg",
+    "V-265-3.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DIPC9117",
+   "name": "PUENTE DE COBRE DE SOLENOIDE FORD TAUNUS FRONTAL INDIEL",
+   "photos": [
+    "DIPC9117-1.jpg",
+    "DIPC9117-2.jpg"
+   ]
+  },
+  {
+   "code": "GENBD442",
+   "name": "BRAZO DE LIMPIAPARABRISAS FORD TAUNUS GHIA 81''-86''",
+   "photos": []
+  },
+  {
+   "code": "REAZ12V",
+   "maker": null,
+   "name": "REGULADOR DE VOLTAJE MECANICO FORD FALCON FAIRLANE - F100 - TAUNUS - F350 - F600 - F700 - PEUGEOT 504 SISTEMA NUEVO - RENAULT 4 L/S - JEEP IKA - TORINO - TOYOTA CELICA «80",
+   "name_en": "Voltage regulator with four terminals, mechanical",
+   "for": [
+    "voltage-regulator"
+   ],
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "14"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the Taunus. For an alternator with a separate regulator, as Ford fitted it.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "REAZ12V-1.jpg",
+    "REAZ12V-2.jpg",
+    "REAZ12V-3.jpg",
+    "REAZ12V-4.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "G101225",
+   "name": "CORREA TRAPEZOIDAL 10X1225",
+   "photos": [
+    "G101225-1.jpg"
+   ]
+  },
+  {
+   "code": "DIP101165",
+   "name": "CUBREIMPULSOR  DE ARRANQUE FORD TAUNUS TIPO INDIEL",
+   "photos": [
+    "DIP101165-1.jpg",
+    "DIP101165-2.jpg"
+   ]
+  },
+  {
+   "code": "DIPG1007",
+   "name": "GOMA DE CIERRE DE ARRANQUE FORD TAUNUS",
+   "photos": [
+    "DIPG1007-1.jpg",
+    "DIPG1007-2.jpg"
+   ]
+  },
+  {
+   "code": "ELE5048",
+   "name": "DISTRIBUIDOR ELECTRONICO FORD TAUNUS INDIEL",
+   "photos": []
+  },
+  {
+   "code": "IM1922",
+   "name": "MODULO DE IGNICION FORD FALCON - F-100 - TAUNUS (ENCENDIDO DURASPARK)",
+   "photos": [
+    "IM1922-1.jpg",
+    "IM1922-2.jpg",
+    "IM1922-3.jpg",
+    "IM1922-4.jpg"
+   ]
+  },
+  {
+   "code": "G41129X22",
+   "maker": null,
+   "name": "CORREA DE DISTRIBUCION FORD  SIERRA-COUPE-RURAL 2.3 GHIA NAFTA 84´ -> 95´ / FORD  TAUNUS  2.0 L  2.0 NAFTA 83´ -> 85´ /FORD  TAUNUS  2.3 GHIA NAFTA 83´ -> 85´ /FORD  TAUNUS  2.3 SP5  2.3 NAFTA 83´ -> ",
+   "name_en": "Timing belt",
+   "for": [
+    "timing-belt"
+   ],
+   "catalogue": [
+    {
+     "page": 245,
+     "fig": "10"
+    }
+   ],
+   "fits": "certain",
+   "why": "Names the Taunus 2.3 SP5 from 1983 on. The same shop also lists a kit with 122 teeth, 19 mm wide, for the SP5: that one is wrong for this engine.",
+   "sizes": {
+    "teeth": "129",
+    "width": "22 mm"
+   },
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "G41129X22-2.jpg",
+    "G41129X22-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "GEN4035",
+   "name": "TAPAS DE DISTRIBUIDOR FORD TAUNUS DISTRIBUIDOR MOTORCRAFT",
+   "photos": [
+    "GEN4035-1.jpg",
+    "GEN4035-2.jpg"
+   ]
+  },
+  {
+   "code": "GY2131",
+   "maker": null,
+   "name": "BULBO DE TEMPERATURA DE AGUA FORD TAUNUS GHIA - PICK-UP - VARIOS",
+   "name_en": "Coolant temperature sender",
+   "for": [
+    "temperature-gauge"
+   ],
+   "catalogue": [
+    {
+     "page": 240,
+     "fig": "8"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the Taunus Ghia. Compare the thread with the old one.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "GY2131-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "V102404",
+   "maker": null,
+   "name": "VIDRIO FORD TAUNUS GHIA ´81/´84 - PARA CODIGO VIC 639 DERCHO / IZQUIERDO",
+   "name_en": "Headlamp glass, right or left",
+   "for": [
+    "headlamps"
+   ],
+   "catalogue": [
+    {
+     "page": 201,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Listed for the Taunus Ghia of 1981 to 1984. It fits one make of headlamp only: look for \"VIC 639\" on yours.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "V102404-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "KIT84122X19A",
+   "name": "KIT DE CORREA Y TENSOR DE DISTRIBUCION FORD SIERRA 1.6/2.3 GHIA '84/'95 - TAUNUS 2.0/2.3 GHIA/SP5 '83/'85 (K84122X19A)",
+   "photos": [
+    "KIT84122X19A-1.jpg"
+   ]
+  },
+  {
+   "code": "DIPC3072",
+   "maker": null,
+   "name": "REPARACION DE SOLENOIDE FORD TAUNUS",
+   "name_en": "Starter solenoid repair set: bolts, nuts, contact bridge",
+   "for": [
+    "starter-motor"
+   ],
+   "catalogue": [
+    {
+     "page": 286,
+     "fig": "14"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the Taunus. Cheaper than a new solenoid when only its contacts are burnt.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DIPC3072-2.jpg",
+    "DIPC3072-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "TAM13104",
+   "name": "INTERRUPTOR DE COLUMNA FORD",
+   "photos": [
+    "TAM13104-1.jpg"
+   ]
+  },
+  {
+   "code": "BO0085",
+   "maker": null,
+   "name": "BOBINA DE IGNICION FORD TAUNUS; TODOS SIN ENCENDIDO ELECTRËNICO.",
+   "name_en": "Ignition coil for contact points, Motorcraft R-DG-12",
+   "for": [
+    "ignition-coil"
+   ],
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "This is Ford's own coil for the car, but it is made for contact points and a resistor wire. Your car has an electronic module, so ask which coil that needs.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "BO0085-1.jpg",
+    "BO0085-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DOLF615",
+   "maker": null,
+   "name": "BOMBA DE AGUA FORD TAUNUS GXL/GHIA 2.3 ´74/´85",
+   "name_en": "Water pump",
+   "for": [
+    "water-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "1"
+    }
+   ],
+   "fits": "likely",
+   "why": "Listed for the Taunus 2.3 of 1974 to 1985, for a fan that is bolted straight on.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DOLF615-2.jpg",
+    "DOLF615-1.jpg",
+    "DOLF615-3.jpg",
+    "DOLF615-4.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DIPLP1068",
+   "name": "ENGRANAJE FORD TAUNUS - SCANIA - MERCEDES BENZ EQUIPO TEG",
+   "photos": [
+    "DIPLP1068-1.jpg",
+    "DIPLP1068-2.jpg"
+   ]
+  },
+  {
+   "code": "DOG7241",
+   "maker": null,
+   "name": "CONTACTOR DE ARRANQUE FORD TAUNUS 7241",
+   "name_en": "Ignition switch",
+   "for": [
+    "ignition-switch"
+   ],
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "10"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the Taunus. Compare the plug with the old one.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DOG7241-2.jpg",
+    "DOG7241-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DZE5617",
+   "maker": null,
+   "name": "REOSTATO PARA LUCES DE TABLERO FORD TAUNUS",
+   "name_en": "Dimmer for the dashboard lights",
+   "for": [
+    "dash-dimmer"
+   ],
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "41"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the Taunus.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DZE5617-2.jpg",
+    "DZE5617-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "GEN112005",
+   "name": "CABLES DE BUJIAS PARA COMPETICION FORD TAUNUS L-GHIA 74/80 BOBINA CORTA - 9MM ALAMBRE",
+   "photos": [
+    "GEN112005-1.jpg"
+   ]
+  },
+  {
+   "code": "GEN835",
+   "name": "PLATINO FORD TAUNUS DISTRIBUIDOR INDIEL 80/81",
+   "photos": [
+    "GEN835-1.jpg"
+   ]
+  },
+  {
+   "code": "DIPML1027",
+   "maker": null,
+   "name": "MOVIMIENTO COMPLETO DE LIMPIAPARABRISAS FORD TAUNUS MODELO NUEVO",
+   "name_en": "Wiper linkage, complete",
+   "for": [
+    "wiper-linkage"
+   ],
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "10"
+    }
+   ],
+   "fits": "likely",
+   "why": "Listed for the newer Taunus. Ford kept one linkage, 74BR-17K484-A, for this car's years.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DIPML1027-1.jpg",
+    "DIPML1027-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "VALA136CB",
+   "name": "INSTALACION ELECTRICA FORD TAUNUS SEDAN - COUPE",
+   "photos": [
+    "VALA136CB-1.jpg"
+   ]
+  },
+  {
+   "code": "V650D",
+   "maker": null,
+   "name": "OPTICA FORD TAUNUS L/ GHIA ´81/´84 - MANDO MANUAL LAMPARA P45T DERECHO",
+   "name_en": "Headlamp, right",
+   "for": [
+    "headlamps"
+   ],
+   "catalogue": [
+    {
+     "page": 201,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Listed for the Taunus of 1981 to 1984, but with the bulb base of the Taunus L, P45t. Ford fitted H4 halogen bulbs to the GT. Look at your bulb first.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "V650D-1.jpg",
+    "V650D-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "V650I",
+   "maker": null,
+   "name": "OPTICA FORD TAUNUS L/ GHIA ´81/´84 - MANDO MANUAL LAMPARA P45T IZQUIERDO",
+   "name_en": "Headlamp, left",
+   "for": [
+    "headlamps"
+   ],
+   "catalogue": [
+    {
+     "page": 201,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Listed for the Taunus of 1981 to 1984, but with the bulb base of the Taunus L, P45t. Ford fitted H4 halogen bulbs to the GT. Look at your bulb first.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "V650I-1.jpg",
+    "V650I-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "V-950",
+   "maker": null,
+   "name": "CONTACTOR DE ARRANQUE FORD TAUNUS / V-950",
+   "name_en": "Ignition switch",
+   "for": [
+    "ignition-switch"
+   ],
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "10"
+    }
+   ],
+   "fits": "likely",
+   "why": "Named for the Taunus. Compare the plug with the old one.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "V-950-1.jpg",
+    "V-950-2.jpg",
+    "V-950-3.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "MD22120",
+   "maker": null,
+   "name": "SENSOR DE NIVEL DE COMBUSTIBLE FORD TAUNUS DESDE ´80 MD22120",
+   "name_en": "Fuel gauge sender with two pipes",
+   "for": [
+    "fuel-sender"
+   ],
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "2"
+    }
+   ],
+   "fits": "likely",
+   "why": "Listed for the Taunus from 1980 on, and it has the two pipes that this car needs.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "MD22120-1.jpg",
+    "MD22120-2.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DOLF122",
+   "name": "BOMBA DE AGUA FORD SIERRA 2.0 HATCHBACK/2.3/2.8 XR ´82/´89 - TAUNUS III 2.,/2.3 GBS/GBNS ´79/´82 - GRANADA 2.0/2.3 ´77/´85",
+   "photos": [
+    "DOLF122-1.jpg",
+    "DOLF122-2.jpg"
+   ]
+  },
+  {
+   "code": "DOLF629",
+   "maker": null,
+   "name": "BOMBA DE AGUA FORD TAUNUS - FALCON 2.3 ´82/´85 / CON POLEA VISCOSA",
+   "name_en": "Water pump, threaded hub for viscous fan",
+   "for": [
+    "water-pump"
+   ],
+   "catalogue": [
+    {
+     "page": 257,
+     "fig": "1"
+    }
+   ],
+   "fits": "ask",
+   "why": "Only for a car whose fan sits on a viscous coupling. Look at yours first.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "DOLF629-1.jpg",
+    "DOLF629-2.jpg",
+    "DOLF629-3.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "GEN212005",
+   "name": "CABLES DE BUJIA PARA COMPETICION FORD TAUNUS L-GHIA 74/80 BOBINA CORTA - 9MM SUSPENSOR",
+   "photos": [
+    "GEN212005-1.jpg"
+   ]
+  },
+  {
+   "code": "DOLF627",
+   "name": "BOMBA DE AGUA FORD SIERRA 2.3 MOTOR TAUNUS 4 CILINDROS ´83/´93",
+   "photos": [
+    "DOLF627-1.jpg",
+    "DOLF627-2.jpg",
+    "DOLF627-3.jpg"
+   ]
+  },
+  {
+   "code": "DIPG1010",
+   "name": "GOMA DE CIERRE ARRANQUE  FORD TAUNUS",
+   "photos": [
+    "DIPG1010-1.jpg",
+    "DIPG1010-2.jpg"
+   ]
+  },
+  {
+   "code": "GEN112010",
+   "maker": null,
+   "name": "CABLES DE BUJIAS PARA COMPETICION FORD TAUNUS L-GHIA 81/85 BOBINA LARGA - 9MM ALAMBRE",
+   "name_en": "Set of spark plug leads for racing, 9 mm, wire core",
+   "for": [
+    "spark-plug-leads"
+   ],
+   "catalogue": [
+    {
+     "page": 296,
+     "fig": "4-7"
+    }
+   ],
+   "fits": "ask",
+   "why": "Listed for the Taunus of 1981 to 1985. Leads with a plain wire core disturb the radio and can upset an electronic ignition: ask the maker of the module first.",
+   "sizes": {},
+   "shop": "Campomar",
+   "url": "https://www.campomarsa.com.ar/catalogue",
+   "photos": [
+    "GEN112010-1.jpg"
+   ],
+   "seen": "2026-12-24"
+  },
+  {
+   "code": "DIPML1025",
+   "name": "MOVIMIENTO COMPLETO DE LIMPIAPARABRISAS FORD TAUNUS MODELO VIEJO",
+   "photos": [
+    "DIPML1025-1.jpg",
+    "DIPML1025-2.jpg"
+   ]
+  },
+  {
+   "code": "GENBD441",
+   "name": "BRAZO DE LIMPIAPARABRISAS FORD TAUNUS 81''",
+   "photos": []
+  },
+  {
+   "code": "GEN1036",
+   "name": "TAPAS DE DISTRIBUIDOR VOLKSWAGEN-VOLVO-PORSCHE-ALFA ROMEO-BMW-MERCEDES BENZ 180-190 SL-FORD TAUNUS-OPEL-CARAVAN-OLYMPIA 53/67 DISTRIBUIDOR BOS",
+   "photos": [
+    "GEN1036-1.jpg",
+    "GEN1036-2.jpg"
+   ]
+  }
+ ]
+}

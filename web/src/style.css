@@ -1,0 +1,1603 @@
+:root {
+  --background: #2b2d30; /* the same as in scene.ts */
+  --panel: #1c1d1fe6;
+  --line: #ffffff26;
+  --text: #ededeb;
+  --quiet: #b1b4b8;
+  --accent: #ff7f45; /* the spark plug leads */
+  --fits: #7fd99a;
+  --depends: #f3c64f;
+  --control: 34px;
+  --thumb: 56px;
+  --gap: 12px;
+  color-scheme: dark;
+  font: 13px/1.35 system-ui, sans-serif;
+  color: var(--text);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control: 42px;
+    --thumb: 60px;
+    --gap: 8px;
+  }
+}
+
+@media (max-height: 480px) {
+  :root {
+    --control: 36px;
+    --thumb: 40px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p {
+  margin: 0;
+}
+
+/* The 3D view fills the window; everything else lies on top of it. */
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#view:active {
+  cursor: grabbing;
+}
+
+/* The photo, in the same place as the part of the 3D view it shows. */
+
+#frame {
+  position: fixed;
+  outline: 1px solid var(--line);
+  box-shadow: 0 0 0 100vmax #2b2d30d9;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+/* In the cabin the scene around a photo is worth seeing too. */
+.inside #frame {
+  box-shadow: none;
+}
+
+[data-photo='here'] #frame {
+  opacity: 1;
+}
+
+#frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+}
+
+/* Controls */
+
+button {
+  height: var(--control);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#tools {
+  position: fixed;
+  top: max(var(--gap), env(safe-area-inset-top));
+  left: max(var(--gap), env(safe-area-inset-left));
+  right: max(var(--gap), env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+#pages,
+#look,
+#show,
+#reset,
+#panel,
+.list,
+.card,
+#compare,
+#hint {
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+#pages,
+#look,
+#show,
+#reset,
+#sight > * {
+  pointer-events: auto;
+}
+
+/* How to look at the car: from where, and with names or without */
+#sight {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#labels,
+#views > button {
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+/* A button with a list of choices, below it at the top of the page and above it at the bottom */
+
+.menu {
+  position: relative;
+}
+
+.menu > button::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+
+.menu > button.on,
+#bench .menu > button.on {
+  color: #1c1d1f;
+  background: var(--accent);
+}
+
+#tools #labels[aria-pressed='true'] {
+  color: #1c1d1f;
+  background: var(--text);
+}
+
+.choices {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  display: grid;
+  min-width: 190px;
+  max-height: calc(100vh - 160px);
+  padding: 4px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #1c1d1f;
+  box-shadow: 0 8px 24px #00000059;
+}
+
+.choices[hidden] {
+  display: none;
+}
+
+.choices button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.choices [aria-pressed]::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: -6px;
+  border: 1.5px solid var(--quiet);
+  border-radius: 50%;
+}
+
+.choices .quiet {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+#tools .choices [aria-pressed],
+#bench .choices button,
+#bench .choices [aria-pressed='true'] {
+  color: var(--text);
+  background: none;
+}
+
+.choices [aria-pressed='true']::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+#bench .choices {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+
+#pages,
+#look,
+#show {
+  display: flex;
+  padding: 3px;
+}
+
+#reset {
+  margin-left: auto;
+}
+
+:is(#look, #show) button,
+#pages a {
+  height: calc(var(--control) - 6px);
+}
+
+#pages a {
+  display: grid;
+  white-space: nowrap;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+#pages [aria-current] {
+  color: #1c1d1f;
+  background: var(--text);
+}
+
+#tools [aria-pressed='true'] {
+  background: #ffffff24;
+}
+
+#tools [aria-pressed='false'] {
+  color: var(--quiet);
+}
+
+@media (hover: hover) {
+  #look button:hover,
+  #show button:hover,
+  .list button:hover,
+  :is(.fold, .check, .area, .row, .back, .again, .details button):hover,
+  :is(#reset, #labels, .choices button, #views > button):hover,
+  #compare button:hover {
+    color: #fff;
+    background-color: #ffffff1a;
+  }
+
+  :is(#reset, #labels, #views > button):hover {
+    background-color: #35373a;
+  }
+
+  #bench .choices button:hover {
+    background: #ffffff1a;
+  }
+}
+
+/* The lists of parts and noises: down the side, or on a narrow window in a row above the photos. */
+
+.list {
+  position: fixed;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + var(--control) + 8px);
+  left: max(var(--gap), env(safe-area-inset-left));
+  display: none;
+  flex-direction: column;
+  max-height: calc(100vh - var(--control) - var(--thumb) - 110px);
+  padding: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.with-parts #parts,
+.with-noises #noises {
+  display: flex;
+}
+
+.list button {
+  flex: none;
+  height: 28px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.list [aria-current],
+.list [aria-current]:hover {
+  color: #1c1d1f;
+  background: var(--accent);
+}
+
+/* The groups of the whole car. One at a time is open. */
+@media (min-width: 701px) {
+  .car .list {
+    width: 270px;
+  }
+
+  .car .list button {
+    height: auto;
+    min-height: 28px;
+    padding-block: 4px;
+    white-space: normal;
+  }
+}
+
+.list .title {
+  color: var(--quiet);
+}
+
+.list .title[aria-expanded='true'] {
+  color: var(--text);
+  background: #ffffff1a;
+}
+
+.group:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+}
+
+/* Cards beside the model: what is known about the chosen part or noise */
+
+.card {
+  position: fixed;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + var(--control) + 8px);
+  right: max(var(--gap), env(safe-area-inset-right));
+  display: none;
+  width: 300px;
+  max-height: calc(100vh - var(--control) - var(--thumb) - 110px);
+  padding: 14px 16px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.about-part #part,
+.about-noise #noise {
+  display: block;
+}
+
+:is(#panel, .card) :is(p, li, dd) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+:is(#panel, .card) h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+:is(#panel, .card) h4 {
+  margin: 14px 0 2px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+:is(#panel, .card) ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+:is(#panel, .card) a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+#part p {
+  margin-top: 6px;
+}
+
+#part .close {
+  float: right;
+  width: var(--control);
+  margin: -8px -10px 0 4px;
+  padding: 0;
+  font-size: 20px;
+  color: var(--quiet);
+}
+
+/* Something that a shop sells, which unfolds. In the books and on the card of a part. */
+details.ware summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  padding: 5px 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+details.ware summary::-webkit-details-marker {
+  display: none;
+}
+
+.ware img {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.ware span {
+  flex: 1;
+}
+
+.ware small {
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+.ware .certain {
+  color: var(--fits);
+}
+
+.ware .ask {
+  color: var(--depends);
+}
+
+details.ware :is(p, ul) {
+  margin: 0 0 8px;
+}
+
+details.ware ul {
+  padding-left: 16px;
+  list-style: disc;
+}
+
+details.ware .copy {
+  width: auto;
+  margin-bottom: 14px;
+}
+
+.copy {
+  height: calc(var(--control) - 4px);
+  padding: 0 10px;
+  background: #ffffff1a;
+}
+
+.copy.done {
+  color: #10331a;
+  background: var(--fits);
+}
+
+/* The title of a card, which folds the text below it away */
+.fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: calc(100% + 16px);
+  height: auto;
+  min-height: var(--control);
+  margin: -6px -8px 4px;
+  padding: 4px 8px;
+  font-weight: bold;
+  text-align: left;
+}
+
+:is(.fold, .check, .area)::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 4px 4px 0;
+  border: solid var(--quiet);
+  border-width: 2px 0 0 2px;
+  rotate: 45deg;
+}
+
+:is(.fold, .check, .area)[aria-expanded='false']::after {
+  margin-top: -4px;
+  rotate: 225deg;
+}
+
+#noise audio {
+  display: block;
+  width: 100%;
+  height: 34px;
+}
+
+#noise-more {
+  margin-top: 10px;
+}
+
+#noise-cause,
+.listen {
+  width: 100%;
+  margin-top: 14px;
+  color: #1c1d1f;
+  background: var(--text);
+}
+
+#panel > .listen {
+  margin: 0 0 12px;
+}
+
+#noise dl {
+  margin: 0;
+}
+
+#noise dt {
+  margin-top: 12px;
+  color: var(--quiet);
+}
+
+#noise dd {
+  margin: 2px 0 0;
+}
+
+/* The diagnosis: a list of problems, or one of them with its checks */
+
+#panel {
+  position: fixed;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + var(--control) + 8px);
+  bottom: calc(var(--thumb) + 28px + env(safe-area-inset-bottom));
+  left: max(var(--gap), env(safe-area-inset-left));
+  display: none;
+  width: 340px;
+  padding: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+:is(.with-guide, .with-compare) #panel {
+  display: block;
+}
+
+#panel input {
+  width: 100%;
+  height: var(--control);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: #0000004d;
+}
+
+/* Safari on phones zooms into fields with smaller text. */
+@media (pointer: coarse) {
+  #panel input {
+    font-size: 16px;
+  }
+}
+
+/* An area of the car, which unfolds the problems there */
+.area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0 8px;
+  text-align: left;
+}
+
+.area span {
+  flex: 1;
+}
+
+.area[aria-expanded='true'] {
+  color: var(--quiet);
+}
+
+#panel input + div {
+  padding-top: 6px;
+}
+
+#panel section > div {
+  margin: 0 0 8px 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  padding: 5px 8px;
+  text-align: left;
+}
+
+@media (pointer: coarse) {
+  .row {
+    min-height: 40px;
+  }
+}
+
+.card .row {
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+}
+
+#panel small {
+  flex: none;
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+#panel .urgent {
+  color: #ff9d8a;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+#panel > :is(p, .back, h2, img),
+#panel > div > p {
+  margin: 0 4px 10px;
+}
+
+#panel > .note {
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+#panel > h2 {
+  margin-bottom: 2px;
+}
+
+#panel > h4 {
+  margin: 14px 4px 2px;
+}
+
+#panel > img {
+  display: block;
+  width: calc(100% - 8px);
+  border-radius: 6px;
+}
+
+#panel > div > p {
+  margin-top: 14px;
+}
+
+.back {
+  height: 26px;
+  padding: 0;
+  color: var(--quiet);
+}
+
+#panel .stop,
+#panel .care {
+  padding: 8px 10px;
+  border-left: 3px solid #ff5a3c;
+  background: #ff5a3c1f;
+}
+
+/* The way of the current through a circuit */
+
+.circuit {
+  margin: 0 4px 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #ffffff0d;
+}
+
+.circuit summary {
+  cursor: pointer;
+}
+
+.circuit p {
+  margin-top: 8px;
+}
+
+.circuit ol {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.circuit button {
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+}
+
+.circuit button:disabled {
+  color: inherit;
+  cursor: default;
+}
+
+.circuit .earth {
+  margin: 0;
+  padding: 5px 8px;
+}
+
+.circuit .aside {
+  margin: 0 8px 6px 60px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.before {
+  margin: 4px 8px;
+}
+
+.wire {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 18px;
+  font-size: 12px;
+  text-align: left;
+  color: var(--quiet);
+}
+
+/* A piece of the wire itself */
+.wire i {
+  flex: none;
+  width: 34px;
+  height: 9px;
+  border: 1px solid #ffffff4d;
+  border-radius: 5px;
+}
+
+/* The comparison with what Ford built */
+
+.amounts {
+  display: flex;
+  margin: 10px 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #0000004d;
+}
+
+.amounts button {
+  flex: 1;
+  height: calc(var(--control) - 6px);
+  padding: 0 6px;
+  white-space: nowrap;
+  color: var(--quiet);
+}
+
+.amounts [aria-pressed='true'] {
+  color: #1c1d1f;
+  background: var(--text);
+}
+
+.heat,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+:is(.heat, .legend) span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: var(--colour);
+}
+
+/* The same colours are in car-scene.ts. */
+.heat span:nth-child(1) {
+  --colour: #8d949c;
+}
+
+.heat span:nth-child(2) {
+  --colour: #e6d48a;
+}
+
+.heat span:nth-child(3) {
+  --colour: #f0a63a;
+}
+
+.heat span:nth-child(4) {
+  --colour: #e4572e;
+}
+
+.heat span:nth-child(5) {
+  --colour: #a8123e;
+}
+
+.legend .is {
+  --colour: var(--accent);
+}
+
+.legend .should {
+  --colour: #3d8fd1;
+}
+
+.reading {
+  margin: 0 4px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.checks {
+  margin: 0;
+  padding: 0;
+  counter-reset: check;
+  list-style: none;
+}
+
+.checks > li {
+  counter-increment: check;
+  border-top: 1px solid var(--line);
+}
+
+.check {
+  display: grid;
+  grid-template: auto auto / 24px 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  height: auto;
+  padding: 9px 4px;
+  text-align: left;
+}
+
+/* The number of the check, or what came out of it */
+.check::before {
+  content: counter(check);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  background: #ffffff1f;
+}
+
+.good > .check::before {
+  content: '✓';
+  color: #10331a;
+  background: #7fd99a;
+}
+
+.bad > .check::before {
+  content: '!';
+  font-weight: bold;
+  color: #3d0f05;
+  background: #ff8a70;
+}
+
+.check::after {
+  grid-area: 1 / 3 / span 2;
+}
+
+.check small {
+  grid-area: 2 / 2;
+}
+
+.details {
+  padding: 0 4px 14px 36px;
+}
+
+.details > * {
+  margin: 0 0 10px;
+}
+
+.details button {
+  display: block;
+  width: 100%;
+  height: auto;
+  text-align: left;
+}
+
+.details .part {
+  padding: 0;
+  color: var(--quiet);
+}
+
+.details .part b {
+  color: var(--text);
+}
+
+.steps {
+  padding-left: 18px;
+}
+
+.steps li + li {
+  margin-top: 4px;
+}
+
+.details :is(.good, .bad) {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+}
+
+.details .good[aria-pressed='true'] {
+  border-color: #7fd99a;
+}
+
+.details .bad[aria-pressed='true'] {
+  border-color: #ff8a70;
+}
+
+.details .good b {
+  color: #7fd99a;
+}
+
+.details .bad b {
+  color: #ff8a70;
+}
+
+.sources {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.again {
+  margin-top: 8px;
+  color: var(--quiet);
+}
+
+.short {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  #tools {
+    flex-wrap: wrap;
+  }
+
+  :is(#look, #show) button {
+    padding-inline: 9px;
+  }
+
+  /* Up next to the pages, where there is room for a sign */
+  #reset {
+    order: -1;
+    width: var(--control);
+    padding: 0;
+    font-size: 18px;
+  }
+
+  #sight #reset {
+    order: 0;
+  }
+
+  #pages {
+    order: -2;
+  }
+
+  #loose {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: calc(100% - 2 * var(--gap));
+    padding: 8px;
+  }
+
+  #loose p {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  #bench {
+    gap: 6px;
+  }
+
+  #bench button {
+    padding-inline: 10px;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .list {
+    top: auto;
+    right: max(var(--gap), env(safe-area-inset-right));
+    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
+    flex-direction: row;
+    scrollbar-width: none;
+  }
+
+  .list button {
+    height: calc(var(--control) - 6px);
+  }
+
+  .group:not([hidden]) {
+    flex-direction: row;
+    padding-left: 0;
+  }
+
+  .card {
+    top: auto;
+    bottom: calc(var(--thumb) + var(--control) + 36px + env(safe-area-inset-bottom));
+    left: max(var(--gap), env(safe-area-inset-left));
+    width: auto;
+    max-height: 32vh;
+  }
+
+  #panel {
+    top: auto;
+    right: max(var(--gap), env(safe-area-inset-right));
+    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
+    width: auto;
+    height: 46vh;
+  }
+
+  /* Over the diagnosis, which it was opened from */
+  :is(.with-guide, .with-compare) .card {
+    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
+    max-height: 46vh;
+    background: #1c1d1f;
+  }
+
+  :is(.with-parts, .with-noises) #hint,
+  [data-photo] :is(#panel, .list, .card) {
+    display: none;
+  }
+}
+
+/* Names attached to spots on the model */
+
+#tags {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#tags span {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  padding: 2px 8px 2px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  background: var(--panel);
+}
+
+#tags span::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px #1c1d1f;
+}
+
+#tags .suspect {
+  color: var(--quiet);
+}
+
+#tags .suspect::before {
+  background: #a8562f;
+}
+
+#tags .mic::before {
+  background: #7fd1ff;
+}
+
+#tags .flipped {
+  left: auto;
+  right: 100%;
+  padding: 2px 16px 2px 8px;
+}
+
+#tags .flipped::before {
+  left: auto;
+  right: -4px;
+}
+
+#tags .buried {
+  opacity: 0.6;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.actions button {
+  background: #ffffff1f;
+}
+
+/* Names on everything in view */
+
+#names {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#names svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#names line {
+  stroke: #1c1d1fb3;
+  stroke-width: 1.2;
+}
+
+#names button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--panel);
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  #names button:hover {
+    color: #1c1d1f;
+    background: var(--accent);
+  }
+}
+
+/* Along the bottom: the photo strip, and above it the slider or the hint. */
+
+#dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--panel);
+}
+
+#strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px max(var(--gap), env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
+    max(var(--gap), env(safe-area-inset-left));
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #0000, #000 var(--gap), #000 calc(100% - 28px), #0000);
+}
+
+#strip span {
+  flex: none;
+  margin-right: 6px;
+  color: var(--quiet);
+}
+
+#strip button {
+  position: relative;
+  flex: none;
+  height: var(--thumb);
+  padding: 0;
+  border-radius: 4px;
+  background: #ffffff14;
+}
+
+#strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+#strip button::after {
+  content: attr(data-number);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0 4px;
+  border-radius: 0 4px 0 4px;
+  font-size: 11px;
+  background: #000000a6;
+}
+
+#strip [aria-current] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #strip {
+    scroll-behavior: smooth;
+  }
+}
+
+#hint,
+#compare {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100vw - 2 * var(--gap));
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+#hint {
+  width: max-content;
+  padding: 6px 12px;
+  color: var(--quiet);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+#hint .touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  #hint .touch {
+    display: inline;
+  }
+
+  #hint .mouse {
+    display: none;
+  }
+}
+
+#compare {
+  display: flex;
+  align-items: center;
+  width: 460px;
+  height: calc(var(--control) + 6px);
+  padding: 3px 3px 3px 12px;
+  white-space: nowrap;
+}
+
+#compare label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 14px;
+}
+
+#photo-name {
+  color: var(--quiet);
+}
+
+#fade {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+body:not([data-photo]) #compare,
+:is([data-photo], .with-guide, .with-compare) #hint,
+#hint.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Under the whole car: taking it apart, and opening it */
+
+.car {
+  --background: #9aa0a6; /* the same as in car-scene.ts */
+  --thumb: 42px;
+}
+
+#bench {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: calc(var(--thumb) + 16px + env(safe-area-inset-bottom));
+  padding: 0 max(var(--gap), env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(var(--gap), env(safe-area-inset-left));
+}
+
+#bench label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  max-width: 460px;
+  white-space: nowrap;
+}
+
+/* While parts are taken off one by one: what is off, and how to put it back */
+#loose {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 2 * var(--gap));
+  padding: 4px 4px 4px 14px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.part-by-part #loose {
+  display: flex;
+}
+
+.part-by-part #hint,
+.running #loose {
+  display: none;
+}
+
+#loose p {
+  margin-right: 8px;
+}
+
+#loose button {
+  flex: none;
+  height: calc(var(--control) - 6px);
+  background: #ffffff14;
+}
+
+#loose [aria-pressed='true'] {
+  color: #1c1d1f;
+  background: var(--text);
+}
+
+/* While the engine runs: the gears, and what the colours mean */
+#running {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.running #running {
+  display: flex;
+}
+
+/* Beside the diagnosis */
+@media (min-width: 701px) {
+  :is(.with-guide, .with-compare) :is(#running, #loose) {
+    left: calc(50% + 176px);
+  }
+}
+
+.running #hint {
+  display: none;
+}
+
+#running > * {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--control) + 2px);
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+#gears {
+  white-space: nowrap;
+}
+
+#gears button {
+  min-width: 28px;
+  height: calc(var(--control) - 6px);
+  padding: 0 8px;
+}
+
+#gears button:first-child {
+  margin-left: 8px;
+}
+
+#gears [aria-pressed='true'] {
+  color: #1c1d1f;
+  background: var(--text);
+}
+
+/* The colours of the pistons, until a gear is chosen */
+#strokes {
+  gap: 16px;
+}
+
+#power:empty,
+#running:has(#power:not(:empty)) #strokes {
+  display: none;
+}
+
+#power {
+  max-width: 420px;
+}
+
+@media (max-width: 700px) {
+  #running {
+    flex-direction: column;
+    width: calc(100% - 2 * var(--gap));
+  }
+
+  #strokes {
+    gap: 12px;
+    padding-inline: 10px;
+  }
+}
+
+#strokes span {
+  white-space: nowrap;
+}
+
+#strokes span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+/* The same colours are in car-scene.ts. */
+#strokes span:nth-child(1)::before {
+  background: #3d8fd1;
+}
+
+#strokes span:nth-child(2)::before {
+  background: #f0b93a;
+}
+
+#strokes span:nth-child(3)::before {
+  background: #e4572e;
+}
+
+#strokes span:nth-child(4)::before {
+  background: #5f646b;
+}
+
+#apart {
+  flex: 1;
+  min-width: 60px;
+  height: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#bench button {
+  flex: none;
+  background: #ffffff14;
+}
+
+#bench [aria-pressed='true'] {
+  color: #1c1d1f;
+  background: var(--accent);
+}
+
+/* The parts book over the 3D view */
+
+.book-sheet {
+  width: min(1200px, 100vw - 2 * var(--gap));
+  max-width: none;
+  height: calc(100vh - 2 * var(--gap));
+  height: calc(100dvh - 2 * var(--gap));
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  color: inherit;
+  background: #2b2d30;
+}
+
+.book-sheet::backdrop {
+  background: #000000a6;
+}
+
+.book-sheet .room {
+  height: 100%;
+}
+
+.book-sheet > .close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: var(--control);
+  padding: 0;
+  font-size: 20px;
+  background: #1c1d1f;
+}
+
+/* While loading, or when something went wrong */
+
+#status {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+#bar {
+  width: 200px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+#bar div {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+}
+
+#retry {
+  display: none;
+  background: #ffffff24;
+}
+
+body:not([data-state='ready']) :is(#tools, #panel, .list, .card, #tags, #names, #dock) {
+  visibility: hidden;
+}
+
+[data-state='loading'] #status,
+[data-state='failed'] #status {
+  display: grid;
+}
+
+[data-state='failed'] #bar {
+  display: none;
+}
+
+[data-state='failed'] #retry {
+  display: block;
+}
+
+/* Keep the five page links inside the books' contents column and beside Reset on phones. */
+#tools:has(#books) #pages a {
+  padding-inline: 8px;
+}
+
+@media (max-width: 820px) {
+  #tools:not(:has(#sections)) #pages a {
+    padding-inline: 7px;
+  }
+}

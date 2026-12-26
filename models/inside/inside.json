@@ -1,0 +1,3422 @@
+{
+ "parts": {
+  "dashboard": {
+   "name": "Dashboard body",
+   "es": "Torpedo (panel de instrumentos de chapa)",
+   "id": "dashboard",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "1"
+    },
+    {
+     "page": 55,
+     "fig": "2"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "lip, face and ends measured in six photos, 2 to 5 mm; the frame behind the panels is estimated",
+   "explode": [
+    0,
+    0,
+    -0.1
+   ],
+   "step": 15
+  },
+  "crash-pad": {
+   "name": "Crash pad",
+   "es": "Tapizado del torpedo (almohadilla)",
+   "id": "crash-pad",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "28"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "scan",
+   "source": "edges and lip measured in eight photos, 3 to 6 mm; its end under the windscreen is estimated",
+   "explode": [
+    0,
+    0.42,
+    -0.12
+   ],
+   "step": 11
+  },
+  "dash-panel": {
+   "name": "Wood panel round the instruments",
+   "es": "Marco del tablero imitación madera",
+   "id": "dash-panel",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "33"
+    },
+    {
+     "page": 59,
+     "fig": "34"
+    }
+   ],
+   "material": "wood trim",
+   "exact": "scan",
+   "source": "face and openings measured in nine photos, 2 mm; its left end 10 mm",
+   "explode": [
+    0,
+    0.1,
+    -0.62
+   ],
+   "step": 8
+  },
+  "air-vent-left": {
+   "name": "Air vent, left",
+   "es": "Tobera de ventilación izquierda",
+   "id": "air-vent",
+   "catalogue": [
+    {
+     "page": 45,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "middle and radius measured in the photos; place 10 mm",
+   "explode": [
+    0.1,
+    0.1,
+    -0.72
+   ],
+   "step": 7
+  },
+  "air-vent-right": {
+   "name": "Air vent, right",
+   "es": "Tobera de ventilación derecha",
+   "id": "air-vent",
+   "catalogue": [
+    {
+     "page": 45,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "middle and radius measured in the photos; 3 mm",
+   "explode": [
+    -0.1,
+    0.1,
+    -0.72
+   ],
+   "step": 7
+  },
+  "vent-panel": {
+   "name": "Panel round the right air vent",
+   "es": "Moldura de tobera derecha",
+   "id": "vent-panel",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "26"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "outline measured in five photos, 3 mm",
+   "explode": [
+    -0.1,
+    0.1,
+    -0.58
+   ],
+   "step": 8
+  },
+  "glovebox-lid": {
+   "name": "Glovebox lid with its lock",
+   "es": "Tapa de guantera con cierre",
+   "id": "glovebox-lid",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "9"
+    },
+    {
+     "page": 55,
+     "fig": "12"
+    },
+    {
+     "page": 55,
+     "fig": "13"
+    },
+    {
+     "page": 55,
+     "fig": "15a"
+    },
+    {
+     "page": 55,
+     "fig": "16"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "outline measured in five photos, 3 mm; knob 4 mm",
+   "explode": [
+    -0.04,
+    0.06,
+    -0.52
+   ],
+   "step": 9
+  },
+  "glovebox": {
+   "name": "Glovebox liner",
+   "es": "Receptáculo de guantera",
+   "id": "glovebox",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "5"
+    }
+   ],
+   "material": "black board",
+   "exact": "estimated",
+   "source": "hidden behind the lid; fits the lid's opening",
+   "explode": [
+    -0.04,
+    0.06,
+    -0.4
+   ],
+   "step": 12
+  },
+  "ashtray-moulding": {
+   "name": "Moulding round the ashtray",
+   "es": "Moldura del cenicero",
+   "id": "ashtray-moulding",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "35"
+    }
+   ],
+   "material": "dark grey plastic",
+   "exact": "scan",
+   "source": "corners and face measured in up to ten photos, 2 to 3 mm",
+   "explode": [
+    0,
+    0.02,
+    -0.36
+   ],
+   "step": 10
+  },
+  "ashtray": {
+   "name": "Ashtray",
+   "es": "Cenicero",
+   "id": "ashtray",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "22"
+    },
+    {
+     "page": 55,
+     "fig": "23"
+    }
+   ],
+   "material": "dark grey plastic",
+   "exact": "scan",
+   "source": "front measured in eight photos, 3 mm; the tray behind it is estimated",
+   "explode": [
+    0,
+    0.02,
+    -0.44
+   ],
+   "step": 9
+  },
+  "brake-warning-lamp": {
+   "name": "Brake failure lamp",
+   "es": "Luz de aviso de falla de freno",
+   "id": "brake-warning-lamp",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "34"
+    }
+   ],
+   "material": "red plastic",
+   "exact": "scan",
+   "source": "photos 162328 and 162330, on the measured steel panel, 5 mm",
+   "explode": [
+    0.04,
+    0.03,
+    -0.42
+   ],
+   "step": 7
+  },
+  "bonnet-release": {
+   "name": "Bonnet release handle",
+   "es": "Manija de apertura de capot",
+   "id": "bonnet-release",
+   "catalogue": [
+    {
+     "page": 31,
+     "fig": "20"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "photos 162328 and 162330, on the measured steel panel, 5 mm",
+   "explode": [
+    0.02,
+    0,
+    -0.42
+   ],
+   "step": 7
+  },
+  "hazard-switch": {
+   "name": "Hazard light switch",
+   "es": "Tecla de balizas",
+   "id": "hazard-switch",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "38"
+    }
+   ],
+   "material": "dark red plastic",
+   "exact": "scan",
+   "source": "measured in ten photos, 2 mm; hidden part from the drawing",
+   "explode": [
+    0.02,
+    0.1,
+    -0.76
+   ],
+   "step": 7
+  },
+  "heated-window-switch": {
+   "name": "Heated rear window switch",
+   "es": "Tecla de luneta térmica",
+   "id": "heated-window-relay",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "37"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in ten photos, 2 mm; hidden part from the drawing",
+   "explode": [
+    -0.02,
+    0.1,
+    -0.76
+   ],
+   "step": 7
+  },
+  "dash-dimmer": {
+   "name": "Dashboard light dimmer",
+   "es": "Reóstato de luz de tablero",
+   "id": "dash-dimmer",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "41"
+    },
+    {
+     "page": 59,
+     "fig": "43"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "place from Ford's drawing; the steering wheel hides it in the photos",
+   "explode": [
+    0.1,
+    0.05,
+    -0.72
+   ],
+   "step": 7
+  },
+  "cigar-lighter": {
+   "name": "Cigar lighter",
+   "es": "Encendedor",
+   "id": "cigar-lighter",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "44"
+    },
+    {
+     "page": 59,
+     "fig": "45"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "measured in nine photos, 2 mm; hidden part from the drawing",
+   "explode": [
+    0,
+    0.12,
+    -0.76
+   ],
+   "step": 7
+  },
+  "radio": {
+   "name": "Radio without its front",
+   "es": "Radio (sin frente)",
+   "id": "radio",
+   "catalogue": [
+    {
+     "page": 208,
+     "fig": "1"
+    }
+   ],
+   "material": "grey metal",
+   "exact": "scan",
+   "source": "a CD radio, not the original; front measured in seven photos, 2 mm; depth as standard",
+   "explode": [
+    -0.02,
+    0.16,
+    -0.8
+   ],
+   "step": 7
+  },
+  "instrument-lens": {
+   "name": "Instrument lens",
+   "es": "Cristal del tablero",
+   "id": "instrument-lens",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "3"
+    },
+    {
+     "page": 59,
+     "fig": "4"
+    }
+   ],
+   "material": "clear plastic",
+   "exact": "scan",
+   "source": "its bend and ends seen in three photos, 5 mm",
+   "explode": [
+    0,
+    0.12,
+    -0.56
+   ],
+   "step": 9
+  },
+  "instrument-housing": {
+   "name": "Instrument housing, front",
+   "es": "Carcasa frontal del tablero",
+   "id": "instruments",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "5"
+    },
+    {
+     "page": 59,
+     "fig": "7"
+    }
+   ],
+   "material": "dark grey plastic",
+   "exact": "scan",
+   "source": "measured in up to nine photos, 1 to 4 mm; with the reset knob of the trip counter",
+   "explode": [
+    0,
+    0.11,
+    -0.5
+   ],
+   "step": 10
+  },
+  "instrument-needles": {
+   "name": "Needles of the instruments",
+   "es": "Agujas del tablero",
+   "id": "instruments",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "17"
+    },
+    {
+     "page": 59,
+     "fig": "22"
+    }
+   ],
+   "material": "orange plastic",
+   "exact": "scan",
+   "source": "speed and revs as they stood in the photos; fuel and temperature don't show there and are drawn at rest",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "instrument-scales": {
+   "name": "Printed scales and signs",
+   "es": "Escalas y símbolos del tablero",
+   "id": "instruments",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "14"
+    },
+    {
+     "page": 59,
+     "fig": "17"
+    },
+    {
+     "page": 59,
+     "fig": "22"
+    }
+   ],
+   "material": "white print",
+   "exact": "scan",
+   "source": "places of the figures from the photos; the counters show what they showed on 24 December 2026",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "speedometer": {
+   "name": "Speedometer",
+   "es": "Velocímetro",
+   "id": "speedometer",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "17"
+    },
+    {
+     "page": 59,
+     "fig": "18"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in up to nine photos, 1 to 4 mm; its works from the drawing",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "fuel-gauge": {
+   "name": "Fuel gauge",
+   "es": "Indicador de nivel de combustible",
+   "id": "fuel-gauge",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "9"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in up to nine photos, 1 to 4 mm; its works from the drawing",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "temperature-gauge": {
+   "name": "Temperature gauge",
+   "es": "Indicador de temperatura",
+   "id": "temperature-gauge",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "11"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in up to nine photos, 1 to 4 mm; its works from the drawing",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "tachometer": {
+   "name": "Rev counter",
+   "es": "Taquímetro (cuentavueltas)",
+   "id": "tachometer",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in up to nine photos, 1 to 4 mm; its works from the drawing",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "indicator-lamp-left": {
+   "name": "Indicator lamp, left",
+   "es": "Testigo de giro izquierdo",
+   "id": "indicator-lamp",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "14"
+    }
+   ],
+   "material": "green plastic",
+   "exact": "scan",
+   "source": "window measured in eight photos, 3 mm; its colour shows only when it is lit",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "oil-pressure-lamp": {
+   "name": "Oil pressure lamp",
+   "es": "Testigo de presión de aceite",
+   "id": "oil-pressure-lamp",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "14"
+    }
+   ],
+   "material": "dark red plastic",
+   "exact": "scan",
+   "source": "window measured in eight photos, 3 mm; its colour shows only when it is lit",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "high-beam-lamp": {
+   "name": "High beam lamp",
+   "es": "Testigo de luz alta",
+   "id": "high-beam-lamp",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "14"
+    }
+   ],
+   "material": "blue plastic",
+   "exact": "scan",
+   "source": "window measured in eight photos, 3 mm; its colour shows only when it is lit",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "charge-lamp": {
+   "name": "Charge lamp",
+   "es": "Testigo de carga",
+   "id": "charge-lamp",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "14"
+    }
+   ],
+   "material": "dark red plastic",
+   "exact": "scan",
+   "source": "window measured in eight photos, 3 mm; its colour shows only when it is lit",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "indicator-lamp-right": {
+   "name": "Indicator lamp, right",
+   "es": "Testigo de giro derecho",
+   "id": "indicator-lamp",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "14"
+    }
+   ],
+   "material": "green plastic",
+   "exact": "scan",
+   "source": "window measured in eight photos, 3 mm; its colour shows only when it is lit",
+   "explode": [
+    0,
+    0.1,
+    -0.42
+   ],
+   "step": 11
+  },
+  "instrument-circuit": {
+   "name": "Rear housing with printed circuit",
+   "es": "Carcasa posterior y circuito impreso",
+   "id": "instrument-circuit",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "25"
+    }
+   ],
+   "material": "circuit board",
+   "exact": "drawing",
+   "source": "outline of the front plate; depth and tracks from the drawing",
+   "explode": [
+    0,
+    0.08,
+    -0.33
+   ],
+   "step": 13
+  },
+  "instrument-bulbs": {
+   "name": "Instrument bulbs with holders, nine",
+   "es": "Lámparas del tablero con portalámparas, nueve",
+   "id": "instrument-bulbs",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "27"
+    },
+    {
+     "page": 59,
+     "fig": "28"
+    }
+   ],
+   "material": "white plastic",
+   "exact": "drawing",
+   "source": "nine of them [catalogue p. 61]: five stand behind the warning lamps, where the photos show their windows; the four for the dials are estimated",
+   "explode": [
+    0,
+    0.07,
+    -0.26
+   ],
+   "step": 14
+  },
+  "instrument-regulator": {
+   "name": "Instrument voltage regulator",
+   "es": "Regulador de voltaje del tablero",
+   "id": "instrument-regulator",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "29"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "size and place from the drawing",
+   "explode": [
+    0,
+    0.06,
+    -0.21
+   ],
+   "step": 14
+  },
+  "speedometer-cable": {
+   "name": "Speedometer cable",
+   "es": "Cable (tripa) de velocímetro",
+   "id": "speedometer-cable",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "30"
+    },
+    {
+     "page": 59,
+     "fig": "31"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "both ends known: the speedometer and the drive on the gearbox of ../drivetrain; its way between them is hidden",
+   "explode": [
+    0.02,
+    0.08,
+    0.1
+   ],
+   "step": 15
+  },
+  "column-cover-upper": {
+   "name": "Steering column cover, upper half",
+   "es": "Cubierta de columna de dirección, mitad superior",
+   "id": "column-cover-upper",
+   "catalogue": [
+    {
+     "page": 175,
+     "fig": "1"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "right side, top and underside measured on the stereo reconstruction, 3 to 4 mm; left side from one photo",
+   "explode": [
+    0,
+    0.32,
+    -0.86
+   ],
+   "step": 7
+  },
+  "column-cover-lower": {
+   "name": "Steering column cover, lower half",
+   "es": "Cubierta de columna de dirección, mitad inferior",
+   "id": "column-cover-lower",
+   "catalogue": [
+    {
+     "page": 175,
+     "fig": "2"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "right side, top and underside measured on the stereo reconstruction, 3 to 4 mm; left side from one photo",
+   "explode": [
+    0,
+    -0.3,
+    -0.46
+   ],
+   "step": 7
+  },
+  "ignition-lock": {
+   "name": "Ignition lock",
+   "es": "Cerradura de encendido y traba de volante",
+   "id": "ignition-lock",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "13"
+    },
+    {
+     "page": 177,
+     "fig": "16"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "ring measured in twelve photos, 3 mm; its housing from the drawing",
+   "explode": [
+    0,
+    -0.12,
+    -0.5
+   ],
+   "step": 9
+  },
+  "ignition-switch": {
+   "name": "Ignition switch",
+   "es": "Interruptor de encendido",
+   "id": "ignition-switch",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "10"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "on the inner end of the lock, hidden by the cover",
+   "explode": [
+    0.04,
+    -0.12,
+    -0.36
+   ],
+   "step": 10
+  },
+  "indicator-stalk": {
+   "name": "Indicator stalk, with the horn button",
+   "es": "Llave de luz de giro y bocina",
+   "id": "indicator-stalk",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "8"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "its end measured in two photos, 10 mm",
+   "explode": [
+    0.08,
+    -0.12,
+    -0.66
+   ],
+   "step": 8
+  },
+  "light-wiper-stalks": {
+   "name": "Light and wiper stalks",
+   "es": "Llaves de luces y limpiaparabrisas",
+   "id": "light-wiper-stalks",
+   "catalogue": [
+    {
+     "page": 177,
+     "fig": "9"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "ends measured in up to eight photos, 5 mm; their roots 10 mm",
+   "explode": [
+    -0.04,
+    -0.16,
+    -0.62
+   ],
+   "step": 8
+  },
+  "flasher-unit": {
+   "name": "Flasher unit with its clip",
+   "es": "Destellador (intermitente de giro)",
+   "id": "flasher-unit",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "28"
+    },
+    {
+     "page": 196,
+     "fig": "29"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "hidden on this car; shape and place from Ford's drawing, view F",
+   "explode": [
+    0,
+    -0.1,
+    -0.03
+   ],
+   "step": 14
+  },
+  "wiper-relay": {
+   "name": "Intermittent wiper relay",
+   "es": "Relé intermitente del limpiaparabrisas",
+   "id": "wiper-relay",
+   "catalogue": [
+    {
+     "page": 50,
+     "fig": "22"
+    },
+    {
+     "page": 197,
+     "fig": "70"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "hidden on this car; Ford's drawing doesn't show its place",
+   "explode": [
+    0,
+    -0.1,
+    -0.03
+   ],
+   "step": 14
+  },
+  "heated-window-relay": {
+   "name": "Heated rear window relay",
+   "es": "Relé de luneta térmica",
+   "id": "heated-window-relay",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": "65"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "hidden on this car; shape and place from Ford's drawing, view Y",
+   "explode": [
+    -0.16,
+    -0.1,
+    -0.1
+   ],
+   "step": 13
+  },
+  "horn-relay": {
+   "name": "Horn relay",
+   "es": "Relé de bocina",
+   "id": "horn-relay",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "36"
+    },
+    {
+     "page": 196,
+     "fig": "37"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "hidden on this car; shape and place from Ford's drawing, view H",
+   "explode": [
+    0.16,
+    0.3,
+    0.16
+   ],
+   "step": 5
+  },
+  "number-plate-lamp-left": {
+   "name": "Number plate lamp, left",
+   "es": "Luz de patente izquierda",
+   "id": "number-plate-lamps",
+   "catalogue": [
+    {
+     "page": 205,
+     "fig": "15"
+    },
+    {
+     "page": 205,
+     "fig": "30"
+    }
+   ],
+   "material": "dark grey plastic",
+   "exact": "scan",
+   "source": "on top of the rear bumper; measured in photos 162520 and 161503, 5 mm; its legs from the drawing",
+   "explode": [
+    0.04,
+    0.14,
+    -0.9
+   ],
+   "step": 2
+  },
+  "number-plate-lamp-right": {
+   "name": "Number plate lamp, right",
+   "es": "Luz de patente derecha",
+   "id": "number-plate-lamps",
+   "catalogue": [
+    {
+     "page": 205,
+     "fig": "15"
+    },
+    {
+     "page": 205,
+     "fig": "30"
+    }
+   ],
+   "material": "dark grey plastic",
+   "exact": "scan",
+   "source": "on top of the rear bumper; measured in photos 162520 and 161503, 5 mm; its legs from the drawing",
+   "explode": [
+    -0.04,
+    0.14,
+    -0.9
+   ],
+   "step": 2
+  },
+  "demister-duct-left": {
+   "name": "Demister duct, left",
+   "es": "Conducto desempañador izquierdo",
+   "id": "demister-ducts",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "29"
+    },
+    {
+     "page": 47,
+     "fig": "30"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "hidden on this car; shape from Ford's drawing, fitted between heater box and windscreen",
+   "explode": [
+    0.08,
+    0.3,
+    0.02
+   ],
+   "step": 13
+  },
+  "demister-duct-right": {
+   "name": "Demister duct, right",
+   "es": "Conducto desempañador derecho",
+   "id": "demister-ducts",
+   "catalogue": [
+    {
+     "page": 47,
+     "fig": "29"
+    },
+    {
+     "page": 47,
+     "fig": "30"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "hidden on this car; shape from Ford's drawing, fitted between heater box and windscreen",
+   "explode": [
+    -0.08,
+    0.3,
+    0.02
+   ],
+   "step": 13
+  },
+  "ac-front-panel": {
+   "name": "Front of the evaporator unit",
+   "es": "Frente del evaporador",
+   "id": "ac-evaporator",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "11"
+    }
+   ],
+   "material": "dark grey plastic",
+   "exact": "scan",
+   "source": "Nippondenso unit; front measured in up to six photos, 1 to 2 mm. It differs from Ford's drawing: one louvre at the right end, a perforated band in the middle, the left vent closed",
+   "explode": [
+    0,
+    0,
+    -0.22
+   ],
+   "step": 12
+  },
+  "ac-front-grille": {
+   "name": "Louvre and perforated plates of the evaporator unit",
+   "es": "Tobera y rejillas del evaporador",
+   "id": "ac-evaporator",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "11"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "Nippondenso unit; front measured in up to six photos, 1 to 2 mm",
+   "explode": [
+    0,
+    0,
+    -0.3
+   ],
+   "step": 11
+  },
+  "ac-housing-upper": {
+   "name": "Evaporator housing, upper half with brackets",
+   "es": "Carcasa superior del evaporador con soportes",
+   "id": "ac-evaporator",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "12"
+    },
+    {
+     "page": 226,
+     "fig": "20"
+    },
+    {
+     "page": 226,
+     "fig": "21"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "right side with its screws and bracket measured in four photos, 2 mm; top, back and left side from the drawing",
+   "explode": [
+    0,
+    0.06,
+    0.06
+   ],
+   "step": 15
+  },
+  "ac-housing-lower": {
+   "name": "Evaporator housing, lower half",
+   "es": "Carcasa inferior del evaporador",
+   "id": "ac-evaporator",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "13"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "right side measured in four photos, 2 mm; the rest from the drawing",
+   "explode": [
+    0,
+    -0.06,
+    -0.06
+   ],
+   "step": 13
+  },
+  "ac-evaporator-core": {
+   "name": "Evaporator core",
+   "es": "Intercambiador (radiador) del evaporador",
+   "id": "ac-evaporator",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "19"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "drawing",
+   "source": "proportions of Ford's drawing, fitted to the housing",
+   "explode": [
+    0,
+    0,
+    -0.13
+   ],
+   "step": 14
+  },
+  "ac-fan-motor": {
+   "name": "Evaporator fan motor",
+   "es": "Motor del ventilador del evaporador",
+   "id": "ac-evaporator",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "14"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "proportions of Ford's drawing",
+   "explode": [
+    0,
+    0.015,
+    -0.09
+   ],
+   "step": 14
+  },
+  "ac-fan-left": {
+   "name": "Evaporator fan wheel, left",
+   "es": "Turbina izquierda del evaporador",
+   "id": "ac-fan",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "16"
+    }
+   ],
+   "material": "white plastic",
+   "exact": "drawing",
+   "source": "proportions of Ford's drawing",
+   "explode": [
+    0,
+    0.015,
+    -0.09
+   ],
+   "step": 14
+  },
+  "ac-fan-right": {
+   "name": "Evaporator fan wheel, right",
+   "es": "Turbina derecha del evaporador",
+   "id": "ac-fan",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "15"
+    }
+   ],
+   "material": "white plastic",
+   "exact": "drawing",
+   "source": "proportions of Ford's drawing",
+   "explode": [
+    0,
+    0.015,
+    -0.09
+   ],
+   "step": 14
+  },
+  "ac-expansion-valve": {
+   "name": "Expansion valve",
+   "es": "Válvula de expansión",
+   "id": "ac-expansion-valve",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "18"
+    }
+   ],
+   "material": "brass",
+   "exact": "drawing",
+   "source": "shape from Ford's drawing; its place at the left end is estimated",
+   "explode": [
+    0.1,
+    0,
+    -0.08
+   ],
+   "step": 12
+  },
+  "ac-cabin-hoses": {
+   "name": "Refrigerant hoses across the driver's footwell",
+   "es": "Mangueras de gas en el habitáculo",
+   "id": "ac-hoses",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "17"
+    },
+    {
+     "page": 226,
+     "fig": "22"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "scan",
+   "source": "the lower hose measured in photos 162325, 162328 and 162330: 5 to 10 mm near the unit, 30 mm further left; the other lies beside it in Ford's drawing",
+   "explode": [
+    0,
+    -0.1,
+    -0.12
+   ],
+   "step": 14
+  },
+  "ac-hose-ends": {
+   "name": "Hose ends at the evaporator",
+   "es": "Terminales de las mangueras en el evaporador",
+   "id": "ac-hoses",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "17"
+    },
+    {
+     "page": 226,
+     "fig": "22"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "scan",
+   "source": "the lower ferrule measured in photos 162328 and 162330, 20 mm; the other one and the pipes from the drawing",
+   "explode": [
+    0.16,
+    -0.03,
+    -0.04
+   ],
+   "step": 13
+  },
+  "ac-low-pressure-switch": {
+   "name": "Low-pressure switch at the evaporator",
+   "es": "Interruptor de baja presión del evaporador",
+   "id": "ac-pressure-switch",
+   "catalogue": [
+    {
+     "page": 226,
+     "fig": "10"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "drawing",
+   "source": "on the liquid pipe in Ford's drawing; two wires that end there show in photo 162328",
+   "explode": [
+    0.14,
+    0.08,
+    -0.06
+   ],
+   "step": 11
+  },
+  "ac-control-panel": {
+   "name": "Cooler control panel",
+   "es": "Frente de comando del aire",
+   "id": "ac-controls",
+   "catalogue": [
+    {
+     "page": 225,
+     "fig": "4"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "photos 162302 and 162322, 4 mm; the knobs of both sliders are missing",
+   "explode": [
+    0,
+    0.1,
+    -0.82
+   ],
+   "step": 8
+  },
+  "ac-control-box": {
+   "name": "Cooler control box with relays and fuse",
+   "es": "Caja de control del aire, relés y fusible",
+   "id": "ac-controls",
+   "catalogue": [
+    {
+     "page": 225,
+     "fig": "3"
+    },
+    {
+     "page": 226,
+     "fig": "2"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "hidden behind its panel; shapes from the drawing, exact place of the two relays unknown",
+   "explode": [
+    0,
+    0.14,
+    -0.5
+   ],
+   "step": 9
+  },
+  "console": {
+   "name": "Centre console",
+   "es": "Consola",
+   "id": "console",
+   "catalogue": [
+    {
+     "page": 111,
+     "fig": "1"
+    }
+   ],
+   "material": "dark grey plastic",
+   "exact": "scan",
+   "source": "measured in up to eight photos, 3 to 8 mm; its left side is hidden by the seat",
+   "explode": [
+    0,
+    0,
+    -0.42
+   ],
+   "step": 10
+  },
+  "console-front": {
+   "name": "Front of the console",
+   "es": "Cubierta frontal de consola",
+   "id": "console-front",
+   "catalogue": [
+    {
+     "page": 111,
+     "fig": "10"
+    }
+   ],
+   "material": "grey plastic",
+   "exact": "scan",
+   "source": "measured in up to eight photos, 3 mm; Ford's drawing shows other openings",
+   "explode": [
+    0,
+    0.1,
+    -0.66
+   ],
+   "step": 9
+  },
+  "oil-pressure-gauge": {
+   "name": "Oil pressure gauge",
+   "es": "Manómetro de presión de aceite",
+   "id": "oil-pressure-gauge",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "47"
+    },
+    {
+     "page": 59,
+     "fig": "50"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "hole measured, 3 mm. That it is the left one of the two is a guess: neither dial can be read in the photos",
+   "explode": [
+    0,
+    0.2677,
+    -0.5
+   ],
+   "step": 8
+  },
+  "voltmeter": {
+   "name": "Voltmeter",
+   "es": "Voltímetro",
+   "id": "charge-lamp",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "49"
+    },
+    {
+     "page": 59,
+     "fig": "50"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "hole measured, 3 mm. That it is the right one of the two is a guess: neither dial can be read in the photos",
+   "explode": [
+    0,
+    0.2677,
+    -0.5
+   ],
+   "step": 8
+  },
+  "console-socket": {
+   "name": "12 V socket with a broken USB charger",
+   "es": "Toma de 12 V con cargador USB roto",
+   "id": "console-socket",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in up to eight photos, 6 mm; not an original part",
+   "explode": [
+    0,
+    0.1,
+    -0.86
+   ],
+   "step": 8
+  },
+  "gear-lever-boot": {
+   "name": "Gear lever boot",
+   "es": "Guardapolvo de palanca de cambios",
+   "id": "gear-lever-boot",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "4b"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "measured in up to eight photos, 8 mm; its folds are only alike",
+   "explode": [
+    0,
+    0.3,
+    -0.62
+   ],
+   "step": 6
+  },
+  "handbrake-cover": {
+   "name": "Handbrake cover",
+   "es": "Cubierta de palanca de freno de mano",
+   "id": "handbrake-cover",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "passenger's side, top and sleeve measured in three to five photos, 3 to 6 mm",
+   "explode": [
+    0,
+    0.02,
+    -0.34
+   ],
+   "step": 8
+  },
+  "parcel-tray": {
+   "name": "Front parcel tray",
+   "es": "Portapaquetes delantero",
+   "id": "parcel-tray",
+   "catalogue": [
+    {
+     "page": 111,
+     "fig": "11"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "front edge measured in five photos, 5 mm; its depth is estimated",
+   "explode": [
+    0,
+    -0.14,
+    -0.46
+   ],
+   "step": 9
+  },
+  "carpet": {
+   "name": "Carpet",
+   "es": "Alfombra de buclé",
+   "id": "carpet",
+   "catalogue": [
+    {
+     "page": 107,
+     "fig": "3"
+    }
+   ],
+   "material": "black carpet",
+   "exact": "scan",
+   "source": "height measured in the front footwells, 5 mm; elsewhere it lies on the floor of ../structure",
+   "explode": [
+    0,
+    -0.05,
+    0
+   ],
+   "step": 16
+  },
+  "sun-visor-left": {
+   "name": "Sun visor, left",
+   "es": "Visera parasol izquierda",
+   "id": "sun-visor",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "23"
+    },
+    {
+     "page": 39,
+     "fig": "34"
+    }
+   ],
+   "material": "black cloth",
+   "exact": "scan",
+   "source": "inner end measured in three photos, 5 mm; the rest 15 mm. In the photos its rear edge hangs down",
+   "explode": [
+    0,
+    0.55,
+    0.45
+   ],
+   "step": 1
+  },
+  "grab-handle-left": {
+   "name": "Grab handle, left",
+   "es": "Pasamano de techo izquierda",
+   "id": "grab-handle",
+   "catalogue": [
+    {
+     "page": 102,
+     "fig": "13"
+    },
+    {
+     "page": 102,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured on the left in photos 162433 and 162453, 5 mm",
+   "explode": [
+    0,
+    0.7,
+    0
+   ],
+   "step": 1
+  },
+  "quarter-window-latch-left": {
+   "name": "Latch of the rear side window, left",
+   "es": "Traba de ventilete trasero izquierda",
+   "id": "quarter-window-latch",
+   "catalogue": [
+    {
+     "page": 88,
+     "fig": "4"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "measured on the left in photos 162432, 162433 and 162353, 8 mm; the plate under it is cream and not original",
+   "explode": [
+    0,
+    0.3,
+    -0.35
+   ],
+   "step": 1
+  },
+  "sun-visor-right": {
+   "name": "Sun visor, right",
+   "es": "Visera parasol derecha",
+   "id": "sun-visor",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "22"
+    },
+    {
+     "page": 39,
+     "fig": "34"
+    }
+   ],
+   "material": "black cloth",
+   "exact": "scan",
+   "source": "inner end measured in three photos, 5 mm; the rest 15 mm",
+   "explode": [
+    0,
+    0.55,
+    0.45
+   ],
+   "step": 1
+  },
+  "grab-handle-right": {
+   "name": "Grab handle, right",
+   "es": "Pasamano de techo derecha",
+   "id": "grab-handle",
+   "catalogue": [
+    {
+     "page": 102,
+     "fig": "13"
+    },
+    {
+     "page": 102,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured on the left in photos 162433 and 162453, 5 mm; the right one taken to be the same",
+   "explode": [
+    0,
+    0.7,
+    0
+   ],
+   "step": 1
+  },
+  "quarter-window-latch-right": {
+   "name": "Latch of the rear side window, right",
+   "es": "Traba de ventilete trasero derecha",
+   "id": "quarter-window-latch",
+   "catalogue": [
+    {
+     "page": 88,
+     "fig": "4"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "measured on the left in photos 162432, 162433 and 162353, 8 mm; the plate under it is cream and not original",
+   "explode": [
+    0,
+    0.3,
+    -0.35
+   ],
+   "step": 1
+  },
+  "inside-mirror": {
+   "name": "Inside mirror",
+   "es": "Espejo retrovisor interior",
+   "id": "inside-mirror",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "15"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "housing measured in photos 162302 and 162316, 4 mm; glued to the windscreen",
+   "explode": [
+    0,
+    0.62,
+    0.1
+   ],
+   "step": 1
+  },
+  "inside-mirror-glass": {
+   "name": "Glass of the inside mirror",
+   "es": "Cristal de espejo interior",
+   "id": "inside-mirror-glass",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "15"
+    }
+   ],
+   "material": "mirror glass",
+   "exact": "scan",
+   "source": "corners measured in photos 162302 and 162316, 4 mm",
+   "explode": [
+    0,
+    0.62,
+    0.04
+   ],
+   "step": 1
+  },
+  "interior-lamp-front": {
+   "name": "Interior lamp, front",
+   "es": "Iluminador interior delantero",
+   "id": "interior-lamp",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": "43"
+    },
+    {
+     "page": 197,
+     "fig": "44"
+    }
+   ],
+   "material": "white plastic",
+   "exact": "scan",
+   "source": "measured in photos 162314 and 162316, 10 mm",
+   "explode": [
+    0,
+    0.6,
+    0
+   ],
+   "step": 1
+  },
+  "interior-lamp-rear": {
+   "name": "Interior lamp, rear",
+   "es": "Iluminador interior trasero",
+   "id": "interior-lamp",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": "43"
+    },
+    {
+     "page": 197,
+     "fig": "44"
+    }
+   ],
+   "material": "white plastic",
+   "exact": "scan",
+   "source": "seen in photo 162430 only, 20 mm",
+   "explode": [
+    0,
+    0.85,
+    0
+   ],
+   "step": 1
+  },
+  "front-headrest-left": {
+   "name": "Headrest, left",
+   "es": "Apoyacabeza izquierdo",
+   "id": "front-headrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "29"
+    },
+    {
+     "page": 113,
+     "fig": "30"
+    },
+    {
+     "page": 113,
+     "fig": "36"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "shape and place fitted to its outlines and seams in five to nine photos, 1 to 4 mm; new vinyl cover",
+   "explode": [
+    0,
+    1.18,
+    0
+   ],
+   "step": 2
+  },
+  "front-seat-backrest-left": {
+   "name": "Backrest of the driver's seat",
+   "es": "Respaldo de asiento delantero izquierdo",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "15"
+    },
+    {
+     "page": 113,
+     "fig": "14"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "shape and place fitted to its outlines and seams in five to nine photos, 1 to 4 mm; new vinyl cover, quilted",
+   "explode": [
+    0,
+    1.14,
+    0
+   ],
+   "step": 3
+  },
+  "front-seat-backrest-stitching-left": {
+   "name": "Red stitching of the driver's backrest",
+   "es": "Costura roja del respaldo izquierdo",
+   "id": "seat-stitching",
+   "catalogue": [],
+   "material": "red thread",
+   "exact": "scan",
+   "source": "distance between the lines measured, 3 mm; how they lie on this panel is estimated",
+   "explode": [
+    0,
+    1.14,
+    0
+   ],
+   "step": 3
+  },
+  "front-seat-cushion-left": {
+   "name": "Cushion of the driver's seat",
+   "es": "Almohadón de asiento delantero izquierdo",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "15"
+    },
+    {
+     "page": 113,
+     "fig": "14"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "shape and place fitted to its outlines and seams in five to nine photos, 1 to 4 mm; new vinyl cover, quilted",
+   "explode": [
+    0,
+    1.12,
+    0.24
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-stitching-left": {
+   "name": "Red stitching of the driver's cushion",
+   "es": "Costura roja del almohadón izquierdo",
+   "id": "seat-stitching",
+   "catalogue": [],
+   "material": "red thread",
+   "exact": "scan",
+   "source": "crossings of the threads measured in three photos on each seat, 3 mm",
+   "explode": [
+    0,
+    1.12,
+    0.24
+   ],
+   "step": 4
+  },
+  "front-seat-hinges-left": {
+   "name": "Reclining hinges and lever of the driver's seat",
+   "es": "Mecanismo de reclinación de asiento izquierdo",
+   "id": "front-seat-hinges",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "9"
+    },
+    {
+     "page": 113,
+     "fig": "10"
+    },
+    {
+     "page": 113,
+     "fig": "13"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "outer side measured on the passenger's seat in photo 162342, the inner one on the driver's in three photos, 5 mm; taken to be alike",
+   "explode": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 5
+  },
+  "front-seat-rails-left": {
+   "name": "Rails of the driver's seat",
+   "es": "Correderas de asiento izquierdo",
+   "id": "front-seat-rails",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "1"
+    },
+    {
+     "page": 113,
+     "fig": "2"
+    },
+    {
+     "page": 113,
+     "fig": "6"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "front end of the driver's inner rail seen in three photos, 20 mm; the rest from the drawing",
+   "explode": [
+    0,
+    0.92,
+    0
+   ],
+   "step": 6
+  },
+  "front-headrest-right": {
+   "name": "Headrest, right",
+   "es": "Apoyacabeza derecho",
+   "id": "front-headrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "29"
+    },
+    {
+     "page": 113,
+     "fig": "30"
+    },
+    {
+     "page": 113,
+     "fig": "36"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "shape and place fitted to its outlines and seams in five to nine photos, 1 to 4 mm; new vinyl cover",
+   "explode": [
+    0,
+    1.18,
+    0
+   ],
+   "step": 2
+  },
+  "front-seat-backrest-right": {
+   "name": "Backrest of the passenger's seat",
+   "es": "Respaldo de asiento delantero derecho",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "15"
+    },
+    {
+     "page": 113,
+     "fig": "14"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "shape and place fitted to its outlines and seams in five to nine photos, 1 to 4 mm; new vinyl cover, quilted",
+   "explode": [
+    0,
+    1.14,
+    0
+   ],
+   "step": 3
+  },
+  "front-seat-backrest-stitching-right": {
+   "name": "Red stitching of the passenger's backrest",
+   "es": "Costura roja del respaldo derecho",
+   "id": "seat-stitching",
+   "catalogue": [],
+   "material": "red thread",
+   "exact": "scan",
+   "source": "distance between the lines measured, 3 mm; how they lie on this panel is estimated",
+   "explode": [
+    0,
+    1.14,
+    0
+   ],
+   "step": 3
+  },
+  "front-seat-cushion-right": {
+   "name": "Cushion of the passenger's seat",
+   "es": "Almohadón de asiento delantero derecho",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "15"
+    },
+    {
+     "page": 113,
+     "fig": "14"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "shape and place fitted to its outlines and seams in five to nine photos, 1 to 4 mm; new vinyl cover, quilted",
+   "explode": [
+    0,
+    1.12,
+    0.24
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-stitching-right": {
+   "name": "Red stitching of the passenger's cushion",
+   "es": "Costura roja del almohadón derecho",
+   "id": "seat-stitching",
+   "catalogue": [],
+   "material": "red thread",
+   "exact": "scan",
+   "source": "crossings of the threads measured in three photos on each seat, 3 mm",
+   "explode": [
+    0,
+    1.12,
+    0.24
+   ],
+   "step": 4
+  },
+  "front-seat-hinges-right": {
+   "name": "Reclining hinges and lever of the passenger's seat",
+   "es": "Mecanismo de reclinación de asiento derecho",
+   "id": "front-seat-hinges",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "7"
+    },
+    {
+     "page": 113,
+     "fig": "8"
+    },
+    {
+     "page": 113,
+     "fig": "13"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "scan",
+   "source": "outer side measured on the passenger's seat in photo 162342, the inner one on the driver's in three photos, 5 mm; taken to be alike",
+   "explode": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 5
+  },
+  "front-seat-rails-right": {
+   "name": "Rails of the passenger's seat",
+   "es": "Correderas de asiento derecho",
+   "id": "front-seat-rails",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "1"
+    },
+    {
+     "page": 113,
+     "fig": "2"
+    },
+    {
+     "page": 113,
+     "fig": "6"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "front end of the driver's inner rail seen in three photos, 20 mm; the rest from the drawing",
+   "explode": [
+    0,
+    0.92,
+    0
+   ],
+   "step": 6
+  },
+  "rear-seat-cushion": {
+   "name": "Rear bench cushion",
+   "es": "Almohadón de asiento trasero",
+   "id": "rear-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "17"
+    },
+    {
+     "page": 113,
+     "fig": "14"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "measured in six photos and on the stereo reconstruction, 4 mm; new vinyl cover, quilted",
+   "explode": [
+    0,
+    0.95,
+    0.05
+   ],
+   "step": 4
+  },
+  "rear-seat-cushion-stitching": {
+   "name": "Red stitching of the rear cushion",
+   "es": "Costura roja del almohadón trasero",
+   "id": "seat-stitching",
+   "catalogue": [],
+   "material": "red thread",
+   "exact": "scan",
+   "source": "fitted to the thread in photo 162439, 2 mm",
+   "explode": [
+    0,
+    0.95,
+    0.05
+   ],
+   "step": 4
+  },
+  "rear-seat-backrest": {
+   "name": "Rear bench backrest",
+   "es": "Respaldo de asiento trasero",
+   "id": "rear-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "16"
+    },
+    {
+     "page": 113,
+     "fig": "14"
+    }
+   ],
+   "material": "black leather",
+   "exact": "scan",
+   "source": "measured in six photos and on the stereo reconstruction, 4 mm; new vinyl cover, quilted",
+   "explode": [
+    0,
+    0.85,
+    -0.1
+   ],
+   "step": 5
+  },
+  "rear-seat-backrest-stitching": {
+   "name": "Red stitching of the rear backrest",
+   "es": "Costura roja del respaldo trasero",
+   "id": "seat-stitching",
+   "catalogue": [],
+   "material": "red thread",
+   "exact": "scan",
+   "source": "fitted to the thread in photos 162411, 162413 and 162435, 2 mm",
+   "explode": [
+    0,
+    0.85,
+    -0.1
+   ],
+   "step": 5
+  },
+  "rear-shelf": {
+   "name": "Rear shelf with speakers",
+   "es": "Bandeja portapaquetes con parlantes",
+   "id": "rear-shelf",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": "5"
+    },
+    {
+     "page": 91,
+     "fig": "13"
+    }
+   ],
+   "material": "black board",
+   "exact": "estimated",
+   "source": "only the speakers show, in photo 162430, 30 mm; they aren't original",
+   "explode": [
+    0,
+    0.62,
+    -0.16
+   ],
+   "step": 6
+  },
+  "rear-side-trim-left": {
+   "name": "Rear side trim, left, with armrest, speaker and ashtray",
+   "es": "Tapizado de panel trasero izquierdo, con apoyabrazo, parlante y cenicero",
+   "id": "rear-side-trim",
+   "catalogue": [
+    {
+     "page": 82,
+     "fig": "37"
+    },
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "scan",
+   "source": "measured on the driver's side, 3 to 5 mm",
+   "explode": [
+    0.42,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "rear-side-rail-left": {
+   "name": "Wooden rail beside the rear bench, left",
+   "es": "Baguette de madera lateral trasera izquierda",
+   "id": "rear-side-rail",
+   "catalogue": [],
+   "material": "varnished wood",
+   "exact": "scan",
+   "source": "measured, 4 mm on the driver's side. Solid wood, not an original part",
+   "explode": [
+    0.46,
+    0.04,
+    0
+   ],
+   "step": 1
+  },
+  "seat-belt-reel-cover-left": {
+   "name": "Cover of the belt reel, left",
+   "es": "Cubierta del retractor de cinturón izquierda",
+   "id": "seat-belt-reel-cover",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured, 5 mm on the driver's side",
+   "explode": [
+    0.28,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "seat-belt-reel-left": {
+   "name": "Belt reel, left",
+   "es": "Mecanismo retráctil de cinturón izquierdo",
+   "id": "seat-belt-reel",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "20"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "hidden behind its cover; shape from the drawing",
+   "explode": [
+    0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "seat-belt-front-left": {
+   "name": "Front seat belt, left",
+   "es": "Cinturón de seguridad delantero izquierdo",
+   "id": "seat-belt-front",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "18"
+    }
+   ],
+   "material": "black webbing",
+   "exact": "scan",
+   "source": "slot, ring and tongue measured, 5 mm; its lower end 20 mm",
+   "explode": [
+    0.2,
+    0,
+    0
+   ],
+   "step": 2
+  },
+  "seat-belt-guide-left": {
+   "name": "Belt guide on the pillar and belt tongue, left",
+   "es": "Guía de cinturón y lengüeta, izquierda",
+   "id": "seat-belt-guide",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "21"
+    },
+    {
+     "page": 113,
+     "fig": "23"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured, 5 mm on the driver's side",
+   "explode": [
+    0.2,
+    0,
+    0
+   ],
+   "step": 2
+  },
+  "seat-belt-buckle-left": {
+   "name": "Front belt buckle, left",
+   "es": "Hebilla de cinturón delantero izquierda",
+   "id": "seat-belt-buckle",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "18"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in photos 162309, 162310 and 162342, 8 mm; its button is red; its foot is hidden",
+   "explode": [
+    0,
+    0.75,
+    0
+   ],
+   "step": 1
+  },
+  "rear-side-trim-right": {
+   "name": "Rear side trim, right, with armrest, speaker and ashtray",
+   "es": "Tapizado de panel trasero derecho, con apoyabrazo, parlante y cenicero",
+   "id": "rear-side-trim",
+   "catalogue": [
+    {
+     "page": 82,
+     "fig": "37"
+    },
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "scan",
+   "source": "measured on the driver's side, 3 to 5 mm, and mirrored. In the photos this side lies 13 mm further out and 8 mm higher; the rest agrees within 5 to 12 mm",
+   "explode": [
+    -0.42,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "rear-side-rail-right": {
+   "name": "Wooden rail beside the rear bench, right",
+   "es": "Baguette de madera lateral trasera derecha",
+   "id": "rear-side-rail",
+   "catalogue": [],
+   "material": "varnished wood",
+   "exact": "scan",
+   "source": "measured, 4 mm on the driver's side, and mirrored. In the photos this side lies 13 mm further out and 8 mm higher; the rest agrees within 5 to 12 mm. Solid wood, not an original part",
+   "explode": [
+    -0.46,
+    0.04,
+    0
+   ],
+   "step": 1
+  },
+  "seat-belt-reel-cover-right": {
+   "name": "Cover of the belt reel, right",
+   "es": "Cubierta del retractor de cinturón derecha",
+   "id": "seat-belt-reel-cover",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured, 5 mm on the driver's side. This one hangs down by 27 degrees: its slot measured in three photos, 4 mm",
+   "explode": [
+    -0.28,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "seat-belt-reel-right": {
+   "name": "Belt reel, right",
+   "es": "Mecanismo retráctil de cinturón derecho",
+   "id": "seat-belt-reel",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "20"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "hidden behind its cover; shape from the drawing",
+   "explode": [
+    -0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "seat-belt-front-right": {
+   "name": "Front seat belt, right",
+   "es": "Cinturón de seguridad delantero derecho",
+   "id": "seat-belt-front",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "18"
+    }
+   ],
+   "material": "black webbing",
+   "exact": "scan",
+   "source": "as it hangs: middle part measured in three photos, 5 mm; its lower end in one, 20 mm",
+   "explode": [
+    -0.2,
+    0,
+    0
+   ],
+   "step": 2
+  },
+  "seat-belt-guide-right": {
+   "name": "Belt guide on the pillar and belt tongue, right",
+   "es": "Guía de cinturón y lengüeta, derecha",
+   "id": "seat-belt-guide",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "21"
+    },
+    {
+     "page": 113,
+     "fig": "23"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured, 5 mm on the driver's side, and mirrored. In the photos this side lies 13 mm further out and 8 mm higher; the rest agrees within 5 to 12 mm",
+   "explode": [
+    -0.2,
+    0,
+    0
+   ],
+   "step": 2
+  },
+  "seat-belt-buckle-right": {
+   "name": "Front belt buckle, right",
+   "es": "Hebilla de cinturón delantero derecha",
+   "id": "seat-belt-buckle",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "18"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured in photos 162309, 162310 and 162342, 8 mm; its button is red; its foot is hidden",
+   "explode": [
+    0,
+    0.75,
+    0
+   ],
+   "step": 1
+  },
+  "seat-belt-rear-brown": {
+   "name": "Rear lap belt, the brown one",
+   "es": "Cinturón trasero, el marrón",
+   "id": "seat-belt-rear",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "19"
+    }
+   ],
+   "material": "brown webbing",
+   "exact": "scan",
+   "source": "measured in photos 162439 and 162353, 20 mm; as it lay on the bench",
+   "explode": [
+    0,
+    1.12,
+    0.22
+   ],
+   "step": 1
+  },
+  "seat-belt-rear-black": {
+   "name": "Rear lap belt, the black one",
+   "es": "Cinturón trasero, el negro",
+   "id": "seat-belt-rear",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "19"
+    }
+   ],
+   "material": "black webbing",
+   "exact": "scan",
+   "source": "buckles measured in photos 162439 and 162353, 20 mm; as it lay on the bench",
+   "explode": [
+    0,
+    1.12,
+    0.22
+   ],
+   "step": 1
+  },
+  "door-trim-left": {
+   "name": "Door trim panel, left",
+   "es": "Panel tapizado de puerta izquierda",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "43"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "scan",
+   "source": "outline and seams measured, 3 to 5 mm; seen from both sides of the car, this one in photos 162312 and 162453",
+   "explode": [
+    0.52,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-rail-left": {
+   "name": "Wooden door rail, left",
+   "es": "Baguette de madera de puerta izquierda",
+   "id": "door-rail",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "49"
+    }
+   ],
+   "material": "varnished wood",
+   "exact": "scan",
+   "source": "measured, 4 mm; solid wood, not an original part; seen from both sides of the car, this one in photos 162312 and 162453",
+   "explode": [
+    0.42,
+    0.02,
+    0
+   ],
+   "step": 1
+  },
+  "door-armrest-left": {
+   "name": "Armrest, left",
+   "es": "Apoyabrazo izquierdo",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "scan",
+   "source": "measured, 4 mm; seen from both sides of the car, this one in photos 162312 and 162453",
+   "explode": [
+    0.38,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-inside-handle-left": {
+   "name": "Inside door handle, left",
+   "es": "Manija interior de puerta izquierda",
+   "id": "door-inside-handle",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "21"
+    },
+    {
+     "page": 71,
+     "fig": "22"
+    },
+    {
+     "page": 71,
+     "fig": "24"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "cup measured, 3 mm; the lever from the drawing; seen from both sides of the car, this one in photos 162312 and 162453",
+   "explode": [
+    0.46,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-crank-left": {
+   "name": "Window crank, left",
+   "es": "Manija levantavidrio izquierda",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    },
+    {
+     "page": 71,
+     "fig": "6"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "axis, length and position measured, 4 mm; seen from both sides of the car, this one in photos 162312 and 162453",
+   "explode": [
+    0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-crank-knob-left": {
+   "name": "Knob of the window crank, left",
+   "es": "Perilla de manija levantavidrio izquierda",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured, 4 mm; seen from both sides of the car, this one in photos 162312 and 162453",
+   "explode": [
+    0.3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-speaker-left": {
+   "name": "Door speaker, left, without its cover",
+   "es": "Parlante de puerta izquierda",
+   "id": "door-speaker",
+   "catalogue": [
+    {
+     "page": 208,
+     "fig": "9"
+    }
+   ],
+   "material": "cream plastic",
+   "exact": "scan",
+   "source": "measured, 3 mm; not an original part; seen from both sides of the car, this one in photos 162312 and 162453",
+   "explode": [
+    0.46,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-winder-left": {
+   "name": "Window winder mechanism, left",
+   "es": "Levantavidrio (máquina) izquierda",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "1"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "axis of the crank measured; plate, sector and arm from Ford's drawing",
+   "explode": [
+    0.6,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-channels-left": {
+   "name": "Window channels and wiping strips, left",
+   "es": "Colizas y burletes del vidrio, puerta izquierda",
+   "id": "window-channels",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "15"
+    },
+    {
+     "page": 63,
+     "fig": "18"
+    },
+    {
+     "page": 63,
+     "fig": "19"
+    },
+    {
+     "page": 63,
+     "fig": "50"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "scan",
+   "source": "follows the glass of ../body, whose edges were measured; section from the drawing",
+   "explode": [
+    0.74,
+    0.04,
+    0
+   ],
+   "step": 1
+  },
+  "door-latch-left": {
+   "name": "Door latch, rods and lock button, left",
+   "es": "Cerradura de puerta y varillas, izquierda",
+   "id": "door-latch",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "7"
+    },
+    {
+     "page": 71,
+     "fig": "16"
+    },
+    {
+     "page": 71,
+     "fig": "18"
+    },
+    {
+     "page": 71,
+     "fig": "19"
+    },
+    {
+     "page": 71,
+     "fig": "25"
+    },
+    {
+     "page": 71,
+     "fig": "26"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "its three screws and the lock button measured on the open passenger's door, 5 mm; case and rods from the drawing",
+   "explode": [
+    0.66,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-lock-barrel-left": {
+   "name": "Lock barrel, left",
+   "es": "Cilindro de cerradura de puerta izquierda",
+   "id": "door-locks",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "34"
+    },
+    {
+     "page": 71,
+     "fig": "37"
+    }
+   ],
+   "material": "brass",
+   "exact": "drawing",
+   "source": "behind the lock of ../body, whose place was measured; shape from the drawing",
+   "explode": [
+    0.8,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-striker-left": {
+   "name": "Door striker, left",
+   "es": "Tope (placa) de cerradura izquierda",
+   "id": "door-striker",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "8"
+    },
+    {
+     "page": 71,
+     "fig": "11"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "photo 162401 on the passenger's side, 10 mm; the driver's taken to be the same",
+   "explode": [
+    0.5,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-hinge-upper-left": {
+   "name": "Door hinge, upper left",
+   "es": "Bisagra de puerta superior izquierda",
+   "id": "door-hinges",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "3"
+    },
+    {
+     "page": 63,
+     "fig": "5"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "drawing",
+   "source": "on the axis that ../body found; height from photo 162320, shape from the drawing",
+   "explode": [
+    0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-hinge-lower-left": {
+   "name": "Door hinge, lower left",
+   "es": "Bisagra de puerta inferior izquierda",
+   "id": "door-hinges",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "4"
+    },
+    {
+     "page": 63,
+     "fig": "5"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "drawing",
+   "source": "on the axis that ../body found; height from photo 162320, shape from the drawing",
+   "explode": [
+    0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-switch-left": {
+   "name": "Door light switch, left",
+   "es": "Interruptor de luz de puerta izquierda",
+   "id": "door-switches",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "25"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "drawing",
+   "source": "in the front pillar as in Ford's drawing, view E; hidden by the shut door",
+   "explode": [
+    0.3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "sill-plate-left": {
+   "name": "Sill plate, left",
+   "es": "Placa protectora de zócalo izquierda",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "16"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "section and front end measured on the driver's side in four photos, 5 mm, the rear end on the passenger's, 15 mm; taken to be alike",
+   "explode": [
+    0.1,
+    0.1,
+    0
+   ],
+   "step": 3
+  },
+  "cowl-side-trim-left": {
+   "name": "Side trim of the footwell, left",
+   "es": "Tapizado lateral de torpedo izquierdo",
+   "id": "cowl-side-trim",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "13"
+    }
+   ],
+   "material": "black board",
+   "exact": "scan",
+   "source": "its edges beside the seal and over the carpet, and its screw, measured in three and four photos, 8 mm; how far it goes on forwards is estimated",
+   "explode": [
+    -0.08,
+    0,
+    -0.05
+   ],
+   "step": 12
+  },
+  "door-seal-left": {
+   "name": "Door seal, left",
+   "es": "Burlete de puerta izquierda",
+   "id": "door-seals",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "40"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "scan",
+   "source": "rear edge measured on the passenger's side in two photos, 5 mm, front edge on both sides, 10 mm; along windscreen pillar and roof it follows the shut line of ../body, 25 mm",
+   "explode": [
+    0.2,
+    0,
+    0
+   ],
+   "step": 2
+  },
+  "door-trim-right": {
+   "name": "Door trim panel, right",
+   "es": "Panel tapizado de puerta derecha",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "43"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "scan",
+   "source": "outline and seams measured, 3 to 5 mm; seen from both sides of the car, this one on the open door in six photos",
+   "explode": [
+    -0.52,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-rail-right": {
+   "name": "Wooden door rail, right",
+   "es": "Baguette de madera de puerta derecha",
+   "id": "door-rail",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "49"
+    }
+   ],
+   "material": "varnished wood",
+   "exact": "scan",
+   "source": "measured, 4 mm; solid wood, not an original part; seen from both sides of the car, this one on the open door in six photos",
+   "explode": [
+    -0.42,
+    0.02,
+    0
+   ],
+   "step": 1
+  },
+  "door-armrest-right": {
+   "name": "Armrest, right",
+   "es": "Apoyabrazo derecho",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "scan",
+   "source": "measured, 4 mm; seen from both sides of the car, this one on the open door in six photos",
+   "explode": [
+    -0.38,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-inside-handle-right": {
+   "name": "Inside door handle, right",
+   "es": "Manija interior de puerta derecha",
+   "id": "door-inside-handle",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "21"
+    },
+    {
+     "page": 71,
+     "fig": "22"
+    },
+    {
+     "page": 71,
+     "fig": "24"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "cup measured, 3 mm; the lever from the drawing; seen from both sides of the car, this one on the open door in six photos",
+   "explode": [
+    -0.46,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-crank-right": {
+   "name": "Window crank, right",
+   "es": "Manija levantavidrio derecha",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    },
+    {
+     "page": 71,
+     "fig": "6"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "axis, length and position measured, 4 mm; seen from both sides of the car, this one on the open door in six photos",
+   "explode": [
+    -0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-crank-knob-right": {
+   "name": "Knob of the window crank, right",
+   "es": "Perilla de manija levantavidrio derecha",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured, 4 mm; seen from both sides of the car, this one on the open door in six photos",
+   "explode": [
+    -0.3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-speaker-right": {
+   "name": "Door speaker, right with its cover",
+   "es": "Parlante de puerta derecha",
+   "id": "door-speaker",
+   "catalogue": [
+    {
+     "page": 208,
+     "fig": "9"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "measured, 3 mm; not an original part; seen from both sides of the car, this one on the open door in six photos",
+   "explode": [
+    -0.46,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-winder-right": {
+   "name": "Window winder mechanism, right",
+   "es": "Levantavidrio (máquina) derecha",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "1"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "axis of the crank measured; plate, sector and arm from Ford's drawing",
+   "explode": [
+    -0.6,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "window-channels-right": {
+   "name": "Window channels and wiping strips, right",
+   "es": "Colizas y burletes del vidrio, puerta derecha",
+   "id": "window-channels",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "15"
+    },
+    {
+     "page": 63,
+     "fig": "18"
+    },
+    {
+     "page": 63,
+     "fig": "19"
+    },
+    {
+     "page": 63,
+     "fig": "50"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "scan",
+   "source": "follows the glass of ../body, whose edges were measured; section from the drawing",
+   "explode": [
+    -0.74,
+    0.04,
+    0
+   ],
+   "step": 1
+  },
+  "door-latch-right": {
+   "name": "Door latch, rods and lock button, right",
+   "es": "Cerradura de puerta y varillas, derecha",
+   "id": "door-latch",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "7"
+    },
+    {
+     "page": 71,
+     "fig": "16"
+    },
+    {
+     "page": 71,
+     "fig": "18"
+    },
+    {
+     "page": 71,
+     "fig": "19"
+    },
+    {
+     "page": 71,
+     "fig": "25"
+    },
+    {
+     "page": 71,
+     "fig": "26"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "its three screws and the lock button measured on the open passenger's door, 5 mm; case and rods from the drawing",
+   "explode": [
+    -0.66,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-lock-barrel-right": {
+   "name": "Lock barrel, right",
+   "es": "Cilindro de cerradura de puerta derecha",
+   "id": "door-locks",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "34"
+    },
+    {
+     "page": 71,
+     "fig": "37"
+    }
+   ],
+   "material": "brass",
+   "exact": "drawing",
+   "source": "behind the lock of ../body, whose place was measured; shape from the drawing",
+   "explode": [
+    -0.8,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-striker-right": {
+   "name": "Door striker, right",
+   "es": "Tope (placa) de cerradura derecha",
+   "id": "door-striker",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "8"
+    },
+    {
+     "page": 71,
+     "fig": "11"
+    }
+   ],
+   "material": "steel",
+   "exact": "scan",
+   "source": "photo 162401 on the passenger's side, 10 mm; the driver's taken to be the same",
+   "explode": [
+    -0.5,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-hinge-upper-right": {
+   "name": "Door hinge, upper right",
+   "es": "Bisagra de puerta superior derecha",
+   "id": "door-hinges",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "3"
+    },
+    {
+     "page": 63,
+     "fig": "5"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "drawing",
+   "source": "on the axis that ../body found; height from photo 162320, shape from the drawing",
+   "explode": [
+    -0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-hinge-lower-right": {
+   "name": "Door hinge, lower right",
+   "es": "Bisagra de puerta inferior derecha",
+   "id": "door-hinges",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "4"
+    },
+    {
+     "page": 63,
+     "fig": "5"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "drawing",
+   "source": "on the axis that ../body found; height from photo 162320, shape from the drawing",
+   "explode": [
+    -0.34,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "door-switch-right": {
+   "name": "Door light switch, right",
+   "es": "Interruptor de luz de puerta derecha",
+   "id": "door-switches",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "25"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "drawing",
+   "source": "in the front pillar as in Ford's drawing, view E. On the passenger's side the photos show an empty, rusty hole there",
+   "explode": [
+    -0.3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  "sill-plate-right": {
+   "name": "Sill plate, right",
+   "es": "Placa protectora de zócalo derecha",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "16"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "scan",
+   "source": "section and front end measured on the driver's side in four photos, 5 mm, the rear end on the passenger's, 15 mm; taken to be alike",
+   "explode": [
+    -0.1,
+    0.1,
+    0
+   ],
+   "step": 3
+  },
+  "cowl-side-trim-right": {
+   "name": "Side trim of the footwell, right",
+   "es": "Tapizado lateral de torpedo derecho",
+   "id": "cowl-side-trim",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "12"
+    }
+   ],
+   "material": "black board",
+   "exact": "estimated",
+   "source": "hidden in the photos; taken to be like the driver's side",
+   "explode": [
+    0.08,
+    0,
+    -0.05
+   ],
+   "step": 12
+  },
+  "door-seal-right": {
+   "name": "Door seal, right",
+   "es": "Burlete de puerta derecha",
+   "id": "door-seals",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "40"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "scan",
+   "source": "rear edge measured on the passenger's side in two photos, 5 mm, front edge on both sides, 10 mm; along windscreen pillar and roof it follows the shut line of ../body, 25 mm",
+   "explode": [
+    -0.2,
+    0,
+    0
+   ],
+   "step": 2
+  },
+  "boot-latch": {
+   "name": "Boot latch with lock cylinder",
+   "es": "Cerradura de baúl con cilindro",
+   "id": "boot-lock",
+   "catalogue": [
+    {
+     "page": 94,
+     "fig": "13"
+    },
+    {
+     "page": 94,
+     "fig": "18"
+    }
+   ],
+   "material": "zinc-plated steel",
+   "exact": "drawing",
+   "source": "place of the lock from the photos of ../body; shape from Ford's drawing",
+   "explode": [
+    0,
+    0.6,
+    -0.5
+   ],
+   "step": 2
+  },
+  "boot-striker": {
+   "name": "Boot striker",
+   "es": "Placa de cierre de baúl",
+   "id": "boot-lock",
+   "catalogue": [
+    {
+     "page": 94,
+     "fig": "17"
+    }
+   ],
+   "material": "steel",
+   "exact": "drawing",
+   "source": "on the rear panel under the latch; shape from Ford's drawing",
+   "explode": [
+    0,
+    0.22,
+    -0.36
+   ],
+   "step": 3
+  },
+  "boot-seal": {
+   "name": "Boot seal",
+   "es": "Burlete de baúl",
+   "id": "boot-lock",
+   "catalogue": [
+    {
+     "page": 94,
+     "fig": "10"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "catalogue",
+   "source": "3650 mm long, p. 96; follows the opening of ../body",
+   "explode": [
+    0,
+    0.34,
+    -0.26
+   ],
+   "step": 4
+  }
+ }
+}

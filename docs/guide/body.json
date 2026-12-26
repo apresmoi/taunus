@@ -1,0 +1,4140 @@
+{
+  "parts": [
+    {
+      "id": "fuse-box",
+      "name": "Fuse box",
+      "es": "Caja de fusibles",
+      "does": "Seven fuses protect the wires of the lights and motors. Several dead things on one fuse are the best clue there is.",
+      "where": "In the engine bay, right next to the windscreen on the driver's side, under a black cover. The clear lid inside names each fuse.",
+      "photo": {
+        "time": "161727",
+        "x": 0.68,
+        "y": 0.43
+      },
+      "spot": [
+        0.867,
+        0.736,
+        -0.584
+      ],
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "17"
+        },
+        {
+          "page": 196,
+          "fig": "18"
+        },
+        {
+          "page": 196,
+          "fig": "19"
+        }
+      ],
+      "manual": [
+        269
+      ],
+      "values": [
+        {
+          "what": "Fuse 1, next to the windscreen",
+          "value": "16 A: hazard lights, cigar lighter, lamps of cabin, glovebox, boot and engine bay",
+          "source": "owner's manual 104"
+        },
+        {
+          "what": "Fuse 2",
+          "value": "3 A: lights of instruments, radio, heater controls, lighter, ashtray and console",
+          "source": "owner's manual 104"
+        },
+        {
+          "what": "Fuse 3",
+          "value": "8 A: rear position lamps, number plate lamps",
+          "source": "owner's manual 104"
+        },
+        {
+          "what": "Fuse 4",
+          "value": "8 A: front position lamps",
+          "source": "owner's manual 104"
+        },
+        {
+          "what": "Fuse 5",
+          "value": "16 A: horn, heater fan",
+          "source": "owner's manual 104"
+        },
+        {
+          "what": "Fuse 6",
+          "value": "16 A: reversing lights, wiper motor and its relay, washer pump",
+          "source": "owner's manual 104"
+        },
+        {
+          "what": "Fuse 7, nearest the front of the car",
+          "value": "16 A: indicators, brake lights, supply of the instruments, voltmeter, oil pressure gauge",
+          "source": "owner's manual 104"
+        },
+        {
+          "what": "What sits there now",
+          "value": "5 and 6 are stamped 16. Fuses 1, 2, 3 and 7 are blue, which usually means 25 A: too big, in place 2 by far",
+          "source": "photos"
+        }
+      ]
+    },
+    {
+      "id": "wiring",
+      "name": "Wiring and added wires",
+      "es": "Instalación eléctrica y cables agregados",
+      "does": "Carries the current. An alarm, a radio and other things were added to it over the years.",
+      "where": "Two looms: one round the engine bay, one behind the dashboard and along the driver's sill to the rear. In the photos a cut cable and a brown wire with a free plug lie near the wiper motor, and two bundles pass through a bare hole below the ignition coil.",
+      "photo": {
+        "time": "161812",
+        "x": 0.365,
+        "y": 0.53
+      },
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "13"
+        },
+        {
+          "page": 196,
+          "fig": "24"
+        }
+      ],
+      "manual": [
+        267,
+        268,
+        269,
+        273
+      ]
+    },
+    {
+      "id": "body-earth",
+      "name": "Body earth cable",
+      "es": "Cable de masa a la carrocería",
+      "does": "Brings the current of the lamps and motors back from the body to the battery.",
+      "where": "From the battery's negative clamp to a bolt on the body beside it. In the photos the negative cables end in bare strands under the clamp.",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "6"
+        },
+        {
+          "page": 196,
+          "fig": "5"
+        }
+      ]
+    },
+    {
+      "id": "headlamps",
+      "name": "Headlamps",
+      "es": "Faros delanteros (ópticas)",
+      "does": "One bulb in each gives low and high beam. Ford fitted H4 halogen bulbs to the GT.",
+      "where": "At the front, between the orange indicators and the yellow spotlamps.",
+      "photo": {
+        "time": "161833",
+        "x": 0.245,
+        "y": 0.25
+      },
+      "catalogue": [
+        {
+          "page": 201,
+          "fig": "1"
+        },
+        {
+          "page": 201,
+          "fig": "24"
+        }
+      ],
+      "values": [
+        {
+          "what": "Bulbs (GT)",
+          "value": "12 V 60/55 W halogen, double filament",
+          "source": "owner's manual 105"
+        }
+      ]
+    },
+    {
+      "id": "headlamp-relay",
+      "name": "Headlamp relay",
+      "es": "Relé de faros delanteros",
+      "does": "Switches the current for both beams. It has four fuses of its own, which the fuse box doesn't name.",
+      "where": "A metal box on the driver's inner wing beside the brake booster, under a black rubber flap.",
+      "photo": {
+        "time": "161704",
+        "x": 0.72,
+        "y": 0.44
+      },
+      "spot": [
+        0.906,
+        0.671,
+        -0.128
+      ],
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "30"
+        },
+        {
+          "page": 196,
+          "fig": "33"
+        },
+        {
+          "page": 196,
+          "fig": "34"
+        }
+      ],
+      "values": [
+        {
+          "what": "Its four fuses",
+          "value": "8 A each: two for the low beams, two for the high beams",
+          "source": "owner's manual 88"
+        },
+        {
+          "what": "What sits there now",
+          "value": "three blue ones, which usually means 25 A, and one orange one",
+          "source": "photos"
+        }
+      ]
+    },
+    {
+      "id": "front-lamps",
+      "name": "Front position and indicator lamps",
+      "es": "Faros de posición y giro delanteros",
+      "does": "Each has one bulb with two filaments, or two bulbs, for position light and indicator.",
+      "where": "The orange lamps at both front corners.",
+      "model": [
+        "indicator"
+      ],
+      "photo": {
+        "time": "161833",
+        "x": 0.165,
+        "y": 0.25
+      },
+      "catalogue": [
+        {
+          "page": 204,
+          "fig": "1"
+        },
+        {
+          "page": 204,
+          "fig": "7"
+        }
+      ],
+      "values": [
+        {
+          "what": "Bulbs, two",
+          "value": "12 V 21/5 W, double filament",
+          "source": "owner's manual 105"
+        }
+      ]
+    },
+    {
+      "id": "rear-lamps",
+      "name": "Rear lamps",
+      "es": "Faros traseros",
+      "does": "Indicator above, reversing light in the middle, position and brake light below.",
+      "where": "At both rear corners.",
+      "model": [
+        "tail-lamp"
+      ],
+      "photo": {
+        "time": "162529",
+        "x": 0.54,
+        "y": 0.52
+      },
+      "catalogue": [
+        {
+          "page": 204,
+          "fig": "8"
+        },
+        {
+          "page": 204,
+          "fig": "7"
+        },
+        {
+          "page": 204,
+          "fig": "13"
+        }
+      ],
+      "values": [
+        {
+          "what": "Bulbs that Ford lists",
+          "value": "1157 with two filaments and 1156 with one",
+          "source": "catalogue 206"
+        },
+        {
+          "what": "Position and brake bulbs, two",
+          "value": "12 V 21/5 W, double filament",
+          "source": "owner's manual 105"
+        },
+        {
+          "what": "Indicator and reversing bulbs, four",
+          "value": "12 V 21 W, single filament",
+          "source": "owner's manual 105"
+        }
+      ]
+    },
+    {
+      "id": "number-plate-lamps",
+      "name": "Number plate lamps",
+      "es": "Luces de patente",
+      "does": "Two small lamps on the bumper light the rear number plate.",
+      "where": "At the rear, on top of the bumper, below the number plate.",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "15"
+        },
+        {
+          "page": 205,
+          "fig": "31"
+        }
+      ],
+      "values": [
+        {
+          "what": "Bulbs, two",
+          "value": "12 V 4 W. Ford's parts book lists 5 W",
+          "source": "owner's manual 105"
+        }
+      ]
+    },
+    {
+      "id": "reversing-light-switch",
+      "name": "Reversing light switch",
+      "es": "Interruptor de marcha atrás",
+      "does": "Switches the reversing lights on when reverse is in.",
+      "where": "Screwed into the tail of the gearbox.",
+      "catalogue": [
+        {
+          "page": 325,
+          "fig": "23"
+        },
+        {
+          "page": 204,
+          "fig": "14"
+        }
+      ]
+    },
+    {
+      "id": "door-switches",
+      "name": "Door light switches",
+      "es": "Interruptores de luz de puerta",
+      "does": "Switch the interior light on when a door opens. They earth the lamp through the body.",
+      "where": "In the front door pillars, two small buttons that the door presses.",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "25"
+        }
+      ]
+    },
+    {
+      "id": "brake-light-switch",
+      "name": "Brake light switch",
+      "es": "Interruptor (bulbo) de luz de freno",
+      "does": "Closes when the brake pedal leaves its rest and lights the brake lamps.",
+      "where": "Under the dashboard, in a holder above the brake pedal.",
+      "catalogue": [
+        {
+          "page": 143,
+          "fig": "8"
+        },
+        {
+          "page": 143,
+          "fig": "9"
+        }
+      ],
+      "manual": [
+        268
+      ]
+    },
+    {
+      "id": "flasher-unit",
+      "name": "Flasher unit",
+      "es": "Destellador (intermitente de giro)",
+      "does": "A small can that ticks and makes the indicators flash.",
+      "where": "Behind the dashboard, about in the middle. You find it by its ticking.",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "28"
+        }
+      ]
+    },
+    {
+      "id": "hazard-switch",
+      "name": "Hazard light switch",
+      "es": "Tecla de balizas",
+      "does": "Makes all four indicators flash at once, even with the key removed.",
+      "where": "The left one of the two rocker switches right of the instruments.",
+      "photo": {
+        "time": "162335",
+        "x": 0.87,
+        "y": 0.53
+      },
+      "catalogue": [
+        {
+          "page": 59,
+          "fig": "38"
+        }
+      ],
+      "values": [
+        {
+          "what": "Running time, key out",
+          "value": "up to 2 hours on a charged battery",
+          "source": "owner's manual 37"
+        },
+        {
+          "what": "Switch bulb",
+          "value": "12 V 4.61 W",
+          "source": "owner's manual 105"
+        }
+      ]
+    },
+    {
+      "id": "indicator-stalk",
+      "name": "Indicator stalk",
+      "es": "Llave de luz de giro",
+      "does": "Works the indicators. The end of it carries a horn sign: it is the horn button.",
+      "where": "On the left of the steering column.",
+      "photo": {
+        "time": "162333",
+        "x": 0.18,
+        "y": 0.45
+      },
+      "catalogue": [
+        {
+          "page": 177,
+          "fig": "8"
+        }
+      ]
+    },
+    {
+      "id": "light-wiper-stalks",
+      "name": "Light and wiper stalks",
+      "es": "Llaves de luces y limpiaparabrisas",
+      "does": "One works the lights, the other the wipers and the washer.",
+      "where": "On the right of the steering column, one above the other.",
+      "photo": {
+        "time": "162335",
+        "x": 0.56,
+        "y": 0.58
+      },
+      "catalogue": [
+        {
+          "page": 177,
+          "fig": "9"
+        }
+      ]
+    },
+    {
+      "id": "horns",
+      "name": "Horns",
+      "es": "Bocinas",
+      "does": "Two of them, a high one and a low one.",
+      "where": "Behind the radiator grille.",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "38"
+        },
+        {
+          "page": 196,
+          "fig": "39"
+        }
+      ],
+      "manual": [
+        269
+      ]
+    },
+    {
+      "id": "horn-relay",
+      "name": "Horn relay",
+      "es": "Relé de bocina",
+      "does": "Switches the big current of the horns.",
+      "where": "On Ford's drawing it sits at the front of the driver's inner wing. The photos don't show it for certain.",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "36"
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "name": "Instruments",
+      "es": "Tablero de instrumentos",
+      "does": "Speedometer, fuel and temperature gauge, rev counter and warning lamps in one unit with a printed circuit.",
+      "where": "In front of the driver.",
+      "photo": {
+        "time": "162335",
+        "x": 0.57,
+        "y": 0.44
+      },
+      "catalogue": [
+        {
+          "page": 59,
+          "fig": "7"
+        },
+        {
+          "page": 59,
+          "fig": "25"
+        },
+        {
+          "page": 59,
+          "fig": "9"
+        },
+        {
+          "page": 59,
+          "fig": "11"
+        }
+      ],
+      "values": [
+        {
+          "what": "Rev counter, 2.3 SP yellow and red zones",
+          "value": "yellow 5750 to 6000 rpm (max continuous 5750), red 6000 to 7000 rpm (never exceed 6000)",
+          "source": "owner's manual 30"
+        },
+        {
+          "what": "Rev counter at idle",
+          "value": "a slight needle wobble at idle is normal",
+          "source": "owner's manual 29"
+        },
+        {
+          "what": "Driving speed on the rev counter",
+          "value": "stay above 1500 rpm",
+          "source": "owner's manual 30"
+        }
+      ]
+    },
+    {
+      "id": "instrument-regulator",
+      "name": "Instrument voltage regulator",
+      "es": "Regulador de voltaje del tablero",
+      "does": "Feeds the fuel gauge and the temperature gauge with a steady voltage.",
+      "where": "On the back of the instruments.",
+      "catalogue": [
+        {
+          "page": 59,
+          "fig": "29"
+        }
+      ]
+    },
+    {
+      "id": "instrument-bulbs",
+      "name": "Instrument bulbs",
+      "es": "Lámparas del tablero",
+      "does": "Nine small bulbs light the instruments and the warning signs.",
+      "where": "On the back of the instruments, each in a holder that you turn out.",
+      "catalogue": [
+        {
+          "page": 59,
+          "fig": "27"
+        },
+        {
+          "page": 59,
+          "fig": "28"
+        }
+      ],
+      "values": [
+        {
+          "what": "4 instrument lights and 5 warning lamps",
+          "value": "12 V 3.36 W",
+          "source": "owner's manual 105"
+        },
+        {
+          "what": "Heater controls, radio and hazard switch",
+          "value": "12 V 4.61 W",
+          "source": "owner's manual 105"
+        },
+        {
+          "what": "Cigar lighter",
+          "value": "12 V 3.24 W",
+          "source": "owner's manual 105"
+        },
+        {
+          "what": "Ashtray, heated window switch and brake failure lamp",
+          "value": "12 V 1.73 W",
+          "source": "owner's manual 105"
+        }
+      ]
+    },
+    {
+      "id": "dash-dimmer",
+      "name": "Dashboard light dimmer",
+      "es": "Reóstato de luz de tablero",
+      "does": "Sets how bright the instruments are lit.",
+      "where": "On Ford's drawing it is a small knob below the round vent at the left end of the dashboard.",
+      "catalogue": [
+        {
+          "page": 59,
+          "fig": "41"
+        },
+        {
+          "page": 59,
+          "fig": "43"
+        }
+      ]
+    },
+    {
+      "id": "speedometer-cable",
+      "name": "Speedometer cable",
+      "es": "Cable (tripa) de velocímetro",
+      "does": "Turns the speedometer.",
+      "where": "From the back of the speedometer through the bulkhead to the tail of the gearbox.",
+      "catalogue": [
+        {
+          "page": 59,
+          "fig": "30"
+        }
+      ]
+    },
+    {
+      "id": "fuel-sender",
+      "name": "Fuel gauge sender",
+      "es": "Flotante (medidor) de combustible",
+      "does": "A float in the tank changes a resistance. That moves the needle of the fuel gauge.",
+      "where": "In the wall of the fuel tank, at the rear under the car. The blue and black wire goes to the gauge, the brown one to earth.",
+      "catalogue": [
+        {
+          "page": 169,
+          "fig": "2"
+        },
+        {
+          "page": 169,
+          "fig": "24"
+        }
+      ],
+      "manual": [
+        269
+      ],
+      "values": [
+        {
+          "what": "Ford's number for the GT SP from 1981",
+          "value": "80BR-9275-A",
+          "source": "catalogue 170"
+        },
+        {
+          "what": "Reading the gauge",
+          "value": "wait 2 to 3 minutes on level ground; red reserve zone is about 10 litres left",
+          "source": "owner's manual 28"
+        }
+      ]
+    },
+    {
+      "id": "wiper-motor",
+      "name": "Wiper motor",
+      "es": "Motor de limpiaparabrisas",
+      "does": "Drives both wipers and brings them back to their rest.",
+      "where": "At the bulkhead, between the heater box and the ignition coil, under a black plastic cover.",
+      "photo": {
+        "time": "161758",
+        "x": 0.17,
+        "y": 0.35
+      },
+      "spot": [
+        0.3,
+        0.76,
+        -0.619
+      ],
+      "catalogue": [
+        {
+          "page": 50,
+          "fig": "3"
+        },
+        {
+          "page": 50,
+          "fig": "8"
+        }
+      ],
+      "manual": [
+        269
+      ]
+    },
+    {
+      "id": "wiper-linkage",
+      "name": "Wiper linkage",
+      "es": "Varillaje (movimiento) de limpiaparabrisas",
+      "does": "Rods and two pivots that turn the motor's movement into the sweep of the wipers.",
+      "where": "Under the grille below the windscreen.",
+      "catalogue": [
+        {
+          "page": 50,
+          "fig": "10"
+        },
+        {
+          "page": 50,
+          "fig": "13"
+        }
+      ]
+    },
+    {
+      "id": "wiper-arms",
+      "name": "Wiper arms and blades",
+      "es": "Brazos y escobillas",
+      "does": "Press the rubber on the glass. Each arm sits on a toothed pivot with a nut.",
+      "where": "At the foot of the windscreen.",
+      "photo": {
+        "time": "161819",
+        "x": 0.6,
+        "y": 0.44
+      },
+      "catalogue": [
+        {
+          "page": 50,
+          "fig": "18"
+        },
+        {
+          "page": 50,
+          "fig": "19"
+        }
+      ]
+    },
+    {
+      "id": "wiper-relay",
+      "name": "Intermittent wiper relay",
+      "es": "Relé intermitente del limpiaparabrisas",
+      "does": "Makes the pauses between two sweeps.",
+      "where": "Behind the dashboard. The photos don't show it.",
+      "catalogue": [
+        {
+          "page": 50,
+          "fig": "22"
+        }
+      ]
+    },
+    {
+      "id": "washer-tank",
+      "name": "Washer tank",
+      "es": "Depósito del lavaparabrisas",
+      "does": "Holds the water for the windscreen.",
+      "where": "The big yellowish tank behind the battery on the passenger's side. The brown one on the driver's side is the coolant overflow tank.",
+      "photo": {
+        "time": "161540",
+        "x": 0.44,
+        "y": 0.55
+      },
+      "spot": [
+        -0.878,
+        0.755,
+        -0.137
+      ],
+      "catalogue": [
+        {
+          "page": 53,
+          "fig": "1"
+        },
+        {
+          "page": 53,
+          "fig": "2"
+        }
+      ]
+    },
+    {
+      "id": "washer-pump",
+      "name": "Washer pump",
+      "es": "Bomba del lavaparabrisas",
+      "does": "A small electric pump with a two-pin plug.",
+      "where": "Pushed into a rubber ring low in the washer tank.",
+      "catalogue": [
+        {
+          "page": 53,
+          "fig": "12"
+        },
+        {
+          "page": 53,
+          "fig": "6"
+        }
+      ]
+    },
+    {
+      "id": "washer-hose",
+      "name": "Washer hose and jets",
+      "es": "Manguera y picos del lavaparabrisas",
+      "does": "Bring the water to the glass.",
+      "where": "From the washer tank to the grille below the windscreen. A loop of it lies on the metal box beside the tank.",
+      "photo": {
+        "time": "161545",
+        "x": 0.5,
+        "y": 0.76
+      },
+      "spot": [
+        -0.707,
+        0.435,
+        -0.334
+      ],
+      "catalogue": [
+        {
+          "page": 53,
+          "fig": "4"
+        },
+        {
+          "page": 53,
+          "fig": "9"
+        },
+        {
+          "page": 53,
+          "fig": "10"
+        }
+      ]
+    },
+    {
+      "id": "window-winder",
+      "name": "Window winder",
+      "es": "Levantavidrio (máquina)",
+      "does": "The crank turns a toothed arm that lifts the glass.",
+      "where": "Inside each door, behind the trim.",
+      "photo": {
+        "time": "162251",
+        "x": 0.415,
+        "y": 0.468
+      },
+      "catalogue": [
+        {
+          "page": 71,
+          "fig": "1"
+        },
+        {
+          "page": 71,
+          "fig": "4"
+        }
+      ],
+      "values": [
+        {
+          "what": "Grease",
+          "value": "Ford BAC6AZ-19590-A/B (spec ESA-M1C75-A)",
+          "source": "owner's manual 98"
+        },
+        {
+          "what": "Ford's interval",
+          "value": "grease every 24,000 km",
+          "source": "owner's manual 109"
+        }
+      ]
+    },
+    {
+      "id": "window-channels",
+      "name": "Window channels",
+      "es": "Colizas y burletes del vidrio",
+      "does": "Guide the glass at the front and rear edge and wipe it at the sill.",
+      "where": "In the window frame of each door.",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "15"
+        },
+        {
+          "page": 63,
+          "fig": "18"
+        },
+        {
+          "page": 63,
+          "fig": "19"
+        }
+      ],
+      "values": [
+        {
+          "what": "Lubricant",
+          "value": "silicone lubricant",
+          "source": "owner's manual 98"
+        }
+      ]
+    },
+    {
+      "id": "heated-rear-window",
+      "name": "Heated rear window",
+      "es": "Luneta térmica",
+      "does": "Thin lines on the glass that get warm.",
+      "where": "On the inside of the rear window.",
+      "photo": {
+        "time": "162418",
+        "x": 0.3,
+        "y": 0.26
+      },
+      "catalogue": [
+        {
+          "page": 91,
+          "fig": "1"
+        },
+        {
+          "page": 197,
+          "fig": "71"
+        },
+        {
+          "page": 197,
+          "fig": "68"
+        }
+      ],
+      "values": [
+        {
+          "what": "Cleaning inside glass",
+          "value": "soft damp cloth only, never solvents or scraping",
+          "source": "owner's manual 38"
+        }
+      ]
+    },
+    {
+      "id": "heated-window-relay",
+      "name": "Heated rear window relay and switch",
+      "es": "Relé y tecla de luneta térmica",
+      "does": "The rocker switch has an amber telltale and works a relay that carries the big current. It runs with the engine going and has a fuse of its own.",
+      "where": "The switch is the right one of the two rockers beside the instruments. The relay sits under the dashboard at the driver's end, by the door hinges.",
+      "photo": {
+        "time": "162335",
+        "x": 0.92,
+        "y": 0.545
+      },
+      "catalogue": [
+        {
+          "page": 197,
+          "fig": "65"
+        },
+        {
+          "page": 59,
+          "fig": "37"
+        }
+      ],
+      "values": [
+        {
+          "what": "Its fuse, on the relay itself",
+          "value": "25 A",
+          "source": "owner's manual 89"
+        },
+        {
+          "what": "Switch bulb",
+          "value": "12 V 1.73 W",
+          "source": "owner's manual 105"
+        }
+      ]
+    },
+    {
+      "id": "heater-fan",
+      "name": "Heater fan",
+      "es": "Motor y turbina de calefacción",
+      "does": "Blows air through the heater box into the car.",
+      "where": "Behind the big round black cover in the engine bay, at the bulkhead on the passenger's side.",
+      "photo": {
+        "time": "161545",
+        "x": 0.12,
+        "y": 0.45
+      },
+      "spot": [
+        -0.666,
+        0.624,
+        -0.589
+      ],
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "7"
+        },
+        {
+          "page": 47,
+          "fig": "9"
+        }
+      ],
+      "manual": [
+        269
+      ]
+    },
+    {
+      "id": "heater-resistor",
+      "name": "Heater fan resistor",
+      "es": "Resistencia del calefactor",
+      "does": "Slows the fan down for the lower speed.",
+      "where": "On the back of the heater controls.",
+      "catalogue": [
+        {
+          "page": 45,
+          "fig": "13"
+        }
+      ]
+    },
+    {
+      "id": "heater-controls",
+      "name": "Heater controls and cables",
+      "es": "Comandos y cables de calefacción",
+      "does": "Sliders that pull three cables, for the heat, the amount of air and where it goes. One of them switches the fan.",
+      "where": "In the wood panel above the radio.",
+      "photo": {
+        "time": "162322",
+        "x": 0.52,
+        "y": 0.24
+      },
+      "catalogue": [
+        {
+          "page": 45,
+          "fig": "1"
+        },
+        {
+          "page": 45,
+          "fig": "6"
+        },
+        {
+          "page": 45,
+          "fig": "7"
+        },
+        {
+          "page": 45,
+          "fig": "8"
+        }
+      ]
+    },
+    {
+      "id": "heater-hoses",
+      "name": "Heater hoses",
+      "es": "Mangueras de calefacción",
+      "does": "Bring hot coolant from the engine to the heater core and back.",
+      "where": "On the passenger's side, between the engine's rear and the heater box, close to the exhaust headers. In the photos the end of one is frayed at a T-piece near the bulkhead.",
+      "photo": {
+        "time": "161551",
+        "x": 0.18,
+        "y": 0.63
+      },
+      "spot": [
+        -0.526,
+        0.747,
+        -0.38
+      ],
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "18"
+        },
+        {
+          "page": 47,
+          "fig": "19"
+        },
+        {
+          "page": 47,
+          "fig": "36"
+        }
+      ]
+    },
+    {
+      "id": "heater-valve",
+      "name": "Heater valve",
+      "es": "Robinete (válvula) de calefacción",
+      "does": "Shuts off the hot coolant to the heater. On Ford's drawing vacuum works it, not a cable.",
+      "where": "On Ford's drawing it sits in one of the heater hoses. This car doesn't have one: in the photos both heater pipes run straight through, with a small hose between them.",
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "33"
+        }
+      ]
+    },
+    {
+      "id": "heater-core",
+      "name": "Heater core",
+      "es": "Radiador de calefacción",
+      "does": "A small radiator that warms the air for the cabin.",
+      "where": "Inside the heater box.",
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "4"
+        }
+      ]
+    },
+    {
+      "id": "heater-box",
+      "name": "Heater box",
+      "es": "Caja de calefacción",
+      "does": "Holds the heater core and the fan. Rubber strips seal it against the bulkhead.",
+      "where": "The big black box at the bulkhead, on the passenger's side of the engine bay.",
+      "photo": {
+        "time": "161540",
+        "x": 0.2,
+        "y": 0.15
+      },
+      "spot": [
+        -0.378,
+        0.793,
+        -0.541
+      ],
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "2"
+        },
+        {
+          "page": 47,
+          "fig": "3"
+        },
+        {
+          "page": 47,
+          "fig": "22"
+        }
+      ]
+    },
+    {
+      "id": "demister-ducts",
+      "name": "Demister ducts",
+      "es": "Conductos desempañadores",
+      "does": "Bring air from the heater to the windscreen.",
+      "where": "Behind the dashboard, one to each side.",
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "29"
+        },
+        {
+          "page": 47,
+          "fig": "30"
+        }
+      ]
+    },
+    {
+      "id": "ac-compressor",
+      "name": "A/C compressor",
+      "es": "Compresor del aire acondicionado",
+      "does": "Pumps the refrigerant round. It turns only while its clutch is engaged.",
+      "where": "Front of the engine on the passenger's side, beside the battery.",
+      "photo": {
+        "time": "162022",
+        "x": 0.6,
+        "y": 0.42
+      },
+      "spot": [
+        -0.4,
+        0.614,
+        0.298
+      ],
+      "catalogue": [
+        {
+          "page": 228,
+          "fig": "16"
+        }
+      ],
+      "values": [
+        {
+          "what": "Off-season care",
+          "value": "never remove the compressor belt in winter; run the A/C a few minutes once a month to keep the shaft seals from leaking",
+          "source": "owner's manual 86"
+        }
+      ]
+    },
+    {
+      "id": "ac-clutch",
+      "name": "A/C compressor clutch",
+      "es": "Embrague del compresor",
+      "does": "A magnet that locks the compressor to its pulley. One of its two thin wires goes to a screw on the compressor: that is its earth.",
+      "where": "At the front of the A/C compressor, in the pulley.",
+      "photo": {
+        "time": "162022",
+        "x": 0.7,
+        "y": 0.62
+      },
+      "spot": [
+        -0.432,
+        0.597,
+        0.477
+      ],
+      "catalogue": [
+        {
+          "page": 228,
+          "fig": "5"
+        },
+        {
+          "page": 228,
+          "fig": "7"
+        }
+      ]
+    },
+    {
+      "id": "ac-pressure-switch",
+      "name": "A/C pressure switches",
+      "es": "Presostatos del aire acondicionado",
+      "does": "Cut the A/C compressor off when the pressure is too low or too high. That protects it when refrigerant is missing.",
+      "where": "One sits on top of the A/C compressor, with half bare connectors in the photos. Ford's drawing shows a low-pressure switch at the evaporator too.",
+      "photo": {
+        "time": "162022",
+        "x": 0.52,
+        "y": 0.41
+      },
+      "spot": [
+        -0.441,
+        0.682,
+        0.337
+      ],
+      "catalogue": [
+        {
+          "page": 226,
+          "fig": "10"
+        }
+      ]
+    },
+    {
+      "id": "ac-hoses",
+      "name": "A/C hoses",
+      "es": "Mangueras del aire acondicionado",
+      "does": "Carry the refrigerant. The hose in the photo is printed R-134a, so the system is probably no longer filled with the original R-12.",
+      "where": "From the A/C compressor to the condenser, and to the evaporator through the bulkhead. One crosses an exhaust header with little more than a centimetre of air between them.",
+      "photo": {
+        "time": "161551",
+        "x": 0.55,
+        "y": 0.585
+      },
+      "spot": [
+        -0.353,
+        0.526,
+        -0.183
+      ],
+      "catalogue": [
+        {
+          "page": 228,
+          "fig": "23"
+        }
+      ]
+    },
+    {
+      "id": "ac-condenser",
+      "name": "A/C condenser",
+      "es": "Condensador",
+      "does": "Gives the heat from the cabin to the outside air. Ford put an electric fan in front of it, for when the car stands. This car has none.",
+      "where": "In front of the engine's radiator, behind the grille.",
+      "catalogue": [
+        {
+          "page": 229,
+          "fig": "17"
+        },
+        {
+          "page": 229,
+          "fig": "21"
+        }
+      ],
+      "values": [
+        {
+          "what": "Running stationary at idle",
+          "value": "no longer than 20 to 30 minutes, watching the temperature gauge",
+          "source": "owner's manual 69"
+        }
+      ]
+    },
+    {
+      "id": "ac-receiver-drier",
+      "name": "A/C receiver-drier",
+      "es": "Filtro deshidratador del aire",
+      "does": "Stores the refrigerant and takes the water out of it.",
+      "where": "The silver can on the driver's side of the engine bay, near the front.",
+      "photo": {
+        "time": "161704",
+        "x": 0.48,
+        "y": 0.9
+      },
+      "spot": [
+        0.751,
+        0.67,
+        0.356
+      ],
+      "catalogue": [
+        {
+          "page": 229,
+          "fig": "22"
+        }
+      ]
+    },
+    {
+      "id": "ac-evaporator",
+      "name": "A/C evaporator unit",
+      "es": "Evaporador del aire acondicionado",
+      "does": "Cools the air in the car. It has its own fan and a hose that drains the water to the outside.",
+      "where": "The Nippondenso unit under the middle of the dashboard.",
+      "photo": {
+        "time": "162322",
+        "x": 0.55,
+        "y": 0.47
+      },
+      "catalogue": [
+        {
+          "page": 226,
+          "fig": "19"
+        },
+        {
+          "page": 226,
+          "fig": "14"
+        },
+        {
+          "page": 226,
+          "fig": "24"
+        }
+      ]
+    },
+    {
+      "id": "ac-controls",
+      "name": "A/C controls and relays",
+      "es": "Comandos y relés del aire",
+      "does": "The panel switches the fan and sets the cold. Two relays sit at the unit under the dashboard, and the fuse is in the engine bay.",
+      "where": "The panel is in the console, behind the USB adapter in the photo.",
+      "photo": {
+        "time": "162322",
+        "x": 0.43,
+        "y": 0.605
+      },
+      "catalogue": [
+        {
+          "page": 225,
+          "fig": "3"
+        },
+        {
+          "page": 226,
+          "fig": "2"
+        }
+      ],
+      "values": [
+        {
+          "what": "Relays",
+          "value": "two of 30 A",
+          "source": "catalogue 227"
+        },
+        {
+          "what": "Fuse",
+          "value": "16 A, on the passenger's inner wing above its relay",
+          "source": "owner's manual 89"
+        },
+        {
+          "what": "Fuse in the parts book",
+          "value": "30 A",
+          "source": "catalogue 230"
+        }
+      ]
+    },
+    {
+      "id": "door-hinges",
+      "name": "Door hinges",
+      "es": "Bisagras de puerta",
+      "does": "Carry the long, heavy doors of the coupé.",
+      "where": "Two on each door, at the front edge.",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "3"
+        },
+        {
+          "page": 63,
+          "fig": "4"
+        },
+        {
+          "page": 63,
+          "fig": "5"
+        }
+      ],
+      "values": [
+        {
+          "what": "Lubricants",
+          "value": "Ford BAC6AZ-19590-A/B grease on hinges and latches; SAE 10W engine oil on door and boot pivots",
+          "source": "owner's manual 98"
+        },
+        {
+          "what": "Ford's interval",
+          "value": "lubricate door checks, hinges and fuel flap hinge every 12,000 km",
+          "source": "owner's manual 109"
+        }
+      ]
+    },
+    {
+      "id": "door-latch",
+      "name": "Door latch and rods",
+      "es": "Cerradura de puerta y varillas",
+      "does": "Holds the door shut. Rods join it to both handles, the lock and the button.",
+      "where": "In the rear edge of each door.",
+      "photo": {
+        "time": "162248",
+        "x": 0.73,
+        "y": 0.67
+      },
+      "catalogue": [
+        {
+          "page": 71,
+          "fig": "7"
+        },
+        {
+          "page": 71,
+          "fig": "19"
+        },
+        {
+          "page": 71,
+          "fig": "26"
+        }
+      ]
+    },
+    {
+      "id": "door-striker",
+      "name": "Door striker",
+      "es": "Tope (placa) de cerradura",
+      "does": "The latch grips it when the door shuts. Its place sets how the door sits.",
+      "where": "On the door pillar behind each door.",
+      "photo": {
+        "time": "162401",
+        "x": 0.19,
+        "y": 0.79
+      },
+      "catalogue": [
+        {
+          "page": 71,
+          "fig": "8"
+        }
+      ]
+    },
+    {
+      "id": "door-locks",
+      "name": "Door locks and keys",
+      "es": "Cilindros y llaves de puerta",
+      "does": "Turn the latch's rod with the key.",
+      "where": "In the outer handles of both doors.",
+      "photo": {
+        "time": "162156",
+        "x": 0.415,
+        "y": 0.55
+      },
+      "catalogue": [
+        {
+          "page": 71,
+          "fig": "34"
+        },
+        {
+          "page": 71,
+          "fig": "27"
+        }
+      ]
+    },
+    {
+      "id": "ignition-lock",
+      "name": "Ignition lock",
+      "es": "Cerradura de encendido y traba de volante",
+      "does": "Switches the ignition and locks the steering when the key is out.",
+      "where": "On the right of the steering column.",
+      "photo": {
+        "time": "162322",
+        "x": 0.2,
+        "y": 0.374
+      },
+      "catalogue": [
+        {
+          "page": 177,
+          "fig": "16"
+        },
+        {
+          "page": 177,
+          "fig": "13"
+        }
+      ],
+      "values": [
+        {
+          "what": "Anti-restart lock",
+          "value": "after a failed start, turn the key back to position I before trying position III again",
+          "source": "owner's manual 24"
+        },
+        {
+          "what": "Towing",
+          "value": "leave key in position I to keep the steering unlocked",
+          "source": "owner's manual 81"
+        }
+      ]
+    },
+    {
+      "id": "boot-lock",
+      "name": "Boot lock and seal",
+      "es": "Cerradura y burlete del baúl",
+      "does": "The lock holds the lid down on its rubber seal.",
+      "where": "In the rear edge of the boot lid. The key goes in below the number plate.",
+      "catalogue": [
+        {
+          "page": 94,
+          "fig": "13"
+        },
+        {
+          "page": 94,
+          "fig": "18"
+        },
+        {
+          "page": 94,
+          "fig": "10"
+        }
+      ]
+    },
+    {
+      "id": "door-seals",
+      "name": "Door seals",
+      "es": "Burletes de puerta",
+      "does": "Rubber strips that keep water and wind out.",
+      "where": "Round each door opening and along the lower edge of the door.",
+      "photo": {
+        "time": "162401",
+        "x": 0.27,
+        "y": 0.4
+      },
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "40"
+        },
+        {
+          "page": 63,
+          "fig": "41"
+        }
+      ]
+    },
+    {
+      "id": "door-drains",
+      "name": "Door drains",
+      "es": "Desagües de puerta",
+      "does": "Let the rain that runs past the glass out of the door again.",
+      "where": "Small slots in the lower edge of each door.",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "23"
+        }
+      ],
+      "values": [
+        {
+          "what": "Ford's interval",
+          "value": "inspect door and sill drain holes every 12,000 km",
+          "source": "owner's manual 109"
+        }
+      ]
+    },
+    {
+      "id": "window-seals",
+      "name": "Fixed window seals",
+      "es": "Burletes de parabrisas, luneta y ventilete",
+      "does": "Hold the windscreen, the rear window and the rear side windows and keep the rain out.",
+      "where": "Round each of these windows.",
+      "catalogue": [
+        {
+          "page": 43,
+          "fig": "2"
+        },
+        {
+          "page": 91,
+          "fig": "2"
+        },
+        {
+          "page": 88,
+          "fig": "3"
+        }
+      ]
+    },
+    {
+      "id": "cowl",
+      "name": "Cowl under the windscreen",
+      "es": "Torpedo (rejilla bajo el parabrisas)",
+      "does": "Takes in fresh air for the cabin, and the rain runs through it too.",
+      "where": "Under the slotted grille between bonnet and windscreen.",
+      "photo": {
+        "time": "161819",
+        "x": 0.72,
+        "y": 0.41
+      },
+      "catalogue": [
+        {
+          "page": 39,
+          "fig": "2"
+        },
+        {
+          "page": 39,
+          "fig": "1"
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "name": "Floor panels and plugs",
+      "es": "Paneles de piso y tapones",
+      "does": "The floor of the car. Rubber plugs close the holes in it.",
+      "where": "Under the carpet, and in the boot under the spare wheel.",
+      "catalogue": [
+        {
+          "page": 21,
+          "fig": "1"
+        },
+        {
+          "page": 21,
+          "fig": "2"
+        },
+        {
+          "page": 21,
+          "fig": "21"
+        }
+      ],
+      "values": [
+        {
+          "what": "Ford's interval",
+          "value": "remove inner and outer side plugs of the rear floor, check for leaks and refit every 12,000 km",
+          "source": "owner's manual 109"
+        }
+      ]
+    },
+    {
+      "id": "sills",
+      "name": "Sills and jacking points",
+      "es": "Zócalos y apoyos del crique",
+      "does": "Hollow beams that carry the body between the wheels.",
+      "where": "Below the doors, on both sides.",
+      "photo": {
+        "time": "162255",
+        "x": 0.33,
+        "y": 0.86
+      },
+      "catalogue": [
+        {
+          "page": 21,
+          "fig": "14"
+        },
+        {
+          "page": 21,
+          "fig": "27"
+        }
+      ],
+      "values": [
+        {
+          "what": "Side jack sockets",
+          "value": "behind the front wheels and ahead of the rear wheels, below the doors",
+          "source": "owner's manual 90"
+        },
+        {
+          "what": "Sill edge guide",
+          "value": "half-round cutout on the sill edge centres the jack arm",
+          "source": "owner's manual 91"
+        }
+      ]
+    },
+    {
+      "id": "body-rails",
+      "name": "Body rails",
+      "es": "Largueros",
+      "does": "The steel beams that the front crossmember, the engine and the rear arms are bolted to.",
+      "where": "Under the car, front and rear, on both sides.",
+      "catalogue": [
+        {
+          "page": 19,
+          "fig": "1"
+        },
+        {
+          "page": 19,
+          "fig": "7"
+        }
+      ],
+      "values": [
+        {
+          "what": "Workshop hoist front pad points",
+          "value": "510 mm behind front axle line, 380 mm from centreline",
+          "source": "owner's manual 89"
+        },
+        {
+          "what": "Workshop hoist rear pad points",
+          "value": "1946 mm behind front axle line, 445 mm from centreline",
+          "source": "owner's manual 89"
+        }
+      ]
+    },
+    {
+      "id": "wings-arches",
+      "name": "Wings and wheel arches",
+      "es": "Guardabarros y pasarruedas",
+      "does": "Cover the wheels. Mud collects behind their edges.",
+      "where": "Over all four wheels.",
+      "catalogue": [
+        {
+          "page": 36,
+          "fig": "10"
+        },
+        {
+          "page": 36,
+          "fig": "2"
+        },
+        {
+          "page": 82,
+          "fig": "24"
+        }
+      ]
+    },
+    {
+      "id": "battery-tray",
+      "name": "Battery tray",
+      "es": "Bandeja de batería",
+      "does": "Carries the battery. Acid eats it from above.",
+      "where": "Under the battery, at the front on the passenger's side.",
+      "catalogue": [
+        {
+          "page": 36,
+          "fig": "6"
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "lamp-dead",
+      "area": "Lights and instruments",
+      "name": "One lamp doesn't work",
+      "es": "No anda una lámpara",
+      "also": [
+        "bulb",
+        "luz quemada",
+        "no anda la luz de posición",
+        "no anda la luz de patente",
+        "luz de marcha atrás",
+        "luz interior"
+      ],
+      "stop": "",
+      "first": "If its partner on the other side works, the fuse is good, and it is the bulb, its holder or its earth. If several things died together, look for the fuse that they share. Headlamps have a problem of their own.",
+      "checks": [
+        {
+          "id": "shared-fuse",
+          "name": "Did something else die with it?",
+          "part": "fuse-box",
+          "do": [
+            "Open the bonnet and take the black cover off the fuse box, next to the windscreen on the driver's side.",
+            "Read in the clear lid which things share a fuse. Fuse 1 is the one next to the windscreen.",
+            "Switch on everything that shares the fuse of the dead lamp."
+          ],
+          "good": "The others work. The fuse is good: go on with the bulb.",
+          "bad": "Everything on that fuse is dead. The fuse or its clips are the fault.",
+          "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fit 3 amps in place 2, 8 amps in 3 and 4, and 16 amps in the others, never more. If it blows again, go to that problem.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "bulb",
+          "name": "Is the bulb good?",
+          "part": "rear-lamps",
+          "do": [
+            "Switch the lamp off.",
+            "Take the lens or the holder off and turn the bulb out.",
+            "Look at the wire in the glass, or measure it with the multimeter set to ohms."
+          ],
+          "good": "The wire is whole and the meter shows a few ohms. Go on with the holder.",
+          "bad": "The wire is broken or the glass is black.",
+          "fix": "Fit the same type. Ford specifies 12 V 21/5 W (1157) for front position and indicators and rear position and brake, 21 W (1156) for rear indicators and reverse, 8 W for cabin lamps, 12.8 W for boot and glovebox, and 18.8 W for the engine bay lamp.",
+          "care": "",
+          "source": [
+            "owner's manual 105",
+            "general",
+            "catalogue 206",
+            "catalogue 207"
+          ]
+        },
+        {
+          "id": "supply",
+          "name": "Does current reach the holder?",
+          "part": "wiring",
+          "do": [
+            "Set the multimeter to 20 volts. Hold the black tip on bare metal of the body.",
+            "Switch the lamp on.",
+            "Touch the spring contact in the holder with the red tip."
+          ],
+          "good": "About 12 volts. The wire is good: go on with the earth.",
+          "bad": "Nothing. The wire is broken or a plug has come off between the fuse box and the lamp.",
+          "fix": "Follow the wire back plug by plug until you find 12 volts.",
+          "care": "",
+          "source": [
+            "general",
+            "manual 268"
+          ]
+        },
+        {
+          "id": "earth",
+          "name": "Is the earth of the lamp good?",
+          "part": "rear-lamps",
+          "do": [
+            "Put the bulb in and switch the lamp on.",
+            "Measure between the metal of the holder and bare metal of the body."
+          ],
+          "good": "Less than 0.2 volts.",
+          "bad": "More than 0.5 volts. The holder has no good earth. Often another lamp then glows along with it.",
+          "fix": "Clean the holder and the screw of its earth wire down to bright metal. Grease them lightly.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "plate",
+          "name": "Is it the number plate light?",
+          "part": "number-plate-lamps",
+          "do": [
+            "Take the lenses off the two lamps on the bumper, below the rear number plate.",
+            "Look for water, rust and a loose bulb."
+          ],
+          "good": "Clean, dry, and both bulbs are whole.",
+          "bad": "Rusty contacts, or a dead bulb.",
+          "fix": "Scrape the contacts bright and fit bulbs of 12 V and 4 or 5 W. If both lamps are dead, look at fuse 3 and at the rear position lights.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "owner's manual 105",
+            "catalogue 207"
+          ]
+        },
+        {
+          "id": "reversing",
+          "name": "Is it the reversing light?",
+          "part": "reversing-light-switch",
+          "do": [
+            "Ignition on, engine off. Put reverse in.",
+            "If both reversing lights stay dark, try the wipers: they share fuse 6.",
+            "Pull both wires off the switch at the tail of the gearbox and join them."
+          ],
+          "good": "The lights stay dark with the wires joined. Look at the bulbs and the wire.",
+          "bad": "The lights come on with the wires joined. The switch is broken.",
+          "fix": "Screw in a new switch. Some oil may come out, so have it ready.",
+          "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
+          "source": [
+            "photos",
+            "catalogue 325",
+            "catalogue 326"
+          ]
+        },
+        {
+          "id": "interior",
+          "name": "Is it the interior light?",
+          "part": "door-switches",
+          "do": [
+            "Open a door and press its switch in the pillar by hand.",
+            "Try the other door."
+          ],
+          "good": "The light changes with both switches.",
+          "bad": "It works with one door only. The other switch is dirty or has no earth.",
+          "fix": "Take out its screw, clean the switch and the hole, and put it back. The cigar lighter shares fuse 1: if that is dead too, start there.",
+          "care": "",
+          "source": [
+            "photos",
+            "catalogue 196"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlamps",
+      "area": "Lights and instruments",
+      "name": "The headlamps are dead or one beam is missing",
+      "es": "No andan los faros, o falta la luz alta o la baja",
+      "also": [
+        "headlights",
+        "luz baja",
+        "luz alta",
+        "faros apagados",
+        "no low beam"
+      ],
+      "stop": "Don't drive in the dark. The headlamps can go out all at once.",
+      "first": "They have four fuses of their own in the headlamp relay. If one lamp is dead, look at its bulb and its fuse. If the same beam is dead on both sides, it is the relay or the stalk, and if everything is dead, the relay gets no current.",
+      "checks": [
+        {
+          "id": "relay-fuses",
+          "name": "Are the four fuses in the headlamp relay whole?",
+          "part": "headlamp-relay",
+          "do": [
+            "Switch the lights off.",
+            "Lift the black rubber flap on the inner wing beside the brake booster.",
+            "Look at the four fuses on the metal box and turn each one in its clips."
+          ],
+          "good": "All whole, with clean clips.",
+          "bad": "One is burnt through, or its clips are brown and loose.",
+          "fix": "Fit four fuses of 8 amps: two are for the low beams, two for the high beams. Three blue ones sit there now, which usually means 25 amps: change them.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 88",
+            "catalogue 196"
+          ]
+        },
+        {
+          "id": "bulb",
+          "name": "Is the bulb good?",
+          "part": "headlamps",
+          "do": [
+            "Lights off. Pull the plug off the back of the dead headlamp and take the rubber cap off.",
+            "Take the bulb out by its metal foot.",
+            "Look at both wires in the glass."
+          ],
+          "good": "Both wires are whole.",
+          "bad": "One wire is broken or the glass is black or milky.",
+          "fix": "Fit a new bulb of the same type. Ford lists an H4 halogen bulb for the GT.",
+          "care": "Don't touch the glass of the new bulb. Grease from your skin makes it burst.",
+          "source": [
+            "general",
+            "catalogue 203"
+          ]
+        },
+        {
+          "id": "plug",
+          "name": "Does current reach the lamp?",
+          "part": "headlamps",
+          "do": [
+            "Lights on. Set the multimeter to 20 volts, black tip on bare metal of the body.",
+            "Touch the three contacts of the plug with the red tip. Switch between low and high beam."
+          ],
+          "good": "One contact has 12 volts on low beam, another on high beam. Then the earth contact is bad, or the bulb.",
+          "bad": "A beam has no voltage. Go on with the relay.",
+          "fix": "",
+          "care": "",
+          "source": [
+            "general",
+            "manual 268"
+          ]
+        },
+        {
+          "id": "relay-click",
+          "name": "Does the headlamp relay click?",
+          "part": "headlamp-relay",
+          "do": [
+            "Ignition and lights on.",
+            "Hold a finger on the metal box while someone changes between low and high beam."
+          ],
+          "good": "It clicks at each change, so the stalk works. If the fuses are good and the lamps stay dark, measure at the relay's thick wire: with 12 volts there, the contacts inside the relay are burnt.",
+          "bad": "No click. The relay gets no order from the stalk, or its coil is broken.",
+          "fix": "Measure at its thick wire: with 12 volts there and no click, look at the stalk first, then renew the relay.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 196"
+          ]
+        },
+        {
+          "id": "stalk",
+          "name": "Does the light stalk make contact?",
+          "part": "light-wiper-stalks",
+          "do": [
+            "Lights on. Move the light stalk slowly through all positions and wiggle it."
+          ],
+          "good": "Both beams come and go as they should.",
+          "bad": "The lamps flicker or come only while you hold the stalk.",
+          "fix": "The contacts inside are burnt. Renew the switch. It sits on the steering column under the plastic cover.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 178"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lights-dim",
+      "area": "Lights and instruments",
+      "name": "All lights are dim or flicker",
+      "es": "Las luces andan débiles o parpadean",
+      "also": [
+        "dim lights",
+        "luces flojas",
+        "bajan las luces",
+        "flicker",
+        "poca luz"
+      ],
+      "stop": "",
+      "first": "Measure at the battery first, with the engine off and then running. If the battery is fine and the lamps are still dim, the current is lost on the way: at a dirty clamp, a bad earth or a burnt contact.",
+      "checks": [
+        {
+          "id": "voltage",
+          "name": "Is the battery full, and does it get charged?",
+          "part": "battery",
+          "do": [
+            "Everything off for an hour. Measure across the two posts of the battery.",
+            "Start the engine, let it run a little faster than idle and switch the lights on. Measure again."
+          ],
+          "good": "12.4 volts or more at rest, and 13.5 to 14.5 volts with the engine running.",
+          "bad": "Below 12.4 at rest: charge the battery. Below 13 running: it isn't being charged. Above 15 running: it is charged too much, which burns out bulbs. Go to the problems about charging.",
+          "fix": "",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "clamps",
+          "name": "Are the battery clamps clean and tight?",
+          "part": "battery-clamps",
+          "do": [
+            "Lights on. Hold one tip of the multimeter on the lead post itself and the other on its clamp. Do both posts.",
+            "Wiggle the clamps and the red wires that are screwed to the positive clamp."
+          ],
+          "good": "Less than 0.1 volts at each, and nothing flickers.",
+          "bad": "More than 0.1 volts, or the lights flicker when you wiggle.",
+          "fix": "Take the negative clamp off first, then the positive one. Clean the posts, the clamps and every added ring until they shine. Put the positive one on first and the negative one last. Then close the red cover over the positive clamp: it stands open in the photos.",
+          "care": "Don't let a tool touch the positive clamp and the body at the same time. Take rings and watch off.",
+          "source": [
+            "general",
+            "photos"
+          ]
+        },
+        {
+          "id": "earth",
+          "name": "Are the earth cables good?",
+          "part": "body-earth",
+          "do": [
+            "Lights on. Measure between the battery's negative post and bare metal of the body.",
+            "Then measure between the negative post and the engine block."
+          ],
+          "good": "Less than 0.2 volts both times.",
+          "bad": "More. The cable to the body or the strap to the engine is loose or rotten.",
+          "fix": "Undo the bolt, scrape cable and body bright, and bolt them together again. In the photos the negative cables end in bare strands under the clamp: have proper lugs pressed on.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 196",
+            "catalogue 200"
+          ]
+        },
+        {
+          "id": "at-lamp",
+          "name": "How much arrives at the headlamps?",
+          "part": "headlamp-relay",
+          "do": [
+            "Engine running, low beam on.",
+            "Measure at the plug of a headlamp, and compare with the battery."
+          ],
+          "good": "At most half a volt less than at the battery.",
+          "bad": "A volt or more is missing. It is lost in the relay's contacts, its fuse clips or the plug.",
+          "fix": "Feel what gets warm: relay, clips or plug. Clean it or renew it.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "fuse-clips",
+          "name": "Are the fuse box clips clean?",
+          "part": "fuse-box",
+          "do": [
+            "Lights off. Take the clear lid off.",
+            "Look for green or brown clips. In the photos the lower ones are green.",
+            "Turn every fuse a few times in its clips."
+          ],
+          "good": "Bright metal, and the fuses sit tight.",
+          "bad": "Green, loose or hot clips.",
+          "fix": "Take the negative clamp off the battery. Clean the clips with fine paper, bend them together a little and grease them lightly.",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "lenses",
+          "name": "Are the headlamps blind?",
+          "part": "headlamps",
+          "do": [
+            "Look into both headlamps from the front.",
+            "Look for water, dust and dull or rusty mirrors."
+          ],
+          "good": "Clear glass and a shining mirror.",
+          "bad": "Milky glass or a dull mirror. No current can cure that.",
+          "fix": "Renew the headlamp.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indicators",
+      "area": "Lights and instruments",
+      "name": "The indicators don't flash, or flash too fast",
+      "es": "No andan los guiños o van muy rápido",
+      "also": [
+        "turn signal",
+        "luz de giro",
+        "guiño rápido",
+        "blinker",
+        "no titila",
+        "balizas"
+      ],
+      "stop": "",
+      "first": "Fast flashing or a steady green arrow on one side means a dead bulb or a circuit fault on that side. Otherwise switch the hazard lights on: they run over fuse 1, the indicators over fuse 7. If all four lamps flash as hazard lights but not as indicators, look at fuse 7 and at the stalk.",
+      "checks": [
+        {
+          "id": "hazard-test",
+          "name": "Do all four lamps flash as hazard lights?",
+          "part": "hazard-switch",
+          "do": [
+            "Press the hazard switch right of the instruments.",
+            "Walk round the car and look at all four lamps."
+          ],
+          "good": "All four flash. The bulbs are good, and most likely the flasher unit too.",
+          "bad": "One lamp stays dark: its bulb or its earth. None flashes: fuse 1 or the flasher unit.",
+          "fix": "Open a door. If the interior light is dead too, look at fuse 1, right next to the windscreen. If it lights, go on with the flasher unit.",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "fuse-7",
+          "name": "Is fuse 7 good?",
+          "part": "fuse-box",
+          "do": [
+            "Ignition on. Have someone press the brake pedal and look at the brake lights: they share fuse 7."
+          ],
+          "good": "The brake lights work. Fuse 7 is good.",
+          "bad": "The brake lights are dead too. Fuse 7 is blown or its clips are dirty.",
+          "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 7 is the one nearest the front of the car. It takes 16 amps at most.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "bulbs",
+          "name": "Is a bulb dead on that side?",
+          "part": "front-lamps",
+          "do": [
+            "Switch the indicator on for the side that flashes fast or stays lit.",
+            "Look at the front lamp and the rear lamp on that side.",
+            "Take the bulb of the dark one out."
+          ],
+          "good": "Both light up brightly.",
+          "bad": "One is dark. With one bulb missing the flasher unit runs fast or stays lit.",
+          "fix": "Fit the same type of bulb. LED bulbs draw too little current and make it flash fast too.",
+          "care": "",
+          "source": [
+            "owner's manual 34",
+            "general",
+            "catalogue 206"
+          ]
+        },
+        {
+          "id": "earth",
+          "name": "Does another lamp glow along?",
+          "part": "rear-lamps",
+          "do": [
+            "Position lights on, indicator on.",
+            "Look at both rear lamps from behind."
+          ],
+          "good": "Only the indicator flashes.",
+          "bad": "Another lamp pulses in time, or the indicator is dim. The lamp has a bad earth.",
+          "fix": "Clean the lamp's earth wire and its screw to bright metal.",
+          "care": "",
+          "source": [
+            "general",
+            "manual 268"
+          ]
+        },
+        {
+          "id": "flasher",
+          "name": "Does the flasher unit tick?",
+          "part": "flasher-unit",
+          "do": [
+            "Ignition on, indicator on. Listen behind the dashboard."
+          ],
+          "good": "It ticks. A plain flasher unit ticks only when current flows through the stalk and a bulb, so look at the bulb that stays dark.",
+          "bad": "Silence, although fuse 7 and all bulbs are good. The flasher unit or the stalk is broken.",
+          "fix": "Pull the flasher unit out and join its two wires for a moment, indicator on. The lamps light without flashing: renew the unit. They stay dark: go on with the stalk.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 196",
+            "catalogue 199"
+          ]
+        },
+        {
+          "id": "stalk",
+          "name": "Does the indicator stalk make contact?",
+          "part": "indicator-stalk",
+          "do": [
+            "Indicator on. Move the stalk a little up and down while it is on."
+          ],
+          "good": "Nothing changes.",
+          "bad": "The lamps come and go. The contacts in the switch are worn.",
+          "fix": "Take the plastic cover off the steering column and renew the switch.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 178"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brake-lights",
+      "area": "Lights and instruments",
+      "name": "The brake lights are dead or stay on",
+      "es": "No andan las luces de freno, o quedan prendidas",
+      "also": [
+        "brake lights",
+        "luz de stop",
+        "luz de freno",
+        "stop lamp"
+      ],
+      "stop": "Don't drive in traffic with dead brake lights. The driver behind can't see that you brake.",
+      "first": "Fuse 7 feeds the brake lights and the indicators. If the indicators work, the fuse is good and the switch at the pedal is the first suspect. If only one side is dead, it is the bulb.",
+      "checks": [
+        {
+          "id": "fuse-7",
+          "name": "Do the indicators work?",
+          "part": "fuse-box",
+          "do": [
+            "Ignition on. Switch an indicator on."
+          ],
+          "good": "It flashes. Fuse 7 is good.",
+          "bad": "It is dead too. Fuse 7 is blown or its clips are dirty.",
+          "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 7 is the one nearest the front of the car. It takes 16 amps at most.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "one-side",
+          "name": "Is only one side dead?",
+          "part": "rear-lamps",
+          "do": [
+            "Ignition on. Have someone press the brake pedal and look at both rear lamps."
+          ],
+          "good": "Both sides behave alike. Go on with the switch.",
+          "bad": "One side is dark. Its bulb or its earth is the fault.",
+          "fix": "The bulb has two wires, one for the position light and one for the brake light. It can still light with the position lights and yet be broken.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 206"
+          ]
+        },
+        {
+          "id": "switch",
+          "name": "Does the brake light switch work?",
+          "part": "brake-light-switch",
+          "do": [
+            "Ignition on. Lie down in the footwell and find the switch above the brake pedal.",
+            "Pull both wires off it and join them."
+          ],
+          "good": "The lamps stay dark with the wires joined. The switch isn't the cause: go on with the wire.",
+          "bad": "The lamps light with the wires joined. The switch is broken or sits too far away.",
+          "fix": "Push the switch further into its holder until the lamps go out with the pedal up and light as soon as the pedal moves. If that doesn't help, renew it.",
+          "care": "The switch must never push the pedal down. The brakes would drag and get hot.",
+          "source": [
+            "general",
+            "catalogue 143",
+            "manual 268"
+          ]
+        },
+        {
+          "id": "stay-on",
+          "name": "Do they stay on?",
+          "part": "brake-pedal",
+          "do": [
+            "Lift the brake pedal with your foot from below."
+          ],
+          "good": "The lamps go out as soon as the pedal is up, and stay out.",
+          "bad": "They go out only while you lift: the pedal doesn't come back fully, or the switch sits too far away. They stay on even then: pull one wire off the switch. If they go out now, the switch hangs. If not, the wire has a short circuit.",
+          "fix": "Look at the pedal's return spring first, then set or renew the switch. A pedal that stays down can also make the brakes drag.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 143"
+          ]
+        },
+        {
+          "id": "wire",
+          "name": "Does current reach the rear lamps?",
+          "part": "wiring",
+          "do": [
+            "Ignition on, brake pedal pressed.",
+            "Measure at the holder of a rear lamp, black tip on bare metal."
+          ],
+          "good": "About 12 volts. Clean the holder and the earth.",
+          "bad": "Nothing. The wire is broken between the pedal and the rear. It runs along the driver's sill.",
+          "fix": "Look first where the wire was cut into for the alarm or the radio.",
+          "care": "",
+          "source": [
+            "general",
+            "photos",
+            "manual 267",
+            "manual 268"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horn-dead",
+      "area": "Lights and instruments",
+      "name": "The horn is dead",
+      "es": "No anda la bocina",
+      "also": [
+        "horn",
+        "bocina muda",
+        "claxon"
+      ],
+      "stop": "",
+      "first": "Horn and heater fan share fuse 5. Switch the heater fan on: if it runs, the fuse is good. The horn button is the end of the indicator stalk.",
+      "checks": [
+        {
+          "id": "fuse-5",
+          "name": "Does the heater fan run?",
+          "part": "fuse-box",
+          "do": [
+            "Ignition on. Switch the heater fan on."
+          ],
+          "good": "It runs. Fuse 5 is good.",
+          "bad": "It is dead too. Fuse 5 is blown or its clips are dirty.",
+          "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 5 takes 16 amps at most.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "click",
+          "name": "Does the horn relay click?",
+          "part": "horn-relay",
+          "do": [
+            "Ignition on, engine off, bonnet open.",
+            "Have someone press the end of the indicator stalk.",
+            "Listen at the front of the driver's inner wing."
+          ],
+          "good": "It clicks. The button works: go on with the horns.",
+          "bad": "No click. The button, its wire or the relay is the fault.",
+          "fix": "",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 196"
+          ]
+        },
+        {
+          "id": "horns",
+          "name": "Do the horns sound with 12 volts?",
+          "part": "horns",
+          "do": [
+            "Pull the wire off a horn behind the grille.",
+            "Run a wire with a 16 amp fuse in it from the battery's positive post and touch the horn's contact for a second."
+          ],
+          "good": "It sounds. The horn is good, so the current doesn't reach it.",
+          "bad": "It is silent or only croaks. The horn is broken or has no earth.",
+          "fix": "Clean its bracket and bolt. If it stays silent, renew it.",
+          "care": "Use a wire with a fuse. A bare wire to the battery can start a fire.",
+          "source": [
+            "general",
+            "catalogue 196"
+          ]
+        },
+        {
+          "id": "button",
+          "name": "Does the horn button make contact?",
+          "part": "indicator-stalk",
+          "do": [
+            "Press the end of the stalk hard and at different angles."
+          ],
+          "good": "Always silent, or always the same.",
+          "bad": "It sounds now and then. The contact in the stalk is worn.",
+          "fix": "Renew the switch on the steering column.",
+          "care": "",
+          "source": [
+            "photos",
+            "catalogue 178"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gauges",
+      "area": "Lights and instruments",
+      "name": "Gauges read wrong or not at all",
+      "es": "Los instrumentos marcan mal o no marcan",
+      "also": [
+        "fuel gauge",
+        "aguja de nafta",
+        "no marca la nafta",
+        "speedometer",
+        "velocímetro",
+        "temperature gauge",
+        "aguja de temperatura"
+      ],
+      "stop": "",
+      "first": "If the fuel gauge and the temperature gauge are both wrong, look at what they share: the small voltage regulator and the plug behind the instruments. If only one is wrong, look at its sender. Without a temperature gauge, watch for steam and don't drive far.",
+      "checks": [
+        {
+          "id": "both",
+          "name": "Are fuel and temperature both wrong?",
+          "part": "instrument-regulator",
+          "do": [
+            "Ignition on. Watch both needles for a minute.",
+            "Tap lightly on the glass."
+          ],
+          "good": "Only one of them is wrong. Go on with its sender.",
+          "bad": "Both stay dead, both read too high or both read too low. The voltage regulator on the back of the instruments, its earth or the plug is the fault.",
+          "fix": "Take the negative clamp off the battery, pull the instruments forward and clean the plug and the regulator's contacts. Renew the regulator if that doesn't help.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 59",
+            "catalogue 61"
+          ]
+        },
+        {
+          "id": "fuel-sender",
+          "name": "Is the fuel gauge's sender alive?",
+          "part": "fuel-sender",
+          "do": [
+            "Ignition off. Pull the wires off the sender at the fuel tank.",
+            "Set the multimeter to 200 ohms and measure between the contact of the blue and black wire and that of the brown wire.",
+            "Compare with a full and with a nearly empty tank."
+          ],
+          "good": "Something between about 5 and 200 ohms, and clearly different when the tank is fuller.",
+          "bad": "No reading at all, or always the same. The sender is worn or its float has filled with fuel.",
+          "fix": "Renew the sender. The parts book gives 80BR-9275-A for this car, and the shop sells it as V-265.",
+          "care": "No flame, no cigarette, no lamp with a cable near the tank. Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
+          "source": [
+            "general",
+            "manual 269",
+            "catalogue 170"
+          ]
+        },
+        {
+          "id": "temperature",
+          "name": "Does the temperature gauge react?",
+          "part": "temperature-gauge",
+          "do": [
+            "Ignition on, engine off. Pull the wire off the temperature sender. It sits at the back of the engine on the driver's side, next to the big oil pressure sender.",
+            "Touch the wire to bare engine metal for two seconds and watch the needle."
+          ],
+          "good": "The needle climbs to hot while the wire touches. Gauge and wire are good, so renew the sender.",
+          "bad": "It doesn't move. The wire or the gauge is the fault.",
+          "fix": "Look for a break in the wire between the engine and the instruments.",
+          "care": "Two seconds are enough. Longer can burn the gauge out.",
+          "source": [
+            "general",
+            "manual 269"
+          ]
+        },
+        {
+          "id": "speedometer",
+          "name": "Is it the speedometer?",
+          "part": "speedometer-cable",
+          "do": [
+            "Reach behind the instruments and feel whether the cable is screwed or clipped on.",
+            "Drive slowly and watch the needle."
+          ],
+          "good": "It moves evenly from standstill.",
+          "bad": "It stays at zero: the cable is off or broken. It jumps or squeaks: the cable is dry.",
+          "fix": "Renew the cable or pull its core out and grease it. Look at the small gear at the gearbox too. The five-speed car has a cable of its own, 83BR-17260-A.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 61"
+          ]
+        },
+        {
+          "id": "console",
+          "name": "Are the two gauges in the console right?",
+          "part": "oil-pressure-gauge",
+          "do": [
+            "Engine running. Measure at the battery and compare with the voltmeter.",
+            "Look at the oil pressure gauge with the engine cold and running."
+          ],
+          "good": "The voltmeter agrees within half a volt, and the oil gauge rises with the engine.",
+          "bad": "The voltmeter is wrong or dead: its plug under the console is loose. The oil gauge is at zero while the engine runs.",
+          "fix": "Treat a zero on the oil gauge as real until you know better: stop the engine and check the oil. In the photos no wire goes to its sender, the large can at the back of the engine. Look there first.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 59"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuse-blows",
+      "area": "Lights and instruments",
+      "name": "A fuse keeps blowing",
+      "es": "Se quema siempre el mismo fusible",
+      "also": [
+        "fuse blows",
+        "salta el fusible",
+        "corto",
+        "short circuit",
+        "cortocircuito"
+      ],
+      "stop": "Never fit a bigger fuse, foil or a piece of wire. The cable then burns instead of the fuse, and the car can catch fire.",
+      "first": "Four of the seven fuses in the photos are blue, which usually means 25 amps, but Ford lists only 16, 8 and 3 amps. Put that right first. Then find out which of the things on that fuse blows it.",
+      "checks": [
+        {
+          "id": "right-size",
+          "name": "Is the right fuse in each place?",
+          "part": "fuse-box",
+          "do": [
+            "Take the negative clamp off the battery.",
+            "Take the fuses out one by one and read the number on the metal strip."
+          ],
+          "good": "16 amps in places 1, 5, 6 and 7, 8 amps in 3 and 4, 3 amps in 2.",
+          "bad": "Any of them is bigger. It lets a short heat the wires behind the dashboard before it blows. Four are blue in the photos, which usually means 25 amps.",
+          "fix": "Fit Ford's sizes. Place 2, the second from the windscreen, matters most: it feeds the thin wires of the instrument lights.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "which-thing",
+          "name": "Which thing blows it?",
+          "part": "fuse-box",
+          "do": [
+            "Switch off everything on that fuse. The list is in the lid.",
+            "Fit a good fuse.",
+            "Switch the things on one after the other, a minute each."
+          ],
+          "good": "The fuse holds with everything on. Then it blows only while driving: a wire rubs somewhere.",
+          "bad": "It blows when you switch on one certain thing. The short is in that thing or in its wire.",
+          "fix": "Unplug that thing and try again. If the fuse holds now, the thing itself is broken. If it still blows, it is the wire.",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "test-lamp",
+          "name": "Where does the wire touch the body?",
+          "part": "wiring",
+          "do": [
+            "Take the blown fuse out and connect a 21 watt bulb in its place, with two wires and clips.",
+            "Switch the thing on. The bulb shines brightly as long as the short is there.",
+            "Wiggle the loom bit by bit and watch the bulb. Start at the hole below the ignition coil: two bundles lie on its bare metal edge."
+          ],
+          "good": "The bulb stays dark or glows only faintly. There is no short at this moment.",
+          "bad": "The bulb shines, and flickers when you move one part of the loom. The short is there.",
+          "fix": "Mend the wire with a soldered joint and shrink sleeve. Put a rubber grommet or a piece of slit hose over the edge that cut it.",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "added-wires",
+          "name": "Is an added wire to blame?",
+          "part": "wiring",
+          "do": [
+            "Look for wires with other colours, twisted joints and tape: at the alarm, behind the radio, in the console and at the positive clamp.",
+            "Unplug them one by one and try again."
+          ],
+          "good": "The fuse blows with all of them unplugged.",
+          "bad": "It holds once a certain one is off.",
+          "fix": "Give each added thing its own fuse close to the battery. In the photos a cut cable with bare ends and a brown wire with a bare plug lie near the wiper motor, and a cable hangs under the steering column. Find out what they belong to and insulate every end.",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "motors",
+          "name": "Is a motor stiff?",
+          "part": "wiper-motor",
+          "do": [
+            "Fuse 5: switch the heater fan on and listen whether it runs up freely or only hums.",
+            "Fuse 6: lift the wipers off the glass, switch them on and see whether they swing freely."
+          ],
+          "good": "The motors run easily, and the fuse holds.",
+          "bad": "The fuse blows after some seconds, or the motor hums and gets hot. A stiff motor draws too much current.",
+          "fix": "Free or renew it. Look at the problems about the wipers and the heater fan.",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dash-lights",
+      "area": "Lights and instruments",
+      "name": "The dashboard lights are out",
+      "es": "No iluminan los instrumentos",
+      "also": [
+        "instrument lights",
+        "luz de tablero",
+        "tablero apagado",
+        "no se ve el velocímetro"
+      ],
+      "stop": "",
+      "first": "The instrument lights have fuse 2 for themselves, and a dimmer. Turn the dimmer first: it may only be turned down. If the rear position lights are dead too, look at fuse 3 and the light switch.",
+      "checks": [
+        {
+          "id": "dimmer",
+          "name": "Is the dimmer turned up?",
+          "part": "dash-dimmer",
+          "do": [
+            "Position lights on.",
+            "Turn the small knob below the round vent at the left end of the dashboard to and fro several times."
+          ],
+          "good": "The lights come on and get brighter and darker smoothly.",
+          "bad": "They flicker or come on only in one place. The dimmer's track is worn.",
+          "fix": "Turn it to and fro twenty times to clean it. If that doesn't last, renew it. The shop sells one for the Taunus, DZE5617. Compare it with yours first.",
+          "care": "",
+          "source": [
+            "catalogue 59",
+            "general"
+          ]
+        },
+        {
+          "id": "fuse-2",
+          "name": "Is fuse 2 good?",
+          "part": "fuse-box",
+          "do": [
+            "Position lights on.",
+            "Take fuse 2 out, the second from the windscreen, and look at its strip.",
+            "Measure 12 volts at its clip."
+          ],
+          "good": "The strip is whole and the clip has 12 volts.",
+          "bad": "The strip is burnt or the clip is dirty.",
+          "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 2 takes only 3 amps, because it feeds small lamps through thin wires.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "bulbs",
+          "name": "Are the small bulbs burnt out?",
+          "part": "instrument-bulbs",
+          "do": [
+            "Take the negative clamp off the battery.",
+            "Reach behind the instruments and turn one bulb holder out.",
+            "Look at the bulb. Do the others too."
+          ],
+          "good": "The bulbs are whole.",
+          "bad": "Some are black. If only a part of the dashboard is dark, this is it.",
+          "fix": "Renew all of them while you are there.",
+          "care": "",
+          "source": [
+            "catalogue 59",
+            "catalogue 61"
+          ]
+        },
+        {
+          "id": "plug",
+          "name": "Is the plug behind the instruments tight?",
+          "part": "instruments",
+          "do": [
+            "Battery off. Pull the instruments forward.",
+            "Look at the big plug and at the copper tracks on the back."
+          ],
+          "good": "Clean contacts and whole tracks.",
+          "bad": "Green contacts, or a track that is burnt or lifted.",
+          "fix": "Clean the contacts. A broken track can be bridged with a thin soldered wire.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 59"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wipers",
+      "area": "Wipers and glass",
+      "name": "Wipers dead, slow or stopping in the wrong place",
+      "es": "Limpiaparabrisas muertos, lentos o que no vuelven",
+      "also": [
+        "wipers",
+        "limpiaparabrisas",
+        "escobillas",
+        "no vuelven los limpiaparabrisas"
+      ],
+      "stop": "Don't drive in rain without wipers.",
+      "first": "Wiper motor and reversing light share fuse 6. Ignition on, reverse in: if the reversing light shines, the fuse is good. Slow wipers are mostly stiff pivots, not a weak motor.",
+      "checks": [
+        {
+          "id": "fuse-6",
+          "name": "Does the reversing light work?",
+          "part": "fuse-box",
+          "do": [
+            "Ignition on, engine off, handbrake on. Put reverse in and look at the rear lamps."
+          ],
+          "good": "It shines. Fuse 6 is good.",
+          "bad": "It is dark too. Fuse 6 is blown or its clips are dirty.",
+          "fix": "Turn the fuse in its clips and scrape them clean. Fuse 6 takes 16 amps. If it blows again, the linkage or the motor is stiff.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "arms",
+          "name": "Do the arms sit tight on their pivots?",
+          "part": "wiper-arms",
+          "do": [
+            "Lift the cap at the foot of each arm and try the nut.",
+            "Switch the wipers on and watch the pivots, not the arms."
+          ],
+          "good": "Arms and pivots turn together.",
+          "bad": "A pivot turns and its arm stays. The nut is loose or the teeth are worn.",
+          "fix": "Set the arm in its rest position and tighten the nut. Renew an arm with worn teeth.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 50"
+          ]
+        },
+        {
+          "id": "linkage",
+          "name": "Is the linkage stiff?",
+          "part": "wiper-linkage",
+          "do": [
+            "Ignition off. Take fuse 6 out and take the black cover off the motor.",
+            "Undo the plate that holds the motor. The crank sits behind it.",
+            "Mark how the crank sits on the motor's shaft, undo its nut and lift it off.",
+            "Swing the wiper arms by hand."
+          ],
+          "good": "Both swing easily to and fro.",
+          "bad": "They are stiff or squeak. Slow wipers come from this.",
+          "fix": "Work thin oil into the pivot from above and turn it until it is free, then grease it. If it stays stiff, renew the linkage.",
+          "care": "Leave fuse 6 out while your hands are in the linkage. It can crush fingers.",
+          "source": [
+            "general",
+            "catalogue 50"
+          ]
+        },
+        {
+          "id": "motor-current",
+          "name": "Does current reach the motor?",
+          "part": "wiper-motor",
+          "do": [
+            "Take the black cover off the motor at the bulkhead. Put fuse 6 back.",
+            "Ignition on, wipers on. Measure at each contact of the motor's plug, black tip on bare metal."
+          ],
+          "good": "One contact has about 12 volts, but the motor stands still. The motor is worn or has no earth.",
+          "bad": "No contact has 12 volts. The stalk, the intermittent relay or a wire is the fault.",
+          "fix": "Good current and a silent motor: clean its earth and tap it lightly. If it then runs, its brushes are worn out.",
+          "care": "",
+          "source": [
+            "general",
+            "manual 269",
+            "catalogue 50"
+          ]
+        },
+        {
+          "id": "stalk",
+          "name": "Does the stalk make contact?",
+          "part": "light-wiper-stalks",
+          "do": [
+            "Try slow and fast one after the other. Wiggle the stalk in each."
+          ],
+          "good": "Both speeds run steadily.",
+          "bad": "A speed is missing, or it comes and goes while you wiggle. The contacts in the stalk are worn.",
+          "fix": "Renew the switch on the steering column.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 178"
+          ]
+        },
+        {
+          "id": "intermittent",
+          "name": "Are only the pauses missing?",
+          "part": "wiper-relay",
+          "do": [
+            "Set the wipers to intermittent and wait a minute."
+          ],
+          "good": "They wipe, rest and wipe again.",
+          "bad": "They stand still or run without a pause, though slow and fast are fine. The intermittent relay is broken.",
+          "fix": "Renew the relay behind the dashboard.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 51"
+          ]
+        },
+        {
+          "id": "park",
+          "name": "Do they stop anywhere?",
+          "part": "wiper-motor",
+          "do": [
+            "Switch the wipers off in the middle of a sweep, ignition on."
+          ],
+          "good": "They run on to their rest and stop there.",
+          "bad": "They stop at once wherever they are, or never stop. The contact disc inside the motor's gearbox is dirty or worn.",
+          "fix": "Open the small cover on the motor's gearbox and clean disc and contacts. Otherwise renew the motor.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "washer",
+      "area": "Wipers and glass",
+      "name": "The washer doesn't spray",
+      "es": "No tira agua el lavaparabrisas",
+      "also": [
+        "washer",
+        "sapito",
+        "lavaparabrisas",
+        "no sale agua"
+      ],
+      "stop": "",
+      "first": "Switch the washer on with the engine off and listen. If the pump hums, look for a blocked jet or a loose hose. If it is silent, look for the current.",
+      "checks": [
+        {
+          "id": "water",
+          "name": "Is there water in the washer tank?",
+          "part": "washer-tank",
+          "do": [
+            "Open the cap of the big yellowish tank behind the battery on the passenger's side.",
+            "Look at the bottom for slime."
+          ],
+          "good": "Water stands above the pump and is clean.",
+          "bad": "Empty or slimy.",
+          "fix": "Rinse it and fill it with water and a little cleaner. Don't mix it up with the coolant overflow tank on the driver's side.",
+          "care": "",
+          "source": [
+            "photos",
+            "catalogue 53"
+          ]
+        },
+        {
+          "id": "pump-hum",
+          "name": "Does the pump hum?",
+          "part": "washer-pump",
+          "do": [
+            "Ignition on, engine off. Have someone work the washer.",
+            "Hold your hand low on the washer tank."
+          ],
+          "good": "You feel it hum. Go on with the hose.",
+          "bad": "Silent. Go on with the current.",
+          "fix": "",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "hose",
+          "name": "Does the water get out of the pump?",
+          "part": "washer-hose",
+          "do": [
+            "Pull the hose off the pump and work the washer.",
+            "Push it back on and follow it to the jets. In the photo a loop of it lies on the metal box beside the washer tank: look there for a kink.",
+            "Pull the hose off at the jets and try again."
+          ],
+          "good": "Water comes out strongly at the jets' end of the hose. The jets are blocked.",
+          "bad": "Nothing or a trickle comes. A hose is off, split or kinked, or the pump turns without pumping.",
+          "fix": "Join or renew the hose. Clean the sieve and the rubber ring at the pump.",
+          "care": "",
+          "source": [
+            "photos",
+            "catalogue 53"
+          ]
+        },
+        {
+          "id": "jets",
+          "name": "Are the jets free?",
+          "part": "washer-hose",
+          "do": [
+            "Push a thin needle into each jet.",
+            "Blow through the hose from the jet's side."
+          ],
+          "good": "Water sprays in two clean jets onto the glass.",
+          "bad": "Chalk or dirt blocks them.",
+          "fix": "Leave them in vinegar for an hour. Turn them with the needle so that they hit the upper half of the glass.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 53"
+          ]
+        },
+        {
+          "id": "current",
+          "name": "Does current reach the pump?",
+          "part": "washer-pump",
+          "do": [
+            "Pull the two-pin plug off the pump.",
+            "Measure across the two contacts while someone works the washer."
+          ],
+          "good": "About 12 volts. The pump is broken.",
+          "bad": "Nothing. Try the wipers: if they are dead too, look at fuse 6. Otherwise the stalk is the fault.",
+          "fix": "The pump pulls out of its rubber ring. Renew the ring with it.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 53"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-stiff",
+      "area": "Wipers and glass",
+      "name": "A window is hard to move or drops down",
+      "es": "Levantavidrios duro o vidrio que se cae",
+      "also": [
+        "window stuck",
+        "vidrio duro",
+        "se cae el vidrio",
+        "manija de vidrio",
+        "window crank"
+      ],
+      "stop": "",
+      "first": "Hard all the way: the channels are dry. Hard in one place or askew: a channel is torn or the winder is bent. If the crank turns and nothing moves, the crank or the winder is worn.",
+      "checks": [
+        {
+          "id": "channels",
+          "name": "Are the window channels dry or dirty?",
+          "part": "window-channels",
+          "do": [
+            "Wind the window down.",
+            "Feel along the channel at the front and rear edge of the frame."
+          ],
+          "good": "Smooth, whole and in place.",
+          "bad": "Hard, gritty, torn or pulled out.",
+          "fix": "Clean them and spray them with silicone, never with oil. Renew torn ones.",
+          "care": "",
+          "source": [
+            "owner's manual 98",
+            "general",
+            "catalogue 63"
+          ]
+        },
+        {
+          "id": "crank",
+          "name": "Does the crank grip its shaft?",
+          "part": "window-winder",
+          "do": [
+            "Hold the glass with one hand and turn the crank."
+          ],
+          "good": "The glass moves with the crank at once.",
+          "bad": "The crank slips or has much play. Its teeth are worn.",
+          "fix": "Take out the screw under the cover strip of the crank and look at the teeth. Renew the crank or the shaft's part of the winder.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 71"
+          ]
+        },
+        {
+          "id": "glass-square",
+          "name": "Does the glass sit straight?",
+          "part": "window-winder",
+          "do": [
+            "Wind it up slowly and look at its upper edge against the frame."
+          ],
+          "good": "It runs parallel to the frame.",
+          "bad": "It tilts and jams. The glass has come out of its lower rail, or a roller is gone.",
+          "fix": "Take the crank, the armrest and the door trim off. Put the glass back into its rail and grease the rollers.",
+          "care": "Hold or wedge the glass before you undo the winder. It can fall and break in your hand.",
+          "source": [
+            "general",
+            "catalogue 71"
+          ]
+        },
+        {
+          "id": "winder",
+          "name": "Is the winder itself worn?",
+          "part": "window-winder",
+          "do": [
+            "With the trim off, turn the crank and watch the toothed arm and the spring."
+          ],
+          "good": "Teeth and spring work smoothly.",
+          "bad": "Teeth are missing or the spring is broken. The window drops by itself.",
+          "fix": "Renew the winder. The coupé has its own, different left and right.",
+          "care": "The spring of the winder is under tension. Keep your fingers away from its teeth.",
+          "source": [
+            "general",
+            "catalogue 72"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heated-window",
+      "area": "Wipers and glass",
+      "name": "The heated rear window stays cold",
+      "es": "No anda la luneta térmica",
+      "also": [
+        "rear defroster",
+        "desempañador trasero",
+        "luneta térmica",
+        "heated rear window"
+      ],
+      "stop": "",
+      "first": "Switch it on with the engine running and watch the voltmeter or the interior light. If they dip, current flows, and only some lines are broken. If nothing dips, look at fuse, relay and wires.",
+      "checks": [
+        {
+          "id": "relay",
+          "name": "Does the relay click?",
+          "part": "heated-window-relay",
+          "do": [
+            "Engine running. Press the right rocker switch beside the instruments. Its amber lamp should light.",
+            "Listen at the driver's end of the dashboard, by the door."
+          ],
+          "good": "It clicks. Go on with the current at the glass.",
+          "bad": "No click. The switch, the relay or its fuse is the fault.",
+          "fix": "Its 25 amp fuse sits on the relay itself, at the bonnet release under the dashboard. Then renew the relay. The shop sells one for the Taunus as DZE910: compare its pins with the old one.",
+          "care": "",
+          "source": [
+            "owner's manual 38",
+            "photos",
+            "owner's manual 89",
+            "catalogue 197",
+            "catalogue 200"
+          ]
+        },
+        {
+          "id": "at-glass",
+          "name": "Does current reach the glass?",
+          "part": "heated-rear-window",
+          "do": [
+            "Switched on. Measure across the two contacts at the left and right edge of the rear window."
+          ],
+          "good": "About 12 volts. Go on with the lines.",
+          "bad": "Much less or nothing. A plug at the glass is off, or the earth wire in the boot is bad.",
+          "fix": "Push the plugs on. Clean the earth screw in the boot.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 197"
+          ]
+        },
+        {
+          "id": "lines",
+          "name": "Which lines are broken?",
+          "part": "heated-rear-window",
+          "do": [
+            "Switched on, breathe on the glass and watch which lines clear.",
+            "On a cold line hold the black tip at one edge and move the red tip slowly along the line."
+          ],
+          "good": "All lines clear.",
+          "bad": "The voltage jumps at one spot. The line is broken there.",
+          "fix": "Clean the spot and bridge it with silver paint for heated windows. Never scrape the inside glass or use solvents on it.",
+          "care": "",
+          "source": [
+            "owner's manual 38",
+            "general"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-heat",
+      "area": "Heating and air conditioning",
+      "name": "The heater blows only cold air",
+      "es": "La calefacción no calienta",
+      "also": [
+        "no heat",
+        "calefacción fría",
+        "no calienta",
+        "heater cold"
+      ],
+      "stop": "",
+      "first": "Warm the engine up, set the heat slider to hot and feel both heater hoses. If both are hot, the air doesn't pass the heater core, and if only one is hot, no coolant flows. If both are cool, there is too little coolant or the engine stays cold.",
+      "checks": [
+        {
+          "id": "coolant",
+          "name": "Is there enough coolant?",
+          "part": "heater-hoses",
+          "do": [
+            "Let the engine cool down fully.",
+            "Open the radiator cap and look inside."
+          ],
+          "good": "The coolant stands up to the neck of the radiator.",
+          "bad": "It is low. Air then sits in the heater core.",
+          "fix": "Fill it up, let the engine run warm with the heater on hot and fill again. Then find out where it went: go to the problem about losing coolant.",
+          "care": "Never open the radiator cap on a hot engine. Boiling coolant shoots out.",
+          "source": [
+            "general",
+            "photos"
+          ]
+        },
+        {
+          "id": "hoses",
+          "name": "Do both heater hoses get hot?",
+          "part": "heater-hoses",
+          "do": [
+            "Run the engine until it is at working temperature, heat slider on hot. Switch it off.",
+            "Touch both hoses at the heater box briefly with the back of a finger."
+          ],
+          "good": "Both are too hot to hold. The heat arrives: go on with the air.",
+          "bad": "One is hot and one is cool: go on with the valve. Both are only warm: the engine doesn't get hot enough, which is mostly the thermostat.",
+          "fix": "",
+          "care": "The exhaust headers right beside these hoses are much hotter. Don't touch them.",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 47"
+          ]
+        },
+        {
+          "id": "valve",
+          "name": "Does anything block the heater's coolant?",
+          "part": "heater-valve",
+          "do": [
+            "Engine warm. Feel both heater hoses close to the heater box, then further forward.",
+            "Look at the two T-pieces and the small hose between them, behind the engine."
+          ],
+          "good": "Both hoses are hot up to the heater box. The coolant flows: go on with the flaps.",
+          "bad": "One stays cool from a certain point on. It's blocked there, or most of the coolant takes the short way through the small hose.",
+          "fix": "Rinse the heater core and the hoses with a garden hose, the other way round. This car has no heater valve, so the slider moves only the air flap.",
+          "care": "The hoses are burning hot. Undo them only when the engine is cold.",
+          "source": [
+            "photos",
+            "catalogue 47",
+            "general"
+          ]
+        },
+        {
+          "id": "controls",
+          "name": "Do the flaps move?",
+          "part": "heater-controls",
+          "do": [
+            "Fan on. Move each slider slowly from end to end.",
+            "Feel where the air comes out: windscreen, feet, or nowhere."
+          ],
+          "good": "The air moves from one outlet to the other and gets stronger and weaker.",
+          "bad": "Nothing changes when you move a slider. Its cable has come off or is broken.",
+          "fix": "Reach behind the panel, find the loose cable and clip it back on.",
+          "care": "",
+          "source": [
+            "photos",
+            "catalogue 45",
+            "catalogue 46"
+          ]
+        },
+        {
+          "id": "core",
+          "name": "Is the heater core blocked?",
+          "part": "heater-core",
+          "do": [
+            "Engine cold. Take both hoses off the heater box and put a bucket under them.",
+            "Hold a garden hose to one pipe with little pressure."
+          ],
+          "good": "Clear water runs out of the other pipe freely.",
+          "bad": "It trickles, or rust and mud come out.",
+          "fix": "Flush it from both sides until it runs clear. If it stays blocked, renew the core. Fill up with coolant, not with plain water.",
+          "care": "Never open the radiator cap on a hot engine. Boiling coolant shoots out.",
+          "source": [
+            "general",
+            "catalogue 48"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-fan",
+      "area": "Heating and air conditioning",
+      "name": "No air comes from the heater fan",
+      "es": "No anda el ventilador de la calefacción",
+      "also": [
+        "blower dead",
+        "forzador",
+        "turbina",
+        "no sopla",
+        "heater fan"
+      ],
+      "stop": "",
+      "first": "Heater fan and horn share fuse 5. Press the horn: if it sounds, the fuse is good. The air conditioning has a fan of its own and doesn't count here.",
+      "checks": [
+        {
+          "id": "fuse-5",
+          "name": "Does the horn sound?",
+          "part": "fuse-box",
+          "do": [
+            "Ignition on. Press the end of the indicator stalk."
+          ],
+          "good": "It sounds. Fuse 5 is good.",
+          "bad": "It is dead too. Fuse 5 is blown or its clips are dirty.",
+          "fix": "Turn the fuse in its clips and scrape them clean. Fuse 5 takes 16 amps. If it blows again, the fan is stiff.",
+          "care": "",
+          "source": [
+            "photos",
+            "owner's manual 104"
+          ]
+        },
+        {
+          "id": "one-speed",
+          "name": "Does it run at one speed only?",
+          "part": "heater-resistor",
+          "do": [
+            "Ignition on. Try every position of the fan switch."
+          ],
+          "good": "All dead. Go on with the plug.",
+          "bad": "It runs only at the fastest speed. The resistor on the back of the heater controls is burnt out.",
+          "fix": "Pull the panel forward and renew the resistor.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 45",
+            "catalogue 46"
+          ]
+        },
+        {
+          "id": "plug",
+          "name": "Does current reach the fan?",
+          "part": "heater-fan",
+          "do": [
+            "Open the bonnet. Pull the plug off at the big round cover, passenger's side of the bulkhead.",
+            "Ignition on, fan on fast. Measure across the two contacts of the plug."
+          ],
+          "good": "About 12 volts. The fan itself is the fault: go on.",
+          "bad": "Nothing. The switch, the resistor or a wire is the fault.",
+          "fix": "Measure against bare metal too. If you find 12 volts there, only the earth wire is bad.",
+          "care": "",
+          "source": [
+            "photos",
+            "manual 269",
+            "catalogue 47"
+          ]
+        },
+        {
+          "id": "motor",
+          "name": "Does the fan turn freely?",
+          "part": "heater-fan",
+          "do": [
+            "Pull the plug off.",
+            "Take off the round cover and turn the fan by hand."
+          ],
+          "good": "It turns easily and doesn't scrape.",
+          "bad": "It is stiff, or leaves are stuck in it.",
+          "fix": "Clean it. A drop of thin oil on the bearing helps for a while. If the fan stays silent with 12 volts, renew it.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 48"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-fog",
+      "area": "Heating and air conditioning",
+      "name": "The windows fog up, or it smells sweet in the cabin",
+      "es": "Se empañan los vidrios u olor dulce adentro",
+      "also": [
+        "foggy windows",
+        "vidrios empañados",
+        "olor a refrigerante",
+        "coolant smell",
+        "sweet smell"
+      ],
+      "stop": "If the windscreen gets a greasy film and the coolant drops, don't drive far. The heater core leaks, and the engine can overheat.",
+      "first": "Wipe the inside of the windscreen with a clean paper. If it is only wet, the air in the car is damp. If it is greasy and smells sweet, coolant is leaking from the heater core.",
+      "checks": [
+        {
+          "id": "film",
+          "name": "Is it water or coolant?",
+          "part": "heater-core",
+          "do": [
+            "Wipe the fogged windscreen with white paper and rub it between two fingers.",
+            "Feel the carpet in the middle, under the dashboard."
+          ],
+          "good": "Clean water, and the carpet there is dry. The air is only damp.",
+          "bad": "A greasy, sweet film, or a sticky wet carpet. The heater core leaks.",
+          "fix": "Until you can renew the core, join the two heater hoses in the engine bay with a piece of pipe and two clamps. You have no heating then, but the engine keeps its coolant. Let the engine cool first.",
+          "care": "Coolant is poisonous and tastes sweet. Keep children and animals away from it.",
+          "source": [
+            "general",
+            "catalogue 47"
+          ]
+        },
+        {
+          "id": "level",
+          "name": "Does the coolant drop?",
+          "part": "heater-hoses",
+          "do": [
+            "Engine cold. Open the radiator cap and note how far the coolant stands below the neck.",
+            "Look at the heater hoses too. In the photos the end of one is frayed at a T-piece near the bulkhead.",
+            "Look again after a few days."
+          ],
+          "good": "It stands as high as before, and the hoses are dry.",
+          "bad": "It drops. No puddle under the car means that it goes into the cabin or into the engine.",
+          "fix": "Cut the frayed end off or renew the hose. For the rest go to the problem about losing coolant.",
+          "care": "Never open the radiator cap on a hot engine. Boiling coolant shoots out.",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "wet-carpet",
+          "name": "Is the carpet wet?",
+          "part": "floor",
+          "do": [
+            "Lift the mats and press paper onto the carpet on all four places."
+          ],
+          "good": "Dry everywhere.",
+          "bad": "Wet. That water rises into the air and settles on the glass.",
+          "fix": "Go to the problem about water in the footwell and dry the carpet outside the car.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "demister",
+          "name": "Does air reach the windscreen?",
+          "part": "demister-ducts",
+          "do": [
+            "Fan on fast, sliders to windscreen and hot.",
+            "Hold your hand along the lower edge of the windscreen on both sides."
+          ],
+          "good": "Strong warm air on both sides.",
+          "bad": "Weak or on one side only. A duct behind the dashboard has slipped off.",
+          "fix": "Push the duct back onto its nozzle.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 47",
+            "catalogue 49"
+          ]
+        },
+        {
+          "id": "fresh-air",
+          "name": "Does fresh air get in?",
+          "part": "cowl",
+          "do": [
+            "Look at the grille below the windscreen for leaves.",
+            "Drive with the fresh air open and a window ajar."
+          ],
+          "good": "The grille is clear, and the glass clears within minutes.",
+          "bad": "Leaves block it, or the glass stays foggy.",
+          "fix": "Clear the leaves out. The air conditioning also dries the air: run it together with the heater.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ac-not-cold",
+      "area": "Heating and air conditioning",
+      "name": "The air conditioning doesn't cool",
+      "es": "El aire acondicionado no enfría",
+      "also": [
+        "AC not cold",
+        "aire acondicionado",
+        "falta gas",
+        "no enfría el aire"
+      ],
+      "stop": "",
+      "first": "Look at the compressor's belt before you start the engine: it is cracked in your photos. Then see whether the A/C compressor turns at all. If it does and the air stays warm, most often refrigerant is missing.",
+      "checks": [
+        {
+          "id": "belt",
+          "name": "Is the belt sound and tight?",
+          "part": "compressor-belt",
+          "do": [
+            "Engine off, key out. Bend the belt backwards at several places and look for cracks.",
+            "Press it in the middle of its longest free run."
+          ],
+          "good": "No cracks, and it gives about 10 to 15 mm.",
+          "bad": "It is cracked, slack or glassy. In the photos it has at least six cracks right across its back.",
+          "fix": "Renew it before you run the cooling again. A belt that breaks at speed hits the fan and the hoses, and anybody who leans over the engine. The one fitted is marked A52, and Ford's number for a car with power steering is R-JC-555-L. Tighten it with the idler pulley.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 230"
+          ]
+        },
+        {
+          "id": "clutch-turns",
+          "name": "Does the A/C compressor turn?",
+          "part": "ac-clutch",
+          "do": [
+            "Engine at a fast idle, fan of the air conditioning on fast, set to the coldest.",
+            "Watch the front plate in the pulley of the A/C compressor from the side.",
+            "Have someone switch the cooling on and off."
+          ],
+          "good": "The plate clicks in and turns with the pulley.",
+          "bad": "The pulley turns and the plate stands still. Go to the problem about the clutch.",
+          "fix": "",
+          "care": "Keep hands, hair and sleeves away from the belts and the fan.",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "airflow",
+          "name": "Does enough air come out?",
+          "part": "ac-evaporator",
+          "do": [
+            "Fan on fast. Hold your hand at both outlets of the unit under the dashboard."
+          ],
+          "good": "Strong air on both sides.",
+          "bad": "Weak air. The fan is slow, or the unit is blocked with dust or ice.",
+          "fix": "Switch the cold off and let the fan run for ten minutes. If the air gets stronger, it was ice: set it a little warmer and have the cold switch checked. If not, the unit must be cleaned.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 226"
+          ]
+        },
+        {
+          "id": "condenser",
+          "name": "Does the condenser get air?",
+          "part": "ac-condenser",
+          "do": [
+            "Look through the grille. The condenser stands in front of the radiator.",
+            "Drive a while at a steady speed and see whether it cools better than in slow traffic."
+          ],
+          "good": "Clean fins, and it cools the same in traffic.",
+          "bad": "Leaves and dirt in the fins, or the cold fades in slow traffic. Ford's electric fan in front of the condenser is missing on this car.",
+          "fix": "Rinse the fins with a soft garden hose, engine off and cold. Even with a fan, Ford warns against running the A/C at idle for more than 20 to 30 minutes; without a fan, watch the temperature gauge closely in traffic or have a flat 12 V fan fitted in front of the condenser, with its own relay and fuse.",
+          "care": "",
+          "source": [
+            "owner's manual 86",
+            "owner's manual 69",
+            "photos",
+            "catalogue 229",
+            "general"
+          ]
+        },
+        {
+          "id": "pipes",
+          "name": "Is one pipe hot and one cold?",
+          "part": "ac-hoses",
+          "do": [
+            "Let the cooling run for five minutes, then switch the engine off.",
+            "Touch the two hoses at the A/C compressor with the back of a finger."
+          ],
+          "good": "One is hot, the other cold and wet. The system works, so look for hot air: go on with the heater.",
+          "bad": "Both are about the same. The refrigerant has escaped, or the A/C compressor doesn't pump.",
+          "fix": "Look for oily dirt at the unions and where a hose passes close to the exhaust header: that is where it leaks. The workshop has to find the leak, empty the system and fill it. Show them the hose that is printed R-134a, because the original filling was R-12.",
+          "care": "Never undo a pipe or hose of the air conditioning yourself. The refrigerant freezes skin and eyes. Only a workshop with the right pump may open it. The hot one can burn you.",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "drier",
+          "name": "Is the receiver-drier blocked?",
+          "part": "ac-receiver-drier",
+          "do": [
+            "Let the cooling run for five minutes, then switch the engine off.",
+            "Feel both pipes at the silver can on the driver's side."
+          ],
+          "good": "Both are equally warm.",
+          "bad": "One is clearly colder than the other, or even wet. The can is blocked.",
+          "fix": "The workshop renews it whenever the system is opened. It costs little.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 230"
+          ]
+        },
+        {
+          "id": "heater-mixes",
+          "name": "Does the heater warm the air up again?",
+          "part": "heater-controls",
+          "do": [
+            "Set the heat slider to cold.",
+            "Switch only the heater fan on and feel the air."
+          ],
+          "good": "The air is as cool as the air outside.",
+          "bad": "It is warm. The air flap doesn't shut, and hot coolant always runs through the heater, because this car has no heater valve.",
+          "fix": "Set the cable of the heat slider, so that the flap shuts fully. A valve in the heater hose for the summer helps too.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 47"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ac-clutch-dead",
+      "area": "Heating and air conditioning",
+      "name": "The air conditioning compressor doesn't switch on",
+      "es": "No engancha el compresor del aire",
+      "also": [
+        "AC clutch",
+        "no engancha el embrague del aire",
+        "compressor clutch",
+        "electroimán"
+      ],
+      "stop": "",
+      "first": "The clutch is only a magnet on 12 volts. Fuse, relays, the cold switch and the pressure switches all sit in its wire, and each of them can stop it. The most common reason is missing refrigerant, because then a pressure switch cuts it off on purpose.",
+      "checks": [
+        {
+          "id": "settings",
+          "name": "Is it switched on fully?",
+          "part": "ac-controls",
+          "do": [
+            "Ignition on, engine off. Fan of the air conditioning on, set to the coldest.",
+            "Listen at the A/C compressor while someone switches it on and off."
+          ],
+          "good": "You hear a loud click each time. The clutch works: go to the problem about cooling.",
+          "bad": "No click. If the fan is silent too, the current is missing: go on with the fuse.",
+          "fix": "",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "fuse-relays",
+          "name": "Are its fuse and relays good?",
+          "part": "ac-controls",
+          "do": [
+            "Look for the fuse on the passenger's inner wing, above a relay. If it isn't there, follow the wire of the air conditioning from the battery.",
+            "Take the fuse out and look at it.",
+            "Look for the relays there and at the unit under the dashboard, and feel whether they click when you switch on."
+          ],
+          "good": "The fuse is whole and the relays click.",
+          "bad": "The fuse is blown, or a relay is silent.",
+          "fix": "Ford's owner's manual gives 16 amps for the fuse, the parts book 30. Begin with 16. Swap the relays with each other to find a bad one.",
+          "care": "",
+          "source": [
+            "owner's manual 89",
+            "catalogue 226",
+            "catalogue 227",
+            "catalogue 230"
+          ]
+        },
+        {
+          "id": "at-clutch",
+          "name": "Do 12 volts reach the clutch?",
+          "part": "ac-clutch",
+          "do": [
+            "Cooling on, ignition on, engine off.",
+            "Two thin wires come out of the clutch. One ends at a screw on the A/C compressor, the other at a plug.",
+            "Measure at the plug, black tip on the screw."
+          ],
+          "good": "About 12 volts, but no click. The clutch or its earth is the fault: go on with the coil.",
+          "bad": "Nothing. A switch in the wire is open: go on with the pressure switch.",
+          "fix": "",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        },
+        {
+          "id": "coil",
+          "name": "Is the clutch's coil alive?",
+          "part": "ac-clutch",
+          "do": [
+            "Ignition off. Pull the plug.",
+            "Measure the ohms between the clutch's wire and its earth screw."
+          ],
+          "good": "About 3 to 5 ohms. Clean the earth screw. If it still doesn't pull in, the gap in the clutch is too wide.",
+          "bad": "Endless, or close to zero. The coil is burnt.",
+          "fix": "The coil can be renewed with the clutch, without opening the refrigerant pipes, if the workshop has the puller.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "pressure",
+          "name": "Is there refrigerant in it?",
+          "part": "ac-pressure-switch",
+          "do": [
+            "Ignition off. Look at the connectors on the switch on top of the A/C compressor. In the photos they are half bare and loose.",
+            "Pull them off and measure the ohms across the switch.",
+            "Do the same at the low-pressure switch, on the pipe at the evaporator under the dashboard."
+          ],
+          "good": "Close to zero at both. Insulate the connectors and push them on, then look at the cold switch and at the wire.",
+          "bad": "Endless at the one under the dashboard: most likely the refrigerant has escaped. Endless at the one on the compressor: pressure or heat has opened it, or it is broken.",
+          "fix": "Have the pressure measured, the leak mended and the system filled. Never bridge the switch to make the compressor run: without refrigerant it gets no oil and seizes.",
+          "care": "Never undo a pipe or hose of the air conditioning yourself. The refrigerant freezes skin and eyes. Only a workshop with the right pump may open it.",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 226",
+            "catalogue 227"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-footwell",
+      "area": "Heating and air conditioning",
+      "name": "Water in the footwell",
+      "es": "Agua en el piso, alfombra mojada",
+      "also": [
+        "wet carpet",
+        "alfombra mojada",
+        "entra agua por el calefactor",
+        "wet floor"
+      ],
+      "stop": "",
+      "first": "Ask when it comes. After rain it is the cowl, the heater box, the windscreen or a door, and after driving with the air conditioning it is its drain. If it is sweet and sticky, the heater core leaks.",
+      "checks": [
+        {
+          "id": "kind",
+          "name": "Is it water or coolant?",
+          "part": "heater-core",
+          "do": [
+            "Press white paper onto the wet spot. Smell it and rub it."
+          ],
+          "good": "Clear, without smell.",
+          "bad": "Coloured, sticky and sweet. The heater core or a hose at it leaks.",
+          "fix": "Go to the problem about fogged windows. It tells you how to bypass the core.",
+          "care": "Coolant is poisonous. Keep children and animals away from it.",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "ac-drain",
+          "name": "Does the air conditioning drain outside?",
+          "part": "ac-evaporator",
+          "do": [
+            "Run the cooling for ten minutes with the car standing.",
+            "Look from the side at the road below the middle of the dashboard."
+          ],
+          "good": "Water drips onto the road.",
+          "bad": "No drops outside, and the carpet gets wet. The drain hose of the evaporator is blocked or has slipped off.",
+          "fix": "Find the thin hose at the bottom of the unit, blow it through and push it back through the floor.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 226"
+          ]
+        },
+        {
+          "id": "cowl",
+          "name": "Does the rain run off under the grille?",
+          "part": "cowl",
+          "do": [
+            "Look through the grille below the windscreen for leaves and mud.",
+            "Pour a jug of water in and see where it comes out."
+          ],
+          "good": "It runs away to the outside at once.",
+          "bad": "It stands there or drips into the car.",
+          "fix": "Take the leaves out by hand or with a vacuum cleaner. Look for rust at the lowest points.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 39"
+          ]
+        },
+        {
+          "id": "heater-seal",
+          "name": "Is the heater box sealed to the bulkhead?",
+          "part": "heater-box",
+          "do": [
+            "A helper pours water over the bulkhead beside the heater box.",
+            "Watch with a torch from below the dashboard."
+          ],
+          "good": "Dry inside.",
+          "bad": "Water runs in under the box. Its rubber strip is hard or missing.",
+          "fix": "Take the box off, clean the edge and fit new sealing strip.",
+          "care": "Engine off. Keep the water away from the ignition coil, the distributor and the fuse box.",
+          "source": [
+            "general",
+            "catalogue 47",
+            "catalogue 48"
+          ]
+        },
+        {
+          "id": "screen-door",
+          "name": "Does it come from the windscreen or the door?",
+          "part": "window-seals",
+          "do": [
+            "Dry everything. Have someone run a garden hose without a nozzle, from the bottom upwards.",
+            "Start at the door, wait three minutes, then the windscreen's lower corners.",
+            "Sit inside with a torch."
+          ],
+          "good": "Dry.",
+          "bad": "You see it come in. Windscreen: its seal has shrunk or rust lifts it. Door: go to the problem about water getting in.",
+          "fix": "Press sealing compound for windscreens under the rubber lip. If rust shows, the glass must come out.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 43"
+          ]
+        },
+        {
+          "id": "plugs",
+          "name": "Are the floor plugs in place?",
+          "part": "floor",
+          "do": [
+            "Lift the carpet and look at the rubber plugs in the floor.",
+            "Look at the metal round them for rust."
+          ],
+          "good": "All in place, sound metal.",
+          "bad": "A plug is missing or the metal is rusted through. Spray from the wheels comes in.",
+          "fix": "Fit plugs with sealant. The parts book has them in 1.25 and 1.50 inch. Dry the carpet outside the car, or the floor rusts from inside.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 21",
+            "catalogue 23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "door-drops",
+      "area": "Doors, locks and leaks",
+      "name": "A door drops or doesn't shut well",
+      "es": "Puerta caída o que no cierra",
+      "also": [
+        "door sag",
+        "puerta caída",
+        "hay que golpear la puerta",
+        "bisagras"
+      ],
+      "stop": "",
+      "first": "Open the door halfway and lift it by its rear end. If it moves up and down, the hinges are worn. If it doesn't move but hits the striker, only the striker or the hinge bolts are out of place.",
+      "checks": [
+        {
+          "id": "hinge-play",
+          "name": "Are the hinges worn?",
+          "part": "door-hinges",
+          "do": [
+            "Open the door halfway.",
+            "Lift and lower its rear end and watch both hinges."
+          ],
+          "good": "No play in either hinge.",
+          "bad": "A hinge moves up and down in its pin.",
+          "fix": "Fit new pins and bushes, or new hinges. A helper must hold the door, because it is heavy.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 63",
+            "catalogue 64"
+          ]
+        },
+        {
+          "id": "hinge-bolts",
+          "name": "Are the hinge bolts tight?",
+          "part": "door-hinges",
+          "do": [
+            "Try the bolts of both hinges, at the pillar and at the door.",
+            "Look for cracks and rust in the pillar round them."
+          ],
+          "good": "All tight, and the metal is sound.",
+          "bad": "A bolt turns, or the metal round it is cracked.",
+          "fix": "Mark where the hinges sit now. A helper holds the door at the right height while you tighten the bolts. Cracked metal has to be welded.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 63"
+          ]
+        },
+        {
+          "id": "striker",
+          "name": "Does the latch meet the striker?",
+          "part": "door-striker",
+          "do": [
+            "Shut the door slowly and watch the latch and the striker.",
+            "Look for bright scratches on the striker."
+          ],
+          "good": "The latch slides on without lifting the door.",
+          "bad": "The door rises, falls or jumps as it shuts.",
+          "fix": "Loosen the striker's screws a little, move it by 1 or 2 mm, tighten them and try again. Mark the old place first.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 71"
+          ]
+        },
+        {
+          "id": "latch",
+          "name": "Does the latch click twice?",
+          "part": "door-latch",
+          "do": [
+            "Door open. Push the latch shut with a screwdriver.",
+            "Pull the outer handle to open it again."
+          ],
+          "good": "It clicks into two notches and springs open.",
+          "bad": "It is stiff, or stays half shut.",
+          "fix": "Spray the latch clean, work it and grease it. Renew it if it still sticks. A door that opens in a bend is dangerous.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 71"
+          ]
+        },
+        {
+          "id": "seal",
+          "name": "Does the seal push the door out?",
+          "part": "door-seals",
+          "do": [
+            "Shut the door on a strip of paper at several places and pull it out."
+          ],
+          "good": "The paper drags evenly everywhere.",
+          "bad": "It is stuck fast in one place. The seal is too thick there or sits askew.",
+          "fix": "Press the seal down onto its edge. New seals need some weeks to settle.",
+          "care": "",
+          "source": [
+            "photos",
+            "general"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locks-stiff",
+      "area": "Doors, locks and leaks",
+      "name": "A lock or key turns badly",
+      "es": "La llave o la cerradura anda dura",
+      "also": [
+        "key sticks",
+        "llave trabada",
+        "cerradura dura",
+        "tambor de encendido",
+        "traba de volante",
+        "lock"
+      ],
+      "stop": "If the ignition key sticks or turns by itself, have it mended before you drive. In the position where the key comes out, the steering locks.",
+      "first": "Try the spare key first. If that turns well, only your key is worn. If the lock is stiff but the button inside the door is not, it is the lock, and if both are stiff, it is the latch.",
+      "checks": [
+        {
+          "id": "spare",
+          "name": "Does the spare key turn better?",
+          "part": "door-locks",
+          "do": [
+            "Try both keys in the same lock.",
+            "Compare their teeth side by side."
+          ],
+          "good": "Both behave the same.",
+          "bad": "The spare turns well. Your key is worn.",
+          "fix": "Have a new key cut from the spare, not from the worn one.",
+          "care": "",
+          "source": [
+            "general"
+          ]
+        },
+        {
+          "id": "dry",
+          "name": "Is the lock only dry?",
+          "part": "door-locks",
+          "do": [
+            "Blow dust out of the lock.",
+            "Put graphite or dry PTFE spray in, and work the key twenty times."
+          ],
+          "good": "It turns easily now.",
+          "bad": "It stays stiff or scratches.",
+          "fix": "Don't use thick oil, because it glues dust to the pins. Renew the lock. Ford sold sets, so that one key fits all.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 73"
+          ]
+        },
+        {
+          "id": "rods",
+          "name": "Is the latch or a rod in the door stiff?",
+          "part": "door-latch",
+          "do": [
+            "Work the button inside the door and both handles.",
+            "If they are stiff, take the trim off and look at the rods and their plastic clips."
+          ],
+          "good": "Button and handles move easily.",
+          "bad": "They are stiff, or a rod hangs loose.",
+          "fix": "Clean and grease the latch. Renew the plastic clips.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 71"
+          ]
+        },
+        {
+          "id": "ignition",
+          "name": "Is it the ignition lock?",
+          "part": "ignition-lock",
+          "do": [
+            "Turn the steering wheel lightly to and fro while you turn the key.",
+            "Feel whether each position clicks."
+          ],
+          "good": "It turns freely once the steering wheel is relieved. That is normal. After trying the starter in position III, the lock also blocks a second try until you turn back to position I.",
+          "bad": "It sticks even then, or the key comes out while the ignition is on.",
+          "fix": "Renew the lock cylinder before it leaves you stranded. Don't use force: a broken key in this lock means taking the steering lock off.",
+          "care": "",
+          "source": [
+            "owner's manual 24",
+            "photos",
+            "general",
+            "catalogue 178"
+          ]
+        },
+        {
+          "id": "boot",
+          "name": "Is it the boot lock?",
+          "part": "boot-lock",
+          "do": [
+            "Press the lid down with one hand while you turn the key."
+          ],
+          "good": "It opens and shuts easily.",
+          "bad": "It opens only when you press. The striker is set too low, or the seal is too thick.",
+          "fix": "Loosen the striker, raise it a little and tighten it. Grease the lock.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 94",
+            "catalogue 95"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-in",
+      "area": "Doors, locks and leaks",
+      "name": "Water gets in through doors, windows or boot",
+      "es": "Entra agua por puertas, vidrios o baúl",
+      "also": [
+        "leak",
+        "gotera",
+        "entra agua en el baúl",
+        "burletes"
+      ],
+      "stop": "",
+      "first": "Find the place with a garden hose and a helper. Run the water without a nozzle and go from the bottom upwards, three minutes at each place. If you start at the top, you never know where it came in.",
+      "checks": [
+        {
+          "id": "door-seal",
+          "name": "Do the door seals press evenly?",
+          "part": "door-seals",
+          "do": [
+            "Shut the door on a strip of paper every 20 cm and pull it out.",
+            "Look for tears and flat places in the rubber."
+          ],
+          "good": "The paper drags everywhere.",
+          "bad": "It slides out in one place.",
+          "fix": "Bend the edge of the opening out a little or renew the seal. If the whole door sits askew, mend that first.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 67"
+          ]
+        },
+        {
+          "id": "drains",
+          "name": "Are the door drains open?",
+          "part": "door-drains",
+          "do": [
+            "Push a thin wire up into each slot at the lower edge of the door.",
+            "Pour a cup of water along the outside of the glass."
+          ],
+          "good": "The water runs out below at once.",
+          "bad": "Mud falls out, or water sloshes in the door. It then runs over the sill into the car.",
+          "fix": "Clean the slots. Behind the door's trim there must be a plastic sheet: glue it back on where it hangs loose.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 66"
+          ]
+        },
+        {
+          "id": "fixed-glass",
+          "name": "Do the fixed windows leak?",
+          "part": "window-seals",
+          "do": [
+            "Run the hose over the windscreen, the rear window and the rear side windows, one after the other.",
+            "Watch the corners from inside."
+          ],
+          "good": "Dry.",
+          "bad": "Drops come out from under the rubber. Its corner has shrunk, or rust lifts it.",
+          "fix": "Press sealing compound under the lip. If you feel rust below the rubber, have the glass taken out and the frame mended.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 43",
+            "catalogue 88",
+            "catalogue 91"
+          ]
+        },
+        {
+          "id": "boot",
+          "name": "Does the boot leak?",
+          "part": "boot-lock",
+          "do": [
+            "Lift the mat and the spare wheel.",
+            "Shut a helper's torch in the boot at dusk and look for light round the lid and the lamps.",
+            "Run the hose over the lid's edge and the rear lamps."
+          ],
+          "good": "No light and no water.",
+          "bad": "Light or water shows at the seal or at a rear lamp. The same gap lets exhaust gas into the car.",
+          "fix": "Turn the seal so that its joint lies at the bottom, or renew it. Fit new gaskets under the rear lamps.",
+          "care": "Never let anybody get into a closed boot.",
+          "source": [
+            "general",
+            "catalogue 94",
+            "catalogue 95"
+          ]
+        },
+        {
+          "id": "vents",
+          "name": "Does it come through the cowl?",
+          "part": "cowl",
+          "do": [
+            "Pour a jug of water through the grille below the windscreen.",
+            "Look under the dashboard with a torch."
+          ],
+          "good": "It runs out behind the front wheels.",
+          "bad": "It drips inside. Go to the problem about water in the footwell.",
+          "fix": "",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rust",
+      "area": "Doors, locks and leaks",
+      "name": "Rust: where to look first",
+      "es": "Óxido: dónde mirar primero",
+      "also": [
+        "rust",
+        "corrosión",
+        "podrido",
+        "chapa picada",
+        "zócalos podridos"
+      ],
+      "stop": "Don't drive if metal gives way where the suspension, the steering, the seats or the seat belts are bolted on.",
+      "first": "Tap with the handle of a screwdriver: sound metal rings, rotten metal sounds dull. Start with the parts that hold the wheels, then look where water and mud collect. In the photos the front crossmember and the rear axle have surface rust, but no holes to be seen.",
+      "checks": [
+        {
+          "id": "rails",
+          "name": "Are the body rails sound?",
+          "part": "body-rails",
+          "do": [
+            "Tap both rails from the front crossmember back to the bulkhead.",
+            "Do the same at the rear, where the rear arms, springs and shock absorbers meet the body.",
+            "Scratch away loose underseal."
+          ],
+          "good": "Hard metal with a clear ring.",
+          "bad": "Flakes, bubbles or a soft place. The wheels are held by this metal.",
+          "fix": "Have it cut out and welded. A plate over rust hides it and doesn't hold.",
+          "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
+          "source": [
+            "general",
+            "catalogue 19"
+          ]
+        },
+        {
+          "id": "sills",
+          "name": "Are the sills and jacking points sound?",
+          "part": "sills",
+          "do": [
+            "Press hard with your thumb along the lower edge of both sills.",
+            "Look at the jacking points and at the ends of the sills near the wheels."
+          ],
+          "good": "Nothing gives way.",
+          "bad": "It gives way or crackles. The jack can then push through.",
+          "fix": "Don't lift the car there. Use the front crossmember and the rear axle until the sill is welded.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 21"
+          ]
+        },
+        {
+          "id": "floor",
+          "name": "Is the floor sound?",
+          "part": "floor",
+          "do": [
+            "Lift the carpets and mats, above all where they are damp.",
+            "Look round the seat rails, the seat belts and the pedals.",
+            "Look into the well of the spare wheel."
+          ],
+          "good": "Painted metal, dry.",
+          "bad": "Brown bubbles or holes.",
+          "fix": "Find out first where the water comes in. Then have the floor mended, and dry the car well.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 21"
+          ]
+        },
+        {
+          "id": "arches",
+          "name": "Are the wheel arches clean and whole?",
+          "part": "wings-arches",
+          "do": [
+            "Turn the steering to the side and look behind the front wheels.",
+            "Feel along the inner lip of all four arches.",
+            "Wash out the mud."
+          ],
+          "good": "Clean lips without bubbles.",
+          "bad": "Mud and bubbles, mostly behind the front wheels and at the rear lip.",
+          "fix": "Wash the arches out twice a year. Scrape small spots to bright metal, prime and paint them.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 36",
+            "catalogue 82"
+          ]
+        },
+        {
+          "id": "battery",
+          "name": "Has acid eaten the battery tray?",
+          "part": "battery-tray",
+          "do": [
+            "Take the battery out, negative clamp first.",
+            "Look at the tray and at the metal below it. The photo shows a rusty patch on the beam beside the washer tank."
+          ],
+          "good": "Painted metal, only dusty.",
+          "bad": "White or brown crusts, or thin metal.",
+          "fix": "Wash it with water and baking soda, scrape it, prime and paint it. Put a plastic mat under the battery.",
+          "care": "Acid burns skin and eyes: wear glasses and gloves, and wash off splashes with plenty of water. No flames or sparks. Never touch the positive clamp and the body with the same spanner. The negative clamp goes back on last.",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 36"
+          ]
+        },
+        {
+          "id": "cowl",
+          "name": "Is the cowl sound?",
+          "part": "cowl",
+          "do": [
+            "Look with a torch through the grille below the windscreen.",
+            "Look at the corners under the windscreen's rubber."
+          ],
+          "good": "Painted and dry.",
+          "bad": "Leaves, mud and brown edges. Rust here lets water into the car.",
+          "fix": "Clean it out and wash it. Spray wax into it when it is dry.",
+          "care": "",
+          "source": [
+            "photos",
+            "general",
+            "catalogue 39"
+          ]
+        },
+        {
+          "id": "doors",
+          "name": "Are the lower edges of the doors sound?",
+          "part": "door-drains",
+          "do": [
+            "Run a finger along the lower edge of both doors and of the boot lid.",
+            "Push a wire into the drain slots."
+          ],
+          "good": "Smooth, and the slots are open.",
+          "bad": "Bubbles, or blocked slots with mud behind.",
+          "fix": "Open the slots, let the door dry and spray wax into it.",
+          "care": "",
+          "source": [
+            "general",
+            "catalogue 63"
+          ]
+        }
+      ]
+    }
+  ]
+}

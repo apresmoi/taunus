@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Run a command that needs a lot of memory, one or two at a time on this Mac.
+
+Usage: tools/heavy <command> [arguments...]
+
+Several agents work on this project at once. Blender, CadQuery, photogrammetry and the like go
+through here: the command waits for its turn and until enough memory is free. A second one may run
+beside the first while there is plenty of memory.
+"""
+import fcntl
+import re
+import subprocess
+import sys
+import time
+
+PLACES = [("/tmp/taunus-heavy.lock", 35), ("/tmp/taunus-heavy-2.lock", 65)]  # percent of the memory that has to be free
+
+
+def free_memory():
+    report = subprocess.run(["memory_pressure"], capture_output=True, text=True).stdout
+    found = re.search(r"free percentage: (\d+)%", report)
+    return int(found[1]) if found else 100
+
+
+def take_place():
+    """The open lock file of a free place, or None. Closing it, also by a crash, frees the place again."""
+    for path, needed in PLACES:
+        lock = open(path, "w")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            lock.close()
+            continue
+        if free_memory() >= needed:
+            return lock
+        lock.close()
+    return None
+
+
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
+place = take_place()
+if not place:
+    print("Waiting for other heavy jobs or for memory...", file=sys.stderr, flush=True)
+while not place:
+    time.sleep(3)
+    place = take_place()
+sys.exit(subprocess.call(sys.argv[1:]))
