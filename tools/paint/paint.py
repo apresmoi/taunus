@@ -44,13 +44,14 @@ OUT = car.root / "models/painted"
 SIZE = 4096  # pixels, the side of the image
 FINE = {"accessories": 0.45, "engine": 0.45, "wiring": 0.45, "body": 0.6, "systems": 0.6, "inside": 0.8}  # millimetres per pixel, where possible
 FINE_ELSE = 0.9
+COARSER = {"inner": 2.2, "tyre": 1.3}  # materials that need not be as fine, because one hardly sees them or they are plain
 COARSEST = 4  # millimetres per pixel of a photo; what is seen worse is not seen
 APART = 5.5  # pixels of the image between the spots that get a photo
 LOOK = 0.003  # metres between the spots with which surfaces are looked for
 LEAST = 1e-4  # square metres of a shape that have to be seen for it to be painted
-BESIDE = 0.005  # metres around what is seen that get a place in the image too
+FADE, BESIDE = 0.015, 0.021  # metres beside what is seen over which the paint fades out, and that get a place in the image too
+HUGE = 1e-3  # square metres; larger triangles only get a place if enough of them is seen
 SIDES = 0.006  # metres that opposite directions count for when the nearest spot is looked for
-FADE = 0.012  # metres beside the painted surface over which the paint fades out
 PICTURES = 12  # photos that are kept in memory
 BYTES = 4e6  # of the image, at most
 COLOURED = re.compile("blue|green|violet|purple|tube|plate|print")  # materials that may well be bluish or greenish
@@ -132,11 +133,12 @@ def look(studio, group):
         if room.sum() < LEAST or worth <= chosen.get(shape.key, (0,))[0]:
             continue
         share = np.bincount(triangle, seen, len(areas)) / many
-        gap, _ = cKDTree(points[mine][seen]).query(corners.mean(1))
-        wanted = np.where(areas < 1e-4, gap < BESIDE, (share > 0.15) | (share * areas > 6e-4))
+        near = cKDTree(points[mine][seen]).query(points[mine], distance_upper_bound=BESIDE)[0] < BESIDE
+        wanted = (np.bincount(triangle, near, len(areas)) > 0) & ((areas < HUGE) | (share > 0.15) | (share * areas > 3e-4))
         # What few photos show lies deep down, where nobody looks closely
         often = np.quantile(count[mine][seen], 0.75)
-        fine = max(goal * np.clip((10 / often) ** 0.5, 1, 2), min(0.9 * np.quantile(size[seen], 0.35), 4 * goal))
+        fine = COARSER.get(shape.material, 1) * goal * np.clip((10 / often) ** 0.5, 1, 2)
+        fine = max(fine, min(0.9 * np.quantile(size[seen], 0.35), 4 * goal))
         chosen[shape.key] = worth, shape, wanted, fine
     return [found[1:] for found in chosen.values()]
 
@@ -218,7 +220,7 @@ def surround(ground, colour, known):
     """The colour of the spots that have none, from those around them, and how sure it is: less with every step away."""
     links, sure, ring = ground.links, known.astype(np.float32), known.astype(np.float32)
     spread, _ = choose.smooth(links, colour, known, 60)
-    for step in range(1, int(FADE / ground.apart) + 2):
+    for step in range(1, int(4 / 3 * FADE / ground.apart) + 1):
         ring = np.maximum(ring, ((links @ ring) > 0).astype(np.float32))
         sure = np.maximum(sure, ring * max(1 - max(step * ground.apart - FADE / 3, 0) / FADE, 0))
     return np.where(known[:, None], colour, spread), sure
@@ -354,7 +356,7 @@ def paint(group, shots):
     say(f"{group}: looking for what the photos show")
     model = car.model_file(group)
     source, studio = hashlib.sha256(model.read_bytes()).hexdigest(), Studio(shots)
-    sources = [model, cameras.FILE, *sorted(fit.FOLDER.glob("*.npz")), car.here / "photos.json", *(car.here / f"{name}.py" for name in ("car", "light", "seen", "spots", "unfold"))]
+    sources = [model, cameras.FILE, *sorted(fit.FOLDER.glob("*.npz")), car.here / "photos.json", *(car.here / f"{name}.py" for name in ("car", "light", "paint", "seen", "spots", "unfold"))]
     copies = [light.flat_file(shot.time) for shot in shots if light.flat_file(shot.time).exists()]
     found = kept(f"{group}-shapes", sources, lambda: look(studio, group))
     rusty, places = kept(f"{group}-rust", sources, lambda: look_for_rust(studio, group))

@@ -88,7 +88,7 @@ def publish(folder, groups):
             model = source / "painted" / f"{group}.glb"
             entry["paint"] = f"{OWN}/{group}.webp"
             shutil.copy(model.with_suffix(".webp"), target / entry["paint"])
-            colours = {name: {"color": part["color"]} for name, part in paint["parts"].items() if part.get("color")}
+            colours = {name: {key: part[key] for key in ("color", "colors") if part.get(key)} for name, part in paint["parts"].items()}
         if paint or group == OWN:
             entry["file"] = f"{OWN}/{group}.glb"
         shutil.copy(model, target / entry["file"])

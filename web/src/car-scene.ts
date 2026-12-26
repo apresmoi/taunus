@@ -95,8 +95,9 @@ interface PartEntry {
   source?: string;
   explode?: [number, number, number];
   step?: number;
-  /** What colour it has in the photos. */
+  /** What colour it has in the photos, or each of its materials if it has several. */
   color?: string;
+  colors?: Record<string, string>;
   /** Shown only with its group on its own. Another group has the part in full. */
   standIn?: boolean;
 }
@@ -341,6 +342,7 @@ export class CarScene {
         geometry.boundsTree ??= new MeshBVH(geometry);
         mesh.raycast = acceleratedRaycast;
         const material = mesh.material as MeshStandardMaterial;
+        const color = entry.colors?.[material.name] ?? entry.color;
         const number = ++this.numbers;
         this.numbered.set(number, { part, mesh });
         mesh.onBeforeRender = (_renderer, _scene, _camera, _geometry, material) => {
@@ -348,7 +350,7 @@ export class CarScene {
           NUMBERS.uniforms.number.value.set((number & 255) / 255, ((number >> 8) & 255) / 255, ((number >> 16) & 255) / 255);
           NUMBERS.uniformsNeedUpdate = true;
         };
-        meshes.push({ mesh, own: this.surfaces.make(material, finishOf(material.name), geometry.hasAttribute('uv') || entry.color ? { picture, color: entry.color } : undefined), first: this.firstLook(entry.node, material.name), rest: mesh.matrixWorld.clone() });
+        meshes.push({ mesh, own: this.surfaces.make(material, finishOf(material.name), geometry.hasAttribute('uv') || color ? { picture, color } : undefined), first: this.firstLook(entry.node, material.name), rest: mesh.matrixWorld.clone() });
       }
       child.children.forEach(collect);
     };
