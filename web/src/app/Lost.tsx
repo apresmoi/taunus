@@ -2,6 +2,7 @@ import { Link, Navigate, useLocation } from 'react-router';
 import { cars } from 'virtual:cars';
 import type { Car } from '../cars/types';
 import styles from './Message.module.css';
+import { MOVED } from './pages';
 
 /** For an address that leads nowhere, unless it is one of the earlier website's. */
 export function Lost() {
@@ -17,7 +18,7 @@ export function Lost() {
   );
 }
 
-/** Where a page of the earlier website is now, which had one file for each. `place` stood after its #. */
+/** Where a page of the earlier website is now. `place` stood after its #. */
 function movedTo({ has }: Car, file: string, place: string): string | null {
   const wanted = new URLSearchParams(place);
   if (file === 'index.html' && has.scan) return 'engine';
@@ -26,6 +27,5 @@ function movedTo({ has }: Car, file: string, place: string): string | null {
     if (wanted.has('plan')) return `plans/${wanted.get('plan')}`;
     return wanted.has('part') ? `?part=${wanted.get('part')}` : '';
   }
-  const moved: Record<string, string> = { 'inside.html': 'inside', 'book.html': 'books/parts', 'manual.html': 'books/workshop', 'owner.html': 'books/owner', 'tune.html': 'tune' };
-  return file in moved ? `${moved[file]}/${place}` : null;
+  return file in MOVED ? `${MOVED[file]}/${place}` : null;
 }

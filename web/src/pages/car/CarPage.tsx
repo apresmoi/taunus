@@ -61,13 +61,16 @@ const TABS = [
   { path: 'compare', name: 'Compare', needs: 'alignment' },
 ] as const;
 
+/** Not among the tabs, because it is only of use after a new recording. The engine page leads there. */
+const MICROPHONES = { path: 'microphones' } as const;
+
 function Controls() {
   const car = useCar();
   const viewer = useViewer();
   const go = useGo();
   const [address, setAddress] = useSearchParams();
   const [, , here = ''] = useLocation().pathname.split('/');
-  const { path: tab } = TABS.find(({ path }) => path === here) ?? TABS[0];
+  const { path: tab } = [...TABS, MICROPHONES].find(({ path }) => path === here) ?? TABS[0];
 
   // Before the effects of what is on the tab, which show their own things on the car
   useLayoutEffect(() => viewer.start(tab || 'car'), [viewer, tab]);

@@ -26,6 +26,7 @@ export const router = createBrowserRouter(
             { path: 'diagnose/seen/:finding', lazy: async () => ({ Component: (await car()).Diagnose }) },
             { path: 'diagnose/:problem?', lazy: async () => ({ Component: (await car()).Diagnose }) },
             { path: 'compare/:thing?', lazy: async () => ({ Component: (await car()).Compare }) },
+            { path: 'microphones/:place?', lazy: async () => ({ Component: (await car()).Microphones }) },
           ],
         },
         { path: 'engine/*', lazy: async () => ({ Component: (await import('../pages/engine')).EnginePage }) },

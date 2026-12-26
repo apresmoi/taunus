@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { type ReactNode, useLayoutEffect, useRef } from 'react';
 import { useCover } from '../../ui/covers';
 import styles from './EnginePage.module.css';
 
@@ -8,9 +8,11 @@ interface ModelListProps<Entry> {
   chosen?: Entry | null;
   onChoose: (entry: Entry) => void;
   onPoint?: (entry: Entry | null) => void;
+  /** Stands below the list. */
+  children?: ReactNode;
 }
 
-export function ModelList<Entry extends { name: string }>({ label, entries, chosen, onChoose, onPoint }: ModelListProps<Entry>) {
+export function ModelList<Entry extends { name: string }>({ label, entries, chosen, onChoose, onPoint, children }: ModelListProps<Entry>) {
   const cover = useCover(label === 'Parts' ? 'left' : undefined);
   const current = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
@@ -33,6 +35,7 @@ export function ModelList<Entry extends { name: string }>({ label, entries, chos
           {entry.name}
         </button>
       ))}
+      {children}
     </nav>
   );
 }

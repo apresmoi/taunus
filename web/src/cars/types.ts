@@ -14,6 +14,7 @@ export const CONTENTS = {
   photos: 'private/photos/cameras.json',
   scan: 'private/scan/engine-bay.glb',
   noises: 'private/noise/noise.json',
+  microphones: 'private/noise/mics.json',
   cabin: 'private/cabin/cabin.spz',
   partsBook: 'private/books/parts.json',
   workshopManual: 'private/books/workshop.json',

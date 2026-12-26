@@ -142,7 +142,13 @@ function Controls({ viewer, photoCovers, guide, used }: { viewer: BayViewer; pho
           />
         </div>
         <div hidden={tab !== 'noises'}>
-          <ModelList label="Noises" entries={noises} chosen={noise} onChoose={({ id }) => openNoise(id)} />
+          <ModelList label="Noises" entries={noises} chosen={noise} onChoose={({ id }) => openNoise(id)}>
+            {car.has.microphones && (
+              <button type="button" className={styles.more} onClick={() => navigate(`/${car.id}/microphones`)}>
+                Where the microphones were ›
+              </button>
+            )}
+          </ModelList>
         </div>
         {noise && (
           <NoiseCard

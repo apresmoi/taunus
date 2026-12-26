@@ -23,3 +23,13 @@ const PAGES: PageEntry[] = [
 export function pagesOf({ has }: Pick<Car, 'has'>): PageEntry[] {
   return PAGES.filter(({ needs }) => has[needs]);
 }
+
+/** Where the pages of the earlier website are now, which had one file for each. */
+export const MOVED: Record<string, string> = {
+  'car.html': '',
+  'inside.html': 'inside',
+  'book.html': 'books/parts',
+  'manual.html': 'books/workshop',
+  'owner.html': 'books/owner',
+  'tune.html': 'tune',
+};

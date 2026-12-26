@@ -2,15 +2,19 @@
 
 Usage: python3 tools/serve.py [port] [folder]        http://localhost:4180 from web/dist
 
-An address without a file of its own, such as that of a single plan, gets the website's 404.html, which is the
-website too. Only this computer can reach it.
+An address without a file of its own gets the website's 404.html, which is the website too. Only this computer
+can reach it. That is also why the website may write one file here: where the owner says the microphones were.
 """
+import json
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from places import ROOT
+from places import CAR, ROOT
+
+RECORDING = ROOT / "model/noise-runs/20261226"  # the latest
+PLACED = f"/cars/{CAR}/private/noise/placed.json"
 
 
 class Site(SimpleHTTPRequestHandler):
@@ -21,6 +25,33 @@ class Site(SimpleHTTPRequestHandler):
             if folder:
                 self.path = "/" + str((folder / "404.html").relative_to(self.directory))
         return super().send_head()
+
+    def do_GET(self):
+        if self.path != PLACED:
+            return super().do_GET()
+        file = RECORDING / "owner-places.json"
+        self.answer(200, file.read_bytes() if file.exists() else b'{"places": {}}')
+
+    def do_PUT(self):
+        """Keeps where the microphones were. Another website can't ask for that, because the browser asks here first."""
+        size = int(self.headers.get("Content-Length") or 0)
+        host = (self.headers.get("Host") or "").split(":")[0]
+        if self.path != PLACED or host not in ("localhost", "127.0.0.1") or not 0 < size < 100_000:
+            return self.answer(403)
+        try:
+            places = {str(id): {"at": [float(x) for x in spot["at"]], "facing": [float(x) for x in spot["facing"]], "saved": str(spot["saved"])}
+                      for id, spot in json.loads(self.rfile.read(size))["places"].items()}
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return self.answer(400)
+        (RECORDING / "owner-places.json").write_text(json.dumps({"places": places}, indent=1))
+        self.answer(200)
+
+    def answer(self, status, content=b""):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        self.wfile.write(content)
 
     def end_headers(self):
         # The files in assets have new names when they change. Everything else has to be asked for anew.

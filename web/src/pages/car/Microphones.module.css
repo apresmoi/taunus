@@ -1,0 +1,23 @@
+.answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.answer p {
+  margin: 0;
+}
+
+.answer button {
+  flex: none;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.failed {
+  color: var(--accent);
+}

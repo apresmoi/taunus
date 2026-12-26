@@ -22,6 +22,7 @@ import { Comparison } from './comparison';
 import { Diagnosis, HIDDEN_PART } from './diagnosis';
 import type { Gear } from './drive';
 import { shortName } from './kinds';
+import { Microphones } from './microphones';
 import { Plans } from './plans';
 import { RunningEngine } from './running-engine';
 import { SYSTEMS } from './systems';
@@ -85,6 +86,7 @@ export class CarViewer {
   readonly plans: Plans;
   readonly comparison: Comparison | null;
   readonly diagnosis: Diagnosis;
+  readonly microphones: Microphones;
   readonly workbench: Workbench;
   readonly engine: RunningEngine;
 
@@ -127,6 +129,7 @@ export class CarViewer {
     this.plans = new Plans(this, layer());
     this.comparison = alignment && new Comparison(this, alignment, layer());
     this.diagnosis = new Diagnosis(this);
+    this.microphones = new Microphones(this, layer());
     this.workbench = new Workbench(this);
     this.engine = new RunningEngine(this);
     this.pointed = new Pointed(canvas, layer(), signal, (x, y) => {
@@ -141,9 +144,12 @@ export class CarViewer {
   }
 
   private listen(signal: AbortSignal) {
-    const { plans, scene, canvas, covers } = this;
+    const { plans, microphones, scene, canvas, covers } = this;
     listen(canvas, this.camera, {
-      onTap: (x, y) => (plans.isOpen ? plans.tap(x, y) : this.requests.onPart(scene.pick(x, y)?.part ?? null)),
+      onTap: (x, y) => {
+        if (plans.isOpen) plans.tap(x, y);
+        else if (!microphones.tap(x, y)) this.requests.onPart(scene.pick(x, y)?.part ?? null);
+      },
       onDoubleTap: (x, y) => {
         const seen = plans.isOpen ? null : scene.pick(x, y);
         if (seen) this.camera.showBall(...this.ballAround([seen.part]));
@@ -189,7 +195,7 @@ export class CarViewer {
   private refining = false;
 
   private draw(time: number) {
-    const { scene, camera, plans, comparison, engine, due } = this;
+    const { scene, camera, plans, comparison, microphones, engine, due } = this;
     const seconds = Math.min((time - this.last) / 1000, 0.05);
     this.last = time;
     const moves = [scene.move(seconds), comparison?.move(seconds), engine.move(seconds)];
@@ -205,6 +211,7 @@ export class CarViewer {
       this.tags.update();
       comparison?.update();
       plans.update();
+      microphones.update();
       this.labels.follow();
       this.moved = time;
       due.names = this.wholeCar && this.state.getState().named;
@@ -222,12 +229,13 @@ export class CarViewer {
   }
 
   /** Puts the car together as it stands in the yard, seen from where one sees it first. A tab of the page begins with this. */
-  start(tab: 'car' | 'plans' | 'diagnose' | 'compare') {
+  start(tab: 'car' | 'plans' | 'diagnose' | 'compare' | 'microphones') {
     this.wholeCar = tab === 'car';
     this.nameEverything(this.state.getState().named);
     this.diagnosis.end();
     this.comparison?.end();
     this.plans.end();
+    this.microphones.end();
     this.tidyUp();
     this.camera.reset();
   }

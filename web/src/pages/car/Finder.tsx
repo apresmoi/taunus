@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCover } from '../../ui/covers';
 import { Row } from '../../ui/Row';
 import { SearchField } from '../../ui/SearchField';
@@ -28,7 +28,7 @@ export function Finder({ onPlans }: { onPlans: boolean }) {
       })),
     [viewer],
   );
-  const query = useDeferredValue(text).trim();
+  const query = text.trim();
   const found = useMemo(() => {
     const words = wordsOf(query);
     if (!words.length) return [];

@@ -42,6 +42,11 @@
   background: var(--accent);
 }
 
+.list .more {
+  margin-top: 6px;
+  color: var(--quiet);
+}
+
 .noise {
   right: var(--right);
   width: 300px;

@@ -182,6 +182,8 @@ const DENSE = 6000; // ends of edges; more of them, such as those of cooling fin
 /** What is seen at some place. */
 export interface Seen {
   point: Vector3;
+  /** The way out of the surface there. */
+  facing: Vector3;
   part: CarPart;
 }
 
@@ -970,8 +972,14 @@ export class CarScene {
         if (hit && (!closest || hit.distance < closest.hit.distance)) closest = { hit, part };
       }
     }
-    return closest && { point: closest.hit.point, part: closest.part };
+    return closest && { point: closest.hit.point, facing: outOf(closest.hit, this.raycaster.ray.direction), part: closest.part };
   }
+}
+
+/** The way out of a surface, on the side that it is seen from. */
+function outOf({ face, object }: Intersection, sight: Vector3): Vector3 {
+  const out = face!.normal.clone().transformDirection(object.matrixWorld);
+  return out.dot(sight) > 0 ? out.negate() : out;
 }
 
 function laidOut({ home }: Piece, { shift, scale = 1, about = home }: Place): Laid {
