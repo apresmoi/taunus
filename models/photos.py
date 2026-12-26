@@ -32,7 +32,7 @@ TURNS = {1: (0, None), 3: (180, Image.ROTATE_180), 6: (90, Image.ROTATE_270), 8:
 EXIF, ZOOM = 0x8769, 41988
 SRGB = ImageCms.createProfile("sRGB")
 
-_published = {camera["file"][9:15]: camera for camera in json.loads((root / "web/public/car/cameras.json").read_text())}
+_published = {camera["file"][9:15]: camera for camera in json.loads((root / "web/public/cars/1983-gt-coupe/private/photos/cameras.json").read_text())}
 _corrected = json.loads((here / "cameras.json").read_text())["cameras"]
 TIMES = sorted(_published.keys() | _corrected.keys())
 

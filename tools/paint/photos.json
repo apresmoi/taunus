@@ -1,11 +1,13 @@
 {
-  "about": "What differed from the models when the photos were taken, by the time in their file names (from, to). `open` are doors, hood or boot lid that stood open, with all that hangs on them. `away` had been taken off, or moved. `private` are places with numbers that must not get into any picture: their corners in the car, in metres, counterclockwise as one looks at them.",
+  "about": "What differed from the models when the photos were taken, by the time in their file names (from, to). `open` are doors, hood or boot lid that stood open, with all that hangs on them. `away` had been taken off, or moved. `private` are places with numbers that must not get into any picture: their corners in the car, in metres, counterclockwise as one looks at them, or in the pixels of one photo.",
   "changes": [
     {"from": "151019", "to": "162139", "open": ["hood"]},
     {"from": "162234", "to": "162457", "open": ["passenger-door"]}
   ],
   "private": [
     {"what": "metal plate on the front panel, driver's side", "from": "151019", "to": "162139", "corners": [[0.436, 0.762, 1.831], [0.527, 0.762, 1.831], [0.527, 0.762, 1.805], [0.436, 0.762, 1.805]]},
-    {"what": "metal plate on the front panel, passenger's side", "from": "151019", "to": "162139", "corners": [[-0.521, 0.762, 1.838], [-0.429, 0.762, 1.838], [-0.429, 0.762, 1.812], [-0.521, 0.762, 1.812]]}
+    {"what": "metal plate on the front panel, passenger's side", "from": "151019", "to": "162139", "corners": [[-0.521, 0.762, 1.838], [-0.429, 0.762, 1.838], [-0.429, 0.762, 1.812], [-0.521, 0.762, 1.812]]},
+    {"what": "sticker in the passenger's door jamb", "photo": "162342", "pixels": [[200, 2438], [153, 2510], [194, 2622], [238, 2552]]},
+    {"what": "the same", "photo": "162344", "pixels": [[322, 2996], [224, 3106], [238, 3131], [354, 3131], [374, 3104]]}
   ]
 }

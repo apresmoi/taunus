@@ -14,7 +14,7 @@ The first command writes model/noise-runs/noise.json. The second uses both start
 
 ### Recording details
 
-- Use one continuous 48 kHz mono WAV per mic per run, 12 to 420 seconds. Leave gain, processing and mic direction alone. Start both before the clicks. Keep both click groups within the first 36 seconds and repeat both within the last 36 seconds. If you take longer to set up, start recording later or leave more time at the end before the final clicks.
+- Use one continuous 48 kHz mono WAV per mic per run, 12 seconds to 20 minutes. If the engine died, the longest stretch that it ran is used. Leave gain, processing and mic direction alone. Start both before the clicks. Keep both click groups within the first 36 seconds and repeat both within the last 36 seconds. If you take longer to set up, start recording later or leave more time at the end before the final clicks.
 - Give every run a different `id`. Write what changed in `notes`. For belt tests copy run 11 with fresh IDs, a warm control and one `"belt_off": "steering"` or `"belt_off": "ac"` per test.
 - Check the actual mic openings in the photos. Update `position` if different. The template uses **metres**, in the car's frame (+X driver, +Y up, +Z forward). Divide the plan numbers by 100. If calibration uses a different separation than recording, give `click_distance` in metres, as in the low runs. Optional `speed` is the sound speed in m/s, default 346.
 - All times are seconds in the fixed file. Optional `running` gives [start, stop] and `calm` gives [start, end] of steady idle. Use these for unusual sequences. With no usable clicks you need a separately measured `clock` and `between` as in runs-20261224.json. Check `rejected` for skipped pairs. A pair with both file names blank is ignored.
@@ -33,21 +33,23 @@ The first command writes model/noise-runs/noise.json. The second uses both start
 
 plan.py uses the six old centres converted with models/frame.py plus the centres of suspect parts. It simulates errors in the source and mic positions and missed pairs, more often underneath and behind the bumper. For each fixed position it adds the next stand that most reduces the expected squared error of a local range-difference fit. The fixed choice favours good early runs. This tests a short list of practical positions. Clearance uses conservative part boxes, with at least 20 cm in the model to leave room for placement error. Real clearances take priority.
 
-car.py reads the named meshes in web/public/models, including internal and lower parts. It samples triangle area in the engine and gearbox region, X ±0.72, Y 0.11–1.00, Z 0.56–1.96 metres. The model shows the hood shut so it is excluded. A missed direct path, a bad match and a shared delay at the fixed mic each have a place in the fit. The model allows for 2.5 cm mic uncertainty, clock errors and 2.5% speed uncertainty. Loudness ratios have weak weight because the engine blocks sound. A common reflection or vibration carried by metal can still move the best spot well outside the stated range.
+car.py reads the car's published models, including internal and lower parts. It samples triangle area in the engine and gearbox region, X ±0.72, Y 0.11–1.00, Z 0.56–1.96 metres. The model shows the hood shut so it is excluded. A missed direct path, a bad match and a shared delay at the fixed mic each have a place in the fit. The model allows for 2.5 cm mic uncertainty, clock errors and 2.5% speed uncertainty. Loudness ratios have weak weight because the engine blocks sound. A common reflection or vibration carried by metal can still move the best spot well outside the stated range.
 
 ### Tests and limits
 
-Three sets of twelve synthetic pairs (seeds 1, 2, 3), using the first 2, 6 and 12 places in order. Each 42 s pair has its own speed, offset and drift, clicks at both ends, idle and a run up to 1900 rpm. The six named sources plus an extra tick at the steering pulley have wall and ground echoes, a reverberation tail and occasional blocked paths. Mic errors have a typical length of 2–3 cm. The score is distance to the best surface point, including poorly constrained guesses.
+Four sets of twelve synthetic pairs (seeds 1 to 4), using the first places of PLAN.md in order. Each 42 s pair has its own speed, offset and drift, clicks at both ends, idle and a run up to 1900 rpm. The six named sources plus an extra tick at the steering pulley have wall and ground echoes, a reverberation tail and occasional blocked paths. Mic errors have a typical length of 2–3 cm. The score is distance to the best surface point, including poorly constrained guesses.
 
 | Runs | Sources timed | Median 3D error | 90th percentile | Worst | Inside model's 68% radius |
 | --- | --- | --- | --- | --- | --- |
-| 2 | 20/21 | 21.5 cm | 69.6 cm | 84.1 cm | 17/20 |
-| 6 | 21/21 | 4.9 cm | 10.3 cm | 29.5 cm | 18/21 |
-| 12 | 21/21 | 3.4 cm | 8.4 cm | 20.9 cm | 19/21 |
+| 2 | 28/28 | 32.2 cm | 79.5 cm | 96.8 cm | 21/28 |
+| 3 | 28/28 | 16.5 cm | 79.3 cm | 96.8 cm | 21/28 |
+| 4 | 28/28 | 8.4 cm | 41.3 cm | 97.3 cm | 23/28 |
+| 6 | 28/28 | 4.4 cm | 27.8 cm | 61.9 cm | 23/28 |
+| 12 | 28/28 | 3.5 cm | 9.1 cm | 55.7 cm | 23/28 |
 
-With 12 runs the six familiar sounds were within 8.4 cm. The extra high tick missed by 15–21 cm twice. Unknown ticks are scored using the most frequently matched group near their expected angle, once per source. Extra detections are possible. These are small, controlled tests with strong sounds. They do not establish accuracy in the real bay.
+With 12 runs the six familiar sounds were within 15 cm, and half of them within 3 cm. The extra tick missed by half a metre once. Unknown ticks are scored using the most frequently matched group near their expected angle, once per source. Extra detections are possible. These are small, controlled tests with strong sounds. They do not establish accuracy in the real bay.
 
-Across the 36 pairs the clock missed by at most 2.2 samples during the engine run. Median idle speed error was 5 rpm, maximum 20. Start and stop were within 0.07 s. The deliberately quieter third pulse was flagged in all 36 pairs. A separate matched control test removes the extra tick and checks it is reported missing. See model/noise-runs/simulation.json. Each score lists error in cm, 68% radius in cm and number of usable pairs.
+Across the 48 pairs the clock missed by about a sample during the engine run, idle speed by less than 20 rpm. The deliberately quieter third pulse was flagged in all of them. A separate matched control test removes the extra tick and checks it is reported missing. Each score in the simulation's own files lists error in cm, 68% radius in cm and number of usable pairs.
 
 For 24 December, the old clock estimates, engine windows and calm spans were supplied. Mic positions were converted with models/frame.py. There are two starts but only one mic placement. Both show idle peaks around 30°, 390° and 510°. The regular knock reached the driver's side 39–40 samples earlier. The starter delays disagree, the left tick and roar have no reliable delay, and the hiss has only one usable timing. There is no credible 3D fix from this pair. Median idle estimates were 894 and 839 rpm. No firing slot was consistently quieter. This cannot rule out a weak cylinder.
 

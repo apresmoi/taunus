@@ -1,0 +1,96 @@
+.menu {
+  position: relative;
+}
+
+.button {
+  white-space: nowrap;
+}
+
+.button::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+
+.lit {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.choices {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  display: grid;
+  min-width: 190px;
+  max-height: calc(100vh - 160px);
+  padding: 4px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--ink);
+  box-shadow: 0 8px 24px #00000059;
+}
+
+.choices button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.choices [aria-pressed]::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: -6px;
+  border: 1.5px solid var(--sign, var(--quiet));
+  border-radius: 50%;
+}
+
+.choices [aria-pressed='true']::before {
+  border-color: var(--sign, var(--accent));
+  background: var(--sign, var(--accent));
+}
+
+.choices span {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+@media (hover: hover) {
+  .button:not(.lit):hover,
+  .choices button:hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+@media (max-width: 700px) {
+  /* As wide as they need to be, wherever their button is */
+  .menu {
+    position: static;
+  }
+
+  .button {
+    padding-inline: 8px;
+  }
+
+  .button::after {
+    margin-left: 5px;
+  }
+
+  .choices {
+    max-width: calc(100vw - 2 * var(--gap));
+    max-height: calc(100dvh - 240px);
+  }
+}

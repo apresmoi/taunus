@@ -1,11 +1,11 @@
 """Tests for fits.py, with lines as they stand in the catalogue. Run them in this folder: python3 -m unittest"""
 import json
 import unittest
-from pathlib import Path
 
 from fits import DEPENDS, FOREVER, NO, YES, judge, months_covered, read_years, years_in_words
+from places import ABOUT
 
-CAR = json.loads((Path(__file__).parent.parent / "docs/car.json").read_text()) | {"month": None}
+CAR = json.loads(ABOUT.read_text()) | {"month": None}
 JANUARY, DECEMBER = 0, 11
 
 

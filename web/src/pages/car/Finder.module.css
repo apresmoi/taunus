@@ -1,0 +1,54 @@
+.finder {
+  position: relative;
+  width: 250px;
+  margin-left: auto;
+}
+
+.finder .field {
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.results {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  width: 360px;
+  max-width: calc(100vw - 2 * var(--gap));
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--ink);
+  box-shadow: 0 8px 24px #00000059;
+}
+
+.results > p {
+  padding: 6px 8px;
+  color: var(--quiet);
+}
+
+.results > button > small {
+  max-width: 40%;
+  text-align: right;
+}
+
+.spanish {
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+@media (max-width: 700px) {
+  .finder {
+    flex: 1;
+    width: auto;
+  }
+
+  .results {
+    position: fixed;
+    top: calc(var(--top) + var(--control) + 6px);
+    left: var(--gap);
+    right: var(--gap);
+    width: auto;
+  }
+}

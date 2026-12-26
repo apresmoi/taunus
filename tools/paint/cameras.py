@@ -2,7 +2,7 @@
 
   tools/heavy python tools/paint/cameras.py          writes tools/paint/cameras.json, in about 4 minutes
 
-The phone moves its lens for every photo, to focus and against shaking hands. The cameras in web/public/car/cameras.json
+The phone moves its lens for every photo, to focus and against shaking hands. The cameras in the website's photos/cameras.json
 and models/cameras.json know nothing of that and miss by up to 60 pixels at the edges of close-ups. Here each photo has a
 focal length and a middle of its own. They are found from details that several photos show (their 3D points have to agree),
 and from the models, on whose surfaces these points should lie. Run it again when the cameras or many models have changed.

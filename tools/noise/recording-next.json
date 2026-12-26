@@ -45,7 +45,7 @@
  ],
  "metres_per_unit": 0.62,
  "scale_error": 0.03,
- "model": "../../web/public/engine-bay.glb",
+ "model": "../../web/public/cars/1983-gt-coupe/private/scan/engine-bay.glb",
  "parts": "../../model/noise/parts.npz",
  "output": "../../model/noise-next",
  "clicks": {

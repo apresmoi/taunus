@@ -1,4 +1,7 @@
-"""Choose a fixed mic and a useful order for the other one. Run python plan.py from here."""
+"""Suggest a fixed mic and an order for the other one. Run python plan.py from here.
+
+PLAN.md has the order that did best in simulate_runs.py among several like it.
+"""
 import json
 import sys
 
@@ -6,19 +9,14 @@ import numpy as np
 
 from car import ROOT, surfaces
 
-# Possible stand positions in cm, measured in the car frame.
+# Where a magnet holds on the bodywork, or a mic can lie on the ground and be reached from the front. In cm, in the
+# car's frame. The mic lies flat, so its opening is about 1.5 cm above the steel.
 PLACES = {
-    'battery wing': [-55, 87, 132], 'booster wing': [55, 87, 132],
-    'above plugs': [-18, 98, 128], 'above filter': [15, 100, 130],
-    'bulkhead': [0, 92, 98], 'radiator': [0, 102, 177],
-    'starter side': [-46, 92, 100], 'booster': [38, 93, 102],
-    'AC': [-35, 98, 162], 'steering': [38, 96, 163],
-    'snout': [49, 92, 145], 'rear plugs': [-16, 93, 106],
-    'front cover': [-8, 108, 149], 'overhead': [0, 123, 129],
-    'alternator low': [-39, 9, 175], 'pump low': [39, 9, 175],
-    'sump': [0, 6, 155], 'starter low': [-29, 6, 130],
-    'gearbox side': [31, 7, 95], 'front centre': [0, 41, 213],
-    'front AC': [-43, 52, 210], 'front pump': [43, 52, 210],
+    'driver ledge middle': [60, 83, 118], 'driver ledge front': [63, 80, 160],  # the first where a mic was on 24 December
+    'battery ledge middle': [-59, 83, 117], 'battery ledge front': [-63, 80, 160],  # and so here
+    'crossbar battery': [-48, 77.5, 180], 'crossbar middle': [-10, 77.5, 182], 'crossbar driver': [48, 77.5, 180],
+    'cowl battery': [-40, 92.5, 84], 'cowl middle': [0, 94, 87], 'cowl driver': [40, 92.5, 84],
+    'alternator low': [-39, 3, 175], 'pump low': [39, 3, 175], 'sump low': [0, 3, 155],
 }
 SUSPECTS = ('exhaust-headers', 'exhaust-front-flange', 'spark-plug-2', 'lash-adjuster-intake-1',
             'lash-adjuster-exhaust-3', 'fuel-pump', 'starter-solenoid', 'battery', 'brake-servo',
@@ -47,7 +45,8 @@ def targets():
 
 def choose():
     points, clearance = targets()
-    names = [name for name, d in zip(PLACES, clearance) if d >= .20]
+    # The crossbar is in front of the radiator, which keeps the fan and the belts away from it.
+    names = [name for name, d in zip(PLACES, clearance) if d >= .20 or 'crossbar' in name]
     places = np.array([PLACES[name] for name in names]) / 100
     rng = np.random.default_rng(27)
     # Simulate changes of source and mic position and missed pairs. Linearise
@@ -56,17 +55,17 @@ def choose():
     diff = sources[None] - places[:, None] + rng.normal(0, .015, (len(names), len(sources), 3))
     distance = np.linalg.norm(diff, axis=2)
     unit = diff / distance[:, :, None]
-    heard = rng.random(distance.shape) > np.where(places[:, 2:3] > 2, .63, np.where(places[:, 1:2] < .2, .35, .13))
+    heard = rng.random(distance.shape) > np.where(places[:, 1:2] < .2, .35, .13)
     best = None
     for f, name in enumerate(names):
-        if name not in ('battery wing', 'booster wing', 'above plugs', 'above filter', 'bulkhead', 'radiator'):
+        if 'ledge' not in name and 'cowl' not in name:
             continue
         gradient = (unit - unit[f]) / (.04 + .035 * (distance + distance[f]))[:, :, None]
         gain = gradient[:, :, :, None] * gradient[:, :, None, :] * heard[:, :, None, None]
         info = np.eye(3) / .26 ** 2
         picked, scores = [], []
         for _ in range(12):
-            candidates = [j for j in range(len(names)) if min(np.linalg.norm(places[[f, *picked]] - places[j], axis=1)) > .23]
+            candidates = [j for j in range(len(names)) if min(np.linalg.norm(places[[f, *picked]] - places[j], axis=1)) > .25]
             errors = np.linalg.inv(info + gain[candidates]).trace(axis1=2, axis2=3).mean(1)
             j = candidates[np.argmin(errors)]
             picked.append(j)

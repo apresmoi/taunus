@@ -4,10 +4,11 @@
 Usage: python3 tools/manual.py manual|owner
 
 Reads docs/manual or docs/owner (docs/manual/FORMAT.md explains their data, and tools/numbers.swift made
-numbers.json) and the car (docs/car.json), and writes web/public/manual or web/public/owner:
+numbers.json) and the car (its car.json), and writes for the website:
 
-  manual.json    the chapters, and for every page its values, procedures, faults, pictures and text
-  pages/*.webp   the scans, those of the workshop manual with whiter paper
+  books/workshop.json or owner.json   the chapters, and for every page its values, procedures, faults, pictures and
+                                      text, as far as they are for this car
+  books/workshop/ or owner/           the scans, those of the workshop manual with whiter paper. They are for every car
 
 manual.json and owner.json, next to this script, have what was written by hand: how the website introduces the
 book, the chapters and their sections in English, what is different on this car according to the parts catalogue
@@ -22,17 +23,18 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from places import ABOUT, BOOKS, PRIVATE
 from printed import places_of
 from wording import british, capital
 
-BOOKS = ("manual", "owner")
-BOOK = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in BOOKS else BOOKS[0]
+NAMES = {"manual": "workshop", "owner": "owner"}  # of the books in docs, and on the website
+BOOK = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in NAMES else "manual"
 NOTHING = {"sideways": [], "unmarked": [], "misnumbered figures": {}, "also": [], "this car": [], "doubts": [], "goes on": {}, "steps": {}}
 
 root = Path(__file__).resolve().parent.parent
-manual, output = root / "docs" / BOOK, root / "web/public" / BOOK
+manual, scans_folder, listed = root / "docs" / BOOK, BOOKS / NAMES[BOOK], PRIVATE / f"books/{NAMES[BOOK]}.json"
 notes = NOTHING | json.loads(Path(__file__).with_name(f"{BOOK}.json").read_text())
-car = json.loads((root / "docs/car.json").read_text())
+car = json.loads(ABOUT.read_text())
 
 QUALITY, IN_COLOUR = 42, 62  # of the WebP pages
 PAPER, INK = 214, 24  # what becomes white and black; the back of the page shines through a little above that
@@ -270,7 +272,7 @@ def print_area(grey):
 
 def picture(number):
     """Saves a page for the website. Returns its size and the part of it that is printed."""
-    scan, target = manual / f"pages/p{number:03d}.jpg", output / f"pages/{number}.webp"
+    scan, target = manual / f"pages/p{number:03d}.jpg", scans_folder / f"{number}.webp"
     coloured = Image.open(scan).convert("RGB")
     page = coloured.convert("L")
     if number in notes["sideways"]:
@@ -323,7 +325,8 @@ def main():
         if page["page"] <= notes["last page"]:
             pages[page["page"]] = page
     printed = json.loads((manual / "numbers.json").read_text())
-    (output / "pages").mkdir(parents=True, exist_ok=True)
+    for folder in (scans_folder, listed.parent):
+        folder.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(4) as pool:
         pictures = dict(zip(pages, pool.map(picture, pages)))
 
@@ -364,13 +367,13 @@ def main():
             sys.exit(f"{BOOK}.json: no value on page {number} begins with {beginning!r}")
         often.append([number, found[0]])
     unused = [note for key in ("this car", "doubts", "also") for note in notes[key] if "values" in note and not is_used(note, pages)]
-    (output / "manual.json").write_text(json.dumps({
+    listed.write_text(json.dumps({
         "book": notes["book"], "chapters": [[chapter["name"], chapter["page"], chapter["sections"]] for chapter in notes["chapters"]],
         "often": often, "notes": [[note["says"], note.get("book", "")] for note in notes["this car"]], "pages": book,
     }, ensure_ascii=False, separators=(",", ":")))
 
     print(f"{len(book)} pages with " + ", ".join(f"{count} {name}" for name, count in counts.items()))
-    print(f"manual.json {(output / 'manual.json').stat().st_size // 1024} KB, pages {sum(p.stat().st_size for p in (output / 'pages').iterdir()) // 2**20} MB")
+    print(f"{listed.name} {listed.stat().st_size // 1024} KB, pages {sum(p.stat().st_size for p in scans_folder.iterdir()) // 2**20} MB")
     if wrong:
         print("The two units don't agree:", *wrong, sep="\n  ")
     if unused:

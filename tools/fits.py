@@ -1,4 +1,4 @@
-"""Decide whether a line of the parts catalogue is for one particular car, described in docs/car.json.
+"""Decide whether a line of the parts catalogue is for one particular car, described in its car.json.
 
 The catalogue explains its codes on pages 3, 4, 15 and 16. The model column says 2 for the four-door
 saloon and 4 for the coupé, and nothing for both. The years "81/3-83" run from 1981 to March 1983.

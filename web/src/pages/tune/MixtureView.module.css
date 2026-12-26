@@ -1,0 +1,121 @@
+.lead {
+  color: var(--quiet);
+}
+
+.related {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.related:not(:empty) {
+  margin-block: 12px;
+}
+
+.related a {
+  padding: 6px 9px;
+  background: #ffffff0c;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  vertical-align: top;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th {
+  color: var(--quiet);
+}
+
+.table td:last-child {
+  width: 22%;
+  min-width: 136px;
+}
+
+.table td details {
+  border: none;
+}
+
+.table td summary {
+  padding-top: 0;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+
+.calculator {
+  margin: 24px 0;
+  max-width: 760px;
+}
+
+.calculator > * {
+  margin-bottom: 14px;
+}
+
+.numbers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+}
+
+.numbers label {
+  flex: 1;
+  min-width: 0;
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+.output:not(:empty) {
+  display: block;
+  margin: 10px 0;
+  color: var(--fits);
+}
+
+@media (max-width: 960px) {
+  .table,
+  .table tbody,
+  .table tr {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .table td,
+  .table td:last-child {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    width: auto;
+    border: 0;
+    padding: 5px 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    color: var(--quiet);
+  }
+}
+
+@media (max-width: 745px) {
+  .numbers input {
+    padding-inline: 6px;
+  }
+}

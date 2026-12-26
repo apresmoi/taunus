@@ -1,0 +1,58 @@
+.lit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.lit button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 12px;
+  background: var(--panel);
+}
+
+.lit button::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: -1px;
+  background: var(--sign);
+}
+
+.off {
+  padding-right: 4px;
+}
+
+.off p {
+  margin-right: 8px;
+}
+
+.off button {
+  flex: none;
+  height: calc(var(--control) - 6px);
+  background: #ffffff14;
+}
+
+.off [aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--text);
+}
+
+@media (max-width: 700px) {
+  .off {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .off p {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+}

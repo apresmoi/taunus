@@ -16,7 +16,7 @@ def read_json(path):
 
 def main():
     parts = read_json(HERE / "parts.json")["parts"]
-    models = read_json(ROOT / "web/public/models/models.json")["parts"]
+    models = read_json(ROOT / "web/public/cars/1983-gt-coupe/models/models.json")["parts"]
     catalogue = set()
     for path in (ROOT / "docs/catalogue/data").glob("p*.json"):
         page = read_json(path)

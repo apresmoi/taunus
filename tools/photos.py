@@ -6,12 +6,15 @@ scene.npz comes from colab/prepare.py. <photos-folder> is searched, with its sub
 original photos. Everything written here has its lens distortion removed, is turned upright and
 carries no metadata: the originals hold GPS coordinates.
 
-  <flat-folder>/                full-size copies, for parts.py
-  web/public/car/photos/        thumbnails and medium-size copies
-  web/public/cameras.json       the photos of the engine page, in the engine model's coordinates
-  web/public/car/cameras.json   all photos, in coordinates in which the road is level
-  web/public/car/inside.json    those of them that the inside page visits
-  web/public/car/level.json     the turn from the first coordinates to the second
+  <flat-folder>/         full-size copies, for parts.py
+
+and in the private folder of the car's files for the website:
+
+  photos/                thumbnails and medium-size copies
+  photos/cameras.json    all photos, in coordinates in which the road is level
+  photos/level.json      the turn from the coordinates of the engine's scan to these
+  scan/cameras.json      the photos of the engine page, in the coordinates of its scan
+  cabin/cameras.json     the photos that the inside page visits
 
 areas.json, next to this script, says what the photos show and which pages use them, by the time in
 their file names (from, to).
@@ -27,6 +30,8 @@ import numpy as np
 from PIL import Image, ImageCms
 from scipy.spatial.transform import Rotation
 
+from places import PRIVATE, ROOT
+
 # The lens of the Galaxy S23 Ultra at 1x for photos 3200 px wide, as solved by colab/solve.py.
 SOLVED_WIDTH = 3200
 LENS = np.array([[2176.3, 0, 1600], [0, 2172.2, 747], [0, 0, 1]])
@@ -36,8 +41,6 @@ ORIENTATION, EXIF, FOCAL_35MM = 274, 0x8769, 41989
 TURNS = {3: Image.ROTATE_180, 6: Image.ROTATE_270, 8: Image.ROTATE_90}
 FLIP = np.diag([1.0, -1.0, -1.0])  # from cameras that look along +Z with Y down to -Z with Y up
 SRGB = ImageCms.createProfile("sRGB")
-
-web = Path(__file__).resolve().parent.parent / "web/public"
 
 
 def level_road(points):
@@ -65,11 +68,11 @@ def level_road(points):
 
 def main(scene_file, photo_folder, flat_folder):
     scene, flat_folder = np.load(scene_file), Path(flat_folder)
-    originals = {path.name: path for path in Path(photo_folder).rglob("*.jpg") if web not in path.parents}
+    originals = {path.name: path for path in Path(photo_folder).rglob("*.jpg") if ROOT / "web" not in path.parents}
     chosen = json.loads(Path(__file__).with_name("areas.json").read_text())
     areas, pages = chosen["areas"], chosen["pages"]
     level, ground = level_road(scene["points"])
-    for folder in (flat_folder, web / "car", *(web / "car/photos" / size for size in SIZES)):
+    for folder in (flat_folder, PRIVATE / "scan", PRIVATE / "cabin", *(PRIVATE / "photos" / size for size in SIZES)):
         folder.mkdir(parents=True, exist_ok=True)
 
     def within(name, spans):
@@ -103,7 +106,7 @@ def main(scene_file, photo_folder, flat_folder):
         for size, (side, quality) in SIZES.items():
             copy = flat.copy()
             copy.thumbnail((side, side), Image.LANCZOS)
-            Image.fromarray(np.asarray(copy)).save(web / "car/photos" / size / name, quality=quality, optimize=True, progressive=True)
+            Image.fromarray(np.asarray(copy)).save(PRIVATE / "photos" / size / name, quality=quality, optimize=True, progressive=True)
 
         camera = np.linalg.inv(scene["world_to_camera"][k])
         turn = Rotation.from_matrix(camera[:3, :3] @ FLIP)
@@ -124,10 +127,10 @@ def main(scene_file, photo_folder, flat_folder):
     everything = sorted((leveled for _, leveled in rows), key=lambda r: (order.index(r["area"]), r["file"]))
     engine = [own for own, _ in rows if within(own["file"], pages["engine"])]
     inside = [leveled for _, leveled in rows if within(leveled["file"], pages["inside"])]
-    (web / "car/cameras.json").write_text(json.dumps(everything, indent=0))
-    (web / "car/inside.json").write_text(json.dumps(inside, indent=0))
-    (web / "cameras.json").write_text(json.dumps(engine, indent=0))
-    (web / "car/level.json").write_text(json.dumps({"rotation": level.as_quat().round(7).tolist(), "ground": round(ground, 4)}))
+    (PRIVATE / "photos/cameras.json").write_text(json.dumps(everything, indent=0))
+    (PRIVATE / "cabin/cameras.json").write_text(json.dumps(inside, indent=0))
+    (PRIVATE / "scan/cameras.json").write_text(json.dumps(engine, indent=0))
+    (PRIVATE / "photos/level.json").write_text(json.dumps({"rotation": level.as_quat().round(7).tolist(), "ground": round(ground, 4)}))
     print(f"{len(everything)} photos, {len(engine)} for the engine page, {len(inside)} for the inside page")
 
 

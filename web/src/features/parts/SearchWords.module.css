@@ -1,0 +1,48 @@
+.places {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.places a {
+  flex: auto;
+  display: grid;
+  place-items: center;
+  height: var(--control);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--text);
+  text-decoration: none;
+}
+
+.places a:first-child {
+  background: #ffe600; /* MercadoLibre's own yellow */
+}
+
+.others,
+.compare {
+  margin-top: 6px;
+}
+
+.compare {
+  color: var(--quiet);
+}
+
+.others button {
+  height: auto;
+  margin: 0 4px 4px 0;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  text-align: left;
+  background: #ffffff1a;
+}
+
+.others [aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.copy {
+  height: 24px;
+}

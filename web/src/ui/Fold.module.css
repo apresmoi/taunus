@@ -1,0 +1,49 @@
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0 8px;
+  text-align: left;
+}
+
+.title span {
+  flex: 1;
+}
+
+.title small {
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+.title[aria-expanded='true'] {
+  color: var(--quiet);
+}
+
+.title::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 4px 4px 0;
+  border: solid var(--quiet);
+  border-width: 2px 0 0 2px;
+  rotate: 45deg;
+}
+
+.title[aria-expanded='false']::after {
+  margin-top: -4px;
+  rotate: 225deg;
+}
+
+.lines {
+  margin: 0 0 8px 8px;
+}
+
+@media (hover: hover) {
+  .title:hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}

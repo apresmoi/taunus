@@ -7,6 +7,7 @@ import light
 BORDER = 5  # pixels at the edge of a photo that are not used
 STEEP = 0.12  # cosine of the angle at which a surface is seen too flatly
 PATCH, DETAIL = 2.0, 0.6  # millimetres over which the colour at a spot is taken, and the size of fine detail
+BEYOND = 3.0  # millimetres beyond an outline
 STEP, JUMP, SLOPE = 2, 0.004, 0.02  # pixels between the rays for outlines, and metres that a piece has to lie behind another, plus so much of its distance
 
 
@@ -72,7 +73,7 @@ class Outlines:
 
 class Shown:
     """What the photos show at the spots: one entry for each spot and each photo that shows it, sorted by the photo. `light` is
-    the colour there, and `behind` that on the other side of the nearest outline. `size` is how many millimetres a pixel
+    the colour there, and `behind` those at two places on the other side of the nearest outline. `size` is how many millimetres a pixel
     covers, `clear` how many millimetres it is to that outline, `crisp` how much fine detail there is, and `flat` whether the
     light has been taken out of the photo. `surface` has the number of each spot's surface among those of `models`, `stood`
     which of these stood like that in each photo."""
@@ -87,12 +88,12 @@ class Shown:
             pixels, depth = shot.project(points[seen])
             fine, images = 1000 * depth / shot.focal, light.pyramid(picture(shot.time))
             clear, nearest = Outlines(shot, view, owner).nearest(pixels)
-            out = nearest - pixels
-            out *= 1 + (2 / fine / np.maximum(clear, 1))[:, None]  # as far beyond the outline, and two millimetres more
-            level = np.log2(PATCH / fine)
-            colour, other = light.sample_at(images, pixels, level), light.sample_at(images, nearest + out, level)
+            out, level = (nearest - pixels) / np.maximum(clear, 1)[:, None], np.log2(PATCH / fine)
+            colour = light.sample_at(images, pixels, level)
+            # Just beyond the outline, for something thin such as a wire, and as far beyond it as the spot is on this side
+            behind = [light.sample_at(images, nearest + out * far[:, None], level) for far in (BEYOND / fine, clear + 2 / fine)]
             crisp = np.abs(logs(light.sample_at(images, pixels, np.log2(DETAIL / fine))) - logs(colour)).mean(1)
-            return [seen.astype(np.int32), size] + [values.astype(np.float32) for values in (clear * fine, colour, other, crisp)]
+            return [seen.astype(np.int32), size] + [values.astype(np.float32) for values in (clear * fine, colour, np.stack(behind, 1), crisp)]
 
         found = {i: result for i, result in enumerate(models.each_view(stood, look)) if result}
         self.photo = np.concatenate([np.full(len(seen), i, np.int16) for i, (seen, *_) in found.items()])

@@ -143,7 +143,7 @@ def look(name, side, target, wide, size, looms, others, up=(0, 1, 0), through=.3
 
 
 def scan_of_engine_bay():
-    mesh = trimesh.load(HERE.parent.parent / "web/public/engine-bay.glb", force="mesh", process=False)
+    mesh = trimesh.load(HERE.parent.parent / "web/public/cars/1983-gt-coupe/private/scan/engine-bay.glb", force="mesh", process=False)
     return RayMeshIntersector(trimesh.Trimesh(frame.scan_to_car(mesh.vertices), mesh.faces, process=False))
 
 

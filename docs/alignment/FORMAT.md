@@ -60,7 +60,7 @@ All lengths are millimetres, all angles degrees, in the car's frame (`models/FOR
 - `parts`: ids of the diagnosis guide (`docs/guide`) or of the 3D models (`models/*/*.json`), or a node's own name where only one of several equal parts is meant.
 - `how`, with a value: the evidence behind it, where the source alone doesn't tell.
 - `reference`: the same place on an original GT SP, as a picture in `reference/` and the part of it to show (left, top, right, bottom as shares).
-- `as new`: true shows the whole car as it left the factory (`web/src/first-look.ts`).
+- `as new`: true shows the whole car as it left the factory (`web/src/viewer/car/first-look.ts`).
 - `verdict`: `fine`, `watch` (works, but needs attention or a different spare part) or `put right`.
 
 ## The ids that both files use

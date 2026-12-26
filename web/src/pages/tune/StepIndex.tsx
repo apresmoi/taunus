@@ -1,0 +1,67 @@
+import type { RefObject } from 'react';
+import { Link } from 'react-router';
+import { useCar } from '../../cars/car';
+import type { Program, Step } from '../../data/tuning';
+import { type Book, countReadySteps, nextStep, stepState } from './log';
+import { stepNumber } from './readings';
+import styles from './StepIndex.module.css';
+
+interface StepIndexProps {
+  program: Program;
+  steps: Step[];
+  book: Book;
+  current?: Step;
+  asideRef: RefObject<HTMLElement | null>;
+}
+
+/** Sidebar listing every stage and tuning step with its current state. */
+export function StepIndex({ program, steps, book, current, asideRef }: StepIndexProps) {
+  const car = useCar();
+  const next = nextStep(book, steps);
+  const done = steps.filter((step) => stepState(book, step) === 'Good').length;
+
+  return (
+    <aside ref={asideRef} className={styles.aside} aria-label="Steps">
+      <header className={styles.header}>
+        <h2>
+          Engine tune
+          <small>{`${done} / ${steps.length} good`}</small>
+        </h2>
+        <progress className={styles.progress} max={steps.length} value={done} aria-label="Steps marked good" />
+        <Link to={`/${car.id}/tune/tools-owned`}>{`${countReadySteps(book, steps)} ›`}</Link>
+        {next && next !== current && (
+          <Link className={styles.nextLink} to={`/${car.id}/tune/${next.id}`}>
+            {`Next · ${next.title} ›`}
+          </Link>
+        )}
+      </header>
+      <div className={styles.stages}>
+        {program.stages.map((stage) => (
+          <div key={stage.id}>
+            <h3>{stage.title}</h3>
+            {stage.steps.map((step) => {
+              const state = stepState(book, step);
+              const label = step === next ? `Next · ${state}` : state;
+              const sublabel = `${label}${step.optional ? ' · Optional' : ''}${book.drafts[step.id] ? ' · Draft' : ''}`;
+              return (
+                <Link
+                  key={step.id}
+                  to={`/${car.id}/tune/${step.id}`}
+                  className={styles.step}
+                  data-state={state}
+                  aria-current={step === current ? 'step' : undefined}
+                >
+                  <span className={styles.index}>{stepNumber(steps, step)}</span>
+                  <span>
+                    {step.title}
+                    <small>{sublabel}</small>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </aside>
+  );
+}

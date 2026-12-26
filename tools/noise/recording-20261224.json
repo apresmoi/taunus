@@ -87,7 +87,7 @@
    ]
   }
  ],
- "model": "../../web/public/engine-bay.glb",
+ "model": "../../web/public/cars/1983-gt-coupe/private/scan/engine-bay.glb",
  "parts": "../../model/noise/parts.npz",
  "output": "../../model/noise",
  "engine": {

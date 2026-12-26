@@ -1,0 +1,70 @@
+.running {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gears {
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.gears span {
+  margin-right: 4px;
+}
+
+.gears button {
+  min-width: 28px;
+  height: calc(var(--control) - 6px);
+  padding: 0 8px;
+}
+
+.gears [aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--text);
+}
+
+.power {
+  max-width: 420px;
+}
+
+.strokes {
+  gap: 16px;
+}
+
+/* The colours of the pistons, until a gear is chosen */
+.strokes span {
+  white-space: nowrap;
+}
+
+.strokes span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--sign);
+}
+
+@media (hover: hover) {
+  .gears button:not([aria-pressed='true']):hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+@media (max-width: 700px) {
+  .running {
+    flex-direction: column;
+  }
+
+  .gears {
+    gap: 0;
+  }
+
+  .strokes {
+    gap: 12px;
+    padding-inline: 10px;
+  }
+}

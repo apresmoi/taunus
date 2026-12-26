@@ -159,7 +159,7 @@ def run(folder, seed, clicks_only):
         "recorders": {"phone": {"file": "phone.wav", "channels": [{"name": "phone bottom", "position": MICS["phone bottom"]}, {"name": "phone top", "position": MICS["phone top"]}]},
                       "left": {"file": "left.wav", "position": MICS["left"]}, "right": {"file": "right.wav", "position": MICS["right"]}},
         "master": "phone", "listen": ["left", "right"], "metres_per_unit": SCALE, "scale_error": 0.03,
-        "model": str(HERE.parents[1] / "web/public/engine-bay.glb"), "parts": str(HERE.parents[1] / "model/noise/parts.npz"), "output": "result",
+        "model": str(HERE.parents[1] / "web/public/cars/1983-gt-coupe/private/scan/engine-bay.glb"), "parts": str(HERE.parents[1] / "model/noise/parts.npz"), "output": "result",
         "clicks": {"count": 5, "between": [0, 48]}, "references": [{"name": n, "position": off(p)} for n, p in SPOTS.items()]}
     if not clicks_only:
         config["engine"] = {"running": [[52.0, 119.0]], "calm": [56.0, 86.0]}

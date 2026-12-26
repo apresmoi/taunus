@@ -9,7 +9,7 @@ Where a number comes from is noted as
   published data, [g] a guess that the new photos should replace.
 """
 
-# --- Scale and place in the level coordinates of web/public/car/cameras.json --------------------------------
+# --- Scale and place in the level coordinates of the website's photos/cameras.json -------------------------
 UNIT = 0.633                                  # metres in one unit
 PLACE_TURN = (0.76330945, -5.20871769, -0.32275905)   # degrees, rotation vector: the car stands 5 degrees askew
 PLACE_SHIFT = (0.15463097, -0.51413988, -2.06979177)  # units

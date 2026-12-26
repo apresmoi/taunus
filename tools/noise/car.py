@@ -7,7 +7,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 ROOT = Path(__file__).resolve().parents[2]
-MODELS = ROOT / 'web/public/models'
+MODELS = ROOT / 'web/public/cars/1983-gt-coupe/models'
 
 
 def surfaces():

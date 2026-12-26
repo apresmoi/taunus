@@ -114,7 +114,7 @@ def offsets(glb):
     if engine.exists():
         all_.add(engine, skip=views.TWINS)
     all_.ready()
-    scan = trimesh.load(PROJECT / "web/public/engine-bay.glb", process=False).to_geometry()
+    scan = trimesh.load(PROJECT / "web/public/cars/1983-gt-coupe/private/scan/engine-bay.glb", process=False).to_geometry()
     sys.path.append(str(HERE.parent))
     frame = frame_module()
     rays = RayMeshIntersector(trimesh.Trimesh(frame.scan_to_car(scan.vertices), scan.faces, process=False))
@@ -206,10 +206,10 @@ def scan_distance(parts, names):
     """Distance from the scan's surface to each part, for the parts that the scan shows. A single wrong spot shows in the last 5 % only."""
     sys.path.append(str(HERE.parent))
     frame = frame_module()
-    scan = trimesh.load(PROJECT / "web/public/engine-bay.glb", process=False).to_geometry()
+    scan = trimesh.load(PROJECT / "web/public/cars/1983-gt-coupe/private/scan/engine-bay.glb", process=False).to_geometry()
     points = frame.scan_to_car(scan.triangles_center)
-    ids = np.fromfile(PROJECT / "web/public/parts.bin", np.uint8)
-    labels = [p["name"] for p in json.loads((PROJECT / "web/public/parts.json").read_text())]
+    ids = np.fromfile(PROJECT / "web/public/cars/1983-gt-coupe/private/scan/parts.bin", np.uint8)
+    labels = [p["name"] for p in json.loads((PROJECT / "web/public/cars/1983-gt-coupe/private/scan/parts.json").read_text())]
     result = {}
     for label, keys in names.items():
         chosen = [parts[k] for k in parts if any(k.startswith(q) for q in keys)]

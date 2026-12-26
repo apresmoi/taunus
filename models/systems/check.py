@@ -7,7 +7,7 @@ A pair is listed when edges of one part cross the other's surface. "deep" is how
 other one (only for closed parts); "edges" counts the crossing edges. Without --all, pairs that belong together (a hose on
 its stub, a bolt in its flange, listed in TOUCH) and depths under 3 mm are left out.
 
---scan measures instead how far the scan's own surface of a part (web/public/parts.json) lies from the model of it.
+--scan measures instead how far the scan's own surface of a part (in the website's scan/parts.json) lies from the model of it.
 """
 import re
 import sys
@@ -85,11 +85,11 @@ def against_scan(ours):
     import json
     sys.path.insert(0, str(MODELS))
     import frame
-    web = MODELS.parent / "web/public"
-    scan = trimesh.load(web / "engine-bay.glb", force="mesh", process=False)
-    label = np.fromfile(web / "parts.bin", np.uint8)
+    scans = MODELS.parent / "web/public/cars/1983-gt-coupe/private/scan"
+    scan = trimesh.load(scans / "engine-bay.glb", force="mesh", process=False)
+    label = np.fromfile(scans / "parts.bin", np.uint8)
     corners = frame.scan_to_car(scan.vertices) * 1000
-    for i, part in enumerate(json.loads((web / "parts.json").read_text())):
+    for i, part in enumerate(json.loads((scans / "parts.json").read_text())):
         if part["name"] not in SCANNED:
             continue
         points, _ = trimesh.sample.sample_surface(trimesh.Trimesh(corners, scan.faces[label == i], process=False), 3000, seed=1)

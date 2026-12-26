@@ -1,0 +1,40 @@
+import { use, useEffect, useEffectEvent, useMemo } from 'react';
+import { useLocation, useSearchParams } from 'react-router';
+import { useCar } from '../../cars/car';
+import { loadGuide } from '../../data/guide';
+import { PartCard } from '../../features/parts/PartCard';
+import { keyOf } from '../../viewer/car/apart';
+import { chosenIn } from './chosen';
+import { planPath, useCarState, useGo, useViewer } from './viewer';
+
+const CONNECTED = 6; // neighbours of a part to name on its card
+
+/** Lights up the part that the address names, and says what is known about it. */
+export function AboutPart({ onPlans }: { onPlans: boolean }) {
+  const viewer = useViewer();
+  const guide = use(loadGuide(useCar()));
+  const go = useGo();
+  const { pathname, state } = useLocation();
+  const [address, setAddress] = useSearchParams();
+  const chosen = useMemo(() => chosenIn(address, viewer, guide), [address, viewer, guide]);
+  useCarState(({ off, open }) => `${off} ${open}`); // which change what can be done with the part
+
+  const show = useEffectEvent(() => {
+    viewer.choose(chosen?.mark ?? null);
+    if (chosen?.mark && !onPlans && !state?.stay) viewer.reveal(chosen.mark);
+  });
+  useEffect(() => show(), [chosen, pathname]);
+
+  if (!chosen) return null;
+  const { part, info } = chosen;
+  const actions = !part ? [] : onPlans ? [{ name: 'Show it in the car', run: () => go(`?part=${keyOf(part)}`) }] : viewer.workbench.actionsFor(part);
+  const connected = !part ? [] : viewer.scene.connectedTo(part).slice(0, CONNECTED).map((other) => ({
+    name: other.name,
+    run: () => {
+      const unit = onPlans ? viewer.plans.unitOf(other) : null;
+      if (unit) go(`${planPath(viewer.plans.planOf(unit), unit)}?part=${keyOf(other)}`);
+      else setAddress({ part: keyOf(other) }, { replace: true });
+    },
+  }));
+  return <PartCard part={info} guide={guide} actions={actions} connected={connected} onProblem={({ id }) => go(`diagnose/${id}`)} onClose={() => setAddress({}, { replace: true })} over={!onPlans} />;
+}

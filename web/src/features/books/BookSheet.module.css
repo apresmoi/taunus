@@ -1,0 +1,33 @@
+.sheet {
+  --close-space: calc(var(--control) + 14px);
+  width: min(1200px, 100vw - 2 * var(--gap));
+  max-width: none;
+  height: calc(100dvh - 2 * var(--gap));
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  color: inherit;
+  background: #2b2d30;
+}
+
+.sheet::backdrop {
+  background: #000000a6;
+}
+
+.loading {
+  padding: 24px;
+  color: var(--quiet);
+}
+
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: var(--control);
+  padding: 0;
+  font-size: 20px;
+  background: var(--ink);
+}

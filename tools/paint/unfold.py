@@ -1,7 +1,7 @@
 """Unfolds the surface of parts and gives every piece of it a place in one square image.
 
 The pieces of a part stay together, so that where a graphics card makes the image smaller, a part mixes with itself before it
-mixes with its neighbours. Triangles that are not wanted in the image all go to one empty spot in it.
+mixes with its neighbours. Triangles that are not wanted in the image all go to one empty spot in its corner.
 """
 import cv2
 import numpy as np
@@ -78,13 +78,13 @@ def divide(faces, places, triangles):
     return (room, pieces) if room < GAIN * whole[0] else whole
 
 
-def lay(sizes, width, gap):
-    """Puts rectangles side by side on a board of this width, the highest first, each as low as it goes. Gives the left and
-    the top of each, whether it lies on its side, and the height they take."""
+def lay(sizes, width, gap, first=()):
+    """Puts rectangles side by side on a board of this width, the highest first, each as low as it goes. `first` goes to the
+    corner. Gives the left and the top of each, whether it lies on its side, and the height they take."""
     sizes = np.ceil(sizes).astype(int) + gap
     spots, turned = np.zeros((len(sizes), 2), int), np.zeros(len(sizes), bool)
     lefts, heights = [0], [0]  # the upper edge of what is there, as steps from left to right
-    for number in np.lexsort((-sizes.max(1), -sizes.min(1))):
+    for number in [*first, *(i for i in np.lexsort((-sizes.max(1), -sizes.min(1))) if i not in first)]:
         best = None
         for side in (False, True):
             wide, high = sizes[number][::-1] if side else sizes[number]
@@ -108,12 +108,20 @@ def lay(sizes, width, gap):
 
 def unfold(shapes, size, say=print):
     """Gives each shape its places in an image of `size` x `size` pixels. A shape is (points in millimetres, normals, faces,
-    which faces are wanted, millimetres per pixel). When not all fit, everything becomes smaller: also gives by how much."""
+    which faces are wanted, millimetres per pixel for each of these). When not all fit, everything becomes smaller."""
     shrink = 1.0
     while True:
         parts, blocks = [], []
         for points, normals, faces, wanted, fine in shapes:
-            pieces = cut(points * (shrink / fine), normals, faces[wanted])
+            usual, pieces = np.median(fine), []
+            corners = points[faces[wanted]]
+            areas = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1)
+            for mine, places, extent in cut(points * (shrink / usual), normals, faces[wanted]):
+                # A piece gets as much room as the finest quarter of it needs
+                order = np.argsort(fine[mine])
+                share = np.cumsum(areas[mine][order])
+                zoom = usual / fine[mine][order[min(np.searchsorted(share, 0.25 * share[-1]), len(order) - 1)]]
+                pieces.append((mine, places * zoom, extent * zoom))
             sizes = np.array([piece[2] for piece in pieces])
             room = np.prod(sizes + GAP, axis=1).sum()
             tries = [int(max(np.sqrt(room) * share, sizes.min(1).max() + GAP + 1)) for share in (0.7, 0.85, 1, 1.15, 1.4)]
@@ -121,7 +129,7 @@ def unfold(shapes, size, say=print):
             (spots, turned, height), width = min(laid, key=lambda found: found[0][2] * found[1])
             parts.append((pieces, spots, turned))
             blocks.append((width, height))
-        spots, turned, height = lay(np.array([*blocks, (EMPTY, EMPTY)]), size, 2 * MARGIN)
+        spots, turned, height = lay(np.array([*blocks, (EMPTY, EMPTY)]), size, 2 * MARGIN, [len(blocks)])
         say(f"  {height / size:.0%} of the image's height with everything {shrink:.0%} as large as wanted")
         if height <= size:
             break
@@ -143,7 +151,7 @@ def unfold(shapes, size, say=print):
         triangles = np.vstack([triangles.reshape(-1, 3), others.reshape(-1, 3) + len(keys)]).astype(np.int32)
         places = np.vstack([places.reshape(-1, 2)[first], np.broadcast_to(empty, (len(rest), 2))])
         unfolded.append(Unfolded(corners, triangles, places, np.concatenate([old, np.flatnonzero(~wanted)]), len(old)))
-    return unfolded, shrink
+    return unfolded
 
 
 def texels(places, triangles, size):

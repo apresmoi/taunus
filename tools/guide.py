@@ -3,7 +3,7 @@
 Usage: python tools/guide.py
 
 Reads docs/guide/*.json and docs/inspection/*.json. Run tools/spots.py first when the inspection has
-changed. Writes web/public/guide/:
+changed. Writes guide/ for the website:
 
   guide.json     everything in one file, laid out as in docs/guide/FORMAT.md
   findings/      close-ups of what the inspection of the photos found
@@ -14,12 +14,13 @@ import sys
 from pathlib import Path
 
 from closeup import close_up
+from places import PRIVATE, PUBLISHED
 
 project = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project / "models"))
 from frame import scan_to_car  # noqa: E402
 
-docs, published = project / "docs", project / "web/public/guide"
+docs, published = project / "docs", PUBLISHED / "guide"
 target = published.with_name("guide.new")  # takes its place at the end, so that a failure leaves the site as it was
 
 guide = {"note": "", "parts": [], "problems": [], "findings": []}
@@ -41,7 +42,7 @@ for file in sorted((docs / "inspection").glob("*.json")):
 shutil.rmtree(target, ignore_errors=True)
 (target / "findings").mkdir(parents=True)
 
-marked = {entry["name"]: entry["label"] for entry in json.loads((project / "web/public/parts.json").read_text())}
+marked = {entry["name"]: entry["label"] for entry in json.loads((PRIVATE / "scan/parts.json").read_text())}
 for part in guide["parts"]:
     spot = part.get("spot") or marked.get(part["name"])
     if spot:

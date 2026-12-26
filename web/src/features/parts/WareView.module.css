@@ -1,0 +1,49 @@
+.ware summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.ware summary::-webkit-details-marker {
+  display: none;
+}
+
+.ware img {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.ware span {
+  flex: 1;
+}
+
+.ware small {
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+.ware .certain {
+  color: var(--fits);
+}
+
+.ware .ask {
+  color: var(--depends);
+}
+
+.ware :is(p, ul) {
+  margin: 0 0 8px;
+}
+
+.ware ul {
+  padding-left: 16px;
+  list-style: disc;
+}
+
+.ware > button {
+  margin-bottom: 14px;
+}

@@ -35,10 +35,14 @@ def original(time):
     return wiped(np.asarray(Image.open(kept)), time)
 
 
+def private():
+    return json.loads((car.here / "photos.json").read_text())["private"]
+
+
 @lru_cache
 def plates():
-    """The corners of everything with a number that is nobody's business, and in which photos it can show."""
-    found = [(np.array(area["corners"]), area["from"], area["to"]) for area in json.loads((car.here / "photos.json").read_text())["private"]]
+    """The corners in the car of everything with a number that is nobody's business, and in which photos it can show."""
+    found = [(np.array(area["corners"]), area["from"], area["to"]) for area in private() if "corners" in area]
     for surface in car.load(["body"]):
         if surface.node.endswith("-plate") and surface.material == "plate" and not surface.opened:
             low, high = surface.points.min(0), surface.points.max(0)
@@ -53,10 +57,8 @@ def wiped(image, time):
     """The image without what stands on those plates: they get their average colour."""
     from cameras import load
 
-    camera = load().get(time)
-    if camera is None:
-        return image
-    for corners, first, last in plates():
+    camera, areas = load().get(time), [np.array(area["pixels"]) for area in private() if area.get("photo") == time]
+    for corners, first, last in plates() if camera else []:
         middle = corners.mean(0)
         out = np.cross(corners[1] - corners[0], corners[2] - corners[1])
         way = camera.position - middle
@@ -64,8 +66,9 @@ def wiped(image, time):
             continue
         wider = middle + (corners - middle) * (1 + 2 * BESIDE / np.linalg.norm(corners - np.roll(corners, 1, 0), axis=1).min())
         pixels, depth = camera.project(wider)
-        if (depth < 0.1).any() or (pixels.max(0) < 0).any() or (pixels.min(0) > (camera.width, camera.height)).any():
-            continue
+        if (depth > 0.1).all() and (pixels.max(0) > 0).all() and (pixels.min(0) < (camera.width, camera.height)).all():
+            areas.append(pixels)
+    for pixels in areas:
         mask = np.zeros(image.shape[:2], np.uint8)
         cv2.fillConvexPoly(mask, cv2.convexHull(np.round(pixels).astype(np.int32)), 1)
         if mask.any():

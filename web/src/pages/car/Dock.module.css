@@ -1,0 +1,108 @@
+.dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--gap) max(var(--gap), env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: calc(var(--control) + 6px);
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.bar button {
+  flex: none;
+}
+
+.bar > button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.above {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 var(--gap);
+  pointer-events: none;
+}
+
+@media (min-width: 701px) {
+  .beside {
+    left: 352px;
+  }
+}
+
+.above > * {
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: calc(var(--control) + 2px);
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.hint {
+  min-height: 0;
+  padding: 6px 12px;
+  color: var(--quiet);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .mouse {
+    display: none;
+  }
+
+  .touch {
+    display: inline;
+  }
+}
+
+@media (hover: hover) {
+  .bar > button:not([aria-pressed='true']):hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+/* As little as possible, in one line */
+@media (max-width: 700px) {
+  .bar {
+    gap: 0;
+  }
+
+  .bar button {
+    padding-inline: 8px;
+  }
+}

@@ -24,5 +24,5 @@ for n, d in P.items():
         if t in d:
             c = A['cameras'][t]; wh = (c['width'], c['height']); u = seen(t, d[t], c['focal'], wh); a = np.linalg.norm(project(now[t].rotation, now[t].position, X / 1000, now[t].focal, wh) - seen(t, d[t], now[t].focal, wh)) if t in now else np.nan; b = np.linalg.norm(project(np.array(c['rotation']), np.array(c['position']), X / 1000, c['focal'], wh) - u); res.setdefault(t, []).append((n, a, b))
 for t, r in sorted(res.items()): print(t, 'marks', len(r), 'present misses by px', np.round([v[1] for v in r], 0).tolist(), 'proposal', np.round([v[2] for v in r], 0).tolist(), [v[0] for v in r])
-B = {'about': 'Better places for photos that web/public/car/cameras.json has wrong (161513 to 161823 beside the car, 162510 and 162512 behind it, 162552 zoomed) and for two it lacks (161914, 161936). Same form and frame as models/cameras.json.', 'cameras': {t: A['cameras'][t] for t in PICK}}
+B = {'about': 'Better places for photos that the website's photos/cameras.json has wrong (161513 to 161823 beside the car, 162510 and 162512 behind it, 162552 zoomed) and for two it lacks (161914, 161936). Same form and frame as models/cameras.json.', 'cameras': {t: A['cameras'][t] for t in PICK}}
 json.dump(B, open('cameras-better.json', 'w'), indent=1); print('written', len(B['cameras']))

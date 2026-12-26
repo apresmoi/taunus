@@ -46,8 +46,8 @@ def read_pair(row, base):
     for name, mic in files.items():
         path = base / mic['file']
         info = sf.info(str(path))
-        if info.samplerate != RATE or info.channels != 1 or not 12 <= info.duration <= 420:
-            raise ValueError(f'{path} must be a mono 48 kHz WAV, 12 to 420 seconds')
+        if info.samplerate != RATE or info.channels != 1 or not 12 <= info.duration <= 1200:
+            raise ValueError(f'{path} must be a mono 48 kHz WAV, 12 seconds to 20 minutes')
         samples = sf.read(str(path), dtype='float32')[0]
         mics.append(Mic(name, name, np.array(mic['position'], float), samples, RATE, 0))
     a, b = mics

@@ -1,5 +1,5 @@
 {
- "note": "Cameras of the photos taken under the front of the car, solved again together (15 photos, 15,702 points, half of them within 0.6 px at 3131 x 1464) and held close to web/public/car/cameras.json. Four photos that had no camera there are added. Position in millimetres in the car's frame before UNDERSIDE_SHIFT (measurements.py) is applied; quaternion x, y, z, w, camera to car, looking along its own -Z, for the photo as the sensor saw it, without lens distortion.",
+ "note": "Cameras of the photos taken under the front of the car, solved again together (15 photos, 15,702 points, half of them within 0.6 px at 3131 x 1464) and held close to the website's photos/cameras.json. Four photos that had no camera there are added. Position in millimetres in the car's frame before UNDERSIDE_SHIFT (measurements.py) is applied; quaternion x, y, z, w, camera to car, looking along its own -Z, for the photo as the sensor saw it, without lens distortion.",
  "cameras": {
   "161857": {
    "file": "20261224_161857.jpg",

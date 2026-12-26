@@ -2,7 +2,7 @@
 
 Usage: python measure_scan.py
 
-Everything below was picked in at least two photos of web/public/car/photos/large (upright, 1400 px on the long side).
+Everything below was picked in at least two photos of the website's photos/large (upright, 1400 px on the long side).
 The solved cameras turn the picks into points, straight edges and circles in the car's frame (see ../FORMAT.md). Only
 needed again when a pick changes: build_engine.py reads the results.
 """
@@ -100,7 +100,7 @@ class Camera:
 
 
 def cameras():
-    rows = json.loads((HERE.parent.parent / "web/public/car/cameras.json").read_text())
+    rows = json.loads((HERE.parent.parent / "web/public/cars/1983-gt-coupe/private/photos/cameras.json").read_text())
     return {row["file"][9:15]: Camera(row) for row in rows}
 
 

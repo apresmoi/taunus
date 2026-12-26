@@ -1,0 +1,17 @@
+{
+  "name": "Taunus GT SP5 coupé",
+  "maker": "Ford",
+  "model": 4,
+  "year": 1983,
+  "month": 10,
+  "engine": "2.3",
+  "trim": "GT SP",
+  "gearbox": "manual",
+  "gears": 5,
+  "power_steering": true,
+  "air_conditioning": true,
+  "colour": "black",
+  "interior": "black",
+  "vinyl_roof": false,
+  "console": true
+}

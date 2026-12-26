@@ -1,0 +1,7 @@
+.watch {
+  display: block;
+  width: calc(100% - 8px);
+  margin: 0 4px 12px;
+  color: var(--ink);
+  background: var(--text);
+}

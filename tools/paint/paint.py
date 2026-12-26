@@ -49,12 +49,21 @@ COARSEST = 4  # millimetres per pixel of a photo; what is seen worse is not seen
 APART = 5.5  # pixels of the image between the spots that get a photo
 LOOK = 0.003  # metres between the spots with which surfaces are looked for
 LEAST = 1e-4  # square metres of a shape that have to be seen for it to be painted
-FADE, BESIDE = 0.015, 0.021  # metres beside what is seen over which the paint fades out, and that get a place in the image too
+FADE, BESIDE = 0.009, 0.013  # metres beside what is seen over which the paint fades out, and that get a place in the image too
+USUAL, SPREAD = 0.2, (0.6, 1.8)  # how much detail gets the usual room in the image, and how much finer or coarser others may be
+SHARPER = 0.4  # the photos are taken this much sharper than the image can show, in halvings, because reducing them blurs
 HUGE = 1e-3  # square metres; larger triangles only get a place if enough of them is seen
 SIDES = 0.006  # metres that opposite directions count for when the nearest spot is looked for
 PICTURES = 12  # photos that are kept in memory
 BYTES = 4e6  # of the image, at most
+# Number plates; dials with their print and needles, which the models have exactly; wires, which are too thin for the photos.
+# Seams are painted with what they are on: see seams()
+PLAIN = re.compile("body/(front|rear)-plate|inside/(instrument-|speedometer|tachometer|fuel-gauge|temperature-gauge|(indicator|oil-pressure|high-beam|charge)-lamp)|wiring/.* wire$|-stitching")
+# What gets only its colour from the photos: panels that one sees past an edge, where the road spills over, and polished steel
+COLOUR_ONLY = re.compile("body/(sill|front-fender|rear-fender)-.*: inner|body/.*wheel-house|body/exhaust-tip")
+TINY = 10000  # the numbers of shapes that are too small to be painted, or get only a colour, begin here
 COLOURED = re.compile("blue|green|violet|purple|tube|plate|print")  # materials that may well be bluish or greenish
+UNIFORM = re.compile("wood|silicone|plastic|^(orange|red|yellow)$")  # materials of one colour throughout
 RUST, GRAIN = 0.11, 0.004  # how light rust is, and metres between the spots with which it is looked for
 LAMPS = {"clear", "yellow", "orange", "red"}  # materials whose colour spills over onto the paint beside them, and up to where
 SPILL = 0.04
@@ -67,8 +76,8 @@ def say(text):
 
 
 def paintable(surface):
-    """Whether photos can show what a surface looks like."""
-    return surface.material not in car.MIRRORS and surface.part not in ("body/front-plate", "body/rear-plate")
+    """Whether photos can show what a surface looks like, and better than the models do."""
+    return surface.material not in car.MIRRORS and not PLAIN.search(f"{surface.part}: {surface.material}")
 
 
 class Shape:
@@ -114,7 +123,8 @@ class Studio:
 
 
 def look(studio, group):
-    """The shapes of a group that photos show, which of their triangles, and how fine they have to be painted."""
+    """The shapes of a group that photos show, which of their triangles, and how fine to paint them if they have no detail to
+    speak of. Then the same for those of which only the colour can be told."""
     shapes = [Shape(studio.models, i) for i, surface in enumerate(studio.models.surfaces) if surface.group == group and paintable(surface)]
     found = spots.Spots(shapes, LOOK, at_least=1)
     points, normals = found.on(lambda shape: shape.points), unit(found.on(lambda shape: shape.normals))
@@ -122,7 +132,7 @@ def look(studio, group):
     for seen, size in studio.see(points, normals, np.array([shape.number for shape in shapes])[found.surface]):
         best[seen] = np.minimum(best[seen], size)
         count[seen] += 1
-    chosen, goal = {}, FINE.get(group, FINE_ELSE)
+    chosen, tiny, goal = {}, {}, FINE.get(group, FINE_ELSE)
     for shape, mine in found.each():
         corners = shape.points[shape.faces]
         areas = area_of(corners)
@@ -130,7 +140,11 @@ def look(studio, group):
         many = np.maximum(np.bincount(triangle, minlength=len(areas)), 1)
         room = (areas / many)[triangle] * seen
         worth = (room / np.maximum(size, 0.3)).sum()
-        if room.sum() < LEAST or worth <= chosen.get(shape.key, (0,))[0]:
+        if room.sum() < LEAST or COLOUR_ONLY.search(f"{group}/{shape.node}: {shape.material}"):
+            if room.sum() > LEAST / 50 and worth > tiny.get(shape.key, (0,))[0]:
+                tiny[shape.key] = worth, shape, np.bincount(triangle, seen, len(areas)) > 0, goal
+            continue
+        if worth <= chosen.get(shape.key, (0,))[0]:
             continue
         share = np.bincount(triangle, seen, len(areas)) / many
         near = cKDTree(points[mine][seen]).query(points[mine], distance_upper_bound=BESIDE)[0] < BESIDE
@@ -140,7 +154,7 @@ def look(studio, group):
         fine = COARSER.get(shape.material, 1) * goal * np.clip((10 / often) ** 0.5, 1, 2)
         fine = max(fine, min(0.9 * np.quantile(size[seen], 0.35), 4 * goal))
         chosen[shape.key] = worth, shape, wanted, fine
-    return [found[1:] for found in chosen.values()]
+    return [found[1:] for found in chosen.values()], [found[1:] for key, found in tiny.items() if key not in chosen]
 
 
 def look_for_rust(studio, group):
@@ -170,6 +184,14 @@ def look_for_rust(studio, group):
     return result, points[rusty]
 
 
+def millimetres(shape, laid):
+    """How many millimetres of a shape a pixel of the image covers, on each triangle that has a place there."""
+    one, other = (laid.places[laid.triangles[:laid.inside, i]] - laid.places[laid.triangles[:laid.inside, 0]] for i in (1, 2))
+    room = np.abs(one[:, 0] * other[:, 1] - one[:, 1] * other[:, 0]) / 2
+    areas = area_of(shape.true[shape.faces[laid.kept[:laid.inside]]]) * 1e6
+    return np.sqrt(np.maximum(areas, 1e-6) / np.maximum(room, 1e-3)).clip(0.1, 20)
+
+
 class Canvas:
     """The image of a group: which shape and triangle each pixel is on, and where that is in the car."""
 
@@ -184,36 +206,62 @@ class Canvas:
         order = np.argsort(shape, kind="stable")
         self.pixels = np.flatnonzero(used)[order]
         self.ends = np.searchsorted(shape[order], np.arange(len(shapes) + 1))
+        self.fine = np.concatenate([millimetres(shape, laid) for shape, laid in zip(shapes, unfolded)])  # per pixel, on each triangle
         self.light, self.sure = np.zeros((SIZE, SIZE, 3), np.float32), np.zeros((SIZE, SIZE), np.float32)
         self.used = {}  # how many pixels of a shape come from which photo
 
     def of(self, number):
-        """The pixels of a shape, their places in the car and the directions in which the surface faces there."""
-        shape, unfolded = self.shapes[number], self.unfolded[number]
-        pixels = self.pixels[self.ends[number]:self.ends[number + 1]]
-        corners = unfolded.corners[unfolded.triangles[self.triangle.ravel()[pixels] - self.starts[number]]]
-        shares = self.shares.reshape(-1, 3)[pixels]
-        points, normals = (np.einsum("ij,ijk->ik", shares, values[corners]) for values in (shape.points, shape.normals))
-        return pixels, points, unit(normals)
+        """The pixels of a shape, their places in the car, the directions in which the surface faces there, and how many
+        millimetres of it each covers."""
+        shape = self.shapes[number]
+        pixels, points, normals = self.spread(number, shape.points, shape.normals)
+        return pixels, points, unit(normals), self.fine[self.triangle.ravel()[pixels]]
+
+    def spread(self, number, *known):
+        """The pixels of a shape, and there each of these values, which are known at its corners."""
+        laid, pixels = self.unfolded[number], self.pixels[self.ends[number]:self.ends[number + 1]]
+        corners = laid.corners[laid.triangles[self.triangle.ravel()[pixels] - self.starts[number]]]
+        return pixels, *(np.einsum("ij,ijk->ik", self.shares.reshape(-1, 3)[pixels], values[corners]) for values in known)
 
 
 class Ground:
-    """Spots on those shapes of a group that have a place in the image and belong to `members`. With `only`, no farther than
-    `apart` from these places."""
+    """Spots on the wanted triangles of shapes. `part` has the number of each one's shape, `uniform` says whether its material
+    has one colour throughout. With `only`, no farther than `apart` from these places."""
 
-    def __init__(self, shapes, unfolded, members, apart, only=None):
-        points, normals, part = [], [], []
-        for number in members:
-            shape, laid = shapes[number], unfolded[number]
-            faces = shape.faces[laid.kept[:laid.inside]]
-            triangle, shares = spots.scatter(shape.points[faces], apart)
-            points.append(np.einsum("ij,ijk->ik", shares, shape.points[faces[triangle]]))
-            normals.append(np.einsum("ij,ijk->ik", shares, shape.normals[faces[triangle]]))
-            part.append(np.full(len(triangle), number))
-        points, normals, part = np.vstack(points), unit(np.vstack(normals)), np.concatenate(part)
+    def __init__(self, found, numbers, apart, only=None):
+        points, normals, part, triangles = [], [], [], []
+        for number, (shape, wanted, _) in zip(numbers, found):
+            faces = np.flatnonzero(wanted)
+            triangle, shares = spots.scatter(shape.points[shape.faces[faces]], apart / (1 + (number >= TINY)))
+            corners = shape.faces[faces[triangle]]
+            points.append(np.einsum("ij,ijk->ik", shares, shape.points[corners]))
+            normals.append(np.einsum("ij,ijk->ik", shares, shape.normals[corners]))
+            part.append(np.full(len(triangle), number)), triangles.append(faces[triangle])
+        points, normals, part, triangles = np.vstack(points), unit(np.vstack(normals)), np.concatenate(part), np.concatenate(triangles)
         good = np.ones(len(points), bool) if only is None else cKDTree(only).query(points)[0] < max(apart, GRAIN)
-        self.points, self.normals, self.part, self.apart = points[good], normals[good], part[good], apart
+        self.points, self.normals, self.part, self.triangle, self.apart = points[good], normals[good], part[good], triangles[good], apart
         self.links = choose.neighbours(self.points, self.normals, self.part, 2.8 * apart)
+        self.uniform = np.isin(self.part, [number for number, (shape, _, _) in zip(numbers, found) if UNIFORM.search(shape.material)])
+
+
+def by_detail(found, ground, shown):
+    """How many millimetres a pixel should cover on each triangle: less where the photos show print or other fine things."""
+    best, good = np.zeros(shown.many, np.float32), (shown.clear > 2) & (shown.size < 1.5)
+    np.maximum.at(best, shown.spot[good], shown.crisp[good])
+    detail = np.sqrt(choose.smooth(ground.links, best[:, None] ** 2, best > 0, 6)[0][:, 0])
+    result = []
+    for number, (shape, wanted, fine) in enumerate(found):
+        mine = np.flatnonzero(ground.part == number)
+        value = np.full(len(shape.faces), USUAL / 2)
+        if len(mine):
+            on, count = ground.triangle[mine], np.bincount(ground.triangle[mine], minlength=len(value))
+            value = np.bincount(on, detail[mine], len(value)) / np.maximum(count, 1)
+            empty = wanted & (count == 0)
+            if empty.any():
+                near = cKDTree(ground.points[mine]).query(shape.points[shape.faces[empty]].mean(1))[1]
+                value[empty] = detail[mine[near]]
+        result.append((fine * np.clip((USUAL / np.maximum(value, 1e-3)) ** 0.7, *SPREAD))[wanted])
+    return result
 
 
 def surround(ground, colour, known):
@@ -236,15 +284,15 @@ def without_cast(colour):
     return grey[:, None] + (colour - grey[:, None]) * keep
 
 
-def bake(canvas, ground, shown, entry, evened, fine, shots, picture):
+def bake(canvas, ground, shown, entry, evened, shots, picture):
     """Paints each pixel of these shapes: with the light of the photos that its nearest spots chose."""
     known = entry >= 0
     photo = np.where(known, shown.photo[entry], -1)
     plain, sure = surround(ground, np.log(evened.usual), known)
     images = lru_cache(PICTURES)(lambda i: light.pyramid(picture(shots[i].time), 4))
     blend = 0.55 * ground.apart
-    for i in sorted(np.unique(ground.part), key=lambda i: canvas.shapes[i].points.mean(0)[0]):  # side by side, so that photos can be kept
-        pixels, points, normals = canvas.of(i)
+    for i in sorted(np.unique(ground.part[ground.part < TINY]), key=lambda i: canvas.shapes[i].points.mean(0)[0]):  # side by side, so that photos can be kept
+        pixels, points, normals, fine = canvas.of(i)
         ours = np.flatnonzero(ground.part == i)
         if not len(pixels):
             continue
@@ -265,7 +313,7 @@ def bake(canvas, ground, shown, entry, evened, fine, shots, picture):
             close = wide[here] * (entries >= 0) + 1e-9 * (chosen[here] == j)
             change, haze = (np.einsum("ij,ijk->ik", close, values[entries]) / close.sum(1)[:, None] for values in (evened.change, evened.haze))
             place, depth = shots[j].project(points[here])
-            found = light.sample_at(images(j), place, np.log2(fine[i] / (1000 * depth / shots[j].focal)), cv2.INTER_CUBIC)
+            found = light.sample_at(images(j), place, np.log2(fine[here] / (1000 * depth / shots[j].focal)) - SHARPER, cv2.INTER_CUBIC)
             found = np.maximum(found, 0) * np.exp(change)
             colour[here] += share[here, None] * np.log(np.maximum(found - haze, 0.3 * found) + choose.DARK)
             total[here] += share[here, None]
@@ -274,6 +322,24 @@ def bake(canvas, ground, shown, entry, evened, fine, shots, picture):
         canvas.light.reshape(-1, 3)[pixels] = colour if COLOURED.search(canvas.shapes[i].material) else without_cast(colour)
         canvas.sure.ravel()[pixels] = np.einsum("ij,ij->i", wide, sure[near]) * np.clip(2.5 - gap[:, 0] / ground.apart, 0, 1)
         canvas.used[i] = used
+
+
+def seams(canvas, surfaces, group):
+    """Places in the image for the seams of the models: those of the leather under each stitch. The photos show the real seams
+    there, a little beside those of the models, and one would see both."""
+    result, numbers = {}, {shape.key: i for i, shape in enumerate(canvas.shapes)}
+    under = {surface.part: surface for surface in surfaces if surface.group == group and surface.shape in numbers}
+    for surface in surfaces:
+        leather = under.get(fit.home(surface.part))
+        if "-stitching" not in surface.part or not leather or surface.shape in result:
+            continue
+        pixels, points, normals = canvas.spread(numbers[leather.shape], leather.points, leather.normals)
+        tree = cKDTree(np.column_stack([points, SIDES * unit(normals)]))
+        middles, ways = (values[surface.faces].mean(1) for values in (surface.points, surface.normals))
+        nearest = pixels[tree.query(np.column_stack([middles, SIDES * unit(ways)]))[1]]
+        places = np.column_stack([nearest % SIZE, nearest // SIZE]) + 0.5
+        result[surface.shape] = surface.faces.ravel(), np.arange(surface.faces.size, dtype=np.int32).reshape(-1, 3), np.repeat(places, 3, 0) / SIZE
+    return result
 
 
 def beyond(canvas):
@@ -285,11 +351,8 @@ def beyond(canvas):
     source[label.ravel()[inside]] = inside
     nearest = source[label.ravel()]
     lights, sure = canvas.light.reshape(-1, 3)[nearest].reshape(canvas.light.shape), canvas.sure.ravel()[nearest].reshape(canvas.sure.shape)
-    for laid in canvas.unfolded:  # the empty spot, where all other triangles are
-        if laid.inside < len(laid.triangles):
-            x, y = laid.places[laid.triangles[-1, 0]].astype(int)
-            here = np.s_[y - unfold.EMPTY // 2 - 2:y + unfold.EMPTY // 2 + 2, x - unfold.EMPTY // 2 - 2:x + unfold.EMPTY // 2 + 2]
-            lights[here], sure[here] = 0.1, 0
+    corner = unfold.EMPTY + 2 * unfold.MARGIN  # where all triangles are that have no place, and what has no places at all
+    lights[:corner, :corner], sure[:corner, :corner] = 0.1, 0
     return lights, sure
 
 
@@ -298,14 +361,14 @@ def code(colour):
     return "#" + "".join(f"{round(float(level)):02x}" for level in light.screen(colour))
 
 
-def describe(canvas, glb, fine, shots):
-    """What the description says about each part."""
-    entries = {}
+def describe(canvas, glb, shots, tiny):
+    """What the description says about each part. `tiny` has the colours of the shapes that are not painted."""
+    entries = {key: (material, 0, np.zeros(len(shots)), colour) for key, (material, colour) in tiny.items()}
     for i, shape in enumerate(canvas.shapes):
-        pixels = canvas.of(i)[0]
+        pixels, _, _, fine = canvas.of(i)
         sure, used = canvas.sure.ravel()[pixels], canvas.used.get(i, np.zeros(len(shots)))
         painted = canvas.light.reshape(-1, 3)[pixels[sure > 0.9]]
-        entries[shape.key] = shape.material, float(sure.sum()) * fine[i] ** 2 / 1e6, used * fine[i] ** 2, code(np.median(painted, axis=0)) if len(painted) > 20 else None
+        entries[shape.key] = shape.material, float((sure * fine**2).sum()) / 1e6, used * np.median(fine) ** 2 if len(fine) else used, code(np.median(painted, axis=0)) if len(painted) > 20 else None
     parts, places = {}, glb.places()
     for number, node in enumerate(glb.scene["nodes"]):
         if "mesh" not in node:
@@ -358,38 +421,47 @@ def paint(group, shots):
     source, studio = hashlib.sha256(model.read_bytes()).hexdigest(), Studio(shots)
     sources = [model, cameras.FILE, *sorted(fit.FOLDER.glob("*.npz")), car.here / "photos.json", *(car.here / f"{name}.py" for name in ("car", "light", "paint", "seen", "spots", "unfold"))]
     copies = [light.flat_file(shot.time) for shot in shots if light.flat_file(shot.time).exists()]
-    found = kept(f"{group}-shapes", sources, lambda: look(studio, group))
+    found, small = kept(f"{group}-shapes", sources, lambda: look(studio, group))
     rusty, places = kept(f"{group}-rust", sources, lambda: look_for_rust(studio, group))
-    plain, found = len(found), found + rusty
-    shapes = [shape for shape, _, _ in found]
-    laid, shrink = kept(f"{group}-places", sources, lambda: unfold.unfold([(shape.true * 1000, shape.normals, shape.faces, wanted, fine) for shape, wanted, fine in found], SIZE, say))
-    fine = [goal / shrink for _, _, goal in found]
-    canvas, apart = Canvas(shapes, laid), APART * FINE.get(group, FINE_ELSE) / 1000
-    for name, members, only, picture in (("all", range(plain), None, light.picture), ("worn", range(plain, len(found)), places, light.original)):
-        if not members:
-            continue
-        ground = Ground(shapes, laid, members, apart, only)
-        surface = np.array([shape.number for shape in shapes])[ground.part]
-        shown = kept(f"{group}-{name}", sources + copies, lambda: studio.shown(ground.points, ground.normals, surface, picture))
-        say(f"{len(members)} shapes ({name}), {len(shown.spot)} looks at {len(ground.points)} spots")
+    apart, layers, tiny = APART * FINE.get(group, FINE_ELSE) / 1000, [], {}
+    everything = [*range(len(found)), *range(TINY, TINY + len(small))]
+    for name, members, numbers, only, picture in (("all", found + small, everything, None, light.picture), ("worn", rusty, range(len(found), len(found + rusty)), places, light.original)):
+        if members:
+            ground = Ground(members, numbers, apart, only)
+            surface = np.array([shape.number for shape, _, _ in members])[np.searchsorted(numbers, ground.part)]
+            shown = kept(f"{group}-{name}", sources + copies, lambda: studio.shown(ground.points, ground.normals, surface, picture))
+            say(f"{len(members)} shapes ({name}), {len(shown.spot)} looks at {len(ground.points)} spots")
+            layers.append((name, ground, shown, picture))
+    fine = by_detail(found, *layers[0][1:3]) + [np.full(wanted.sum(), goal) for _, wanted, goal in rusty]
+    shapes = [shape for shape, _, _ in found + rusty]
+    laid = kept(f"{group}-places", sources + copies, lambda: unfold.unfold([(shape.true * 1000, shape.normals, shape.faces, wanted, size) for (shape, wanted, _), size in zip(found + rusty, fine)], SIZE, say))
+    canvas = Canvas(shapes, laid)
+    goal = np.array([np.median(canvas.of(i)[3]) if len(canvas.of(i)[0]) else 1 for i in range(len(shapes))] + [1])
+    for name, ground, shown, picture in layers:
         evened = choose.Evened(shown, ground)
         if name == "worn":
             evened.brighten(RUST)
-        cost = choose.costs(shown, ground, evened, np.array(fine)[ground.part])
+        cost = choose.costs(shown, ground, evened, goal[np.minimum(ground.part, len(shapes))])
         entry = choose.pick(shown, ground.links, cost)
         entry[~evened.known | (cost[entry] > choose.TOO_BAD)] = -1
-        say("chose the photos")
-        bake(canvas, ground, shown, entry, evened, fine, shots, picture)
+        say(f"chose the photos ({name})")
+        for number, (shape, _, _) in enumerate(small, TINY) if name == "all" else ():
+            colours = evened.usual[(ground.part == number) & (entry >= 0)]
+            if len(colours) > 4:
+                colour = np.median(colours, axis=0, keepdims=True)
+                tiny[shape.key] = shape.material, code((colour if COLOURED.search(shape.material) else without_cast(colour))[0])
+        bake(canvas, ground, shown, entry, evened, shots, picture)
         say("painted")
     if hashlib.sha256(model.read_bytes()).hexdigest() != source:
         return say(f"{group}: its models have changed meanwhile, so run this again")
     OUT.mkdir(parents=True, exist_ok=True)
     glb = Glb(model)
-    parts = describe(canvas, glb, fine, studio.shots)
+    parts = describe(canvas, glb, shots, tiny)
     quality = write(canvas, OUT / f"{group}.webp")
-    glb.save(OUT / f"{group}.glb", {shape.key: (u.corners, u.triangles, u.places / SIZE) for shape, u in zip(shapes, laid)})
-    (OUT / f"{group}.json").write_text(json.dumps({"source": source, "texel": round(min(fine), 2), "parts": parts}, indent=1))
-    say(f"{group}: {len(parts)} parts, {(OUT / f'{group}.webp').stat().st_size / 1e6:.1f} MB at quality {quality}")
+    places = {shape.key: (u.corners, u.triangles, u.places / SIZE) for shape, u in zip(shapes, laid)}
+    glb.save(OUT / f"{group}.glb", {**places, **seams(canvas, studio.models.surfaces, group)})
+    (OUT / f"{group}.json").write_text(json.dumps({"source": source, "texel": round(float(np.median(canvas.fine[canvas.triangle[canvas.triangle >= 0]])), 2), "parts": parts}, indent=1))
+    say(f"{group}: {sum(part['seen'] > 0 for part in parts.values())} parts painted, {len(parts)} with a colour, {(OUT / f'{group}.webp').stat().st_size / 1e6:.1f} MB at quality {quality}")
 
 
 def changed(group):

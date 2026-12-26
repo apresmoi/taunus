@@ -20,7 +20,7 @@ from sizes import HERE
 sys.path.insert(0, str(HERE.parent))
 import frame  # noqa: E402
 
-FOLDER, WEB = HERE / "pictures", HERE.parent.parent / "web/public"
+FOLDER, PRIVATE = HERE / "pictures", HERE.parent.parent / "web/public/cars/1983-gt-coupe/private"
 
 
 def load():
@@ -105,7 +105,7 @@ def in_the_photos(meshes):
     plain = [(origin + p @ axes.T / 1000, f, c) for p, f, c in scene(meshes)]
     for name in ("161553", "151120", "162035", "151105", "161957"):
         camera = seen[name]
-        photo = np.asarray(Image.open(WEB / "car/photos/large" / camera.file).convert("RGB"))
+        photo = np.asarray(Image.open(PRIVATE / "photos/large" / camera.file).convert("RGB"))
         height, width = photo.shape[:2]
         right, up, back = camera.turn.T
         view = View.like(camera.position, [right, up, -back], camera.focal, (width, height))
@@ -119,7 +119,7 @@ def in_the_photos(meshes):
 def in_the_scan(meshes):
     """The scan of the engine bay, cut lengthwise along the engine, with the model inside."""
     import trimesh
-    bay = trimesh.load(WEB / "engine-bay.glb", force="mesh", process=False)
+    bay = trimesh.load(PRIVATE / "scan/engine-bay.glb", force="mesh", process=False)
     texture = np.asarray(bay.visual.material.baseColorTexture.convert("RGB"))
     middle = bay.visual.uv[bay.faces].mean(1)
     h, w = texture.shape[:2]

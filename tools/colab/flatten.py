@@ -164,7 +164,8 @@ class Car:
         shape = photo.height // step, photo.width // step
         y, x = (np.indices(shape).reshape(2, -1) + 0.5) * step
         start, ways = sight(photo, np.column_stack([x, y]))
-        places, line, face = rays.intersects_location(np.tile(start, (len(ways), 1)), ways, multiple_hits=False)
+        # Nothing was closer than 7 cm. Right under the hood the camera would be a centimetre inside its skin.
+        places, line, face = rays.intersects_location(start + 0.04 * ways, ways, multiple_hits=False)
         far = np.linalg.norm(places - start, axis=1)
         return shape, line, places, far, np.abs((facing[face] * ways[line]).sum(1)), owners[face], mirrors[face]
 
@@ -281,7 +282,7 @@ def agree(times, car):
 def curve(colours):
     """Sets the brightness, on logarithms. The model sees white and black a little too alike: with CONTRAST and BRIGHTER
     the white of the battery's label comes out at 71 % in the middle of the 21 photos that show it (it should be about
-    75 %), clean rubber at 4 to 5 %, and the dusty hoses at 6 to 10 %. It sees shiny black things too dark: LIFT brings
+    75 %), clean rubber at 4 to 5 %, and the dusty hoses at 6 to 17 %. It sees shiny black things too dark: LIFT brings
     back a little, so that black plastic and leather reflect 2 to 3 %. Nothing gets brighter than 90 %. This also takes
     out the chance colours of what is almost black."""
     # Large areas and strong edges, without the small detail, which is to stay as it is

@@ -19,7 +19,7 @@ Each folder holds one group of parts, built to true size by scripts, so that a c
 
 Metres. **+X is the driver's side** (the car's left), **+Y is up, +Z is forward**. The origin is on the road, midway between the four wheels. `body/measurements.py` defines it and holds the measured places of the wheels.
 
-`frame.py` converts to and from the photographic scan (`web/public/engine-bay.glb`, `web/public/cameras.json`) and the whole-car photo cameras (`web/public/car/cameras.json`).
+`frame.py` converts to and from the photographic scan (`scan/` in the website's private folder) and the whole-car photo cameras (its `photos/cameras.json`).
 
 `photos.py` measures in the owner's photos: it shows parts of them with a pixel ruler, and tells where in the car a spot lies that two or more photos show. It uses the better cameras in `cameras.json` for the photos from underneath.
 
@@ -27,7 +27,7 @@ Metres. **+X is the driver's side** (the car's left), **+Y is up, +Z is forward*
 
 ## Files
 
-`<folder>/<folder>.glb`: one named node per part, in metres in the car's frame, so it needs no placing. One plain material per part, no textures and no gloss: the website gives each material its real look by its name (`web/src/look/finishes.ts`), and `tools/paint` lays the owner's photos over the parts. Several equal parts (four pistons) are separate nodes that share one mesh.
+`<folder>/<folder>.glb`: one named node per part, in metres in the car's frame, so it needs no placing. One plain material per part, no textures and no gloss: the website gives each material its real look by its name (`web/src/viewer/look/finishes.ts`), and `tools/paint` lays the owner's photos over the parts. Several equal parts (four pistons) are separate nodes that share one mesh.
 
 `<folder>/<folder>.json`:
 

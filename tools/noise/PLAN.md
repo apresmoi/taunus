@@ -1,23 +1,27 @@
-# 27 December • Two microphones
+# Two microphones and a phone
 
-Work [outdoors](https://archive.cdc.gov/www_cdc_gov/digital-social-media-tools/cdctv/carbon-monoxide/quiet-killer-carbon-monoxide-transcript.html), on level ground. [Chock the wheels, handbrake on, gearbox in neutral](https://www.hse.gov.uk/MVR/introduction.htm). Secure the hood open. Move gear only with the key out, everything stopped and cool. No one under the car. Keep mics and stands **at least 15 cm from belts, pulleys, fan and exhaust**. Check on the real car. Skip any spot you can't reach or secure safely.
+Work outdoors, on level ground, wheels chocked, handbrake on, gearbox in neutral. Move the mics only with the key out and everything stopped. No one under the car. Skip any spot that can't be reached safely.
 
-**Leave one mic on a firm stand above the middle of the radiator**, about 23 cm above its top, at (0, 102, 177). Keep it there all day. Use stands or clips on fixed bodywork. Keep both mics off the engine. The phone films from its tripod, in one spot all day, clear of both mics.
+**Both mics hold by their magnets on the bodywork**, with a thin cloth between so that nothing buzzes, or lie on the ground. A mic that lies on a panel hears no echo from it. Never on the engine, the radiator or the air filter: they shake and get hot. DJI rates the Mic 2 up to 45 °C, so take them off between runs, and before the hood is shut. The phone films from its mount on the hood, tied with a cord. It is not used to locate anything.
 
-Numbers are cm (across from centre, height off ground, forward from halfway between axles). Plus is the driver's side, minus the battery side. The front wheel centres are at 129 forward. Aim for the mic opening. Take two photos from different sides with a ruler. Note any change.
+**One mic stays on the driver's fender ledge all day**, where it was on 24 December, at (60, 83, 118).
 
-1. Rear centre, above the wall behind the valve cover (0, 92, 98). Also the place for the cold run.
-2. Battery side inner fender, just behind the battery (−55, 87, 132).
-3. Low on the ground, in front of the steering pump (+39, 9, 175).
-4. Low on the ground, in front of the alternator and A/C (−39, 9, 175).
-5. Driver's inner fender, ahead of the brake booster (+55, 87, 132).
-6. Low on the ground, battery side of the starter (−29, 6, 130).
-7. Above the round brake booster at the back (+38, 93, 102).
-8. Rear corner on the battery side, above the inner fender (−46, 92, 100).
-9. Low on the ground, under the front edge of the oil pan (0, 6, 155).
-10. Above the air filter lid (+15, 100, 130).
-11. Above the steering pump, toward the driver's headlight (+38, 96, 163).
-12. Above the spark plugs, beside the valve cover (−18, 98, 128).
+Numbers are cm (across from centre, height off ground, forward from halfway between axles). Plus is the driver's side, minus the battery side. Take two photos of every place. The real spot is read from them.
+
+1. Battery side ledge, where the mic was on 24 December (−59, 83, 117). Also the place for the cold run.
+2. On the ground, driver's side, 30 cm in from the bumper (39, 3, 175).
+3. Middle of the panel in front of the windscreen (0, 94, 87).
+4. On the ground, battery side, 30 cm in from the bumper (−39, 3, 175).
+5. Crossbar above the radiator, driver's end (48, 78, 180).
+6. Battery side ledge, at the front (−63, 80, 160).
+7. Crossbar, middle (−10, 78, 182).
+8. On the ground, middle, 50 cm in from the bumper (0, 3, 155).
+9. Driver's ledge, at the front (63, 80, 160).
+10. Crossbar, battery end (−48, 78, 180).
+11. Panel in front of the windscreen, battery side (−40, 93, 84).
+12. The same, driver's side (40, 93, 84).
+
+The order counts more than the number. In simulations the noises came out about 4 cm off with the first six, 8 cm with four, and with fewer often on the wrong part.
 
 ## Once, with the engine cold
 
@@ -25,8 +29,7 @@ Numbers are cm (across from centre, height off ground, forward from halfway betw
 
 ## Each time, warm, from 1 again
 
-- Record a fresh pair of WAVs, and film. Same gain and settings all day, noise reduction off. Say the number and place.
-- Five light sharp clicks 2 cm beside the fixed mic, one second apart. Wait 3 seconds. Five beside the other. Don't touch them. **For low spots**, do both sets with the moving mic on a mark 40 cm to the driver's side of the fixed one, at the same height. Then slide it in from the front on a low tray with a long handle. Keep clear of the wheels.
+- Record a fresh pair of WAVs, and film. Same gain and settings all day, noise reduction off, the furry windshields on or off for all. Say the number.
+- Five light sharp clicks 2 cm beside the fixed mic, one second apart. Wait 3 seconds. Five beside the other. Don't touch them. **For places on the ground**, do both sets with the moving mic on the ledge 40 cm in front of the fixed one. Then put it in its place from the front.
 - Leave 4 quiet seconds. Start, idle 30 seconds. Hold near 2,000 rpm for 10 seconds, then three gentle revs. Idle 10 seconds. Switch off. Wait for silence and 5 more seconds.
-- **Keep recording. Repeat both sets of clicks in the same order** (bring the low mic back to its mark first). This measures how the clocks drift. Stop both recordings.
-- Keep belts on for the list. Leave any belt test to a mechanic who can check what else it drives. If safe, repeat spot 11 warm with all belts, then with just one accessory belt off at a time, at matching idle. Label each pair. Changing the spot or engine speed can hide a noise too.
+- **Keep recording. Repeat both sets of clicks in the same order** (a mic on the ground goes back to the ledge first). This measures how the clocks drift. Stop everything.

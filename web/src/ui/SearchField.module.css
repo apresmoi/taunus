@@ -1,0 +1,10 @@
+.field {
+  width: 100%;
+  height: var(--control);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: #0000004d;
+}

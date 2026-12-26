@@ -20,11 +20,12 @@ import trimesh
 from scipy.spatial.transform import Rotation
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 
+from places import PRIVATE, PUBLISHED
+
 project = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project / "models"))
 from frame import level_to_car, scan_to_car  # noqa: E402
 
-web = project / "web/public"
 TURNED = {1: 0, 3: 180, 6: 90, 8: -90}  # degrees by which an upright photo is turned against the sensor
 CLOSE = 0.12  # metres that the lines from two photos may miss each other by
 AGREE = 0.3  # metres between the places that two photos point at on the models
@@ -33,14 +34,14 @@ CAR = np.array([[-0.95, 0, -2.35], [0.95, 1.4, 2.2]])  # its size, in its own fr
 
 @cache
 def cameras(file):
-    return {camera["file"][9:15]: camera for camera in json.loads((web / file).read_text())}
+    return {camera["file"][9:15]: camera for camera in json.loads((PRIVATE / file).read_text())}
 
 
 @cache
 def rays(kind):
     if kind == "scan":
-        return RayMeshIntersector(trimesh.load(web / "engine-bay.glb", force="mesh", process=False))
-    files = sorted((web / "models").glob("*.glb"))
+        return RayMeshIntersector(trimesh.load(PRIVATE / "scan/engine-bay.glb", force="mesh", process=False))
+    files = sorted((PUBLISHED / "models").glob("*.glb"))
     if not files:
         return None
     return RayMeshIntersector(trimesh.util.concatenate([trimesh.load(file, force="mesh", process=False) for file in files]))
@@ -65,7 +66,7 @@ def first_hit(mesh, origin, direction):
 
 
 def on_scan(photo):
-    camera = cameras("cameras.json").get(photo["time"])
+    camera = cameras("scan/cameras.json").get(photo["time"])
     return first_hit(rays("scan"), *line_of_sight(camera, photo["x"], photo["y"])) if camera else None
 
 
@@ -82,7 +83,7 @@ def crossing(lines):
 def on_car(photos, area):
     lines = []
     for photo in photos:
-        camera = cameras("car/cameras.json").get(photo["time"])
+        camera = cameras("photos/cameras.json").get(photo["time"])
         if camera:
             origin, direction = line_of_sight(camera, photo["x"], photo["y"])
             start, end = level_to_car([origin, origin + direction])

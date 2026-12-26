@@ -1,0 +1,136 @@
+.aside {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: var(--panel);
+  min-height: 0;
+}
+
+.aside a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.header {
+  padding: 16px 17px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  line-height: 1.2;
+  font-size: 17px;
+}
+
+.header small {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+.progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 9px 0;
+  accent-color: var(--fits);
+}
+
+.header a {
+  display: block;
+  padding: 6px 0;
+  text-decoration: none;
+}
+
+.header .nextLink {
+  color: var(--accent);
+}
+
+.stages {
+  padding: 0 7px 16px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.stages h3 {
+  margin: 18px 10px 6px;
+  line-height: 1.2;
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 31px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.step small {
+  display: block;
+  color: var(--quiet);
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.index {
+  border: 1px solid var(--line);
+  padding: 4px 0;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.step[data-state='Can’t yet'],
+.step[data-state='Skipped'] {
+  color: var(--quiet);
+}
+
+.step[data-state='Needs work'] small {
+  color: var(--accent);
+}
+
+.step[data-state='Good'] small {
+  color: var(--fits);
+}
+
+.step[aria-current] {
+  background: #ffffff16;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.step[aria-current] .index {
+  background: var(--accent);
+  color: #1c1d1f;
+  font-weight: bold;
+}
+
+@media (hover: hover) {
+  .step:hover {
+    background-color: #ffffff1c;
+  }
+
+  .aside a:hover {
+    color: white;
+  }
+}
+
+@media (max-width: 850px) {
+  .step {
+    font-size: 16px;
+  }
+
+  .header a {
+    font-size: 15px;
+  }
+}

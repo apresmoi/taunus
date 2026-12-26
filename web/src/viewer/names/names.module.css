@@ -1,0 +1,209 @@
+/* The layers over a 3D view that hold its names */
+.layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.layer button {
+  pointer-events: auto;
+}
+
+/* Names attached to spots on the model, each with a dot there */
+
+.tag {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  height: auto;
+  padding: 2px 8px 2px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  background: var(--panel);
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.suspect {
+  --dot: #a8562f;
+
+  color: var(--quiet);
+}
+
+.mic {
+  --dot: #7fd1ff;
+}
+
+.fine {
+  --dot: var(--in-line);
+}
+
+.ford {
+  --dot: var(--fords);
+}
+
+.flipped {
+  left: auto;
+  right: 100%;
+  padding: 2px 16px 2px 8px;
+}
+
+.flipped::before {
+  left: auto;
+  right: -4px;
+}
+
+.buried {
+  opacity: 0.6;
+}
+
+/* Only the dot of a name that has no room. A mouse over it brings the name back. */
+.small {
+  overflow: visible;
+}
+
+.small:not(:hover) {
+  width: 8px;
+  padding-inline: 0;
+  color: transparent;
+  text-shadow: none;
+  background: none;
+}
+
+.tag:is(button):hover {
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .tag:is(button):hover {
+    color: var(--ink);
+    background: var(--text);
+  }
+}
+
+/* Titles without a dot: of an assembly or a part, over the middle of it, and of a plan, over its corner */
+
+.title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  padding: 0;
+  font-weight: 600;
+  color: var(--ink);
+  text-shadow: 0 0 3px var(--background), 0 0 6px var(--background);
+}
+
+.title.small:not(:hover) {
+  color: transparent;
+  text-shadow: none;
+}
+
+.unit,
+.piece {
+  max-width: 134px;
+  padding-bottom: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  text-wrap: balance;
+  text-align: center;
+  transform: translate(-50%, -100%);
+}
+
+.piece {
+  max-width: 112px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+.plan {
+  font-size: 14px;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  transform: translate(0, -100%);
+}
+
+@media (hover: hover) {
+  .title:is(button):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* As wide as a plan on the sheet */
+@media (max-width: 700px) {
+  .plan {
+    max-width: 21vw;
+    font-size: 12.5px;
+    line-height: 14px;
+    white-space: normal;
+  }
+}
+
+/* Names on everything in view, with lines to their parts */
+
+.layer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layer line {
+  stroke: #1c1d1fb3;
+  stroke-width: 1.2;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--panel);
+}
+
+@media (hover: hover) {
+  .label:hover {
+    color: var(--ink);
+    background: var(--accent);
+  }
+}
+
+/* The name of what the mouse points at */
+.pointed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.pointed span {
+  color: var(--quiet);
+}

@@ -1,0 +1,102 @@
+/* What every page shares: colours, sizes, and how plain elements look. Everything else is in the CSS module
+   beside its component. */
+
+:root {
+  --background: #2b2d30;
+  --panel: #1c1d1fe6;
+  --ink: #1c1d1f; /* on light things, and what is dark throughout */
+  --line: #ffffff26;
+  --text: #ededeb;
+  --quiet: #b1b4b8;
+  --accent: #ff7f45; /* the spark plug leads. The same in viewer/car/car-scene.ts */
+  --fits: #7fd99a;
+  --depends: #f3c64f;
+  --fords: #3d8fd1; /* the same in viewer/car/car-scene.ts and rulers.ts */
+  --in-line: #2f8f55;
+  --control: 34px;
+  --thumb: 56px;
+  --gap: 12px;
+  --top: max(var(--gap), env(safe-area-inset-top));
+  --left: max(var(--gap), env(safe-area-inset-left));
+  --right: max(var(--gap), env(safe-area-inset-right));
+  color-scheme: dark;
+  font: 13px/1.35 system-ui, sans-serif;
+  color: var(--text);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control: 42px;
+    --thumb: 60px;
+    --gap: 8px;
+  }
+}
+
+@media (max-height: 480px) {
+  :root {
+    --control: 36px;
+    --thumb: 40px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  height: var(--control);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Safari on phones zooms into fields with smaller text. */
+@media (pointer: coarse) {
+  input[type='search'] {
+    font-size: 16px !important;
+  }
+}
+
+/* Said in passing */
+.quiet {
+  color: var(--quiet);
+}
+
+/* Words for a wide window, and a sign for a narrow one */
+.short {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

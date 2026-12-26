@@ -4,7 +4,7 @@
 
 Writes next to this file:
   taunus-coupe.glb   named nodes in metres, +X the driver's side, +Y up, +Z forward, origin on the road between the wheels
-  placement.json     carries it into the level coordinates of web/public/car/cameras.json
+  placement.json     carries it into the level coordinates of the website's photos/cameras.json
   body.json          the names, catalogue numbers and exploded view of the parts, see ../FORMAT.md
 
 Every size is in measurements.py. shell.py turns them into one smooth skin, panels.py cuts it along the shut lines,

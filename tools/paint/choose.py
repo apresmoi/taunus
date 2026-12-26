@@ -144,9 +144,11 @@ class Evened:
         trust = np.minimum(1, 1.2 / shown.size) * np.clip((shown.clear - 0.8) / 2.5, 0.02, 1) * np.where(shown.flat, 1, UNFLAT)
         lighter = even(shown, colour, trust)
         level = colour - lighter[shown.photo]
-        self.spilt = self.other_things(shown, links, level, lighter, middle(shown, level, trust))
+        self.spilt = self.other_things(shown, links, level, lighter, middle(shown, level, trust)) | self.strangers(shown, ground)
         trust = trust * np.where(self.spilt, 1e-4, 1)
         off = level - middle(shown, level, trust)[shown.spot]
+        # What differs from its surroundings, such as rust that lies a little beside itself, must not tinge them
+        trust = trust / (1 + (np.abs(off - smooth_each(shown, links, off, trust, 12)).max(1) / 0.15) ** 2)
         slow = smooth_each(shown, links, off, trust, 12)
         self.patchy, self.uneven = np.abs(off - slow).mean(1), np.abs(slow).mean(1)
         self.known = np.bincount(shown.spot, ~self.spilt & (shown.clear > 0.3), shown.many) > 0
@@ -157,12 +159,33 @@ class Evened:
         grey = (slow @ GREY)[:, None]
         self.change = -grey - np.clip(slow - grey, -TINT, TINT) - lighter[shown.photo]
         self.usual = np.exp(self.usual)
-        self.haze = smooth_each(shown, links, shown.light * np.exp(self.change) - self.usual[shown.spot], trust, 8)
+        self.haze = smooth_each(shown, links, shown.light * np.exp(self.change) - self.usual[shown.spot], trust, 16)
 
     def brighten(self, light):
         """Makes the whole as light as this, where the photos themselves can't tell."""
         by = light / np.median(self.usual @ GREY)
         self.usual, self.change, self.haze = self.usual * by, self.change + np.log(by), self.haze * by
+
+    def strangers(self, shown, ground):
+        """Entries in a strong colour, such as that of a red wire or of leaves, on a part that has another colour, and grey ones
+        on a part that is of one strong colour throughout, such as wood, if most of the photos of the spot don't show it, or if
+        there are too few to tell. Rust is not as strong."""
+        red, green, blue = shown.light.T
+        strong = 1 - shown.light.min(1) / np.maximum(shown.light.max(1), 1e-6)
+        vivid = (shown.light @ GREY > 0.03) & ((strong > 0.9) | ((green > red) & (strong > 0.55)) | ((blue > 1.2 * green) & (strong > 0.65)))
+        count, parts = np.bincount(shown.spot, minlength=shown.many), ground.part.max() + 1
+
+        def rare(entries):
+            often = np.bincount(shown.spot, entries, shown.many)
+            return entries & ~((often > 0.6 * count) & (often >= 3))[shown.spot]
+
+        def own(entries, share):
+            """Whether this is what the part of each entry mostly looks like."""
+            mostly = (count > 0) & (np.bincount(shown.spot, entries, shown.many) > 0.6 * count)
+            return (np.bincount(ground.part, mostly, parts) > share * np.bincount(ground.part, count > 0, parts))[ground.part[shown.spot]]
+
+        coloured = own(strong > 0.8, 0.5) & ground.uniform[shown.spot]
+        return (rare(vivid) & ~own(vivid, 0.4)) | (rare(strong < 0.55) & coloured)
 
     def other_things(self, shown, links, level, lighter, seen):
         """Entries near an outline that look like what is on its other side, and not like the part farther inside."""
@@ -175,10 +198,12 @@ class Evened:
         weight = np.clip(clear / np.maximum(around, 0.1) - 0.3, 0, 1) ** 2
         inside, reached = smooth(links, seen, weight, 50)
         from_inside = np.abs(level - inside[shown.spot]).max(1)
-        from_behind = np.abs(level - (logs(shown.behind) - lighter[shown.photo])).max(1)
-        beyond = (shown.clear < EDGE) & (from_inside > STRANGE) & (from_behind < 0.6 * from_inside) & (reached[shown.spot] > 1e-4)
+        behind = np.abs(level[:, None] - (logs(shown.behind) - lighter[shown.photo][:, None])).max(2)
+        from_behind, bright = behind.min(1), shown.behind[np.arange(len(level)), behind.argmin(1)] @ GREY
+        reach = EDGE * np.clip(from_inside / 0.8, 1, 2.5)  # the stranger it is, the farther from the edge it may be
+        beyond = (shown.clear < reach) & (from_inside > STRANGE) & (from_behind < 0.6 * from_inside) & (reached[shown.spot] > 1e-4)
         # A thin edge has no inside to compare with. If it looks like the road or the sky behind it, that is what one sees
-        return beyond | ((shown.clear < THIN) & (from_behind < 0.35) & (shown.behind @ GREY > BRIGHT))
+        return beyond | ((shown.clear < THIN) & (from_behind < 0.35) & (bright > BRIGHT))
 
 
 def most(links, values):

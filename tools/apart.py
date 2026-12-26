@@ -20,7 +20,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-public = Path(__file__).resolve().parents[1] / "web/public"
+from places import PUBLISHED, ROOT
 
 # Follow each circuit from union to union. The breather has a loose end on this car.
 ROUTES = """
@@ -329,7 +329,7 @@ PART_ROWS = {
 
 
 def read():
-    spec = json.loads((public.parents[1] / "models/plans.json").read_text())["plans"]
+    spec = json.loads((ROOT / "models/plans.json").read_text())["plans"]
     plans = [{k: plan[k] for k in ("id", "name", "es")} for plan in spec]
     units, rules, parts = {}, [], {}
     for plan in spec:
@@ -340,12 +340,12 @@ def read():
             units[uid] = {"id": uid, "name": assembly["name"], "plan": plan["id"]}
             rules.extend((pattern, uid) for pattern in assembly["parts"])
 
-    models = json.loads((public / "models/models.json").read_text())
+    models = json.loads((PUBLISHED / "models/models.json").read_text())
     for group in models["groups"]:
         if group["id"] == "own":
             continue
         entries = {p["node"]: p for p in models["parts"] if p["group"] == group["id"]}
-        scene = trimesh.load_scene(public / group["file"], process=False)
+        scene = trimesh.load_scene(PUBLISHED / group["file"], process=False)
         meshes = defaultdict(list)
         # A door can own several meshes as well as a separately moving window.
         for child in sorted(scene.graph.nodes_geometry):
@@ -832,7 +832,7 @@ def main():
         "outline": edge,
         "lines": lines,
     }
-    (public / "models/apart.json").write_text(json.dumps(data) + "\n")
+    (PUBLISHED / "models/apart.json").write_text(json.dumps(data) + "\n")
     missing = set(parts) - {key for link in links for key in link["parts"]}
     print(f"{len(plans)} plans, {len(units)} assemblies, {len(parts)} parts, {len(links)} links, {len(missing)} without a link", *sorted(missing))
     for plan, drawings in [(True, layouts), (False, members)]:

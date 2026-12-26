@@ -1,0 +1,332 @@
+// The car in 3D, and what can be done with it. The page around it shows `state`, calls the methods, and does
+// what the viewer requests when something on the car was clicked.
+
+import { MathUtils, Sphere, Vector3 } from 'three';
+import { createStore } from 'zustand/vanilla';
+import { fileOf } from '../../cars/car';
+import type { Car } from '../../cars/types';
+import { type Alignment, loadAlignment } from '../../data/alignment';
+import { Failing } from '../../data/failing';
+import { listen } from '../camera/input';
+import { Orbit, type Side } from '../camera/orbit';
+import { addCanvas } from '../canvas';
+import type { Covers } from '../covers';
+import { addLayer } from '../names/elements';
+import { Labels } from '../names/labels';
+import { type Mark, Marks } from '../names/marks';
+import { Pointed } from '../names/pointed';
+import { Tags } from '../names/tags';
+import type { Plan, Unit } from './apart';
+import { type CarPart, CarScene, type Group } from './car-scene';
+import { Comparison } from './comparison';
+import { Diagnosis, HIDDEN_PART } from './diagnosis';
+import type { Gear } from './drive';
+import { shortName } from './kinds';
+import { Plans } from './plans';
+import { RunningEngine } from './running-engine';
+import { SYSTEMS } from './systems';
+import type { View } from './views';
+import { Workbench } from './workbench';
+
+const { degToRad } = MathUtils;
+
+// The opening view: from the front, on the driver's side.
+const HOME = { center: new Vector3(0, 0.6, 0), radius: { wide: 1.75, tall: 2.25 }, azimuth: degToRad(38), polar: degToRad(74) };
+const GROUP_SIZE = 1.1; // how much of the view the ball around a whole group fills; the ball is a loose fit
+const CALM = 220; // milliseconds without a movement, after which the names are put in place anew
+
+export interface CarState {
+  /** Whether the bodywork is see-through. */
+  glass: boolean;
+  /** The ids of what stands open. */
+  open: string[];
+  /** And of the systems that are lit up. */
+  systems: string[];
+  /** Whether everything in view has its name beside it. */
+  named: boolean;
+  /** What has been taken off the car, by its names, the last at the end. */
+  off: string[];
+  /** Whether that is out of sight. */
+  aside: boolean;
+  running: boolean;
+  /** Null until one is chosen. */
+  gear: Gear | null;
+}
+
+const AT_REST: CarState = { glass: false, open: [], systems: [], named: false, off: [], aside: false, running: false, gear: null };
+
+/** What only the page can do. */
+export interface Requests {
+  /** A part was clicked, or nothing. */
+  onPart: (part: CarPart | null) => void;
+  /** A plan or an assembly in it is to be opened, or the sheet with all plans. */
+  onPlan: (plan: Plan | null, unit: Unit | null) => void;
+  /** Something that is out of line or not Ford's was clicked, by its id. */
+  onCompared: (id: string) => void;
+}
+
+export interface CarViewerOptions {
+  /** Gets the canvas and the names. */
+  host: HTMLElement;
+  car: Car;
+  covers: Covers;
+  /** Gets a share from 0 to 1. */
+  onProgress: (share: number) => void;
+  /** Takes everything down again. */
+  signal: AbortSignal;
+}
+
+export class CarViewer {
+  readonly state = createStore<CarState>()(() => AT_REST);
+  requests: Requests = { onPart: () => {}, onPlan: () => {}, onCompared: () => {} };
+
+  readonly camera: Orbit;
+  readonly marks: Marks<CarPart>;
+  readonly plans: Plans;
+  readonly comparison: Comparison | null;
+  readonly diagnosis: Diagnosis;
+  readonly workbench: Workbench;
+  readonly engine: RunningEngine;
+
+  private readonly tags: Tags;
+  private readonly labels: Labels<CarPart>;
+  private readonly pointed: Pointed;
+  /** Whether names on everything are possible: they are for the whole car, the other tabs name what they are about. */
+  private wholeCar = true;
+  /** What there is to see inside the car. As long as there is something, everything around it is glass. */
+  private readonly inside = new Set<'part' | 'systems'>();
+  private due = { picture: true, names: false };
+
+  /** Loads the car. Rejects if the signal stops it on the way. */
+  static async load({ host, car, covers, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
+    const canvas = addCanvas(host, '3D model of the car', signal);
+    const scene = makeScene(canvas);
+    signal.addEventListener('abort', () => scene.dispose());
+    const [alignment] = await Promise.all([
+      loadAlignment(car),
+      scene.load(fileOf(car, ''), car.has.ownModels ? 'private/models/models.json' : 'models/models.json', onProgress, signal),
+    ]);
+    signal.throwIfAborted();
+    return new CarViewer(scene, canvas, host, covers, alignment, signal);
+  }
+
+  private constructor(
+    readonly scene: CarScene,
+    private readonly canvas: HTMLCanvasElement,
+    host: HTMLElement,
+    private readonly covers: Covers,
+    alignment: Alignment | null,
+    signal: AbortSignal,
+  ) {
+    const layer = () => addLayer(host, signal);
+    this.camera = new Orbit(scene.camera, (x, y) => scene.pick(x, y)?.point ?? null, HOME);
+    this.tags = new Tags(layer(), scene.camera, scene);
+    this.marks = new Marks<CarPart>(scene, this.tags, () => this.redraw());
+    this.labels = new Labels<CarPart>(layer(), scene.camera);
+    this.labels.onChoose = (part) => this.requests.onPart(part);
+    this.plans = new Plans(this, layer());
+    this.comparison = alignment && new Comparison(this, alignment, layer());
+    this.diagnosis = new Diagnosis(this);
+    this.workbench = new Workbench(this);
+    this.engine = new RunningEngine(this);
+    this.pointed = new Pointed(canvas, layer(), signal, (x, y) => {
+      const part = scene.pick(x, y)?.part ?? null;
+      if (this.plans.isOpen && scene.point(part)) this.redraw();
+      return part ? [part.name, part.es] : null;
+    });
+    this.listen(signal);
+    this.resize();
+    // The pictures are large, so the car does not wait for them.
+    scene.loadPaint(() => this.redraw()).catch(console.error);
+  }
+
+  private listen(signal: AbortSignal) {
+    const { plans, scene, canvas, covers } = this;
+    listen(canvas, this.camera, {
+      onTap: (x, y) => (plans.isOpen ? plans.tap(x, y) : this.requests.onPart(scene.pick(x, y)?.part ?? null)),
+      onDoubleTap: (x, y) => {
+        const seen = plans.isOpen ? null : scene.pick(x, y);
+        if (seen) this.camera.showBall(...this.ballAround([seen.part]));
+      },
+      onHover: (x, y) => (plans.isOpen && !plans.showsParts ? plans.point(x, y) : this.pointed.moveTo(x, y)),
+    }, signal);
+    canvas.addEventListener('webglcontextrestored', () => this.redraw(), { signal });
+    const size = new ResizeObserver(() => this.resize());
+    size.observe(canvas);
+    covers.onChange = () => this.resize();
+    let frame = 0;
+    const draw = (time: number) => {
+      this.draw(time);
+      frame = requestAnimationFrame(draw);
+    };
+    draw(performance.now());
+    signal.addEventListener('abort', () => {
+      cancelAnimationFrame(frame);
+      size.disconnect();
+      covers.onChange = () => {};
+    });
+  }
+
+  // Drawing
+
+  redraw() {
+    this.due.picture = true;
+  }
+
+  private resize() {
+    const { clientWidth, clientHeight } = this.canvas;
+    if (!clientWidth || !clientHeight) return; // hidden for a moment
+    const free = this.covers.freeOf(clientWidth, clientHeight);
+    this.scene.resize(clientWidth, clientHeight);
+    this.camera.resize(clientWidth, clientHeight, free);
+    this.plans.turn(free.height > free.width);
+    this.redraw();
+  }
+
+  private last = 0;
+  /** When the picture last changed. */
+  private moved = 0;
+  private refining = false;
+
+  private draw(time: number) {
+    const { scene, camera, plans, comparison, engine, due } = this;
+    const seconds = Math.min((time - this.last) / 1000, 0.05);
+    this.last = time;
+    const moves = [scene.move(seconds), comparison?.move(seconds), engine.move(seconds)];
+    if (moves.some(Boolean)) this.marks.follow((part) => scene.ballOf(part).center);
+    this.pointed.update();
+    // Only draw when something changed, to leave the battery alone.
+    const changed = camera.update(seconds) || due.picture;
+    if (changed || this.refining) {
+      due.picture = false;
+      this.refining = scene.render(changed, camera.seen);
+    }
+    if (changed) {
+      this.tags.update();
+      comparison?.update();
+      plans.update();
+      this.labels.follow();
+      this.moved = time;
+      due.names = this.wholeCar && this.state.getState().named;
+    } else if (due.names && time - this.moved > CALM) {
+      due.names = false;
+      this.labels.show(scene.inView().map((seen) => ({ ...seen, name: shortName(seen.part.name) })), this.covers.boxes);
+    }
+  }
+
+  // What the page can ask for
+
+  /** Says what the page does when something on the car was clicked. */
+  answer(requests: Requests) {
+    this.requests = requests;
+  }
+
+  /** Puts the car together as it stands in the yard, seen from where one sees it first. A tab of the page begins with this. */
+  start(tab: 'car' | 'plans' | 'diagnose' | 'compare') {
+    this.wholeCar = tab === 'car';
+    this.nameEverything(this.state.getState().named);
+    this.diagnosis.end();
+    this.comparison?.end();
+    this.plans.end();
+    this.tidyUp();
+    this.camera.reset();
+  }
+
+  /** Shuts, puts back and switches off everything. */
+  tidyUp() {
+    this.engine.run(false);
+    this.workbench.putBack(true);
+    for (const id of this.state.getState().open) this.setOpen(id, false);
+    this.setSystems([]);
+    this.choose(null);
+    this.setGlass(false);
+    this.scene.setOnlyLit(false);
+  }
+
+  setGlass(glass: boolean) {
+    this.state.setState({ glass });
+    this.scene.setBody(glass ? 'glass' : 'solid');
+    this.redraw();
+  }
+
+  setOpen(id: string, open: boolean) {
+    const others = this.state.getState().open.filter((other) => other !== id);
+    this.state.setState({ open: open ? [...others, id] : others });
+    this.scene.setOpen(id, open);
+    this.redraw();
+  }
+
+  setSystems(ids: string[]) {
+    this.state.setState({ systems: ids });
+    this.scene.setSystems(SYSTEMS.filter(({ id }) => ids.includes(id)));
+    this.lookInside('systems', ids.length > 0);
+    this.redraw();
+  }
+
+  nameEverything(named: boolean) {
+    this.state.setState({ named });
+    this.due.names = named && this.wholeCar;
+    if (!this.due.names) this.labels.clear();
+    this.redraw();
+  }
+
+  lookFrom({ azimuth, polar, at, open }: View) {
+    const side: Side = { azimuth: degToRad(azimuth), polar: degToRad(polar) };
+    if (!at) return this.camera.lookFrom(side);
+    if (!this.inside.size) this.setGlass(false);
+    if (open) this.setOpen(open, true);
+    this.camera.showBall(new Vector3(...at.center), at.radius, 0.85, side);
+  }
+
+  // Parts
+
+  /** Lights up what was chosen, or nothing. */
+  choose(mark: Mark<CarPart> | null) {
+    this.lookInside('part', false);
+    this.marks.set('chosen', mark ? [mark] : []);
+  }
+
+  /** Goes to something that was asked for by its name, which can be anywhere in the car. */
+  reveal({ parts, spot }: Mark<CarPart>) {
+    this.lookInside('part', false);
+    if (!parts.length) return this.camera.showBall(spot, HIDDEN_PART);
+    this.camera.showBall(...this.ballAround(parts));
+    this.lookInside('part', !parts.some((part) => this.scene.isInSight(part, this.camera.eye)));
+  }
+
+  /** Shows one group of the models alone, with the car around it as a hint, or the whole car again. */
+  showAlone(group: Group | null) {
+    this.scene.setFocus(group);
+    this.requests.onPart(null);
+    if (group) this.camera.showBall(...this.ballAround(group.parts), GROUP_SIZE);
+    else this.camera.reset();
+    this.redraw();
+  }
+
+  markOf(parts: CarPart[], name: string): Mark<CarPart> {
+    return { name, spot: this.scene.ballOf(parts[0]).center, kind: 'part', parts };
+  }
+
+  ballAround(parts: CarPart[]): [center: Vector3, radius: number] {
+    const ball = parts.reduce<Sphere | null>((sum, part) => sum?.union(this.scene.ballOf(part)) ?? this.scene.ballOf(part), null)!;
+    return [ball.center, ball.radius];
+  }
+
+  private lookInside(at: 'part' | 'systems', on: boolean) {
+    const before = this.inside.size > 0;
+    if (on) this.inside.add(at);
+    else this.inside.delete(at);
+    const now = this.inside.size > 0;
+    if (before === now) return;
+    this.setGlass(now);
+    this.scene.setOnlyLit(now);
+  }
+}
+
+function makeScene(canvas: HTMLCanvasElement): CarScene {
+  try {
+    return new CarScene(canvas);
+  } catch (error) {
+    throw new Failing('This browser could not start 3D graphics (WebGL).', { cause: error });
+  }
+}

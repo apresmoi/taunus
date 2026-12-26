@@ -1,0 +1,30 @@
+.segments {
+  display: flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.segments button {
+  height: calc(var(--control) - 6px);
+  white-space: nowrap;
+  color: var(--quiet);
+}
+
+.segments [aria-pressed='true'] {
+  color: var(--text);
+  background: #ffffff24;
+}
+
+@media (hover: hover) {
+  .segments button:hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+@media (max-width: 700px) {
+  .segments button {
+    padding-inline: 9px;
+  }
+}

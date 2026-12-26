@@ -10,7 +10,7 @@ Where a number comes from is noted as
   [w] the web: size of the part as shops and owners give it          [a] given by another group of models
   [e] an estimate: hidden on this car, or nothing better was found
 
-The cameras of the cabin photos are those of web/public/car/cameras.json. Matching 27,000 points between the photos moved each
+The cameras of the cabin photos are those of the website's photos/cameras.json. Matching 27,000 points between the photos moved each
 of them by 0.3 to 5 mm; that is how well they agree with each other. In these photos the middle of the cabin lies 10 to 13 mm
 to the passenger's side of the bodywork's middle. The parts stay where the photos show them, as those of the other groups do.
 """

@@ -3,7 +3,7 @@
 Usage: python3 tools/search.py, after tools/models.py
 
 Reads docs/search/parts.json and hoses.json, laid out as in docs/search/FORMAT.md, and writes
-web/public/search/search.json: what to search for each part of the 3D models with, and the sizes of
+search/search.json for the website: what to search for each part of the 3D models with, and the sizes of
 what is sold by its size. Reports parts without words, and words for parts that are not there.
 """
 import json
@@ -12,12 +12,14 @@ from difflib import SequenceMatcher
 from fnmatch import fnmatchcase
 from pathlib import Path
 
+from places import PUBLISHED
+
 root = Path(__file__).resolve().parent.parent
-source, target = root / "docs/search", root / "web/public/search"
+source, target = root / "docs/search", PUBLISHED / "search"
 LONGEST = 60  # characters in a search for MercadoLibre
 SURE = {"measured", "book", "usual", "guess"}
 
-models = json.loads((root / "web/public/models/models.json").read_text())["parts"]
+models = json.loads((PUBLISHED / "models/models.json").read_text())["parts"]
 words, hoses = (json.loads(file.read_text())["parts"] if file.exists() else {} for file in (source / "parts.json", source / "hoses.json"))
 
 
@@ -33,7 +35,7 @@ def key_for(entries, part):
 
 
 def likest(known):
-    """The part of the 3D models that a part of the guide is about, by the rule of isSame in web/src/car.ts."""
+    """The part of the 3D models that a part of the guide is about, by the rule of isSame in web/src/viewer/car/diagnosis.ts."""
     places = {(place["page"], place["fig"]) for place in known.get("catalogue", [])}
     same = [part for part in models if part["id"] in (known["id"], *known.get("model", []))
             or any((place["page"], place["fig"]) in places for place in part.get("catalogue") or [])]

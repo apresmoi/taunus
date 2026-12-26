@@ -27,12 +27,9 @@ __pycache__/
 /models/painted/
 /models/own/
 /tools/noise/PLAN.pdf
+/tools/noise/PLAN.png
 /tools/paint/points.npz
-/web/public/car/
-/web/public/own/
-/web/public/noise/
-/web/public/engine-bay.glb
-/web/public/parts.bin
+/web/public/cars/*/private/
 
 # Other people's work: scans of Ford's books and what was copied from them, pictures from shops and of another car
 /docs/catalogue/
@@ -41,9 +38,7 @@ __pycache__/
 /docs/shop/photos/
 /docs/circuits/sources/
 /docs/alignment/reference/
-/web/public/book/
-/web/public/manual/
-/web/public/owner/
+/web/public/books/
 
 # No pictures at all from the site's folder, whatever they show
 /web/public/**/*.jpg

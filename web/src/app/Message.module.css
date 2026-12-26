@@ -1,0 +1,38 @@
+/* Something to say in the middle of the window */
+.message {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.message h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.message a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.message button {
+  background: #ffffff24;
+}
+
+.bar {
+  width: 200px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: var(--accent);
+}

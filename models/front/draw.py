@@ -144,7 +144,7 @@ class Photo:
             self.focal = c["focal"]
         else:
             frame = shared_frame()
-            c = next(c for c in json.loads((here.parent.parent / "web/public/car/cameras.json").read_text()) if c["file"][9:15] == time)
+            c = next(c for c in json.loads((here.parent.parent / "web/public/cars/1983-gt-coupe/private/photos/cameras.json").read_text()) if c["file"][9:15] == time)
             self.position = frame.level_to_car([c["position"]])[0] * 1000
             self.rotation = (frame._place.inv() * Rotation.from_quat(c["quaternion"])).as_matrix()
             self.focal = c["focalPx"]

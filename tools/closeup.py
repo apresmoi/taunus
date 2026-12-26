@@ -3,8 +3,10 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from places import PRIVATE
+
 project = Path(__file__).resolve().parent.parent
-photos = project / "web/public/car/photos/large"
+photos = PRIVATE / "photos/large"
 SHARE = 0.42  # of the photo's longer side
 WIDTH = 700  # of the picture, in pixels
 

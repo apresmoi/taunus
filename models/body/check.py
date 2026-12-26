@@ -2,7 +2,7 @@
 
   tools/heavy uv run --with numpy --with opencv-python-headless --with moderngl python models/body/check.py [--no-images] [photo ...]
 
-Reads taunus-coupe.glb, placement.json, web/public/car/cameras.json and the outlines in masks/. Draws every outside photo
+Reads taunus-coupe.glb, placement.json, the website's photos/cameras.json and the outlines in masks/. Draws every outside photo
 with the model half transparent (yellow: outline of the car in the photo) into renders/overlay-<photo>.jpg and prints
   overlap   shared area / joint area of model and outline, openings filled
   apart     distance between the two outlines, in centimetres at the car: median and the worst tenth
@@ -18,7 +18,7 @@ import moderngl
 import numpy as np
 
 here = Path(__file__).resolve().parent
-site = here.parents[1] / "web/public/car"
+photos = here.parents[1] / "web/public/cars/1983-gt-coupe/private/photos"
 # (first photo, last photo): what stands open, in time order
 STATES = [("151019", "162140", ["hood"]), ("162234", "162457", ["passenger-door"])]
 SKIP = {"162130": "bad outline", "162510": "wrong camera", "162512": "wrong camera"}
@@ -208,7 +208,7 @@ def main(wanted):
     painter, meshes, rows = Painter(), {}, []
     if images:
         (here / "renders").mkdir(exist_ok=True)
-    for row in json.loads((site / "cameras.json").read_text()):
+    for row in json.loads((photos / "cameras.json").read_text()):
         camera = Camera(row)
         mask = here / "masks" / f"{Path(camera.file).stem}.png"
         if (camera.name not in wanted) if wanted else (row["area"] != "Outside" or camera.name in SKIP or not mask.exists()):
@@ -231,7 +231,7 @@ def main(wanted):
             print(f"{camera.name}  overlap {overlap:.3f}  apart {rows[-1][2]:4.1f} cm, worst tenth {rows[-1][3]:4.1f} cm{'  (weak camera)' if camera.name in WEAK else ''}")
         if not images:
             continue
-        photo = cv2.imread(str(site / "photos/large" / camera.file))
+        photo = cv2.imread(str(photos / "large" / camera.file))
         out = np.where(model[..., None], photo * .5 + image[..., 2::-1] * .5, photo).astype(np.uint8)
         if mask.exists():
             cv2.drawContours(out, cv2.findContours(car.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], -1, (0, 255, 255), 1)

@@ -1,0 +1,186 @@
+.catalogue .number {
+  font-family: var(--number);
+}
+
+.catalogue .parts {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.catalogue .list .found {
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1px 12px;
+  padding-block: 7px;
+  border-radius: 0;
+}
+
+.catalogue .list * + .found {
+  border-top: 1px solid var(--line);
+}
+
+.catalogue .found .number {
+  font-size: 12px;
+}
+
+.catalogue .found small {
+  grid-column: 1 / -1;
+}
+
+.catalogue .number.depends::before {
+  content: '? ';
+  color: var(--depends);
+}
+
+.catalogue .found.no {
+  color: var(--quiet);
+}
+
+/* The parts of the section */
+
+.catalogue .parts > ol > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.catalogue .parts .title {
+  display: grid;
+  grid-template-columns: minmax(34px, auto) 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  width: 100%;
+  height: auto;
+  min-height: 38px;
+  padding: 7px var(--gap);
+  border-radius: 0;
+  text-align: left;
+}
+
+.catalogue .figure {
+  justify-self: start;
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  background: #ffffff1a;
+}
+
+.catalogue .figure:empty {
+  visibility: hidden;
+}
+
+.catalogue .parts .title .number {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.catalogue .number.no {
+  font-family: inherit;
+}
+
+.catalogue .parts .no > .title .name {
+  color: var(--quiet);
+}
+
+.catalogue .parts .title[aria-expanded='true'] {
+  background: #ffffff12;
+}
+
+.catalogue .parts .title[aria-expanded='true'] .name {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.catalogue .parts .title[aria-expanded='true'] .figure {
+  color: #1c1d1f;
+  background: var(--accent);
+}
+
+.catalogue .parts .title[aria-expanded='true'] .number {
+  visibility: hidden;
+}
+
+.catalogue .details {
+  padding: 1px var(--gap) 4px calc(var(--gap) + 44px);
+  background: #ffffff12;
+}
+
+.catalogue .details > * {
+  margin: 0 0 10px;
+}
+
+.catalogue .details > .spanish {
+  margin-top: -5px;
+  color: var(--quiet);
+}
+
+.catalogue .lines li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 8px;
+  margin-bottom: 12px;
+  padding-left: 10px;
+  border-left: 3px solid #ffffff26;
+}
+
+.catalogue .lines .yes {
+  border-color: var(--fits);
+}
+
+.catalogue .lines .depends {
+  border-color: var(--depends);
+}
+
+.catalogue .lines .number {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.catalogue .lines p {
+  grid-column: 1 / -1;
+}
+
+.catalogue .facts,
+.catalogue .reason {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.catalogue .yes > .facts b {
+  color: var(--fits);
+}
+
+.catalogue .depends > .reason,
+.catalogue .depends > .reason b {
+  color: var(--depends);
+}
+
+.catalogue .details > details {
+  margin-bottom: 0;
+}
+
+.catalogue details .number {
+  font-size: 13px;
+}
+
+.catalogue .printed {
+  padding: 14px var(--gap) 24px;
+}
+
+.catalogue .details button {
+  height: auto;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .catalogue :is(.title, .details button):hover {
+    background-color: #ffffff1f;
+  }
+}

@@ -2,10 +2,10 @@
 
 Usage: python tools/models.py [--without group,group] [models-folder] [target-folder]
 
-Collects the groups described in models/FORMAT.md into web/public/models/: the .glb files, and
-models.json with what is known about the parts. On the owner's computer web/public/own/ gets a list
-of its own, which stays out of the public repository: it also has the parts in models/own, and the
-groups on which tools/paint has laid the owner's photos, with their pictures. Reports parts without
+Collects the groups described in models/FORMAT.md into models/ of the car's files for the website: the
+.glb files, and models.json with what is known about the parts. On the owner's computer private/models/
+gets a list of its own, which stays out of the public repository: it also has the parts in models/own,
+and the groups on which tools/paint has laid the owner's photos, with their pictures. Reports parts without
 a node, nodes without a description and groups that are not there yet.
 """
 import argparse
@@ -16,6 +16,8 @@ import struct
 import sys
 from pathlib import Path
 
+from places import PUBLISHED
+
 project = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project / "models/body"))
 from measurements import HUB_Y, WHEELBASE  # noqa: E402
@@ -23,7 +25,7 @@ from measurements import HUB_Y, WHEELBASE  # noqa: E402
 parser = argparse.ArgumentParser(description="Put the 3D models of the car's parts on the website.")
 parser.add_argument("--without", default="", help="groups to leave out, such as unfinished ones: front,systems")
 parser.add_argument("source", nargs="?", type=Path, default=project / "models")
-parser.add_argument("target", nargs="?", type=Path, default=project / "web/public")
+parser.add_argument("target", nargs="?", type=Path, default=PUBLISHED)
 arguments = parser.parse_args()
 source, target, unfinished = arguments.source, arguments.target, arguments.without.split(",")
 GROUPS = {
@@ -37,7 +39,8 @@ GROUPS = {
     "wiring": "Wiring",
     "structure": "Floor and frame",
 }
-OWN = "own"  # parts that only the owner should know about: the group, and the folder on the website
+OWN = "own"  # the group of parts that only the owner should know about
+PRIVATE = "private/models"  # where these go, and what has the owner's photos on it
 # Simple versions of what another group has in full: they are for looking at their own group alone.
 STAND_INS = {"engine": ("accessories", ["crankshaft-pulley", "pulley-bolt", "distributor", "oil-filter"]), "body": ("structure", ["boot-well"])}
 
@@ -83,21 +86,21 @@ def publish(folder, groups):
     found = {"groups": [], "parts": []}
     for group, (title, model, described) in groups.items():
         entry, colours = {"id": group, "title": title, "file": f"models/{group}.glb"}, {}
-        paint = painted(group, model) if folder == OWN else None
+        paint = painted(group, model) if folder == PRIVATE else None
         if paint:
             model = source / "painted" / f"{group}.glb"
-            entry["paint"] = f"{OWN}/{group}.webp"
+            entry["paint"] = f"{PRIVATE}/{group}.webp"
             shutil.copy(model.with_suffix(".webp"), target / entry["paint"])
             colours = {name: {key: part[key] for key in ("color", "colors") if part.get(key)} for name, part in paint["parts"].items()}
         if paint or group == OWN:
-            entry["file"] = f"{OWN}/{group}.glb"
+            entry["file"] = f"{PRIVATE}/{group}.glb"
         shutil.copy(model, target / entry["file"])
         found["groups"].append({**entry, "bytes": model.stat().st_size})
         found["parts"] += [{"node": name, "group": group, **part, **colours.get(name, {})} for name, part in described["parts"].items()]
         if group == "engine":
             found["motion"] = described.get("motion")  # how it runs, for models/engine/motion.mjs
         if group == "drivetrain":
-            found["drive"] = with_wheels(described["motions"])  # how it turns in each gear, for web/src/drive.ts
+            found["drive"] = with_wheels(described["motions"])  # how it turns in each gear, for web/src/viewer/car/drive.ts
     for part in found["parts"]:
         other, nodes = STAND_INS.get(part["group"], ("", []))
         if part["node"] in nodes and other in groups:
@@ -131,10 +134,10 @@ for group, title in {**GROUPS, OWN: "Alarm"}.items():
 
 found = publish("models", {group: described for group, described in groups.items() if group != OWN})
 if OWN in groups or (source / "painted").exists():
-    shutil.rmtree(target / OWN, ignore_errors=True)
-    found = publish(OWN, groups)
+    shutil.rmtree(target / PRIVATE, ignore_errors=True)
+    found = publish(PRIVATE, groups)
 
-# What the guide cannot light up, by the rule of isSame in web/src/car.ts
+# What the guide cannot light up, by the rule of isSame in web/src/viewer/car/diagnosis.ts
 known = {part["id"] for part in found["parts"]}
 drawn = {(place["page"], place["fig"]) for part in found["parts"] for place in part.get("catalogue") or []}
 unseen = [

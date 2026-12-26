@@ -1,0 +1,122 @@
+.panel {
+  position: fixed;
+  top: calc(var(--top) + var(--control) + 8px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.side {
+  bottom: calc(var(--thumb) + 28px + env(safe-area-inset-bottom));
+  left: var(--left);
+  width: 340px;
+  padding: 12px;
+}
+
+.card {
+  right: var(--right);
+  width: 300px;
+  max-height: calc(100vh - var(--control) - var(--thumb) - 110px);
+  padding: 14px 16px 16px;
+}
+
+/* Texts in both. What stands in them can look otherwise without a fight. */
+
+:where(.panel) :is(p, li, dd) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+:where(.panel) h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+:where(.panel) h4 {
+  margin: 14px 0 2px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+:where(.panel) ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+:where(.panel) a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+:where(.side) > :is(p, h2, h4, img) {
+  margin-inline: 4px;
+}
+
+:where(.side) > p {
+  margin-bottom: 10px;
+}
+
+:where(.side) > h2 {
+  margin-bottom: 2px;
+}
+
+:where(.side) > img {
+  display: block;
+  width: calc(100% - 8px);
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+:where(.card) > p {
+  margin-top: 6px;
+}
+
+.back {
+  display: block;
+  height: 26px;
+  margin: 0 4px 10px;
+  padding: 0;
+  color: var(--quiet);
+}
+
+.close {
+  float: right;
+  width: var(--control);
+  margin: -8px -10px 0 4px;
+  padding: 0;
+  font-size: 20px;
+  color: var(--quiet);
+}
+
+@media (hover: hover) {
+  .back:hover,
+  .close:hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+@media (max-width: 700px) {
+  .side {
+    top: auto;
+    right: var(--right);
+    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
+    width: auto;
+    height: 46vh;
+  }
+
+  .card {
+    top: auto;
+    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
+    left: var(--left);
+    width: auto;
+    max-height: 44vh;
+  }
+
+  /* Over the panel that it was opened from */
+  .over {
+    background: var(--ink);
+  }
+}

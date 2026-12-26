@@ -1,0 +1,35 @@
+.tabs {
+  display: flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+:where(.tabs) a {
+  display: grid;
+  align-items: center;
+  height: calc(var(--control) - 6px);
+  padding: 0 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.tabs [aria-current] {
+  color: var(--text);
+  background: #ffffff24;
+}
+
+@media (hover: hover) {
+  .tabs a:hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+@media (max-width: 700px) {
+  :where(.tabs) a {
+    padding-inline: 9px;
+  }
+}

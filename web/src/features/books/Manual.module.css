@@ -1,0 +1,214 @@
+.manual {
+  --own: #f3c64f; /* what is different on this car */
+  --converted: #8fc7ff;
+}
+
+.manual .list h3 {
+  padding: 12px 8px 4px;
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+.manual .values {
+  display: flex;
+  justify-content: space-between;
+}
+
+.manual .values .converted {
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.manual .list :is(.value, .found, .more) {
+  gap: 2px;
+  padding-block: 8px;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+
+.manual .list .more {
+  color: var(--quiet);
+}
+
+.manual .list details .value {
+  opacity: 0.75;
+}
+
+.manual .list summary {
+  padding: 0 8px;
+}
+
+.manual mark {
+  color: inherit;
+  font-weight: bold;
+  background: none;
+}
+
+.manual .amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.manual .amount b {
+  font-size: 17px;
+}
+
+.manual .converted {
+  white-space: nowrap;
+  color: var(--converted);
+}
+
+.manual .amount .converted {
+  font-size: 15px;
+}
+
+.manual .amount .also {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.manual .own {
+  font-size: 12px;
+}
+
+.manual .own b {
+  color: var(--own);
+}
+
+/* A chosen row is orange, and so quiet or coloured text on it has to be dark. */
+.manual .list [aria-current] :is(.converted, .also, small, .own b) {
+  color: inherit;
+}
+
+/* What was taken from the page */
+
+.manual .panel {
+  height: 100%;
+  padding: 12px 16px 28px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.manual .panel > * + * {
+  margin-top: 10px;
+}
+
+.manual .panel > .own {
+  padding: 8px 10px;
+  border-left: 3px solid var(--own);
+  font-size: inherit;
+  background: #f3c64f14;
+}
+
+.manual .panel .summary {
+  color: var(--quiet);
+}
+
+.manual .panel h3 {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.manual .panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.manual .panel :is(th, td) {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.manual .panel th {
+  padding-right: 12px;
+  font-weight: normal;
+  text-align: left;
+}
+
+.manual .panel th > * {
+  display: block;
+  margin-top: 3px;
+}
+
+.manual .panel td {
+  width: 42%;
+}
+
+.manual .panel td .amount > * {
+  display: block;
+}
+
+.manual .show {
+  height: auto;
+  margin: -4px -8px;
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.manual .show b {
+  text-decoration: underline dotted #ffffff66 1px;
+  text-underline-offset: 4px;
+}
+
+.manual .panel small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.manual .chosen {
+  background: #ff7f4526;
+  box-shadow: 0 0 0 6px #ff7f4526;
+}
+
+.manual .panel ol {
+  margin-top: 6px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.manual .panel li + li {
+  margin-top: 6px;
+}
+
+.manual .continues {
+  margin-block: 6px;
+}
+
+.manual .faults li + li {
+  margin-top: 14px;
+}
+
+.manual .faults p {
+  margin-top: 2px;
+}
+
+.manual .illustration {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 0 8px;
+  width: calc(100% + 16px);
+  height: auto;
+  margin: 0 -8px;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.manual .panel > .illustration + .illustration {
+  margin-top: 0;
+}
+
+/* Beside the cover */
+
+.manual .unknown li {
+  margin-top: 8px;
+}
+
+@media (hover: hover) {
+  .manual :is(.illustration, .show):hover {
+    background-color: #ffffff1a;
+  }
+}

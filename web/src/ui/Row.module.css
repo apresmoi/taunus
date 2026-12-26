@@ -1,0 +1,39 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  padding: 5px 8px;
+  text-align: left;
+}
+
+.row:disabled {
+  color: inherit;
+  cursor: default;
+}
+
+.row small {
+  flex: none;
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+.row .urgent {
+  color: #ff9d8a;
+}
+
+@media (pointer: coarse) {
+  .row {
+    min-height: 40px;
+  }
+}
+
+@media (hover: hover) {
+  .row:enabled:hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}

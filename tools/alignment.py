@@ -2,9 +2,9 @@
 
 Usage: python tools/alignment.py, after the models have changed as well
 
-Reads docs/alignment, laid out as in docs/alignment/FORMAT.md, and writes web/public/alignment/:
+Reads docs/alignment, laid out as in docs/alignment/FORMAT.md, and writes alignment/ for the website:
 
-  alignment.json   everything in one file, as web/src/alignment.ts describes it
+  alignment.json   everything in one file, as web/src/data/alignment.ts describes it
   *.webp           close-ups of what was changed, *-ford.webp of the same places on an original car
 
 Reports what is measured and out of line but has no words in lines.json.
@@ -21,9 +21,10 @@ from PIL import Image
 from scipy.spatial.transform import Rotation
 
 from closeup import close_up
+from places import PUBLISHED
 
 root = Path(__file__).resolve().parent.parent
-docs, published = root / "docs/alignment", root / "web/public/alignment"
+docs, published = root / "docs/alignment", PUBLISHED / "alignment"
 target = published.with_name("alignment.new")  # takes its place at the end, so that a failure leaves the site as it was
 UNITS = {"degrees": "°"}
 
@@ -34,7 +35,7 @@ if (docs / "measured.json").exists():  # what was changed can be shown without i
     measured, words = (json.loads((docs / f"{name}.json").read_text()) for name in ("measured", "lines"))
 values = {value["id"]: value for value in measured["values"]}
 geometry = {value["id"]: value for value in original["geometry"]}
-published_parts = json.loads((root / "web/public/models/models.json").read_text())["parts"]
+published_parts = json.loads((PUBLISHED / "models/models.json").read_text())["parts"]
 models = {part["node"]: part for part in published_parts}
 guide = {part["id"]: part for file in (root / "docs/guide").glob("*.json") for part in json.loads(file.read_text())["parts"]}
 
@@ -46,7 +47,7 @@ def nodes_of(choice):
 
 
 def nodes_named(name):
-    """The nodes for a part of the guide or of the models, by the rule of isSame in web/src/car.ts, or a node itself."""
+    """The nodes for a part of the guide or of the models, by the rule of isSame in web/src/viewer/car/diagnosis.ts, or a node itself."""
     known = guide.get(name, {})
     ids = {name, *known.get("model", [])}
     places = {(place["page"], place["fig"]) for place in known.get("catalogue", [])}

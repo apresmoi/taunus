@@ -2,7 +2,7 @@
 
 Usage: python tools/circuits.py
 
-Run docs/circuits/check.py first. Writes web/public/circuits/: circuits.json, and the pages and diagrams in
+Run docs/circuits/check.py first. Writes circuits/ for the website: circuits.json, and the pages and diagrams in
 docs/circuits/sources that it names.
 """
 import json
@@ -11,8 +11,10 @@ from pathlib import Path
 
 from PIL import Image
 
+from places import PUBLISHED
+
 root = Path(__file__).resolve().parent.parent
-source, target = root / "docs/circuits", root / "web/public/circuits"
+source, target = root / "docs/circuits", PUBLISHED / "circuits"
 
 circuits = json.loads((source / "circuits.json").read_text())
 shutil.rmtree(target, ignore_errors=True)

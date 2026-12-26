@@ -2,11 +2,11 @@
 
 Usage: python3 tools/book.py
 
-Reads what has been extracted from the catalogue (docs/catalogue/data), its scans and the car (docs/car.json),
-and writes web/public/book:
+Reads what has been extracted from the catalogue (docs/catalogue/data), its scans and the car (its car.json),
+and writes for the website:
 
-  book.json      the groups, their parts, and for every part number whether it is for this car
-  pages/*.webp   the scans without their black borders, sideways drawings turned upright
+  books/parts.json   the groups, their parts, and for every part number whether it is for this car
+  books/parts/       the scans without their black borders, sideways drawings turned upright. They are for every car
 
 Pages that have not been extracted yet are left out of the groups, so run this again when there are more.
 fits.py has the rules for what is for this car. book.json, next to this script, has what the catalogue does
@@ -24,10 +24,11 @@ import numpy as np
 from PIL import Image
 
 from fits import DEPENDS, NO, YES, judge, read_years, years_in_words
+from places import ABOUT, BOOKS, PRIVATE
 from wording import british
 
 root = Path(__file__).resolve().parent.parent
-catalogue, output = root / "docs/catalogue", root / "web/public/book"
+catalogue, scans_folder, listed = root / "docs/catalogue", BOOKS / "parts", PRIVATE / "books/parts.json"
 notes = json.loads(Path(__file__).with_name("book.json").read_text())
 
 QUALITY = 45  # of the WebP pages; fine print stays readable
@@ -317,7 +318,7 @@ def shifted(cells, step, axis):
 
 def picture(number, callouts):
     """Saves a page for the website. Returns its size, its callouts, and the area its drawing fills."""
-    scan, target = catalogue / f"pages/p{number:03d}.jpg", output / f"pages/{number}.webp"
+    scan, target = catalogue / f"pages/p{number:03d}.jpg", scans_folder / f"{number}.webp"
     page = Image.open(scan).convert("L")
     left, top, right, bottom = borders(np.asarray(page))
     turned = number in notes["sideways"]
@@ -334,10 +335,11 @@ def picture(number, callouts):
 
 
 def main():
-    car, pages = json.loads((root / "docs/car.json").read_text()), read_pages()
+    car, pages = json.loads(ABOUT.read_text()), read_pages()
     sections = pair(pages)
     verdicts = judge_all(sections, car)
-    (output / "pages").mkdir(parents=True, exist_ok=True)
+    for folder in (scans_folder, listed.parent):
+        folder.mkdir(parents=True, exist_ok=True)
     scans = sorted(int(path.stem[1:]) for path in (catalogue / "pages").glob("p*.jpg"))
     with ThreadPoolExecutor(4) as pool:
         pictures = dict(zip(scans, pool.map(picture, scans, [pages[number]["callouts"] if number in pages else [] for number in scans])))
@@ -401,13 +403,13 @@ def main():
         })
     book["sections"].append({"code": "", "name": notes["about"]["name"], "spanish": "", "drawings": [], "lists": notes["about"]["pages"], "parts": []})
     book["texts"] = list(texts.places)
-    (output / "book.json").write_text(json.dumps(book, ensure_ascii=False, separators=(",", ":")))
+    listed.write_text(json.dumps(book, ensure_ascii=False, separators=(",", ":")))
 
     total = sum(counts.values())
     shares = ", ".join(f"{verdict} {counts[verdict]} ({100 * counts[verdict] / total:.0f}%)" for verdict in VERDICTS)
     missing = [number for number in scans if number not in pages]
     print(f"{len(sections)} sections with {total} lines. For this car: {shares}")
-    print(f"book.json {(output / 'book.json').stat().st_size // 1024} KB, pages {sum(p.stat().st_size for p in (output / 'pages').iterdir()) // 2**20} MB")
+    print(f"{listed.name} {listed.stat().st_size // 1024} KB, pages {sum(p.stat().st_size for p in scans_folder.iterdir()) // 2**20} MB")
     if missing:
         print(f"{len(missing)} pages are not extracted yet: {', '.join(map(str, missing))}")
     print(f"{len(loose)} numbers on drawings that no list explains: {'; '.join(loose)}")

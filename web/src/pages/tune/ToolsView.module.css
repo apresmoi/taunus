@@ -1,0 +1,92 @@
+.narrow {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.lead {
+  color: var(--quiet);
+}
+
+.suggestion {
+  padding: 12px 15px;
+  margin: 12px 0;
+  border-left: 3px solid var(--quiet);
+  background: #ffffff09;
+}
+
+.suggestion details {
+  border: 0;
+}
+
+.suggestion summary {
+  padding: 4px 0;
+}
+
+.suggestion details a {
+  display: block;
+  padding: 10px 0;
+}
+
+.suggestion p {
+  margin-top: 5px;
+}
+
+.related {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.related:not(:empty) {
+  margin-block: 12px;
+}
+
+.related a {
+  padding: 6px 9px;
+  background: #ffffff0c;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.tool {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 12px 0;
+  margin-right: 86px;
+  cursor: pointer;
+}
+
+.tick small {
+  display: block;
+  color: var(--quiet);
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.tool details {
+  border: 0;
+}
+
+.tool summary {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  color: var(--quiet);
+}
+
+.offer {
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.offer a {
+  color: var(--accent);
+}

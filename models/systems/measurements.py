@@ -11,7 +11,7 @@ Where a number comes from is noted as
   [d] proportion of a drawing                [w] the web            [a] given by the engine accessories group
   [e] an estimate: hidden on this car, or nothing better was found
 
-The underside photos needed care. The rear ones (162540 to 162614) are 0.5 to 0.9 degrees off in web/public/car/cameras.json,
+The underside photos needed care. The rear ones (162540 to 162614) are 0.5 to 0.9 degrees off in the website's photos/cameras.json,
 and four of them were taken with zoom (162552 at 2x; 162556, 162559 and 162602 at 3x). They were solved again together, so that
 the front tyres stand where body/measurements.py has them and the rear axle where the drivetrain group has it. The front ones
 (161857 to 161943) carry the shift that front/measurements.py found, (-4.5, 18, 13).

@@ -1,0 +1,64 @@
+.path {
+  position: fixed;
+  top: calc(var(--top) + var(--control) + 8px);
+  left: var(--left);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 6px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.path a {
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.path b {
+  padding: 0 6px;
+}
+
+.path span {
+  margin-left: 8px;
+  font-size: 13px;
+  color: #3f444a;
+}
+
+.spread {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--control);
+  padding: 0 13px;
+  color: var(--quiet);
+}
+
+.spread input {
+  width: min(320px, 50vw);
+  height: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .path a:hover {
+    background: #ffffff33;
+  }
+}
+
+/* Below both rows of buttons, and without the hint */
+@media (max-width: 700px) {
+  .path {
+    top: calc(var(--top) + 2 * var(--control) + 20px);
+    padding: 0;
+  }
+
+  .path span {
+    display: none;
+  }
+}

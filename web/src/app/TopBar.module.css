@@ -1,0 +1,99 @@
+/* :where, so that the page that it is on can place it otherwise */
+:where(.bar) {
+  position: fixed;
+  top: var(--top);
+  left: var(--left);
+  right: var(--right);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+.pages {
+  display: flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+:where(.pages) a {
+  display: grid;
+  align-items: center;
+  height: calc(var(--control) - 6px);
+  padding: 0 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.pages [aria-current] {
+  color: var(--ink);
+  background: var(--text);
+}
+
+@media (hover: hover) {
+  .pages a:not([aria-current]):hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+@media print {
+  .bar {
+    display: none;
+  }
+}
+
+/* The list hangs down over the page, and the row keeps its place. */
+@media (max-width: 700px) {
+  :where(.bar) {
+    flex-wrap: wrap;
+  }
+
+  .place {
+    position: relative;
+    width: 86px;
+    height: var(--control);
+  }
+
+  .pages {
+    position: absolute;
+    flex-direction: column;
+    min-width: 100%;
+  }
+
+  .pages a:not([aria-current]) {
+    display: none;
+  }
+
+  .open {
+    z-index: 1;
+    background: var(--ink);
+  }
+
+  .open a:not([aria-current]) {
+    display: grid;
+  }
+
+  .pages [aria-current] {
+    display: flex;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
+  .pages [aria-current]::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-bottom: 3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+}

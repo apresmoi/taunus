@@ -1,0 +1,32 @@
+.caution,
+.before {
+  padding: 12px 15px;
+  margin: 12px 0;
+  border-left: 3px solid var(--accent);
+  background: #ff7f4510;
+}
+
+.before {
+  border-color: var(--depends);
+  background: #f3c64f0a;
+}
+
+.before a {
+  display: block;
+  padding-block: 5px;
+}
+
+@media print {
+  .before,
+  .caution {
+    margin: 6pt 0;
+    padding: 0 7pt;
+    border-color: black;
+  }
+
+  .before a {
+    display: inline;
+    margin-left: 6pt;
+    padding-block: 0;
+  }
+}

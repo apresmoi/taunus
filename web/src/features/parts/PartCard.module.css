@@ -1,0 +1,19 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.actions button {
+  background: #ffffff1f;
+}
+
+.rows {
+  margin: 0 -8px;
+}
+
+.size {
+  margin-top: 12px;
+  color: var(--quiet);
+}

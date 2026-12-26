@@ -3,7 +3,7 @@
 // Places keep a few hundredths of a millimetre. three.js unpacks the files while it loads them. The
 // models in web/public stay as they are.
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { MeshoptEncoder } from 'meshoptimizer';
 
 const PACKED = 'EXT_meshopt_compression';
@@ -11,19 +11,22 @@ const BITS = { POSITION: 16, NORMAL: 10 }; // how finely places and directions a
 const [JSON_CHUNK, BINARY_CHUNK] = [0x4e4f534a, 0x004e4942];
 
 await MeshoptEncoder.ready;
-const folder = process.argv[2] ?? 'dist';
-const listed = JSON.parse(await readFile(`${folder}/models/models.json`));
-let [before, after] = [0, 0];
-for (const model of [...listed.groups, ...(listed.fords ? [listed.fords] : [])]) {
-  const file = `${folder}/${model.file}`;
-  const plain = await readFile(file);
-  const packed = pack(plain);
-  await writeFile(file, packed);
-  before += plain.length;
-  after += model.bytes = packed.length;
+const cars = `${process.argv[2] ?? 'dist'}/cars`;
+for (const car of await readdir(cars)) {
+  const folder = `${cars}/${car}`;
+  const listed = JSON.parse(await readFile(`${folder}/models/models.json`));
+  let [before, after] = [0, 0];
+  for (const model of [...listed.groups, ...(listed.fords ? [listed.fords] : [])]) {
+    const file = `${folder}/${model.file}`;
+    const plain = await readFile(file);
+    const packed = pack(plain);
+    await writeFile(file, packed);
+    before += plain.length;
+    after += model.bytes = packed.length;
+  }
+  await writeFile(`${folder}/models/models.json`, JSON.stringify(listed));
+  console.log(`${car}: ${megabytes(before)} of models packed into ${megabytes(after)}`);
 }
-await writeFile(`${folder}/models/models.json`, JSON.stringify(listed));
-console.log(`${megabytes(before)} of models packed into ${megabytes(after)}`);
 
 /** The same .glb file with everything packed that its triangles are made of. */
 function pack(file) {
@@ -43,7 +46,7 @@ function pack(file) {
   const pieces = [];
   let [packed, unpacked] = [0, 0];
   const add = (accessor, data, stride, count, how) => {
-    const { bufferView, byteOffset, ...rest } = accessor;
+    const { bufferView: _view, byteOffset: _offset, ...rest } = accessor;
     scene.accessors.push({ ...rest, bufferView: scene.bufferViews.length });
     scene.bufferViews.push({
       buffer: 1, byteOffset: unpacked, byteLength: stride * count,
