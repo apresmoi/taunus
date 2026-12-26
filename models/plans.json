@@ -1,0 +1,126 @@
+{
+  "about": "How the car is laid out as floor plans: one plan for each system, and in it the assemblies that a mechanic takes off as one thing. A part goes to the first assembly that names it. * stands for anything, and engine:oil-filter means the one in that group of models. See models/FORMAT.md.",
+  "plans": [
+    {"id": "body", "name": "Bodywork", "es": "carrocería", "assemblies": [
+      {"id": "hood", "name": "Hood", "parts": ["hood", "hood-catch", "hood-rod"]},
+      {"id": "front", "name": "Front, with lamps and bumper", "parts": ["body:front-bumper", "body:front-plate", "grille", "headlamp-left", "headlamp-right", "fog-lamp-*", "body:indicator-left", "body:indicator-right", "lamp-panel", "body:front-panel"]},
+      {"id": "side-right", "name": "Side, passenger's", "parts": ["front-fender-right", "rear-fender-right", "sill-right", "door-frame-right", "drip-rail-right", "front-wheel-house-right", "rear-wheel-house-right", "rear-side-window-right", "rear-side-window-seal-right", "quarter-window-latch-right", "fuel-flap", "door-striker-right"]},
+      {"id": "door-right", "name": "Passenger's door", "parts": ["passenger-door*", "door-trim-right", "door-rail-right", "door-armrest-right", "door-inside-handle-right", "window-crank-right", "window-crank-knob-right", "door-speaker-right", "window-winder-right", "window-channels-right", "door-latch-right", "door-lock-barrel-right", "door-hinge-*-right", "door-switch-right", "door-seal-right", "door-drains-right"]},
+      {"id": "roof", "name": "Roof and glass", "parts": ["roof", "windscreen", "rear-window", "windscreen-seal", "rear-window-seal", "cowl", "boot-frame", "engine-bay-edges", "aerial", "boot-well"]},
+      {"id": "door-left", "name": "Driver's door", "parts": ["driver-door*", "door-trim-left", "door-rail-left", "door-armrest-left", "door-inside-handle-left", "window-crank-left", "window-crank-knob-left", "door-speaker-left", "window-winder-left", "window-channels-left", "door-latch-left", "door-lock-barrel-left", "door-hinge-*-left", "door-switch-left", "door-seal-left", "door-drains-left"]},
+      {"id": "side-left", "name": "Side, driver's", "parts": ["front-fender-left", "rear-fender-left", "sill-left", "door-frame-left", "drip-rail-left", "front-wheel-house-left", "rear-wheel-house-left", "rear-side-window-left", "rear-side-window-seal-left", "quarter-window-latch-left", "door-striker-left"]},
+      {"id": "boot-lid", "name": "Boot lid", "parts": ["boot-lid", "boot-badges", "body:rear-plate", "boot-latch", "boot-striker", "boot-seal"]},
+      {"id": "rear", "name": "Rear, with lamps and bumper", "parts": ["rear-bumper", "rear-panel", "tail-lamp-*", "number-plate-lamp-*"]}
+    ]},
+    {"id": "cabin", "name": "Cabin", "es": "habitáculo", "assemblies": [
+      {"id": "instruments", "name": "Instruments", "parts": ["instrument-*", "speedometer", "fuel-gauge", "inside:temperature-gauge", "tachometer", "indicator-lamp-*", "oil-pressure-lamp", "high-beam-lamp", "charge-lamp"]},
+      {"id": "dashboard", "name": "Dashboard", "parts": ["dashboard", "crash-pad", "dash-panel", "air-vent-*", "vent-panel", "glovebox*", "ashtray*", "brake-warning-lamp", "bonnet-release", "hazard-switch", "heated-window-switch", "dash-dimmer", "cigar-lighter", "radio"]},
+      {"id": "column-switches", "name": "Switches on the steering column", "parts": ["column-cover-*", "ignition-lock", "ignition-switch", "indicator-stalk", "light-wiper-stalks"]},
+      {"id": "console", "name": "Console", "parts": ["console*", "inside:oil-pressure-gauge", "voltmeter", "gear-lever-boot", "handbrake-cover", "parcel-tray"]},
+      {"id": "roof-trim", "name": "Mirror, visors and roof lamps", "parts": ["sun-visor-*", "grab-handle-*", "inside-mirror*", "interior-lamp-*"]},
+      {"id": "seat-right", "name": "Passenger's seat", "parts": ["front-headrest-right", "front-seat-*-right"]},
+      {"id": "seat-left", "name": "Driver's seat", "parts": ["front-headrest-left", "front-seat-*-left"]},
+      {"id": "seat-belts", "name": "Seat belts", "parts": ["seat-belt-*"]},
+      {"id": "rear-seat", "name": "Rear seat", "parts": ["rear-seat-*"]},
+      {"id": "side-trim", "name": "Side trim and rear shelf", "parts": ["rear-shelf", "rear-side-trim-*", "rear-side-rail-*", "cowl-side-trim-*"]},
+      {"id": "carpet", "name": "Carpet and sill plates", "parts": ["carpet", "sill-plate-*"]}
+    ]},
+    {"id": "frame", "name": "Floor and frame", "es": "piso y largueros", "assemblies": [
+      {"id": "bulkhead", "name": "Bulkhead and engine bay", "parts": ["bulkhead", "water-channel", "cowl-drains", "dashboard-crossmember", "hinge-pillar-*", "inner-wing-*", "hood-hinge-plates", "battery-tray", "radiator-support-*", "front-bumper-arms"]},
+      {"id": "rail-right", "name": "Rails, passenger's side", "parts": ["*-rail-right", "rear-rail-extension-right", "sill-inner-right", "sill-step-right", "jacking-points-right"]},
+      {"id": "floor", "name": "Floor", "parts": ["floor-front-*", "gearbox-tunnel", "gear-lever-cover", "floor-rear-seat", "floor-plugs", "floor-crossmember-*", "seat-rail-plates", "handbrake-cable-guides", "gearbox-mount-brackets", "floor-bolts-*"]},
+      {"id": "rail-left", "name": "Rails, driver's side", "parts": ["*-rail-left", "rear-rail-extension-left", "sill-inner-left", "sill-step-left", "jacking-points-left"]},
+      {"id": "rear-frame", "name": "Boot floor and rear frame", "parts": ["floor-boot*", "spare-wheel-well", "floor-plugs-boot", "exhaust-hanger-plate", "parcel-shelf*", "backrest-panel", "quarter-inner-*", "rear-beam", "rear-bumper-arms"]},
+      {"id": "spare-wheel", "name": "Spare wheel and jack", "parts": ["spare-tyre", "spare-wheel", "spare-wheel-bracket", "jack", "wheel-wrench"]}
+    ]},
+    {"id": "engine", "name": "Engine", "es": "motor", "assemblies": [
+      {"id": "cylinder-head", "name": "Cylinder head and valves", "parts": ["cylinder-head", "valve-*", "cam-follower-*", "lash-adjuster-*", "camshaft", "camshaft-plate", "camshaft-seal", "camshaft-bearing-*", "head-bolts", "head-gasket", "oil-filler-cap", "spark-plug-1", "spark-plug-2", "spark-plug-3", "spark-plug-4", "engine-lifting-eye"]},
+      {"id": "timing", "name": "Timing belt", "parts": ["timing-*", "belt-guide-*", "tensioner-*", "camshaft-sprocket*", "auxiliary-shaft-sprocket*", "crankshaft-sprocket"]},
+      {"id": "belts", "name": "Belts and pulleys", "parts": ["fan-belt", "ac-belt", "steering-belt", "accessories:crankshaft-pulley", "engine:crankshaft-pulley", "pulley-bolt", "idler-pulley", "idler-bracket", "pump-bracket"]},
+      {"id": "block", "name": "Block and crankshaft", "parts": ["cylinder-block", "crankshaft", "main-bearing-*", "main-cap-*", "front-cover", "front-seal", "engine:rear-seal", "auxiliary-*", "core-plug-*", "engine:distributor", "distributor-gear"]},
+      {"id": "pistons", "name": "Pistons and rods", "parts": ["piston-*", "compression-ring-*", "oil-ring-*", "connecting-rod-*", "rod-*"]},
+      {"id": "flywheel", "name": "Flywheel", "parts": ["flywheel*", "ring-gear", "pilot-bearing"]},
+      {"id": "sump", "name": "Oil pump, filter and sump", "parts": ["oil-pan*", "oil-pump-*", "oil-pickup", "engine:oil-filter", "accessories:oil-filter", "dipstick*", "accessories:oil-pressure-gauge", "oil-pressure-switch"]},
+      {"id": "mounts", "name": "Engine mounts", "parts": ["engine-mount-*"]}
+    ]},
+    {"id": "fuel", "name": "Fuel and air", "es": "nafta y aire", "assemblies": [
+      {"id": "air-filter", "name": "Air filter", "parts": ["air-filter-*"]},
+      {"id": "carburettor", "name": "Carburettor", "parts": ["carburettor-*", "throttle-valves", "throttle-linkage", "automatic-choke"]},
+      {"id": "intake-manifold", "name": "Intake manifold", "parts": ["intake-manifold*"]},
+      {"id": "breather", "name": "Crankcase ventilation", "parts": ["pcv-*", "oil-separator", "breather-hose"]},
+      {"id": "accelerator", "name": "Accelerator pedal and cable", "parts": ["accelerator-*", "throttle-cable"]},
+      {"id": "fuel-pump", "name": "Fuel pump and filter", "parts": ["fuel-pump", "fuel-filter", "fuel-hose", "fuel-hose-pump-to-filter"]},
+      {"id": "fuel-lines", "name": "Fuel lines", "parts": ["fuel-supply-line", "fuel-return-line"]},
+      {"id": "fuel-tank", "name": "Fuel tank", "parts": ["fuel-tank*", "fuel-filler-*", "fuel-cap", "fuel-sender"]}
+    ]},
+    {"id": "exhaust", "name": "Exhaust", "es": "escape", "assemblies": [
+      {"id": "headers", "name": "Headers", "parts": ["exhaust-headers", "exhaust-gasket", "exhaust-port-flange-*", "exhaust-flange-bolts"]},
+      {"id": "exhaust-front", "name": "Front pipe and silencer", "parts": ["exhaust-front-*"]},
+      {"id": "exhaust-middle", "name": "Middle pipe", "parts": ["exhaust-middle-*", "exhaust-joint"]},
+      {"id": "exhaust-rear", "name": "Rear pipe and silencer", "parts": ["exhaust-rear-*", "exhaust-tip"]}
+    ]},
+    {"id": "cooling", "name": "Cooling", "es": "refrigeración", "assemblies": [
+      {"id": "radiator", "name": "Radiator and hoses", "parts": ["radiator", "radiator-cap", "radiator-hose-*"]},
+      {"id": "fan", "name": "Fan and shroud", "parts": ["fan", "fan-spacer", "fan-shroud"]},
+      {"id": "water-pump", "name": "Water pump", "parts": ["water-pump*"]},
+      {"id": "thermostat", "name": "Thermostat", "parts": ["thermostat*", "accessories:temperature-gauge"]},
+      {"id": "overflow", "name": "Overflow tank", "parts": ["overflow-*"]},
+      {"id": "heater-pipes", "name": "Pipes and hoses to the heater", "parts": ["heater-pipe-*", "heater-hose-*", "choke-hose-*"]}
+    ]},
+    {"id": "climate", "name": "Heating and air conditioning", "es": "calefacción y aire", "assemblies": [
+      {"id": "condenser", "name": "Condenser and drier", "parts": ["ac-condenser", "ac-receiver-drier*", "ac-sight-glass"]},
+      {"id": "compressor", "name": "Compressor", "parts": ["ac-compressor*", "ac-pressure-switch", "ac-clutch-*"]},
+      {"id": "ac-hoses", "name": "A/C hoses", "parts": ["ac-suction-hose", "ac-discharge-hose", "ac-liquid-hose", "ac-condenser-pipe", "ac-cabin-*-hose", "ac-hose-ends"]},
+      {"id": "heater", "name": "Heater box and fan", "parts": ["heater-case", "heater-core", "heater-distribution-box", "heater-blower-*"]},
+      {"id": "demister", "name": "Demister ducts", "parts": ["demister-duct-*"]},
+      {"id": "evaporator", "name": "A/C unit in the cabin", "parts": ["ac-front-*", "ac-housing-*", "ac-evaporator-core", "ac-fan-*", "ac-expansion-valve", "ac-low-pressure-switch"]},
+      {"id": "climate-controls", "name": "Controls", "parts": ["heater-control*", "ac-control-*"]}
+    ]},
+    {"id": "electrics", "name": "Electrics", "es": "electricidad", "assemblies": [
+      {"id": "battery", "name": "Battery", "parts": ["battery", "battery-positive-cover", "battery-clamp-*", "battery-cable-*"]},
+      {"id": "alternator", "name": "Alternator and regulator", "parts": ["alternator-*", "voltage-regulator"]},
+      {"id": "starter", "name": "Starter", "parts": ["starter-*"]},
+      {"id": "ignition", "name": "Ignition", "parts": ["ignition-coil*", "ignition-module-cable", "distributor-*", "spark-plug-lead-*", "coil-lead"]},
+      {"id": "fuses", "name": "Fuses, relays and horns", "parts": ["fuse-*", "headlamp-relay*", "horn-*", "flasher-unit", "wiper-relay", "heated-window-relay"]},
+      {"id": "reversing", "name": "Switches for brake and reversing light", "parts": ["reverse-light-switch", "brake-light-switch"]},
+      {"id": "wipers", "name": "Wipers", "parts": ["wiper-*"]},
+      {"id": "washer", "name": "Washer", "parts": ["washer-*"]},
+      {"id": "loom-front", "name": "Wiring, front", "parts": ["loom-engine-bay-*", "loom-headlamp-relay", "loom-front", "loom-lamps-*", "loom-horns", "loom-bulkhead", "loom-heater-fan", "loom-regulator", "loom-starter", "loom-alternator", "loom-battery-plus", "loom-ac-clutch", "loom-washer-pump", "loom-senders", "loom-coil", "loom-gearbox", "added-*", "earth-*", "plug-bulkhead-*"]},
+      {"id": "loom-cabin", "name": "Wiring, cabin", "parts": ["loom-dashboard", "loom-column", "loom-instruments", "loom-dash-switches", "loom-console", "loom-brake-light", "loom-door-*", "loom-roof-lamps"]},
+      {"id": "loom-rear", "name": "Wiring, rear", "parts": ["loom-*"]}
+    ]},
+    {"id": "drive", "name": "Gearbox and rear axle", "es": "transmisión", "assemblies": [
+      {"id": "clutch", "name": "Clutch", "parts": ["clutch-disc", "clutch-pressure-plate", "clutch-release-bearing", "clutch-fork*", "clutch-cable", "bell-housing", "engine-rear-plate"]},
+      {"id": "gearbox", "name": "Gearbox", "parts": ["gearbox-*", "input-*", "main-shaft*", "gear-first", "gear-second", "gear-third", "gear-fifth", "synchro-*", "baulk-*", "fifth-cone", "layshaft*", "reverse-idler", "reverse-lever", "selector-*"]},
+      {"id": "gear-lever", "name": "Gear lever", "parts": ["gear-lever", "gear-knob"]},
+      {"id": "speedometer-drive", "name": "Speedometer drive", "parts": ["speedometer-*"]},
+      {"id": "driveshaft", "name": "Driveshaft", "parts": ["propshaft*"]},
+      {"id": "rear-axle", "name": "Rear axle", "parts": ["rear-axle-*", "pinion*", "crown-wheel", "differential-*", "side-gear-*", "cross-pin", "spider-gear-*", "half-shaft-*", "wheel-bearing-*"]}
+    ]},
+    {"id": "steering", "name": "Steering, suspension, wheels", "es": "dirección y suspensión", "assemblies": [
+      {"id": "steering-pump", "name": "Power steering pump and hoses", "parts": ["steering-pump*", "steering-pressure-hose", "steering-return-hose"]},
+      {"id": "steering-rack", "name": "Steering rack", "parts": ["steering-rack*", "steering-gaiter-*", "steering-tie-rod*"]},
+      {"id": "crossmember", "name": "Crossmember and stabiliser", "parts": ["front-crossmember", "crossmember-*", "front-stabiliser*"]},
+      {"id": "wheel-front-right", "name": "Front wheel, passenger's side", "parts": ["wheel-front-right", "tyre-front-right", "wheel-nuts-front-right"]},
+      {"id": "suspension-front-right", "name": "Front suspension, passenger's side", "parts": ["front-lower-arm-right", "front-upper-arm-right", "front-upper-ball-joint-right", "front-lower-ball-joint-right", "front-strut-rod-right", "front-spring-right", "front-shock-absorber-right", "front-bump-stop-right", "front-knuckle-right", "front-hub-right", "front-inner-bearing-right", "front-outer-bearing-right", "front-hub-nut-right", "front-wheel-studs-right"]},
+      {"id": "wheel-front-left", "name": "Front wheel, driver's side", "parts": ["wheel-front-left", "tyre-front-left", "wheel-nuts-front-left"]},
+      {"id": "suspension-front-left", "name": "Front suspension, driver's side", "parts": ["front-lower-arm-left", "front-upper-arm-left", "front-upper-ball-joint-left", "front-lower-ball-joint-left", "front-strut-rod-left", "front-spring-left", "front-shock-absorber-left", "front-bump-stop-left", "front-knuckle-left", "front-hub-left", "front-inner-bearing-left", "front-outer-bearing-left", "front-hub-nut-left", "front-wheel-studs-left"]},
+      {"id": "steering-column", "name": "Steering wheel and column", "parts": ["steering-wheel", "steering-column-*", "steering-intermediate-shaft"]},
+      {"id": "wheel-rear-right", "name": "Rear wheel, passenger's side", "parts": ["wheel-rear-right", "tyre-rear-right", "wheel-nuts-rear-right"]},
+      {"id": "suspension-rear-right", "name": "Rear suspension, passenger's side", "parts": ["rear-lower-arm*-right", "rear-upper-arm*-right", "rear-spring-right", "rear-shock-right", "rear-bump-rubber-right"]},
+      {"id": "wheel-rear-left", "name": "Rear wheel, driver's side", "parts": ["wheel-rear-left", "tyre-rear-left", "wheel-nuts-rear-left"]},
+      {"id": "suspension-rear-left", "name": "Rear suspension, driver's side", "parts": ["rear-lower-arm*-left", "rear-upper-arm*-left", "rear-spring-left", "rear-shock-left", "rear-bump-rubber-left"]},
+      {"id": "anti-roll-bar", "name": "Rear anti-roll bar", "parts": ["rear-anti-roll-bar"]}
+    ]},
+    {"id": "brakes", "name": "Brakes and pedals", "es": "frenos y pedales", "assemblies": [
+      {"id": "brake-front-right", "name": "Front brake, passenger's side", "parts": ["front-brake-*-right", "front-caliper-*-right", "front-splash-shield-right"]},
+      {"id": "brake-front-left", "name": "Front brake, driver's side", "parts": ["front-brake-*-left", "front-caliper-*-left", "front-splash-shield-left"]},
+      {"id": "brake-booster", "name": "Booster and master cylinder", "parts": ["brake-servo", "brake-servo-bracket", "brake-servo-check-valve", "brake-vacuum-hose", "brake-master-cylinder", "brake-reservoir-*"]},
+      {"id": "pedals", "name": "Pedals", "parts": ["pedal-*", "brake-pedal*", "clutch-pedal*", "brake-servo-pushrod"]},
+      {"id": "brake-lines", "name": "Brake pipes and hoses", "parts": ["brake-pipe-*", "brake-control-valve", "brake-hose-rear"]},
+      {"id": "handbrake", "name": "Handbrake", "parts": ["handbrake-lever", "handbrake-cable"]},
+      {"id": "brake-rear-right", "name": "Rear brake, passenger's side", "parts": ["rear-brake-*-right", "rear-wheel-cylinder-right"]},
+      {"id": "brake-rear-left", "name": "Rear brake, driver's side", "parts": ["rear-brake-*-left", "rear-wheel-cylinder-left"]}
+    ]}
+  ]
+}

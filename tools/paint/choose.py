@@ -9,7 +9,8 @@ from seen import logs
 DARK = 0.0008  # added to the light before its logarithm is taken
 LINKS = 7  # neighbours of a spot
 SEAM = 2.0  # what it costs when neighbouring spots are painted from different photos
-EDGE, STRANGE = 10, 0.45  # millimetres from an outline within which other things show, and how different they look, as a logarithm
+EDGE, STRANGE = 18, 0.45  # millimetres from an outline within which other things show, and how different they look, as a logarithm
+THIN, BRIGHT = 5, 0.07  # the same for edges that are thin, and how light the things behind them have to be
 GREY, TINT = np.array([0.3, 0.6, 0.1]), 0.12  # shares of the colours in brightness, and how much colour the light may have
 TOO_BAD = 4.5  # what a photo may cost; spots without a better one get the colour of their surroundings
 UNFLAT = 0.2  # what a photo counts whose light has not been taken out, next to one where it has
@@ -34,9 +35,9 @@ def even(shown, colour, trust, rounds=30):
     return lighter
 
 
-def middle(shown, level, trust, share=0.5):
-    """The usual colour at each spot: that of the photos in the middle, when they are put in order from dark to light. With a
-    `share` below a half it is a darker one."""
+def middle(shown, level, trust, share=0.42):
+    """The usual colour at each spot: that of the photos about in the middle, when they are put in order from dark to light, but
+    rather a darker one, because what is left of sunlight and gleams makes things lighter."""
     order = np.lexsort((level.mean(1), shown.spot))
     spot, weight = shown.spot[order], trust[order].astype(float)
     total = np.bincount(spot, weight, shown.many)
@@ -175,7 +176,9 @@ class Evened:
         inside, reached = smooth(links, seen, weight, 50)
         from_inside = np.abs(level - inside[shown.spot]).max(1)
         from_behind = np.abs(level - (logs(shown.behind) - lighter[shown.photo])).max(1)
-        return (shown.clear < EDGE) & (from_inside > STRANGE) & (from_behind < 0.6 * from_inside) & (reached[shown.spot] > 1e-4)
+        beyond = (shown.clear < EDGE) & (from_inside > STRANGE) & (from_behind < 0.6 * from_inside) & (reached[shown.spot] > 1e-4)
+        # A thin edge has no inside to compare with. If it looks like the road or the sky behind it, that is what one sees
+        return beyond | ((shown.clear < THIN) & (from_behind < 0.35) & (shown.behind @ GREY > BRIGHT))
 
 
 def most(links, values):

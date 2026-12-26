@@ -3,6 +3,7 @@
 import type { BodyLook } from './car-scene';
 import { makeButton } from './dom';
 import { type Gear, GEARS } from './drive';
+import { Finder } from './finder';
 import type { Rect } from './flying';
 import { Menu } from './menu';
 import type { Opening } from './openings';
@@ -11,19 +12,17 @@ import { Switches } from './switches';
 import { type System, SYSTEMS } from './systems';
 import { find, Page } from './ui';
 
-const SLIDE = 45; // milliseconds for a hundredth of the slider
-
 export class CarUi extends Page {
   readonly tags = find('#tags');
-  readonly side = new Side<'guide' | 'parts' | 'compare'>();
+  /** What the page is used for: one thing at a time, and the whole car when it is nothing else. */
+  readonly side = new Side<'car' | 'plans' | 'guide' | 'compare'>('car');
+  readonly finder = new Finder(find('#finder'));
 
   onBody: (look: BodyLook) => void = () => {};
-  /** How far the car is taken apart, from 0 to 1. */
-  onApart: (amount: number) => void = () => {};
+  /** How far something is taken apart, from 0 to 1. */
+  onSpread: (amount: number) => void = () => {};
   /** Something is to be opened or shut. */
   onOpen: (id: string, open: boolean) => void = () => {};
-  /** From now on a click on a part takes it off, or not any more. */
-  onSingle: (on: boolean) => void = () => {};
   /** Puts the last part back that was taken off, or all of them. */
   onPutBack: (all: boolean) => void = () => {};
   /** Hides what has been taken off, or shows it again. */
@@ -34,9 +33,9 @@ export class CarUi extends Page {
   onRun: (run: boolean) => void = () => {};
   onGear: (gear: Gear) => void = () => {};
 
-  private readonly looks = [...document.querySelectorAll<HTMLButtonElement>('[data-look]')];
+  private readonly glass = find('#glass');
+  private readonly spread = find('#spread');
   private readonly apart = find<HTMLInputElement>('#apart');
-  private readonly single = find('#single');
   private readonly aside = find('#aside');
   private readonly views = new Menu(find('#views'));
   private readonly openings = new Switches(find('#openings'), (on, id) => this.onOpen(id, on.includes(id)));
@@ -46,13 +45,8 @@ export class CarUi extends Page {
 
   constructor() {
     super();
-    for (const button of this.looks) button.addEventListener('click', () => this.chooseBody(button.dataset.look as BodyLook));
-    this.apart.addEventListener('input', () => this.onApart(this.apart.valueAsNumber / 100));
-    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-apart]')) {
-      button.addEventListener('click', () => this.slideTo(Number(button.dataset.apart)));
-    }
-    this.apart.addEventListener('pointerdown', () => (this.sliding = 0));
-    this.single.addEventListener('click', () => this.takeSingly(this.single.getAttribute('aria-pressed') !== 'true'));
+    this.glass.addEventListener('click', () => this.chooseBody(this.glass.getAttribute('aria-pressed') === 'true' ? 'solid' : 'glass'));
+    this.apart.addEventListener('input', () => this.onSpread(this.apart.valueAsNumber / 100));
     this.aside.addEventListener('click', () => this.onAside(toggle(this.aside)));
     find('#undo').addEventListener('click', () => this.onPutBack(false));
     find('#together').addEventListener('click', () => this.onPutBack(true));
@@ -60,6 +54,14 @@ export class CarUi extends Page {
     labels.addEventListener('click', () => this.onLabels(toggle(labels)));
     this.run.addEventListener('click', () => this.onRun(toggle(this.run)));
     find('#gears').append('Gear', ...this.gears);
+    // On a phone the other pages wait behind the name of this one.
+    const pages = find('#pages');
+    pages.addEventListener('click', (event) => {
+      const here = (event.target as Element).closest('[aria-current]');
+      if (!here || getComputedStyle(here, '::after').content === 'none') return;
+      event.preventDefault();
+      pages.classList.toggle('open');
+    });
   }
 
   /** Offers places to look from. */
@@ -101,18 +103,10 @@ export class CarUi extends Page {
     this.systems.clear();
   }
 
-  /** Whether a click on a part takes it off. */
-  takeSingly(on: boolean) {
-    if (on === (this.single.getAttribute('aria-pressed') === 'true')) return;
-    toggle(this.single);
-    document.body.classList.toggle('part-by-part', on);
-    this.onSingle(on);
-  }
-
   /** Says what is off: how many things, which was the last, and what another click on that does. */
-  showLoose(count: number, last = '', next = '') {
-    find('#loose p').textContent = count === 0 ? 'Click a part to take it off.' : `${last} is off${count > 1 ? `, ${count} in all` : ''}. ${next}`;
-    for (const id of ['#undo', '#together', '#aside']) find(id).hidden = count === 0;
+  showLoose(count: number, last = '') {
+    document.body.classList.toggle('with-loose', count > 0);
+    find('#loose p').textContent = `${last} is off${count > 1 ? `, ${count} in all` : ''}.`;
     find('#together').hidden = count < 2;
     if (count === 0 && this.aside.getAttribute('aria-pressed') === 'true') this.onAside(toggle(this.aside));
   }
@@ -132,45 +126,33 @@ export class CarUi extends Page {
   }
 
   chooseBody(look: BodyLook) {
-    for (const button of this.looks) button.setAttribute('aria-pressed', String(button.dataset.look === look));
+    this.glass.setAttribute('aria-pressed', String(look === 'glass'));
     this.onBody(look);
   }
 
-  /** Puts the car together again. */
-  assemble() {
-    this.sliding = 0;
-    this.apart.value = '0';
-    this.onApart(0);
+  /** Whether there is something to pull apart or to put together. At first it is apart. */
+  offerSpread(offered: boolean) {
+    this.spread.classList.toggle('offered', offered);
+    this.apart.value = '100';
   }
 
-  /** Counts the ways of the slider, so that a new one ends the one before. */
-  private sliding = 0;
-
-  /** Moves the slider by itself, slowly enough to see what goes where. */
-  private slideTo(goal: number) {
-    const from = this.apart.valueAsNumber;
-    const begin = performance.now();
-    const way = (this.sliding = begin);
-    const step = (time: number) => {
-      if (this.sliding !== way) return;
-      const part = Math.min(Math.max(time - begin, 0) / (Math.abs(goal - from) * SLIDE), 1);
-      this.apart.value = String(from + (goal - from) * part);
-      this.onApart((from + (goal - from) * part) / 100);
-      if (part < 1) requestAnimationFrame(step);
-    };
-    if (goal !== from) requestAnimationFrame(step);
+  /** Whether the window is taller than it is wide. */
+  get isTall(): boolean {
+    const { width, height } = this.modelArea();
+    return height > width;
   }
 
   /** Where controls and panels cover the model. */
   covers(): DOMRect[] {
-    return [...document.querySelectorAll('#tools > :not(#sight), #sight > *, #panel, #parts, #part, #dock, #hint:not(.done), #loose, #lit, #running > *')]
+    return [...document.querySelectorAll('#tools > *, #path, #panel, #part, #dock, #hint:not(.done), #loose, #lit, #running > *')]
       .map((element) => element.getBoundingClientRect())
       .filter(({ width }) => width > 0);
   }
 
   modelArea(): Rect {
-    const height = find('#dock').getBoundingClientRect().top;
-    return this.side.leftOf({ x: 0, y: 0, width: this.canvas.clientWidth, height });
+    const top = document.body.classList.contains('with-plans') ? find('#path').getBoundingClientRect().bottom : 0;
+    const height = find('#dock').getBoundingClientRect().top - top;
+    return this.side.leftOf({ x: 0, y: top, width: this.canvas.clientWidth, height });
   }
 }
 

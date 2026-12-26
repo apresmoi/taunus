@@ -8,13 +8,14 @@
     <link rel="icon" href="./icon.svg" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body data-state="loading" class="car">
+  <body data-state="loading" class="car with-car">
     <canvas id="view" role="img" aria-label="3D model of the car"></canvas>
     <div id="tags" class="tags"></div>
     <div id="measures" class="tags"></div>
     <div id="units" class="tags"></div>
     <div id="names"></div>
 
+    <nav id="path" aria-label="Where you are"></nav>
     <div id="tools">
       <nav id="pages" aria-label="Pages">
         <a href="./car.html" aria-current="page">Car</a>
@@ -23,26 +24,17 @@
         <a href="./book.html">Books</a>
         <a href="./tune.html">Tune</a>
       </nav>
-      <div id="look" role="group" aria-label="Show the body">
-        <button type="button" data-look="solid" aria-pressed="true">Body</button>
-        <button type="button" data-look="glass" aria-pressed="false">Glass</button>
-        <button type="button" data-look="off" aria-pressed="false">Off</button>
-      </div>
-      <div id="show" role="group" aria-label="Show beside the car">
+      <div id="show" role="group" aria-label="What to do with the car">
+        <button type="button" data-show="car" aria-pressed="true">Whole car</button>
+        <button type="button" data-show="plans" aria-pressed="false">Floor plans</button>
         <button type="button" data-show="guide" aria-pressed="false">Diagnose</button>
-        <button type="button" data-show="parts" aria-pressed="false">Parts</button>
         <button type="button" data-show="compare" aria-pressed="false">Compare</button>
       </div>
-      <div id="sight">
-        <div class="menu" id="views"><button type="button">View</button></div>
-        <div class="menu" id="systems"><button type="button">Systems</button></div>
-        <button type="button" id="labels" aria-pressed="false">Labels</button>
-        <button type="button" id="reset" aria-label="Reset view"><span class="long">Reset view</span><span class="short" aria-hidden="true">↺</span></button>
-      </div>
+      <div id="finder"></div>
+      <button type="button" id="reset" aria-label="Reset view"><span class="long">Reset view</span><span class="short" aria-hidden="true">↺</span></button>
     </div>
 
     <section id="panel" aria-label="Diagnosis"></section>
-    <nav id="parts" class="list" aria-label="Parts"></nav>
     <section id="part" class="card" aria-label="About this part"></section>
 
     <div id="dock">
@@ -63,19 +55,18 @@
         <button type="button" id="aside" aria-pressed="false">Hide them</button>
       </div>
       <div id="bench">
-        <label for="apart" class="long">Take apart</label>
-        <div id="taking">
-          <input id="apart" type="range" min="0" max="100" value="0" aria-label="Take the whole car or the chosen group apart" />
-          <p>
-            <button type="button" data-apart="0">whole</button>
-            <button type="button" data-apart="50">units</button>
-            <button type="button" data-apart="100">parts</button>
-          </p>
-        </div>
-        <button type="button" id="single" aria-pressed="false">Part by part</button>
+        <button type="button" id="glass" aria-pressed="false" aria-label="See through"><span class="long">See through</span><span class="short">Glass</span></button>
         <div class="menu" id="openings"><button type="button">Open</button></div>
+        <div class="menu" id="systems"><button type="button">Systems</button></div>
+        <div class="menu" id="views"><button type="button">View</button></div>
+        <button type="button" id="labels" aria-pressed="false">Names</button>
         <button type="button" id="run" aria-pressed="false">Run<span class="long"> the engine</span></button>
       </div>
+      <label id="spread">
+        <span>together</span>
+        <input id="apart" type="range" min="0" max="100" value="100" aria-label="How far it is taken apart" />
+        <span>apart</span>
+      </label>
     </div>
 
     <div id="status" role="status">

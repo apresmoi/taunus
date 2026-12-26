@@ -96,8 +96,8 @@ class Studio:
         self.shots = shots
         self.models = fit.shifted({group: fit.load(group) for group in car.GROUPS})
         self.stood = [self.models.stood(shot) for shot in shots]
-        names = {}
-        self.owner = np.array([names.setdefault(surface.part, len(names)) for surface in self.models.surfaces] + [-1])
+        names = {}  # what is print or a seam has no outline of its own
+        self.owner = np.array([names.setdefault(fit.home(surface.part), len(names)) for surface in self.models.surfaces] + [-1])
 
     def see(self, points, normals, surface):
         """For each photo, which of these places on surfaces it shows well, and how coarsely."""
@@ -227,13 +227,13 @@ def surround(ground, colour, known):
 
 
 def without_cast(colour):
-    """Black, grey and white things without the tinge of blue and green that sky and leaves gave them. Warm colours are dirt or
-    rust and stay, and so do strong ones, such as print."""
-    red, _, blue = colour.T
-    strong = 1 - colour.min(1) / np.maximum(colour.max(1), 1e-6)
-    keep = np.where(blue > red, np.clip((strong - 0.3) / 0.3, 0.25, 1), 1)[:, None]
-    grey = (colour @ choose.GREY)[:, None]
-    return grey + (colour - grey) * keep
+    """Black, grey and white things without the blue and green that sky and leaves gave them. Warm colours are dirt or rust and
+    stay, and so does what is as blue and as light as print."""
+    red, green, blue = colour.T
+    grey, strong = colour @ choose.GREY, 1 - colour.min(1) / np.maximum(colour.max(1), 1e-6)
+    print_ = np.clip((strong - 0.45) / 0.2, 0, 1) * np.clip((grey - 0.03) / 0.03, 0, 1) * (blue > green)
+    keep = np.where((green > red) | (blue > red), np.maximum(print_, 0.2), 1)[:, None]
+    return grey[:, None] + (colour - grey[:, None]) * keep
 
 
 def bake(canvas, ground, shown, entry, evened, fine, shots, picture):

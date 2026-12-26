@@ -1,10 +1,10 @@
 // The whole car: puts its parts, the camera, the diagnosis and the controls together.
 
-import { type Box3, MathUtils, Sphere, Vector3 } from 'three';
+import { MathUtils, Sphere, Vector3 } from 'three';
 import { loadAlignment } from './alignment';
 import { circuitView, loadCircuits, nodesOf, type Step } from './circuits';
 import { openBooksOverPage } from './book-sheet';
-import type { Unit } from './apart';
+import { keyOf } from './apart';
 import type { Assembly } from './assemblies';
 import { type CarPart, CarScene, type Group } from './car-scene';
 import { CarUi } from './car-ui';
@@ -13,11 +13,13 @@ import { type Finding, Guide, type GuidePart, Results } from './guide';
 import { GuidePanel } from './guide-panel';
 import { here, PARTS } from './here';
 import { listen } from './input';
+import { groupEqual, shortName } from './kinds';
 import { Labels } from './labels';
 import { type Mark, Marks } from './marks';
 import { Orbit, type Side } from './orbit';
 import { Overlay } from './overlay';
 import { type Action, PartCard, type PartInfo } from './part-card';
+import { Plans } from './plans';
 import { Pointed } from './pointed';
 import { Search } from './search';
 import { Shop } from './shop';
@@ -95,24 +97,29 @@ async function start(scene: CarScene) {
   // Moving around
 
   const pointed = new Pointed(ui.canvas, (x, y) => {
-    const part = scene.pick(x, y)?.part;
+    const part = scene.pick(x, y)?.part ?? null;
+    if (plans.isOpen && scene.point(part)) redraw = true;
     return part ? [part.name, part.es] : null;
   });
   listen(ui.canvas, camera, {
-    onTap: (x, y) => tapPart(scene.pick(x, y)?.part ?? null),
+    onTap: (x, y) => (plans.isOpen ? plans.tap(x, y) : tapPart(scene.pick(x, y)?.part ?? null)),
     onDoubleTap: (x, y) => {
-      const seen = scene.pick(x, y);
+      const seen = plans.isOpen ? null : scene.pick(x, y);
       if (seen) showPart(seen.part);
     },
-    onHover: (x, y) => pointed.moveTo(x, y),
+    onHover: (x, y) => (plans.isOpen && !plans.showsParts ? plans.point(x, y) : pointed.moveTo(x, y)),
   });
-  ui.onReset = () => {
+  /** Puts the car together as it stands in the yard. */
+  const tidyUp = () => {
     ui.runEngine(false);
-    ui.assemble();
-    ui.takeSingly(false);
     ui.onPutBack(true);
     ui.shutAll();
     ui.hideSystems();
+  };
+  ui.onReset = () => {
+    if (plans.isOpen) return plans.start(ui.isTall);
+    tidyUp();
+    ui.chooseBody('solid');
     camera.reset();
   };
 
@@ -142,7 +149,6 @@ async function start(scene: CarScene) {
   const choosePart = (part: CarPart | null) => {
     lookInside('part', false);
     marks.set('chosen', part ? [markOf([part], part.name)] : []);
-    ui.side.markPart(part ? kinds.findIndex(({ parts }) => parts.includes(part)) : -1);
     if (part) card.show(describe(part, guideFor(part)), actionsFor(part, () => choosePart(part)), connectedWith(part));
     else card.show(null);
   };
@@ -150,8 +156,9 @@ async function start(scene: CarScene) {
     scene.connectedTo(part).slice(0, CONNECTED).map((other) => ({
       name: other.name,
       run: () => {
+        const elsewhere = plans.isOpen && plans.openAt(other);
         choosePart(other);
-        if (!scene.isInSight(other, scene.camera.position)) reveal([other]);
+        if (!elsewhere && !scene.isInSight(other, scene.camera.position)) reveal([other]);
       },
     }));
   card.onClose = () => choosePart(null);
@@ -169,15 +176,8 @@ async function start(scene: CarScene) {
     scene.setLoose(what, loose);
     if (off.includes(what)) off.splice(off.indexOf(what), 1);
     if (loose) off.push(what);
-    const last = off.at(-1);
-    ui.showLoose(off.length, last?.name, last && ('node' in last ? 'Click it again to put it back.' : 'Click it again to take it further apart.'));
+    ui.showLoose(off.length, off.at(-1)?.name);
     redraw = true;
-  };
-  ui.showLoose(0);
-  let singly = false;
-  ui.onSingle = (on) => {
-    singly = on;
-    if (on) choosePart(null);
   };
   ui.onPutBack = (all) => {
     for (const what of all ? [...off] : off.slice(-1)) setLoose(what, false);
@@ -188,14 +188,11 @@ async function start(scene: CarScene) {
   };
   /** Clicked on the model, or on its name. */
   const tapPart = (part: CarPart | null) => {
-    if (!singly && part && overlay?.showAbout(part)) return;
-    if (!singly) return choosePart(part);
-    if (!part) return;
-    const what = scene.isLoose(part) ? part : scene.nextOff(part);
-    setLoose(what, !scene.isLoose(what));
+    if (!part || !overlay?.showAbout(part)) choosePart(part);
   };
   /** What can be done with a part, for its card. `refresh` shows the card anew. */
   const actionsFor = (part: CarPart, refresh: () => void): Action[] => {
+    if (plans.isOpen) return [{ name: 'Show it in the car', run: () => (ui.side.show('car'), choosePart(part), reveal([part])) }];
     const what = scene.isLoose(part) ? part : scene.nextOff(part);
     const loose = scene.isLoose(what);
     const name = 'node' in what ? '' : `: ${what.name}`;
@@ -246,38 +243,57 @@ async function start(scene: CarScene) {
   let moved = 0; // when the picture last changed
   let due = false; // whether the names don't fit the picture any more
   labels.onChoose = (part) => tapPart(part);
-  ui.onLabels = (on) => {
-    labelled = due = on;
-    if (!on) labels.clear();
+  /** The names are for the whole car. The other tabs name what they are about. */
+  const showLabels = () => {
+    due = labelled && ui.side.shown === 'car';
+    if (!due) labels.clear();
     redraw = true;
   };
+  ui.onLabels = (on) => {
+    labelled = on;
+    showLabels();
+  };
 
-  // Equal parts, such as the four pistons, take one line in the list.
-  const lists = scene.groups.map(({ title, parts }) => ({ title, kinds: groupEqual(parts) }));
-  const kinds = lists.flatMap((list) => list.kinds);
-  ui.side.listParts(lists.map(({ title, kinds }) => ({ title, names: kinds.map(({ name }) => name), spanish: kinds.map(({ parts }) => parts[0].es) })));
-  ui.side.onPart = (index) => {
+  // The car as floor plans
+
+  const plans = new Plans(scene, camera, {
+    choosePart: (part) => choosePart(part),
+    offerSpread: (offered) => {
+      ui.offerSpread(offered);
+      resize();
+    },
+    redraw: () => (redraw = true),
+  }, find('#units'), find('#path'));
+  ui.onSpread = (amount) => plans.setSpread(amount);
+  addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && event.target === document.body) plans.back();
+  });
+
+  // Finding a part by its name. Equal ones, such as the four pistons, are listed once.
+
+  const kinds = groupEqual(scene.parts.filter(({ standIn }) => !standIn));
+  ui.finder.list(kinds.map(({ name, parts }) => ({ name, es: parts[0].es, where: scene.layout.unitOf(keyOf(parts[0]))?.name ?? '' })));
+  ui.finder.onChoose = (index) => {
     const { name, parts } = kinds[index];
+    if (!plans.isOpen || !plans.openAt(parts[0])) {
+      if (ui.side.shown !== 'car') ui.side.show('car');
+      reveal(parts);
+    }
     marks.set('chosen', [markOf(parts, name)]);
-    ui.side.markPart(index);
     const show = () => card.show(describe({ ...parts[0], name }, guideFor(parts[0])), actionsFor(parts[0], show), connectedWith(parts[0]));
     show();
-    reveal(parts);
   };
-  ui.side.onPartHover = (index) => marks.set('pointed', index === null ? [] : [markOf(kinds[index].parts, kinds[index].name)]);
+
+  /** Shows one group of the models alone, with the car around it as a hint. */
   let chosenGroup: Group | null = null;
   const chooseGroup = (group: Group | null) => {
     chosenGroup = group;
-    alone = null;
-    scene.setUnit(null);
     scene.setFocus(group);
     choosePart(null);
-    if (group) camera.showWhole(...ballAround(group.parts), GROUP_SIZE);
+    if (group) camera.showBall(...ballAround(group.parts), GROUP_SIZE);
     else camera.reset();
-    showDiagram();
     redraw = true;
   };
-  ui.side.onGroup = (index) => chooseGroup(index === null ? null : scene.groups[index]);
 
   // Diagnosis
 
@@ -343,12 +359,16 @@ async function start(scene: CarScene) {
     diagnosis.showProblem(problem);
   };
 
-  /** Follows an address such as car.html#problem=rough-idle or car.html#part=carburettor. */
+  /** Follows an address such as car.html#problem=rough-idle, #part=carburettor or #plan=brakes. */
   const followAddress = () => {
     const wanted = new URLSearchParams(location.hash.slice(1));
     const problem = guide.problems.find(({ id }) => id === wanted.get('problem'));
     const part = guide.parts.find(({ id }) => id === wanted.get('part'));
     if (problem) card.onProblem?.(problem);
+    if (wanted.has('plan')) {
+      ui.side.show('plans');
+      plans.start(ui.isTall, wanted.get('plan')!);
+    }
     if (!part) return;
     const found = marksFor(part);
     marks.set('chosen', found);
@@ -369,61 +389,23 @@ async function start(scene: CarScene) {
 
   ui.side.onShow = (panel) => {
     choosePart(null);
-    if (panel === 'guide' || panel === 'compare') ui.hideSystems();
-    ui.side.openGroup(null);
-    if (chosenGroup) chooseGroup(null);
-    marks.set('suspects', []);
-    marks.set('finding', []);
-    marks.set('step', []);
+    tidyUp();
+    for (const who of ['suspects', 'finding', 'step']) marks.set(who, []);
     overlay?.end();
-    const through = panel === 'compare' || inside.size > 0;
-    ui.chooseBody(through ? 'glass' : 'solid');
-    scene.setOnlyLit(through);
+    plans.end();
+    showLabels();
+    ui.chooseBody('solid');
+    scene.setOnlyLit(false);
+    resize(); // the panels and buttons have changed
     if (panel === 'guide') diagnosis.showList();
     else if (panel === 'compare') overlay?.start();
+    else if (panel === 'plans') plans.start(ui.isTall);
     else camera.reset();
-    resize();
   };
-
-  // The body, and taking it all apart
 
   ui.onBody = (look) => {
     scene.setBody(look);
     redraw = true;
-  };
-  const unitNames = new Tags(find('#units'), scene.camera);
-  let apart = 0;
-  let named = ''; // the units whose names are shown
-  let alone: Unit | null = null;
-  /** Shows one unit by itself, or all of them again. */
-  const chooseUnit = (unit: Unit | null) => {
-    alone = unit;
-    scene.setUnit(unit);
-    if (chosenGroup) camera.showWhole(...ballAround(chosenGroup.parts), GROUP_SIZE);
-    else camera.reset();
-    showDiagram();
-  };
-  const showDiagram = () => {
-    const units = apart ? scene.units() : [];
-    if (units.length) camera.makeRoom(units.flatMap(({ box }) => cornersOf(box)), alone ? 1 : MathUtils.smoothstep(apart, 0, 0.3), alone !== null);
-    // The names stand over the units, like titles.
-    const spots = units.map(({ box }) => box.getCenter(new Vector3()).setY(box.max.y));
-    const names = units.map(({ unit }) => unit.id).join();
-    if (names === named) return unitNames.move(spots);
-    named = names;
-    unitNames.show(units.map(({ unit }, index) => ({
-      name: alone ? `${unit.name}  ×` : unit.name,
-      spot: spots[index],
-      kind: 'unit',
-      onChoose: () => chooseUnit(alone ? null : unit),
-    })));
-  };
-  ui.onApart = (amount) => {
-    apart = amount;
-    if (!amount && alone) chooseUnit(null);
-    scene.setApart(amount);
-    marks.follow(spotOf);
-    showDiagram();
   };
 
   // The running engine
@@ -455,6 +437,7 @@ async function start(scene: CarScene) {
     const { clientWidth, clientHeight } = ui.canvas;
     scene.resize(clientWidth, clientHeight);
     camera.resize(clientWidth, clientHeight, ui.modelArea());
+    plans.turn(ui.isTall);
     redraw = true;
   };
 
@@ -480,10 +463,10 @@ async function start(scene: CarScene) {
     if (changed) {
       tags.update();
       overlay?.update();
-      unitNames.update();
+      plans.update();
       labels.follow();
       moved = time;
-      due = labelled;
+      due = labelled && ui.side.shown === 'car';
     } else if (due && time - moved > CALM) {
       due = false;
       labels.show(scene.inView().map((seen) => ({ ...seen, name: shortName(seen.part.name) })), ui.covers());
@@ -509,10 +492,6 @@ async function start(scene: CarScene) {
   }
 }
 
-function cornersOf({ min, max }: Box3): Vector3[] {
-  return [min.x, max.x].flatMap((x) => [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))));
-}
-
 /** What a gear does, in words. */
 function meaningOf(ratios: CarScene['ratios']): string {
   if (!ratios) return 'In neutral these gears turn, but nothing reaches the wheels. A noise that stops when you press the clutch comes from here.';
@@ -529,11 +508,6 @@ function viewOf({ area }: Finding, { x, y, z }: Vector3): Side & { through: bool
   if (area === 'underneath' || y < BAY_FLOOR) return { azimuth, polar: degToRad(116), through: true, hood: false };
   // The raised hood hangs over the rear of the engine bay, so look in there from the front.
   return { azimuth: x * 0.6, polar: degToRad(z < 1.3 ? 66 : 42), through: false, hood: true };
-}
-
-/** A part's name without what tells it apart from its equals: "Spark plug lead" for "Spark plug lead, cylinder 2". */
-function shortName(name: string): string {
-  return name.split(/,|:| \(| with | for /)[0];
 }
 
 /** Whether a part of the guide and one of the model are the same thing. */
@@ -556,31 +530,4 @@ function describe(part: CarPart, known: GuidePart | undefined): PartInfo {
     catalogue: part.catalogue ?? known?.catalogue,
     size: size && (part.source ? `${size}: ${part.source}` : size),
   };
-}
-
-/** Puts parts with the same id together, under the part of the name that they share. */
-function groupEqual(parts: CarPart[]): { name: string; parts: CarPart[] }[] {
-  const kinds = new Map<string, CarPart[]>();
-  for (const part of parts) {
-    const kind = `${part.id}: ${kindOf(part.name)}`;
-    kinds.set(kind, [...(kinds.get(kind) ?? []), part]);
-  }
-  return [...kinds.values()].map((equal) => ({ name: sharedName(equal.map(({ name }) => name)), parts: equal }));
-}
-
-/** What a part is, without where it is: "Main bearing" for "Main bearing 3, lower half". No two hoses are equal. */
-function kindOf(name: string): string {
-  return / to /.test(name) ? name : name.split(',')[0].replace(/ \d+$/, '');
-}
-
-/** "Piston" for "Piston, cylinder 1" and "Piston, cylinder 2". */
-function sharedName([first, ...others]: string[]): string {
-  const words = first.split(' ');
-  const shared = words.filter((_, i) => others.every((other) => words.slice(0, i + 1).every((word, k) => bare(other.split(' ')[k]) === bare(word))));
-  if (others.length && shared.at(-1) === 'cylinder') shared.pop();
-  return bare(shared.join(' ')) || first;
-}
-
-function bare(word = ''): string {
-  return word.replace(/[,:]$/, '');
 }

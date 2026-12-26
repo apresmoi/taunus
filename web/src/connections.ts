@@ -18,13 +18,12 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 export interface Connection {
   from: Vector3;
   to: Vector3;
-  /** Between two parts, between two units, or of the part that was chosen. */
+  /** Between two parts, or of the part that was chosen. */
   kind: keyof typeof LOOKS;
 }
 
 const LOOKS = {
   part: { color: 0x3a3d41, width: 1.1, opacity: 0.55, arrow: 0.012 },
-  unit: { color: 0x1c1d1f, width: 1.6, opacity: 0.5, arrow: 0.05 },
   chosen: { color: 0xff7f45, width: 3, opacity: 1, arrow: 0.03 },
 };
 const SHORTEST = 0.02; // metres; anything closer together needs no line

@@ -91,7 +91,7 @@ async function start(scene: BayScene) {
   };
   card.onClose = () => choosePart(null);
   const pointAtPart = (part: Part | null) => marks.set('pointed', part ? [markOf(part)] : []);
-  ui.side.listParts([{ title: '', names: parts.list.map(({ name }) => name) }]);
+  ui.side.listParts(parts.list.map(({ name }) => name));
   ui.side.onPart = (index) => {
     const part = parts.list[index];
     choosePart(part);

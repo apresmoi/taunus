@@ -10,8 +10,10 @@ const FIELD = degToRad(45); // see FlyingCamera
 const TURN = degToRad(0.3); // per pixel dragged
 const STEEPEST = degToRad(2); // from straight up or down
 const CLOSEST = 0.12; // metres to the spot being zoomed at
-const FARTHEST = 30;
-const MARGIN = { wide: 0.94, high: 0.84 }; // how much of the view a whole may fill, with room for the buttons above it
+const FARTHEST = { ball: 40, map: 400 };
+const MARGIN = { wide: 0.94, tall: 0.76 }; // how much of the view a whole may fill. Names need as much room beside it in a narrow one
+const STRAIGHT_DOWN = 0.0001; // or it would not be known which way is up
+const LONG_LENS = degToRad(8); // for a map: hardly anything is seen from the side
 const BALL_SIZE = 0.6; // how much of the view a part fills when flying to it
 
 /** Where to look from, as in View. */
@@ -28,8 +30,10 @@ export class Orbit extends FlyingCamera implements Steerable {
   /** The spot that the current gesture started on. */
   private readonly anchor = new Vector3();
   private atHome = true;
-  /** What was framed as a whole, until the user moves on from there. */
-  private frame: View | null = null;
+  /** Finds the view anew when the window changes, until the user moves on from it. */
+  private frame: (() => View) | null = null;
+  /** Looks straight down, on something as flat as a map: a finger moves that instead of turning it. */
+  private flat = false;
 
   constructor(
     camera: PerspectiveCamera,
@@ -41,53 +45,75 @@ export class Orbit extends FlyingCamera implements Steerable {
 
   override resize(width: number, height: number, area: Rect) {
     super.resize(width, height, area);
-    if (!this.atHome) return;
-    this.jump(this.openingView());
-    this.frame = this.goal;
+    if (this.atHome) this.jump(this.openingView());
+    else if (this.frame) this.jump(this.frame());
   }
 
   /** Flies back to the opening view. */
   reset() {
+    this.leaveMap();
     this.atHome = true;
     this.jump(this.openingView());
-    this.frame = this.goal;
     this.fly(0.9, easeInOut);
   }
 
-  /** Flies to something that is to stay in view as a whole, also when it grows. */
-  showWhole(center: Vector3, radius: number, share: number) {
-    this.showBall(center, radius, share);
-    this.frame = this.goal;
+  /** Flies to a view of a whole, which is found anew when the window changes. */
+  private show(frame: () => View) {
+    this.atHome = false;
+    this.frame = frame;
+    this.jump(frame());
+    this.fly(1, easeInOut);
   }
 
-  /**
-   * Steps back from what was framed as a whole until all these points are in view, or also closer to
-   * them. `share` says how far to turn from its middle to theirs. Does nothing once the user has gone
-   * closer to something.
-   */
-  makeRoom(points: Vector3[], share: number, closer = false) {
+  /** Flies to where all these points are in view, seen from one side. */
+  showAll(points: Vector3[], side: Side) {
+    this.leaveMap();
+    this.show(() => this.viewOfAll(points, side));
+  }
+
+  /** The same at once and without a flight, for a whole that is growing. Not when the user has gone closer. */
+  keepAll(points: Vector3[]) {
     if (!this.frame) return;
-    const { right, up, back } = axes(upright(this.goal.azimuth, this.goal.polar));
-    const target = this.frame.target.clone().lerp(new Box3().setFromPoints(points).getCenter(new Vector3()), share);
-    const wide = (this.area.width / 2) * MARGIN.wide;
-    const high = (this.area.height / 2) * MARGIN.high;
+    const frame = () => this.viewOfAll(points, this.goal);
+    this.frame = frame;
+    this.goal = frame();
+  }
+
+  private viewOfAll(points: Vector3[], { azimuth, polar }: Side): View {
+    const { right, up, back } = axes(upright(azimuth, polar));
+    const target = new Box3().setFromPoints(points).getCenter(new Vector3());
+    const { width, height } = this.area;
+    const wide = (width / 2) * (width > height ? MARGIN.wide : MARGIN.tall);
+    const high = (height / 2) * MARGIN.wide;
     const distances = points.map((point) => {
       const way = point.clone().sub(target);
       return way.dot(back) + this.focal() * Math.max(Math.abs(way.dot(right)) / wide, Math.abs(way.dot(up)) / high);
     });
-    this.atHome = false;
-    const view = { ...this.goal, target, distance: clamp(Math.max(closer ? CLOSEST : this.frame.distance, ...distances), CLOSEST, FARTHEST) };
-    if (this.flight) {
-      this.jump(view);
-      this.fly(0.8, easeInOut);
-    } else this.goal = view;
+    return { target, azimuth, polar, distance: clamp(Math.max(...distances), CLOSEST, FARTHEST.ball) };
+  }
+
+  /** Flies to where something flat on the floor is seen like a map. `size` is its length and width as they are seen. */
+  showMap(size: () => { wide: number; high: number; azimuth: number }) {
+    this.flat = true;
+    this.field = LONG_LENS;
+    this.show(() => {
+      const { wide, high, azimuth } = size();
+      const { width, height } = this.area;
+      return { target: new Vector3(), azimuth, polar: STRAIGHT_DOWN, distance: Math.max(wide / width, high / height) * this.focal() };
+    });
+  }
+
+  private leaveMap() {
+    this.flat = false;
+    this.field = FIELD;
+    this.frame = null;
   }
 
   /** Flies to where the whole car is seen from another side. */
   lookFrom(side: Side) {
+    this.leaveMap();
     this.atHome = false;
     this.jump({ ...this.openingView(), ...side });
-    this.frame = this.goal;
     this.fly(0.9, easeInOut);
   }
 
@@ -114,7 +140,7 @@ export class Orbit extends FlyingCamera implements Steerable {
   /** From how far away a ball of this size fills a share of the view. */
   private distanceFor(radius: number, share: number): number {
     const room = Math.min(this.area.width, this.area.height) / 2;
-    return clamp((radius * this.focal()) / (room * share), CLOSEST * 2, FARTHEST);
+    return clamp((radius * this.focal()) / (room * share), CLOSEST * 2, FARTHEST.ball);
   }
 
   grab(x: number, y: number) {
@@ -135,6 +161,7 @@ export class Orbit extends FlyingCamera implements Steerable {
   }
 
   turn(dx: number, dy: number) {
+    if (this.flat) return this.pan(0, 0, dx, dy);
     const { goal, anchor } = this;
     const before = upright(goal.azimuth, goal.polar).invert();
     goal.azimuth -= dx * TURN;
@@ -156,7 +183,7 @@ export class Orbit extends FlyingCamera implements Steerable {
     const { goal, anchor } = this;
     const { back } = axes(upright(goal.azimuth, goal.polar));
     const away = goal.target.clone().addScaledVector(back, goal.distance).distanceTo(anchor);
-    const part = clamp(away * scale, CLOSEST, FARTHEST) / away;
+    const part = clamp(away * scale, CLOSEST, this.flat ? FARTHEST.map : FARTHEST.ball) / away;
     goal.target.sub(anchor).multiplyScalar(part).add(anchor);
     goal.distance *= part;
   }

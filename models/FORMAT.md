@@ -55,6 +55,10 @@ Metres. **+X is the driver's side** (the car's left), **+Y is up, +Z is forward*
 - `explode` is how far the part moves, in metres, when the car is taken apart. `step` is the order in which it comes off, 1 first.
 - Left and right are the car's own: the driver sits on the left.
 
+## Plans
+
+`plans.json` says how the car is laid out on the website's floor plans: one plan for each system, and in it the assemblies that a mechanic takes off as one thing. Every part belongs to the first assembly that names it. After a change, or when a model has changed, `python tools/apart.py` works out where everything goes: the assemblies of an opened plan, the parts of an opened assembly, and what is connected with what.
+
 ## Rules
 
 - Every size goes into one measurements file per folder, with its source. Never pass off a guess as a measurement.

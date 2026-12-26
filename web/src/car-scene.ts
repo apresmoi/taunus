@@ -22,6 +22,7 @@ import {
   NoBlending,
   Object3D,
   PerspectiveCamera,
+  Plane,
   Quaternion,
   Raycaster,
   Scene,
@@ -40,7 +41,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
 import { beltRunner, place } from '../../models/engine/motion.mjs';
 import type { Change, Piece as Crooked } from './alignment';
-import { Apart, keyOf, type Unit } from './apart';
+import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
 import { type Connection, Connections } from './connections';
 import { Drive, type DriveFile, type Gear } from './drive';
@@ -61,6 +62,7 @@ const SETTLED = 120; // milliseconds without a movement, after which the shadows
 const NO_PAINT = new DataTexture(new Uint8Array(4), 1, 1); // clear, until the photos are there
 NO_PAINT.needsUpdate = true;
 const SWING = 0.7; // seconds for something to open, or to come off
+const GLIDE = 1; // seconds for the parts to go where they are laid out
 const FAR_ENOUGH = [0.15, 0.3]; // metres that a part, or an assembly, moves at least when it comes off
 
 interface Models {
@@ -123,6 +125,23 @@ interface Swinging {
   path?: Path;
 }
 
+/** How far from its place in the car a part is laid out, and how many times its size, about which spot at home. */
+export interface Place {
+  shift: Vector3;
+  scale?: number;
+  about?: Vector3;
+}
+
+/** Says where parts are laid out. Null for one that is not shown. */
+export type Places = (part: CarPart) => Place | null;
+
+/** How a piece is laid out now: moved, enlarged, and moved by growing away from the middle of what it belongs to. */
+interface Laid {
+  shift: Vector3;
+  scale: number;
+  grown: Vector3;
+}
+
 /** On its way between shut and open, or between its place and beside the car: from 0 to 1. */
 interface Move {
   now: number;
@@ -135,9 +154,11 @@ interface Piece {
   home: Vector3;
   /** Its rotation in place. */
   facing: Quaternion;
-  /** Where it goes when the whole car comes apart, and when it comes off by itself. */
+  /** Which way it comes off by itself. */
   away: Vector3;
-  alone: Vector3;
+  /** How it is laid out, and how it was before that changed. */
+  laid: Laid;
+  before: Laid;
   swinging?: Swinging;
   /** What it comes off the car together with. */
   assembly?: Assembly;
@@ -145,6 +166,8 @@ interface Piece {
   holder?: Piece;
   /** From where it is in the car, before anything moved, to its own frame. */
   back: Matrix4;
+  /** The room that it takes there. */
+  room: Box3;
   /**
    * `rest` is where a mesh is in the car at rest, `first` what it looked like when the car was new, if that
    * was different. Some move within their part, such as the glass of a window: that hinge is in the part's frame.
@@ -167,6 +190,8 @@ const HINT = new MeshBasicMaterial({ color: 0x1c1d1f, transparent: true, opacity
 const HINT_EDGES = new LineBasicMaterial({ color: 0x1c1d1f, transparent: true, opacity: 0.09 });
 const CLUTTER = 0.12; // radius in metres; mechanical parts below it are too small to be a hint
 const LANDMARKS = ['engine', 'drivetrain']; // groups that always show where in the car something is
+const NOWHERE: Place = { shift: new Vector3() };
+const FLOOR = new Plane(new Vector3(0, 1, 0));
 const DENSE = 6000; // ends of edges; more of them, such as those of cooling fins, would only be a dark patch
 
 /** As Ford built it: where something out of line should be, or what was there instead of something else. */
@@ -208,8 +233,6 @@ export class CarScene {
   private readonly pieces = new Map<CarPart, Piece>();
   private body: BodyLook = 'solid';
   private focus: Group | null = null;
-  /** Shown by itself, out of the diagram. */
-  private unit: Unit | null = null;
   private onlyLit = false;
   private asNew = false;
   private lit: CarPart[] = [];
@@ -217,8 +240,11 @@ export class CarScene {
   /** The colours of the systems that are lit up. */
   private tints = new Map<CarPart, Material>();
   private readonly dyes = new Map<System, Material>();
-  private apart = 0;
-  private layout: Apart | null = null;
+  /** Where the parts are while the car is laid out: how far from their places in it, or null for what is hidden. */
+  private places: Places | null = null;
+  /** How far they are on their way there. */
+  private arrived = 1;
+  layout!: Apart;
   private readonly connections = new Connections();
   private byKey = new Map<string, Piece>();
   private readonly open = new Map<string, Move>();
@@ -355,15 +381,16 @@ export class CarScene {
       child.children.forEach(collect);
     };
     collect(object);
-    const away = new Vector3(...(entry.explode ?? [0, 0, 0]));
     this.pieces.set(part, {
       part,
       object,
       home: object.position.clone(),
       facing: object.quaternion.clone(),
-      away,
-      alone: atLeast(away, FAR_ENOUGH[0]),
+      away: atLeast(new Vector3(...(entry.explode ?? [0, 0, 0])), FAR_ENOUGH[0]),
+      laid: { shift: new Vector3(), scale: 1, grown: new Vector3() },
+      before: { shift: new Vector3(), scale: 1, grown: new Vector3() },
       back: object.matrixWorld.clone().invert(),
+      room: new Box3().setFromObject(object),
       meshes,
     });
     group.parts.push(part);
@@ -446,13 +473,6 @@ export class CarScene {
     this.arrange();
   }
 
-  /** Shows one unit of the diagram without the others. */
-  setUnit(unit: Unit | null) {
-    this.unit = unit;
-    this.dress();
-    this.connect();
-  }
-
   /** Whether to fade everything under the bodywork that is not lit up. */
   setOnlyLit(only: boolean) {
     this.onlyLit = only;
@@ -508,9 +528,8 @@ export class CarScene {
       const clutter = aside && !bodywork && (foreign || !hinting.has(part.group) || part.ball.radius < CLUTTER);
       const doubled = part.standIn && this.focus?.id !== part.group;
       const laidAside = this.looseHidden && (this.looseness(part) === 1 || this.looseness(assembly) === 1);
-      // A group that comes apart by itself has the picture to itself.
-      const inTheWay = this.apart > 0 && (foreign || (this.unit !== null && this.unitOf(part) !== this.unit));
-      object.visible = !doubled && !laidAside && !inTheWay && (Boolean(special) || !((bodywork && this.body === 'off') || clutter));
+      const absent = this.places !== null && this.places(part) === null;
+      object.visible = !doubled && !laidAside && !absent && (Boolean(special) || !((bodywork && this.body === 'off') || clutter));
       for (const piece of meshes) {
         piece.mesh.material = special ?? clear ?? ((this.asNew && piece.first) || piece.own);
         if (glass && !piece.edges) {
@@ -523,7 +542,7 @@ export class CarScene {
         piece.edges.material = clear === HINT ? HINT_EDGES : this.onlyLit ? FAINT_EDGES : EDGES;
       }
     }
-    this.floor.mesh.visible = !this.focus && this.apart === 0;
+    this.floor.mesh.visible = !this.focus && this.onFloor;
     this.changed = performance.now();
   }
 
@@ -623,12 +642,24 @@ export class CarScene {
 
   // Where the parts are
 
-  /** Takes the car apart, in the order in which the parts come off: 0 is whole, 1 all in pieces. */
-  setApart(amount: number) {
-    this.apart = amount;
+  /**
+   * Lays the parts out somewhere else than in the car, or puts them back for null. They glide there,
+   * unless it is `at once`. `onFloor` says that they lie above the floor and throw their shadows on it.
+   */
+  layOut(places: Places | null, { atOnce = false, onFloor = false } = {}) {
+    this.places = places;
+    this.onFloor = onFloor || places === null;
+    for (const piece of this.pieces.values()) {
+      const place = places?.(piece.part);
+      // What was not to be seen before appears in its place.
+      piece.before = place && !piece.object.visible ? laidOut(piece, place) : piece.laid;
+    }
+    this.arrived = atOnce ? 1 : 0;
     this.dress();
     this.arrange();
   }
+
+  private onFloor = true;
 
   /** Opens something, or shuts it. */
   setOpen(id: string, open: boolean) {
@@ -685,6 +716,10 @@ export class CarScene {
         if (move.now === 0) moves.delete(what);
         moved = true;
       }
+    }
+    if (this.arrived < 1) {
+      this.arrived = Math.min(this.arrived + seconds / GLIDE, 1);
+      moved = true;
     }
     if (moved) {
       if (this.looseHidden) this.dress();
@@ -746,61 +781,77 @@ export class CarScene {
     return this.drive?.moves(node) ?? false;
   }
 
-  /** How far a part is from its place because the car is taken apart. */
-  private shiftOf({ part, away }: Piece): Vector3 {
-    if (!this.apart || (this.focus && this.focus.id !== part.group)) return new Vector3();
-    return this.layout?.shift(keyOf(part), this.apart, this.focus !== null) ?? away.clone().multiplyScalar(easeInOut(this.apart));
-  }
-
   /** Where a spot on a part has gone from its place in the car. */
   private carried({ object, back }: Piece, [x, y, z]: [number, number, number]): Vector3 {
     return new Vector3(x, y, z).applyMatrix4(back).applyMatrix4(object.matrixWorld);
   }
 
-  /** Draws lines between parts that belong together and are not. */
+  private pointed: CarPart | null = null;
+
+  /** The mouse is over this part. Returns whether that is new. */
+  point(part: CarPart | null): boolean {
+    if (part === this.pointed) return false;
+    this.pointed = part;
+    this.connect();
+    return true;
+  }
+
+  /** Draws lines from the chosen part to those that it belongs to, and to all that came off the car by hand. */
   private connect() {
-    const apart = this.apart > 0 || this.loose.size > 0;
-    const connections = (apart ? this.layout?.links ?? [] : []).flatMap(({ parts, at, units }): Connection[] => {
+    const links = this.places || this.loose.size ? this.layout.links : [];
+    this.connections.show(links.flatMap(({ parts, at }): Connection[] => {
       const [one, other] = parts.map((key) => this.byKey.get(key));
       if (!one?.object.visible || !other?.object.visible) return [];
-      const chosen = this.lit.includes(one.part) || this.lit.includes(other.part);
-      const within = this.unitOf(one.part) === this.unitOf(other.part) || !this.apart;
-      if (!chosen && !within && !units) return [];
-      return [{ from: this.carried(one, at), to: this.carried(other, at), kind: chosen ? 'chosen' : within ? 'part' : 'unit' }];
-    });
-    this.connections.show(connections);
+      const chosen = [...this.lit, this.pointed].some((part) => part === one.part || part === other.part);
+      if (!chosen && !this.loose.size) return [];
+      return [{ from: this.carried(one, at), to: this.carried(other, at), kind: chosen ? 'chosen' : 'part' }];
+    }));
   }
 
-  unitOf(part: CarPart): Unit | null {
-    return this.layout?.unitOf(keyOf(part)) ?? null;
+  get parts(): CarPart[] {
+    return [...this.pieces.keys()];
   }
 
-  /** The units that the car, or the chosen group, is taken apart into, and the room that each takes now. */
-  units(): { unit: Unit; box: Box3 }[] {
-    const boxes = new Map<Unit, Box3>();
-    for (const { part, object } of this.pieces.values()) {
-      const unit = object.visible && (!this.focus || this.focus.id === part.group) ? this.unitOf(part) : null;
-      if (unit) boxes.set(unit, (boxes.get(unit) ?? new Box3()).expandByObject(object));
+  /** The room that some parts take when they are laid out like this. */
+  roomFor(parts: CarPart[], places: Places): Box3 {
+    const room = new Box3();
+    for (const part of parts) {
+      const place = places(part);
+      if (!place) continue;
+      const { shift, scale = 1, about = NOWHERE.shift } = place;
+      const { min, max } = this.pieces.get(part)!.room;
+      const moved = (corner: Vector3) => corner.clone().sub(about).multiplyScalar(scale).add(about).add(shift);
+      room.union(new Box3(moved(min), moved(max)));
     }
-    return [...boxes].map(([unit, box]) => ({ unit, box }));
+    return room;
   }
 
   /** What a part is connected with, the most important first. */
   connectedTo(part: CarPart): CarPart[] {
     const key = keyOf(part);
-    const others = (this.layout?.links ?? []).filter(({ parts }) => parts.includes(key)).map(({ parts }) => this.byKey.get(parts[0] === key ? parts[1] : parts[0])?.part);
+    const others = this.layout.links.filter(({ parts }) => parts.includes(key)).map(({ parts }) => this.byKey.get(parts[0] === key ? parts[1] : parts[0])?.part);
     return [...new Set(others.filter((other) => other !== undefined))];
   }
 
   private arrange() {
     const turn = new Quaternion();
-    const together = 1 - MathUtils.smoothstep(this.apart, 0, 0.5); // what came off by hand joins the diagram
+    const way = easeInOut(this.arrived);
+    for (const piece of this.pieces.values()) {
+      const { before } = piece;
+      const goal = laidOut(piece, this.places?.(piece.part) ?? NOWHERE);
+      piece.laid = {
+        shift: goal.shift.lerpVectors(before.shift, goal.shift, way),
+        scale: MathUtils.lerp(before.scale, goal.scale, way),
+        grown: goal.grown.lerpVectors(before.grown, goal.grown, way),
+      };
+    }
     for (const group of this.groups) {
       for (const part of group.parts) {
         const piece = this.pieces.get(part)!;
-        const { object, home, facing, alone, swinging, assembly, holder, meshes } = piece;
+        const { object, home, facing, away, laid, swinging, assembly, holder, meshes } = piece;
         object.position.copy(home);
         object.quaternion.copy(facing);
+        object.scale.setScalar(1);
         if (this.moves(part)) {
           const angle = this.angle ?? 0;
           if (part.group === 'engine') {
@@ -825,10 +876,15 @@ export class CarScene {
           object.position.applyMatrix4(crooked);
           object.quaternion.premultiply(turn.setFromRotationMatrix(crooked));
         }
-        object.position.add(this.shiftOf(piece)).addScaledVector(alone, this.looseness(part) * together);
-        // What hangs on another part goes along with that one.
-        if (holder) object.position.sub(this.shiftOf(holder));
-        else if (assembly && this.loose.has(assembly)) object.position.addScaledVector(this.ways.get(assembly)!, this.looseness(assembly) * together);
+        object.position.add(laid.shift).addScaledVector(away, this.looseness(part));
+        // What hangs on another part goes along with that one, and grows with it.
+        if (holder) {
+          object.position.sub(holder.laid.shift);
+          continue;
+        }
+        object.position.add(laid.grown);
+        object.scale.multiplyScalar(laid.scale);
+        if (assembly && this.loose.has(assembly)) object.position.addScaledVector(this.ways.get(assembly)!, this.looseness(assembly));
       }
     }
     this.scene.updateMatrixWorld();
@@ -946,11 +1002,21 @@ export class CarScene {
     return !seen || seen.part === part || seen.point.distanceTo(eye) > center.distanceTo(eye) - radius;
   }
 
+  /** The spot on the floor under a window position. Null above the horizon. */
+  floorAt(x: number, y: number): Vector3 | null {
+    this.aim(x, y);
+    return this.raycaster.ray.intersectPlane(FLOOR, new Vector3());
+  }
+
   /** What is seen at a window position. Looks through glass. */
   pick(x: number, y: number): Seen | null {
+    this.aim(x, y);
+    return this.firstSeen();
+  }
+
+  private aim(x: number, y: number) {
     const { clientWidth, clientHeight } = this.renderer.domElement;
     this.raycaster.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.camera);
-    return this.firstSeen();
   }
 
   pickAlong(origin: Vector3, direction: Vector3): Vector3 | null {
@@ -970,6 +1036,10 @@ export class CarScene {
     }
     return closest && { point: closest.hit.point, part: closest.part };
   }
+}
+
+function laidOut({ home }: Piece, { shift, scale = 1, about = home }: Place): Laid {
+  return { shift: shift.clone(), scale, grown: home.clone().sub(about).multiplyScalar(scale - 1) };
 }
 
 /** Moves a piece from where it should be to where it is, by so much of the way. */

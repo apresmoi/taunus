@@ -6,7 +6,7 @@ import { make, makeButton } from './dom';
 
 const BURIED = 0.03; // how far behind the surface a spot must be to count as hidden
 
-export type TagKind = 'part' | 'suspect' | 'mic' | 'off' | 'fine' | 'ford' | 'unit';
+export type TagKind = 'part' | 'suspect' | 'mic' | 'off' | 'fine' | 'ford' | 'unit' | 'piece' | 'plan';
 
 interface Tag {
   element: HTMLElement;
@@ -65,7 +65,8 @@ export class Tags {
     const y = ((1 - seen.y) / 2) * clientHeight;
     element.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
     const { width, height } = size!;
-    if (element.classList.contains('unit')) return [x - width / 2, y - height, x + width / 2, y]; // a title over its spot
+    if (element.matches('.unit, .piece')) return [x - width / 2, y - height, x + width / 2, y]; // a title over its spot
+    if (element.classList.contains('plan')) return [x, y - height, x + width, y]; // a title that begins there
     // Names near the right edge go on the left of their spot.
     const flipped = x + width > clientWidth;
     element.classList.toggle('flipped', flipped);

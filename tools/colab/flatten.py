@@ -42,7 +42,7 @@ originals = {file.stem[9:]: file for file in sorted([*root.glob("20261224_*.jpg"
 STEP = 8  # pixels between the places at which photos are compared
 SPOT = 0.015  # metres: the size of a spot of the car
 DARK = 0.004  # added before taking logarithms, so that black stays finite
-BRIGHTER, LIFT, LIFTED = 1.5, 0.013, 0.06  # the brightness, see curve()
+CONTRAST, BRIGHTER, LIFT, LIFTED = 1.1, 2.15, 0.013, 0.06  # the brightness, see curve()
 # Chrome and lamp glass have no colour that flat.py could see: part, material in models/, the colour to use, and how
 # many metres wide it is at least
 MIRRORS = (
@@ -279,9 +279,11 @@ def agree(times, car):
 # 2. The brightness
 
 def curve(colours):
-    """Sets the brightness, on logarithms. BRIGHTER makes the white of the battery's label (photo 151103) 75 %.
-    The model sees shiny black things too dark, so LIFT brings back a little: clean rubber hoses then reflect 4 %,
-    black plastic 2-3 %. It also takes out the chance colours of what is almost black."""
+    """Sets the brightness, on logarithms. The model sees white and black a little too alike: with CONTRAST and BRIGHTER
+    the white of the battery's label comes out at 71 % in the middle of the 21 photos that show it (it should be about
+    75 %), clean rubber at 4 to 5 %, and the dusty hoses at 6 to 10 %. It sees shiny black things too dark: LIFT brings
+    back a little, so that black plastic and leather reflect 2 to 3 %. Nothing gets brighter than 90 %. This also takes
+    out the chance colours of what is almost black."""
     # Large areas and strong edges, without the small detail, which is to stay as it is
     light = grey(colours)
     middle = around(light, 10)
@@ -289,7 +291,7 @@ def curve(colours):
     slope = (around(light * colours, 10) - middle * around(colours, 10)) / (varied + 0.12)
     large = around(slope, 10) * light + around(around(colours, 10) - slope * middle, 10)
     detail = colours - large
-    large = (np.exp(large) - DARK).clip(0, 1) * BRIGHTER
+    large = (np.exp(large) - DARK).clip(0, 1) ** CONTRAST * BRIGHTER
     tint = ramp(large.max(-1, keepdims=True), 0.004, 0.02)
     large, detail = (grey(x) + tint * (x - grey(x)) for x in (large, detail))
     bright = large @ np.array([[0.2126], [0.7152], [0.0722]], np.float32)
@@ -299,6 +301,8 @@ def curve(colours):
     # In dark things blue is the sky's mirror image. Rust and oil are brown.
     dull = 1 - ramp(np.exp(result).max(-1, keepdims=True), 0.03, 0.09)
     result[..., 2:] -= dull * (result[..., 2:] - result[..., :2].max(-1, keepdims=True)).clip(0)
+    most = (np.exp(result) - DARK).max(-1, keepdims=True).clip(0.6)
+    result += np.log((0.9 - 0.3 * np.exp((0.6 - most) / 0.3)) / most)
     return result, tint
 
 

@@ -138,27 +138,18 @@ button {
 #look,
 #show,
 #reset,
-#sight > * {
+#finder {
   pointer-events: auto;
 }
 
-/* How to look at the car: from where, and with names or without */
-#sight {
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-}
-
-#labels,
-#sight .menu > button {
-  border-radius: 8px;
-  background: var(--panel);
-}
-
-/* A button with a list of choices, below it at the top of the page and above it at the bottom */
+/* A button with a list of choices above it */
 
 .menu {
   position: relative;
+}
+
+.menu > button {
+  white-space: nowrap;
 }
 
 .menu > button::after {
@@ -172,27 +163,17 @@ button {
   rotate: 45deg;
 }
 
-.menu > button.on,
 #bench .menu > button.on {
   color: #1c1d1f;
   background: var(--accent);
 }
 
-#sight .menu > button.on {
-  color: #1c1d1f;
-  background: var(--accent);
-}
-
-#tools #labels[aria-pressed='true'] {
-  color: #1c1d1f;
-  background: var(--text);
-}
-
 .choices {
   position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
+  bottom: calc(100% + 10px);
+  left: 50%;
   z-index: 2;
+  translate: -50% 0;
   display: grid;
   min-width: 190px;
   max-height: calc(100vh - 160px);
@@ -230,7 +211,6 @@ button {
   font-size: 12px;
 }
 
-#tools .choices [aria-pressed],
 #bench .choices button,
 #bench .choices [aria-pressed='true'] {
   color: var(--text);
@@ -244,11 +224,6 @@ button {
 .choices [aria-pressed='true']::before {
   border-color: var(--sign, var(--accent));
   background: var(--sign, var(--accent));
-}
-
-#bench .choices {
-  top: auto;
-  bottom: calc(100% + 10px);
 }
 
 #pages,
@@ -295,13 +270,13 @@ button {
   #show button:hover,
   .list button:hover,
   :is(.fold, .check, .area, .row, .back, .again, .details button):hover,
-  :is(#reset, #labels, .choices button, #sight .menu > button):hover,
+  :is(#reset, .choices button, #path button, #finder .row):hover,
   #compare button:hover {
     color: #fff;
     background-color: #ffffff1a;
   }
 
-  :is(#reset, #labels, #sight .menu > button):hover {
+  #reset:hover {
     background-color: #35373a;
   }
 
@@ -341,40 +316,6 @@ button {
 .list [aria-current]:hover {
   color: #1c1d1f;
   background: var(--accent);
-}
-
-/* The groups of the whole car. One at a time is open. */
-@media (min-width: 701px) {
-  .car .list {
-    width: 270px;
-  }
-
-  .car .list button {
-    height: auto;
-    min-height: 28px;
-    padding-block: 4px;
-    white-space: normal;
-  }
-}
-
-.list input {
-  flex: none;
-  margin-bottom: 3px;
-}
-
-.list .title {
-  color: var(--quiet);
-}
-
-.list .title[aria-expanded='true'] {
-  color: var(--text);
-  background: #ffffff1a;
-}
-
-.group:not([hidden]) {
-  display: flex;
-  flex-direction: column;
-  padding-left: 10px;
 }
 
 /* Cards beside the model: what is known about the chosen part or noise */
@@ -429,7 +370,7 @@ button {
 
 /* Looking for a part on the web */
 
-:is(.search, .list) input {
+:is(.search input, #finder input) {
   width: 100%;
   height: var(--control);
   padding: 0 10px;
@@ -651,7 +592,7 @@ details.ware .copy {
 
 /* Safari on phones zooms into fields with smaller text. */
 @media (pointer: coarse) {
-  :is(#panel, .search, .list) input {
+  :is(#panel, .search, #finder) input {
     font-size: 16px;
   }
 }
@@ -1017,16 +958,6 @@ details.ware .copy {
     padding-inline: 9px;
   }
 
-  /* As wide as they need to be, wherever their button is */
-  #sight .choices {
-    position: fixed;
-    top: auto;
-    right: max(var(--gap), env(safe-area-inset-right));
-    max-width: calc(100vw - 2 * var(--gap));
-    max-height: calc(100dvh - 300px);
-    margin-top: 6px;
-  }
-
   /* Up next to the pages, where there is room for a sign */
   #reset {
     order: -1;
@@ -1035,12 +966,63 @@ details.ware .copy {
     font-size: 18px;
   }
 
-  #sight #reset {
-    order: 0;
-  }
-
   #pages {
     order: -2;
+  }
+
+  /* The other pages wait behind the name of this one. */
+  .car #pages {
+    flex-direction: column;
+    z-index: 3;
+  }
+
+  .car #pages a:not([aria-current]) {
+    display: none;
+  }
+
+  .car #pages.open a:not([aria-current]) {
+    display: grid;
+  }
+
+  .car #pages [aria-current] {
+    display: flex;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .car #pages [aria-current]::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-bottom: 3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+
+  .car #pages.open {
+    position: absolute;
+    background: #1c1d1f;
+  }
+
+  .car #tools:has(.open) #finder {
+    margin-left: 84px;
+  }
+
+  #finder {
+    order: -1;
+    flex: 1;
+    width: auto;
+  }
+
+  .car #show {
+    flex: 1 0 100%;
+  }
+
+  .car #show button {
+    flex: auto;
+    padding-inline: 4px;
+    white-space: nowrap;
   }
 
   #loose {
@@ -1056,13 +1038,42 @@ details.ware .copy {
     text-align: center;
   }
 
+  /* As wide as they need to be, wherever their button is */
+  .menu {
+    position: static;
+  }
+
+  .choices {
+    max-width: calc(100vw - 2 * var(--gap));
+    max-height: calc(100dvh - 240px);
+  }
+
+  .car #part {
+    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
+    max-height: 44vh;
+  }
+
+  /* As little as possible, in one line that can be pushed aside */
   #bench {
-    gap: 6px;
+    gap: 0;
   }
 
   #bench button {
-    padding-inline: 10px;
+    padding-inline: 8px;
   }
+
+  #bench .menu > button::after {
+    margin-left: 5px;
+  }
+
+  /* As wide as a plan on the sheet */
+  .tags .plan {
+    max-width: 21vw;
+    font-size: 12.5px;
+    line-height: 14px;
+    white-space: normal;
+  }
+
 
   .long {
     display: none;
@@ -1082,16 +1093,6 @@ details.ware .copy {
 
   .list button {
     height: calc(var(--control) - 6px);
-  }
-
-  .list input {
-    width: 170px;
-    margin: 0 3px 0 0;
-  }
-
-  .group:not([hidden]) {
-    flex-direction: row;
-    padding-left: 0;
   }
 
   .card {
@@ -1196,20 +1197,42 @@ details.ware .copy {
   opacity: 0.6;
 }
 
-/* The title of a unit, over the middle of it */
-.tags .unit {
+/* Titles: of an assembly or a part, over the middle of it, and of a plan, over its corner */
+.tags :is(.unit, .piece, .plan) {
   top: 0;
-  padding: 0 5px;
-  font-size: 11px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1d1f;
+  background: none;
+  text-shadow: 0 0 3px var(--background), 0 0 6px var(--background);
+}
+
+.tags :is(.unit, .piece) {
+  max-width: 134px;
+  padding-bottom: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
   transform: translate(-50%, -100%);
 }
 
-.tags .unit::before {
-  display: none;
+.tags .piece {
+  max-width: 112px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
 }
 
-.tags .unit.small {
-  visibility: hidden;
+.tags .plan {
+  text-align: left;
+  transform: translate(0, -100%);
+}
+
+.tags :is(.unit, .piece, .plan)::before {
+  display: none;
 }
 
 /* Only the dot of a name that has no room. A mouse over it brings the name back. */
@@ -1217,6 +1240,7 @@ details.ware .copy {
   width: 8px;
   padding-inline: 0;
   color: transparent;
+  text-shadow: none;
   background: none;
 }
 
@@ -1232,6 +1256,12 @@ details.ware .copy {
   .tags button:hover {
     color: #1c1d1f;
     background: var(--text);
+  }
+
+  .tags :is(.unit, .piece, .plan):hover {
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
@@ -1479,47 +1509,148 @@ body:not([data-photo]) #compare,
   visibility: hidden;
 }
 
-/* Under the whole car: taking it apart, and opening it */
+/* Under the car: what can be done with it, or how far it is taken apart */
 
 .car {
   --background: #9aa0a6; /* the same as in car-scene.ts */
   --thumb: 42px;
 }
 
-#bench {
+.car #dock {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 12px;
-  height: calc(var(--thumb) + 16px + env(safe-area-inset-bottom));
-  padding: 0 max(var(--gap), env(safe-area-inset-right)) env(safe-area-inset-bottom)
-    max(var(--gap), env(safe-area-inset-left));
-}
-
-#bench label {
-  white-space: nowrap;
-}
-
-/* The slider that takes the car apart, with its stops below it */
-#taking {
-  flex: 1;
-  max-width: 400px;
-}
-
-#taking p {
-  display: flex;
-  justify-content: space-between;
-}
-
-#bench #taking button {
-  height: 16px;
-  padding: 0 2px;
-  font-size: 11px;
-  color: var(--quiet);
+  padding: 0 var(--gap) max(var(--gap), env(safe-area-inset-bottom));
   background: none;
+  pointer-events: none;
 }
 
-/* While parts are taken off one by one: what is off, and how to put it back */
+.car #dock > * {
+  pointer-events: auto;
+}
+
+#bench,
+#spread {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.with-car #bench,
+.with-plans #spread.offered {
+  display: flex;
+}
+
+#spread {
+  gap: 12px;
+  height: calc(var(--control) + 6px);
+  padding: 0 16px;
+  color: var(--quiet);
+}
+
+/* Where one is among the plans, and the way back */
+
+#path {
+  position: fixed;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + var(--control) + 8px);
+  left: max(var(--gap), env(safe-area-inset-left));
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 6px;
+  font-size: 15px;
+  color: #1c1d1f;
+}
+
+.with-plans #path {
+  display: flex;
+}
+
+#path button {
+  height: 28px;
+  padding: 0 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#path b {
+  padding: 0 6px;
+}
+
+#path .quiet {
+  margin-left: 8px;
+  font-size: 13px;
+  color: #3f444a;
+}
+
+/* Below both rows of buttons, and without the hint */
+@media (max-width: 700px) {
+  #path {
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 2 * var(--control) + 20px);
+    padding: 0;
+  }
+
+  #path .quiet {
+    display: none;
+  }
+}
+
+/* Finding a part by its name */
+
+#finder {
+  position: relative;
+  width: 250px;
+  margin-left: auto;
+}
+
+#finder + #reset {
+  margin-left: 0;
+}
+
+#finder input {
+  height: calc(var(--control) + 0px);
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.results {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  width: 360px;
+  max-width: calc(100vw - 2 * var(--gap));
+  padding: 4px;
+  border-radius: 8px;
+  background: #1c1d1f;
+  box-shadow: 0 8px 24px #00000059;
+}
+
+@media (max-width: 700px) {
+  .results {
+    position: fixed;
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + var(--control) + 6px);
+    left: var(--gap);
+    right: var(--gap);
+    width: auto;
+  }
+}
+
+.results .row small:last-child {
+  max-width: 40%;
+  text-align: right;
+}
+
+.results > p {
+  padding: 6px 8px;
+}
+
+/* While something is off the car: what, and how to put it back */
 #loose {
   position: absolute;
   bottom: calc(100% + 8px);
@@ -1534,11 +1665,12 @@ body:not([data-photo]) #compare,
   background: var(--panel);
 }
 
-.part-by-part #loose {
+.with-loose #loose {
   display: flex;
 }
 
-.part-by-part #hint,
+.with-loose #hint,
+.with-plans #hint,
 .running #loose {
   display: none;
 }
@@ -1669,10 +1801,8 @@ body:not([data-photo]) #compare,
 }
 
 #apart {
-  display: block;
-  width: 100%;
-  min-width: 60px;
-  height: 20px;
+  width: min(320px, 50vw);
+  height: 100%;
   margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
@@ -1680,7 +1810,6 @@ body:not([data-photo]) #compare,
 
 #bench button {
   flex: none;
-  background: #ffffff14;
 }
 
 #bench [aria-pressed='true'] {
@@ -1755,7 +1884,7 @@ body:not([data-photo]) #compare,
   background: #ffffff24;
 }
 
-body:not([data-state='ready']) :is(#tools, #panel, .list, .card, .tags, #names, #dock) {
+body:not([data-state='ready']) :is(#tools, #path, #panel, .list, .card, .tags, #names, #dock) {
   visibility: hidden;
 }
 

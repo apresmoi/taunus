@@ -6,6 +6,7 @@ import { MathUtils, type PerspectiveCamera, Quaternion, Sphere, Vector2, Vector3
 const { lerp, radToDeg } = MathUtils;
 
 const GLIDE = 0.07; // seconds; how softly the camera follows the pointer
+const [NEAR, FAR, FAR_OFF] = [0.02, 60, 35]; // metres
 
 /** An area of the window, in CSS pixels. */
 export interface Rect {
@@ -73,7 +74,7 @@ export abstract class FlyingCamera {
   /** `field` is the angle of view across the longer side of the window. */
   protected constructor(
     protected readonly camera: PerspectiveCamera,
-    private readonly field: number,
+    protected field: number,
     start: View,
   ) {
     this.goal = copyOf(start);
@@ -125,6 +126,9 @@ export abstract class FlyingCamera {
     camera.quaternion.copy(pose.rotation);
     camera.position.set(0, 0, pose.distance).applyQuaternion(pose.rotation).add(pose.target);
     camera.fov = radToDeg(2 * Math.atan(height / 2 / pose.focal));
+    // From far away through a long lens, close things need not be drawn, and distant ones must be told apart.
+    camera.near = pose.distance > FAR_OFF ? pose.distance / 4 : NEAR;
+    camera.far = Math.max(FAR, pose.distance * 2);
     camera.setViewOffset(width, height, width / 2 - pose.center.x, height / 2 - pose.center.y, width, height);
     camera.updateMatrixWorld();
   }
