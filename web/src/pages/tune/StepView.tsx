@@ -4,20 +4,13 @@ import { useCar } from '../../cars/car';
 import type { Guide } from '../../data/guide';
 import type { Catalogue, Program, Step } from '../../data/tuning';
 import { Sources } from '../../features/books/Sources';
-import { Picture } from '../../features/photos/Picture';
+import { FindingPicture } from '../../features/guide/FindingPicture';
+import { classes } from '../../ui/classes';
 import { type Book, missingTools, nextStep, stepState } from './log';
 import { type Attempt, engineState, type Result, stepNumber } from './readings';
 import { ReadingsForm } from './ReadingsForm';
 import { SafetyWarnings } from './SafetyWarnings';
 import styles from './StepView.module.css';
-
-const STEP_PHOTOS: Record<string, string> = {
-  'fuel-safety': 'fuel-hose-cracked',
-  preflight: 'oil-cap-breather-missing',
-  'oil-pressure': 'oil-gauge-unwired',
-  'battery-voltage': 'battery-plus-bare',
-  'voltage-drop': 'battery-minus-strands',
-};
 
 const MIXTURE_STEPS = new Set(['road-test', 'jets-and-power', 'wideband-install', 'vacuum-idle']);
 
@@ -52,8 +45,7 @@ export function StepView({
   const next = nextStep(book, steps);
   const hasHistory = book.history.some((attempt) => attempt.step === step.id);
   const toolName = (id: string) => catalogue.tools.find((tool) => tool.id === id)!.es;
-  const photoId = STEP_PHOTOS[step.id];
-  const finding = photoId ? guide.findings.find((item) => item.id === photoId) : undefined;
+  const finding = step.finding && guide.findings.find(({ id }) => id === step.finding);
 
   return (
     <>
@@ -96,9 +88,9 @@ export function StepView({
 
           {step.care && <p className={styles.caution}>{step.care}</p>}
 
-          {car.has.photos && finding && (
-            <figure className={styles.figure}>
-              <Picture file={`guide/findings/${finding.picture}`} alt={finding.title} />
+          {finding && (finding.from === 'recordings' || car.has.photos) && (
+            <figure className={classes(styles.figure, finding.from === 'recordings' && styles.drawn)}>
+              <FindingPicture finding={finding} />
               <figcaption>{finding.title}</figcaption>
             </figure>
           )}

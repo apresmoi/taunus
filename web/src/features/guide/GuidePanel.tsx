@@ -11,11 +11,12 @@ import { FindingView } from './FindingView';
 import styles from './GuidePanel.module.css';
 import { ProblemView } from './ProblemView';
 
+const HEARD = 'Heard in your recordings';
 const SEEN = 'Seen in your photos';
 
 export interface GuidePanelProps {
   guide: Guide;
-  /** What is open out of the list, if anything: a problem, or something that was seen in the photos. */
+  /** What is open out of the list, if anything: a problem, or something that the photos or recordings show. */
   problem?: Problem;
   finding?: Finding;
   onProblem: (problem: Problem) => void;
@@ -33,7 +34,7 @@ export interface GuidePanelProps {
 
 export function GuidePanel({ guide, problem, finding, onProblem, onFinding, onList, onPart, onSuspects, extra, background }: GuidePanelProps) {
   const [words, setWords] = useState('');
-  const folds = useFolds(SEEN);
+  const folds = useFolds(guide.findings.some(({ from }) => from === 'recordings') ? HEARD : SEEN);
   const suspectNobody = useEffectEvent(() => onSuspects([], null));
   useEffect(() => {
     if (!problem) suspectNobody();
@@ -59,17 +60,22 @@ function Problems({ guide, words, folds, onProblem, onFinding }: { guide: Guide;
   const found = searching ? guide.search(words) : guide.problems;
   if (!found.length) return <p className={styles.nothing}>Nothing with these words. Try fewer, or describe what you hear, smell or feel.</p>;
   const areas = [...new Set(found.map(({ area }) => area))].map((area) => ({ area, problems: found.filter((problem) => problem.area === area) }));
+  const noticed = [
+    { title: HEARD, findings: guide.findings.filter(({ from }) => from === 'recordings') },
+    { title: SEEN, findings: guide.findings.filter(({ from }) => !from) },
+  ].filter(({ findings }) => findings.length);
   return (
     <div className={styles.areas}>
-      {!searching && guide.findings.length > 0 && (
-        <Fold title={SEEN} count={guide.findings.length} open={folds.isOpen(SEEN)} onToggle={() => folds.toggle(SEEN)}>
-          {guide.findings.map((finding) => (
-            <Row key={finding.id} onClick={() => onFinding(finding)} note={finding.level !== 'note' && finding.level} urgent={finding.level === 'urgent'}>
-              {finding.title}
-            </Row>
-          ))}
-        </Fold>
-      )}
+      {!searching &&
+        noticed.map(({ title, findings }) => (
+          <Fold key={title} title={title} count={findings.length} open={folds.isOpen(title)} onToggle={() => folds.toggle(title)}>
+            {findings.map((finding) => (
+              <Row key={finding.id} onClick={() => onFinding(finding)} note={finding.level !== 'note' && finding.level} urgent={finding.level === 'urgent'}>
+                {finding.title}
+              </Row>
+            ))}
+          </Fold>
+        ))}
       {areas.map(({ area, problems }) => (
         // All that a search has found is unfolded.
         <Fold key={area} title={area} count={problems.length} open={searching || folds.isOpen(area)} onToggle={() => folds.toggle(area)}>

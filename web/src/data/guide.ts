@@ -49,9 +49,11 @@ export interface Problem {
   checks: Check[];
 }
 
-/** Something that caught the eye in the owner's photos. */
+/** Something that caught the eye in the owner's photos, or the ear in recordings of the engine. */
 export interface Finding {
   id: string;
+  /** Missing if it was the photos. */
+  from?: 'recordings';
   title: string;
   seen: string;
   matters: string;

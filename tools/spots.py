@@ -115,6 +115,8 @@ if __name__ == "__main__":
     for file in sorted((project / "docs/inspection").glob("*.json")):
         inspection = json.loads(file.read_text())
         for finding in inspection["findings"]:
+            if "photos" not in finding:  # heard in a recording, so somebody has given its place
+                continue
             for name in ("spot", "place"):
                 finding.pop(name, None)
             # The engine bay's inspection gives no area. What the scan doesn't show was seen from below.

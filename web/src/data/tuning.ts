@@ -40,6 +40,8 @@ export interface Step {
   id: string;
   title: string;
   why: string;
+  /** What the photos or recordings already show about it: the id of a finding in the guide. */
+  finding?: string;
   engineState: string;
   tools: string[];
   optional: boolean;

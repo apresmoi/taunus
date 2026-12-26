@@ -76,6 +76,20 @@
   font-size: 13px;
 }
 
+.drawn img {
+  max-width: 380px;
+  max-height: none;
+  border-radius: 0;
+}
+
+.drawn figcaption {
+  position: static;
+  margin-top: 10px;
+  padding: 0;
+  color: var(--quiet);
+  background: none;
+}
+
 .instructions {
   padding-left: 24px;
 }

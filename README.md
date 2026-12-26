@@ -32,7 +32,7 @@ A copy from here has the Car and Tune pages, without pictures. The build finds o
 | `docs/catalogue`, `docs/manual`, `docs/owner` | Ford's parts catalogue, a workshop manual and Ford's owner's manual: page images and the data taken from them |
 | `docs/guide/` | the diagnosis guide: problems, checks, parts. `docs/guide/FORMAT.md` |
 | `docs/tuning/` | engine checks, mixture, tools and prices. `docs/tuning/FORMAT.md` |
-| `docs/inspection/` | what the photos of 24 December 2026 show that needs attention |
+| `docs/inspection/` | what needs attention, as the photos of 24 December 2026 and the recordings of the 26th show |
 | `docs/shop/` | parts for this car that shops sell. `docs/shop/FORMAT.md` |
 | `docs/search/` | words for looking up each part on the web, and the sizes of hoses, belts and cables. `docs/search/FORMAT.md` |
 | `docs/alignment/` | how the car stands, how Ford built it, and what was changed. `docs/alignment/FORMAT.md` |

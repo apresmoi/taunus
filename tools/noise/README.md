@@ -141,3 +141,8 @@ Sound needs about 3 ms per metre, so a noise reaches each mic at a slightly diff
    of cycles are lined up and averaged first. For hiss, each mic is compared with the one nearest the source.
 3. **Position.** For every point of the model the program works out how well it explains the arrival times, averaging over the
    uncertainty of the clocks and the scale, and over the chance that one mic missed the direct sound.
+
+## The recordings of 26 December 2026
+
+A phone filmed the engine from the open hood while two microphones recorded it, one of which went from place to place, and the
+needle of a vacuum gauge moved in the picture. [dec26/](dec26) has what was written for these recordings alone.

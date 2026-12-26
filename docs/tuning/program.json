@@ -4,7 +4,7 @@
   "intro": [
     "Fix fuel leaks first. Then check the engine, charging, spark and air leaks before changing the carburettor.",
     "Note the test conditions. Repeat them after each repair. If a tool is missing, save the check as pending. Clear safety stops before cranking, running or driving.",
-    "The recording suggested about 830 rpm, wandering from 750 to 870. Use a tachometer to check it. A hiss with a tick, a steady knock and a metallic tick each have their own guide checks."
+    "The recordings of 26 December show it idling warm near 850 rpm with 13 inHg of vacuum, and wandering between 650 and 950 rpm. Cold it doesn't keep running, and after a pause the starter struggles. A hiss with a tick, a steady knock and a metallic tick each have their own guide checks."
   ],
   "stages": [
     {
@@ -15,6 +15,7 @@
           "id": "fuel-safety",
           "title": "Replace the cracked fuel hose",
           "why": "Petrol can leak onto the engine as soon as you crank it.",
+          "finding": "fuel-hose-cracked",
           "engineState": "off",
           "tools": [
             "basic"
@@ -95,6 +96,7 @@
           "id": "preflight",
           "title": "Check oil, coolant and throttle return",
           "why": "Check these before the first warm-up.",
+          "finding": "oil-cap-breather-missing",
           "engineState": "off-cold",
           "tools": [
             "basic"
@@ -434,6 +436,7 @@
           "id": "oil-pressure",
           "title": "Measure oil pressure hot",
           "why": "A pressure reading is worth getting for the steady knock or a suspect dash gauge.",
+          "finding": "oil-gauge-unwired",
           "engineState": "warm-idle-and-2000",
           "tools": [
             "basic",
@@ -671,6 +674,7 @@
           "id": "battery-voltage",
           "title": "Read the battery at rest and while cranking",
           "why": "Slow cranking skews compression. Low voltage can also weaken the ignition.",
+          "finding": "starter-labours",
           "engineState": "off-and-cranking",
           "tools": [
             "basic",
@@ -766,6 +770,7 @@
           "id": "voltage-drop",
           "title": "Check the starter and alternator cables",
           "why": "A corroded connection can look fine and still lose voltage under load.",
+          "finding": "battery-minus-strands",
           "engineState": "cranking-and-warm-2000",
           "tools": [
             "basic",
@@ -1588,6 +1593,7 @@
           "id": "manifold-vacuum",
           "title": "Read manifold vacuum and watch the needle",
           "why": "The reading and needle movement narrow down leaks, timing and cylinder faults.",
+          "finding": "idle-vacuum-low",
           "engineState": "warm-idle-and-2000",
           "tools": [
             "basic",
@@ -2440,6 +2446,7 @@
           "id": "choke",
           "title": "Check the automatic choke (cebador)",
           "why": "A partly shut choke enriches the whole carburettor and can hold the throttle open.",
+          "finding": "dies-when-cold",
           "engineState": "cold-to-warm",
           "tools": [
             "basic"

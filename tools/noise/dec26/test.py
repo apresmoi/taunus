@@ -1,0 +1,59 @@
+"""Small artificial checks for the four-channel analysis."""
+import unittest
+import numpy as np
+
+from day import RATE, attack
+from snaps import PRIOR, START, SLOPE, CAMS, fit, model, phone, unpack
+from maps import region
+
+
+class TestDay(unittest.TestCase):
+    def test_first_step(self):
+        z = np.random.default_rng(8).normal(0, .0001, 6000)
+        z[4690:4695] += .01
+        z[4781:4790] += .5
+        z[4810:4821] += .9
+        self.assertAlmostEqual(attack(z)[0], 4781, delta=2)
+
+    def test_clocks(self):
+        rng = np.random.default_rng(1)
+        i = np.repeat(np.arange(4), 12)
+        t = np.tile(np.linspace(30, 152, 12), 4)
+        j = np.ones_like(i)
+        j[-12:] = np.tile([1, 2, 3, 4], 3)
+        c = CAMS['v3']
+        C = np.tile(c['C'], (len(i), 1))
+        R = np.tile(c['R'], (len(i), 1, 1))
+        q = rng.uniform([-.55, .90, 1.1], [.55, 1.23, 1.65], (len(i), 3))
+        z = np.linalg.norm(q-C, axis=1)
+        sens = np.concatenate([C[:, None, :] + phone(0)@R,
+                               PRIOR[np.zeros_like(i), None, :], PRIOR[j, None, :]], axis=1)
+        travel = np.linalg.norm(sens-q[:, None, :], axis=2)*RATE/349
+        dt = travel[:, 1:]-travel[:, :1]
+        bias = np.array([[14, -4], [8, -7], [50, 45], [88, 97]])
+        dt[:, 1:] += bias[i] + SLOPE[i]*(t[:, None]-START[i])
+        data = (i, t, j, dt, C, R, (q-C)/z[:, None], z, np.full(len(i), .02), None)
+        x = fit(data, {}).x
+        np.testing.assert_allclose(unpack(x)[1], bias, atol=1)
+        self.assertLess(np.max(np.abs(model(data, x))), 1)
+
+    def test_surface_and_screen(self):
+        class Mesh:
+            points = np.array([[0, .7, 1.4], [.5, .3, 1.9], [-.5, .3, 1.9]])
+            area = np.ones(3)
+            names = [('test', 'test')]
+            part = np.zeros(3, int)
+        rows, group = {}, []
+        for i in range(1, 7):
+            m = np.vstack([PRIOR[0], PRIOR[i], [-.15, 1.34, 1.6], [.01, 1.34, 1.6]])
+            d = np.linalg.norm(m-Mesh.points[0], axis=1)*RATE/349
+            rows[i] = dict(fixed=m[0], moving=m[1], phone=list(m[2:]), video=1,
+                           engine=dict(start=0), place='bumper' if i==6 else str(i), speed=349)
+            group.append(dict(kind='idle', run=i, direct=(d[1:]-d[0]).tolist()))
+        hit = region(Mesh(), group, rows)
+        self.assertNotIn('bumper', hit['delays'])
+        np.testing.assert_allclose(hit['position']['bestPoint'], Mesh.points[0])
+
+
+if __name__ == '__main__':
+    unittest.main()

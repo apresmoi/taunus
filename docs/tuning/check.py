@@ -188,6 +188,10 @@ def guide_ids():
     return parts, problems
 
 
+def finding_ids():
+    return {item["id"] for file in (DOCS / "inspection").glob("*.json") for item in load(file)["findings"]}
+
+
 def check_program(program, tool_ids):
     root = "program.json"
     fields(program, dict(version=int, title=str, intro=list, stages=list, mixture=dict), root)
@@ -197,6 +201,7 @@ def check_program(program, tool_ids):
     strings(program["intro"], f"{root}.intro")
     array(program["stages"], f"{root}.stages")
     parts, problems = guide_ids()
+    findings = finding_ids()
     stage_ids, step_ids = set(), set()
     by_step = {}
     for stage in program["stages"]:
@@ -208,12 +213,14 @@ def check_program(program, tool_ids):
             fields(item, dict(id=str, title=str, why=str, engineState=str, tools=list,
                               withVacuumGaugeOnly=bool, optional=bool, requires=list,
                               instructions=list, care=str, readings=list, outcomes=list,
-                              sources=list), stage_id)
+                              sources=list), stage_id, dict(finding=str))
             place = f"{stage_id}.{item['id']}"
             links(item["requires"], step_ids, f"{place}.requires")
             step_id = observe_id(item, step_ids, place)
             by_step[step_id] = item
             strings([item["title"], item["why"]], place)
+            if "finding" in item:
+                links([item["finding"]], findings, f"{place}.finding")
             if item["engineState"] not in STATES:
                 reject(place, "unknown engineState")
             links(item["tools"], tool_ids, f"{place}.tools", allow_empty=False)

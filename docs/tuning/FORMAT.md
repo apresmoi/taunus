@@ -11,6 +11,7 @@ Each step has these fields.
 | Field | Type and use |
 | --- | --- |
 | `id`, `title`, `why` | Stable kebab-case id, title and short reason for doing the check at this point. Step ids are unique across stages. |
+| `finding` | Optional. What the photos or recordings of this car already show about it: an id from `docs/inspection/*.json`. |
 | `engineState` | One engine state from the list below. |
 | `tools` | Tool ids from `tools.json`. Listed tools cover the full procedure. Text identifies optional instruments and approximate methods. |
 | `withVacuumGaugeOnly` | True if ordinary hand tools, the existing dash instruments and the vacuum gauge are enough for the basic procedure. Additional instruments may fill optional readings. The engine still has to be safe to run. |

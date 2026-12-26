@@ -1,4 +1,4 @@
-"""Put the diagnosis guide on the website: problems, checks, parts and what the photos showed.
+"""Put the diagnosis guide on the website: problems, checks, parts and what the photos and recordings showed.
 
 Usage: python tools/guide.py
 
@@ -6,7 +6,7 @@ Reads docs/guide/*.json and docs/inspection/*.json. Run tools/spots.py first whe
 changed. Writes guide/ for the website:
 
   guide.json     everything in one file, laid out as in docs/guide/FORMAT.md
-  findings/      close-ups of what the inspection of the photos found
+  findings/      close-ups of what the inspection of the photos found, and drawings of what the recordings show
 """
 import json
 import shutil
@@ -49,6 +49,10 @@ for part in guide["parts"]:
         part["place"] = scan_to_car([spot])[0].round(3).tolist()
 
 for finding in guide["findings"]:
+    if finding.get("from") == "recordings":
+        finding["picture"] = f"{finding['id']}.svg"  # drawn by tools/noise/dec26/pictures.py
+        shutil.copy(docs / "inspection/recordings" / finding["picture"], target / "findings")
+        continue
     finding["picture"] = f"{finding['id']}.webp"
     close_up(finding["photos"][0]).save(target / "findings" / finding["picture"], quality=80)
 
