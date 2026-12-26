@@ -458,7 +458,7 @@ def sheet(out, times, width=1000):
     stacked(rows, out)
 
 
-def cut(out, name, most=20, columns=5, size=330):
+def cut(out, name, most=40, columns=8, size=240):
     """One part cut out of the photos that show it largest: each photo above its flat copy."""
     car = Car()
     which = [number for number, part in enumerate(car.names) if part == name or part.startswith(name + "_")]

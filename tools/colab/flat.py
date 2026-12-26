@@ -8,7 +8,7 @@ quarters. The whole view knows best how bright things are, the quarters see smal
 colour = (501 ** (value / 255) - 1) / 500. flatten.py on the Mac turns these into photos-flat/.
 
 A T4 is just big enough, because the two networks take turns: all photos are read first, then looked at, then drawn.
-Measured there: 6 minutes to load and 75 seconds per photo. Photos that are already there are not made again.
+Measured there: 8 minutes to load and 75 seconds per photo. Photos that are already there are not made again.
 """
 import gc
 import sys

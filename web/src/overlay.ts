@@ -25,6 +25,8 @@ export class Overlay {
   private readonly rulers: Rulers;
   private readonly panel: ComparePanel;
   private shown: Shown | null = null;
+  /** What of Ford's lies over the car now. */
+  private fords: ReturnType<CarScene['setFords']> = [];
   /** How crooked the car stands now, and how crooked it is to stand. */
   private amount = 1;
   private goal = 1;
@@ -97,7 +99,7 @@ export class Overlay {
     page.chooseBody(asNew ? 'solid' : 'glass');
 
     const replaced = changes.filter((change) => !change.asNew);
-    const fords = scene.setFords(this.piecesOf(this.shown), replaced);
+    this.fords = scene.setFords(this.piecesOf(this.shown), replaced);
     page.light(this.partsOf(this.shown), single && replaced.length ? 'On your car' : '');
     this.rulers.show([
       ...lines.flatMap((line) => line.rulers.map((ruler, index): Measure => {
@@ -106,7 +108,7 @@ export class Overlay {
         return { ruler: { ...ruler, label }, kind: 'off', onChoose: () => this.panel.open(() => this.panel.showLine(line)) };
       })),
       ...readings.flatMap(({ ruler }): Measure[] => (ruler ? [{ ruler, kind: 'fine' }] : [])),
-      ...(single ? fords.map(({ part, ball }) => nameOf(part, ball)) : replaced.flatMap((change) => this.markOf(change, fords))),
+      ...(single ? this.fords.map(({ part, ball }) => nameOf(part, ball)) : replaced.flatMap((change) => this.markOf(change))),
     ], this.amount);
     page.redraw();
   }
@@ -129,8 +131,8 @@ export class Overlay {
   }
 
   /** One name for everything that Ford fitted in a place, which leads to more about it. */
-  private markOf(change: Change, fords: { change: Change; ball: Sphere }[]): Measure[] {
-    const ford = fords.find((other) => other.change === change);
+  private markOf(change: Change): Measure[] {
+    const ford = this.fords.find((other) => other.change === change);
     if (!ford) return [];
     return [{ ruler: { label: change.name, spot: ford.ball.center.toArray() }, kind: 'ford', onChoose: () => this.panel.open(() => this.panel.showChange(change)) }];
   }
@@ -140,7 +142,7 @@ export class Overlay {
     const drawn = [...lines.flatMap(({ rulers }) => rulers), ...readings.flatMap(({ ruler }) => ruler ?? [])];
     const ends = drawn.flatMap(({ is, spot }) => (is ?? [spot!]).map((end) => new Sphere(new Vector3(...end), ROOM)));
     const parts = [...this.scene.partsNamed(this.piecesOf(shown).flatMap(({ nodes }) => nodes)), ...this.partsOf(shown)];
-    const balls = [...parts.map((part) => this.scene.ballOf(part)), ...ends];
+    const balls = [...parts.map((part) => this.scene.ballOf(part)), ...this.fords.map(({ ball }) => ball), ...ends];
     if (!single || !balls.length || changes.some(({ asNew }) => asNew)) return this.camera.reset();
     const { look } = lines[0] ?? {};
     const all = look?.radius ? new Sphere(ends.at(-1)!.center, look.radius) : balls.reduce((ball, other) => ball.union(other), balls[0].clone());
