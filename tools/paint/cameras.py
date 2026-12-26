@@ -5,10 +5,12 @@
 The phone moves its lens for every photo, to focus and against shaking hands. The cameras in the website's photos/cameras.json
 and models/cameras.json know nothing of that and miss by up to 60 pixels at the edges of close-ups. Here each photo has a
 focal length and a middle of its own. They are found from details that several photos show (their 3D points have to agree),
-and from the models, on whose surfaces these points should lie. Run it again when the cameras or many models have changed.
+and from the models, on whose surfaces these points should lie. paint.py runs it when those cameras have changed. After many
+changes to the models it may be worth running again. --details lists what came out for each photo.
 
 In code: load() gives a Camera for every photo that can be used. Needs numpy, scipy, opencv, embreex.
 """
+import hashlib
 import json
 import sys
 import time as clock
@@ -30,6 +32,7 @@ FILE = car.here / "cameras.json"
 FLIP = np.array([[1], [-1], [-1]])  # from right, up, back to right, down, ahead
 FEATURES, FARTHEST = 12000, 6  # per photo; metres
 LENGTH = 512  # of what describes a detail, a list of 128 numbers
+AT_ONCE = 1000  # details that are compared at a time
 LIKE, CLEARLY = 0.78, 0.8  # how alike two details have to be, and how much more than the second best
 ALONG = np.cos(np.radians(50))  # how much the directions may differ from which two photos see a thing
 LOST, FEW = (220, 40), 100  # pixels, for photos with fewer details than this in common with others
@@ -67,6 +70,17 @@ def load():
     return {time: Camera(time, **camera) for time, camera in found.items()}
 
 
+def origin(cameras):
+    """Changes when the cameras do from which this starts."""
+    numbers = [[camera.time, camera.width, camera.height, *camera.position.round(5), *camera.turn.ravel().round(5), round(float(camera.focal), 2)] for camera in cameras]
+    return hashlib.sha256(json.dumps(numbers).encode()).hexdigest()[:16]
+
+
+def fresh():
+    """Whether cameras.json is there, and made from the cameras as they are now."""
+    return FILE.exists() and json.loads(FILE.read_text())["from"] == origin(first_guess())
+
+
 def first_guess():
     cameras = []
     for photo in map(Photo, TIMES):
@@ -99,11 +113,17 @@ def alike(ours, theirs, camera, other, reach, off):
     """Which details of one photo are which of another: within `reach` pixels of where the model has them, and less than
     `off` pixels off the line on which the other photo can show them."""
     points, looks, places = ours
-    tree, others, their_looks = theirs
     where, depth = other.project(places)
     known = np.flatnonzero((depth > 0.05) & np.all((where > -reach) & (where < (other.width + reach, other.height + reach)), axis=1))
-    if len(known) < 10:
-        return np.zeros((0, 2), int)
+    found = [np.zeros((0, 2), int)]
+    for start in range(0, len(known) if len(known) >= 10 else 0, AT_ONCE):
+        found.append(compare(looks, places, known[start:start + AT_ONCE], where, theirs, camera, other, reach, off))
+    return np.vstack(found)
+
+
+def compare(looks, places, known, where, theirs, camera, other, reach, off):
+    """The same for some details, those in `known`, of which `where` says where the other photo should show them."""
+    tree, others, their_looks = theirs
     gap, near = tree.query(where[known], k=48 if reach < 100 else 200, distance_upper_bound=reach)
     missing = np.isinf(gap)
     near[missing] = 0
@@ -123,16 +143,18 @@ def alike(ours, theirs, camera, other, reach, off):
     return np.column_stack([known[good], pick[good]])
 
 
-def find_pairs(cameras, views, found, reach, off, lost=()):
+def find_pairs(cameras, models, stood, found, reach, off, lost=()):
     """All details that two photos share, as numbers in the list of all details. For `lost` photos it looks farther."""
-    seen, starts = [], np.concatenate([[0], np.cumsum([len(points) for points, _ in found])])
-    for camera, view, (points, looks) in zip(cameras, views, found):
-        places = np.zeros((0, 3))
-        if len(points):
-            ways = camera.ways(points)
-            hit, far = view.cast(camera.position, ways)
-            places = camera.position + ways * np.where(hit >= 0, far, np.nan)[:, None]
-        seen.append((points, looks, places))
+    starts = np.concatenate([[0], np.cumsum([len(points) for points, _ in found])])
+
+    def meet(view, i):
+        """Where the details of a photo lie on the models."""
+        points, looks = found[i]
+        ways = cameras[i].ways(points)
+        hit, far = view.cast(cameras[i].position, ways)
+        return points, looks, cameras[i].position + ways * np.where(hit >= 0, far, np.nan)[:, None]
+
+    seen = models.each_view(stood, meet)
     trees = [(cKDTree(points), points, looks) if len(points) else None for points, looks in found]
 
     def both(pair):
@@ -142,24 +164,25 @@ def find_pairs(cameras, views, found, reach, off, lost=()):
         agreed = np.intersect1d(there[:, 0] * 2**32 + there[:, 1], back[:, 1] * 2**32 + back[:, 0])
         return np.column_stack([starts[i] + agreed // 2**32, starts[j] + agreed % 2**32]) if len(agreed) >= 10 else np.zeros((0, 2), int)
 
-    def share(pair):
-        """Whether a photo sees enough of the same surfaces as another, and from a similar side."""
-        i, j = pair
-        spots = seen[i][2][::25]
-        spots = spots[np.isfinite(spots[:, 0])]
-        if not len(spots) or not trees[j]:
-            return False
-        ours, theirs = spots - cameras[i].position, spots - cameras[j].position
-        far = np.linalg.norm(theirs, axis=1)
-        where, depth = cameras[j].project(spots)
-        inside = (depth > 0.05) & np.all((where > 0) & (where < (cameras[j].width, cameras[j].height)), axis=1)
-        inside &= np.einsum("ij,ij->i", ours, theirs) > ALONG * far * np.linalg.norm(ours, axis=1)
-        inside[inside] = views[j].cast(cameras[j].position, (theirs / far[:, None])[inside])[1] > far[inside] - 0.02
-        return inside.sum() > 8
+    def share(view, j):
+        """Which photos before this one see enough of the same surfaces, and from a similar side."""
+        camera, partners = cameras[j], []
+        for i in range(j if trees[j] else 0):
+            spots = seen[i][2][::25]
+            spots = spots[np.isfinite(spots[:, 0])]
+            if len(spots):
+                ours, theirs = spots - cameras[i].position, spots - camera.position
+                far = np.linalg.norm(theirs, axis=1)
+                where, depth = camera.project(spots)
+                inside = (depth > 0.05) & np.all((where > 0) & (where < (camera.width, camera.height)), axis=1)
+                inside &= np.einsum("ij,ij->i", ours, theirs) > ALONG * far * np.linalg.norm(ours, axis=1)
+                inside[inside] = view.cast(camera.position, (theirs / far[:, None])[inside])[1] > far[inside] - 0.02
+                if inside.sum() > 8:
+                    partners.append((i, j))
+        return partners
 
+    pairs = [pair for partners in models.each_view(stood, share) for pair in partners]
     with ThreadPoolExecutor(4) as pool:
-        pairs = [(i, j) for i in range(len(cameras)) for j in range(i + 1, len(cameras))]
-        pairs = [pair for pair, good in zip(pairs, pool.map(share, pairs)) if good]
         return np.vstack(list(pool.map(both, pairs))).astype(int)
 
 
@@ -170,7 +193,7 @@ class Bundle:
     """All cameras and all points that several photos show, solved together. The points are free, but like to lie on the
     models; the cameras are free, but like to stay about where they were."""
 
-    def __init__(self, cameras, found, pairs, views, fixed):
+    def __init__(self, cameras, found, pairs, models, stood, fixed):
         self.first = cameras
         self.turns, self.positions = np.array([c.turn for c in cameras]), np.array([c.position for c in cameras])
         self.focals, self.middles = np.array([c.focal for c in cameras], float), np.array([c.middle for c in cameras])
@@ -190,26 +213,25 @@ class Bundle:
         used = used[~np.isin(track[used], track[used][1:][twice])]
         self.pixels, self.photo = places[used], photo[used]
         self.point = np.unique(track[used], return_inverse=True)[1]
-        self.tie(views, fixed)
+        self.tie(models, stood, fixed)
         self.points = self.spots.copy()
 
-    def tie(self, views, fixed):
+    def tie(self, models, stood, fixed):
         """Where the models have each point, by the photo that sees it most squarely."""
-        many = self.point.max() + 1
-        self.spots, self.facing, self.tied = np.zeros((many, 3)), np.zeros((many, 3)), np.zeros(many)
-        best = np.full(many, -1.0)
-        for i, view in enumerate(views):
+        def look(view, i):
             mine = np.flatnonzero(self.photo == i)
-            if len(mine):
-                ways = self.camera(i).ways(self.pixels[mine])
-                hit, far = view.cast(self.positions[i], ways)
-                normals = view.facing(hit)
-                square = np.where(hit >= 0, np.abs(np.einsum("ij,ij->i", normals, ways)), 0)
-                better = square > best[self.point[mine]]
-                point = self.point[mine][better]
-                best[point], self.facing[point] = square[better], normals[better]
-                self.spots[point] = self.positions[i] + ways[better] * np.minimum(far[better], 5)[:, None]
-                self.tied[point] = (hit[better] >= 0) & fixed[view.numbers[hit[better]]]
+            ways = self.camera(i).ways(self.pixels[mine])
+            hit, far = view.cast(self.positions[i], ways)
+            normals = view.facing(hit)
+            square = np.where(hit >= 0, np.abs(np.einsum("ij,ij->i", normals, ways)), 0)
+            return self.point[mine], square, normals, self.positions[i] + ways * np.minimum(far, 5)[:, None], (hit >= 0) & fixed[view.numbers[hit]]
+
+        many = self.point.max() + 1
+        self.spots, self.facing, self.tied, best = np.zeros((many, 3)), np.zeros((many, 3)), np.zeros(many), np.full(many, -1.0)
+        for point, square, normals, spots, tied in models.each_view(stood, look):
+            better = square > best[point]
+            point = point[better]
+            best[point], self.facing[point], self.spots[point], self.tied[point] = square[better], normals[better], spots[better], tied[better]
 
     def camera(self, i):
         first = self.first[i]
@@ -311,13 +333,13 @@ def main():
     dull = np.array([surface.material not in car.MIRRORS for surface in models.surfaces] + [True, False])
     fixed = np.array([surface.door is None and surface.material not in car.MIRRORS for surface in models.surfaces] + [False])
     cameras = first_guess()
-    views = [models.seen_by(camera) for camera in cameras]
-    cv2.setNumThreads(6)
-    found = [details(camera, view, dull) for camera, view in zip(cameras, views)]
+    source = origin(cameras)
+    stood = [models.stood(camera) for camera in cameras]
+    found = models.each_view(stood, lambda view, i: details(cameras[i], view, dull))
     print(f"{sum(len(points) for points, _ in found)} details in {len(cameras)} photos, {clock.time() - started:.0f} s", flush=True)
     lost = set()
     for reach, off, scales in ((70, 25, ((40, 8), (15, 3), (6, 1.5))), (35, 5, ((20, 6), (8, 3), (4, 1.5), (3, 1)))):
-        bundle = Bundle(cameras, found, find_pairs(cameras, views, found, reach, off, lost), views, fixed)
+        bundle = Bundle(cameras, found, find_pairs(cameras, models, stood, found, reach, off, lost), models, stood, fixed)
         print(f"{len(bundle.points)} points in {len(bundle.pixels)} places, typically {np.median(bundle.misses()):.2f} pixels off", flush=True)
         for limit, scale in scales:
             bundle.drop(limit)
@@ -335,8 +357,8 @@ def main():
         for camera in cameras
     }
     about = "Written by cameras.py. Like models/cameras.json, but each photo has a lens of its own; the rows of `turn` are right, down and ahead."
-    FILE.write_text(json.dumps({"about": about, "cameras": result}, indent=1).replace("\n    ", " ").replace("\n   }", " }"))
-    np.savez_compressed(car.here / "points.npz", points=bundle.points.astype(np.float32)) if "--points" in sys.argv else None
+    lines = ",\n".join(f"  {json.dumps(time)}: {json.dumps(camera)}" for time, camera in result.items())
+    FILE.write_text(f'{{\n "about": {json.dumps(about)},\n "from": "{source}",\n "cameras": {{\n{lines}\n }}\n}}\n')
 
 
 if __name__ == "__main__":

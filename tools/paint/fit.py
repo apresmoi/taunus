@@ -80,7 +80,7 @@ class Fit:
 
 def mark(group):
     """Changes when the models of a group or the cameras do."""
-    return hashlib.sha256(car.model_file(group).read_bytes() + cameras.FILE.read_bytes()).hexdigest()[:16]
+    return hashlib.sha256(car.model_file(group).read_bytes() + cameras.origin(cameras.load().values()).encode()).hexdigest()[:16]
 
 
 def load(group):

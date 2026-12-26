@@ -56,11 +56,10 @@ HUGE = 1e-3  # square metres; larger triangles only get a place if enough of the
 SIDES = 0.006  # metres that opposite directions count for when the nearest spot is looked for
 PICTURES = 12  # photos that are kept in memory
 BYTES = 4e6  # of the image, at most
-# Number plates; dials with their print and needles, which the models have exactly; wires, which are too thin for the photos.
-# Seams are painted with what they are on: see seams()
-PLAIN = re.compile("body/(front|rear)-plate|inside/(instrument-|speedometer|tachometer|fuel-gauge|temperature-gauge|(indicator|oil-pressure|high-beam|charge)-lamp)|wiring/.* wire$|-stitching")
-# What gets only its colour from the photos: panels that one sees past an edge, where the road spills over, and polished steel
-COLOUR_ONLY = re.compile("body/(sill|front-fender|rear-fender)-.*: inner|body/.*wheel-house|body/exhaust-tip")
+# Number plates; panels that one sees past an edge, where the road spills over; dials with their print and needles, which the
+# models have exactly; wires, which are too thin for the photos. Seams are painted with what they are on: see seams()
+PLAIN = re.compile("body/(front|rear)-plate|body/(sill|front-fender|rear-fender)-.*: inner|body/.*wheel-house|inside/(instrument-(?!housing)|speedometer|tachometer|fuel-gauge|temperature-gauge|(indicator|oil-pressure|high-beam|charge)-lamp)|wiring/.* wire$|-stitching")
+COLOUR_ONLY = re.compile("body/exhaust-tip|inside/instrument-housing")  # what gets no more than its colour from the photos
 TINY = 10000  # the numbers of shapes that are too small to be painted, or get only a colour, begin here
 COLOURED = re.compile("blue|green|violet|purple|tube|plate|print")  # materials that may well be bluish or greenish
 UNIFORM = re.compile("wood|silicone|plastic|^(orange|red|yellow)$")  # materials of one colour throughout
@@ -380,7 +379,7 @@ def describe(canvas, glb, shots, tiny):
         whole = sum(area_of(glb.array(one["attributes"]["POSITION"])[glb.array(one["indices"]).reshape(-1, 3)] @ places[number][:3, :3].T).sum() for one in sets)
         used = sum(used for _, _, used, _ in mine)
         parts[node["name"]] = {"seen": round(min(sum(area for _, area, _, _ in mine) / whole, 1), 2)}
-        colours = {material: colour for material, _, _, colour in mine if colour}
+        colours = {material: colour for material, _, _, colour in mine if colour and material not in car.MIRRORS}  # rust is not the colour of the paint
         if colours:
             parts[node["name"]].update({"color": next(iter(colours.values()))} if len(sets) == 1 else {"colors": colours})
         parts[node["name"]]["photos"] = [shots[j].time for j in np.argsort(-used) if used[j] >= 0.03 * max(used.sum(), 1e-9)]
@@ -465,9 +464,10 @@ def paint(group, shots):
 
 
 def changed(group):
-    """Whether a group's models differ from those that were painted, or one of its photos has a newer copy without light."""
+    """Whether a group's models or the cameras differ from those with which it was painted, or one of its photos has a newer
+    copy without light."""
     description = OUT / f"{group}.json"
-    if not description.exists():
+    if not description.exists() or not fit.load(group):
         return True
     result, painted = json.loads(description.read_text()), description.stat().st_mtime
     copies = [light.flat_file(time) for part in result["parts"].values() for time in part.get("photos", [])]
@@ -481,7 +481,7 @@ def main():
     groups = parser.parse_args().groups or [group for group in car.GROUPS if changed(group)]
     if not groups:
         return print("Nothing has changed.")
-    if not cameras.FILE.exists():
+    if not cameras.fresh():
         subprocess.run([sys.executable, car.here / "cameras.py"], check=True)
     shots = list(cameras.load().values())
     for group in groups:

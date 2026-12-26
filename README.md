@@ -57,6 +57,7 @@ The website shows copies. After changing a source, run its script and then `npm 
 | `docs/catalogue`, the car's `car.json` | `python3 docs/check.py catalogue`, then `python tools/book.py` |
 | `docs/manual`, `docs/owner`, `car.json` | `python3 docs/check.py manual` or `owner`, then `python tools/manual.py manual` or `owner`. After new scans, `swift tools/numbers.swift manual` or `owner` first |
 | a model in `models/` | its own build script, then `python3 tools/models.py`, `python tools/apart.py`, `python tools/alignment.py` and `python3 tools/search.py`. `models/fit.py` finds parts of different groups that run into each other |
+| a model or a camera, where the car's photos are | `tools/heavy python tools/paint/paint.py` lays the photos on every group that has changed, then `python3 tools/models.py`. `tools/paint/look.py` shows the result |
 | new engine recordings | `tools/noise/README.md` says how to record and locate them |
 | new photos | see below |
 

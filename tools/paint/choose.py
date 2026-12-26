@@ -184,8 +184,8 @@ class Evened:
             mostly = (count > 0) & (np.bincount(shown.spot, entries, shown.many) > 0.6 * count)
             return (np.bincount(ground.part, mostly, parts) > share * np.bincount(ground.part, count > 0, parts))[ground.part[shown.spot]]
 
-        coloured = own(strong > 0.8, 0.5) & ground.uniform[shown.spot]
-        return (rare(vivid) & ~own(vivid, 0.4)) | (rare(strong < 0.55) & coloured)
+        coloured = own(strong > 0.65, 0.5) & ground.uniform[shown.spot]
+        return (rare(vivid) & ~own(vivid, 0.4)) | (rare(strong < 0.5) & coloured)
 
     def other_things(self, shown, links, level, lighter, seen):
         """Entries near an outline that look like what is on its other side, and not like the part farther inside."""

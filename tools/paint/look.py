@@ -7,7 +7,8 @@
   look.py image out.jpg accessories [x0 y0 x1 y1]       the image of a group, or a part of it, on grey where it is clear
 
   --plain   without light: only the colours
-  --only a,b   only these groups; otherwise the hood is left out and all others are there
+  --only a,b   only these groups
+  --hood    with the hood, which is left out otherwise because it hides the engine
   --size 1400  pixels, the longer side
 """
 import argparse
@@ -30,7 +31,7 @@ SUN = np.array([0.35, 0.85, 0.4]) / np.linalg.norm([0.35, 0.85, 0.4])
 class Scene:
     """All triangles with their colours, and the images that have been painted."""
 
-    def __init__(self, groups):
+    def __init__(self, groups, hood=False):
         points, faces, normals, places, plain, image, count = [], [], [], [], [], [], 0
         self.images = {}
         for number, group in enumerate(groups):
@@ -43,7 +44,7 @@ class Scene:
                     self.images[number].append(cv2.resize(self.images[number][-1], None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
             for i, place in glb.places().items():
                 node = glb.scene["nodes"][i]
-                if "mesh" not in node or node["name"] in car.STAND_INS.get(group, ()) or node["name"].startswith("hood"):
+                if "mesh" not in node or node["name"] in car.STAND_INS.get(group, ()) or node["name"].startswith("hood") and not hood:
                     continue
                 for entry in glb.scene["meshes"][node["mesh"]]["primitives"]:
                     where = glb.array(entry["attributes"]["POSITION"]) @ place[:3, :3].T + place[:3, 3]
@@ -130,6 +131,7 @@ def main():
     parser.add_argument("rest", nargs="+")
     parser.add_argument("--plain", action="store_true")
     parser.add_argument("--only", default="")
+    parser.add_argument("--hood", action="store_true")
     parser.add_argument("--size", type=int, default=1400)
     given = parser.parse_args()
     groups = given.only.split(",") if given.only else car.GROUPS
@@ -147,11 +149,11 @@ def main():
         box = tuple(map(float, box)) or (0, 0, camera.width, camera.height)
         lying = box[2] - box[0] > 1.6 * (box[3] - box[1])
         width = given.size if lying else round(given.size / 2 * min(1, (box[2] - box[0]) / (box[3] - box[1]) * 1.4))
-        drawn = picture(Scene(groups), camera, box, width, not given.plain)
+        drawn = picture(Scene(groups, given.hood), camera, box, width, not given.plain)
         taken = Image.fromarray(light.picture(time)).crop(tuple(map(round, box))).resize(drawn.shape[1::-1], Image.LANCZOS)
         result = Image.fromarray(np.vstack([taken, drawn]) if lying else np.hstack([taken, drawn]))
     else:
-        numbers, scene, out = [*map(float, given.rest)], Scene(groups), Path(given.out)
+        numbers, scene, out = [*map(float, given.rest)], Scene(groups, given.hood), Path(given.out)
         for i in range(0, len(numbers), 7):
             camera = towards(np.array(numbers[i:i + 3]), numbers[i + 3:i + 6], *numbers[i + 6:i + 7] or [45], given.size)
             result = Image.fromarray(picture(scene, camera, (0, 0, camera.width, camera.height), given.size, not given.plain))
