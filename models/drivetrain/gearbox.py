@@ -374,18 +374,18 @@ def reverse_selector():
 def mount():
     s, y = M.MOUNT_S, M.MOUNT_PAD_Y
     y -= .9                                                               # stands level, while the gearbox leans with the engine
-    rubber = solid(cq.Workplane("XY").box(62, 24, 48).edges("|Y").fillet(8).translate((0, y - 13, s)), .2, .4)
+    rubber = solid(cq.Workplane("XY").box(62, M.MOUNT_RUBBER, 48).edges("|Y").fillet(8).translate((0, y - 1 - M.MOUNT_RUBBER / 2, s)), .2, .4)
     core = [box(-20, 20, y - 6, y, s - 18, s + 18)]
-    plate = prism(outline([(-54, -9), (-30, -27), (30, -27), (54, -9), (54, 9), (30, 27), (-30, 27), (-54, 9)], 4), 0, 3).transform(np.array([[1.0, 0, 0, 0], [0, 0, 1, y - 26], [0, 1, 0, s]]))
-    stem = put(bolt(10, 60, washer=30), (0, y - 34, s), (0, 1, 0))
-    return union([rubber - rod(5.3, (0, y - 40, s), (0, y + 2, s), 16), *core, plate, stem])
+    plate = prism(outline([(-54, -9), (-30, -27), (30, -27), (54, -9), (54, 9), (30, 27), (-30, 27), (-54, 9)], 4), 0, 3).transform(np.array([[1.0, 0, 0, 0], [0, 0, 1, y - 2 - M.MOUNT_RUBBER], [0, 1, 0, s]]))
+    stem = put(bolt(10, 60, washer=30), (0, y - 10 - M.MOUNT_RUBBER, s), (0, 1, 0))
+    return union([rubber - rod(5.3, (0, y - 16 - M.MOUNT_RUBBER, s), (0, y + 2, s), 16), *core, plate, stem])
 
 
 def crossmember():
-    s, top, half, up = M.MOUNT_S, M.MOUNT_PAD_Y - 26.9, M.CROSSMEMBER_HALF, M.CROSSMEMBER_UP
+    s, top, half, up = M.MOUNT_S, M.MOUNT_PAD_Y - 2.9 - M.MOUNT_RUBBER, M.CROSSMEMBER_HALF, M.CROSSMEMBER_UP
     way = smooth_path([(-half, top + up), (-half + 34, top + up - 1), (-92, top + 10), (-50, top), (0, top), (50, top), (92, top + 10), (half - 34, top + up - 1), (half, top + up)], 9)
     sweep = lambda w, h, drop: swept(np.c_[way, np.full(len(way), s)], [(-w / 2, drop), (w / 2, drop), (w / 2, drop + h), (-w / 2, drop + h)])     # z, then downwards
-    body = sweep(70, 24, 0) - sweep(63, 30, 3.2)
+    body = sweep(70, M.CROSSMEMBER_DEEP, 0) - sweep(63, M.CROSSMEMBER_DEEP + 6, 3.2)
     ends = [cylinder(6, 0, 60, 16).transform(np.array([[1.0, 0, 0, sx * (half - 15)], [0, 0, 1, top + up - 40], [0, 1, 0, s + dz]])) for sx in (-1, 1) for dz in (-20, 20)]
     window = box(-22, 22, top - 40, top + 5, s - 17, s + 17)
     bolts = [put(bolt(10, 26, washer=22), (sx * (half - 15), top + up - 4 - 3.4, s + dz), (0, 1, 0)) for sx in (-1, 1) for dz in (-20, 20)]

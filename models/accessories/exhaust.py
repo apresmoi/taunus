@@ -38,7 +38,7 @@ def gasket():
     ears = [prism(hull([(z, M.PORT_Y, F["r"] + 2), *[(z + x, M.PORT_Y + y, F["bolt_r"] + 1.5) for x, y in F["bolts"]]]), 0, t) for z in M.PORT_Z]
     strip = prism([(M.PORT_Z[3], M.PORT_Y - 22), (M.PORT_Z[0], M.PORT_Y - 22), (M.PORT_Z[0], M.PORT_Y - 4), (M.PORT_Z[3], M.PORT_Y - 4)], 0, t)
     holes = [rod(17.5, (z, M.PORT_Y, -1), (z, M.PORT_Y, 5)) for z in M.PORT_Z] + [rod(5.6, (z + x, M.PORT_Y + y, -1), (z + x, M.PORT_Y + y, 5)) for z in M.PORT_Z for x, y in F["bolts"]]
-    return put(cut(join(strip, ears), *holes), (-M.HEAD_HALF, 0, 0), OUT, ALONG)
+    return put(cut(join(strip, ears), *holes), (-M.HEAD_HALF - .05, 0, 0), OUT, ALONG)
 
 
 def bolts():

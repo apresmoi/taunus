@@ -1,5 +1,7 @@
 // Small helpers for building parts of the page in code.
 
+import { here } from './here';
+
 type Content = (Node | string)[];
 
 export function make<K extends keyof HTMLElementTagNameMap>(
@@ -26,4 +28,18 @@ export function makeLink(href: string, ...content: Content): HTMLAnchorElement {
   link.href = href;
   link.target = '_blank';
   return link;
+}
+
+/** The same to a page of the scanned books, or only its words where they are missing. */
+export function makeBookLink(href: string, text: string): Node | string {
+  return here.books ? makeLink(href, text) : text;
+}
+
+/** A picture in the owner's files, or nothing where they are missing. */
+export function makePicture(source: string, alt = ''): HTMLImageElement[] {
+  if (!here.photos) return [];
+  const picture = make('img');
+  picture.src = source;
+  picture.alt = alt;
+  return [picture];
 }

@@ -1288,8 +1288,8 @@
     }
    ],
    "material": "aluminium",
-   "exact": "estimated",
-   "source": "Fills the gap between pulley and fan",
+   "exact": "scan",
+   "source": "90 mm across and 20 mm thick with a rounded edge, in three photos taken into the dark behind the radiator, 1 mm",
    "explode": [
     0.0,
     0.02,

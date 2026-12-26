@@ -8,7 +8,7 @@ from shapes import arc, bevel, box, cut, group, hex_bolt, hull, join, polygon, p
 W = M.WATER_PUMP
 wx, wy = M.WATER_PULLEY["at"]
 AT = ((wx, wy, 0), (0, 0, 1), (1, 0, 0))
-EARS = ((-52, 26), (34, 50), (40, -36))                          # [d] three bolts, shop photo DOLF615-3
+EARS = ((-52, 26), (34, 45.5), (40, -36))                        # [d] three bolts, shop photo DOLF615-3, 5 mm; the upper right one so low that it stays under the head
 face = M.BLOCK_FRONT
 
 
@@ -18,11 +18,11 @@ def pump_housing():
     ears = [prism(hull([(x, y, 11), (x * .55, y * .55, 14)]), z0, z0 + 14) for x, y in EARS]
     snout = turned([(0, z0 + 20), (34, z0 + 20), (30, z0 + 28), (W["snout_r"], z0 + 34), (W["snout_r"] - 1, W["snout"][1] - 1), (W["snout_r"] - 3, W["snout"][1]), (0, W["snout"][1])])
     d = np.array([-.86, -.51, 0])                                # inlet, towards the lower hose
-    inlet = [rod(W["inlet_r"], (0, 0, z0 + 21), tuple(d * 98 + [0, 0, z0 + 21])), rod(W["inlet_r"] + 1.6, tuple(d * 92 + [0, 0, z0 + 21]), tuple(d * 97 + [0, 0, z0 + 21]))]
+    inlet = [rod(W["inlet_r"], (0, 0, z0 + 21), tuple(d * W["inlet"] + [0, 0, z0 + 21])), rod(W["inlet_r"] + 1.6, tuple(d * (W["inlet"] - 6) + [0, 0, z0 + 21]), tuple(d * (W["inlet"] - 1) + [0, 0, z0 + 21]))]
     h = np.array([-.62, .78, 0])                                 # heater return
     heater = [rod(W["heater_r"] + 2, tuple(h * 30 + [0, 0, z0 + 14]), tuple(h * 60 + [0, 0, z0 + 14])), rod(W["heater_r"], tuple(h * 58 + [0, 0, z0 + 14]), tuple(h * 82 + [0, 0, z0 + 14]))]
     solid = join(base, ears, snout, inlet, heater)
-    return cut(solid, rod(W["inlet_r"] - 3.5, tuple(d * 60 + [0, 0, z0 + 21]), tuple(d * 99 + [0, 0, z0 + 21])), rod(W["heater_r"] - 2.5, tuple(h * 62 + [0, 0, z0 + 14]), tuple(h * 83 + [0, 0, z0 + 14])),
+    return cut(solid, rod(W["inlet_r"] - 3.5, tuple(d * 60 + [0, 0, z0 + 21]), tuple(d * (W["inlet"] + 1) + [0, 0, z0 + 21])), rod(W["heater_r"] - 2.5, tuple(h * 62 + [0, 0, z0 + 14]), tuple(h * 83 + [0, 0, z0 + 14])),
                rod(38, (0, 0, z0 - 1), (0, 0, z0 + 16)), rod(9, (0, 0, z0), (0, 0, W["snout"][1] + 1)), *[rod(4.4, (x, y, z0 - 1), (x, y, z0 + 15)) for x, y in EARS])
 
 
@@ -35,11 +35,11 @@ def pump_rotor():
 
 
 def pump_gasket():
-    return cut(join(prism(hull([(0, 0, 44), (-18, -14, 39)]), face, face + .9), [prism(hull([(x, y, 11), (x * .55, y * .55, 14)]), face, face + .9) for x, y in EARS]), rod(37, (0, 0, face - 1), (0, 0, face + 2)), *[rod(4.4, (x, y, face - 1), (x, y, face + 2)) for x, y in EARS])
+    return cut(join(prism(hull([(0, 0, 44), (-18, -14, 39)]), face + .05, face + .9), [prism(hull([(x, y, 11), (x * .55, y * .55, 14)]), face + .05, face + .9) for x, y in EARS]), rod(37, (0, 0, face - 1), (0, 0, face + 2)), *[rod(4.4, (x, y, face - 1), (x, y, face + 2)) for x, y in EARS])
 
 
 def pump_bolts():
-    return group([put(hex_bolt(8, 34, 13), (x, y, face + 15)) for x, y in EARS] + [put(hex_bolt(8, 14, 13), (W["bolt_r"] * np.cos(a), W["bolt_r"] * np.sin(a), W["hub_z"] + 2.6)) for a in np.radians((45, 135, 225, 315))])
+    return group([put(hex_bolt(8, 28, 13), (x, y, face + 15)) for x, y in EARS])
 
 
 def oil_filter():
@@ -111,7 +111,7 @@ def temperature_sender():
 
 
 PARTS = [
-    Part("water-pump", "Water pump housing", "Cuerpo de bomba de agua", lambda: [pump_housing(), pump_bolts()], "cast iron", "drawing", "centre measured in the manual's photo p. 23, size from the 82 mm bore, shape from shop photo DOLF615", (-120, 60, 170), 11, [(257, "1"), (257, "3")], place=AT),
+    Part("water-pump", "Water pump housing", "Cuerpo de bomba de agua", lambda: [pump_housing(), pump_bolts()], "cast iron", "drawing", "centre and the snout's width and reach measured in photos, 3 and 1 mm; the rest from shop photo DOLF615, its size from the 82 mm bore", (-120, 60, 170), 11, [(257, "1"), (257, "3")], place=AT),
     Part("water-pump-shaft", "Water pump shaft, hub and impeller", "Eje, maza e impulsor de bomba de agua", pump_rotor, "steel", "drawing", "shop photo DOLF615", (-120, 60, 240), 10, [(257, "4"), (257, "5"), (257, "7")], place=AT),
     Part("water-pump-gasket", "Water pump gasket", "Junta de bomba de agua", pump_gasket, "gasket", "drawing", "outline of the housing", (-120, 60, 110), 12, [(257, "2")], place=AT),
     Part("oil-filter", "Oil filter", "Filtro de aceite", oil_filter, "white painted steel", "scan", "smooth white can with red Motorcraft print; its sides, end and print measured in four photos, 2 to 4 mm off, its lean anywhere from 0 to 7 degrees. The Wega WO-300 listed for this car is 93 x 130 mm", (260, -60, -40), 7, [(255, "2")]),

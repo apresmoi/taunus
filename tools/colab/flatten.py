@@ -337,14 +337,19 @@ def lamp_glass(colours, picture, kinds):
 def chrome(light, picture, kinds):
     """Clean chrome shows nothing but its surroundings: flat.py sees it black, or as bright as the mirror image.
     It becomes plain grey. Dust and rust on it stay."""
-    here = np.isin(kinds, [i for i, (_, word, _) in enumerate(MIRRORS, 1) if word == "chrom"]).astype(np.float32)
-    if here.any():
-        size = here.shape[::-1]
-        bright = grey(around(resized(linear(picture / 255), size), 15))  # not where the photo shows a dark gap
-        found = around(resized(light, size), 3).max(-1, keepdims=True)
-        clean = 1 - ramp(found, 0.05, 0.12) + ramp(found, 0.22, 0.35)
-        here = cv2.GaussianBlur(here[..., None] * clean * ramp(bright, 0.05, 0.15), (0, 0), 1.5)
-        light = light + resized(here, light.shape[1::-1])[..., None] * (MIRRORS[0][2][0] - light)
+    size = kinds.shape[::-1]
+    for number, (part, word, colour) in enumerate(MIRRORS, 1):
+        here = (kinds == number).astype(np.float32)
+        if word != "chrom" or not here.any():
+            continue
+        bright = grey(around(resized(linear(picture / 255), size), 15))[..., 0]  # not where the photo shows a dark gap
+        found = around(resized(light, size), 3).max(-1)
+        here *= (1 - ramp(found, 0.05, 0.12) + ramp(found, 0.3, 0.45)) * ramp(bright, 0.05, 0.15)
+        # Thin strips are the gaps beside the part, not the part.
+        thin = 2 if part == "bumper" else 12
+        here = cv2.morphologyEx(here, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * thin + 1, 2 * thin + 1)))
+        here = cv2.GaussianBlur(here, (0, 0), 1.5)
+        light = light + resized(here, light.shape[1::-1])[..., None] * (colour[0] - light)
     return light
 
 

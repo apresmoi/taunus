@@ -12,19 +12,21 @@ Vite prints the address. The pages: **Car** (every part, to look through and tak
 
 **Tune** walks through engine and carburettor checks with the tools you have. Readings stay in this browser at this address. Save a file under **Readings** to back them up or move them to another device.
 
-Everything runs on this computer. The photos and scanned books are private, so don't put `web/dist` on a public server.
+Everything above runs on this computer. The photos and scanned books are private, so don't put `web/dist` on a public server.
+
+A public version is on https://apresmoi.github.io/taunus/: the Car and Tune pages, built by GitHub from this repository whenever `main` changes (`.github/workflows/pages.yml`).
 
 ## What is not in this repository
 
-It is public, so the owner's photos, videos and recordings stay on their computer, and with them what is made from them: the painted surfaces, the scan of the engine bay, the close-ups. So do the scans of Ford's books and the pictures from shops, which belong to others. `.gitignore` lists it all.
+It is public, so the owner's photos, videos and recordings stay on their computer, and with them what is made from them: the painted surfaces, the scan of the engine bay, the close-ups. So do the parts in `models/own`, which a thief should not know about, and the scans of Ford's books and the pictures from shops, which belong to others. `.gitignore` lists it all.
 
-A copy from here shows the Car and Tune pages, without pictures. The Engine, Inside and Books pages need what is missing.
+A copy from here has the Car and Tune pages, without pictures. `web/vite.config.ts` finds out what is there and leaves the rest out.
 
 ## What is where
 
 | Folder | What |
 | --- | --- |
-| `web/` | the website (Vite, TypeScript, three.js). `npm run build` updates `web/dist` |
+| `web/` | the website (Vite, TypeScript, three.js). `npm run build` updates `web/dist`; `npm run squeeze` packs its 3D models for the public version |
 | `models/` | true-size models of the car's parts, built by scripts. Start with `models/FORMAT.md` |
 | `docs/catalogue`, `docs/manual`, `docs/owner` | Ford's parts catalogue, a workshop manual and Ford's owner's manual: page images and the data taken from them |
 | `docs/guide/` | the diagnosis guide: problems, checks, parts. `docs/guide/FORMAT.md` |

@@ -1,7 +1,7 @@
 // What shops in Argentina sell for this car, as tools/shop.py prepared it.
 
 import { makeCopyButton } from './copy';
-import { make, makeLink } from './dom';
+import { make, makeLink, makePicture } from './dom';
 
 /** How surely something is for this car, as the owner reads it. */
 const FITS = { certain: 'Fits', likely: 'Should fit', ask: 'Compare first' };
@@ -67,10 +67,7 @@ export class Shop {
       make('span', '', make('b', '', [ware.maker, ware.code].filter(Boolean).join(' ')), make('br'), ware.name),
       make('small', ware.fits, FITS[ware.fits]),
     );
-    if (ware.photo) {
-      const photo = make('img');
-      photo.src = `${this.folder}${ware.photo}`;
-      photo.alt = '';
+    for (const photo of ware.photo ? makePicture(`${this.folder}${ware.photo}`) : []) {
       photo.loading = 'lazy';
       summary.prepend(photo);
     }

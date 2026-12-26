@@ -387,7 +387,7 @@ def fuel_pump():
     ahead, ear = np.array([x - fx - 9, fz - z, 0]), P["ears"]                                 # from the flange to the post, which stands a little further back
     back, foot = -np.linalg.norm(ahead), fy - y
     ahead /= -back
-    neck = [prism([(back, foot - 14), (-34, up + 5), (0, up + 5), (0, up + 53), (-22, up + 53), (back, foot + 24)], -11.5, 11.5), rod(6.5, (back + 9, foot - 5, -14), (back + 9, foot - 5, 14))]
+    neck = [prism([(back, foot - 14), (max(back + 3, -34), up + 5), (0, up + 5), (0, up + 53), (-22, up + 53), (back, foot + 24)], -11.5, 11.5)]
     neck = [put(n, (0, 0, 0), (ahead[1], -ahead[0], 0), ahead) for n in neck]
     plate = prism(hull([(0, -30, 10), (-ear, 0, 9), (ear, 0, 9), (0, 9, 9)]), 0, 10)
     plate = cut(plate, *[rod(4.6, (k, 0, -1), (k, 0, 11)) for k in (-ear, ear)], prism(hull([(0, -23, 10), (0, 5, 10)]), -1, 7))
@@ -497,7 +497,7 @@ PARTS = [
     Part("engine-lifting-eye", "Engine lifting eye", "Placa de izaje de motor", lifting_eye, "black painted steel", "scan", "lower half measured in photo 161658, 2 mm off; its top hidden under the air filter", (300, 160, 0), 12, [(247, "13")]),
     Part("intake-manifold-bolts", "Intake manifold bolts", "Tornillos de múltiple de admisión", manifold_bolts, "steel", "catalogue", "eight M8, catalogue p. 249; five and the rear stud measured, 1 to 5 mm off", (260, 40, 0), 13, [(247, "28")]),
     Part("intake-manifold-gasket", "Intake manifold gasket", "Junta de múltiple de admisión", manifold_gasket, "gasket", "drawing", "outline of the ports", (70, 10, 0), 15, [(247, "27")]),
-    Part("fuel-pump", "Mechanical fuel pump", "Bomba de combustible mecánica", lambda: [fuel_pump(), *fuel_pump_details()], "zinc casting", "scan", "cup, rims and screws measured in four photos from underneath, 1 to 2 mm off against each other, 3 mm in the car; housing and flange from the drawing on p. 261. Its neck is about 30 mm too long: the photos put the engine's side further out than models/engine", (240, -80, 60), 6, [(261, "1")]),
+    Part("fuel-pump", "Mechanical fuel pump", "Bomba de combustible mecánica", lambda: [fuel_pump(), *fuel_pump_details()], "zinc casting", "scan", "cup, rims and screws measured in four photos from underneath, 1 to 2 mm off against each other, 3 mm in the car; housing and flange from the drawing on p. 261", (240, -80, 60), 6, [(261, "1")]),
     Part("fuel-hose", "Fuel hose from filter to carburettor", "Manguera de filtro a carburador", fuel_hose, "rubber", "scan", "measured in nine photos, 1 to 2 mm off", (260, 200, 60), 4, [(261, "20")], "car"),
     Part("oil-separator", "Crankcase oil separator", "Separador de aceite", oil_separator, "black painted steel", "estimated", "hidden on this car; shape from catalogue p. 279, its socket in the block from manual p. 115, fig. 99, 15 mm; turned so that the measured hose meets its outlet", (220, -20, -60), 16, [(279, "3")]),
     Part("pcv-valve", "Crankcase ventilation valve (PCV)", "Válvula de ventilación de cárter", pcv_valve, "green plastic", "scan", "axis and diameter fitted in four photos, 0.5 mm off; ends hidden in the hoses", (260, 130, -80), 15, [(279, "4")], "car"),

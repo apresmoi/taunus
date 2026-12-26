@@ -46,7 +46,7 @@ class Outlines:
         line = np.ones(shape, np.uint8)
         line.ravel()[front] = 0
         self.away, self.label = cv2.distanceTransformWithLabels(line, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
-        self.edge = np.zeros(self.label.max() + 1, int)
+        self.edge = np.zeros(self.label.max() + 1, np.int32)
         self.edge[self.label.ravel()[front]] = front
         # The direction out of the part, from where the rest of it lies around the pixel
         rows, columns = np.unravel_index(front, shape)

@@ -11,6 +11,7 @@ import { ComparePanel } from './compare-panel';
 import { makeButton } from './dom';
 import { type Finding, Guide, type GuidePart, Results } from './guide';
 import { GuidePanel } from './guide-panel';
+import { here, PARTS } from './here';
 import { listen } from './input';
 import { Labels } from './labels';
 import { type Mark, Marks } from './marks';
@@ -45,7 +46,7 @@ const SIZES: Record<string, string> = {
 
 const files = import.meta.env.BASE_URL;
 const ui = new CarUi();
-openBooksOverPage(files);
+if (here.books) openBooksOverPage(files);
 
 let scene: CarScene | undefined;
 try {
@@ -67,7 +68,7 @@ async function start(scene: CarScene) {
     Shop.load(`${files}shop/`),
     loadAlignment(`${files}alignment/`),
     loadCircuits(`${files}circuits/`),
-    scene.load(`${files}models/`, (loaded, total) => ui.showProgress(loaded, total)),
+    scene.load(files, PARTS, (loaded, total) => ui.showProgress(loaded, total)),
   ]);
   const camera = new Orbit(scene.camera, (x, y) => scene.pick(x, y)?.point ?? null, HOME);
   let redraw = true;

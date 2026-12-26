@@ -17,7 +17,7 @@ def groove(z, outer, belt, deep=1.5):
 def crank_pulley():
     C = M.CRANK_PULLEY
     r, s = C["r"], C["r_steer"]
-    wheel = [(24, C["rear"]), (r - 2, C["rear"]), (r, C["rear"] + 2), *groove(M.PLANE_FAN, r, M.BELT_FAN), *groove(M.PLANE_AC[0], r, M.BELT_AC), (r, M.PLANE_AC[0] + 8.6), (r - 1.5, M.PLANE_AC[0] + 9.2),
+    wheel = [(24, C["rear"]), (r - 2, C["rear"]), (r, C["rear"] + 2), *groove(M.PLANE_FAN[0], r, M.BELT_FAN), *groove(M.PLANE_AC[0], r, M.BELT_AC), (r, M.PLANE_AC[0] + 8.6), (r - 1.5, M.PLANE_AC[0] + 9.2),
              (s + 2, M.PLANE_AC[0] + 9.2), *groove(M.PLANE_STEER[0], s, M.BELT_STEER), (s, C["front"] + 6), (s - 8, C["front"] + 7), (34, C["front"] + 7), (31, C["seat"] + 3), (24, C["seat"])]
     solid = join(turned(wheel), rod(C["hub"], (0, 0, C["hub_rear"]), (0, 0, C["rear"] + 2)))
     return cut(solid, rod(C["bore"], (0, 0, C["hub_rear"] - 1), (0, 0, C["seat"] - 1)), rod(7.6, (0, 0, C["seat"] - 5), (0, 0, C["seat"] + 5)), rod(30.5, (0, 0, C["seat"] + .2), (0, 0, C["front"] + 20)),
@@ -27,9 +27,10 @@ def crank_pulley():
 def water_pump_pulley():
     P = M.WATER_PULLEY
     z0, z1, r = *P["z"], P["r"]
-    face = M.WATER_PUMP["hub_z"]                                  # the front of the pump's hub
-    rim = [(r - 13, z0), (r, z0), *groove(M.PLANE_FAN, r, M.BELT_FAN), (r, z1), (r - 12.5, z1), (r - 13, M.PLANE_FAN + 4), (r - 14, face + 6), (r - 20, face + 2.5), (16, face + 2.5), (16, face), (r - 18, face), (r - 13, z0 + 2)]
-    holes = [rod(4.4, (M.WATER_PUMP["bolt_r"] * np.cos(a), M.WATER_PUMP["bolt_r"] * np.sin(a), face - 2), (M.WATER_PUMP["bolt_r"] * np.cos(a), M.WATER_PUMP["bolt_r"] * np.sin(a), face + 9)) for a in np.radians((45, 135, 225, 315))]
+    c, face = P["cup"], P["face"]
+    rim = [(r - 13, z0), (r, z0), *groove(M.PLANE_FAN[1], r, M.BELT_FAN), (r, z1), (c + 2, z1), (c, z1 + 2), (c, face - 3), (c - 1, face - 1), (c - 3, face), (16, face), (16, face - 2.5), (c - 3.5, face - 2.5), (c - 2.5, face - 3.5),
+           (c - 2.5, z1 - 2.5), (r - 13, z1 - 2.5)]
+    holes = [rod(4.4, (M.WATER_PUMP["bolt_r"] * np.cos(a), M.WATER_PUMP["bolt_r"] * np.sin(a), face - 5), (M.WATER_PUMP["bolt_r"] * np.cos(a), M.WATER_PUMP["bolt_r"] * np.sin(a), face + 5)) for a in np.radians((45, 135, 225, 315))]
     return put(cut(turned(rim), *holes), (*P["at"], 0))
 
 
@@ -109,13 +110,13 @@ def on_pump(points):
 
 PARTS = [
     Part("crankshaft-pulley", "Crankshaft pulley, three grooves", "Polea de cigüeñal de tres canales", crank_pulley, "steel", "scan",
-         "seen from underneath in two photos: rims, spacing and centre; radius good to 4 mm, the front groove's radius follows from the belt AVX13x1100", (0, 0, 330), 9, [(259, "2")]),
-    Part("water-pump-pulley", "Water pump pulley", "Polea de bomba de agua", water_pump_pulley, "steel", "scan", "top of its rims measured in one photo, 2 mm off; its radius of 68 mm is the largest that clears the crankshaft pulley", (-20, 0, 250), 8, [(259, "1")]),
+         "seen from underneath in two photos: rims, spacing and centre; radius good to 2 mm, the front groove's radius lies between what they show and what the belt AVX13x1100 asks for", (0, 0, 330), 9, [(259, "2")]),
+    Part("water-pump-pulley", "Water pump pulley", "Polea de bomba de agua", water_pump_pulley, "steel", "scan", "axis and rims measured in seven photos, 3 mm, its cup in four; its radius of 75.5 mm, 2 less than measured, leaves 2 mm to the crankshaft pulley", (-20, 0, 250), 8, [(259, "1")]),
     Part("idler-pulley", "Idler pulley, tightens the A/C belt", "Polea tensora de correa A/A", idler_pulley, "black painted steel", "scan", "both lips measured in five photos, 1 mm off", (60, 0, 330), 7, [(229, "9")]),
     Part("idler-bracket", "Idler eccentric", "Soporte excéntrico de polea tensora", idler_slider, "cast iron", "scan", "place and outline from the photos", (110, 40, 260), 8, [(229, "10")]),
     Part("pump-bracket", "Bracket for idler and steering pump", "Soporte de bomba de dirección y tensor", pump_bracket, "rough aluminium", "scan", "outline from the scan; foot at the head estimated", (200, 120, 200), 11, [(189, "2")]),
     Part("steering-pump-pulley", "Power steering pump pulley", "Polea de bomba de dirección", steering_pulley, "steel", "scan", "rims, hub and web measured in four photos, 1 mm off", (160, 0, 330), 7, [(189, "36")]),
-    Part("fan-belt", "Belt for water pump and alternator, 10 mm", "Correa de ventilador y alternador", lambda: belt(FAN, [M.PLANE_FAN] * 3, M.BELT_FAN)[0], "belt rubber", "scan", "runs round the measured pulleys; width from catalogue p. 260", (-60, -30, 300), 6, [(259, "5")]),
+    Part("fan-belt", "Belt for water pump and alternator, 10 mm", "Correa de ventilador y alternador", lambda: belt(FAN, M.PLANE_FAN, M.BELT_FAN)[0], "belt rubber", "scan", "runs round the measured pulleys; width from catalogue p. 260", (-60, -30, 300), 6, [(259, "5")]),
     Part("ac-belt", "Air conditioning belt, 13 mm (A 52 / 1321)", "Correa de compresor A/A", lambda: belt(AC, M.PLANE_AC, M.BELT_AC)[0], "belt rubber", "scan", "runs round the measured pulleys; size printed on the belt", (-60, 40, 380), 5, [(230, "29")]),
     Part("steering-belt", "Power steering belt, AVX 13 x 1100", "Correa de dirección hidráulica", lambda: belt(STEER, [M.PLANE_STEER[0], on_pump], M.BELT_STEER)[0], "belt rubber", "scan", "runs round the measured pulleys; size printed on the belt", (100, -20, 440), 4, [(189, "17")]),
 ]

@@ -22,6 +22,8 @@ Metres. **+X is the driver's side** (the car's left), **+Y is up, +Z is forward*
 
 `photos.py` measures in the owner's photos: it shows parts of them with a pixel ruler, and tells where in the car a spot lies that two or more photos show. It uses the better cameras in `cameras.json` for the photos from underneath.
 
+`fit.py` finds parts of different groups that run into each other. Run it whenever a group has changed. What is meant to overlap, like a bolt in its hole, stands in it with the reason.
+
 ## Files
 
 `<folder>/<folder>.glb`: one named node per part, in metres in the car's frame, so it needs no placing. One plain material per part, no textures and no gloss: the website gives each material its real look by its name (`web/src/look/finishes.ts`), and `tools/paint` lays the owner's photos over the parts. Several equal parts (four pistons) are separate nodes that share one mesh.

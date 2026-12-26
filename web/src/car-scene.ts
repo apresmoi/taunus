@@ -35,6 +35,7 @@ import {
   WebGLRenderer,
   WebGLRenderTarget,
 } from 'three';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
 import { beltRunner, place } from '../../models/engine/motion.mjs';
@@ -62,7 +63,7 @@ const OVERLAP = 3; // how many steps of taking the car apart are under way at th
 
 interface Models {
   /** `paint` is the picture of what photos show of a group's surfaces. */
-  groups: { id: string; title: string; bytes: number; paint?: string }[];
+  groups: { id: string; title: string; file: string; bytes: number; paint?: string }[];
   parts: PartEntry[];
   /** How the engine runs: that entry of models/engine/engine.json. */
   motion?: { nodes: Record<string, { move: string; cylinder?: number }>; fires_at: Record<number, number> };
@@ -242,19 +243,20 @@ export class CarScene {
     this.scene.add(this.camera, this.ghost, this.floor.mesh);
   }
 
-  async load(folder: string, onProgress: (loaded: number, total: number) => void) {
-    const response = await fetch(`${folder}models.json`);
-    if (!response.ok) throw new Error(`${folder}models.json: ${response.status}`);
+  /** `list` names the parts and the files with their models, which are all in `folder`. */
+  async load(folder: string, list: string, onProgress: (loaded: number, total: number) => void) {
+    const response = await fetch(`${folder}${list}`);
+    if (!response.ok) throw new Error(`${folder}${list}: ${response.status}`);
     const { groups, parts, motion, drive }: Models = await response.json();
     this.motion = motion;
     if (drive) this.drive = new Drive(drive);
     const total = groups.reduce((sum, { bytes }) => sum + bytes, 0);
     const loaded = new Map<string, number>();
     await Promise.all(
-      groups.map(async ({ id, title, paint }) => {
+      groups.map(async ({ id, title, file, paint }) => {
         const group: Group = { id, title, parts: [] };
         this.groups.push(group);
-        const gltf = await new GLTFLoader().loadAsync(`${folder}${id}.glb`, (event) => {
+        const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${folder}${file}`, (event) => {
           loaded.set(id, event.loaded);
           onProgress([...loaded.values()].reduce((a, b) => a + b, 0), total);
         });

@@ -1,6 +1,7 @@
 // Where something is written or was seen, in words and with links to the pages.
 
-import { makeLink } from './dom';
+import { makeBookLink, makeLink } from './dom';
+import { here } from './here';
 
 const KNOWN: Record<string, string> = {
   general: 'general workshop knowledge',
@@ -23,10 +24,13 @@ export function sources(list: string[]): (Node | string)[] {
 
 function view(source: string): Node | string {
   const [, book, page] = source.match(/^(.+) (\d+)$/) ?? [];
-  if (book === 'manual') return makeLink(`./manual.html#${page}`, `the manual, page ${page}`);
-  if (book === 'catalogue') return makeLink(`./book.html#${page}`, `the parts book, page ${page}`);
-  if (book === "owner's manual") return makeLink(`./owner.html#${page}`, `the owner's manual, page ${page}`);
-  if (source in DRAWINGS) return makeLink(`${import.meta.env.BASE_URL}circuits/${DRAWINGS[source][0]}.webp`, DRAWINGS[source][1]);
+  if (book === 'manual') return makeBookLink(`./manual.html#${page}`, `the manual, page ${page}`);
+  if (book === 'catalogue') return makeBookLink(`./book.html#${page}`, `the parts book, page ${page}`);
+  if (book === "owner's manual") return makeBookLink(`./owner.html#${page}`, `the owner's manual, page ${page}`);
+  if (source in DRAWINGS) {
+    const [file, name] = DRAWINGS[source];
+    return here.photos ? makeLink(`${import.meta.env.BASE_URL}circuits/${file}.webp`, name) : name;
+  }
   if (source.startsWith('https://')) return makeLink(source, new URL(source).hostname.replace('www.', ''));
   return KNOWN[source] ?? source;
 }

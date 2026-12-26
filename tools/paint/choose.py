@@ -158,6 +158,11 @@ class Evened:
         self.usual = np.exp(self.usual)
         self.haze = smooth_each(shown, links, shown.light * np.exp(self.change) - self.usual[shown.spot], trust, 8)
 
+    def brighten(self, light):
+        """Makes the whole as light as this, where the photos themselves can't tell."""
+        by = light / np.median(self.usual @ GREY)
+        self.usual, self.change, self.haze = self.usual * by, self.change + np.log(by), self.haze * by
+
     def other_things(self, shown, links, level, lighter, seen):
         """Entries near an outline that look like what is on its other side, and not like the part farther inside."""
         clear = np.zeros(shown.many)

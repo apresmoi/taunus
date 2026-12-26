@@ -25,25 +25,27 @@ def inner_wing(side):
     arch = line(M.WING_ARCH[side])
     rise = line([(z, *v) for z, v in M.WING_RISE[side].items()])
     rail = lambda z: float(R.top_y(max(z, 1040)))
-    wall_x = M.WING_WALL_X[side]
-    x = np.concatenate([np.linspace(M.WING_X[0], M.WING_X[-1], 38), [wall_x]])
-    rows = []
-    section = lambda at: rail(at) + .4 + (float(arch(at)) - rail(at) - .4) * line(list(zip(M.WING_X, [float(v) for v in rise(at)])))(x) + np.where(x > M.WING_X[-1], 6, 0)
+    wall_x = line(M.WING_WALL_X[side])
+    across = lambda at: np.concatenate([np.linspace(M.WING_X[0], M.WING_X[-1], 38), [float(wall_x(at))]])
+    rows, x = [], across(1060)
+    section = lambda at, x=x: rail(at) + .4 + (float(arch(at)) - rail(at) - .4) * line(list(zip(M.WING_X, [float(v) for v in rise(at)])))(x) + np.where(x > M.WING_X[-1], 6, 0)
     first, low = section(1060), M.WING_FLANK[-1][0]
     for s in np.linspace(0, .96, 16):                                              # behind the wheel, from below; beside the rail it stands off the toe panel
         y = low + (first - low) * s
         rows.append(np.stack([x, y, flank_z(y) + (1060 - flank_z(first)) * s ** 3 + 46 * (1 - step(x - 430, 74)) * (1 - s * s)], 1))
     for at in np.unique(np.concatenate([spread((1060, 1190, 10), (1190, 1430, 6), (1430, M.WING_TO, 14)), [a for a, _ in M.WING_ARCH[side]]])):
-        rows.append(np.stack([x, section(at), np.full_like(x, at)], 1))
+        x = across(at)
+        rows.append(np.stack([x, section(at, x), np.full_like(x, at)], 1))
     sheet = lighter(skin(np.array(rows), M.SHEET), .3)
     # the wall and its flange
     foot = lambda at: float(arch(at)) + 6 if at >= 1060 else float(np.interp(at, [z for _, z in M.WING_FLANK[::-1]], [y for y, _ in M.WING_FLANK[::-1]])) + 4
-    zs = spread((M.WING_FROM + 42, M.WING_TO, 16))
+    zs = np.unique(np.concatenate([spread((M.WING_FROM + 42, M.WING_TO, 16)), [z for z, _ in M.WING_WALL_X[side]][1:-1]]))
     rows = []
     for at in zs:
         top = float(gutter(at)) - 2.2
         edge = max(foot(at) + 8, top - 58)
-        rows.append([(wall_x, foot(at) + (edge - foot(at)) * s, at) for s in (0, .5, 1)] + [(M.WING_WALL_TOP_X, max(edge + 8, top - 24), at), (M.WING_WALL_TOP_X, top - 6, at), (M.WING_WALL_TOP_X + 5, top, at), (M.WING_FLANGE_X if at > 936 else 626, top, at)])                # room for the hood's rear corner
+        out = float(wall_x(at))
+        rows.append([(out, foot(at) + (edge - foot(at)) * s, at) for s in (0, .5, 1)] + [(M.WING_WALL_TOP_X, max(edge + 8, top - 24), at), (M.WING_WALL_TOP_X, top - 6, at), (M.WING_WALL_TOP_X + 5, top, at), (M.WING_FLANGE_X if at > 936 else 626, top, at)])                # room for the hood's rear corner
     wall = lighter(skin(np.array(rows), M.SHEET), .2)
     sx, places = M.WING_SLOTS[side]
     slots = [slab(rect(sx - 10, sx + 10, -at - 10, -at + 10, 4), 40, (0, float(gutter(at)) - 20, 0), UPRIGHT) for at in places]
@@ -57,7 +59,7 @@ def hinge_plate(side="left"):
     """The plate on the inner wing that the hood's hinge is bolted to."""
     (z0, z1), (y0, y1) = M.HINGE_PLATE["z"], M.HINGE_PLATE["y"]
     outline = rounded([(z0, y1 - 4), (z1, float(gutter(z1)) - 12), (z1 - 6, 790), (z1 - 52, y0), (z0 + 34, y0 + 4), (z0, y0 + 40)], [3, 6, 18, 26, 22, 8], 4, True)
-    wall = min(M.WING_WALL_X[side], M.WING_WALL_TOP_X) - 1.2
+    wall = min(M.WING_WALL_X[side][0][1], M.WING_WALL_TOP_X) - 1.2
     bead = slab(rounded([(z0 + 26, y1 - 26), (z1 - 40, y1 - 34), (z1 - 62, y0 + 26), (z0 + 44, y0 + 28)], 16, 4, True), 5, (wall - 2, 0, 0), SIDEWAYS)
     plate = cut(join(slab(outline, 2.5, (wall, 0, 0), SIDEWAYS), bead), box((500, 700), (700, float(M.LEDGE[-1][1]) + 2.5), (800, M.WALL_Z + 1.5)))               # it ends on the shelf of the bulkhead
     bolts = [bolt((wall - 7, y, z), (-1, 0, 0), 8, 13, 5, 6, 18) for y, z in M.HINGE_PLATE["bolts"]]

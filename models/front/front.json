@@ -976,7 +976,7 @@
    ],
    "material": "pressed steel, painted",
    "exact": "scan",
-   "source": "Plate and legs measured in two photos, then made 20 mm longer to meet the engine model's block; its third bolt is left out",
+   "source": "Plate and legs measured in two photos; its third bolt is left out",
    "explode": [
     -0.12,
     -0.02,

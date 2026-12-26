@@ -106,7 +106,7 @@ def describe(origin, axes, away):
     likely, doubt = S.engine.inside_forward
     fit = {"about": "how far the model is from the places measured in the photos, in millimetres: across the engine, up, along it",
            "inside": f"The photos show only the outside. Crankshaft, pistons and valves probably belong {likely:.0f} mm further forward, give or take {doubt:.0f}: engine.inside_forward in dimensions.json.",
-           "stance": {"about": "degrees, and millimetres of the engine's origin in the car's frame; each with how far this fit may have it wrong, to which the error of the car's frame itself adds. "
+           "stance": {"about": "degrees, and millimetres of the engine's origin in the car's frame; each with how far it may be wrong, from docs/alignment. "
                                "lean: of the cylinders towards the driver's side. turn: of the engine's front towards the driver's side.", **stance()},
            "rms": round(float(np.sqrt((gaps ** 2).mean())), 1), "points": {name: [None if np.isnan(g) else round(float(g), 1) for g in gap] for name, gap in away.items()}}
     return {"parts": entries, "motion": motion.numbers(parts.PARTS, origin, axes), "fit": fit}

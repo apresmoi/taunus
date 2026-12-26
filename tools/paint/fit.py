@@ -113,38 +113,39 @@ class Net:
         self.parts = sorted({surface.part for surface in surfaces if surface.material not in car.MIRRORS})
         number = {name: i for i, name in enumerate(self.parts)}
         self.owner = np.array([number.get(surface.part, -1) if surface.material not in car.MIRRORS else -1 for surface in surfaces] + [-1])
-        there = np.array([models.there(shot.time) for shot in shots]).T
+        self.there = np.array([models.there(shot.time) for shot in shots])
         views = [models.seen_by(shot) for shot in shots]
-        kinds = self.nearness(surfaces, there, views)
+        kinds = self.nearness(surfaces, views)
         points, normals, owners, part = [], [], [], []
         for kind, (_, _, every) in NETS.items():
             mine = [i for i, surface in enumerate(surfaces) if self.owner[i] >= 0 and kinds.get(surface.part) == kind]
             found = spots.Spots([surfaces[i] for i in mine], every)
-            points.append(found.on(lambda surface: surface.points)), normals.append(found.on(lambda surface: surface.normals))
-            owners.append(np.array(mine, int)[found.surface])
+            where, facing = found.on(lambda surface: surface.points), found.on(lambda surface: surface.normals).astype(np.float32)
+            surface, shown = np.array(mine, np.int32)[found.surface], np.zeros(len(where), bool)
+            for seen, _ in self.see(views, where, facing, surface):
+                shown[seen] = True
+            points.append(where[shown]), normals.append(facing[shown]), owners.append(surface[shown])
         points, normals, owners = np.vstack(points), np.vstack(normals), np.concatenate(owners)
-        shown = np.zeros(len(points), bool)
-        for seen, _ in self.see(views, points, normals, there[owners]):
-            shown[seen] = True
-        order = np.flatnonzero(shown)[np.argsort(self.owner[owners[shown]], kind="stable")]
-        self.points, self.normals, self.fits, self.part = points[order], normals[order], there[owners[order]], self.owner[owners[order]]
+        order = np.argsort(self.owner[owners], kind="stable")
+        self.points, self.normals, self.surface, self.part = points[order], normals[order], owners[order], self.owner[owners[order]]
         self.sizes = np.array([NETS[kinds.get(name, "far")][:2] for name in self.parts])
         self.place_nodes()
 
-    def see(self, views, points, normals, fits):
+    def see(self, views, points, normals, surface):
+        """For each photo, which of these places on surfaces it shows, and how coarsely."""
         def one(i):
-            usable = np.flatnonzero(fits[:, i])
+            usable = np.flatnonzero(self.there[i][surface])
             seen, size = see(views[i], self.shots[i], points[usable], normals[usable], slack=0.003)
-            return usable[seen], size
-        return spots.in_parallel(one, range(len(self.shots)))
+            return usable[seen].astype(np.int32), size
+        return spots.in_parallel(one, range(len(self.shots)), 4)
 
-    def nearness(self, surfaces, there, views):
+    def nearness(self, surfaces, views):
         """Which parts photos show from near by, and which only from farther away."""
         mine = [i for i in range(len(surfaces)) if self.owner[i] >= 0]
         found = spots.Spots([surfaces[i] for i in mine], 0.012, at_least=0)
         owners = np.array(mine)[found.surface]
         best = np.full(len(owners), 99, np.float32)
-        for seen, size in self.see(views, found.on(lambda surface: surface.points), found.on(lambda surface: surface.normals), there[owners]):
+        for seen, size in self.see(views, found.on(lambda surface: surface.points), found.on(lambda surface: surface.normals), owners):
             best[seen] = np.minimum(best[seen], size)
         kinds, part = {}, self.owner[owners]
         for i, name in enumerate(self.parts):
@@ -168,23 +169,29 @@ class Net:
             for node, near in zip(mine, cKDTree(self.points[ours]).query_ball_point(self.nodes[mine], self.sizes[i, 1])):
                 self.regions[node] = ours[np.sort(chance.permutation(near)[:ENOUGH])]
 
-    def look(self, views, points):
-        """Finds what each photo shows of the spots."""
-        self.shown = np.zeros((len(points), len(self.shots)), bool)
-        self.size = np.full((len(points), len(self.shots)), 99, np.float16)
-        for i, (seen, size) in enumerate(self.see(views, points, self.normals, self.fits)):
-            self.shown[seen, i], self.size[seen, i] = True, np.minimum(size, 99)
+    def look(self, seen, views, points):
+        """Finds what each photo shows of the spots, and which photos to compare for each node. `seen` are the outlines in
+        the photos."""
+        rows, sizes, clear = [], [], []
+        for shot, outlines, (mine, size) in zip(self.shots, seen, self.see(views, points, self.normals, self.surface)):
+            pixels, depth = shot.project(points[mine])
+            rows.append(mine), sizes.append(size), clear.append(outlines.nearest(pixels)[0] * depth / shot.focal > CLEAR)
+        starts = np.cumsum([0] + [len(mine) for mine in rows])
+        shape, rows = (len(points), len(self.shots)), np.concatenate(rows)
+        size = sparse.csc_matrix((np.concatenate(sizes), rows, starts), shape=shape).tocsr()
+        self.sure = sparse.csc_matrix((np.concatenate(clear), rows, starts), shape=shape).tocsr()
+        ends = np.cumsum([0] + [len(region) for region in self.regions])
+        regions = sparse.csr_matrix((np.ones(ends[-1], np.float32), np.concatenate(self.regions), ends), shape=(len(self.nodes), len(points)))
+        count = regions @ (size > 0).astype(np.float32)
+        size = regions @ size
+        self.photos = [self.choose(node, count[[node]].toarray()[0], size[[node]].toarray()[0]) for node in range(len(self.nodes))]
 
-    def choose(self, node):
+    def choose(self, node, count, size):
         """The photos to compare for a node: near ones, but not all from the same side."""
-        region = self.regions[node]
-        shown = self.shown[region]
-        count = shown.sum(0)
-        usable = np.flatnonzero((count >= 30) & (count > 0.35 * shown.any(1).sum()))
+        usable = np.flatnonzero((count >= 30) & (count > 0.35 * len(self.regions[node])))
         if len(usable) < 2:
             return usable
-        size = np.array([np.median(self.size[region[shown[:, i]], i].astype(np.float32)) for i in usable])
-        worth = count[usable] / count.max() / np.maximum(size, 0.35)
+        worth = count[usable] / count.max() / np.maximum(size[usable] / count[usable], 0.35)
         ways = np.array([self.nodes[node] - self.shots[i].position for i in usable])
         ways /= np.linalg.norm(ways, axis=1, keepdims=True)
         chosen, least = [], 0.12 * worth.max()
@@ -204,14 +211,15 @@ def by_shift(camera, points):
     return ahead[:, :2] * near + camera.middle, near * (camera.turn[0] - flat[:, :1] * camera.turn[2]), near * (camera.turn[1] - flat[:, 1:] * camera.turn[2])
 
 
-def agreement(net, node, points, sure, shifts, images, scale):
+def agreement(net, node, points, shifts, images, scale):
     """How alike the photos show the surface around a node, for each shift: 1 is the same picture."""
     region, photos = net.regions[node], net.photos[node]
-    shown, looks = [], []
+    if len(photos) < 2:
+        return np.zeros(len(shifts)), 0
+    looks, shown = [], net.sure[region].toarray()[:, photos].T
     for i in photos:
-        pixels, right, down = by_shift(net.shots[i], points)
+        pixels, right, down = by_shift(net.shots[i], points[region])
         looks.append(light.sample(images[i], (pixels[:, :1] + right @ shifts.T) / scale, (pixels[:, 1:] + down @ shifts.T) / scale) * COLOURS)
-        shown.append(sure[region, i])
     total, pairs = np.zeros(len(shifts)), 0
     for a in range(len(photos)):
         for b in range(a):
@@ -306,25 +314,19 @@ def fit_parts(models, shots, say=print):
         views = [stand.seen_by(shot) for shot in shots]
         base, shifts = fit.shifts, ball(radius, step)
         points = net.points + np.vstack([fit.at(name, net.points[net.part == i]) for i, name in enumerate(net.parts)])
-        net.look(views, points)
-        net.photos = spots.in_parallel(net.choose, range(len(net.nodes)))
-        total, weight, sure = 0, 0, net.shown.copy()
-        images = [None] * len(shots)
+        total, weight, seen, images = 0, 0, [], []
         for k in range(0, len(shots), 24):  # in small lots, to need less memory
             lot = range(k, min(k + 24, len(shots)))
-            seen = spots.in_parallel(lambda i: Outlines(shots[i], views[i], net.owner, min(scale, 4)), lot)
-            found = spots.in_parallel(lambda i: small(shots[i].time, scale, blur), lot)
-            across = spots.in_parallel(lambda i: profiles(seen[i - k], found[i - k], scale, blur), lot)
-            for i, shot in zip(lot, seen):
-                mine = np.flatnonzero(net.shown[:, i])
-                pixels, depth = shots[i].project(points[mine])
-                sure[mine, i] = shot.nearest(pixels)[0] * depth / shots[i].focal > CLEAR
-                images[i] = found[i - k]
-            value, count = lines(net, seen, across, shifts, base)
+            outlines = spots.in_parallel(lambda i: Outlines(shots[i], views[i], net.owner, min(scale, 4)), lot, 4)
+            found = spots.in_parallel(lambda i: small(shots[i].time, scale, blur), lot, 4)
+            across = spots.in_parallel(lambda i: profiles(outlines[i - k], found[i - k], scale, blur), lot, 4)
+            value, count = lines(net, outlines, across, shifts, base)
             total, weight = total + value * (count[:, None] + 30), weight + count
+            seen, images = seen + outlines, images + found
+        net.look(seen, views, points)
         edges = total / (weight[:, None] + 30)
         say(f"round of {step} mm: compared the outlines")
-        found = spots.in_parallel(lambda node: agreement(net, node, points[net.regions[node]], sure, shifts, images, scale), range(len(net.nodes)))
+        found = spots.in_parallel(lambda node: agreement(net, node, points, shifts, images, scale), range(len(net.nodes)))
         alike, pairs = np.array([a for a, _ in found], np.float32), np.array([p for _, p in found])
         worth = EDGES * edges + SURFACES * alike * np.minimum(pairs / 3, 1)[:, None]
         known = np.minimum(pairs / 3, 1) * 0.5 + np.minimum(weight / 60, 1) * 0.5

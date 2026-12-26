@@ -78,10 +78,10 @@ TOWER_HALF = 66.                                          # [g] half depth: the 
 MOUNT = (262., 379., 1350.)                               # [m] where the rubber's stud passes the crossmember's plate, passenger's side; the other side taken as its mirror image
 MOUNT_LEAN = 27.5                                         # [m] degrees the rubber's axis rises towards the engine, from the slot in the plate
 MOUNT_R, MOUNT_LENGTH, MOUNT_STUD = 35., 40., 5.          # [w] 70105: 70 mm across, studs M10 by its photo; [m] length between its two plates
-# Faces of the engine block that the brackets are bolted to: x = -.0399 y + .0140 z + offset, from engine/engine.glb
-BLOCK_LEAN = (-.0399, .0140)
-BLOCK_RIGHT, BLOCK_BOSSES = -96.4, ((444., 1250.), (418., 1300.))          # offset; y and z of its two bosses. The photos have one bolt at y 413, z 1323
-BLOCK_LEFT_WALL, BLOCK_LEFT_BOX = 109.6, 169.7            # offsets of the two flat faces on the driver's side
+# Faces of the engine block that the brackets are bolted to: x = -.0201 y + .0135 z + offset, from engine/engine.glb
+BLOCK_LEAN = (-.0201, .0135)
+BLOCK_RIGHT, BLOCK_BOSSES = -129.7, ((442.6, 1250.), (416.3, 1301.))       # offset; y and z of its two bosses, which end where the legs were measured. The photos have one bolt at y 413, z 1323
+BLOCK_LEFT_WALL, BLOCK_LEFT_BOX = 95.6, 155.6             # offsets of the two flat faces on the driver's side
 BRACKET_REACH = ((372., 1277.), (446., 1277.), (400., 1353.), (446., 1353.))       # [m] y and z of the inner ends of the right bracket's legs: rear leg, front leg
 
 # --- Hub, bearings, brakes -----------------------------------------------------------------------------------------------------

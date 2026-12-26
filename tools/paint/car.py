@@ -20,7 +20,8 @@ sys.path.insert(0, str(root / "models"))
 GROUPS = ("body", "engine", "accessories", "systems", "front", "drivetrain", "inside", "structure", "wiring")
 # Simple versions of what another group has in full, as in tools/models.py. They would hide the real ones.
 STAND_INS = {"engine": ("crankshaft-pulley", "pulley-bolt", "distributor", "oil-filter"), "body": ("boot-well",)}
-MIRRORS = {"paint", "chrome", "glass", "mirror", "mirror glass", "chromed metal", "chromed sheet steel"}  # materials that show other things
+# Materials that show other things: what they mirror, or what is behind them
+MIRRORS = {"paint", "chrome", "glass", "clear", "clear plastic", "mirror", "mirror glass", "chromed metal", "chromed sheet steel"}
 FAR = 1e30
 
 

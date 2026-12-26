@@ -1,6 +1,6 @@
 // The panel that leads through a diagnosis: the list of problems, and one problem with its checks.
 
-import { make, makeButton } from './dom';
+import { make, makeButton, makePicture } from './dom';
 import { Folds } from './folds';
 import type { Check, Finding, Guide, GuidePart, Problem, Results, Verdict } from './guide';
 import { sources } from './sources';
@@ -94,15 +94,12 @@ export class GuidePanel {
   // Something seen in the photos
 
   showFinding(finding: Finding) {
-    const picture = make('img');
-    picture.src = `${this.guide.folder}findings/${finding.picture}`;
-    picture.alt = '';
     const doubt = { certain: '', likely: 'Likely, but the photos alone do not prove it.', unsure: 'Not sure: the photos only hint at it.' };
     this.panel.replaceChildren(
       this.back(),
       make('h2', '', finding.title),
       make('p', 'quiet', doubt[finding.sure]),
-      picture,
+      ...makePicture(`${this.guide.folder}findings/${finding.picture}`),
       make('h4', '', 'What the photos show'),
       make('p', '', finding.seen),
       make('h4', '', 'Why it matters'),

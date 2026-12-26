@@ -1,6 +1,6 @@
 // What is known about a part, on a card beside the model.
 
-import { make, makeButton, makeLink } from './dom';
+import { make, makeBookLink, makeButton } from './dom';
 import type { Guide, GuidePart, Problem } from './guide';
 import type { Shop } from './shop';
 import { sources } from './sources';
@@ -58,8 +58,8 @@ export class PartCard {
       );
     }
     const pages = [
-      ...(part.catalogue ?? []).map(({ page, fig }) => makeLink(`./book.html#${page}/${fig}`, `Ford's drawing, number ${fig}`)),
-      ...(part.manual ?? []).map((page) => makeLink(`./manual.html#${page}`, `Workshop manual, page ${page}`)),
+      ...(part.catalogue ?? []).map(({ page, fig }) => makeBookLink(`./book.html#${page}/${fig}`, `Ford's parts book, page ${page}, number ${fig}`)),
+      ...(part.manual ?? []).map((page) => makeBookLink(`./manual.html#${page}`, `Workshop manual, page ${page}`)),
     ];
     if (pages.length) content.push(make('h4', '', 'Look it up'), ...pages.map((link) => make('p', '', link)));
     const offers = this.shop.offers(part);

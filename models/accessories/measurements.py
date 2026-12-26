@@ -16,8 +16,8 @@ import numpy as np
 
 # --- The engine's place in the car (CAR, mm): agreed with models/engine -------------------------------------------------
 _engine = Path(__file__).resolve().parent.parent / "engine/engine.json"
-ORIGIN = np.array([14.7, 366.8, 1307.3])                                                       # [m] good to 5 mm
-AXES = np.array([[.99918, .03811, -.01378], [-.03903, .99651, -.07384], [.01091, .07432, .99718]])   # rows: x, y, z
+ORIGIN = np.array([7.5, 367.5, 1302.5])                                                        # [m] good to 5 mm
+AXES = np.array([[.999707, .020083, -.013496], [-.0209, .997769, -.063398], [.012192, .063661, .997897]])   # rows: x, y, z
 _u, _, _v = np.linalg.svd(AXES)
 AXES = _u @ _v
 if _engine.exists():
@@ -70,21 +70,24 @@ PORT_FLANGE = dict(bolts=((27.1, -9.9), (-27.1, 9.9)), r=29.0, bolt_r=14.0, thic
 PORT_BOLT = 10.0              # [c] catalogue 250: M10; socket heads 16 mm across in the photos
 
 # --- Belts and pulleys ------------------------------------------------------------------------------------------------------------
-PLANE_FAN = 321.0                                             # [m] middle of the three belts along the engine
+PLANE_FAN = (320.5, 325.3, 320.8)                             # [m] middle of the three belts along the engine. The fan's at the crankshaft, the water pump, 1 mm, and the alternator, 2 mm: the pump's pulley stands
+                                                              # 4.5 mm too far forward on this car (docs/alignment/measured.json, pulley-water-pump)
 PLANE_AC = (338.5, 338.5, 340.0)                              # at the crankshaft [u], the idler and the compressor [m], 1 mm
 PLANE_STEER = (357.7, 351.9)                                  # [m] at the crankshaft, from its upper run in five photos, 1.5 mm; at the pump, where it runs in the middle of the pulley
 BELT_FAN = dict(top=10.0, bottom=5.4, high=8.0)               # [c] catalogue 260: 10 mm wide, code 391 = 993 mm long
 BELT_AC = dict(top=13.0, bottom=7.0, high=9.0)                # [m] A 52 / 1321 printed on it, 13 mm wide
 BELT_STEER = dict(top=13.0, bottom=7.0, high=8.5)             # [m] AVX 13 x 1100 printed on it
 BELT_LENGTH = dict(fan=993.0, ac=1371.0, steer=1100.0)        # [c] outside, from the codes above; check.py compares them with the loops round the pulleys
-CRANK_PULLEY = dict(r=81.5, rear=309.0, r_steer=56.0, front=360.7, hub=27.0, hub_rear=281.2, seat=308.5, bore=18.4)   # [u] rims seen from below, also fitted by models/engine; along the engine the belts from above decide; r_steer from the belt's length, 55 in the photos
-WATER_PULLEY = dict(at=(-19.0, 150.5), r=68.5, z=(313.5, 329.7))        # [1] top of its two rims, photo 162016, 2 mm; how large it is follows from the room above the crankshaft pulley, the photo leaves that open
+CRANK_PULLEY = dict(r=78.5, rear=309.0, r_steer=53.5, front=360.7, hub=27.0, hub_rear=281.2, seat=308.5, bore=18.4)   # [u] rims seen from below: 79 give or take 2 with the cameras of docs/alignment, and
+                                                              # any more would touch the pulley above it; along the engine the belts from above decide; r_steer between its 55 in the photos and the 48 that the belt's length would ask for
+WATER_PULLEY = dict(at=(-1.0, 156.0), r=75.5, z=(316.3, 335.1),         # [m] its axis from its rims in seven photos, 3 mm, docs/alignment/measured.json; the same gives a radius of 77, 2 mm, but 77.5 is all the room above the crankshaft pulley
+                    cup=42.5, face=356.2)                                # [m] rims, and the cup that reaches forward to the fan's spacer: photos 151053, 151054, 151056 and 151105 in the dark, 1 mm against the belt
 IDLER = dict(at=(116.1, 240.0), r=48.4, z=(326.2, 347.4), lips=(329.0, 344.4), belt_r=47.4)      # [m] outlines of its two lips and the belt between them in five photos, 0.3 to 1 mm
 STEER_PULLEY = dict(at=(285.9, 208.6), r=68.4, z=(343.6, 360.1), lean=(.0414, .0169),      # [m] both rims in four photos, 0.2 to 0.8 mm; its axis leans 2.6 degrees
                     hub=[(17.4, 10.9), (17.4, 6.5), (14.5, 5.8), (14.5, 4.6), (17.6, 3.8), (17.6, -1.4), (19.6, -2.6), (21.2, -7.3)], web=(47.8, -7.5), shaft=8.8)      # [m] (radius, height over the front rim) of hub and web, 0.5 mm
 COMPRESSOR_PULLEY = dict(at=(-226.4, 277.7), r=71.0, z=(330.8, 348.4), belt_r=70.3)      # [m] both flanges and the belt in three photos, 0.5 mm
 ALTERNATOR = dict(at=(-219.3, 79.5), stator_r=63.5, seams=(241.5, 262.0), front=291.0, rear=197.0, lip_r=72.0,
-                  pulley_r=37.0, ears=((199.0, 211.0), (283.5, 290.5)), bolt=(-205.0, -8.3), bolt_z=(290.0, 188.0, 167.0))          # [u] two photos, 1 to 3 mm off
+                  pulley_r=33.0, ears=((199.0, 211.0), (283.5, 290.5)), bolt=(-205.0, -8.3), bolt_z=(290.0, 188.0, 167.0))          # [u] two photos, 1 to 3 mm off
 
 # --- Bracket for idler and steering pump (ENGINE; plan outline from the scan seen from above, x and z) ----------------------------
 PUMP_BRACKET = dict(top=296.0, wall=12.0,                     # [s] height of its top
@@ -97,8 +100,8 @@ PUMP_BRACKET = dict(top=296.0, wall=12.0,                     # [s] height of it
                     lip=(150.5, 272.5, 25.0, 287.0))                                       # [m] end of the arm behind it: middle, radius and rear face, four photos, 1 mm
 
 # --- Water pump (ENGINE) -----------------------------------------------------------------------------------------------------------
-WATER_PUMP = dict(hub_z=303.0, hub_r=36.0, bolt_r=22.5, snout_r=26.0, snout=(262.0, 296.0),       # [d] shop photo DOLF615, scaled by the 82 mm bore
-                  inlet_r=19.0, heater_r=9.0)
+WATER_PUMP = dict(hub_z=353.6, hub_r=36.0, bolt_r=22.5, snout_r=24.7, snout=(262.0, 346.5),       # [d] shop photo DOLF615, scaled by the 82 mm bore; [m] its long snout, 1 mm: it runs into the pulley's cup, so the hub sits at the cup's bottom
+                  inlet_r=19.0, heater_r=9.0, inlet=112.0)                                 # its inlet ends where the lower radiator hose of models/systems does
 
 # --- Battery (CAR) ---------------------------------------------------------------------------------------------------------------------
 BATTERY = dict(x=(-497.0, -322.0), z=(1436.0, 1678.0), y=(578.0, 744.0), lid=768.0,       # [s] rim and lid; [c] 242 x 175 case
@@ -223,8 +226,8 @@ INTAKE = dict(ports=[118.0, 25.0, -64.0, -142.0], port_y=257.0, face=76.0, runne
 # --- Fuel pump (ENGINE) ----------------------------------------------------------------------------------------------------------------------------
 FUEL_PUMP = dict(rim=(222.5, 17.6, 157.9), rim_r=35.0, plate=(27.0, 43.9), cup=(12.3, 31.6), bottom=16.1,      # [u] rim of the cup underneath; above it the edge of the flange, below it the cup's edge and bottom (height, radius): four photos, 1 to 2 mm;
                  holes=((216.4, 169.4), (228.5, 146.4)), screws=(35.0, 54.0),              # [u] x and z of the two sunk screws in the cup; radius and first angle of the six in the flange
-                 flange=(153.0, 84.0, 168.0), ears=21.0,                                   # [u] z, 4 mm; [d] height and bolts, from the drawing on p. 261; x: on the block of models/engine. The photos put it at about x 184, so the neck is some 30 mm too long
-                 lever=[(158, 73), (139, 71), (125, 69.5), (116, 70), (115, 74), (117, 76.4), (129, 76.4), (139, 78), (158, 83)], lever_z=(160.5, 169.5),      # [d] x and y; it lies under the auxiliary shaft's eccentric, from models/engine
+                 flange=(190.0, 84.0, 168.0), ears=21.0,                                   # [u] x and z, 4 mm; [d] height and bolts, from the drawing on p. 261. Its seat on the block of models/engine stands there
+                 lever=[(194, 76), (158, 72), (139, 71), (125, 69.5), (116, 70), (115, 74), (117, 76.4), (129, 76.4), (139, 78), (158, 80), (194, 84)], lever_z=(160.5, 169.5),      # [d] x and y; it lies under the auxiliary shaft's eccentric, from models/engine
                  pipes=((216.4, -11.9, 115.0), (193.5, 12.9, 232.3)))                       # where the hoses of models/systems begin: the one from the tank [u] in two photos, 5 mm, the other [g]
 FUEL_HOSE = [(405, 566, 1574), (368.6, 577.3, 1545.3), (357, 594.7, 1505.8), (354, 602, 1463), (354, 606, 1424), (358.5, 632, 1394), (354, 661, 1371.5), (343, 692, 1362.5), (318, 721, 1363),
              (285.5, 741, 1367), (250, 752.5, 1372)]                                       # CAR: [m] in nine photos, 1 to 2 mm; first point from models/systems
@@ -302,3 +305,73 @@ HEADLAMP_RELAY = dict(x=(613.5, 646.0), y=(701.5, 766.0), z=(1123.5, 1192.7), pl
                       fuses=((737.0, 1172.4), (735.0, 1182.0), (728.0, 1133.0), (728.0, 1143.0)),      # [m] middles of the front two, (y, z); [1] of the rear two
                       spades=((755.9, 1138.2), (755.0, 1147.9), (747.1, 1160.0), (741.1, 1163.4), (730.6, 1162.9), (725.7, 1176.7), (721.9, 1186.6)))      # [m] the first three, .1 mm; [1] the others
 HORNS = ((-276.0, 482.0, 1842.0), (276.0, 482.0, 1842.0))                                  # [g] not visible in any photo; drawing p. 196
+
+# --- Kept where the photos have them (ENGINE) -----------------------------------------------------------------------------------------------
+# Until 26 December 2026 models/engine had the engine lean 1.1 degrees more and its crankshaft 7 mm further to the driver's side. What was measured in the
+# car above is written in the engine's frame of that time. What stands beside the engine is put into the frame of now here, so that it stays where the photos
+# and the scan show it. What is screwed into the engine or turns with it goes along: manifolds, distributor, starter, senders, water pump and their pulleys.
+_then_origin = np.array([14.833, 366.85, 1305.82])
+_then_axes = np.array([[.99911, .03904, -.01575], [-.0401, .99644, -.07417], [.0128, .07474, .99712]])
+
+
+def stay(x, y, z):
+    return to_engine(np.array([x, y, z]) @ _then_axes + _then_origin)[0].round(1).tolist()
+
+
+def _way(v):
+    """A direction, with the same length."""
+    return tuple((np.asarray(v, float) @ _then_axes @ AXES.T).round(4).tolist())
+
+
+def _plan(points, y):
+    """An outline (x, z) at the height y."""
+    return [(p[0], p[2]) for p in (stay(x, y, z) for x, z in points)]
+
+
+def _by(z, *at):
+    """Lengths along the engine, moved like the place at (x, y)."""
+    return tuple(round(v + stay(*at, v)[2] - v, 1) for v in z)
+
+
+_x, _y = IDLER["at"]
+IDLER.update(at=tuple(stay(_x, _y, 336.8)[:2]), z=_by(IDLER["z"], _x, _y), lips=_by(IDLER["lips"], _x, _y))
+PLANE_AC = PLANE_AC[0], *_by(PLANE_AC[1:2], _x, _y), *_by(PLANE_AC[2:], *COMPRESSOR_PULLEY["at"])
+_x, _y = STEER_PULLEY["at"]
+_l = _way((*STEER_PULLEY["lean"], 1))
+STEER_PULLEY.update(at=tuple(stay(_x, _y, 360.1)[:2]), z=_by(STEER_PULLEY["z"], _x, _y), lean=(round(_l[0] / _l[2], 4), round(_l[1] / _l[2], 4)))
+PLANE_STEER = PLANE_STEER[0], *_by(PLANE_STEER[1:], _x, _y)
+_x, _y = COMPRESSOR_PULLEY["at"]
+COMPRESSOR_PULLEY.update(at=tuple(stay(_x, _y, 339.6)[:2]), z=_by(COMPRESSOR_PULLEY["z"], _x, _y))
+
+_B = PUMP_BRACKET
+_top = stay(150, _B["top"], 265)[1]
+_x0, _, _z0 = stay(_B["beam"][0], 283, _B["beam"][2])
+_x1, _, _z1 = stay(_B["beam"][1], 283, _B["beam"][3])
+_B.update(top=_top, plate=_plan(_B["plate"], 296), window=_plan(_B["window"], 296), beam=(_x0, _x1, _z0, _z1), hinge=tuple(stay(*_B["hinge"], 260)[:2]), ear_outline=[tuple(stay(x, y, 318)[:2]) for x, y in _B["ear_outline"]],
+          idler_boss=tuple(stay(*_B["idler_boss"], 308)[:2]), idler_boss_z=_by(_B["idler_boss_z"], *_B["idler_boss"]), lip=(*stay(*_B["lip"][:2], 287)[:2], _B["lip"][2], *_by(_B["lip"][3:], *_B["lip"][:2])))
+
+_A = ALTERNATOR
+_x, _y = _A["at"]
+_A.update(at=tuple(stay(_x, _y, 245)[:2]), seams=_by(_A["seams"], _x, _y), front=_by((_A["front"],), _x, _y)[0], rear=_by((_A["rear"],), _x, _y)[0], ears=tuple(_by(v, _x, _y) for v in _A["ears"]), bolt=tuple(stay(*_A["bolt"], 230)[:2]), bolt_z=_by(_A["bolt_z"], *_A["bolt"]))
+_B = ALTERNATOR_BRACKET
+_B.update(plan=_B["plan"][:2] + _plan(_B["plan"][2:], -10), under=[tuple(stay(-190, y, z)[:0:-1]) for z, y in _B["under"]], body=tuple(stay(x, -10, 230)[0] for x in _B["body"]))
+ALTERNATOR_ADJUST = tuple(stay(*ALTERNATOR_ADJUST, 280)[:2])
+
+_C = COMPRESSOR
+_x, _y = -222, 280
+_C.update(z=_by(_C["z"], _x, _y), seam=_by((_C["seam"],), _x, _y)[0], lugs=[tuple(stay(*p)) for p in _C["lugs"]], screws=[tuple(stay(*p)) for p in _C["screws"]], clutch_front=_by((_C["clutch_front"],), _x, _y)[0])
+for _t in ("suction", "discharge"):
+    _s = _C[_t]
+    _x, _y, _ = stay(_s["x"], _s["y"], 230)
+    _s.update(z=_by(_s["z"], _s["x"], _s["y"]), x=_x, y=_y)
+_C["discharge"]["necks"] = _by(_C["discharge"]["necks"], -243, 352)
+_C["switch"].update(at=tuple(stay(*_C["switch"]["at"])), axis=_way(_C["switch"]["axis"]))
+_B = AC_BRACKET
+_dx, _dy, _ = (np.array(stay(-130, 300, 230)) - (-130, 300, 230)).round(1).tolist()
+_r, _f = _B["rear"], _B["front"]
+_B["lug"] = tuple(stay(*_B["lug"], 230)[:2])
+_r.update(x=tuple(round(v + _dx, 1) for v in _r["x"]), y=tuple(round(v + _dy, 1) for v in _r["y"]), bolt=(round(_r["bolt"][0] + _dy, 1), _r["bolt"][1]))
+_f.update(bend=(round(_f["bend"][0] + _dx, 1), round(_f["bend"][1] + _dy, 1)), top=(*(round(v + _dy, 1) for v in _f["top"][:2]), _f["top"][2]), low=(*(round(v + _dy, 1) for v in _f["low"][:2]), _f["low"][2]))
+
+FUEL_PUMP.update(rim=tuple(stay(*FUEL_PUMP["rim"])), holes=tuple(_plan(FUEL_PUMP["holes"], 2)), pipes=tuple(tuple(stay(*p)) for p in FUEL_PUMP["pipes"]))
+OIL_FILTER["at"] = tuple(stay(*OIL_FILTER["at"]))

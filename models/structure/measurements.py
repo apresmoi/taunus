@@ -180,12 +180,13 @@ WING_ARCH = {"left": [(1060, 662), (1080, 672), (1120, 675), (1160, 680), (1200,
 WING_X = [408, 428, 452, 480, 512, 548, 584, 601]     # x at which the slope is given
 WING_RISE = {"left": {1060: (0, .16, .30, .48, .68, .90, 1, 1), 1120: (0, .07, .15, .26, .45, .86, 1, 1), 1180: (0, .08, .15, .25, .45, .84, 1, 1), 1310: (0, .10, .20, .32, .47, .80, .97, 1), 1345: (0, .10, .21, .32, .35, .68, .97, 1),
                       1440: (0, .10, .21, .32, .35, .68, .97, 1), 1480: (0, .12, .28, .46, .62, .80, .98, 1), 1520: (0, .12, .27, .48, .72, .92, 1, 1), 1560: (0, .10, .22, .40, .74, .94, 1, 1), 1752: (0, .10, .22, .40, .66, .84, 1, 1)},
-             "right": {1060: (0, .16, .32, .52, .70, .86, 1, 1), 1170: (0, .16, .32, .50, .68, .85, 1, 1), 1206: (0, .16, .32, .37, .38, .39, .95, 1), 1372: (0, .16, .32, .36, .37, .38, .95, 1),
+             "right": {1060: (0, .16, .32, .52, .70, .86, 1, 1), 1170: (0, .15, .29, .45, .65, .85, 1, 1), 1206: (0, .16, .32, .37, .38, .39, .95, 1), 1372: (0, .16, .32, .36, .37, .38, .95, 1),
                        1410: (0, .04, .06, .07, .08, .80, 1, 1), 1690: (0, .04, .06, .08, .14, .84, 1, 1), 1752: (0, .30, .45, .62, .80, .94, 1, 1)}}
 WING_SLOTS = {"left": (637.0, [985, 1106, 1243, 1415, 1560]), "right": (627.0, [978, 1115, 1254, 1395, 1536, 1675])}     # [1] square holes under the fender's bolts, x and z: 161640 and 161540; 985, 1415 and 1560 [b] bodywork
 WING_PIPES = {"left": (513.0, 1265.0), "right": (459.0, 1055.0)}     # [b] systems: the front brake pipes go through in rubber grommets of 16, x and z; the right one's place is a guess
 WING_FLANK = [(667, 1060), (640, 1036), (600, 1012), (550, 988), (500, 965), (450, 942), (400, 923), (352, 906)]      # [b] y, z of the arch behind the wheel: clears the tyre by 100
-WING_WALL_X = {"left": 618.0, "right": 608.0}     # [s] the upright wall outside the arch
+WING_WALL_X = {"left": [(860, 618), (1100, 618), (1118, 650), (1320, 650), (1400, 621), (1752, 618)], "right": [(860, 608), (1752, 608)]}     # [s] z, x of the upright wall outside the arch;
+                                              # on the driver's side it stands further out behind the headlamp relay, whose back [b] is at 646
 WING_WALL_TOP_X = 614.0                       # [b] at its top it passes outside the lip of the bodywork's flange
 WING_FLANGE_X = 660.0                         # [b] outer edge of the bolted flange beside the hood
 WING_FROM, WING_TO = 860.0, 1752.0            # [d] c36

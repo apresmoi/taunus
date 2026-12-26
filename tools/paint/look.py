@@ -42,7 +42,7 @@ class Scene:
                     self.images[number].append(cv2.resize(self.images[number][-1], None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
             for i, place in glb.places().items():
                 node = glb.scene["nodes"][i]
-                if "mesh" not in node or node["name"] in car.STAND_INS.get(group, ()) or node["name"] == "hood":
+                if "mesh" not in node or node["name"] in car.STAND_INS.get(group, ()) or node["name"].startswith("hood"):
                     continue
                 for entry in glb.scene["meshes"][node["mesh"]]["primitives"]:
                     where = glb.array(entry["attributes"]["POSITION"]) @ place[:3, :3].T + place[:3, 3]

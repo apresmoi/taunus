@@ -111,7 +111,7 @@ PARTS = {
     "engine-mount-bracket-left": part("Engine mount bracket, left", "Ménsula de soporte de motor, izquierda", ["suspension.bracket_left"], "pressed steel, painted", "estimated",
         "In no photo: shape after the drawing, fitted between the mount and the engine block", [.12, -.02, .02], 8, ref(P165, 8, 12, 13), "one", id="engine-mount-bracket"),
     "engine-mount-bracket-right": part("Engine mount bracket, right", "Ménsula de soporte de motor, derecha", ["suspension.bracket_right"], "pressed steel, painted", "scan",
-        "Plate and legs measured in two photos, then made 20 mm longer to meet the engine model's block; its third bolt is left out", [-.12, -.02, .02], 8, ref(P165, 7, 12, 13), "one", id="engine-mount-bracket"),
+        "Plate and legs measured in two photos; its third bolt is left out", [-.12, -.02, .02], 8, ref(P165, 7, 12, 13), "one", id="engine-mount-bracket"),
     # --- hubs and brakes
     "front-hub": part("Wheel hub, front", "Maza de rueda delantera", ["brakes.hub"], "cast iron", "estimated",
         "Bolt circles from the catalogue and Brembo, seats after the bearings; shape after the replacement Z1187", [.80, 0, 0], 6, ref(P158, 1), twin=HUB_PLANE),

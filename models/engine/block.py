@@ -42,6 +42,14 @@ def cylinder_block():
     ]
     solids += [rod(B.mount_boss / 2, (x * inner, y, z), (x * B.mount_face, y, z)) for x, y, z in B.mount_bosses]
     solids += [rod(B.core_plug_boss / 2, (-inner + 15, B.core_plug_y, z), (-B.core_plug_face, B.core_plug_y, z)) for z in B.core_plug_z]
+    # seat of the fuel pump on the housing, and the socket of the oil separator, which leans with the distributor
+    pump_y, pump_z = B.fuel_pump_at
+    solids.append(box(side - 12, B.fuel_pump_face, pump_y - 22, pump_y + 34, pump_z - 30, pump_z + 30))
+    up = np.array(oil_side.drive(1)) - oil_side.drive(0)
+    socket = lambda d: tuple(np.array(B.separator_at) + up * d)
+    sx, sy, sz = B.separator_at
+    solids += [rod(B.separator_boss / 2, socket(-34), socket(0)),
+               prism([(inner, 62), (92, 62), (sx - 2, sy - 32), (sx - 6, sy - 6), (inner, 108)], sz - 14, sz + 14)]
     solid = join(solids)
 
     tools, inside = [jacket()], B.crankcase_radius
@@ -79,6 +87,7 @@ def cylinder_block():
               cylinder(B.water_pump_bore / 2, front - B.water_pump_depth, front + SKIN, B.water_pump_x, B.water_pump_y)]
     tools += [cylinder(B.bell_bolt / 2, rear - SKIN, rear + 30, s * x, y) for x, y in B.bell_bolts for s in (-1, 1)]
     tools += [rod(S.oil_pan.bolt / 2 + gap, (x, rail - SKIN, z), (x, rail_top + 6, z)) for x, z in oil_side.pan_bolt_places()]
+    tools += [box(aux[0], B.fuel_pump_face + SKIN, pump_y - 18, pump_y + 3, pump_z - 10, pump_z + 4), rod(B.separator_bore / 2, socket(-18), socket(SKIN))]
     tools.append(rod(B.filter_hole / 2, (B.filter_face - B.filter_hole_depth, B.filter_y, B.filter_z), (B.filter_face + SKIN, B.filter_y, B.filter_z)))
     return cut(solid, tools)
 

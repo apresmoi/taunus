@@ -1,8 +1,9 @@
 // The panel that compares the car with what Ford built: what is out of line, and what was changed.
 
 import type { Alignment, Change, Line, Reading } from './alignment';
-import { make, makeButton, makeLink } from './dom';
+import { make, makeBookLink, makeButton, makePicture } from './dom';
 import { Folds } from './folds';
+import { here } from './here';
 import { sources } from './sources';
 
 /** How much of what is out of line to show: none of it, as it is, or more to make it visible. */
@@ -110,20 +111,16 @@ export class ComparePanel {
     if (change.sure === 'likely') content.push(make('p', 'quiet', 'Likely, but the photos alone do not prove it.'));
     content.push(make('h4', '', 'On your car'), ...this.picture(change.picture), make('p', '', change.now));
     content.push(make('h4', '', 'What Ford fitted'), ...this.picture(change.reference), make('p', '', change.ford));
-    if (change.reference) content.push(make('p', 'quiet', 'The picture shows an unrestored GT SP of 1983.'));
+    if (change.reference && here.photos) content.push(make('p', 'quiet', 'The picture shows an unrestored GT SP of 1983.'));
     if (change.asNew) content.push(make('p', 'quiet', 'The car is shown here as it left the factory.'));
-    content.push(...change.catalogue.map(({ page, fig }) => make('p', '', makeLink(`./book.html#${page}/${fig}`, `The parts book, number ${fig}`))));
+    content.push(...change.catalogue.map(({ page, fig }) => make('p', '', makeBookLink(`./book.html#${page}/${fig}`, `Ford's parts book, page ${page}, number ${fig}`))));
     content.push(make('h4', '', 'What it means'), make('p', '', change.effect));
     this.panel.replaceChildren(...content);
     this.onChange(change);
   }
 
   private picture(file?: string): Node[] {
-    if (!file) return [];
-    const picture = make('img');
-    picture.src = `${this.folder}${file}`;
-    picture.alt = '';
-    return [picture];
+    return file ? makePicture(`${this.folder}${file}`) : [];
   }
 }
 

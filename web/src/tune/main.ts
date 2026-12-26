@@ -1,4 +1,4 @@
-import { make, makeButton } from '../dom';
+import { make, makeButton, makePicture } from '../dom';
 import { Guide } from '../guide';
 import { sources } from '../sources';
 import { entry, Log } from './log';
@@ -80,12 +80,8 @@ function start(program: Program, catalogue: Catalogue, guide: Guide) {
     const photo = { 'fuel-safety': 'fuel-hose-cracked', preflight: 'oil-cap-breather-missing',
       'oil-pressure': 'oil-gauge-unwired', 'battery-voltage': 'battery-plus-bare', 'voltage-drop': 'battery-minus-strands' }[s.id];
     const finding = photo && guide.findings.find(f => f.id === photo);
-    if (finding) {
-      const img = make('img');
-      img.alt = finding.title;
-      img.src = guide.folder + 'findings/' + finding.picture;
-      instructions.append(make('figure', '', img, make('figcaption', '', finding.title)));
-    }
+    const [picture] = finding ? makePicture(guide.folder + 'findings/' + finding.picture, finding.title) : [];
+    if (picture) instructions.append(make('figure', '', picture, make('figcaption', '', picture.alt)));
     instructions.append(make('ol', '', ...s.instructions.map(t => make('li', '', t))),
       make('p', 'reference', ...sources(s.sources)));
     if (['road-test', 'jets-and-power', 'wideband-install', 'vacuum-idle'].includes(s.id)) {

@@ -148,7 +148,7 @@ def alternator_fan():
 
 def alternator_pulley():
     from belts import groove
-    r, z = A["pulley_r"], M.PLANE_FAN
+    r, z = A["pulley_r"], M.PLANE_FAN[2]
     z0 = A["front"] + 4.2
     wheel = turned([(9, z0), (20, z0), (22, z - 12), (r - 1, z - 9), (r, z - 8), *groove(z, r, M.BELT_FAN), (r, z + 8), (r - 1, z + 9), (20, z + 9), (17, z + 6), (9, z + 6)])
     return [wheel, put(hex_nut(14, 22, stud=5), (0, 0, z + 6))]

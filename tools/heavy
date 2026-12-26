@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Run a command that needs a lot of memory, one or two at a time on this Mac.
+"""Run a command that needs a lot of memory, one at a time on this Mac.
 
 Usage: tools/heavy <command> [arguments...]
 
-Several agents work on this project at once. Blender, CadQuery, photogrammetry and the like go
-through here: the command waits for its turn and until enough memory is free. A second one may run
-beside the first while there is plenty of memory.
+Several agents work on this project at once. Blender, CadQuery, photogrammetry, browsers for tests
+and the like go through here: the command waits for its turn and until enough memory is free, and
+then runs behind whatever the owner is doing.
 """
 import fcntl
 import re
@@ -13,7 +13,9 @@ import subprocess
 import sys
 import time
 
-PLACES = [("/tmp/taunus-heavy.lock", 35), ("/tmp/taunus-heavy-2.lock", 65)]  # percent of the memory that has to be free
+LOCK = "/tmp/taunus-heavy.lock"
+NEEDED = 45  # percent of the memory that has to be free
+BEHIND = ["taskpolicy", "-c", "utility"]  # macOS gives the owner's programs the processor first
 
 
 def free_memory():
@@ -22,27 +24,26 @@ def free_memory():
     return int(found[1]) if found else 100
 
 
-def take_place():
-    """The open lock file of a free place, or None. Closing it, also by a crash, frees the place again."""
-    for path, needed in PLACES:
-        lock = open(path, "w")
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            lock.close()
-            continue
-        if free_memory() >= needed:
-            return lock
+def take_turn():
+    """The open lock file, or None. Closing it, also by a crash, gives the turn to the next."""
+    lock = open(LOCK, "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
         lock.close()
+        return None
+    if free_memory() >= NEEDED:
+        return lock
+    lock.close()
     return None
 
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)
-place = take_place()
-if not place:
+turn = take_turn()
+if not turn:
     print("Waiting for other heavy jobs or for memory...", file=sys.stderr, flush=True)
-while not place:
+while not turn:
     time.sleep(3)
-    place = take_place()
-sys.exit(subprocess.call(sys.argv[1:]))
+    turn = take_turn()
+sys.exit(subprocess.call([*BEHIND, *sys.argv[1:]]))

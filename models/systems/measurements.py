@@ -129,7 +129,7 @@ PIPE_GROMMET = -460.0                         # [M 353] x where the right pipe l
 PIPE_CLIPS = [-185.0, 200.0]                  # [p] z of the clips that hold it in the rail
 REAR_HOSE = [(372, 454, -1088), (373, 447, -1113), (373, 442, -1120), (374, 406, -1168), (371, 379, -1201), (366, 362, -1219), (360, 351, -1231), (349, 334, -1247), (337, 319, -1264)]     # [e] hidden in every photo; its lower end [p]
 AXLE_PIPE_LEFT = [(337, 319, -1264), (337.5, 316, -1274), (338, 316, -1284), (341.6, 315.2, -1303), (344.9, 304.7, -1318), (352, 296, -1324), (385, 288, -1325), (566, 293, -1329), (598, 300, -1338), (612, 328, -1346), (632, 356, -1330), (660, 366, -1304), (676, 366, -1291)]   # [p]
-AXLE_PIPE_RIGHT = [(676, 372, -1283), (655, 374, -1296), (628, 356, -1340), (604, 312, -1352), (585, 289, -1331), (566, 286.5, -1328), (385, 281.5, -1325), (228, 277, -1320), (209, 281, -1320), (178, 304, -1326), (135, 337, -1333),
+AXLE_PIPE_RIGHT = [(676, 372, -1283), (655, 374, -1296), (628, 356, -1340), (604, 312, -1352), (585, 289, -1332), (566, 286.5, -1331), (491, 285, -1331), (385, 281.5, -1326), (228, 277, -1326.5), (209, 281, -1327), (178, 304, -1328), (135, 337, -1333),
                    (107, 372, -1342), (60, 421, -1345), (0, 428, -1345), (-70, 419, -1345), (-120, 360, -1347), (-160, 306, -1347), (-184, 288, -1345), (-260, 290, -1331), (-492, 304, -1322), (-585, 308, -1322),
                    (-603, 316, -1322), (-619, 336, -1321), (-640, 360, -1312), (-676, 366, -1291)]    # [p] both tubes and the clip at the cover's bolt; over the casting [1]
 FRONT_HOSE_BRACKET = (525.0, 492.0, 1172.0)     # [e] agreed with the front group, which makes the hoses from here to the calipers
@@ -159,15 +159,15 @@ RADIATOR_INLET, RADIATOR_OUTLET = (-187.0, 742.0, 1716.0), (155.0, 297.0, 1732.0
 SHROUD = dict(half=252.0, z=1705.0, ring_z=1634.0, y=531.0, r=236.0, low=264.0, cut=((100, 1634), (236, 1663)), cut_right=((-152, 1634), (-200, 1688)))       # [s] an arch round the fan, fitted to the arc seen from above; its rear edge recedes (x, z) towards both sides
 # Below the arch it goes straight down on either side, and its depth runs out towards the bottom: height and z of the rear edge.
 SHROUD_SIDE = dict(x=215.0, edge=[(645, 1656.5), (600, 1659.5), (560, 1661), (538, 1662), (515, 1663), (503, 1665), (480, 1667), (464, 1670), (443, 1674), (411, 1679), (357, 1690), (316, 1698), (262, 1706)])       # [p] driver's side: 162014 and 161655 agree within 2 mm; the passenger's side is taken as its mirror image [e]
-FAN = dict(at=(-6.0, 534.0), nose_up=3.9, z=(1671.0, 1709.0), across=400.0, hub=118.0, blades=6)   # [a] axis of the water pump and its tilt; blades from a shop photo [w]; size [e]: it has to clear the compressor's clutch at z 1666, the steering belt at z 1671 and the radiator
+FAN = dict(at=(7.2, 543.8, 1617.2), way=(.0122, .0637, .9979), back=1648.1, spacer=45.0, z=(1666.5, 1704.5), across=400.0, hub=118.0, blades=6)   # [a] middle of the water pump's pulley, its axis, and z of its face; [p] radius of the spacer, and z of the fan from the spacer's front: photos 151053, 151054, 151056, 1 mm; blades from a shop photo [w]; size [e]: it has to clear the steering belt and the radiator
 UPPER_HOSE_D, LOWER_HOSE_D = 41.5, 40.0       # [s]; [p]
 UPPER_HOSE = [(-41, 722, 1600), (-45, 732, 1601), (-57, 743, 1601), (-82.5, 757, 1605), (-119, 778, 1610), (-150, 781, 1625), (-171, 764, 1648), (-184, 746.5, 1681), (-187.5, 742, 1700)]       # [s] residual 1 mm
-LOWER_HOSE = [(-89, 480, 1551), (-118, 446, 1566), (-147, 289, 1594), (16.6, 272.5, 1600.5), (101.6, 298.8, 1639.4), (184.8, 347, 1671.4), (163, 310, 1704), (155, 297, 1732)]    # [p] outlines in six photos, median 1 mm; its end at the pump [a]
+LOWER_HOSE = [(-89, 480, 1549), (-115.5, 447.5, 1567), (-147, 289, 1594), (16.6, 272.5, 1600.5), (101.6, 298.8, 1639.4), (184.8, 347, 1671.4), (163, 310, 1704), (155, 297, 1732)]    # [p] outlines in six photos, median 1 mm; its end at the pump [a]
 LOWER_HOSE_BENDS = [28, 70, 90, 100, 34, 30]
-THERMOSTAT_FLANGE = (-40.0, 650.0, 1517.5)    # [e] hidden in every photo: on the front face of the engine group's cylinder head, below the ear that holds the valve cover's front bolt and beside the belt cover
-THERMOSTAT_BOLT = (7.0, 25.0)                 # [e] its upper bolt from the middle, to the driver's side and up; the lower one lies opposite
+THERMOSTAT_FLANGE = (-42.3, 645.0, 1517.4)    # [e] hidden in every photo: on the front face of the engine group's cylinder head, below the ear that holds the valve cover's front bolt and beside the belt cover
+THERMOSTAT_BOLT = (-19.0, 18.0)               # [e] its upper bolt from the middle, to the driver's side and up; the lower one lies opposite
 THERMOSTAT_NECK_D = 33.5                      # [e] outside, so that it passes between belt cover and compressor belt, 36 apart, and into the hose
-THERMOSTAT_NECK = [(-40, 651, 1533), (-41, 655, 1555), (-48, 685, 1584.5), (-46.5, 706, 1593.6), (-44, 725, 1599)]         # [e] up to the hose's end [s]
+THERMOSTAT_NECK = [(-42.4, 646.0, 1533.0), (-43, 652, 1555), (-48.5, 685, 1584.5), (-46.5, 706, 1593.6), (-44, 725, 1599)]         # [e] up to the hose's end [s]
 HEATER_NIPPLE = [(-54, 674, 1575), (-70, 679, 1581), (-80, 689, 1582), (-87, 706, 1571)]         # [e] feed of the heater, up to its hose's end [s]
 OVERFLOW_TANK = dict(x=(453.0, 575.0), z=(1578.0, 1697.0), y=(634.0, 795.0), hole=(512.0, 1637.0), hole_r=15.0)        # [s]; its bottom [e]. No cap on this car
 OVERFLOW_HOSE = [(118, 764, 1737), (140, 767, 1737), (180, 769, 1741), (220, 765, 1753), (270, 756, 1764), (330, 756, 1760), (395, 768, 1736), (447, 789, 1695), (490, 806, 1654), (508, 803, 1639), (512, 775, 1637)]   # [s]
@@ -196,9 +196,9 @@ TEE_RETURN = ((-268, 790, 1133), (-242, 780, 1133), (-256, 757, 1100))         #
 TEE_FEED = ((-240, 633, 1124), (-210, 638, 1106), (-242, 622, 1088))           # [s]
 HOSE_BYPASS = [(-256, 757, 1100), (-255, 744, 1082), (-272, 735, 1070), (-291, 716, 1065), (-305, 683, 1058), (-307, 645, 1056), (-294, 618, 1056), (-270, 610, 1066), (-242, 622, 1088)]       # [s]
 HOSE_FEED_FRONT = [(-84, 727.5, 1494), (-88, 728.5, 1515), (-90, 728, 1540), (-88.5, 722, 1560), (-87, 706, 1571)]                 # [s]
-HOSE_RETURN_FRONT = [(-134, 668, 1536), (-119, 644, 1534), (-101, 623, 1532), (-60, 594, 1535)]     # [e] between the pipe's end [1] and the pump's stub [a]
+HOSE_RETURN_FRONT = [(-134, 668, 1536), (-119, 644, 1534), (-96, 623, 1531), (-46, 601.5, 1533.7)]     # [e] between the pipe's end [1] and the pump's stub [a]
 HOSE_CHOKE = [(-85, 770, 1150), (-86, 779, 1132), (-84, 786, 1112), (-80, 788, 1103), (-64, 789, 1090), (-45, 789, 1083), (-25, 787, 1078), (34, 781, 1073), (62, 776, 1076), (82, 762, 1085), (95, 747, 1098), (102, 740, 1109), (109, 742, 1127), (113, 746, 1145), (112.3, 755, 1165)]     # [s] to x 62, moved up to 6 mm to clear the valve cover; from x 102 on [a], fitted in three photos
-HOSE_CHOKE_BACK = [(154, 698, 1188), (162, 690.5, 1188), (170, 685, 1187), (178, 673, 1177), (187, 659, 1164), (188, 650, 1144), (184, 637, 1134), (175, 622, 1136), (168, 608, 1140), (163, 596, 1148)]      # [a] to z 1144, three photos, 3 mm; its end under the manifold is hidden [e]
+HOSE_CHOKE_BACK = [(154, 698, 1188), (162, 690.5, 1188), (170, 685, 1187), (178, 673, 1177), (187, 659, 1164), (188, 650, 1147), (185, 637, 1140), (177, 622, 1143), (170, 608, 1148), (165, 596, 1156)]      # [a] to z 1144, three photos, 3 mm; its end under the manifold is hidden [e]
 CONTROL = dict(top=(63.3, 911.8, 530.7), low=(57.8, 872.1, 512.9), far=(-107.6, 867.7, 527.9), deep=24.0)      # [p] corners of the opening in the dashboard, within 1 mm: 166 x 44; its face lies 24 deeper
 CONTROL_KNOBS = [(45.1, 895.9, 535.7), (-58.1, 878.2, 532.8), (-95.0, 893.0, 546.0)]     # [p], [p], third [d] c45
 CABIN_BOX = dict(x=(-190.0, 34.0), side=[(970, 636), (752, 636), (712, 600), (704, 505), (730, 478), (800, 482), (868, 584), (970, 592)], outlets=(690.0, 560.0))         # [e] air distribution box behind the dashboard, (z, y) seen from the side [d] c47; clear of the bell housing

@@ -459,7 +459,7 @@
    ],
    "material": "zinc casting",
    "exact": "scan",
-   "source": "cup, rims and screws measured in four photos from underneath, 1 to 2 mm off against each other, 3 mm in the car; housing and flange from the drawing on p. 261. Its neck is about 30 mm too long: the photos put the engine's side further out than models/engine",
+   "source": "cup, rims and screws measured in four photos from underneath, 1 to 2 mm off against each other, 3 mm in the car; housing and flange from the drawing on p. 261",
    "explode": [
     0.24,
     -0.08,
@@ -1369,7 +1369,7 @@
    ],
    "material": "steel",
    "exact": "scan",
-   "source": "seen from underneath in two photos: rims, spacing and centre; radius good to 4 mm, the front groove's radius follows from the belt AVX13x1100",
+   "source": "seen from underneath in two photos: rims, spacing and centre; radius good to 2 mm, the front groove's radius lies between what they show and what the belt AVX13x1100 asks for",
    "explode": [
     0.0,
     0.0,
@@ -1389,7 +1389,7 @@
    ],
    "material": "steel",
    "exact": "scan",
-   "source": "top of its rims measured in one photo, 2 mm off; its radius of 68 mm is the largest that clears the crankshaft pulley",
+   "source": "axis and rims measured in seven photos, 3 mm, its cup in four; its radius of 75.5 mm, 2 less than measured, leaves 2 mm to the crankshaft pulley",
    "explode": [
     -0.02,
     0.0,
@@ -1893,7 +1893,7 @@
    ],
    "material": "cast iron",
    "exact": "drawing",
-   "source": "centre measured in the manual's photo p. 23, size from the 82 mm bore, shape from shop photo DOLF615",
+   "source": "centre and the snout's width and reach measured in photos, 3 and 1 mm; the rest from shop photo DOLF615, its size from the 82 mm bore",
    "explode": [
     -0.12,
     0.06,

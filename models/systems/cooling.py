@@ -130,11 +130,12 @@ def fan():
     hub = turned([(-17, 0), (-17, 30), (-14, 32), (-14, r - 6), (-20, r - 5), (-20, r), (18, r), (18, r - 5), (-4, r - 6), (-4, 0)], (0, 0, 0), (0, 0, 1), 48)
     ribs = [put(box((-1.5, 1.5), (14, r - 4), (-5, 10)), (0, 0, 0), (0, 0, 1), (np.sin(a), np.cos(a), 0)) for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)]
     blades = [blade(a) for a in np.linspace(0, 2 * np.pi, f["blades"], endpoint=False)]
-    bolts = [bolt((22 * np.cos(a), 22 * np.sin(a), -4), (0, 0, -1), 8, 40) for a in np.radians((45, 135, 225, 315))]
+    bolts = [bolt((22.5 * np.cos(a), 22.5 * np.sin(a), -4), (0, 0, -1), 8, 43) for a in np.radians((45, 135, 225, 315))]      # through the pulley into the pump's hub
     m = join(hub, *ribs, *blades)
-    spacer = turned([(1631 - middle, 0), (1631 - middle, 30), (-17.5, 30), (-17.5, 0)], sides=36)
-    way = (0, np.sin(np.radians(f["nose_up"])), np.cos(np.radians(f["nose_up"])))
-    place = lambda part: put(part, (f["at"][0], f["at"][1] + (middle - 1612) * way[1], middle), way)          # the pulley's middle lies at z 1612
+    way, at = np.array(f["way"]), np.array(f["at"])
+    back, wide = f["back"] - middle, f["spacer"]
+    spacer = turned([(back + 15, 0), (back + 15, 8.6), (back, 8.6), (back, wide), *((-25.5 + 8 * np.sin(a), wide - 8 + 8 * np.cos(a)) for a in np.linspace(0, np.pi / 2, 5)), (-17.5, 0)], sides=48)
+    place = lambda part: put(part, at + (middle - at[2]) / way[2] * way, way)
     return place(m), place(join(spacer, *bolts))
 
 
@@ -163,13 +164,13 @@ def parts():
     wheel, spacer = fan()
     yield Part("fan", "Fan, six blades", "Paleta de ventilador", wheel, PLASTIC, "estimated", "Hidden behind the shroud in every photo; blades and proportions from a shop photo, sized to fit between belts and radiator", (0, .02, .22), 5, [(259, "6")])
     yield Part("fan-spacer", "Spacer between fan and water pump pulley, with bolts", "Separador de paleta con tornillos",
-               spacer, ALU, "estimated", "Fills the gap between pulley and fan", (0, .02, .12), 4, [(259, "8"), (259, "7")])
+               spacer, ALU, "scan", "90 mm across and 20 mm thick with a rounded edge, in three photos taken into the dark behind the radiator, 1 mm", (0, .02, .12), 4, [(259, "8"), (259, "7")])
     yield Part("radiator-hose-upper", "Upper radiator hose", "Manguera superior de radiador", pipe(flow(M.UPPER_HOSE, 9), M.UPPER_HOSE_D, 28), RUBBER, "scan", "Centre line fitted to 6,200 points of the scan, 1 mm", (-.04, .34, .16), 3, [(167, "6")])
     lower = bends(M.LOWER_HOSE, M.LOWER_HOSE_BENDS)
     yield Part("radiator-hose-lower", "Lower radiator hose", "Manguera inferior de radiador", pipe(lower, M.LOWER_HOSE_D, 28), RUBBER, "scan", "Outlines in six photos, half of the points within 1 mm", (-.02, -.26, .20), 3, [(167, "7")])
     clamp = worm_clamp(M.UPPER_HOSE_D, 12, 36)
     u = np.asarray(M.UPPER_HOSE, float)
-    spots = (("upper-engine", "upper hose at the engine", "superior, lado motor", (u[2] * .7 + u[1] * .3), u[3] - u[1], (.2, .5, -.8), (-.02, .42, .10), 2),
+    spots = (("upper-engine", "upper hose at the engine", "superior, lado motor", (u[2] * .7 + u[1] * .3), u[3] - u[1], (-.12, .64, .76), (-.02, .42, .10), 2),
              ("upper-radiator", "upper hose at the radiator", "superior, lado radiador", u[-1] * .5 + u[-2] * .5, u[-1] - u[-2], (1, .3, 0), (-.08, .42, .22), 2),
              ("lower-engine", "lower hose at the pump", "inferior, lado bomba", lower[0] * .55 + lower[1] * .45, lower[1] - lower[0], (0, .3, -1), (-.10, -.30, .10), 2),
              ("lower-radiator", "lower hose at the radiator", "inferior, lado radiador", lower[-1] * .8 + lower[-2] * .2, lower[-1] - lower[-2], (0, 1, 0), (.06, -.30, .26), 2))
@@ -178,7 +179,7 @@ def parts():
                    "radiator-hose-clamp", "radiator-hose-clamp", at(p, frame(way, screw)))
 
     f = np.asarray(M.THERMOSTAT_FLANGE, float)
-    way = unit((0, np.sin(np.radians(M.FAN["nose_up"])), np.cos(np.radians(M.FAN["nose_up"]))))          # square to the engine, which stands nose up
+    way = unit(M.FAN["way"])                                              # square to the engine, which stands nose up
     axes = frame(way)
     bx, by = M.THERMOSTAT_BOLT
     outline = hull([(0, 0, 24), (bx, by, 9.5), (-bx, -by, 9.5)])

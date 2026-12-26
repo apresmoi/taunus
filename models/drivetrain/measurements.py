@@ -18,11 +18,11 @@ import numpy as np
 
 # === Line of the crankshaft ==========================================================================================
 # The gearbox starts at the middle of the engine block's rear face and ends on the propshaft's line. engine/engine.json says
-# where the engine stands; the numbers here are those of 24 December 2026 and are used when that file is missing.
-ENGINE = {"origin": (14.7, 366.8, 1307.3), "y": (-.0390, .9965, -.0738), "z": (.0109, .0743, .9972)}   # car: middle main bearing, up, forward
-PROPSHAFT = (-19.7, 236.2, -1000.0), (.0089, .0432, 1.0)      # [p] car: a point on the tube's axis and its direction, from its outlines in eight photos,
-                                     # half of 77 points within 1 mm once the close-ups' aim is corrected (photo_points.json); its front end
-                                     # stays within 1.5 mm whichever photo is left out
+# where the engine stands; the numbers here are those of 26 December 2026 and are used when that file is missing.
+ENGINE = {"origin": (7.5, 367.5, 1302.5), "y": (-.0209, .9978, -.0634), "z": (.0122, .0637, .9979)}   # car: middle main bearing, up, forward
+PROPSHAFT = (-15.9, 239.8, -1000.0), (.0049, .0402, 1.0)      # [p] car: a point on the tube's axis and its direction, from joint to joint. Its outlines in eight photos (photo_points.json)
+                                     # put its front end 9 to the passenger's side of the middle and 289 high, with the cameras of docs/alignment 16 and 286. The crankshaft's
+                                     # line drawn on passes there at 6 and 299, 8 either way. Chosen: 10 and 289, so the gearbox bends .7 degrees from the crankshaft
 BLOCK_REAR = 246.0                   # engine/dimensions.json: from the middle main bearing to the block's rear face
 CRANK_FLANGE = 10.0                  # engine/dimensions.json: the flange stands this far behind the block
 FLYWHEEL_FACE = CRANK_FLANGE + 32.0  # engine/dimensions.json: friction face, behind the block's rear face
@@ -43,7 +43,7 @@ RELEASE_S = 98.0                     # [e] front face of the release bearing, ju
 FORK_PIVOT = (92.0, -4.0)           # [d] c298: x towards the passenger's side, y
 FORK_END = (-190.0, -26.0)           # [d] c298: out through the window on the driver's side
 CLUTCH_LUG = (-190.0, -22.0, 64.0)     # [e] x, y, s: holds the cable's sheath on the bell housing
-CLUTCH_CABLE = [(200, 330, 1032), (193, 330, 1060), (188, 328, 1090), (184, 325, 1160), (182, 321, 1250), (181, 317, 1300), (183, 315, 1335), (194, 318, 1360), (209, 329, 1386), (217, 346, 1409), (231, 362, 1441),
+CLUTCH_CABLE = [(192.5, 331.5, 1028), (186, 331, 1057), (184, 328.5, 1090), (184, 325, 1160), (182, 321, 1250), (181, 317, 1300), (183, 315, 1335), (194, 318, 1360), (209, 329, 1386), (217, 346, 1409), (231, 362, 1441),
                 (246, 371, 1463), (270, 385, 1474), (301, 455, 1471), (328, 520, 1475), (347, 553, 1476), (371, 558.5, 1468), (385, 564, 1450), (399, 571, 1430), (419, 587, 1402), (443, 616, 1357), (458, 623, 1310),
                 (474, 624, 1264), (485, 620, 1232), (487, 611, 1198), (479, 600, 1165), (467, 595, 1128), (455, 605, 1078), (447, 606, 1035), (437, 603, 1002)]
 #      car: from that lug beside the pan to the front, over the front rail under both fuel hoses, and back along the inner wing under the brake servo to the bulkhead. [p] z 1409 to 1441 in 161906 and
@@ -108,8 +108,10 @@ LEVER_PIVOT_Y = 84.0                 # [d] c325: above the main shaft
 STICK = [(2, 500, 316), (-2, 556, 301), (-3, 584, 291)]    # [p] car: points on the gear lever above its ball
 KNOB_TOP = (-3.0, 660.0, 271.0)      # [p] car; the pattern on it reads R 1 3 5 / 2 4
 
-MOUNT_PAD_Y = -66.0                  # [d] c325, below the axis
-CROSSMEMBER_HALF, CROSSMEMBER_UP = 188.0, 48.0        # [d] c165: half length, rise of its ends
+MOUNT_PAD_Y = -60.0                  # [d] c325, below the axis, 6 mm
+MOUNT_RUBBER = 19.0                  # [e] height of the rubber
+CROSSMEMBER_HALF, CROSSMEMBER_UP, CROSSMEMBER_DEEP = 188.0, 33.5, 15.0        # [d] c165: half length, rise of its ends, depth of its section. Depth, rubber and pad so that the exhaust pipe, measured
+                                     # within 3 in three photos, passes under it with 5 to spare
 
 # === Propeller shaft =================================================================================================
 # The catalogue (p. 127) shows two halves with a centre bearing. The photos show one plain tube from the axle to the gearbox.
