@@ -1,13 +1,46 @@
 """Small artificial checks for the four-channel analysis."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 import numpy as np
 
 from day import RATE, attack
 from snaps import PRIOR, START, SLOPE, CAMS, fit, model, phone, unpack
 from maps import region
+import publish
 
 
 class TestDay(unittest.TestCase):
+    def test_heat(self):
+        log = np.array([-10., 0., -1., -6.])
+        area = np.ones(4)
+        near, share = publish.heat(log, area, 20)
+        far, _ = publish.heat(log, area, 50)
+        self.assertEqual(share, 0)
+        self.assertEqual(near.tobytes(), bytes([0, 255, 94, 1]))
+        self.assertEqual(far.max(), 128)
+        wide, _ = publish.heat(np.zeros(4), area, 20)
+        self.assertLess(wide.max(), far.max())
+
+    def test_backup(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            site, backup = root/'site', root/'backup'
+            site.mkdir()
+            old = dict(noises=[dict(heat='one.heat', audio='one.m4a')])
+            (site/'noise.json').write_text(json.dumps(old))
+            for name in ('one.heat', 'one.m4a', 'placed.json'):
+                (site/name).write_bytes(b'old')
+            with patch.multiple(publish, SITE=site, BACKUP=backup, OUT=root/'run'):
+                self.assertEqual(publish.original(), old)
+                (site/'one.heat').write_bytes(b'new')
+                self.assertEqual(publish.original(), old)
+            self.assertEqual((backup/'one.heat').read_bytes(), b'old')
+            self.assertFalse((backup/'placed.json').exists())
+            self.assertEqual((site/'placed.json').read_bytes(), b'old')
+
     def test_first_step(self):
         z = np.random.default_rng(8).normal(0, .0001, 6000)
         z[4690:4695] += .01

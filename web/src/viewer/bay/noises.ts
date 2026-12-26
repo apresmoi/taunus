@@ -2,6 +2,12 @@
 
 import { BufferAttribute, type BufferGeometry, Color, Mesh, ShaderMaterial } from 'three';
 
+/** Where one was while it recorded, on the scan. */
+export interface Microphone {
+  name: string;
+  position: [number, number, number];
+}
+
 /** An entry of noise.json, as far as it is shown here. */
 export interface Noise {
   id: string;
@@ -11,8 +17,12 @@ export interface Noise {
   wouldConfirm: string;
   heat: string;
   audio: string;
-  /** Missing for noises that could not be located. */
-  position: { leftRight?: { cmFromMiddle: number; uncertaintyCm: number } } | null;
+  /** The day of the recording, such as 2026-12-26. */
+  recorded?: string;
+  /** The microphones in the recording that is played. Missing for the first ones, which all had the same. */
+  microphones?: Microphone[];
+  /** Where it comes from, in words if several places of the microphones told. Missing for noises that could not be located. */
+  position: { words?: string; leftRight?: { cmFromMiddle: number; uncertaintyCm: number } } | null;
 }
 
 export class Noises {
@@ -115,6 +125,7 @@ export class Noises {
 
 /** Where a noise is, in words. */
 export function placeInWords({ position }: Noise): string {
+  if (position?.words) return position.words;
   const side = position?.leftRight;
   if (!side) return 'Too low a sound to locate.';
   const { cmFromMiddle, uncertaintyCm } = side;

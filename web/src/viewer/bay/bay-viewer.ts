@@ -10,7 +10,7 @@ import { Tags } from '../names/tags';
 import { CameraControl } from './bay-camera';
 import { BayScene, type Look } from './bay-scene';
 import { Clearance } from './clearance';
-import { type Noise, Noises } from './noises';
+import { type Microphone, type Noise, Noises } from './noises';
 import { type Part, Parts } from './parts';
 
 const HIDDEN_PART = 0.16;
@@ -32,11 +32,6 @@ interface BayState {
   viewpoints: Viewpoint[];
   photo: PhotoView | null;
   noiseError: string;
-}
-
-interface Microphone {
-  name: string;
-  position: [number, number, number];
 }
 
 export class BayViewer {
@@ -181,7 +176,7 @@ export class BayViewer {
 
   async showNoise(noise: Noise | null, microphones: boolean) {
     if (!this.noises) return;
-    this.marks?.set('microphones', microphones ? this.microphones.map(({ name, position }) => ({
+    this.marks?.set('microphones', microphones ? (noise?.microphones ?? this.microphones).map(({ name, position }) => ({
       name, spot: new Vector3(...position), kind: 'mic', parts: [],
     })) : []);
     this.state.setState({ noiseError: '' });

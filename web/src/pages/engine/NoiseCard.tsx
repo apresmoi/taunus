@@ -36,6 +36,7 @@ export function NoiseCard({ noise, audio, error, open, onToggle, onCause }: Nois
       <audio ref={recording} controls aria-label={`Recording of ${noise.name}`} />
       <div className={styles.details} hidden={!open}>
         <p>{noise.description}</p>
+        {noise.recorded && <p className="quiet">Recorded on {new Date(noise.recorded).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}.</p>}
         <dl>
           <dt>Where</dt>
           <dd>{placeInWords(noise)}</dd>

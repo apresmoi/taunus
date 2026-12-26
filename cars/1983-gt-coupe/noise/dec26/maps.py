@@ -101,10 +101,8 @@ def lag_table(group,by_id):
     return out
 
 
-def region(car,group,by_id):
-    table=lag_table(group,by_id)
-    base=by_id[group[0]['run']]
-    pts=car.points
+def surface_score(pts,table,levels,by_id,base):
+    """Log likelihood before weighting by area, on either the full car or the visible scan."""
     fixed=np.linalg.norm(pts-base['fixed'],axis=1)
     speed=base['speed']
     # Allow the fixed arrival to be late, or all picks to share a small error.
@@ -116,19 +114,25 @@ def region(car,group,by_id):
         gap=d['samples']-pred+bias
         term=.8*np.exp(-.5*(gap/sigma)**2)+.15*sigma/60*np.exp(-.5*((gap-18)/60)**2)+.05*sigma/150
         score+=np.log(term)*(.55 if name[0] in 'LR' else 1)
+    for key,value in levels.items():
+        mic=next(r['moving'] for r in by_id.values() if r['place']==key)
+        other=np.linalg.norm(pts-mic,axis=1)
+        gap=value-20*np.log10((fixed+.05)/(other+.05))
+        score-=np.log1p((gap/6)**2)
+    return np.logaddexp.reduce(score+np.log([.07,.2,.36,.2,.1,.07])[:,None],axis=0)
+
+
+def region(car,group,by_id):
+    table=lag_table(group,by_id)
+    pts=car.points
     levels={}
     for e in group:
         r=by_id[e['run']]
         if 'ratio' in e and r['place']!='bumper':
             levels.setdefault(r['place'],[]).append(e['ratio'])
-    for key,values in levels.items():
-        mic=next(r['moving'] for r in by_id.values() if r['place']==key)
-        other=np.linalg.norm(pts-mic,axis=1)
-        gap=middle(values)-20*np.log10((fixed+.05)/(other+.05))
-        score-=np.log1p((gap/6)**2)
     if not table and not levels:
         return dict(baselines=0,position=None,parts=[],warning='No repeatable timing or isolated level difference')
-    score=np.logaddexp.reduce(score+np.log([.07,.2,.36,.2,.1,.07])[:,None],axis=0)
+    score=surface_score(pts,table,{k:middle(v) for k,v in levels.items()},by_id,by_id[group[0]['run']])
     best=score.argmax()
     mass=car.area*np.exp(score-score[best])
     mass/=mass.sum()

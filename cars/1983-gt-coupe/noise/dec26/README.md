@@ -30,6 +30,26 @@ The optional owner-places.json supplies a partial places map. The website writes
 
 For the last three moving positions, quiet() removes cycles and rising-rev samples around the snap walks. excludedCycles counts omissions from phase profiles, firing comparisons and stacks. The low-frequency rpm statistics still describe the whole interval. withoutStand reruns the knock map after dropping one moving position and all observations made there. The largest shift is a sensitivity check, independent of the model radii. The manual timing readings, hand directions and first-look rate refinements are date-specific constants, retained across reruns with new placement marks.
 
+## Engine → Noises
+
+After rerunning `run.py` with new microphone positions, use the same environment from the project root.
+
+    tools/heavy --light python cars/1983-gt-coupe/noise/dec26/publish.py
+
+The private `model/noise-runs/20261226/texts.json` gives the display order, wording and
+place descriptions. Keep this file and `model/noise-runs/20261224-website/` locally.
+The latter holds the original catalog and its clips and maps. The publisher makes
+that backup only on first use and takes older entries from it on every run.
+It writes only the catalog and named assets in the website's private noise folder.
+Review the wording if the best points or microphone order change.
+
+Each new entry records its excerpt's mic, frequency band, gain reduction and cuts in
+phone seconds, and where on the scan it was recorded, which the page marks. Its position is in car coordinates. The heat bytes follow the scan's
+vertex order. The same delay and level model scores the visible scan and the car.
+The scan lacks hidden surfaces, so its brightest point may differ from the best
+point on the car. Brightness follows the original visible area rule, capped at
+25 cm divided by the car model's 68% radius to keep uncertain estimates pale.
+
 ## The vacuum gauge
 
 For the four phone videos of 26 December, leave the two zero photos beside the videos. With numpy, OpenCV,
