@@ -2,7 +2,8 @@
 
   look.py photo out.jpg 151046 [x0 y0 x1 y1]            a photo, or a part of it, beside what its camera sees of the models
   look.py from out.jpg 0.6 1.6 2.2  0 0.8 1.4 [35]      the models from any place towards another (metres in the car), and how
-                                                        wide the view is (degrees)
+                                                        wide the view is (degrees). Several such places after another give
+                                                        out.jpg, out-2.jpg and so on; then each needs its degrees
   look.py image out.jpg accessories [x0 y0 x1 y1]       the image of a group, or a part of it, on grey where it is clear
 
   --plain   without light: only the colours
@@ -10,6 +11,7 @@
   --size 1400  pixels, the longer side
 """
 import argparse
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -36,8 +38,7 @@ class Scene:
             painted = path.exists()
             glb = Glb(path if painted else car.model_file(group))
             if painted:
-                picture = np.asarray(Image.open(OUT / f"{group}.webp").convert("RGBA"))
-                self.images[number] = [np.dstack([light.LINEAR[picture[:, :, :3]], light.LEVELS[picture[:, :, 3]].astype(np.float32)])]
+                self.images[number] = [np.asarray(Image.open(OUT / f"{group}.webp").convert("RGBA"))]
                 for _ in range(4):
                     self.images[number].append(cv2.resize(self.images[number][-1], None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
             for i, place in glb.places().items():
@@ -87,7 +88,10 @@ class Scene:
             paint = np.zeros((len(mine), 4), np.float32)
             for step, picture in enumerate(images):
                 share = np.clip(1 - np.abs(np.minimum(level, len(images) - 1) - step), 0, 1)
-                paint += share[:, None] * light.sample(picture, place[:, 0] / 2**step, place[:, 1] / 2**step)
+                here = np.flatnonzero(share)
+                paint[here] += share[here, None] * light.sample(picture, place[here, 0] / 2**step, place[here, 1] / 2**step)
+            paint[:, :3] = np.interp(paint[:, :3], np.arange(256), light.LINEAR)
+            paint[:, 3] /= 255
             found[mine] = found[mine] * (1 - paint[:, 3:]) + paint[:, :3] * paint[:, 3:]
         if lit:
             normal = np.einsum("ij,ijk->ik", shares, self.normals[triangle])
@@ -147,9 +151,12 @@ def main():
         taken = Image.fromarray(light.picture(time)).crop(tuple(map(round, box))).resize(drawn.shape[1::-1], Image.LANCZOS)
         result = Image.fromarray(np.vstack([taken, drawn]) if lying else np.hstack([taken, drawn]))
     else:
-        numbers = list(map(float, given.rest))
-        camera = towards(np.array(numbers[:3]), numbers[3:6], numbers[6] if len(numbers) > 6 else 45, given.size)
-        result = Image.fromarray(picture(Scene(groups), camera, (0, 0, camera.width, camera.height), given.size, not given.plain))
+        numbers, scene, out = [*map(float, given.rest)], Scene(groups), Path(given.out)
+        for i in range(0, len(numbers), 7):
+            camera = towards(np.array(numbers[i:i + 3]), numbers[i + 3:i + 6], *numbers[i + 6:i + 7] or [45], given.size)
+            result = Image.fromarray(picture(scene, camera, (0, 0, camera.width, camera.height), given.size, not given.plain))
+            result.save(out if i == 0 else out.with_stem(f"{out.stem}-{i // 7 + 1}"), quality=90)
+        return
     result.save(given.out, quality=90)
 
 

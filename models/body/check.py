@@ -1,12 +1,13 @@
 """Lay the built model over the photos and measure how well the outlines agree.
 
-  uv run --with numpy --with opencv-python-headless --with moderngl python models/body/check.py [photo ...]
+  tools/heavy uv run --with numpy --with opencv-python-headless --with moderngl python models/body/check.py [--no-images] [photo ...]
 
 Reads taunus-coupe.glb, placement.json, web/public/car/cameras.json and the outlines in masks/. Draws every outside photo
 with the model half transparent (yellow: outline of the car in the photo) into renders/overlay-<photo>.jpg and prints
   overlap   shared area / joint area of model and outline, openings filled
   apart     distance between the two outlines, in centimetres at the car: median and the worst tenth
-Run it again after new photos or changed measurements. New photos need their open doors listed in STATES.
+Also checks each rear arch against its measured height in a section through the wheel centre.
+Use --no-images for the numbers alone. Run it again after new photos or changed measurements. New photos need their open doors listed in STATES.
 """
 import json
 import sys
@@ -169,13 +170,44 @@ def compare(model, car, depth):
     return overlap, gap[b] * away[nearest[b]]
 
 
+def check_arches(glb):
+    """Height of the folded edge straight above each rear hub, measured in the exported mesh."""
+    from measurements import REAR_ARCH_HEIGHT
+
+    nodes = {node["name"]: i for i, node in enumerate(glb.nodes)}
+    for side, expected in zip(("left", "right"), REAR_ARCH_HEIGHT):
+        _, y, z = glb.matrix(nodes["wheel-rear-" + side])[:3, 3]
+        i = nodes["rear-fender-" + side]
+        m = glb.matrix(i)
+        mesh = glb.doc["meshes"][glb.nodes[i]["mesh"]]
+        heights = []
+        for part in mesh["primitives"]:
+            if glb.doc["materials"][part["material"]]["name"] != "paint":
+                continue
+            p = glb.read(part["attributes"]["POSITION"]) @ m[:3, :3].T + m[:3, 3]
+            tri = glb.read(part["indices"]).reshape(-1, 3)
+            a, b = p[tri.ravel()], p[np.roll(tri, 1, axis=1).ravel()]
+            cut = (a[:, 2] < z) != (b[:, 2] < z)
+            a, b = a[cut], b[cut]
+            h = a[:, 1] + (z - a[:, 2]) * (b[:, 1] - a[:, 1]) / (b[:, 2] - a[:, 2]) - y
+            heights.extend(h[h > 0])
+        height = min(heights)
+        print(f"Rear arch {side}: {height * 1000:.1f} mm above hub")
+        if abs(height - expected) > .001:
+            raise SystemExit(f"Expected {expected * 1000:.0f} mm above the rear {side} hub")
+
+
 def main(wanted):
     glb = Glb(here / "taunus-coupe.glb")
+    check_arches(glb)
+    images = "--no-images" not in wanted
+    wanted = [name for name in wanted if name != "--no-images"]
     spot = json.loads((here / "placement.json").read_text())
     place = np.eye(4)
     place[:3, :3], place[:3, 3] = spot["scale"] * turn(spot["quaternion"]), spot["position"]
     painter, meshes, rows = Painter(), {}, []
-    (here / "renders").mkdir(exist_ok=True)
+    if images:
+        (here / "renders").mkdir(exist_ok=True)
     for row in json.loads((site / "cameras.json").read_text()):
         camera = Camera(row)
         mask = here / "masks" / f"{Path(camera.file).stem}.png"
@@ -185,9 +217,7 @@ def main(wanted):
         if opened not in meshes:
             meshes[opened] = painter.load(*glb.triangles(opened))
         image, depth = painter.draw(meshes[opened], camera, place)
-        photo = cv2.imread(str(site / "photos/large" / camera.file))
         model = image[..., 3] > 127
-        out = np.where(model[..., None], photo * .5 + image[..., 2::-1] * .5, photo).astype(np.uint8)
         if mask.exists():
             car = cv2.resize(cv2.imread(str(mask), 0), camera.size) > 127
             if camera.name in OTHER_CARS:
@@ -198,8 +228,13 @@ def main(wanted):
             overlap, gap = compare(solid(model), solid(car), depth)
             cm = gap / camera.focal / spot["scale"] * 100
             rows.append((camera.name, overlap, np.median(cm), np.percentile(cm, 90)))
-            cv2.drawContours(out, cv2.findContours(car.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], -1, (0, 255, 255), 1)
             print(f"{camera.name}  overlap {overlap:.3f}  apart {rows[-1][2]:4.1f} cm, worst tenth {rows[-1][3]:4.1f} cm{'  (weak camera)' if camera.name in WEAK else ''}")
+        if not images:
+            continue
+        photo = cv2.imread(str(site / "photos/large" / camera.file))
+        out = np.where(model[..., None], photo * .5 + image[..., 2::-1] * .5, photo).astype(np.uint8)
+        if mask.exists():
+            cv2.drawContours(out, cv2.findContours(car.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], -1, (0, 255, 255), 1)
         cv2.imwrite(str(here / "renders" / f"overlay-{camera.name}.jpg"), out, [cv2.IMWRITE_JPEG_QUALITY, 88])
     good = np.array([r[1:] for r in rows if r[0] not in WEAK])
     if len(good):

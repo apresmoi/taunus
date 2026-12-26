@@ -73,7 +73,7 @@ COUNTERS = ((-14.3, 24.8, 5.0, 5.2), (12.2, 24.2, 4.6, 6.0))          # [1] tota
 NEEDLE_SPEED, NEEDLE_TACHO = (217.0, 44.0), (213.3, 43.0)             # [1] degrees, length
 SMALL_DIAL = dict(plate=12.0, strip=4.5, front=-1.5, back=-9.0)       # [1] fuel and temperature: their plates begin this far from the middle, with a strip between two dark slots; depths
 CASE_DEEP = 62.0                              # [d 59] of the rear housing, behind the front plate
-SPEEDO_DRIVE = (88.0, 284.8, 551.5)           # [a] outer end of `speedometer-gear` in ../drivetrain
+SPEEDO_DRIVE = (83.7, 284.4, 549.1)           # [a] outer end of `speedometer-gear` in ../drivetrain
 # [e] beside the clutch pedal, along the toe board below the pedals, through the hole that ../structure has in it, with the one grommet of Ford's drawing, and back along the gearbox
 SPEEDO_CABLE = [(400, 842, 640), (446, 806, 676), (466, 752, 714), (470, 690, 780), (470, 600, 850), (466, 520, 892), (440, 455, 902), (390, 408, 887), (340, 374, 871), (296, 346, 860), (264, 322, 860), (249, 303, 860),
                 (234, 280, 846), (206, 263, 808), (184, 262, 776), (172, 270, 713), (160, 280, 660), (147, 284, 607)]
@@ -102,7 +102,7 @@ STALK_LIGHT = [(258, 762, 458), (234, 770, 453), (200, 781, 446), (130, 803, 437
 STALK_INDICATOR = [(352, 795, 420), (374, 798, 412), (440, 800, 394), (537, 802, 374)]      # [p] tip 10 mm
 
 # === Electrical parts =================================================================================================
-PLATE_LAMP = (133.0, 594.0, -2245.0, 64.0, 23.0, 40.0)      # [p] middle x, foot y, middle z, width, height, depth: clipped onto the top of the rear bumper
+PLATE_LAMP = (133.0, 607.0, -2245.0, 64.0, 19.0, 40.0)      # [p] middle x, foot y, middle z, width, height, depth: clipped onto the top of the rear bumper
 FLASHER = (-168.0, 924.0, 636.0)              # [d 196, view F] hangs from the shelf behind the dashboard, about in the middle
 WIPER_RELAY = (104.0, 924.0, 640.0)           # [e] hidden; hangs from the same shelf
 WINDOW_RELAY = (640.0, 716.0, 706.0)          # [d 197, view Y] at the driver's end, beside the door pillar

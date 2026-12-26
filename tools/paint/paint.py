@@ -12,12 +12,14 @@ Writes into models/painted/, for each group:
                  A part of several materials has "colors" by material instead of "color"
 
 What mirrors its surroundings, such as the black bodywork, stays plain, except where it is rusty. So do the number plates.
-First it finds the cameras (cameras.py) and how the parts lie in the photos (fit.py), if that has not been done yet.
+First it finds the cameras (cameras.py), if that has not been done yet, and how the parts lie in the photos (fit.py), if
+their models or the cameras have changed.
 """
 import argparse
 import hashlib
 import json
 import pickle
+import re
 import subprocess
 import sys
 import time as clock
@@ -51,6 +53,7 @@ SIDES = 0.006  # metres that opposite directions count for when the nearest spot
 FADE = 0.012  # metres beside the painted surface over which the paint fades out
 PICTURES = 12  # photos that are kept in memory
 BYTES = 4e6  # of the image, at most
+COLOURED = re.compile("blue|green|violet|purple|tube|plate|print")  # materials that may well be bluish or greenish
 RUST, GRAIN = 0.11, 0.004  # how light rust is, and metres between the spots with which it is looked for
 LAMPS = {"clear", "yellow", "orange", "red"}  # materials whose colour spills over onto the paint beside them, and up to where
 SPILL = 0.04
@@ -88,24 +91,25 @@ def area_of(corners):
 class Studio:
     """The car as the photos show it: its models, the photos' cameras, and what stood how in which photo."""
 
-    def __init__(self):
-        self.shots = list(cameras.load().values())
-        self.models = fit.shifted(car.Car(), fit.Fit.load())
-        self.views = [self.models.seen_by(shot) for shot in self.shots]
-        self.there = np.array([self.models.there(shot.time) for shot in self.shots]).T
+    def __init__(self, shots):
+        self.shots = shots
+        self.models = fit.shifted({group: fit.load(group) for group in car.GROUPS})
+        self.stood = [self.models.stood(shot) for shot in shots]
         names = {}
         self.owner = np.array([names.setdefault(surface.part, len(names)) for surface in self.models.surfaces] + [-1])
 
-    def see(self, shapes, points, normals, shape, steep=0.2):
-        """For each photo, which of these places on shapes it shows, and how coarsely."""
-        fits = self.there[[one.number for one in shapes]][shape]
+    def see(self, points, normals, surface):
+        """For each photo, which of these places on surfaces it shows well, and how coarsely."""
 
-        def one(i):
-            usable = np.flatnonzero(fits[:, i])
-            seen, size = see(self.views[i], self.shots[i], points[usable], normals[usable], steep=steep)
-            return usable[seen], size
+        def one(view, i):
+            usable = np.flatnonzero(self.stood[i][surface])
+            seen, size = see(view, self.shots[i], points[usable], normals[usable], steep=0.2)
+            return usable[seen].astype(np.int32), size
 
-        return spots.in_parallel(one, range(len(self.shots)))
+        return self.models.each_view(self.stood, one)
+
+    def shown(self, points, normals, surface, picture):
+        return Shown(self.models, self.stood, self.shots, points, normals, surface, self.owner, picture)
 
 
 def look(studio, group):
@@ -114,7 +118,7 @@ def look(studio, group):
     found = spots.Spots(shapes, LOOK, at_least=1)
     points, normals = found.on(lambda shape: shape.points), unit(found.on(lambda shape: shape.normals))
     best, count = np.full(len(points), 99, np.float32), np.zeros(len(points), int)
-    for seen, size in studio.see(shapes, points, normals, found.surface):
+    for seen, size in studio.see(points, normals, np.array([shape.number for shape in shapes])[found.surface]):
         best[seen] = np.minimum(best[seen], size)
         count[seen] += 1
     chosen, goal = {}, FINE.get(group, FINE_ELSE)
@@ -146,13 +150,16 @@ def look_for_rust(studio, group):
         return [], np.zeros((0, 3))
     found = spots.Spots(shapes, GRAIN)
     points, normals = found.on(lambda shape: shape.points), unit(found.on(lambda shape: shape.normals))
-    shown = Shown(studio.shots, studio.views, points, normals, studio.there[[shape.number for shape in shapes]][found.surface], studio.owner, light.original)
+    shown = studio.shown(points, normals, np.array([shape.number for shape in shapes])[found.surface], light.original)
     red, green, blue = (shown.light + 0.002).T
     near = (shown.clear > 3) & (shown.size < 2.5)
     rusty = near & (red > 1.75 * green) & (green > 1.25 * blue) & (red > 0.03)
     count, often = np.bincount(shown.spot, near, shown.many), np.bincount(shown.spot, rusty, shown.many)
     lamps = np.vstack([surface.points for surface in surfaces if surface.material in LAMPS])
-    rusty = (often >= 2) & (often > 0.45 * count) & (cKDTree(lamps).query(points)[0] > SPILL)
+    strong = np.bincount(shown.spot, rusty * (red / green), shown.many) > 2.1 * often
+    rusty = (often >= 2) & (often > 0.45 * count) & strong & (cKDTree(lamps).query(points)[0] > SPILL)
+    tree = cKDTree(points[rusty])
+    rusty[rusty] = tree.query_ball_point(points[rusty], 3 * GRAIN, return_length=True) > 5  # not a single one
     result = []
     for shape, mine in found.each():
         wanted = np.bincount(found.triangle[mine], rusty[mine], len(shape.faces)) > 0
@@ -217,13 +224,21 @@ def surround(ground, colour, known):
     return np.where(known[:, None], colour, spread), sure
 
 
+def without_cast(colour):
+    """Black, grey and white things without the tinge of blue and green that sky and leaves gave them. Warm colours are dirt or
+    rust and stay, and so do strong ones, such as print."""
+    red, _, blue = colour.T
+    strong = 1 - colour.min(1) / np.maximum(colour.max(1), 1e-6)
+    keep = np.where(blue > red, np.clip((strong - 0.3) / 0.3, 0.25, 1), 1)[:, None]
+    grey = (colour @ choose.GREY)[:, None]
+    return grey + (colour - grey) * keep
+
+
 def bake(canvas, ground, shown, entry, evened, fine, shots, picture):
     """Paints each pixel of these shapes: with the light of the photos that its nearest spots chose."""
     known = entry >= 0
     photo = np.where(known, shown.photo[entry], -1)
     plain, sure = surround(ground, np.log(evened.usual), known)
-    number = np.full((shown.many, shown.photos), -1, np.int32)
-    number[shown.spot, shown.photo] = np.arange(len(shown.spot))
     images = lru_cache(PICTURES)(lambda i: light.pyramid(picture(shots[i].time), 4))
     blend = 0.55 * ground.apart
     for i in sorted(np.unique(ground.part), key=lambda i: canvas.shapes[i].points.mean(0)[0]):  # side by side, so that photos can be kept
@@ -244,7 +259,7 @@ def bake(canvas, ground, shown, entry, evened, fine, shots, picture):
         for j in np.unique(chosen[chosen >= 0]):
             share = (weight * (chosen == j)).sum(1)
             here = np.flatnonzero(share > 0.01)
-            entries = number[near[here], j]
+            entries = shown.find(near[here], j)
             close = wide[here] * (entries >= 0) + 1e-9 * (chosen[here] == j)
             change, haze = (np.einsum("ij,ijk->ik", close, values[entries]) / close.sum(1)[:, None] for values in (evened.change, evened.haze))
             place, depth = shots[j].project(points[here])
@@ -253,7 +268,8 @@ def bake(canvas, ground, shown, entry, evened, fine, shots, picture):
             colour[here] += share[here, None] * np.log(np.maximum(found - haze, 0.3 * found) + choose.DARK)
             total[here] += share[here, None]
             used[j] = share.sum()
-        canvas.light.reshape(-1, 3)[pixels] = np.maximum(np.exp(colour / total) - choose.DARK, 0)
+        colour = np.maximum(np.exp(colour / total) - choose.DARK, 0)
+        canvas.light.reshape(-1, 3)[pixels] = colour if COLOURED.search(canvas.shapes[i].material) else without_cast(colour)
         canvas.sure.ravel()[pixels] = np.einsum("ij,ij->i", wide, sure[near]) * np.clip(2.5 - gap[:, 0] / ground.apart, 0, 1)
         canvas.used[i] = used
 
@@ -266,7 +282,13 @@ def beyond(canvas):
     inside = np.flatnonzero(outside.ravel() == 0)
     source[label.ravel()[inside]] = inside
     nearest = source[label.ravel()]
-    return canvas.light.reshape(-1, 3)[nearest].reshape(canvas.light.shape), canvas.sure.ravel()[nearest].reshape(canvas.sure.shape)
+    lights, sure = canvas.light.reshape(-1, 3)[nearest].reshape(canvas.light.shape), canvas.sure.ravel()[nearest].reshape(canvas.sure.shape)
+    for laid in canvas.unfolded:  # the empty spot, where all other triangles are
+        if laid.inside < len(laid.triangles):
+            x, y = laid.places[laid.triangles[-1, 0]].astype(int)
+            here = np.s_[y - unfold.EMPTY // 2 - 2:y + unfold.EMPTY // 2 + 2, x - unfold.EMPTY // 2 - 2:x + unfold.EMPTY // 2 + 2]
+            lights[here], sure[here] = 0.1, 0
+    return lights, sure
 
 
 def code(colour):
@@ -325,11 +347,14 @@ def kept(name, sources, make):
     return result
 
 
-def paint(group, studio):
+def paint(group, shots):
+    if not fit.load(group):
+        say(f"{group}: looking how its parts lie in the photos")
+        fit.fit_group(group, shots, say)
     say(f"{group}: looking for what the photos show")
-    model, shots = car.model_file(group), studio.shots
-    source = hashlib.sha256(model.read_bytes()).hexdigest()
-    sources = [model, cameras.FILE, fit.FILE, car.here / "photos.json", *(car.here / f"{name}.py" for name in ("car", "light", "seen", "spots", "unfold"))]
+    model = car.model_file(group)
+    source, studio = hashlib.sha256(model.read_bytes()).hexdigest(), Studio(shots)
+    sources = [model, cameras.FILE, *sorted(fit.FOLDER.glob("*.npz")), car.here / "photos.json", *(car.here / f"{name}.py" for name in ("car", "light", "seen", "spots", "unfold"))]
     copies = [light.flat_file(shot.time) for shot in shots if light.flat_file(shot.time).exists()]
     found = kept(f"{group}-shapes", sources, lambda: look(studio, group))
     rusty, places = kept(f"{group}-rust", sources, lambda: look_for_rust(studio, group))
@@ -342,8 +367,8 @@ def paint(group, studio):
         if not members:
             continue
         ground = Ground(shapes, laid, members, apart, only)
-        fits = studio.there[[shape.number for shape in shapes]][ground.part]
-        shown = kept(f"{group}-{name}", sources + copies, lambda: Shown(shots, studio.views, ground.points, ground.normals, fits, studio.owner, picture))
+        surface = np.array([shape.number for shape in shapes])[ground.part]
+        shown = kept(f"{group}-{name}", sources + copies, lambda: studio.shown(ground.points, ground.normals, surface, picture))
         say(f"{len(members)} shapes ({name}), {len(shown.spot)} looks at {len(ground.points)} spots")
         evened = choose.Evened(shown, ground)
         if name == "worn":
@@ -354,6 +379,8 @@ def paint(group, studio):
         say("chose the photos")
         bake(canvas, ground, shown, entry, evened, fine, shots, picture)
         say("painted")
+    if hashlib.sha256(model.read_bytes()).hexdigest() != source:
+        return say(f"{group}: its models have changed meanwhile, so run this again")
     OUT.mkdir(parents=True, exist_ok=True)
     glb = Glb(model)
     parts = describe(canvas, glb, fine, studio.shots)
@@ -380,12 +407,11 @@ def main():
     groups = parser.parse_args().groups or [group for group in car.GROUPS if changed(group)]
     if not groups:
         return print("Nothing has changed.")
-    for file, script in ((cameras.FILE, "cameras.py"), (fit.FILE, "fit.py")):
-        if not file.exists():
-            subprocess.run([sys.executable, car.here / script], check=True)
-    studio = Studio()
+    if not cameras.FILE.exists():
+        subprocess.run([sys.executable, car.here / "cameras.py"], check=True)
+    shots = list(cameras.load().values())
     for group in groups:
-        paint(group, studio)
+        paint(group, shots)
 
 
 if __name__ == "__main__":

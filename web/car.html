@@ -10,7 +10,9 @@
   </head>
   <body data-state="loading" class="car">
     <canvas id="view" role="img" aria-label="3D model of the car"></canvas>
-    <div id="tags"></div>
+    <div id="tags" class="tags"></div>
+    <div id="measures" class="tags"></div>
+    <div id="units" class="tags"></div>
     <div id="names"></div>
 
     <div id="tools">
@@ -33,6 +35,7 @@
       </div>
       <div id="sight">
         <div class="menu" id="views"><button type="button">View</button></div>
+        <div class="menu" id="systems"><button type="button">Systems</button></div>
         <button type="button" id="labels" aria-pressed="false">Labels</button>
         <button type="button" id="reset" aria-label="Reset view"><span class="long">Reset view</span><span class="short" aria-hidden="true">↺</span></button>
       </div>
@@ -43,6 +46,7 @@
     <section id="part" class="card" aria-label="About this part"></section>
 
     <div id="dock">
+      <p id="lit" aria-label="Systems that are lit up"></p>
       <p id="hint">
         <span class="mouse">Drag to turn, scroll to zoom, Shift-drag to move. Click a part to see what it is.</span>
         <span class="touch">Drag&nbsp;to&nbsp;turn, pinch&nbsp;to&nbsp;zoom, two&nbsp;fingers&nbsp;to&nbsp;move. Tap a part to see what it is.</span>
@@ -59,10 +63,15 @@
         <button type="button" id="aside" aria-pressed="false">Hide them</button>
       </div>
       <div id="bench">
-        <label>
-          <span class="long">Take apart</span>
+        <label for="apart" class="long">Take apart</label>
+        <div id="taking">
           <input id="apart" type="range" min="0" max="100" value="0" aria-label="Take the whole car or the chosen group apart" />
-        </label>
+          <p>
+            <button type="button" data-apart="0">whole</button>
+            <button type="button" data-apart="50">units</button>
+            <button type="button" data-apart="100">parts</button>
+          </p>
+        </div>
         <button type="button" id="single" aria-pressed="false">Part by part</button>
         <div class="menu" id="openings"><button type="button">Open</button></div>
         <button type="button" id="run" aria-pressed="false">Run<span class="long"> the engine</span></button>

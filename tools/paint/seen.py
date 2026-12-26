@@ -3,7 +3,6 @@ import cv2
 import numpy as np
 
 import light
-from spots import in_parallel
 
 BORDER = 5  # pixels at the edge of a photo that are not used
 STEEP = 0.12  # cosine of the angle at which a surface is seen too flatly
@@ -75,31 +74,38 @@ class Shown:
     """What the photos show at the spots: one entry for each spot and each photo that shows it, sorted by the photo. `light` is
     the colour there, and `behind` that on the other side of the nearest outline. `size` is how many millimetres a pixel
     covers, `clear` how many millimetres it is to that outline, `crisp` how much fine detail there is, and `flat` whether the
-    light has been taken out of the photo. `fits` says for each spot and photo whether the part stood like that."""
+    light has been taken out of the photo. `surface` has the number of each spot's surface among those of `models`, `stood`
+    which of these stood like that in each photo."""
 
-    def __init__(self, shots, views, points, normals, fits, owner, picture=light.picture):
-        def look(i):
-            shot, usable = shots[i], np.flatnonzero(fits[:, i])
-            seen, size = see(views[i], shot, points[usable], normals[usable])
+    def __init__(self, models, stood, shots, points, normals, surface, owner, picture=light.picture):
+        def look(view, i):
+            shot, usable = shots[i], np.flatnonzero(stood[i][surface])
+            seen, size = see(view, shot, points[usable], normals[usable])
             seen = usable[seen]
             if len(seen) < 20:
                 return None
             pixels, depth = shot.project(points[seen])
             fine, images = 1000 * depth / shot.focal, light.pyramid(picture(shot.time))
-            clear, nearest = Outlines(shot, views[i], owner).nearest(pixels)
+            clear, nearest = Outlines(shot, view, owner).nearest(pixels)
             out = nearest - pixels
             out *= 1 + (2 / fine / np.maximum(clear, 1))[:, None]  # as far beyond the outline, and two millimetres more
             level = np.log2(PATCH / fine)
             colour, other = light.sample_at(images, pixels, level), light.sample_at(images, nearest + out, level)
             crisp = np.abs(logs(light.sample_at(images, pixels, np.log2(DETAIL / fine))) - logs(colour)).mean(1)
-            return [seen, size] + [values.astype(np.float32) for values in (clear * fine, colour, other, crisp)]
+            return [seen.astype(np.int32), size] + [values.astype(np.float32) for values in (clear * fine, colour, other, crisp)]
 
-        found = {i: result for i, result in enumerate(in_parallel(look, range(len(shots)), 4)) if result}
+        found = {i: result for i, result in enumerate(models.each_view(stood, look)) if result}
         self.photo = np.concatenate([np.full(len(seen), i, np.int16) for i, (seen, *_) in found.items()])
         self.spot, self.size, self.clear, self.light, self.behind, self.crisp = (np.concatenate(parts) for parts in zip(*found.values()))
         self.flat = np.array([picture is light.picture and light.flat_file(shot.time).exists() for shot in shots])[self.photo]
         self.starts = np.searchsorted(self.photo, np.arange(len(shots) + 1))
         self.many, self.photos = len(points), len(shots)
+
+    def find(self, spots, photo):
+        """The entries of these spots in a photo, or -1 where it doesn't show them."""
+        start, end = self.starts[photo], self.starts[photo + 1]
+        entries = np.minimum(np.searchsorted(self.spot[start:end], spots), end - start - 1) + start
+        return np.where(self.spot[entries] == spots, entries, -1)
 
     def each(self):
         """The entries of every photo that has some."""

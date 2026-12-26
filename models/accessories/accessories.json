@@ -527,15 +527,31 @@
    ],
    "step": 15
   },
-  "pcv-hoses": {
-   "name": "Crankcase ventilation hoses",
-   "es": "Mangueras de ventilación de cárter",
+  "pcv-hose-lower": {
+   "name": "Crankcase ventilation hose, oil separator to valve",
+   "es": "Manguera de venteo de cárter, separador a válvula",
    "id": "crankcase-breather",
    "catalogue": [
     {
      "page": 279,
      "fig": "5"
-    },
+    }
+   ],
+   "material": "rubber",
+   "exact": "scan",
+   "source": "measured on both its edges in four photos, 0.5 mm off; its last 8 cm are hidden",
+   "explode": [
+    0.3,
+    0.12,
+    -0.08
+   ],
+   "step": 15
+  },
+  "pcv-hose-upper": {
+   "name": "Crankcase ventilation hose, valve to intake manifold",
+   "es": "Manguera de venteo de cárter, válvula a múltiple de admisión",
+   "id": "crankcase-breather",
+   "catalogue": [
     {
      "page": 279,
      "fig": "6"
@@ -543,10 +559,10 @@
    ],
    "material": "rubber",
    "exact": "scan",
-   "source": "loop to the manifold measured in two photos, 1 to 3 mm off; the large hose on both its edges in four, 0.5 mm; its last 8 cm are hidden",
+   "source": "measured in two photos, 1 to 3 mm off",
    "explode": [
     0.3,
-    0.12,
+    0.2,
     -0.08
    ],
    "step": 15

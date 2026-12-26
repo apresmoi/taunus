@@ -8,7 +8,7 @@ A 3D diagnosis system for one car: a black 1983 Ford Taunus coupé GT SP5, 2.3 l
 cd web && npm install && npm run build && npm run preview
 ```
 
-Vite prints the address. The pages: **Car** (every part, to look through and take apart), **Engine** (a photographic scan of the real engine bay, with its parts, noises and photos), **Inside** (the cabin), **Books** (Ford's parts catalogue with the numbers for this car, the workshop manual with its values and procedures, and Ford's manual for the owner). **Diagnose** on the first two pages leads from what you notice to the cause. **Compare** on the car page shows what is out of line and what was changed.
+Vite prints the address. The pages: **Car** (every part, to look through and take apart), **Engine** (a photographic scan of the real engine bay, with its parts, noises and photos), **Inside** (the cabin), **Books** (Ford's parts catalogue with the numbers for this car, the workshop manual with its values and procedures, and Ford's manual for the owner). **Diagnose** on the first two pages leads from what you notice to the cause. On the car page, **Take apart** opens the whole car or one group into a diagram, **Systems** lights up the fuel, the brakes, the wiring and so on, and **Compare** lays the car over what Ford built: what is out of line, and what was changed. The card of every part has words to search for it on MercadoLibre and Google.
 
 **Tune** walks through engine and carburettor checks with the tools you have. Readings stay in this browser at this address. Save a file under **Readings** to back them up or move them to another device.
 
@@ -33,6 +33,7 @@ A copy from here has the Car and Tune pages, without pictures. `web/vite.config.
 | `docs/tuning/` | engine checks, mixture, tools and prices. `docs/tuning/FORMAT.md` |
 | `docs/inspection/` | what the photos of 24 December 2026 show that needs attention |
 | `docs/shop/` | parts for this car that shops sell. `docs/shop/FORMAT.md` |
+| `docs/search/` | words for looking up each part on the web, and the sizes of hoses, belts and cables. `docs/search/FORMAT.md` |
 | `docs/alignment/` | how the car stands, how Ford built it, and what was changed. `docs/alignment/FORMAT.md` |
 | `docs/circuits/` | the electrical circuits. `docs/circuits/FORMAT.md` |
 | `docs/car.json` | what this car is, for choosing the right part numbers |
@@ -50,11 +51,12 @@ The website shows copies. After changing a source, run its script and then `npm 
 | `docs/guide`, `docs/inspection` | `python3 docs/guide/check.py`, then `python tools/guide.py` |
 | `docs/tuning` | `python3 tools/tuning.py` (includes the data check) |
 | `docs/shop` | `python tools/shop.py` |
+| `docs/search` | `python3 docs/search/check.py`, then `python3 tools/search.py` |
 | `docs/alignment` | `python tools/alignment.py` |
 | `docs/circuits` | `python3 docs/circuits/check.py`, then `python tools/circuits.py` |
 | `docs/catalogue`, `docs/car.json` | `python3 docs/check.py catalogue`, then `python tools/book.py` |
 | `docs/manual`, `docs/owner`, `docs/car.json` | `python3 docs/check.py manual` or `owner`, then `python tools/manual.py manual` or `owner`. After new scans, `swift tools/numbers.swift manual` or `owner` first |
-| a model in `models/` | its own build script, then `python3 tools/models.py` |
+| a model in `models/` | its own build script, then `python3 tools/models.py`, `python tools/apart.py`, `python tools/alignment.py` and `python3 tools/search.py`. `models/fit.py` finds parts of different groups that run into each other |
 | new engine recordings | `tools/noise/README.md` says how to record and locate them |
 | new photos | see below |
 

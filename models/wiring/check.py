@@ -37,13 +37,6 @@ MEANT = [
     ("rear-window", "rear-window|rear-fender|heated-window"), ("speakers", "rear-shelf"), ("", "boot-well|engine-earth-strap"), ("driver|dashboard|bulkhead|cables-coil|coil|fuse", "bulkhead"), ("lamps|horns", "radiator-support|inner-wing"),
     ("plate", "rear-beam"), ("tank", "floor-boot"),
 ]
-# Here the looms are measured, and the other part stands beside its place in the photos or on the scan
-OFF = {
-    "accessories:oil-pressure-gauge": "the sender stands 33 mm too high: photos 161611, 161615 and 161617",
-    "systems:brake-pipe-front-right": "the pipe lies on the loom, up to 11 mm higher: photos 161704, 161708 and 161642",
-    "systems:wiper-motor-cover": "its top is 10 to 20 mm above the scan",
-    "systems:heater-case": "its front upper edge is 10 to 14 mm in front of the scan",
-}
 
 
 def paths(entry):
@@ -152,7 +145,7 @@ def crossings():
                 for k in np.flatnonzero(deep > 3):
                     told(owner[face[k]], deep[k], "into", hits[k])
     for (node, part), (deep, what, at) in sorted(found.items(), key=lambda x: -x[1][0]):
-        print(f"  {node:26} {part:44} {'through' if deep > 900 else f'{deep:4.0f} mm'}  at {at}  {OFF.get(part, '')}")
+        print(f"  {node:26} {part:44} {'through' if deep > 900 else f'{deep:4.0f} mm'}  at {at}")
     print(f"{len(found)} pairs")
 
 

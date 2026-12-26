@@ -12,6 +12,7 @@ Each folder holds one group of parts, built to true size by scripts, so that a c
 | `accessories/` | what is bolted to the engine or wired up around it: carburettor, air filter, ignition, starter, alternator, belts, air conditioning, battery, fuses | generated shapes, CadQuery or Blender |
 | `inside/` | dashboard, instruments, switches, relays, seats, belts, door mechanisms | CadQuery or Blender |
 | `structure/` | floor, rails, bulkhead, inner wings, spare wheel | CadQuery or Blender |
+| `ford/` | what Ford fitted where this car has something else, for the comparison on the website. `change` in its json is the `id` of the difference in `docs/alignment/original.json` | CadQuery or Blender |
 | `wiring/` | wiring looms, plugs, earth points. The circuits are in `docs/circuits` | CadQuery or Blender |
 
 ## The car's frame

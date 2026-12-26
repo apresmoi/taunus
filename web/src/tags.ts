@@ -2,16 +2,20 @@
 
 import { type PerspectiveCamera, Vector3 } from 'three';
 import type { Surface } from './camera';
-import { make } from './dom';
+import { make, makeButton } from './dom';
 
 const BURIED = 0.03; // how far behind the surface a spot must be to count as hidden
 
-export type TagKind = 'part' | 'suspect' | 'mic';
+export type TagKind = 'part' | 'suspect' | 'mic' | 'off' | 'fine' | 'ford' | 'unit';
 
 interface Tag {
   element: HTMLElement;
   spot: Vector3;
+  /** Of its name in pixels, once that has been measured. */
+  size?: { width: number; height: number };
 }
+
+type Box = [left: number, top: number, right: number, bottom: number];
 
 export class Tags {
   private tags: Tag[] = [];
@@ -19,36 +23,60 @@ export class Tags {
   constructor(
     private readonly layer: HTMLElement,
     private readonly camera: PerspectiveCamera,
-    private readonly surface: Pick<Surface, 'pickAlong'>,
+    /** What can hide a spot. Without it all of them count as seen. */
+    private readonly surface?: Pick<Surface, 'pickAlong'>,
   ) {}
 
-  /** Shows these names, instead of those from before. */
-  show(names: { name: string; spot: Vector3; kind: TagKind }[]) {
-    this.tags = names.map(({ name, spot, kind }) => ({ element: make('span', kind, name), spot }));
+  /** Shows these names, instead of those from before. An empty one is not shown. */
+  show(names: { name: string; spot: Vector3; kind: TagKind; onChoose?: () => void }[]) {
+    this.tags = names.map(({ name, spot, kind, onChoose }) => ({ element: onChoose ? makeButton(kind, onChoose, name) : make('span', kind, name), spot }));
     this.layer.replaceChildren(...this.tags.map(({ element }) => element));
     this.update();
   }
 
-  /** Call this whenever the picture has changed. */
-  update() {
-    for (const tag of this.tags) this.place(tag);
+  /** Puts them at other spots, in the same order. */
+  move(spots: Vector3[]) {
+    this.tags.forEach((tag, index) => (tag.spot = spots[index]));
+    this.update();
   }
 
-  private place({ element, spot }: Tag) {
+  /** Call this whenever the picture has changed. A name that would cover another shrinks to a dot. */
+  update() {
+    const taken: Box[] = [];
+    // All at once and before anything moves, or the browser would lay out the page for each of them.
     const { clientWidth, clientHeight } = this.layer;
+    for (const tag of this.tags) tag.size ??= { width: tag.element.offsetWidth, height: tag.element.offsetHeight };
+    for (const tag of this.tags) {
+      const box = this.place(tag, clientWidth, clientHeight);
+      const covers = box !== null && taken.some(([left, top, right, bottom]) => box[0] < right && box[2] > left && box[1] < bottom && box[3] > top);
+      tag.element.classList.toggle('small', covers);
+      if (box && !covers) taken.push(box);
+    }
+  }
+
+  /** Returns the room that its name takes, or null if it is not in view. */
+  private place({ element, spot, size }: Tag, clientWidth: number, clientHeight: number): Box | null {
     const seen = spot.clone().project(this.camera);
     const inView = Math.abs(seen.x) < 1 && Math.abs(seen.y) < 1 && Math.abs(seen.z) < 1;
-    element.hidden = !inView;
-    if (!inView) return;
+    const shown = inView && element.textContent !== '';
+    element.style.visibility = shown ? '' : 'hidden';
+    if (!shown) return null;
     const x = ((seen.x + 1) / 2) * clientWidth;
     const y = ((1 - seen.y) / 2) * clientHeight;
     element.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    const { width, height } = size!;
+    if (element.classList.contains('unit')) return [x - width / 2, y - height, x + width / 2, y]; // a title over its spot
     // Names near the right edge go on the left of their spot.
-    element.classList.toggle('flipped', x > clientWidth - 140);
+    const flipped = x + width > clientWidth;
+    element.classList.toggle('flipped', flipped);
+    const left = flipped ? x - width : x;
 
-    const { position } = this.camera;
-    const away = spot.clone().sub(position);
-    const hit = this.surface.pickAlong(position.clone(), away.clone().normalize());
-    element.classList.toggle('buried', !!hit && hit.distanceTo(position) < away.length() - BURIED);
+    if (this.surface) {
+      const { position } = this.camera;
+      const away = spot.clone().sub(position);
+      const hit = this.surface.pickAlong(position.clone(), away.clone().normalize());
+      element.classList.toggle('buried', !!hit && hit.distanceTo(position) < away.length() - BURIED);
+    }
+    return [left, y - height / 2, left + width, y + height / 2];
   }
 }

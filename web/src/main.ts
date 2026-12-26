@@ -14,6 +14,7 @@ import { type Noise, Noises } from './noises';
 import { PartCard } from './part-card';
 import { type Part, Parts } from './parts';
 import { BayScene } from './scene';
+import { Search } from './search';
 import { Shop } from './shop';
 import { Tags } from './tags';
 import { directionOf, fitPhoto, loadViewpoints, poseInFrame, type Viewpoint } from './viewpoints';
@@ -39,11 +40,12 @@ if (scene) {
 }
 
 async function start(scene: BayScene) {
-  const [geometry, viewpoints, guide, shop] = await Promise.all([
+  const [geometry, viewpoints, guide, shop, search] = await Promise.all([
     scene.load(`${files}engine-bay.glb`, (loaded, total) => ui.showProgress(loaded, total)),
     loadViewpoints(`${files}cameras.json`),
     Guide.load(`${files}guide/`),
     Shop.load(`${files}shop/`),
+    Search.load(`${files}search/`),
   ]);
   const parts = await Parts.load(`${files}parts.json`, `${files}parts.bin`, geometry);
   scene.add(parts.glow);
@@ -80,7 +82,7 @@ async function start(scene: BayScene) {
 
   // Parts of the engine
 
-  const card = new PartCard(ui.side.card, guide, shop);
+  const card = new PartCard(ui.side.card, guide, shop, search);
   const markOf = (part: Part): Mark<Part> => ({ name: part.name, spot: part.label, kind: 'part', parts: [part] });
   const choosePart = (part: Part | null) => {
     marks.set('chosen', part ? [markOf(part)] : []);

@@ -102,6 +102,10 @@ def publish(folder, groups):
         other, nodes = STAND_INS.get(part["group"], ("", []))
         if part["node"] in nodes and other in groups:
             part["standIn"] = True
+    if (fords := source / "ford/ford.json").exists():  # what Ford fitted where this car has something else
+        shutil.copy(fords.with_suffix(".glb"), target / "models/ford.glb")
+        parts = json.loads(fords.read_text())["parts"]
+        found["fords"] = {"file": "models/ford.glb", "parts": [{"node": node, **{key: part[key] for key in ("name", "change", "exact", "source")}} for node, part in parts.items()]}
     (target / folder / "models.json").write_text(json.dumps(found, ensure_ascii=False))
     return found
 

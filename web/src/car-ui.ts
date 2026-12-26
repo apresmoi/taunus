@@ -7,7 +7,11 @@ import type { Rect } from './flying';
 import { Menu } from './menu';
 import type { Opening } from './openings';
 import { Side } from './side';
+import { Switches } from './switches';
+import { type System, SYSTEMS } from './systems';
 import { find, Page } from './ui';
+
+const SLIDE = 45; // milliseconds for a hundredth of the slider
 
 export class CarUi extends Page {
   readonly tags = find('#tags');
@@ -16,8 +20,6 @@ export class CarUi extends Page {
   onBody: (look: BodyLook) => void = () => {};
   /** How far the car is taken apart, from 0 to 1. */
   onApart: (amount: number) => void = () => {};
-  /** The slider has come to rest. */
-  onApartDone: () => void = () => {};
   /** Something is to be opened or shut. */
   onOpen: (id: string, open: boolean) => void = () => {};
   /** From now on a click on a part takes it off, or not any more. */
@@ -27,6 +29,8 @@ export class CarUi extends Page {
   /** Hides what has been taken off, or shows it again. */
   onAside: (hidden: boolean) => void = () => {};
   onLabels: (on: boolean) => void = () => {};
+  /** These systems of the car are to be lit up. */
+  onSystems: (systems: System[]) => void = () => {};
   onRun: (run: boolean) => void = () => {};
   onGear: (gear: Gear) => void = () => {};
 
@@ -35,8 +39,8 @@ export class CarUi extends Page {
   private readonly single = find('#single');
   private readonly aside = find('#aside');
   private readonly views = new Menu(find('#views'));
-  private readonly openMenu = new Menu(find('#openings'));
-  private readonly switches = new Map<string, HTMLButtonElement>();
+  private readonly openings = new Switches(find('#openings'), (on, id) => this.onOpen(id, on.includes(id)));
+  private readonly systems = new Switches(find('#systems'), (on) => this.showSystems(on));
   private readonly run = find('#run');
   private readonly gears = GEARS.map((gear) => makeButton('', () => this.onGear(gear), gear));
 
@@ -44,7 +48,10 @@ export class CarUi extends Page {
     super();
     for (const button of this.looks) button.addEventListener('click', () => this.chooseBody(button.dataset.look as BodyLook));
     this.apart.addEventListener('input', () => this.onApart(this.apart.valueAsNumber / 100));
-    this.apart.addEventListener('change', () => this.onApartDone());
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-apart]')) {
+      button.addEventListener('click', () => this.slideTo(Number(button.dataset.apart)));
+    }
+    this.apart.addEventListener('pointerdown', () => (this.sliding = 0));
     this.single.addEventListener('click', () => this.takeSingly(this.single.getAttribute('aria-pressed') !== 'true'));
     this.aside.addEventListener('click', () => this.onAside(toggle(this.aside)));
     find('#undo').addEventListener('click', () => this.onPutBack(false));
@@ -62,33 +69,36 @@ export class CarUi extends Page {
 
   /** Offers what can be opened, one by one or all at once. */
   listOpenings(openings: Opening[]) {
-    const all = this.openMenu.add('Everything', '', () => {
-      const open = all.getAttribute('aria-pressed') !== 'true';
-      for (const { id } of openings) this.open(id, open);
-    }, true);
-    all.setAttribute('aria-pressed', 'false');
-    for (const { id, name, es } of openings) {
-      const button = this.openMenu.add(name, es, () => this.open(id, button.getAttribute('aria-pressed') !== 'true'), true);
-      button.setAttribute('aria-pressed', 'false');
-      this.switches.set(id, button);
-    }
-    this.everything = all;
+    this.openings.list(openings, 'Everything');
   }
 
-  private everything: HTMLButtonElement | null = null;
-
   open(id: string, open: boolean) {
-    const button = this.switches.get(id);
-    if (!button || open === (button.getAttribute('aria-pressed') === 'true')) return;
-    button.setAttribute('aria-pressed', String(open));
-    const pressed = [...this.switches.values()].map((other) => other.getAttribute('aria-pressed') === 'true');
-    this.everything?.setAttribute('aria-pressed', String(pressed.every(Boolean)));
-    this.openMenu.mark(pressed.some(Boolean));
-    this.onOpen(id, open);
+    this.openings.set(id, open);
   }
 
   shutAll() {
-    for (const id of this.switches.keys()) this.open(id, false);
+    this.openings.clear();
+  }
+
+  /** Offers the systems of the car, to be lit up. */
+  listSystems(systems: System[]) {
+    this.systems.list(systems, 'All of them');
+  }
+
+  /** Lights up these systems, and names them in their colours. A click on a name takes one away again. */
+  private showSystems(on: string[]) {
+    const shown = SYSTEMS.filter(({ id }) => on.includes(id));
+    find('#lit').replaceChildren(...shown.map(({ id, name, color }) => {
+      const button = makeButton('', () => this.systems.set(id, false), name);
+      button.style.setProperty('--sign', `#${color.toString(16).padStart(6, '0')}`);
+      button.title = 'Take it away';
+      return button;
+    }));
+    this.onSystems(shown);
+  }
+
+  hideSystems() {
+    this.systems.clear();
   }
 
   /** Whether a click on a part takes it off. */
@@ -128,13 +138,32 @@ export class CarUi extends Page {
 
   /** Puts the car together again. */
   assemble() {
+    this.sliding = 0;
     this.apart.value = '0';
     this.onApart(0);
   }
 
+  /** Counts the ways of the slider, so that a new one ends the one before. */
+  private sliding = 0;
+
+  /** Moves the slider by itself, slowly enough to see what goes where. */
+  private slideTo(goal: number) {
+    const from = this.apart.valueAsNumber;
+    const begin = performance.now();
+    const way = (this.sliding = begin);
+    const step = (time: number) => {
+      if (this.sliding !== way) return;
+      const part = Math.min(Math.max(time - begin, 0) / (Math.abs(goal - from) * SLIDE), 1);
+      this.apart.value = String(from + (goal - from) * part);
+      this.onApart((from + (goal - from) * part) / 100);
+      if (part < 1) requestAnimationFrame(step);
+    };
+    if (goal !== from) requestAnimationFrame(step);
+  }
+
   /** Where controls and panels cover the model. */
   covers(): DOMRect[] {
-    return [...document.querySelectorAll('#tools > :not(#sight), #sight > *, #panel, #parts, #part, #dock, #hint:not(.done), #loose, #running > *')]
+    return [...document.querySelectorAll('#tools > :not(#sight), #sight > *, #panel, #parts, #part, #dock, #hint:not(.done), #loose, #lit, #running > *')]
       .map((element) => element.getBoundingClientRect())
       .filter(({ width }) => width > 0);
   }

@@ -2,12 +2,16 @@
 
 import { make, makeBookLink, makeButton } from './dom';
 import type { Guide, GuidePart, Problem } from './guide';
+import type { Search } from './search';
 import type { Shop } from './shop';
 import { sources } from './sources';
 
 /** What the guide knows about a part, or as much of it as there is. */
 export type PartInfo = Pick<GuidePart, 'id' | 'name' | 'es'> &
   Partial<GuidePart> & {
+    /** Its node in the 3D models, and the group that this is in. */
+    node?: string;
+    group?: string;
     /** Where the size of its 3D model comes from. */
     size?: string;
   };
@@ -25,10 +29,14 @@ export class PartCard {
     private readonly card: HTMLElement,
     private readonly guide: Guide,
     private readonly shop: Shop,
+    private readonly search: Search,
   ) {}
 
-  /** Describes a part, or takes the card away. `actions` is what can be done with it on the model. */
-  show(part: PartInfo | null, actions: Action[] = []) {
+  /**
+   * Describes a part, or takes the card away. `actions` is what can be done with it on the model, and
+   * `connected` leads to the parts that it is connected with.
+   */
+  show(part: PartInfo | null, actions: Action[] = [], connected: Action[] = []) {
     document.body.classList.toggle('about-part', part !== null);
     if (!part) return;
     const close = makeButton('close', () => this.onClose(), '×');
@@ -43,6 +51,10 @@ export class PartCard {
     }
     if (part.does) content.push(make('p', '', part.does));
     if (part.where) content.push(make('p', '', part.where));
+    content.push(...this.search.view(part));
+    if (connected.length) {
+      content.push(make('h4', '', 'Connected with'), ...connected.map(({ name, run }) => makeButton('row', run, name)));
+    }
 
     if (part.values?.length) {
       const lines = part.values.map(({ what, value, source }) =>

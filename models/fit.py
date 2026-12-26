@@ -29,6 +29,7 @@ from scipy.spatial import cKDTree
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 
 here = Path(__file__).resolve().parent
+GROUPS = ("body", "engine", "accessories", "drivetrain", "front", "systems", "inside", "wiring", "structure")
 # Simple parts that another group has in detail, so the website hides them (STAND_INS in tools/models.py)
 STAND_INS = r"engine/(crankshaft-pulley|pulley-bolt|distributor|oil-filter)|body/boot-well"
 THROUGH = np.inf
@@ -79,7 +80,7 @@ MEANT = [
     ("wiring/(loom-(bulkhead|engine-bay-driver)|added-cables-coil)", "structure/bulkhead", 30, "in a rubber grommet"),
     ("wiring/loom-(lamps-(left|right)|engine-bay-driver)", "structure/(inner-wing-left|radiator-support-(left|right))", 45, "through a hole that is not drawn"),
     ("wiring/loom-tank-sender", "structure/floor-boot", 8, "in a rubber grommet"),
-    ("wiring/loom-(door-(driver|passenger)|added)", "body/((driver|passenger)-door|door-frame-(left|right))", THROUGH, "in rubber grommets, between door and pillar in a sleeve"),
+    ("wiring/loom-door-(driver|passenger)", "body/((driver|passenger)-door|door-frame-(left|right))", THROUGH, "in rubber grommets, between door and pillar in a sleeve"),
     ("wiring/loom-(roof-lamps|rear-window|number-plate)", "body/(roof|rear-fender-(left|right)|rear-panel)|structure/rear-window-seal", 35, "behind the trim, through holes that are not drawn"),
     ("wiring/loom-console", "inside/console", THROUGH, "comes through the console to its gauges and switches"),
     ("wiring/.*", "accessories/(headlamp-relay-terminals|voltage-regulator|starter-solenoid-cap|ac-pressure-switch|battery-(clamp-positive|cable-negative)|fuse-box-splash-cover)", 15, "its plug or eye sits on it"),
@@ -95,11 +96,11 @@ WAYS /= np.linalg.norm(WAYS, axis=1, keepdims=True)
 def load(folder):
     """The points in millimetres and the triangles of each part. Nodes that differ only by a number at the end are one part."""
     parts = {}
-    for file in sorted(Path(folder).glob("*/*.glb")):
-        scene = trimesh.load(file, process=False)
+    for group in GROUPS:
+        scene = trimesh.load(next((Path(folder) / group).glob("*.glb")), process=False)
         for node in scene.graph.nodes_geometry:
             place, key = scene.graph[node]
-            name = f"{file.parent.name}/{re.sub(r'_[0-9]+$', '', node)}"
+            name = f"{group}/{re.sub(r'_[0-9]+$', '', node)}"
             if re.fullmatch(STAND_INS, name):
                 continue
             points, faces = parts.get(name, (np.zeros((0, 3)), np.zeros((0, 3), int)))

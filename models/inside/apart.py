@@ -23,7 +23,7 @@ WAYS = {
     # Air conditioning
     "ac-front-grille": ((0, 0, -.30), 11), "ac-front-panel": ((0, 0, -.22), 12), "ac-housing-lower": ((0, -.06, -.06), 13), "ac-evaporator-core": ((0, 0, -.13), 14),
     "ac-fan-motor": ((0, .015, -.09), 14), "ac-fan-left": ((0, .015, -.09), 14), "ac-fan-right": ((0, .015, -.09), 14), "ac-housing-upper": ((0, .06, .06), 15),
-    "ac-expansion-valve": ((.10, 0, -.08), 12), "ac-low-pressure-switch": ((.14, .08, -.06), 11), "ac-hose-ends": ((.16, -.03, -.04), 13), "ac-cabin-hoses": ((0, -.10, -.12), 14),
+    "ac-expansion-valve": ((.10, 0, -.08), 12), "ac-low-pressure-switch": ((.14, .08, -.06), 11), "ac-hose-ends": ((.16, -.03, -.04), 13), "ac-cabin-liquid-hose": ((0, -.10, -.12), 14), "ac-cabin-suction-hose": ((0, -.06, -.16), 14),
     "ac-control-panel": ((0, .10, -.82), 8), "ac-control-box": ((0, .14, -.50), 9),
     # Console
     "console-socket": ((0, .10, -.86), 8), "oil-pressure-gauge": ((0, .2677, -.50), 8), "voltmeter": ((0, .2677, -.50), 8), "console-front": ((0, .10, -.66), 9), "console": ((0, 0, -.42), 10),

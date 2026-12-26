@@ -3,6 +3,7 @@
 
 import type { Rect } from './flying';
 import { make, makeButton } from './dom';
+import { plain } from './guide';
 import { find, mark } from './ui';
 
 /** `Panel` lists the panels of a page, as in the data-show attributes of its buttons. */
@@ -21,6 +22,8 @@ export class Side<Panel extends string> {
   private readonly buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
   private readonly parts = find('#parts');
   private names: HTMLButtonElement[] = [];
+  /** The same in English and Spanish, for looking them up. */
+  private readonly words: string[] = [];
   private groups: { title: HTMLButtonElement; body: HTMLElement }[] = [];
 
   constructor() {
@@ -67,9 +70,18 @@ export class Side<Panel extends string> {
     return area;
   }
 
-  /** Fills the list of parts. Groups with a title are closed at first. */
-  listParts(groups: { title: string; names: string[] }[]) {
-    for (const [number, { title, names }] of groups.entries()) {
+  /** Fills the list of parts. Groups with a title are closed at first, and their parts can be looked up. */
+  listParts(groups: { title: string; names: string[]; spanish?: string[] }[]) {
+    if (groups.length > 1) {
+      const field = make('input');
+      field.type = 'search';
+      field.placeholder = 'Find a part or a hose';
+      field.setAttribute('aria-label', field.placeholder);
+      field.addEventListener('input', () => this.find(field.value));
+      this.parts.append(field);
+    }
+    for (const [number, { title, names, spanish = [] }] of groups.entries()) {
+      this.words.push(...names.map((name, i) => plain(`${name} ${spanish[i] ?? ''}`)));
       const first = this.names.length;
       const buttons = names.map((name, i) => {
         const button = makeButton('', () => this.onPart(first + i), name);
@@ -93,6 +105,16 @@ export class Side<Panel extends string> {
       this.parts.append(heading, body);
     }
     this.openGroup(null);
+  }
+
+  /** Lists the parts that have all these words in their names. Without any, the groups are back. */
+  private find(text: string) {
+    const words = plain(text).split(' ').filter(Boolean);
+    this.names.forEach((button, index) => (button.hidden = !words.every((word) => this.words[index].includes(word))));
+    for (const { title, body } of this.groups) {
+      title.hidden = words.length > 0;
+      body.hidden = words.length ? [...body.children].every((button) => (button as HTMLElement).hidden) : title.getAttribute('aria-expanded') !== 'true';
+    }
   }
 
   /** Opens a group and closes the others. */

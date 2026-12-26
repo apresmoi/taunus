@@ -1,5 +1,5 @@
 """The painted panels, cut out of the shell along the measured shut lines. Everything is built on the driver's side
-and mirrored. The fuel flap, cowl, hood fittings and the break in the rear skirt are asymmetrical."""
+and mirrored. The rear arches, fuel flap, cowl, hood fittings and the break in the rear skirt are asymmetrical."""
 import math
 
 import numpy as np
@@ -286,14 +286,15 @@ def front_fender():
     return part
 
 
-def rear_fender(flap):
+def rear_fender(right):
     chart = wrap_chart((.45, .60), (-1.93, -.40))
     low = M.SILL_BOTTOM + .01
-    front, back = arch_angle(S.arch_rear, low, False), 166
+    line = S.rear_arch(right)
+    front, back = arch_angle(line, low, False), 166
     gap = door_rear_line(low)
-    z = steps(-.545, -1.289 + float(S.arch_rear(front)) * np.cos(np.radians(front)), .02)
+    z = steps(-.545, -1.289 + float(line(front)) * np.cos(np.radians(front)), .02)
     sill = side(np.stack([z, np.full_like(z, low)], 1))
-    wheel = arch(S.arch_rear, -1.289, front, back)
+    wheel = arch(line, -1.289, front, back)
     sill, wheel = round_foot(sill, wheel, .022)
     x = M.SEAM_REAR
     seam_low = S.from_back(np.array([x]), np.array([float(skirt_rear(x))]))[0]
@@ -320,7 +321,7 @@ def rear_fender(flap):
               (lead, SHUT), (boot, SHUT), (strip, HOLE), (glass, HOLE), (weld, WELD), (rear, HOLE), (lowq, HOLE), (frontq, HOLE), (top_strip, WELD)]]
     lines = STEP + shoulder_lines(-2.12, -.52, above=(), ledge=(.002, .010, .020, .032, .046, .062))
     part = Part()
-    if flap:
+    if right:
         hole = side(rounded(M.FUEL_FLAP, .024, 5))
         hole = np.vstack([hole, hole[:1]])
         loops.append([(hole, SHUT)])
@@ -730,7 +731,8 @@ def boot_inner(part):
 def hinge_arm(part, x):
     """The curved steel arm runs under the parcel shelf as the lid rises about its effective hinge line."""
     y, z = M.BOOT_HINGE
-    a = np.radians(np.linspace(-M.BOOT_OPEN - 5, 53, 20))
+    # The forward end clears the underside of the shelf shut and stays inside its socket fully raised.
+    a = np.radians(np.linspace(-53, 53, 20))
     radial = np.stack([np.zeros_like(a), -np.cos(a), -np.sin(a)], 1)
     centre = np.array([x, y, z]) + M.BOOT_ARM_RADIUS * radial
     section = [(-.009, -.011), (.009, -.011), (.011, -.009), (.011, .009),
@@ -757,8 +759,8 @@ def boot_frame():
     for sign in (1, -1):
         x = sign * M.BOOT_SHOE_X
         for edge in (x - .016, x + .016):
-            part.block(INNER, (edge - .002, .869, -1.814), (edge + .002, .979, -1.750), .001, steps=1)
-        part.block(INNER, (x - .018, .869, -1.814), (x + .018, .872, -1.750), .001, steps=1)
+            part.block(INNER, (edge - .002, .869, -1.840), (edge + .002, .979, -1.750), .001, steps=1)
+        part.block(INNER, (x - .018, .869, -1.840), (x + .018, .872, -1.750), .001, steps=1)
     last = seat(part, INNER, boot_chart(), boot_outline(), [(-.004, .004), (-.004, .042), (.026, .042), (.030, .038), (.034, .038), (.034, .066)], .05)
     return seal(part, last + S.normal(last) * .030, .006)
 
@@ -858,14 +860,17 @@ def front_panel():
         ring = S.from_front(hole[:, 0], hole[:, 1])
         loops.append([(np.vstack([ring, ring[:1]]), Edge(0, .002, .014, .002))])
     part = Part()
-    panel(part, PAINT, front_chart(), loops, step=.05, back=.024, back_material=INNER, lines=dam_lines())
+    # The slotted crossmember and its tray behind this sheet belong to structure/radiator-support-bottom.
+    # Sample the inside at both ends of the tray to follow the curve of the recess.
+    end = S.from_front(.351, np.linspace(y0, y1 + .03, 6))
+    panel(part, PAINT, front_chart(), loops, step=.05, back=.005, back_material=INNER, lines=dam_lines(),
+          back_points=np.vstack([end, end * [-1, 1, 1]]))
     w, setback = M.DAM_BRACE
-    z = float(S.nose_z(0., (y0 + y1) / 2)) - setback
-    part.block(PAINT, (-w / 2, y0 - .003, z - .025), (w / 2, y1 + .003, z), .002)
-    x = steps(-.62, .62, .1)                               # what one sees through the slots: the dark crossmember behind them
-    z = S.nose_z(x, .5) - .13
-    rows = [np.stack([x, np.full_like(x, y), z - d], 1) for y, d in ((.290, .02), (.300, 0), (.445, 0), (.455, .02))]
-    part.loft(INNER, rows, False, False, 40)
+    # Narrow folded strap behind the centre of the slot, following the rake of the skirt.
+    path = S.from_front(0., np.linspace(y0 - .004, y1 + .004, 5))
+    n = S.normal(path)
+    section = rounded([(-w / 2, 0), (-w / 2, -.006), (w / 2, -.006), (w / 2, 0)], .0015, 2)
+    part.sweep(PAINT, section, path - n * setback, n, smooth=55)
     return part
 
 
@@ -882,12 +887,18 @@ def rear_panel():
     part = Part()
     # The driver's side alone is torn above the replacement tailpipe. Leave the other side intact.
     outline = closed([(low, OPEN), (seam, WELD), (under, HOLE), (side_, SHUT), (high, SHUT)])
+    outline[-1] = (S.from_back(-low[::-1, 0], low[::-1, 1]), OPEN)
     tear = np.asarray(M.SKIRT_BREAK)
     before = low[low[:, 0] < tear[0, 0]]
     after = low[low[:, 0] > tear[-1, 0]]
     line = S.from_back(tear[:, 0], tear[:, 1])
     outline[:1] = [(np.vstack([before, line[0]]), OPEN), (line, Edge(0, .00055, .006, 0)), (np.vstack([line[-1], after]), OPEN)]
-    panel(part, PAINT, back_chart(), [outline], step=.04, back=.014, back_material=INNER)
+
+    # The break has lost its folded return. Only the thin edge of the sheet remains.
+    def depth(p):
+        return .014 - .011 * S.torn_skirt(p[:, 0], p[:, 1])
+
+    panel(part, PAINT, back_chart(), [outline], step=.04, back=depth, back_material=INNER)
     return part
 
 
@@ -913,8 +924,10 @@ def bay_edges():
     x = steps(-.655, .655, .06)
     back = S.hood_rear_z(np.abs(x)) - .001
     edge = S.from_top(x, back)[:, 1]
-    rows = [np.stack([x, edge - .012, back], 1), np.stack([x, np.full_like(x, .866), back + .002], 1), np.stack([x, np.full_like(x, .862), back + .006], 1),
-            np.stack([x, np.full_like(x, .862), back + .030], 1), np.stack([x, np.full_like(x, .846), back + .032], 1)]
+    # The return rises over the heater and wiper motor in the middle of the scuttle.
+    ledge = .862 + .023 * S.smooth_step((.625 - np.abs(x)) / .157)
+    rows = [np.stack([x, edge - .012, back], 1), np.stack([x, ledge + .004, back + .002], 1), np.stack([x, ledge, back + .006], 1),
+            np.stack([x, ledge, back + .030], 1), np.stack([x, ledge - .016, back + .032], 1)]
     part.loft(INNER, rows, False, False, 40)
 
     rod_clips(part)
@@ -973,9 +986,9 @@ def lamp_panel():
     return part
 
 
-def wheel_house(front):
+def wheel_house(front, right=False):
     """The dark well over a wheel."""
-    line, hub = (S.arch_front, 1.289) if front else (S.arch_rear, -1.289)
+    line, hub = (S.arch_front, 1.289) if front else (S.rear_arch(right), -1.289)
     a, b = (4, 183) if front else (-3, 164)
     ang = steps(a, b, 6)
     r, t = line(ang), np.radians(ang)
@@ -984,7 +997,11 @@ def wheel_house(front):
     rows = [lip]
     for x, radius in ((.745, .385), (.640, .385)) if front else ((.745, .385), (.600, .385), (.575, .360), (.575, .160)):
         k = np.maximum(radius, r) if x == .745 else np.full_like(r, radius)
-        rows.append(np.stack([np.full_like(t, x), M.HUB_Y + k * np.sin(t), hub + k * np.cos(t)], 1))
+        width = np.full_like(t, x)
+        if right and not front and x <= .600 and radius > .30:
+            # The front corner of the tank curves out under the back of this tub.
+            width += .065 * S.smooth_step((ang - 127) / 35)
+        rows.append(np.stack([width, M.HUB_Y + k * np.sin(t), hub + k * np.cos(t)], 1))
     return Part().loft(INNER, rows, False, False, 50)
 
 

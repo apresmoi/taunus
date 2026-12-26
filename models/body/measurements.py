@@ -1,7 +1,7 @@
 """Every size of the car, in one place.
 
 Frame: metres, +X the driver's side, +Y up, +Z forward, origin on the road midway between the wheels.
-The car is symmetrical: x is given for the driver's side and mirrored.
+Unless marked otherwise, x is given for the driver's side and mirrored.
 A "line" is a list of (z, value) nodes joined by a smooth curve.
 
 Where a number comes from is noted as
@@ -47,6 +47,8 @@ ARCH_FRONT = [(-8, .450), (0, .455), (8, .452), (20, .434), (30, .404), (40, .38
               (100, .342), (110, .345), (120, .352), (130, .358), (140, .364), (160, .380), (180, .395), (194, .402)]      # [1]
 ARCH_REAR = [(-20, .405), (0, .398), (20, .388), (40, .377), (60, .362), (75, .353), (90, .350), (105, .352), (120, .360),
              (140, .372), (160, .384), (180, .392), (200, .398)]       # [1] weak below the bumper
+REAR_ARCH_IN = .009                           # [m] return inwards from the raised step to the lip above the rear wheels
+REAR_ARCH_HEIGHT = (.364, .375)               # [m] centre to lip, driver and passenger: docs/alignment/measured.json, arch-rear-left/right
 
 SILL_BOTTOM = .240                            # [m] from tangents in seven photos
 SILL_CURL = (.36, 1.7)                        # [m] below this height the side curls under by CURL * (height - y)^2
@@ -118,7 +120,7 @@ INDICATOR_SIDE = [(1.855, .714), (1.824, .662), (1.788, .580), (1.790, .553)]   
 SKIRT_FRONT = [(0., .224), (.30, .225), (.50, .229), (.60, .234), (.70, .240), (.75, .246)]   # [m] (x, y) lower edge of the air dam
 SEAM_FRONT = .690                             # [g] hidden joint between front panel and fender
 DAM_RECESS = (.712, .383, .56, .055, .016)    # [m] the hollow behind the bumper: half width, y from, to, corner radius, depth
-DAM_BRACE = (.050, .026)                      # [1,g] centre web seen through the upper opening, width, setback in 161839
+DAM_BRACE = (.050, .004)                      # [1,g] centre web seen through the upper opening, width, setback in 161839
 DAM_OPENING = (.298, .400, .436)              # [m] half width, y from, to
 DAM_SLOTS = [((.029, .352), (.344, .354), (.348, .320), (.030, .317)), ((.463, .355), (.594, .355), (.592, .321), (.470, .321))]   # [m] corners (x, y)
 
@@ -139,17 +141,18 @@ TAIL_LAMP_X, TAIL_LAMP_Y = .685, (.656, .8545)          # [m] four even bands, t
 TAIL_LAMP_SIDE = [(-2.166, .851), (-2.140, .848), (-2.126, .835), (-2.118, .800), (-2.109, .735), (-2.097, .668), (-2.100, .657)]  # [m] (z, y)
 REVERSE_LAMP = (.699, .768, .762, .804)       # [1] x from, to, y from, to
 BADGE_REAR = (-.563, .806, .116, .045)        # [m]
-LETTERS = (.457, .633, .789, .811)            # [1] TAUNUS: x from, to, y from, to
+LETTERS = (.436, .600, .764, .780)            # [m] TAUNUS: x from, to, y from, to in 162510 and 162512
 BOOT_LOCK_Y = .676                            # [m]
 SKIRT_REAR = [(0., .340), (.45, .345), (.60, .354), (.69, .378), (.75, .418), (.80, .478)]   # [m] (x, y)
 SEAM_REAR = .745                              # [g] hidden joint between rear panel and rear fender
 
 BUMPER_REAR = [(0., -2.264), (.4, -2.264), (.65, -2.260), (.775, -2.252)]         # [m] (x, z)
-BUMPER_REAR_Y = (.519, .534, .579, .586, .622)          # [m]
+BUMPER_REAR_Y = (.539, .558, .605, .611, .622)          # [m] lower fold, rubber edges, shoulder and top at back, 162518 to 162523
 BUMPER_REAR_CAP = [(.775, -2.252), (.822, -2.236), (.855, -2.194), (.866, -2.12), (.868, -1.95), (.866, -1.75), (.858, -1.585)]  # [1]
-OVERRIDER_REAR = ((.360, -.315), .053, -2.300, .460, .617)  # [m]
-EXHAUST_BORE = (.022, .026, .110)             # [1,g] 162514, 162516. Throat radius, depth of the funnel, distance to systems' tail pipe
-EXHAUST = (.527, .336, -2.242, .046)          # [m] x, y, z of the opening, radius
+OVERRIDER_REAR = ((.360, -.315), .053, -2.300, .463, .6382)  # [m] rounded to 464 and 638 mm at the ends
+EXHAUST_BORE = (.022, .026, .110)             # [1,g] 162514, 162518. Throat radius, depth of the funnel, overall length
+EXHAUST = (.510, .348, -2.223, .045)          # [m] mouth x, y, z and radius, fitted to the rim in five photos
+EXHAUST_PIPE = (.527, .336, -2.132)           # [m] end of the pipe in systems, inside the tip
 
 # --- Side fittings ------------------------------------------------------------------------------------------------
 HANDLE = [(-.424, .856), (-.283, .862), (-.281, .792), (-.300, .779), (-.402, .782), (-.424, .800)]     # [m] (z, y) outline of the recess
@@ -216,7 +219,7 @@ FOG_GLASS = (.009, .00065)
 INDICATOR_PRISMS = (28, 22, .00056)            # [1,g] across, up, height
 TAIL_PRISMS = (44, 7, .00049)
 REVERSE_PRISMS = (14, 7, .00042)
-PLATE_LAMPS = (.133, .066, .606)             # [m] centre x, width, y of each black lamp on top of the bumper, 162520
+PLATE_LAMPS = (.133, .066, .607)             # [m] centre x, mounting width and foot y, 162520 and 161503. Housings in inside/electrics.py
 
 # --- Cast badges and pressed plates ----------------------------------------------------------------------------
 BADGE_RIM = .0046                             # [1] chrome outside the blue enamel, 162531
@@ -268,8 +271,8 @@ SILL_BEADS = (-.478, -.341, -.204, -.084, .041, .204, .330, .483, .581)
 DOOR_BRIGHT = (.004, .006)                    # [1] widths of bright inserts in the door and fixed window rubbers, 161447
 REAR_HEATER = (-1.324, -1.637, 10)            # [1,g] visible traces in 161459, total count estimated
 SILL_RETURN = (.011, .023)                    # [g] folded seam under lower sill
-# [1] Lower edge beside the pipe, driver's side only, 162514 and 162516. The tips out of sight behind the pipe
-# are interpolated to clear it. Edges at either end join the measured SKIRT_REAR.
-SKIRT_BREAK = [(.465, .347), (.477, .353), (.485, .367), (.498, .378), (.510, .386), (.524, .390),
-               (.531, .394), (.536, .391), (.546, .393), (.55, .389), (.565, .387), (.571, .389),
-               (.582, .383), (.593, .384), (.598, .376), (.597, .369), (.606, .367), (.609, .358), (.628, .358)]
+# [m] Torn lower edge in 162514 and 162518. The middle just clears the pipe; the tear extends towards the wheel.
+SKIRT_SETBACK = .029                          # [m] the torn edge is pressed forward, from matching chips in the paint in both photos
+SKIRT_BREAK = [(.410, .344), (.430, .357), (.441, .361), (.452, .368), (.459, .369), (.469, .379), (.479, .388), (.491, .394),
+               (.504, .397), (.514, .397), (.518, .399), (.528, .395), (.545, .390), (.558, .390), (.569, .388), (.574, .385),
+               (.582, .380), (.587, .374), (.594, .367), (.599, .365), (.607, .367), (.612, .362), (.620, .364), (.628, .362), (.639, .362)]

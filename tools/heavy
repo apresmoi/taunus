@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
 """Run a command that needs a lot of memory, one at a time on this Mac.
 
-Usage: tools/heavy <command> [arguments...]
+Usage: tools/heavy [--light] <command> [arguments...]
 
 Several agents work on this project at once. Blender, CadQuery, photogrammetry, browsers for tests
-and the like go through here: the command waits for its turn and until enough memory is free, and
-then runs behind whatever the owner is doing.
+and the like go through here: the command waits for its turn, first come first served, and until
+enough memory is free, and then runs behind whatever the owner is doing. What takes a gigabyte or
+less for a minute or two, such as a browser for a test, can go with --light: one of these may run
+beside a heavy job while most of the memory is free.
 """
 import fcntl
+import os
 import re
 import subprocess
 import sys
 import time
+from pathlib import Path
 
-LOCK = "/tmp/taunus-heavy.lock"
-NEEDED = 45  # percent of the memory that has to be free
+light = sys.argv[1:2] == ["--light"]
+command = sys.argv[2:] if light else sys.argv[1:]
+PLACE = "light" if light else "heavy"
+LOCK = f"/tmp/taunus-{PLACE}.lock"
+QUEUE = Path(f"/tmp/taunus-{PLACE}.queue")  # an empty file for each that waits, named by when it came and its process
+NEEDED = 60 if light else 45  # percent of the memory that has to be free
 BEHIND = ["taskpolicy", "-c", "utility"]  # macOS gives the owner's programs the processor first
 
 
@@ -24,8 +32,22 @@ def free_memory():
     return int(found[1]) if found else 100
 
 
-def take_turn():
+def is_first(ticket):
+    for other in sorted(QUEUE.iterdir()):
+        if other == ticket:
+            return True
+        try:
+            os.kill(int(other.name.split("-")[1]), 0)
+            return False
+        except ProcessLookupError:  # it gave up
+            other.unlink(missing_ok=True)
+    return True
+
+
+def take_turn(ticket):
     """The open lock file, or None. Closing it, also by a crash, gives the turn to the next."""
+    if not is_first(ticket):
+        return None
     lock = open(LOCK, "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -38,12 +60,16 @@ def take_turn():
     return None
 
 
-if len(sys.argv) < 2:
+if not command:
     sys.exit(__doc__)
-turn = take_turn()
+QUEUE.mkdir(exist_ok=True)
+ticket = QUEUE / f"{time.time_ns()}-{os.getpid()}"
+ticket.touch()
+turn = take_turn(ticket)
 if not turn:
     print("Waiting for other heavy jobs or for memory...", file=sys.stderr, flush=True)
 while not turn:
     time.sleep(3)
-    turn = take_turn()
-sys.exit(subprocess.call([*BEHIND, *sys.argv[1:]]))
+    turn = take_turn(ticket)
+ticket.unlink(missing_ok=True)
+sys.exit(subprocess.call([*BEHIND, *command]))

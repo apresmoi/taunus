@@ -449,11 +449,15 @@ def pcv_valve():
     return put(turned([(0, -30), (9.6, -30), (9.6, low), (r, low), (r, high), (6, high + .8), (5.4, high + 18), (0, high + 18)]), _valve(0), _n)
 
 
-def pcv_hoses():
+def pcv_hose_lower():
     _, up, _, mouth = _separator()
-    low, high = W["green"]
-    return [tube([_valve(low), _valve(low - 14), *W["lower"], *M.to_car([mouth + 10 * up, mouth - 6 * up, mouth - 14 * up])], W["lower_r"], sides=16, bend=9, bore=10.2),
-            tube([_valve(high + 1), _valve(high + 14), *W["upper"]], W["upper_r"], sides=14, bend=9, bore=5.6)]
+    low, _ = W["green"]
+    return [tube([_valve(low), _valve(low - 14), *W["lower"], *M.to_car([mouth + 10 * up, mouth - 6 * up, mouth - 14 * up])], W["lower_r"], sides=16, bend=9, bore=10.2)]
+
+
+def pcv_hose_upper():
+    _, high = W["green"]
+    return [tube([_valve(high + 1), _valve(high + 14), *W["upper"]], W["upper_r"], sides=14, bend=9, bore=5.6)]
 
 
 def pcv_clamps():
@@ -501,7 +505,8 @@ PARTS = [
     Part("fuel-hose", "Fuel hose from filter to carburettor", "Manguera de filtro a carburador", fuel_hose, "rubber", "scan", "measured in nine photos, 1 to 2 mm off", (260, 200, 60), 4, [(261, "20")], "car"),
     Part("oil-separator", "Crankcase oil separator", "Separador de aceite", oil_separator, "black painted steel", "estimated", "hidden on this car; shape from catalogue p. 279, its socket in the block from manual p. 115, fig. 99, 15 mm; turned so that the measured hose meets its outlet", (220, -20, -60), 16, [(279, "3")]),
     Part("pcv-valve", "Crankcase ventilation valve (PCV)", "Válvula de ventilación de cárter", pcv_valve, "green plastic", "scan", "axis and diameter fitted in four photos, 0.5 mm off; ends hidden in the hoses", (260, 130, -80), 15, [(279, "4")], "car"),
-    Part("pcv-hoses", "Crankcase ventilation hoses", "Mangueras de ventilación de cárter", pcv_hoses, "rubber", "scan", "loop to the manifold measured in two photos, 1 to 3 mm off; the large hose on both its edges in four, 0.5 mm; its last 8 cm are hidden", (300, 120, -80), 15, [(279, "5"), (279, "6")], "car"),
+    Part("pcv-hose-lower", "Crankcase ventilation hose, oil separator to valve", "Manguera de venteo de cárter, separador a válvula", pcv_hose_lower, "rubber", "scan", "measured on both its edges in four photos, 0.5 mm off; its last 8 cm are hidden", (300, 120, -80), 15, [(279, "5")], "car"),
+    Part("pcv-hose-upper", "Crankcase ventilation hose, valve to intake manifold", "Manguera de venteo de cárter, válvula a múltiple de admisión", pcv_hose_upper, "rubber", "scan", "measured in two photos, 1 to 3 mm off", (300, 200, -80), 15, [(279, "6")], "car"),
     Part("pcv-hose-clamps", "Clamps of the crankcase ventilation hoses", "Abrazaderas de ventilación de cárter", pcv_clamps, "steel", "scan", "seen in photos 162000 and 162003, 1 to 2 mm off", (330, 130, -80), 14, [], "car"),
     Part("breather-hose", "Breather hose, hangs loose on this car", "Manguera de respiradero, suelta en este auto", breather_hose, "rubber", "scan", "measured in three photos, 0.5 mm off; its last centimetres under the air filter hidden", (-40, 300, 120), 5, [(279, "7")], "car"),
 ]

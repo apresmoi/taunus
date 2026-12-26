@@ -1,13 +1,13 @@
 // The whole car: puts its parts, the camera, the diagnosis and the controls together.
 
-import { MathUtils, Sphere, Vector3 } from 'three';
+import { type Box3, MathUtils, Sphere, Vector3 } from 'three';
 import { loadAlignment } from './alignment';
 import { circuitView, loadCircuits, nodesOf, type Step } from './circuits';
 import { openBooksOverPage } from './book-sheet';
+import type { Unit } from './apart';
 import type { Assembly } from './assemblies';
 import { type CarPart, CarScene, type Group } from './car-scene';
 import { CarUi } from './car-ui';
-import { ComparePanel } from './compare-panel';
 import { makeButton } from './dom';
 import { type Finding, Guide, type GuidePart, Results } from './guide';
 import { GuidePanel } from './guide-panel';
@@ -16,8 +16,12 @@ import { listen } from './input';
 import { Labels } from './labels';
 import { type Mark, Marks } from './marks';
 import { Orbit, type Side } from './orbit';
+import { Overlay } from './overlay';
 import { type Action, PartCard, type PartInfo } from './part-card';
+import { Pointed } from './pointed';
+import { Search } from './search';
 import { Shop } from './shop';
+import { SYSTEMS } from './systems';
 import { Tags } from './tags';
 import { find } from './ui';
 
@@ -25,6 +29,7 @@ const { degToRad } = MathUtils;
 
 // The opening view: from the front, on the driver's side.
 const HOME = { center: new Vector3(0, 0.6, 0), radius: { wide: 1.75, tall: 2.25 }, azimuth: degToRad(38), polar: degToRad(74) };
+const CONNECTED = 6; // neighbours of a part to name on its card
 const HIDDEN_PART = 0.16; // metres to show around something that has no model
 const SURROUNDINGS = 0.3; // metres to show at least around a part that is under suspicion
 const NEIGHBOURHOOD = 0.6; // metres to show around something seen in the photos, to tell where on the car it is
@@ -63,9 +68,10 @@ if (scene) {
 }
 
 async function start(scene: CarScene) {
-  const [guide, shop, alignment, circuits] = await Promise.all([
+  const [guide, shop, search, alignment, circuits] = await Promise.all([
     Guide.load(`${files}guide/`),
     Shop.load(`${files}shop/`),
+    Search.load(`${files}search/`),
     loadAlignment(`${files}alignment/`),
     loadCircuits(`${files}circuits/`),
     scene.load(files, PARTS, (loaded, total) => ui.showProgress(loaded, total)),
@@ -88,13 +94,17 @@ async function start(scene: CarScene) {
 
   // Moving around
 
+  const pointed = new Pointed(ui.canvas, (x, y) => {
+    const part = scene.pick(x, y)?.part;
+    return part ? [part.name, part.es] : null;
+  });
   listen(ui.canvas, camera, {
     onTap: (x, y) => tapPart(scene.pick(x, y)?.part ?? null),
     onDoubleTap: (x, y) => {
       const seen = scene.pick(x, y);
       if (seen) showPart(seen.part);
     },
-    onHover: () => {},
+    onHover: (x, y) => pointed.moveTo(x, y),
   });
   ui.onReset = () => {
     ui.runEngine(false);
@@ -102,21 +112,48 @@ async function start(scene: CarScene) {
     ui.takeSingly(false);
     ui.onPutBack(true);
     ui.shutAll();
+    ui.hideSystems();
     camera.reset();
   };
 
   // Parts
 
-  const card = new PartCard(ui.side.card, guide, shop);
+  const card = new PartCard(ui.side.card, guide, shop, search);
   const showPart = (part: CarPart) => {
     const { center, radius } = scene.ballOf(part);
     camera.showBall(center, radius);
   };
+  /** What there is to see inside the car. As long as there is something, everything around it is glass. */
+  const inside = new Set<'part' | 'systems'>();
+  const lookInside = (at: 'part' | 'systems', on: boolean) => {
+    const before = inside.size;
+    if (on) inside.add(at);
+    else inside.delete(at);
+    if (Boolean(before) === inside.size > 0) return;
+    ui.chooseBody(inside.size ? 'glass' : 'solid');
+    scene.setOnlyLit(inside.size > 0);
+  };
+  /** Goes to parts that were asked for by their name, which can be anywhere in the car. */
+  const reveal = (parts: CarPart[]) => {
+    lookInside('part', false);
+    camera.showBall(...ballAround(parts));
+    lookInside('part', !parts.some((part) => scene.isInSight(part, camera.eye)));
+  };
   const choosePart = (part: CarPart | null) => {
+    lookInside('part', false);
     marks.set('chosen', part ? [markOf([part], part.name)] : []);
     ui.side.markPart(part ? kinds.findIndex(({ parts }) => parts.includes(part)) : -1);
-    card.show(part && describe(part, guideFor(part)), part ? actionsFor(part, () => choosePart(part)) : []);
+    if (part) card.show(describe(part, guideFor(part)), actionsFor(part, () => choosePart(part)), connectedWith(part));
+    else card.show(null);
   };
+  const connectedWith = (part: CarPart): Action[] =>
+    scene.connectedTo(part).slice(0, CONNECTED).map((other) => ({
+      name: other.name,
+      run: () => {
+        choosePart(other);
+        if (!scene.isInSight(other, scene.camera.position)) reveal([other]);
+      },
+    }));
   card.onClose = () => choosePart(null);
 
   // Opening things, and taking off single parts
@@ -151,6 +188,7 @@ async function start(scene: CarScene) {
   };
   /** Clicked on the model, or on its name. */
   const tapPart = (part: CarPart | null) => {
+    if (!singly && part && overlay?.showAbout(part)) return;
     if (!singly) return choosePart(part);
     if (!part) return;
     const what = scene.isLoose(part) ? part : scene.nextOff(part);
@@ -170,11 +208,20 @@ async function start(scene: CarScene) {
     return actions;
   };
 
+  // The systems of the car
+
+  ui.listSystems(SYSTEMS);
+  ui.onSystems = (systems) => {
+    scene.setSystems(systems);
+    lookInside('systems', systems.length > 0);
+    redraw = true;
+  };
+
   // Where to look from
 
   const from = (azimuth: number, polar: number) => () => camera.lookFrom({ azimuth: degToRad(azimuth), polar: degToRad(polar) });
   const near = (center: [number, number, number], radius: number, azimuth: number, polar: number, opening?: string) => () => {
-    ui.chooseBody('solid');
+    if (!inside.size) ui.chooseBody('solid');
     if (opening) ui.open(opening, true);
     camera.showBall(new Vector3(...center), radius, 0.85, { azimuth: degToRad(azimuth), polar: degToRad(polar) });
   };
@@ -208,23 +255,26 @@ async function start(scene: CarScene) {
   // Equal parts, such as the four pistons, take one line in the list.
   const lists = scene.groups.map(({ title, parts }) => ({ title, kinds: groupEqual(parts) }));
   const kinds = lists.flatMap((list) => list.kinds);
-  ui.side.listParts(lists.map(({ title, kinds }) => ({ title, names: kinds.map(({ name }) => name) })));
+  ui.side.listParts(lists.map(({ title, kinds }) => ({ title, names: kinds.map(({ name }) => name), spanish: kinds.map(({ parts }) => parts[0].es) })));
   ui.side.onPart = (index) => {
     const { name, parts } = kinds[index];
     marks.set('chosen', [markOf(parts, name)]);
     ui.side.markPart(index);
-    const show = () => card.show(describe({ ...parts[0], name }, guideFor(parts[0])), actionsFor(parts[0], show));
+    const show = () => card.show(describe({ ...parts[0], name }, guideFor(parts[0])), actionsFor(parts[0], show), connectedWith(parts[0]));
     show();
-    showPart(parts[0]);
+    reveal(parts);
   };
   ui.side.onPartHover = (index) => marks.set('pointed', index === null ? [] : [markOf(kinds[index].parts, kinds[index].name)]);
   let chosenGroup: Group | null = null;
   const chooseGroup = (group: Group | null) => {
     chosenGroup = group;
+    alone = null;
+    scene.setUnit(null);
     scene.setFocus(group);
     choosePart(null);
-    if (group) camera.showBall(...ballAround(group.parts), GROUP_SIZE);
+    if (group) camera.showWhole(...ballAround(group.parts), GROUP_SIZE);
     else camera.reset();
+    showDiagram();
     redraw = true;
   };
   ui.side.onGroup = (index) => chooseGroup(index === null ? null : scene.groups[index]);
@@ -303,64 +353,34 @@ async function start(scene: CarScene) {
     const found = marksFor(part);
     marks.set('chosen', found);
     card.show(part);
-    if (found.length) camera.showBall(found[0].spot, found[0].parts.length ? ballAround(found[0].parts)[1] : HIDDEN_PART);
+    if (found[0]?.parts.length) reveal(found[0].parts);
+    else if (found.length) camera.showBall(found[0].spot, HIDDEN_PART);
   };
   addEventListener('hashchange', followAddress);
 
-  // How straight it is
+  // Over what Ford built
 
-  let crooked = 1;
-  let crookedGoal = 1;
-  const compare = alignment && new ComparePanel(ui.side.panel, alignment, `${files}alignment/`);
-  ui.side.offer('compare', compare !== null);
-  if (alignment && compare) {
-    scene.setPieces(alignment.pieces);
-    compare.onAmount = (amount) => (crookedGoal = amount);
-    const point = (nodes: string[], name: string, side?: Side) => {
-      const parts = scene.partsNamed(nodes);
-      marks.set('compared', parts.length ? [markOf(parts, name)] : []);
-      if (parts.length) camera.showBall(...ballAround(parts), 1, side);
-      else camera.reset();
-    };
-    const showAsNew = (asNew: boolean) => {
-      scene.setAsNew(asNew);
-      scene.setOnlyLit(!asNew);
-      ui.chooseBody(asNew ? 'solid' : 'glass');
-    };
-    compare.onLine = (line) => {
-      const piece = alignment.pieces.find(({ id }) => id === line?.piece);
-      showAsNew(false);
-      scene.setHeat(line === null);
-      scene.setGhost(piece ?? null);
-      const look = line?.look && { azimuth: degToRad(line.look.azimuth), polar: degToRad(line.look.polar) };
-      point(piece?.nodes ?? line?.nodes ?? [], piece?.name ?? line?.title ?? '', look);
-    };
-    compare.onChange = ({ name, nodes, asNew = false }) => {
-      scene.setHeat(false);
-      showAsNew(asNew);
-      point(asNew ? [] : nodes, name);
-    };
-  }
-  const endComparison = () => {
-    crookedGoal = 1;
-    scene.setAsNew(false);
-    scene.setHeat(false);
-    scene.setGhost(null);
-    marks.set('compared', []);
-  };
+  const overlay = alignment && new Overlay(alignment, scene, camera, {
+    chooseBody: (look) => ui.chooseBody(look),
+    light: (parts, name) => marks.set('compared', parts.length ? [markOf(parts, name)] : []),
+    redraw: () => (redraw = true),
+  }, ui.side.panel, find('#measures'), `${files}alignment/`);
+  ui.side.offer('compare', overlay !== null);
 
   ui.side.onShow = (panel) => {
     choosePart(null);
+    if (panel === 'guide' || panel === 'compare') ui.hideSystems();
     ui.side.openGroup(null);
     if (chosenGroup) chooseGroup(null);
     marks.set('suspects', []);
     marks.set('finding', []);
     marks.set('step', []);
-    endComparison();
-    ui.chooseBody(panel === 'compare' ? 'glass' : 'solid');
-    scene.setOnlyLit(panel === 'compare');
+    overlay?.end();
+    const through = panel === 'compare' || inside.size > 0;
+    ui.chooseBody(through ? 'glass' : 'solid');
+    scene.setOnlyLit(through);
     if (panel === 'guide') diagnosis.showList();
-    else if (panel === 'compare') compare?.showList();
+    else if (panel === 'compare') overlay?.start();
     else camera.reset();
     resize();
   };
@@ -371,12 +391,39 @@ async function start(scene: CarScene) {
     scene.setBody(look);
     redraw = true;
   };
+  const unitNames = new Tags(find('#units'), scene.camera);
+  let apart = 0;
+  let named = ''; // the units whose names are shown
+  let alone: Unit | null = null;
+  /** Shows one unit by itself, or all of them again. */
+  const chooseUnit = (unit: Unit | null) => {
+    alone = unit;
+    scene.setUnit(unit);
+    if (chosenGroup) camera.showWhole(...ballAround(chosenGroup.parts), GROUP_SIZE);
+    else camera.reset();
+    showDiagram();
+  };
+  const showDiagram = () => {
+    const units = apart ? scene.units() : [];
+    if (units.length) camera.makeRoom(units.flatMap(({ box }) => cornersOf(box)), alone ? 1 : MathUtils.smoothstep(apart, 0, 0.3), alone !== null);
+    // The names stand over the units, like titles.
+    const spots = units.map(({ box }) => box.getCenter(new Vector3()).setY(box.max.y));
+    const names = units.map(({ unit }) => unit.id).join();
+    if (names === named) return unitNames.move(spots);
+    named = names;
+    unitNames.show(units.map(({ unit }, index) => ({
+      name: alone ? `${unit.name}  ×` : unit.name,
+      spot: spots[index],
+      kind: 'unit',
+      onChoose: () => chooseUnit(alone ? null : unit),
+    })));
+  };
   ui.onApart = (amount) => {
+    apart = amount;
+    if (!amount && alone) chooseUnit(null);
     scene.setApart(amount);
     marks.follow(spotOf);
-  };
-  ui.onApartDone = () => {
-    if (chosenGroup) camera.showBall(...ballAround(chosenGroup.parts), GROUP_SIZE);
+    showDiagram();
   };
 
   // The running engine
@@ -417,18 +464,13 @@ async function start(scene: CarScene) {
     const seconds = Math.min((time - last) / 1000, 0.05);
     last = time;
     if (scene.move(seconds)) marks.follow(spotOf);
-    if (crooked !== crookedGoal) {
-      // At the same pace, however far it has to go
-      const rest = crookedGoal - crooked;
-      crooked = Math.abs(rest) < 0.01 ? crookedGoal : crooked + rest * Math.min(1, seconds * 7);
-      scene.setCrookedness(crooked);
-      marks.follow(spotOf);
-    }
+    if (overlay?.move(seconds)) marks.follow(spotOf);
     if (angle !== null) {
       angle += CRANKING * seconds;
       scene.setAngle(angle);
       marks.follow(spotOf);
     }
+    pointed.update();
     // Only draw when something changed, to leave the battery alone.
     const changed = camera.update(seconds) || redraw;
     if (changed || refining) {
@@ -437,6 +479,8 @@ async function start(scene: CarScene) {
     }
     if (changed) {
       tags.update();
+      overlay?.update();
+      unitNames.update();
       labels.follow();
       moved = time;
       due = labelled;
@@ -463,6 +507,10 @@ async function start(scene: CarScene) {
     for (const part of parts) ball.union(scene.ballOf(part));
     return [ball.center, ball.radius];
   }
+}
+
+function cornersOf({ min, max }: Box3): Vector3[] {
+  return [min.x, max.x].flatMap((x) => [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))));
 }
 
 /** What a gear does, in words. */
@@ -500,6 +548,8 @@ function describe(part: CarPart, known: GuidePart | undefined): PartInfo {
   const size = SIZES[part.exact ?? ''];
   return {
     ...known,
+    node: part.node,
+    group: part.group,
     id: known?.id ?? part.id,
     name: part.name,
     es: part.es,
@@ -518,9 +568,9 @@ function groupEqual(parts: CarPart[]): { name: string; parts: CarPart[] }[] {
   return [...kinds.values()].map((equal) => ({ name: sharedName(equal.map(({ name }) => name)), parts: equal }));
 }
 
-/** What a part is, without where it is: "Main bearing" for "Main bearing 3, lower half". */
+/** What a part is, without where it is: "Main bearing" for "Main bearing 3, lower half". No two hoses are equal. */
 function kindOf(name: string): string {
-  return name.split(',')[0].replace(/ \d+$/, '');
+  return / to /.test(name) ? name : name.split(',')[0].replace(/ \d+$/, '');
 }
 
 /** "Piston" for "Piston, cylinder 1" and "Piston, cylinder 2". */

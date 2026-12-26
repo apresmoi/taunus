@@ -44,13 +44,13 @@ def table():
         t[key + "-mirror"] = one(f"Door mirror, {en}", f"Espejo retrovisor exterior {m}", "black plastic", SCAN, "Seen in three photos", [sign * .22, .08, 0], 3, [ref(63, 29)], "door-mirror", key)
     pair(t, "front-fender", "Front fender", "Guardabarro delantero", "painted steel", SCAN, "Crease, step, arch and inner edge traced in up to eight photos", [.55, 0, .25], 4,
          {"left": [ref(36, 11)], "right": [ref(36, 10)]})
-    pair(t, "rear-fender", "Rear quarter panel", "Panel lateral trasero", "painted steel", SCAN, "Crease and window edge measured, the slope behind the window fitted to outlines. Filler cup on the right estimated to fit the neck", [.60, 0, -.25], 6,
+    pair(t, "rear-fender", "Rear quarter panel", "Panel lateral trasero", "painted steel", SCAN, "Crease, window edge and arch height measured on each side. Slope behind the window fitted to outlines. Filler cup on the right estimated to fit the neck", [.60, 0, -.25], 6,
          {"left": [ref(82, 4)], "right": [ref(82, 4), ref(82, 39)]})
     t["fuel-flap"] = one("Fuel flap", "Tapa del tubo de llenado de combustible", "painted steel", SCAN, "Outline in three photos, hinge and stops estimated from the drawing", [-.75, 0, -.25], 2, [ref(82, 19), ref(82, 20), ref(82, 22), ref(82, 23)])
     t["roof"] = one("Roof", "Techo", "painted steel", SCAN, "Edges measured, crown fitted to outlines; no photo shows it from above", [0, 1.10, 0], 6, [ref(102, 1)])
     t["cowl"] = one("Cowl panel", "Panel superior torpedo", "painted steel", SCAN, "Air slots and wiper pivots triangulated", [0, .55, .30], 5, [ref(39, 2)])
     t["front-panel"] = one("Front skirt", "Panel inferior - parrilla radiador", "painted steel", SCAN, "Slots and lower edge triangulated in four photos", [0, -.10, .45], 4, [ref(25, 6)])
-    t["rear-panel"] = one("Rear skirt", "Panel trasero inferior", "painted steel", SCAN, "Lower edge triangulated in four photos, torn edge beside the tail pipe from 162514 and 162516", [0, -.10, -.45], 5, [ref(98, 15)])
+    t["rear-panel"] = one("Rear skirt", "Panel trasero inferior", "painted steel", SCAN, "Lower edge triangulated in four photos, torn edge and bend beside the tail pipe from 162514 and 162518", [0, -.10, -.45], 5, [ref(98, 15)])
     pair(t, "sill", "Sill", "Zócalo", "painted steel", SCAN, "Lower edge from seven photos, top and ribs in 162342 and the structural sill measurements", [.45, -.15, 0], 6)
     # inner structure
     pair(t, "door-frame", "Door frame and seal", "Marco y burlete de puerta", "painted steel", GUESS, "Jamb joins the shut line to the measured seal in inside. Channel section estimated from 162241 and 162342", [.30, 0, 0], 7, [ref(63, 40)])
@@ -58,7 +58,7 @@ def table():
     t["boot-well"] = one("Boot floor", "Piso de baúl", "painted steel", GUESS, "Not seen in any photo", [0, -.35, -.20], 7)
     t["engine-bay-edges"] = one("Engine bay edges", "Bordes del compartimiento motor", "painted steel", SCAN, "Meets the scan of the engine bay, slam panel holes and fasteners from 161422 and 161426", [0, .30, .10], 5, [ref(36, 37), ref(31, 25), ref(31, 26)])
     pair(t, "front-wheel-house", "Front wheel house", "Guardapolvo", "painted steel", GUESS, "Sized to clear the wheel", [.25, .10, .10], 7, {"left": [ref(36, 3)], "right": [ref(36, 2)]})
-    pair(t, "rear-wheel-house", "Rear wheel house", "Pasarruedas trasero", "painted steel", GUESS, "Sized to clear the wheel", [.25, .10, -.10], 7, [ref(82, 25)])
+    pair(t, "rear-wheel-house", "Rear wheel house", "Pasarruedas trasero", "painted steel", GUESS, "Lip follows the measured opening. Inner wall estimated to clear the tyre and tank", [.25, .10, -.10], 7, [ref(82, 25)])
     pair(t, "drip-rail", "Drip rail", "Gotero lateral", "painted steel", SCAN, "Traced in three photos", [.25, .45, 0], 5, [ref(102, 4)])
     t["lamp-panel"] = one("Lamp panel", "Soporte de radiador", "painted steel", GUESS, "Closes the gaps around the lamps. The drilled upper flange is part of the engine bay edges", [0, 0, .20], 6, [ref(24, 1)])
     # glass
@@ -77,7 +77,7 @@ def table():
     t["rear-bumper"] = one("Rear bumper, overriders and plate lamps", "Paragolpe trasero, uñas y luces de patente", "chromed steel", SCAN, "Edges and overriders triangulated; the overriders sit unevenly on this car", [0, 0, -.75], 1, [ref(99, 23), ref(99, 22), ref(99, 25)])
     t["rear-plate"] = one("Rear number plate holder", "Soporte de placa patente trasera", "black plastic", SCAN, "Triangulated in three photos", [0, 0, -.25], 2, [ref(98, 27)], "number-plate", "boot-lid")
     t["boot-badges"] = one("Badges and boot lock", "Emblemas y cerradura de baúl", "chromed metal", SCAN, "Oval, TAUNUS and lock from three photos", [0, 0, -.18], 2, [ref(94, 36), ref(94, 28), ref(94, 18)], None, "boot-lid")
-    t["exhaust-tip"] = one("Exhaust tip", "Salida de escape", "steel", SCAN, "Triangulated in two photos; not the original part", [0, -.10, -.60], 2)
+    t["exhaust-tip"] = one("Exhaust tip", "Salida de escape", "steel", SCAN, "Mouth measured in five photos, sleeve length estimated in two. A replacement part", [0, -.10, -.60], 2)
     # on the cowl
     for side, i in (("right", 1), ("left", 2)):
         en, m, f, sign = SIDES[side]

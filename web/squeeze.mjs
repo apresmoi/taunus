@@ -14,12 +14,13 @@ await MeshoptEncoder.ready;
 const folder = process.argv[2] ?? 'dist';
 const listed = JSON.parse(await readFile(`${folder}/models/models.json`));
 let [before, after] = [0, 0];
-for (const group of listed.groups) {
-  const file = `${folder}/${group.file}`;
-  const packed = pack(await readFile(file));
+for (const model of [...listed.groups, ...(listed.fords ? [listed.fords] : [])]) {
+  const file = `${folder}/${model.file}`;
+  const plain = await readFile(file);
+  const packed = pack(plain);
   await writeFile(file, packed);
-  before += group.bytes;
-  after += group.bytes = packed.length;
+  before += plain.length;
+  after += model.bytes = packed.length;
 }
 await writeFile(`${folder}/models/models.json`, JSON.stringify(listed));
 console.log(`${megabytes(before)} of models packed into ${megabytes(after)}`);

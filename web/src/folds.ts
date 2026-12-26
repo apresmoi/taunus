@@ -3,11 +3,18 @@
 import { make, makeButton } from './dom';
 
 export class Folds {
+  /** Something was unfolded, or folded away. */
+  onFold: () => void = () => {};
+
   private readonly unfolded: Set<string>;
 
   /** `open` are the titles that are unfolded at first. */
   constructor(...open: string[]) {
     this.unfolded = new Set(open);
+  }
+
+  isOpen(title: string): boolean {
+    return this.unfolded.has(title);
   }
 
   /** `open` unfolds this one now, whatever was chosen before. */
@@ -16,6 +23,7 @@ export class Folds {
     const heading = makeButton('area', () => {
       if (!this.unfolded.delete(title)) this.unfolded.add(title);
       show(this.unfolded.has(title));
+      this.onFold();
     }, make('span', '', title), make('small', '', String(rows.length)));
     const show = (unfolded: boolean) => {
       body.hidden = !unfolded;

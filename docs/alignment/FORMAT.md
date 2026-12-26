@@ -57,7 +57,7 @@ All lengths are millimetres, all angles degrees, in the car's frame (`models/FOR
 ```
 
 - `source`: `manual 183`, `catalogue 126`, a web address, `reference` (measured on the original GT SP in `reference/`), `symmetry` (left has to match right), or `straightness` (parts that are bolted together have to line up).
-- `parts`: ids of the diagnosis guide (`docs/guide`) or of the 3D models (`models/*/*.json`).
+- `parts`: ids of the diagnosis guide (`docs/guide`) or of the 3D models (`models/*/*.json`), or a node's own name where only one of several equal parts is meant.
 - `how`, with a value: the evidence behind it, where the source alone doesn't tell.
 - `reference`: the same place on an original GT SP, as a picture in `reference/` and the part of it to show (left, top, right, bottom as shares).
 - `as new`: true shows the whole car as it left the factory (`web/src/first-look.ts`).
@@ -96,4 +96,8 @@ Written by hand once both sides are known, because it takes judgement which diff
 
 - `ways`: what a positive and a negative value mean, in words.
 - `pieces`: parts that have moved together, and how, from where they should be to where they are: a turn about an axis through `pivot` (its length is the angle in degrees), then a `shift`, in metres. `modelled` says which of the two places the 3D models show.
-- `lines`: one thing each that is out of line, the most serious first. `level` is `urgent`, `soon` or `note`. `look` is the side to see it from: azimuth 0 is from the front, 90 from the driver's side.
+- `lines`: one thing each that is out of line, the most serious first. `level` is `urgent`, `soon` or `note`. `look` is the side to see it from: azimuth 0 is from the front, 90 from the driver's side. With a `radius`, in metres, only that much around the drawn lines is in view.
+
+- `rulers`: where to draw a value on the 3D model, by its id, in metres in the car. A length goes `from` a point `along` a direction, with a short `stroke` across its ends; `enough` is how long it ought to be where Ford gives no figure. A line that is out of place has two `ends`, each moved `along` a direction by its `share` of the value (1 if nothing is said), or by another `value`. A line that is turned has a `pivot`, an `axis` and the `arms` from the pivot to its ends. A `spot` only gets the words. `label` replaces the words that the script makes from the numbers.
+- `rulers` of a line lists what to draw for it, if that is not simply its `values`.
+- A piece with `still` stays where it is, and its blue double is drawn away from it: the bodywork carries nearly everything.

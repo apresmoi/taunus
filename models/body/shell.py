@@ -58,8 +58,14 @@ belt_x, drip, lean = Line(M.BELT_X), Line(M.DRIP), Line(M.LEAN)
 screen_low, screen_top = Line(M.SCREEN_LOW), Line(M.SCREEN_TOP)
 roof_y, roof_edge = Line(M.ROOF_Y), Line(M.ROOF_EDGE)
 boot_front, boot_side = Line(M.BOOT_FRONT_Z), Line(M.BOOT_SIDE_X)
-arch_front, arch_rear = Line(M.ARCH_FRONT), Line(M.ARCH_REAR)
+arch_front = Line(M.ARCH_FRONT)
 HALF_BASE = M.WHEELBASE / 2
+
+
+def rear_arch(right):
+    """Lift the crown to its measured height on this side, fading the lift out at either foot."""
+    lift = M.REAR_ARCH_HEIGHT[int(right)] - dict(M.ARCH_REAR)[90]
+    return Line([(a, r + lift * np.sin(np.radians(np.clip(a, 0, 180))) ** 2) for a, r in M.ARCH_REAR])
 
 
 def step_distance(z, y):
@@ -85,7 +91,10 @@ def flare(z, y):
     for at, half in M.STEP_FADES:
         wide = wide + .09 * smooth_step(1 - np.abs(z - at) / half)
     t = .5 + step_distance(z, y) / wide
-    return M.STEP_OUT * smooth_max(smooth_min(t, 1., .35), 0., .35)
+    # At the crown the panel turns back in from the step to the wheel opening.
+    rear = M.STEP_ARCH_REAR - np.hypot(z + HALF_BASE, y - M.HUB_Y)
+    turn = smooth_step((rear - .008) / .029) * smooth_step((y - .43) / .17)
+    return M.STEP_OUT * smooth_max(smooth_min(t, 1., .35), 0., .35) - M.REAR_ARCH_IN * turn
 
 
 def deck_y(z, x):
@@ -128,6 +137,11 @@ def nose_z(x, y):
     return flat - depth * smooth_step(-out / .014)
 
 
+def torn_skirt(x, y):
+    """Extent of the bend around the replacement exhaust, on the driver's side only."""
+    return smooth_step((x - .375) / .100) * smooth_step((.680 - x) / .076) * smooth_step((.478 - y) / .074)
+
+
 def tail_z(x, y):
     """The tail, with the lines and the plate recess pressed into the boot lid."""
     ax = np.abs(x)
@@ -137,7 +151,7 @@ def tail_z(x, y):
         flat = flat - lid * height * smooth_step(1 - np.abs(y - at) / half)
     half, low, high, depth = M.PLATE_RECESS
     box = np.minimum(half - ax, np.minimum(y - low, high - y))
-    return flat + depth * smooth_step(box / .010)
+    return flat + depth * smooth_step(box / .010) + M.SKIRT_SETBACK * torn_skirt(x, y)
 
 
 def lower(p, with_flare=True):

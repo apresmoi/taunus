@@ -1,12 +1,17 @@
 """Finds how the real parts lie beside their models, by comparing the models with all photos at once.
 
-  tools/heavy python tools/paint/fit.py              writes <work folder>/fit.npz for all parts, in about 20 minutes
+  tools/heavy python tools/paint/fit.py body inside          writes models/painted/fits/<group>.npz, in 2 to 6 minutes each
+
+paint.py does it by itself for a group whose models or cameras have changed.
 
 The models miss the real parts by a few millimetres, and a photo laid over them would land beside its place. So every part
 gets a net of nodes, and each node a shift. It is right when the outlines of the shifted part lie on edges in all photos that
 show it, and when all of them show the same picture on its surface. Neighbouring nodes of a part shift alike, and none more
 than it has to. Only the painting uses these shifts; the models stay as they are.
 """
+import hashlib
+import re
+import sys
 import time as clock
 
 import cv2
@@ -20,7 +25,7 @@ import light
 import spots
 from seen import Outlines, see
 
-FILE = car.WORK / "fit.npz"
+FOLDER = car.root / "models/painted/fits"
 # Metres between nodes, around a node and between the spots that are compared: finely for what photos show from near by
 NETS = {"near": (0.014, 0.0135, 0.0022), "far": (0.035, 0.034, 0.0055)}
 NEAR = 0.75  # millimetres of a surface that a pixel covers, up to which a part counts as seen from near by
@@ -44,25 +49,22 @@ def ball(radius, step):
     return shifts[np.linalg.norm(shifts, axis=1) <= radius + 1e-6] / 1000
 
 
+def home(part):
+    """What a part shifts together with: seams with the leather, and the dials with their print and needles as a whole."""
+    return re.sub("(?<=/)(instrument-.*|speedometer|tachometer|fuel-gauge|temperature-gauge)$", "instruments", part.replace("-stitching", ""))
+
+
 class Fit:
-    """The shifts of all nodes. `parts` are the names of the parts, `part` is the number of each node's, `apart` how far the
-    nodes of each part are from each other."""
+    """The shifts of the nodes on the parts of a group. `parts` are their names, `part` is the number of each node's, `apart`
+    how far the nodes of each part are from each other."""
 
     def __init__(self, parts, part, places, shifts, apart):
         self.parts, self.part, self.places, self.shifts, self.apart = list(parts), part, places, shifts, apart
         self.numbers = {name: number for number, name in enumerate(self.parts)}
 
-    def save(self, path):
-        np.savez(path, parts=np.array(self.parts), part=self.part, places=self.places, shifts=self.shifts, apart=self.apart)
-
-    @staticmethod
-    def load(path=FILE):
-        found = np.load(path)
-        return Fit(found["parts"].tolist(), *(found[name] for name in ("part", "places", "shifts", "apart")))
-
     def at(self, name, points):
         """How far these places on a part have to shift, in metres."""
-        number = self.numbers.get(name, -1)
+        number = self.numbers.get(home(name), -1)
         mine = np.flatnonzero(self.part == number)
         if not len(mine):
             return np.zeros_like(points)
@@ -76,11 +78,32 @@ class Fit:
         return shifts * whole + np.median(self.shifts[mine], axis=0) * (1 - whole)
 
 
-def shifted(models, fit):
-    """The car with every part shifted."""
-    moved = car.Car(road=models.road)
-    moved.shifts = [fit.at(surface.part, surface.points) for surface in moved.surfaces]
-    return moved
+def mark(group):
+    """Changes when the models of a group or the cameras do."""
+    return hashlib.sha256(car.model_file(group).read_bytes() + cameras.FILE.read_bytes()).hexdigest()[:16]
+
+
+def load(group):
+    """The fit of a group, or None if there is none for its models as they are now."""
+    path = FOLDER / f"{group}.npz"
+    if not path.exists():
+        return None
+    found = np.load(path)
+    if str(found["mark"]) != mark(group):
+        return None
+    return Fit(found["parts"].tolist(), *(found[name] for name in ("part", "places", "shifts", "apart")))
+
+
+def save(group, fit, mark):
+    FOLDER.mkdir(parents=True, exist_ok=True)
+    np.savez(FOLDER / f"{group}.npz", mark=mark, parts=np.array(fit.parts), part=fit.part, places=fit.places, shifts=fit.shifts, apart=fit.apart)
+
+
+def shifted(fits):
+    """The car with every part shifted for which one of these fits, by group, knows how."""
+    models = car.Car()
+    models.shifts = [fits[surface.group].at(surface.part, surface.points) if fits.get(surface.group) else 0 for surface in models.surfaces]
+    return models
 
 
 def profiles(outlines, image, scale, blur):
@@ -106,23 +129,27 @@ def small(time, scale, blur):
 
 
 class Net:
-    """The nodes on all parts, with the spots around each, and which photos to compare for it."""
+    """The nodes on the parts of a group, with the spots around each, and which photos to compare for it."""
 
-    def __init__(self, models, shots):
+    def __init__(self, models, shots, group):
         self.shots, surfaces = shots, models.surfaces
-        self.parts = sorted({surface.part for surface in surfaces if surface.material not in car.MIRRORS})
-        number = {name: i for i, name in enumerate(self.parts)}
-        self.owner = np.array([number.get(surface.part, -1) if surface.material not in car.MIRRORS else -1 for surface in surfaces] + [-1])
-        self.there = np.array([models.there(shot.time) for shot in shots])
-        views = [models.seen_by(shot) for shot in shots]
-        kinds = self.nearness(surfaces, views)
+        ours = [surface.group == group and surface.material not in car.MIRRORS for surface in surfaces]
+        names = sorted({surface.part for surface, own in zip(surfaces, ours) if own})
+        self.parts = sorted({home(name) for name in names})
+        self.homes = np.array([self.parts.index(home(name)) for name in names] + [-1])
+        # Which part each surface belongs to, counting those on another part separately or together
+        self.each = np.array([names.index(surface.part) if own else -1 for surface, own in zip(surfaces, ours)] + [-1])
+        self.owner = self.homes[self.each]
+        self.stood = [models.stood(shot) for shot in shots]
+        kinds, useful = self.nearness(models)
+        self.shots, self.stood = [shots[i] for i in useful], [self.stood[i] for i in useful]
         points, normals, owners, part = [], [], [], []
         for kind, (_, _, every) in NETS.items():
-            mine = [i for i, surface in enumerate(surfaces) if self.owner[i] >= 0 and kinds.get(surface.part) == kind]
+            mine = [i for i, surface in enumerate(surfaces) if self.owner[i] >= 0 and kinds.get(home(surface.part)) == kind]
             found = spots.Spots([surfaces[i] for i in mine], every)
             where, facing = found.on(lambda surface: surface.points), found.on(lambda surface: surface.normals).astype(np.float32)
             surface, shown = np.array(mine, np.int32)[found.surface], np.zeros(len(where), bool)
-            for seen, _ in self.see(views, where, facing, surface):
+            for seen, _ in self.see(models, where, facing, surface):
                 shown[seen] = True
             points.append(where[shown]), normals.append(facing[shown]), owners.append(surface[shown])
         points, normals, owners = np.vstack(points), np.vstack(normals), np.concatenate(owners)
@@ -131,28 +158,29 @@ class Net:
         self.sizes = np.array([NETS[kinds.get(name, "far")][:2] for name in self.parts])
         self.place_nodes()
 
-    def see(self, views, points, normals, surface):
+    def see(self, models, points, normals, surface):
         """For each photo, which of these places on surfaces it shows, and how coarsely."""
-        def one(i):
-            usable = np.flatnonzero(self.there[i][surface])
-            seen, size = see(views[i], self.shots[i], points[usable], normals[usable], slack=0.003)
+        def one(view, i):
+            usable = np.flatnonzero(self.stood[i][surface])
+            seen, size = see(view, self.shots[i], points[usable], normals[usable], slack=0.003)
             return usable[seen].astype(np.int32), size
-        return spots.in_parallel(one, range(len(self.shots)), 4)
+        return models.each_view(self.stood, one)
 
-    def nearness(self, surfaces, views):
-        """Which parts photos show from near by, and which only from farther away."""
+    def nearness(self, models):
+        """Which parts photos show from near by, and which only from farther away. Also which photos show any of them."""
+        surfaces = models.surfaces
         mine = [i for i in range(len(surfaces)) if self.owner[i] >= 0]
-        found = spots.Spots([surfaces[i] for i in mine], 0.012, at_least=0)
+        found = spots.Spots([surfaces[i] for i in mine], 0.012)
         owners = np.array(mine)[found.surface]
-        best = np.full(len(owners), 99, np.float32)
-        for seen, size in self.see(views, found.on(lambda surface: surface.points), found.on(lambda surface: surface.normals), owners):
+        best, looks = np.full(len(owners), 99, np.float32), self.see(models, found.on(lambda surface: surface.points), found.on(lambda surface: surface.normals), owners)
+        for seen, size in looks:
             best[seen] = np.minimum(best[seen], size)
         kinds, part = {}, self.owner[owners]
         for i, name in enumerate(self.parts):
             size = best[(part == i) & (best < 99)]
             if len(size):
                 kinds[name] = "near" if np.median(size) < NEAR else "far"
-        return kinds
+        return kinds, [i for i, (seen, _) in enumerate(looks) if len(seen) > 20]
 
     def place_nodes(self):
         apart, reach = self.sizes[self.part].T
@@ -169,22 +197,16 @@ class Net:
             for node, near in zip(mine, cKDTree(self.points[ours]).query_ball_point(self.nodes[mine], self.sizes[i, 1])):
                 self.regions[node] = ours[np.sort(chance.permutation(near)[:ENOUGH])]
 
-    def look(self, seen, views, points):
-        """Finds what each photo shows of the spots, and which photos to compare for each node. `seen` are the outlines in
-        the photos."""
-        rows, sizes, clear = [], [], []
-        for shot, outlines, (mine, size) in zip(self.shots, seen, self.see(views, points, self.normals, self.surface)):
-            pixels, depth = shot.project(points[mine])
-            rows.append(mine), sizes.append(size), clear.append(outlines.nearest(pixels)[0] * depth / shot.focal > CLEAR)
-        starts = np.cumsum([0] + [len(mine) for mine in rows])
-        shape, rows = (len(points), len(self.shots)), np.concatenate(rows)
-        size = sparse.csc_matrix((np.concatenate(sizes), rows, starts), shape=shape).tocsr()
-        self.sure = sparse.csc_matrix((np.concatenate(clear), rows, starts), shape=shape).tocsr()
+    def look(self, looks, points):
+        """Which photos to compare for each node, by what each photo shows of the spots: which, how coarsely, and whether they
+        are clear of all outlines."""
+        starts = np.cumsum([0] + [len(seen) for seen, _, _ in looks])
+        shape, rows = (len(points), len(self.shots)), np.concatenate([seen for seen, _, _ in looks])
+        size, self.sure = (sparse.csc_matrix((np.concatenate(values), rows, starts), shape=shape).tocsr() for values in list(zip(*looks))[1:])
         ends = np.cumsum([0] + [len(region) for region in self.regions])
         regions = sparse.csr_matrix((np.ones(ends[-1], np.float32), np.concatenate(self.regions), ends), shape=(len(self.nodes), len(points)))
-        count = regions @ (size > 0).astype(np.float32)
-        size = regions @ size
-        self.photos = [self.choose(node, count[[node]].toarray()[0], size[[node]].toarray()[0]) for node in range(len(self.nodes))]
+        count, size = (regions @ (size > 0).astype(np.float32)).toarray(), (regions @ size).toarray()
+        self.photos = [self.choose(node, count[node], size[node]) for node in range(len(self.nodes))]
 
     def choose(self, node, count, size):
         """The photos to compare for a node: near ones, but not all from the same side."""
@@ -215,7 +237,7 @@ def agreement(net, node, points, shifts, images, scale):
     """How alike the photos show the surface around a node, for each shift: 1 is the same picture."""
     region, photos = net.regions[node], net.photos[node]
     if len(photos) < 2:
-        return np.zeros(len(shifts)), 0
+        return np.zeros(len(shifts), np.float32), 0
     looks, shown = [], net.sure[region].toarray()[:, photos].T
     for i in photos:
         pixels, right, down = by_shift(net.shots[i], points[region])
@@ -231,48 +253,36 @@ def agreement(net, node, points, shifts, images, scale):
                 strength = (np.einsum("nmc,nmc->m", one, one) + noise) * (np.einsum("nmc,nmc->m", other, other) + noise)
                 total += np.einsum("nmc,nmc->m", one, other) / np.sqrt(strength)
                 pairs += 1
-    return total / max(pairs, 1), pairs
+    return (total / max(pairs, 1)).astype(np.float32), pairs
 
 
-def lines(net, seen, across, shifts, base):
-    """For each node and shift, how much sharper the photos' edges are where the part's outlines would lie than around them."""
-    total, weight = np.zeros((len(net.nodes), len(shifts)), np.float32), np.zeros(len(net.nodes))
-    trees = {}
-    for i in np.unique(net.node_part):
-        mine = np.flatnonzero(net.node_part == i)
-        trees[i] = mine, cKDTree(net.nodes[mine] + base[mine])
-
-    def one(k):
-        shot, edges, pairs = seen[k], across[k], []
-        for i in np.unique(shot.part):
-            if i in trees:
-                ours, (mine, tree) = np.flatnonzero(shot.part == i), trees[i]
-                gap, near = tree.query(shot.places[ours], k=min(3, len(mine)), distance_upper_bound=1.5 * net.sizes[i, 0])
-                gap, near = gap.reshape(len(ours), -1), near.reshape(len(ours), -1)
-                good = np.isfinite(gap)
-                pairs.append(np.column_stack([np.broadcast_to(ours[:, None], near.shape)[good], mine[near[good]]]))
-        if not pairs:
-            return None
-        edge, node = np.vstack(pairs).T
-        _, right, down = by_shift(shot.camera, shot.places)
-        way = (right * shot.out[:, :1] + down * shot.out[:, 1:]) * (shot.far / shot.camera.focal * 1000)[:, None]  # millimetres per metre
-        at = way @ shifts.T / STEP + REACH / STEP
-        low = np.clip(at.astype(int), 0, edges.shape[1] - 2)
-        part, row = np.clip(at - low, 0, 1).astype(np.float32), np.arange(len(edges))[:, None]
-        value = edges[row, low].astype(np.float32) * (1 - part) + edges[row, low + 1].astype(np.float32) * part
-        order = np.argsort(node, kind="stable")
-        edge, node = edge[order], node[order]
-        starts = np.flatnonzero(np.concatenate([[True], np.diff(node) > 0]))
-        return node[starts], np.add.reduceat(value[edge], starts, axis=0), np.diff(np.append(starts, len(edge)))
-
-    for k in range(0, len(seen), 6):
-        for result in spots.in_parallel(one, range(k, min(k + 6, len(seen)))):
-            if result:
-                node, value, count = result
-                # A photo from near by has more pixels of the same edge, but not more to say
-                total[node] += value * (np.minimum(count, 25) / count)[:, None]
-                weight[node] += np.minimum(count, 25)
-    return total / (weight[:, None] + 30), weight
+def lines(net, trees, outlines, across, shifts):
+    """For each node and shift, how much sharper a photo's edges are where the part's outlines would lie than around them: the
+    nodes, the sums over the pixels of the outlines, and how many these are."""
+    pairs = []
+    for i in np.unique(outlines.part):
+        if i in trees:
+            ours, (mine, tree) = np.flatnonzero(outlines.part == i), trees[i]
+            gap, near = tree.query(outlines.places[ours], k=min(3, len(mine)), distance_upper_bound=1.5 * net.sizes[i, 0])
+            gap, near = gap.reshape(len(ours), -1), near.reshape(len(ours), -1)
+            good = np.isfinite(gap)
+            pairs.append(np.column_stack([np.broadcast_to(ours[:, None], near.shape)[good], mine[near[good]]]))
+    if not sum(map(len, pairs)):
+        return None
+    edge, node = np.vstack(pairs).T
+    _, right, down = by_shift(outlines.camera, outlines.places)
+    way = (right * outlines.out[:, :1] + down * outlines.out[:, 1:]) * (outlines.far / outlines.camera.focal * 1000)[:, None]  # millimetres per metre
+    value = np.empty((len(way), len(shifts)), np.float32)
+    for k in range(0, len(way), 4000):
+        at = (way[k:k + 4000] @ shifts.T / STEP + REACH / STEP).astype(np.float32)
+        low = np.clip(at.astype(np.int32), 0, across.shape[1] - 2)
+        part, edges = np.clip(at - low, 0, 1), across[k:k + 4000].astype(np.float32)
+        value[k:k + 4000] = np.take_along_axis(edges, low, 1) * (1 - part) + np.take_along_axis(edges, low + 1, 1) * part
+    order = np.argsort(node, kind="stable")
+    node, count = np.unique(node[order], return_counts=True)
+    ends = np.concatenate([[0], np.cumsum(count)])
+    sums = sparse.csr_matrix((np.ones(len(edge), np.float32), edge[order], ends), shape=(len(node), len(value))) @ value
+    return node, sums, count
 
 
 def neighbours(net, spread, reach=2.5):
@@ -283,55 +293,70 @@ def neighbours(net, spread, reach=2.5):
         tree = cKDTree(net.nodes[mine])
         near = tree.sparse_distance_matrix(tree, reach * wide, output_type="coo_matrix")
         other = near.row != near.col
-        rows.append(mine[near.row[other]]), columns.append(mine[near.col[other]]), weights.append(np.exp(-0.5 * (near.data[other] / wide) ** 2))
+        rows.append(mine[near.row[other]]), columns.append(mine[near.col[other]]), weights.append(np.exp(-0.5 * (near.data[other] / wide) ** 2).astype(np.float32))
     return sparse.coo_matrix((np.concatenate(weights), (np.concatenate(rows), np.concatenate(columns))), shape=(len(net.nodes),) * 2).tocsr()
 
 
 def settle(net, worth, sure, shifts, base, vote, apart, off, start):
     """The shift of every node: worth much, like its neighbours', and small. All in metres."""
-    ties = neighbours(net, vote)
+    ties, sure = neighbours(net, vote), sure.astype(np.float32)
     known = ties @ sure + sure
-    worth = (ties @ (worth * sure[:, None]) + worth * sure[:, None]) / np.maximum(known, 1e-6)[:, None] * np.minimum(known, 1)[:, None]
+    worth = worth * sure[:, None]
+    worth = (ties @ worth + worth) * (np.minimum(known, 1) / np.maximum(known, 1e-6))[:, None]
     ties = neighbours(net, 1)
     count = np.asarray(ties.sum(1)).ravel()
     ties = sparse.diags(1 / np.maximum(count, 1e-9)) @ ties
-    grid, from_here, now = shifts * 1000, base * 1000, start * 1000
+    grid, from_here, now = ((values * 1000).astype(np.float32) for values in (shifts, base, start))
     own = off * ((grid**2).sum(1) + 2 * from_here @ grid.T)
     for turn in range(30):
         around = np.where(count[:, None] < 1e-6, now, ties @ now) - from_here
         score = worth - own - apart * ((grid**2).sum(1) - 2 * around @ grid.T)
-        weight = np.exp((score - score.max(1, keepdims=True)) / max(0.03 * 0.8**turn, 0.005))
-        now = from_here + weight @ grid / weight.sum(1, keepdims=True)
-    return now / 1000
+        score = np.exp((score - score.max(1, keepdims=True)) / max(0.03 * 0.8**turn, 0.005))
+        now = from_here + score @ grid / score.sum(1, keepdims=True)
+    return now.astype(float) / 1000
 
 
-def fit_parts(models, shots, say=print):
-    net = Net(models, shots)
-    say(f"{len(net.nodes)} nodes on {len(np.unique(net.node_part))} parts")
+def fit_group(group, shots, say=print):
+    before = mark(group)  # should the models change meanwhile, this fit doesn't count
+    others = {name: load(name) for name in car.GROUPS if name != group}
+    net = Net(shifted(others), shots, group)
+    shots = net.shots
+    say(f"{group}: {len(net.nodes)} nodes on {len(np.unique(net.node_part))} parts, seen in {len(shots)} photos")
     fit = Fit(net.parts, net.node_part, net.nodes, np.zeros_like(net.nodes), net.sizes[:, 0])
     for radius, step, scale, blur, vote, apart, off in ROUNDS:
-        stand = models if not fit.shifts.any() else shifted(models, fit)
-        views = [stand.seen_by(shot) for shot in shots]
-        base, shifts = fit.shifts, ball(radius, step)
+        models = shifted({**others, group: fit})
+        base, shifts, images = fit.shifts, ball(radius, step), [None] * len(shots)
         points = net.points + np.vstack([fit.at(name, net.points[net.part == i]) for i, name in enumerate(net.parts)])
-        total, weight, seen, images = 0, 0, [], []
-        for k in range(0, len(shots), 24):  # in small lots, to need less memory
-            lot = range(k, min(k + 24, len(shots)))
-            outlines = spots.in_parallel(lambda i: Outlines(shots[i], views[i], net.owner, min(scale, 4)), lot, 4)
-            found = spots.in_parallel(lambda i: small(shots[i].time, scale, blur), lot, 4)
-            across = spots.in_parallel(lambda i: profiles(outlines[i - k], found[i - k], scale, blur), lot, 4)
-            value, count = lines(net, outlines, across, shifts, base)
-            total, weight = total + value * (count[:, None] + 30), weight + count
-            seen, images = seen + outlines, images + found
-        net.look(seen, views, points)
+
+        def look(view, i):
+            """What a photo shows, and how sharp it is across the outlines there."""
+            usable = np.flatnonzero(net.stood[i][net.surface])
+            seen, size = see(view, shots[i], points[usable], net.normals[usable], slack=0.003)
+            seen, outlines, images[i] = usable[seen].astype(np.int32), Outlines(shots[i], view, net.each, scale), small(shots[i].time, scale, blur)
+            outlines.part = net.homes[outlines.part]
+            pixels, depth = shots[i].project(points[seen])
+            clear = outlines.nearest(pixels)[0] * depth / shots[i].focal > CLEAR
+            return (seen, size, clear), lines(net, trees, outlines, profiles(outlines, images[i], scale, blur), shifts)
+
+        trees = {i: (np.flatnonzero(net.node_part == i), cKDTree((net.nodes + base)[net.node_part == i])) for i in np.unique(net.node_part)}
+        total, weight, looks = np.zeros((len(net.nodes), len(shifts)), np.float32), np.zeros(len(net.nodes)), []
+        for seen, found in models.each_view(net.stood, look):
+            looks.append(seen)
+            if found:
+                node, value, count = found
+                # A photo from near by has more pixels of the same edge, but not more to say
+                total[node] += value * (np.minimum(count, 25) / count)[:, None]
+                weight[node] += np.minimum(count, 25)
+        net.look(looks, points)
         edges = total / (weight[:, None] + 30)
-        say(f"round of {step} mm: compared the outlines")
+        say(f"  steps of {step} mm: compared the outlines")
         found = spots.in_parallel(lambda node: agreement(net, node, points, shifts, images, scale), range(len(net.nodes)))
-        alike, pairs = np.array([a for a, _ in found], np.float32), np.array([p for _, p in found])
-        worth = EDGES * edges + SURFACES * alike * np.minimum(pairs / 3, 1)[:, None]
+        alike, pairs = (np.array(values) for values in zip(*found))
+        del found, images
+        worth = (EDGES * edges + SURFACES * alike * np.minimum(pairs / 3, 1)[:, None]).astype(np.float32)
         known = np.minimum(pairs / 3, 1) * 0.5 + np.minimum(weight / 60, 1) * 0.5
         start = base.copy()
-        if step == ROUNDS[0][1]:  # first each part as a whole
+        if not base.any():  # first each part as a whole
             for i in np.unique(net.node_part):
                 mine = net.node_part == i
                 together = (worth[mine] * known[mine, None]).sum(0) / max(known[mine].sum(), 1) - off * (shifts**2).sum(1) * 1e6
@@ -340,14 +365,13 @@ def fit_parts(models, shots, say=print):
         fit.shifts = settle(net, worth, known, shifts, base, vote, apart, off, start)
         moved = np.linalg.norm(fit.shifts - base, axis=1) * 1000
         say(f"  outlines {edges[:, rest].mean():.3f}, at best {edges.max(1).mean():.3f}; surfaces {alike[pairs > 0, rest].mean():.2f}, at best {alike[pairs > 0].max(1).mean():.2f}; moved by {np.median(moved):.1f} mm, 9 of 10 by less than {np.percentile(moved, 90):.1f}")
-    return fit
+    save(group, fit, before)
 
 
 def main():
     started = clock.time()
-    fit = fit_parts(car.Car(), list(cameras.load().values()), lambda text: print(f"{clock.time() - started:5.0f} s  {text}", flush=True))
-    car.WORK.mkdir(parents=True, exist_ok=True)
-    fit.save(FILE)
+    for group in sys.argv[1:] or car.GROUPS:
+        fit_group(group, list(cameras.load().values()), lambda text: print(f"{clock.time() - started:5.0f} s  {text}", flush=True))
 
 
 if __name__ == "__main__":

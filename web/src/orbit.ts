@@ -1,6 +1,6 @@
 // The camera of the whole-car page: it turns around whatever was grabbed, above the car or underneath.
 
-import { MathUtils, type PerspectiveCamera, Vector3 } from 'three';
+import { Box3, MathUtils, type PerspectiveCamera, Vector3 } from 'three';
 import { axes, easeInOut, FlyingCamera, type Rect, upright, type View } from './flying';
 import type { Steerable } from './input';
 
@@ -10,7 +10,8 @@ const FIELD = degToRad(45); // see FlyingCamera
 const TURN = degToRad(0.3); // per pixel dragged
 const STEEPEST = degToRad(2); // from straight up or down
 const CLOSEST = 0.12; // metres to the spot being zoomed at
-const FARTHEST = 12;
+const FARTHEST = 30;
+const MARGIN = { wide: 0.94, high: 0.84 }; // how much of the view a whole may fill, with room for the buttons above it
 const BALL_SIZE = 0.6; // how much of the view a part fills when flying to it
 
 /** Where to look from, as in View. */
@@ -27,6 +28,8 @@ export class Orbit extends FlyingCamera implements Steerable {
   /** The spot that the current gesture started on. */
   private readonly anchor = new Vector3();
   private atHome = true;
+  /** What was framed as a whole, until the user moves on from there. */
+  private frame: View | null = null;
 
   constructor(
     camera: PerspectiveCamera,
@@ -38,28 +41,68 @@ export class Orbit extends FlyingCamera implements Steerable {
 
   override resize(width: number, height: number, area: Rect) {
     super.resize(width, height, area);
-    if (this.atHome) this.jump(this.openingView());
+    if (!this.atHome) return;
+    this.jump(this.openingView());
+    this.frame = this.goal;
   }
 
   /** Flies back to the opening view. */
   reset() {
     this.atHome = true;
     this.jump(this.openingView());
+    this.frame = this.goal;
     this.fly(0.9, easeInOut);
+  }
+
+  /** Flies to something that is to stay in view as a whole, also when it grows. */
+  showWhole(center: Vector3, radius: number, share: number) {
+    this.showBall(center, radius, share);
+    this.frame = this.goal;
+  }
+
+  /**
+   * Steps back from what was framed as a whole until all these points are in view, or also closer to
+   * them. `share` says how far to turn from its middle to theirs. Does nothing once the user has gone
+   * closer to something.
+   */
+  makeRoom(points: Vector3[], share: number, closer = false) {
+    if (!this.frame) return;
+    const { right, up, back } = axes(upright(this.goal.azimuth, this.goal.polar));
+    const target = this.frame.target.clone().lerp(new Box3().setFromPoints(points).getCenter(new Vector3()), share);
+    const wide = (this.area.width / 2) * MARGIN.wide;
+    const high = (this.area.height / 2) * MARGIN.high;
+    const distances = points.map((point) => {
+      const way = point.clone().sub(target);
+      return way.dot(back) + this.focal() * Math.max(Math.abs(way.dot(right)) / wide, Math.abs(way.dot(up)) / high);
+    });
+    this.atHome = false;
+    const view = { ...this.goal, target, distance: clamp(Math.max(closer ? CLOSEST : this.frame.distance, ...distances), CLOSEST, FARTHEST) };
+    if (this.flight) {
+      this.jump(view);
+      this.fly(0.8, easeInOut);
+    } else this.goal = view;
   }
 
   /** Flies to where the whole car is seen from another side. */
   lookFrom(side: Side) {
     this.atHome = false;
     this.jump({ ...this.openingView(), ...side });
+    this.frame = this.goal;
     this.fly(0.9, easeInOut);
   }
 
   /** Flies until a ball around something fills a share of the view, seen from the side it is on now or from another. */
   showBall(center: Vector3, radius: number, share = BALL_SIZE, side: Partial<Side> = {}) {
     this.atHome = false;
+    this.frame = null;
     this.jump({ ...this.goal, ...side, target: center, distance: this.distanceFor(radius, share) });
     this.fly(0.8, easeInOut);
+  }
+
+  /** Where the camera is once it has arrived. */
+  get eye(): Vector3 {
+    const { target, azimuth, polar, distance } = this.goal;
+    return axes(upright(azimuth, polar)).back.multiplyScalar(distance).add(target);
   }
 
   private openingView(): View {
@@ -101,6 +144,7 @@ export class Orbit extends FlyingCamera implements Steerable {
   }
 
   pan(fromX: number, fromY: number, toX: number, toY: number) {
+    this.frame = null;
     const { right, up } = axes(upright(this.goal.azimuth, this.goal.polar));
     const size = this.goal.distance / this.focal(); // of a pixel, at the depth of what was grabbed
     this.goal.target.addScaledVector(right, (fromX - toX) * size).addScaledVector(up, (toY - fromY) * size);
@@ -108,6 +152,7 @@ export class Orbit extends FlyingCamera implements Steerable {
 
   /** Moves towards the spot the gesture started on (scale < 1) or away from it. */
   zoom(scale: number) {
+    this.frame = null;
     const { goal, anchor } = this;
     const { back } = axes(upright(goal.azimuth, goal.polar));
     const away = goal.target.clone().addScaledVector(back, goal.distance).distanceTo(anchor);

@@ -1,0 +1,1737 @@
+{
+  "parts": {
+    "timing-belt": {
+      "what": "Toothed rubber timing belt, 129 teeth, 22 mm wide",
+      "carries": "camshaft and auxiliary shaft drive",
+      "length": {
+        "mm": 1229,
+        "sure": "book",
+        "how": "129 teeth at 9.525 mm pitch (Ford D4FZ-6268-A, Dayco 129S220, shop G41129X22)."
+      },
+      "ends": "Endless toothed belt running round the crankshaft, auxiliary shaft, camshaft and tensioner",
+      "ask": "Correa de distribución para Ford Taunus 2.3 OHC, de 129 dientes por 22 mm de ancho (129S220)",
+      "shops": [
+        "correa distribucion Ford Taunus 2.3 129 dientes",
+        "correa distribucion Ford Sierra 2.3 129x22",
+        "correa distribucion 129S220"
+      ],
+      "compare": "Count 129 teeth and check 22 mm width: some listings mix up the 122-tooth 19 mm belt for smaller engines, which will not fit."
+    },
+    "fan-belt": {
+      "what": "V-belt, 10 mm wide (AVX 10 / 3L section)",
+      "carries": "water pump and alternator drive",
+      "length": {
+        "mm": 993,
+        "sure": "book",
+        "how": "Ford R-JJ-391-L (39.1 in); 3D pulley loop is 986 mm and shops sell 10AV1000 (1000 mm)."
+      },
+      "ends": "Endless V-belt tensioned by the alternator slotted strap",
+      "ask": "Correa en V de 10 x 1000 mm (AVX 10x1000) para bomba de agua y alternador de Ford Taunus 2.3",
+      "shops": [
+        "correa alternador Ford Taunus 2.3 10x1000",
+        "correa trapezoidal 10AV1000",
+        "correa AVX 10x995"
+      ],
+      "compare": "Check how much slot travel is left on the alternator bracket before choosing between 990 and 1000 mm."
+    },
+    "ac-belt": {
+      "what": "V-belt, 13 mm wide (A section / AVX 13)",
+      "carries": "air conditioning compressor drive",
+      "length": {
+        "mm": 1371,
+        "sure": "measured",
+        "how": "Fitted belt reads 'A 52' and '1321' in photo 151105 (1321 mm inside, ~1371 mm outside); 3D pulley loop is 1394 mm, while Ford R-JC-555-L is 1410 mm and shops sell 13AV1400."
+      },
+      "ends": "Endless V-belt tensioned by the idler pulley",
+      "ask": "Correa en V de 13 mm (perfil A), A52 o AVX 13x1375 a 1400 para compresor de aire de Ford Taunus 2.3",
+      "shops": [
+        "correa aire acondicionado Ford Taunus 2.3",
+        "correa trapezoidal 13AV1400",
+        "correa en V A52 13x1375",
+        "correa AVX 13x1375"
+      ],
+      "compare": "The belt on this car is cracked right across the back and needs replacing soon. Take the old belt with you and check the idler pulley range, because the fitted A52 is shorter than Ford's 1410 mm listing."
+    },
+    "steering-belt": {
+      "what": "Cogged V-belt, 13 mm wide (AVX 13)",
+      "carries": "power steering pump drive",
+      "length": {
+        "mm": 1100,
+        "sure": "measured",
+        "how": "Printed 'AVX13X1100' on the belt in photo 162016 and 1101 mm round the 3D pulleys; Ford R-JC-436-L is 1107 mm (listed qty 2) and shops offer 13AV1115."
+      },
+      "ends": "Endless V-belt tensioned at the power steering pump bracket",
+      "ask": "Correa dentada AVX 13x1100 para dirección hidráulica de Ford Taunus 2.3",
+      "shops": [
+        "correa direccion hidraulica Ford Taunus 2.3",
+        "correa AVX 13x1100",
+        "correa trapezoidal 13AV1100",
+        "correa 13AV1115"
+      ],
+      "compare": "This car runs one AVX 13x1100 belt. Check pump adjustment travel if a shop offers 13AV1115 instead of 13x1100."
+    },
+    "radiator-hose-upper": {
+      "what": "Moulded EPDM rubber radiator hose",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 35,
+        "sure": "measured",
+        "how": "Thermostat neck is 33.5 mm and radiator inlet is 37 mm across in the 3D model."
+      },
+      "outside": {
+        "mm": 42,
+        "sure": "measured",
+        "how": "41.5 mm in the 3D model, fitted to the scan."
+      },
+      "length": {
+        "mm": 228,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from the scan."
+      },
+      "ends": "Pushed onto the thermostat housing and radiator top neck with worm clamps",
+      "ask": "Manguera superior de radiador para Ford Taunus 2.3 1982/1984 con aire acondicionado (código R-KM-58 / C4184)",
+      "shops": [
+        "manguera radiador superior Ford Taunus 2.3 82",
+        "manguera radiador superior Taunus Ghia C4184",
+        "manguera radiador superior Taunus R-KM-58"
+      ],
+      "compare": "Must be moulded EPDM coolant hose. Ford changed the upper hose in 1982, so compare both bends and neck diameters with the old hose."
+    },
+    "radiator-hose-lower": {
+      "what": "Moulded EPDM rubber radiator hose",
+      "carries": "cooled coolant",
+      "inside": {
+        "mm": 36,
+        "sure": "measured",
+        "how": "Radiator outlet is 36 mm and water pump inlet is 38 mm across in the 3D model."
+      },
+      "outside": {
+        "mm": 40,
+        "sure": "measured",
+        "how": "Measured from outlines in six photos."
+      },
+      "length": {
+        "mm": 658,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from six photos."
+      },
+      "ends": "Pushed onto the radiator bottom outlet and water pump inlet with worm clamps",
+      "ask": "Manguera inferior de radiador para Ford Taunus 2.3 1981 en adelante (código R-KM-34 / C4164)",
+      "shops": [
+        "manguera radiador inferior Ford Taunus 2.3 81",
+        "manguera radiador inferior Taunus C4164",
+        "manguera radiador inferior Taunus R-KM-34"
+      ],
+      "compare": "Must be moulded EPDM coolant hose that will not collapse under water-pump suction. Compare its long S-bend with the old hose."
+    },
+    "radiator-hose-clamp-upper-*": {
+      "what": "Worm-drive hose clamp, 30 to 45 mm range, 12 mm steel band",
+      "ends": "Slotted hex-screw worm clamp on the 41.5 mm outside upper radiator hose",
+      "ask": "Abrazadera a cremallera sin fin de 30 a 45 mm (banda de 12 mm) para manguera de radiador",
+      "shops": [
+        "abrazadera sin fin 30 45 mm 12 mm",
+        "abrazadera cremallera manguera radiador 30 45",
+        "abrazadera inoxidable 32 44 mm"
+      ],
+      "compare": "The clamp on the radiator end is stamped '30-45' in photos 162022 and 151105. Choose stainless steel with rolled edges so it does not cut the rubber."
+    },
+    "radiator-hose-clamp-lower-*": {
+      "what": "Worm-drive hose clamp, 30 to 45 mm range, 12 mm steel band",
+      "ends": "Worm clamp on the 40 mm outside lower radiator hose",
+      "ask": "Abrazadera a cremallera sin fin de 30 a 45 mm (banda de 12 mm) para manguera inferior de radiador",
+      "shops": [
+        "abrazadera sin fin 30 45 mm 12 mm",
+        "abrazadera cremallera manguera radiador 30 45",
+        "abrazadera inoxidable 32 44 mm"
+      ],
+      "compare": "Lower hose is 40 mm across outside, so the same 30 to 45 mm clamp fits. Buy stainless steel to resist road spray."
+    },
+    "overflow-hose": {
+      "what": "Small rubber coolant hose",
+      "carries": "overflow coolant and steam",
+      "inside": {
+        "mm": 7,
+        "sure": "usual",
+        "how": "Radiator neck stub is 7 mm across in the 3D model (1/4 in or 7 mm hose fits snugly)."
+      },
+      "outside": {
+        "mm": 11,
+        "sure": "measured",
+        "how": "10.5 mm in the 3D model, from the scan."
+      },
+      "length": {
+        "mm": 470,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from the scan and photo 151125."
+      },
+      "ends": "Pushed onto the radiator filler neck stub; the other end hangs loose in the open overflow bottle",
+      "ask": "60 cm de manguera de goma para agua o recuperación de radiador de 7 mm (1/4\") interior",
+      "shops": [
+        "manguera recuperador radiador 7 mm",
+        "manguera goma agua 6 mm por metro",
+        "manguera epdm 1/4 refrigerante"
+      ],
+      "compare": "Use heat-resistant EPDM rubber hose, not thin clear vinyl that hardens from radiator heat. Buy 10 cm extra and check the bottle stub if you fit a proper cap."
+    },
+    "heater-pipe-upper": {
+      "what": "Formed steel coolant pipe with side branch for the choke",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 15,
+        "sure": "usual",
+        "how": "17 mm steel pipe with typical 1 mm wall."
+      },
+      "outside": {
+        "mm": 17,
+        "sure": "measured",
+        "how": "3D model from the scan (15 to 19 mm measured; choke branch is 15 mm)."
+      },
+      "length": {
+        "mm": 545,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from the scan (plus 48 mm choke branch)."
+      },
+      "ends": "Plain beaded ends pushed into heater hoses; clipped to the valve cover edge",
+      "ask": "Caño metálico superior de calefacción para Ford Taunus 2.3 (código 81BR-18674-A)",
+      "shops": [
+        "cano calefaccion Ford Taunus 2.3",
+        "tubo agua calefaccion Ford Taunus 81BR",
+        "cano agua metalico Taunus Sierra 2.3"
+      ],
+      "compare": "Check for rust pinholes under the hose clamps before reusing. It has a 15 mm side branch that feeds the automatic choke."
+    },
+    "heater-pipe-lower": {
+      "what": "Formed steel coolant pipe",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 15,
+        "sure": "usual",
+        "how": "17 mm steel pipe with typical 1 mm wall."
+      },
+      "outside": {
+        "mm": 17,
+        "sure": "measured",
+        "how": "3D model from the scan (15 to 19 mm measured)."
+      },
+      "length": {
+        "mm": 516,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from the scan."
+      },
+      "ends": "Plain beaded ends pushed into the front and rear heater hoses; clipped along the valve cover",
+      "ask": "Caño metálico inferior de calefacción para Ford Taunus 2.3 (código 81BR-18698-A)",
+      "shops": [
+        "cano calefaccion Ford Taunus 2.3",
+        "tubo agua calefaccion Ford Taunus 81BR",
+        "cano agua metalico Taunus Sierra 2.3"
+      ],
+      "compare": "Check the ends under the rubber hoses for rust pitting that can weep coolant."
+    },
+    "heater-hose-feed": {
+      "what": "EPDM rubber heater hose, fabric-reinforced, in two pieces joined by a non-original steel tee",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "Fits the 17 mm steel heater pipe and 19 mm heater core stub in the 3D model (5/8 in)."
+      },
+      "outside": {
+        "mm": 24,
+        "sure": "measured",
+        "how": "23.5 mm in the 3D model, from the scan."
+      },
+      "length": {
+        "mm": 187,
+        "sure": "measured",
+        "how": "132 mm curved piece at the bulkhead plus 55 mm piece to the steel pipe, from the scan."
+      },
+      "ends": "Clamped onto the lower heater pipe, the non-original steel bypass tee, and the bulkhead heater core stub",
+      "ask": "50 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior, más curva de 16 mm si no da el radio",
+      "shops": [
+        "manguera calefaccion 5/8 por metro epdm",
+        "manguera calefaccion 16 mm Ford Taunus",
+        "codo manguera calefaccion 16 mm"
+      ],
+      "compare": "Use EPDM heater hose only, never fuel or garden hose. This car has a non-original steel tee in the middle for a bypass loop; keep a pre-formed bend at the bulkhead so the hose does not kink."
+    },
+    "heater-hose-return": {
+      "what": "EPDM rubber heater hose, fabric-reinforced, in two pieces joined by a non-original rusty steel tee",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "Fits the 17 mm upper heater pipe and 19 mm heater core stub in the 3D model (5/8 in)."
+      },
+      "outside": {
+        "mm": 23,
+        "sure": "measured",
+        "how": "23.5 mm on the bulkhead U-piece and 21.5 mm on the engine-side piece, from the scan."
+      },
+      "length": {
+        "mm": 278,
+        "sure": "measured",
+        "how": "154 mm U-piece at the bulkhead plus 124 mm piece to the upper heater pipe, from the scan."
+      },
+      "ends": "Clamped onto the upper heater pipe, a rusty 20 mm steel tee, and the bulkhead heater core stub",
+      "ask": "50 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior y codo de 16 mm para entrada de radiador de calefacción",
+      "shops": [
+        "manguera calefaccion 5/8 por metro epdm",
+        "manguera calefaccion 16 mm Ford Taunus",
+        "codo manguera calefaccion 16 mm"
+      ],
+      "compare": "The engine-side piece is torn and frayed right at its clamp on the rusty steel tee, with dried coolant stains. Replace it with EPDM heater hose soon and inspect or replace the rusty tee."
+    },
+    "heater-hose-bypass": {
+      "what": "EPDM rubber heater hose, non-original bypass loop between the two heater tees",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 10,
+        "sure": "usual",
+        "how": "14 mm outside hose pushed onto 13 mm tee branches in the 3D model (measure tee branch: 10 or 12 mm / 3/8 to 1/2 in)."
+      },
+      "outside": {
+        "mm": 14,
+        "sure": "measured",
+        "how": "3D model, from the scan."
+      },
+      "length": {
+        "mm": 242,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from the scan."
+      },
+      "ends": "Pushed onto the side branches of the two non-original steel tees with small worm clamps",
+      "ask": "40 cm de manguera de calefacción EPDM de 10 mm o 12 mm interior (medir el pico de la T)",
+      "shops": [
+        "manguera calefaccion 10 mm epdm por metro",
+        "manguera calefaccion 12 mm epdm por metro",
+        "manguera agua 1/2 pulgada epdm"
+      ],
+      "compare": "Must be EPDM coolant hose. Because this bypass is not factory, measure the metal tee nipple with calipers before choosing 10 mm (3/8 in) or 12 mm (1/2 in)."
+    },
+    "heater-hose-feed-front": {
+      "what": "Short curved EPDM rubber heater hose",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "Pushes onto the 18 mm thermostat housing nipple and 17 mm lower heater pipe (5/8 in)."
+      },
+      "outside": {
+        "mm": 28,
+        "sure": "measured",
+        "how": "3D model from the scan; prints 'INDUSTRIA ARGENTINA' in photo 151105."
+      },
+      "length": {
+        "mm": 87,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from the scan."
+      },
+      "ends": "Clamped onto the thermostat housing stub and the front end of the lower steel heater pipe",
+      "ask": "Manguera corta curva de calefacción EPDM de 16 mm (5/8\") interior, unos 15 cm para cortar",
+      "shops": [
+        "manguera calefaccion 5/8 por metro epdm",
+        "manguera calefaccion Ford Taunus 2.3",
+        "codo manguera calefaccion 16 mm"
+      ],
+      "compare": "Use thick-wall EPDM heater hose (5/8 in). The bend is short, so check that straight hose will not kink or cut from a moulded 90-degree heater bend."
+    },
+    "heater-hose-return-front": {
+      "what": "Short EPDM rubber heater hose hidden behind the A/C compressor",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 16,
+        "sure": "usual",
+        "how": "Connects the 17 mm upper heater pipe to the 18 mm water pump stub (5/8 in)."
+      },
+      "outside": {
+        "mm": 23,
+        "sure": "guess",
+        "how": "Hidden behind the A/C compressor in all photos; sized to match the other heater hoses."
+      },
+      "length": {
+        "mm": 106,
+        "sure": "guess",
+        "how": "3D model estimate between the pipe end and water pump stub."
+      },
+      "ends": "Clamped onto the front end of the upper steel heater pipe and the water pump side stub",
+      "ask": "25 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior",
+      "shops": [
+        "manguera calefaccion 5/8 por metro epdm",
+        "manguera calefaccion Ford Taunus 2.3"
+      ],
+      "compare": "Hidden behind the compressor, so measure the old piece once removed. Use EPDM heater hose and stainless clamps while access is open."
+    },
+    "choke-hose-feed": {
+      "what": "EPDM rubber coolant hose for the automatic choke",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "Connects the 15 mm upper heater pipe branch to the 17 mm choke housing neck (5/8 in)."
+      },
+      "outside": {
+        "mm": 24,
+        "sure": "measured",
+        "how": "3D model from the scan and three photos."
+      },
+      "length": {
+        "mm": 326,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from the scan and three photos."
+      },
+      "ends": "Pushed onto the upper heater pipe side branch and the carburettor choke cap stub with worm clamps",
+      "ask": "45 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior para cebador automático",
+      "shops": [
+        "manguera calefaccion 5/8 por metro epdm",
+        "manguera cebador automatico Ford Taunus",
+        "manguera agua 16 mm epdm"
+      ],
+      "compare": "Use EPDM coolant hose and buy 10 cm extra to trim cleanly. Check the choke neck size if the carburettor choke housing has ever been changed."
+    },
+    "choke-hose-return": {
+      "what": "EPDM rubber coolant return hose from the automatic choke",
+      "carries": "hot coolant",
+      "inside": {
+        "mm": 16,
+        "sure": "usual",
+        "how": "Choke housing stub is 17 mm across in the 3D model (5/8 in); lower manifold end is hidden."
+      },
+      "outside": {
+        "mm": 21,
+        "sure": "measured",
+        "how": "First 6 cm measured in three photos."
+      },
+      "length": {
+        "mm": 147,
+        "sure": "guess",
+        "how": "First 6 cm seen in photos; the end under the intake manifold is hidden."
+      },
+      "ends": "Clamped onto the automatic choke housing and a stub under the intake manifold",
+      "ask": "30 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior (confirmar diámetro del pico inferior)",
+      "shops": [
+        "manguera calefaccion 5/8 por metro epdm",
+        "manguera calefaccion 15 mm epdm",
+        "manguera cebador automatico Ford Taunus"
+      ],
+      "compare": "The lower end under the intake manifold is hidden, so measure length and lower nipple diameter before cutting. Use EPDM coolant hose."
+    },
+    "heater-hose-clamps": {
+      "what": "Group of 9 hose clamps across all heater and choke hoses: 16 to 27 mm and 20 to 32 mm worm/band clamps on the 21 to 28 mm heater and choke hoses, plus 10 to 16 mm clamps on the 14 mm bypass hose",
+      "ends": "Mixed slotted worm-drive and Argentine wire/band clamps seen in photos 161551, 161553 and 151105",
+      "ask": "Juego de 8 abrazaderas a cremallera sin fin de 16 a 27 mm (o 20 a 32 mm para la delantera de 28 mm) y 2 de 10 a 16 mm para la manguera bypass",
+      "shops": [
+        "abrazadera sin fin 16 27 mm inoxidable",
+        "abrazadera cremallera 20 32 mm",
+        "abrazadera sin fin 10 16 mm"
+      ],
+      "compare": "This single 3D group holds clamps of three sizes (Ford lists 10 clamps BAC6TZ-18572-A on factory routing). Replace corroded band clamps with stainless worm clamps sized to each hose's outside diameter."
+    },
+    "heater-control-cables": {
+      "what": "Set of three Bowden push-pull control cables (temperature, air distribution and fresh-air flap) behind the dashboard",
+      "carries": "heater lever movement",
+      "outside": {
+        "mm": 5,
+        "sure": "guess",
+        "how": "Hidden behind the dashboard; usual 5 mm spiral Bowden sheath with solid steel inner wire."
+      },
+      "length": {
+        "mm": 380,
+        "sure": "guess",
+        "how": "Hidden in all photos; 3D model estimates 369 mm, 406 mm and 368 mm for the three cables."
+      },
+      "ends": "Wire eyes hooked onto the dashboard heater levers and heater box flap arms, sheaths clipped at both ends",
+      "ask": "Juego de 3 cables de comando de calefacción para Ford Taunus (temperatura 75BR-18518-A, distribución 74BG-18561-AA y entrada de aire 74BG-18552-AA)",
+      "shops": [
+        "cable comando calefaccion Ford Taunus",
+        "cables calefactor Ford Taunus",
+        "cable acero comando calefaccion universal"
+      ],
+      "compare": "All three cables are hidden behind the dash and grouped in one 3D part. Pull each old cable out to measure exact sheath length, inner wire length and end loops before buying."
+    },
+    "demister-duct-left": {
+      "what": "Flexible corrugated plastic oval air duct, about 66 x 38 mm across",
+      "carries": "warm air to the left windscreen nozzle",
+      "length": {
+        "mm": 185,
+        "sure": "guess",
+        "how": "Hidden behind the dashboard; estimated from Ford's drawing (74BG-18A558-BA)."
+      },
+      "ends": "Push-fit onto the heater box outlet and left windscreen demister nozzle",
+      "ask": "Conducto o manguera desempañador izquierdo de calefacción para Ford Taunus (74BG-18A558-BA)",
+      "shops": [
+        "manguera desempanador Ford Taunus",
+        "conducto desempanador calefaccion Taunus",
+        "manguera corrugada calefaccion 50 mm"
+      ],
+      "compare": "Hidden behind the dashboard. Check the oval port dimensions on the heater box and nozzle before adapting universal corrugated ducting."
+    },
+    "demister-duct-right": {
+      "what": "Flexible corrugated plastic oval air duct, about 66 x 38 mm across",
+      "carries": "warm air to the right windscreen nozzle",
+      "length": {
+        "mm": 167,
+        "sure": "guess",
+        "how": "Hidden behind the dashboard; estimated from Ford's drawing (74BG-18556-BA)."
+      },
+      "ends": "Push-fit onto the heater box outlet and right windscreen demister nozzle",
+      "ask": "Conducto o manguera desempañador derecho de calefacción para Ford Taunus (74BG-18556-BA)",
+      "shops": [
+        "manguera desempanador Ford Taunus",
+        "conducto desempanador calefaccion Taunus",
+        "manguera corrugada calefaccion 50 mm"
+      ],
+      "compare": "Hidden behind the dashboard and slightly shorter than the left duct. Measure the heater box spigot before buying universal ducting."
+    },
+    "fuel-hose": {
+      "what": "Rubber fuel hose, fabric-reinforced, SAE J30 R7 or R9",
+      "carries": "petrol from the filter to the carburettor",
+      "inside": {
+        "mm": 7,
+        "sure": "measured",
+        "how": "Printed 'YACO OIL-COMB10 7MM' on the hose in photos 151122 and 161658."
+      },
+      "outside": {
+        "mm": 13,
+        "sure": "measured",
+        "how": "12.6 mm in the 3D model, measured in nine photos."
+      },
+      "length": {
+        "mm": 417,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model; Ford's parts book (p. 262, 81BR-9C327-A) calls for 460 ± 4 mm."
+      },
+      "ends": "Pushed onto the white 3-port fuel filter outlet and the carburettor brass inlet stub with small fuel clamps",
+      "ask": "50 cm de manguera de nafta de 7 mm interior (SAE J30 R7 o R9, para combustible con etanol)",
+      "shops": [
+        "manguera nafta 7 mm sae j30 r7",
+        "manguera combustible 7 mm inyeccion r9",
+        "manguera nafta yaco 7 mm"
+      ],
+      "compare": "Must be petrol-rated SAE J30 R7 or R9 hose, never clear plastic or water hose. Buy 50 cm and cut to fit with smooth-band fuel clamps."
+    },
+    "fuel-hose-pump-to-filter": {
+      "what": "Rubber fuel hose, SAE J30 R7 or R9",
+      "carries": "petrol from the mechanical pump to the filter",
+      "inside": {
+        "mm": 8,
+        "sure": "measured",
+        "how": "Pump stub is 8.6 to 9.2 mm and filter middle stub is 9.5 mm in the 3D model (5/16 in / 8 mm hose)."
+      },
+      "outside": {
+        "mm": 15,
+        "sure": "measured",
+        "how": "Measured from the scan near the white fuel filter."
+      },
+      "length": {
+        "mm": 425,
+        "sure": "guess",
+        "how": "3D model path; hidden towards the fuel pump (Ford's steel-pipe layout used a shorter 230 mm piece, BAD7DS-9324-A)."
+      },
+      "ends": "Clamped onto the fuel pump outlet and the middle port of the white 3-port plastic fuel filter",
+      "ask": "60 cm de manguera de nafta de 8 mm (5/16\") interior, norma SAE J30 R7 o R9",
+      "shops": [
+        "manguera nafta 8 mm sae j30 r9",
+        "manguera combustible 5/16 sae j30 r7",
+        "manguera nafta inyeccion 8 mm"
+      ],
+      "compare": "URGENT: this hose is badly cracked right at the middle port of the filter in photos 162000 and 151122—replace it before running the engine. Use proper SAE J30 R7/R9 fuel hose only, never clear PVC or water hose."
+    },
+    "fuel-supply-line": {
+      "what": "Rubber fuel injection hose (SAE J30 R9) running under the floor where Ford originally fitted a 5/16 in steel pipe",
+      "carries": "petrol from the tank to the fuel pump",
+      "inside": {
+        "mm": 8,
+        "sure": "measured",
+        "how": "Printed 'Fuel Injection Hose to SAE30R9 5/16\"' in photos 161906 and 161932 (5/16 in = 7.9 mm)."
+      },
+      "outside": {
+        "mm": 14,
+        "sure": "measured",
+        "how": "Measured in four underbody photos."
+      },
+      "length": {
+        "mm": 3350,
+        "sure": "guess",
+        "how": "Along the 3D model; the crossing under the engine and over the axle is estimated."
+      },
+      "ends": "Clamped to the tank sender outlet at the rear and the mechanical fuel pump inlet at the front; tied with wire under the passenger floor",
+      "ask": "4 metros de manguera de nafta inyección 5/16\" (8 mm) norma SAE J30 R9 (o caño de acero 8 mm para volver a original)",
+      "shops": [
+        "manguera nafta 5/16 sae j30 r9 por metro",
+        "manguera combustible inyeccion 8 mm r9",
+        "cano combustible acero 8 mm"
+      ],
+      "compare": "This car has rubber hose tied with wire under the floor where Ford fitted steel pipe. Use only SAE J30 R9 fuel hose (never water or clear hose) and replace wire ties with lined clips away from the exhaust, or refit steel pipe."
+    },
+    "fuel-return-line": {
+      "what": "Rubber fuel injection hose (SAE J30 R9) running under the floor where Ford originally fitted a steel pipe",
+      "carries": "excess petrol returning from the filter to the tank",
+      "inside": {
+        "mm": 8,
+        "sure": "measured",
+        "how": "Reads 'NORFLEX ... Fuel Injection' at the filter (162000) and 'SAE30R9 5/16\"' under the front (161906)."
+      },
+      "outside": {
+        "mm": 14,
+        "sure": "measured",
+        "how": "Measured in four underbody photos."
+      },
+      "length": {
+        "mm": 3780,
+        "sure": "guess",
+        "how": "Along the 3D model; the crossing under the engine and over the axle is estimated."
+      },
+      "ends": "Clamped to the upper port of the 3-port fuel filter and the return pipe on the tank sender",
+      "ask": "4 metros de manguera de nafta inyección 5/16\" (8 mm) norma SAE J30 R9 para retorno de combustible",
+      "shops": [
+        "manguera nafta 5/16 sae j30 r9 por metro",
+        "manguera combustible inyeccion 8 mm r9",
+        "cano combustible acero 8 mm"
+      ],
+      "compare": "Non-original rubber line tied with wire under the passenger floor. Always use SAE J30 R9 petrol hose (never clear PVC or water hose), buy 4 m to allow for routing, and check the tank sender return nipple size."
+    },
+    "fuel-filler-neck": {
+      "what": "Painted steel fuel filler pipe (part of the fuel tank assembly 74BR-9002-A)",
+      "carries": "petrol while refuelling",
+      "outside": {
+        "mm": 52,
+        "sure": "guess",
+        "how": "Hidden in all photos; 3D model estimate between the tank corner and the filler flap."
+      },
+      "length": {
+        "mm": 438,
+        "sure": "guess",
+        "how": "3D model estimate; hidden in every photo."
+      },
+      "ends": "Welded to the fuel tank at the bottom, sealed by a rubber collar at the body, petrol cap at the top",
+      "ask": "Caño o tubo de llenado de tanque de nafta para Ford Taunus (viene con el tanque 74BR-9002-A)",
+      "shops": [
+        "tanque nafta Ford Taunus",
+        "tubo llenado combustible Ford Taunus",
+        "cuello tanque combustible Ford Taunus"
+      ],
+      "compare": "Ford supplied the filler neck welded to the tank (74BR-9002-A), not as a separate pipe. Check for rust leaks where it passes through the boot floor seal."
+    },
+    "fuel-filler-seal": {
+      "what": "Rubber collar seal round the fuel filler neck with two ~50 to 65 mm hose clamps (Ford 71BG-T28630-AA and two E-862100-S clamps)",
+      "inside": {
+        "mm": 52,
+        "sure": "guess",
+        "how": "Sized to the estimated 52 mm filler neck; hidden in all photos."
+      },
+      "ends": "Slips over the filler neck and boot floor opening, held by two steel band clamps",
+      "ask": "Goma o sello de tubo de llenado de combustible para Ford Taunus con dos abrazaderas de 50 a 65 mm",
+      "shops": [
+        "goma tubo llenado tanque Ford Taunus",
+        "fuelle boca carga nafta Ford Taunus",
+        "abrazadera sin fin 50 70 mm inoxidable"
+      ],
+      "compare": "Hidden on this car. Measure the filler neck outside diameter before buying clamps or a fuel-resistant rubber replacement sleeve."
+    },
+    "pcv-hose-lower": {
+      "what": "Thick rubber hose for oil fumes",
+      "carries": "oily crankcase fumes under intake vacuum",
+      "inside": {
+        "mm": 19,
+        "sure": "measured",
+        "how": "It fits the 20 mm oil separator and the 19.2 mm valve."
+      },
+      "outside": {
+        "mm": 26,
+        "sure": "measured",
+        "how": "26.2 mm in photos 162000 and 162003."
+      },
+      "length": {
+        "mm": 184,
+        "sure": "guess",
+        "how": "Along the middle of the 3D model; its last 8 cm are hidden."
+      },
+      "ends": "Clamped on the oil separator at the block and on the green valve",
+      "ask": "20 a 25 cm de manguera de 19 mm (3/4\") interior resistente a aceite y nafta, para venteo de cárter",
+      "shops": [
+        "manguera ventilacion carter Ford Taunus 2.3",
+        "manguera aceite combustible 19 mm"
+      ],
+      "compare": "It has to resist hot oil and must not collapse under vacuum, so no water hose."
+    },
+    "pcv-hose-upper": {
+      "what": "Vacuum hose with a woven cover",
+      "carries": "oily crankcase fumes under intake vacuum",
+      "inside": {
+        "mm": 11.5,
+        "sure": "measured",
+        "how": "The stubs of valve and manifold are 11 to 12.4 mm across."
+      },
+      "outside": {
+        "mm": 17,
+        "sure": "measured",
+        "how": "16.8 mm in photos 162000 and 162003."
+      },
+      "length": {
+        "mm": 179,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from two photos."
+      },
+      "ends": "Clamped on the green valve and on the fitting of the intake manifold",
+      "ask": "20 a 25 cm de manguera de vacío reforzada de 11 o 12 mm interior, resistente a aceite, para válvula PCV",
+      "shops": [
+        "manguera valvula pcv Ford Taunus",
+        "manguera vacio aceite 12 mm"
+      ],
+      "compare": "It has to resist hot oil and must not collapse under vacuum. A crack here makes the idle rough."
+    },
+    "pcv-hose-clamps": {
+      "what": "Group of three clamps on the PCV hoses: one 22 to 32 mm wing-screw clamp on the 26 mm lower hose and two 12 to 22 mm worm-drive clamps on the 17 mm upper hose",
+      "ends": "Seen on the green PCV valve and manifold stub in photos 162000 and 162003",
+      "ask": "Una abrazadera sin fin de 22 a 32 mm y dos abrazaderas sin fin de 12 a 22 mm para mangueras de PCV",
+      "shops": [
+        "abrazadera sin fin 20 32 mm",
+        "abrazadera sin fin 12 22 mm",
+        "abrazadera cremallera manguera 12 22"
+      ],
+      "compare": "This single 3D group holds two different clamp sizes. Check the bottom clamp on the block oil separator too, which is hidden from above."
+    },
+    "breather-hose": {
+      "what": "Moulded oil-resistant rubber crankcase breather hose",
+      "carries": "crankcase oil mist to the air filter housing",
+      "inside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "3D model bore is 16 mm (cut open end measured about 18 mm in inspection)."
+      },
+      "outside": {
+        "mm": 25,
+        "sure": "measured",
+        "how": "24.6 mm in three photos."
+      },
+      "length": {
+        "mm": 75,
+        "sure": "guess",
+        "how": "Only the cut stump is left on this car; original hose reaches the oil filler cap or air cleaner."
+      },
+      "ends": "Push-fit onto the air cleaner housing stub; the lower end is cut and hanging open on this car",
+      "ask": "Manguera de respiradero de cárter o tapa de aceite para Ford Taunus 2.3 (código 81BR-6853-A / C4185)",
+      "shops": [
+        "manguera respiradero carter Ford Taunus 2.3",
+        "manguera carter aceite Taunus C4185",
+        "manguera descarga gases Taunus 2.3"
+      ],
+      "compare": "On this car this hose is cut and hanging open. Use oil-resistant breather hose (not water hose) and compare shape with C4185 before buying, as Ford changed it in 1982."
+    },
+    "distributor-vacuum-hose": {
+      "what": "Small rubber vacuum hose",
+      "carries": "carburettor vacuum to the distributor advance",
+      "inside": {
+        "mm": 4,
+        "sure": "usual",
+        "how": "Fits the 5.2 mm carburettor stub (via rubber elbow) and 6 mm distributor capsule (4 to 5 mm / 3/16 in hose)."
+      },
+      "outside": {
+        "mm": 6,
+        "sure": "measured",
+        "how": "Measured in eight photos."
+      },
+      "length": {
+        "mm": 330,
+        "sure": "book",
+        "how": "Ford parts book p. 294 (BAD9DZ-12226-B) specifies 330 ± 5 mm; 3D model measures 314 mm with the last 5 cm hidden."
+      },
+      "ends": "Push-fit via a rubber 90-degree elbow at the carburettor base and straight onto the distributor vacuum canister",
+      "ask": "50 cm de manguera de vacío para avance de distribuidor de 4 mm (o 5 mm) interior",
+      "shops": [
+        "manguera vacio avance distribuidor 4 mm",
+        "manguera vacio silicona 4 mm",
+        "manguera avance vacio Ford Taunus"
+      ],
+      "compare": "Must be vacuum-rated rubber or silicone hose that stays airtight and will not collapse or split from engine heat. Inspect the rubber elbow at the carburettor too."
+    },
+    "brake-vacuum-hose": {
+      "what": "Heavy-wall reinforced rubber vacuum hose (Motorcraft original fitted)",
+      "carries": "intake manifold vacuum to the brake servo",
+      "inside": {
+        "mm": 12,
+        "sure": "measured",
+        "how": "Manifold barb is 12.8 mm (15.2 mm ridge) and servo check valve is 14 mm in the 3D model (1/2 in / 12 to 13 mm hose)."
+      },
+      "outside": {
+        "mm": 22,
+        "sure": "measured",
+        "how": "Scan and photos 161704 and 161642; embossed 'Motorcraft INDUSTRIA'."
+      },
+      "length": {
+        "mm": 370,
+        "sure": "guess",
+        "how": "Along the 3D model; the last 12 cm to the intake manifold is hidden."
+      },
+      "ends": "Worm-clamped to the plastic check valve on the brake servo and to the steel stub on the intake manifold",
+      "ask": "50 cm de manguera de vacío para servofreno de 12 mm (1/2\") interior, pared gruesa reforzada",
+      "shops": [
+        "manguera vacio servofreno 12 mm",
+        "manguera servofreno 1/2 pulgada",
+        "manguera vacio freno Ford Taunus"
+      ],
+      "compare": "Safety critical: must be thick-wall brake servo vacuum hose that cannot collapse under suction—never use heater or water hose. Measure the old hose length and check the one-way valve while disconnected."
+    },
+    "front-brake-hose-left": {
+      "what": "Complete braided-rubber hydraulic brake flex hose with factory-crimped metal ends",
+      "carries": "high-pressure brake fluid",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard 1/8 in hydraulic brake hose bore."
+      },
+      "outside": {
+        "mm": 10,
+        "sure": "usual",
+        "how": "9.6 mm in the 3D model; standard automotive brake hose outside."
+      },
+      "length": {
+        "mm": 420,
+        "sure": "book",
+        "how": "Shop listing F-78187 gives 420 mm; curve on this car is hidden."
+      },
+      "ends": "Factory-crimped threaded fittings connecting the body steel brake pipe to the caliper bracket and caliper pipe",
+      "ask": "Flexible de freno delantero de 420 mm para Ford Taunus 1983 (código 82BR-2078-A / F-78187), completo con terminales",
+      "shops": [
+        "flexible freno delantero Ford Taunus 83",
+        "flexible freno delantero Taunus 420 mm",
+        "flexible freno F-78187 Ford Taunus"
+      ],
+      "compare": "Safety critical: always buy brake hoses complete with factory-crimped ends, never by the metre. Ford changed the part number in 1983 (82BR-2078-A), so match length and thread pitch against the old hose."
+    },
+    "front-brake-hose-right": {
+      "what": "Complete braided-rubber hydraulic brake flex hose with factory-crimped metal ends",
+      "carries": "high-pressure brake fluid",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard 1/8 in hydraulic brake hose bore."
+      },
+      "outside": {
+        "mm": 10,
+        "sure": "usual",
+        "how": "9.6 mm in the 3D model; standard automotive brake hose outside."
+      },
+      "length": {
+        "mm": 420,
+        "sure": "book",
+        "how": "Shop listing F-78187 gives 420 mm; curve on this car is hidden."
+      },
+      "ends": "Factory-crimped threaded fittings connecting the body steel brake pipe to the caliper bracket and caliper pipe",
+      "ask": "Flexible de freno delantero de 420 mm para Ford Taunus 1983 (código 82BR-2078-A / F-78187), completo con terminales",
+      "shops": [
+        "flexible freno delantero Ford Taunus 83",
+        "flexible freno delantero Taunus 420 mm",
+        "flexible freno F-78187 Ford Taunus"
+      ],
+      "compare": "Safety critical: always buy brake hoses complete with factory-crimped ends, never by the metre. Ford changed the part number in 1983 (82BR-2078-A), so match length and thread pitch against the old hose."
+    },
+    "brake-hose-rear": {
+      "what": "Complete braided-rubber hydraulic brake flex hose with factory-crimped metal ends",
+      "carries": "high-pressure brake fluid to the rear axle",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard 1/8 in hydraulic brake hose bore."
+      },
+      "outside": {
+        "mm": 10,
+        "sure": "usual",
+        "how": "10 mm in the 3D model; standard automotive brake hose outside."
+      },
+      "length": {
+        "mm": 231,
+        "sure": "guess",
+        "how": "Hidden above the rear axle in all photos; 3D model distance between body bracket and axle tee."
+      },
+      "ends": "Factory-crimped threaded fittings between the rear floor brake pipe and the rear axle T-block",
+      "ask": "Flexible de freno trasero para Ford Taunus 1983 (código 82BR-2282-A / F-78188), completo con terminales",
+      "shops": [
+        "flexible freno trasero Ford Taunus 83",
+        "flexible freno trasero Taunus F-78188",
+        "flexible freno trasero Ford Taunus"
+      ],
+      "compare": "Safety critical: always buy complete with crimped fittings, never by the metre. Because it is hidden above the axle and Ford updated it in 1983 (82BR-2282-A), remove the old hose to match length and threads."
+    },
+    "front-caliper-pipe-*": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
+      "carries": "high-pressure brake fluid",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 128,
+        "sure": "guess",
+        "how": "Caliper union and first bend seen in a photo; rest estimated from Ford's drawing (71BB-2K018-A / 71BB-2K019-A)."
+      },
+      "ends": "Double-flared ends with threaded union nuts from the caliper bracket to the caliper port",
+      "ask": "Caño de freno rígido de acero 3/16\" (4,76 mm) para cáliper delantero de Ford Taunus, con virolas dobles y niples",
+      "shops": [
+        "cano freno caliper Ford Taunus",
+        "cano freno acero 3/16 4.76 mm",
+        "cano freno armado 3/16 doble pestana"
+      ],
+      "compare": "Use seamless steel or CuNiFer brake tubing with double flares only—never plain copper plumbing pipe. Take the old pipe to a brake shop to copy the exact length, bends and thread pitch."
+    },
+    "brake-pipe-front-circuit": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
+      "carries": "high-pressure brake fluid from the master cylinder to the proportioning valve",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 319,
+        "sure": "measured",
+        "how": "Traced in four photos to within 1 pixel."
+      },
+      "ends": "Double-flared ends with threaded union nuts at the master cylinder front port and brake valve",
+      "ask": "Caño de freno de acero 3/16\" (4,76 mm), largo 32 cm armado con pestaña doble y niples según muestra",
+      "shops": [
+        "cano freno acero 3/16 4.76 mm",
+        "cano freno armado 3/16 con niples",
+        "cano freno bomba Ford Taunus"
+      ],
+      "compare": "Use seamless steel or CuNiFer brake pipe with double flares only. Bring the old pipe so the shop matches the flare shape and thread pitch."
+    },
+    "brake-pipe-rear-circuit": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
+      "carries": "high-pressure brake fluid from the master cylinder to the proportioning valve",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 350,
+        "sure": "measured",
+        "how": "Traced in four photos to within 1 pixel."
+      },
+      "ends": "Double-flared ends; enters a non-original brass adapter at the master cylinder rear outlet and threads into the brake valve",
+      "ask": "Caño de freno de acero 3/16\" (4,76 mm), largo 35 cm armado con pestaña doble y niples según muestra",
+      "shops": [
+        "cano freno acero 3/16 4.76 mm",
+        "cano freno armado 3/16 con niples",
+        "adaptador niple bomba freno Ford Taunus"
+      ],
+      "compare": "The brass adapter and pipe nut at the rear master cylinder port are badly corroded in photo 161642. Take both the pipe and the adapter to a brake shop to match threads."
+    },
+    "brake-pipe-front-left": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
+      "carries": "high-pressure brake fluid to the front left flex hose",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 627,
+        "sure": "guess",
+        "how": "Measured from the brake valve to the front rail hairpin in five photos; the run on to the hose is hidden."
+      },
+      "ends": "Double-flared ends with threaded union nuts at the proportioning valve and front left brake hose bracket",
+      "ask": "Caño de freno de acero 3/16\" (4,76 mm), unos 70 cm armado con pestaña doble según muestra",
+      "shops": [
+        "cano freno acero 3/16 4.76 mm",
+        "cano freno armado 3/16 con niples",
+        "cano freno delantero Ford Taunus"
+      ],
+      "compare": "Use seamless steel or CuNiFer brake pipe with double flares only. Remove the old pipe to copy its exact length and fittings before bending."
+    },
+    "brake-pipe-front-right": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
+      "carries": "high-pressure brake fluid across the bulkhead to the front right flex hose",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 1791,
+        "sure": "guess",
+        "how": "Measured over the inner wing in six photos; the run across the bulkhead is estimated from the workshop manual."
+      },
+      "ends": "Double-flared ends with threaded union nuts at the proportioning valve and front right brake hose bracket",
+      "ask": "Caño de freno de acero 3/16\" (4,76 mm), 2 metros armado con pestaña doble y niples según muestra",
+      "shops": [
+        "cano freno acero 3/16 4.76 mm por metro",
+        "cano freno armado 3/16 180 cm",
+        "cano freno delantero Ford Taunus"
+      ],
+      "compare": "Use seamless steel or CuNiFer brake pipe with double flares only. Because the bulkhead run is hidden, measure the old pipe end-to-end before having a new one flared."
+    },
+    "brake-pipe-rear": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in, with an inline union on the floor rail",
+      "carries": "high-pressure brake fluid from the proportioning valve to the rear flex hose",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 2867,
+        "sure": "guess",
+        "how": "Seen at the front and along the driver's floor rail in photo 162602; hidden ends are estimated."
+      },
+      "ends": "Double-flared ends at the brake valve and rear hose bracket, with an intermediate threaded union near the rear of the floor rail",
+      "ask": "Caño de freno de acero 3/16\" (4,76 mm), 3 metros armado con pestaña doble y niples según muestra",
+      "shops": [
+        "cano freno acero 3/16 4.76 mm por metro",
+        "rollo cano freno acero 3/16",
+        "cano freno trasero Ford Taunus"
+      ],
+      "compare": "Use seamless steel or CuNiFer brake tubing only. Check whether you are replacing the whole run or just one side of the underfloor union."
+    },
+    "brake-pipe-axle-left": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
+      "carries": "high-pressure brake fluid from the rear axle tee to the left wheel cylinder",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 451,
+        "sure": "measured",
+        "how": "Triangulated in photos 162544 and 162546 to within 5 mm."
+      },
+      "ends": "Double-flared ends with threaded union nuts at the rear axle T-block and left rear wheel cylinder",
+      "ask": "Caño de freno de acero 3/16\" (4,76 mm), 45 a 50 cm armado con pestaña doble y niples según muestra",
+      "shops": [
+        "cano freno acero 3/16 4.76 mm",
+        "cano freno armado 3/16 50 cm",
+        "cano freno diferencial Ford Taunus"
+      ],
+      "compare": "Use seamless steel or CuNiFer brake pipe with double flares only. Match the wheel-cylinder union nut thread against the old pipe."
+    },
+    "brake-pipe-axle-cross": {
+      "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
+      "carries": "high-pressure brake fluid across the rear axle to the right wheel cylinder",
+      "inside": {
+        "mm": 3.2,
+        "sure": "usual",
+        "how": "Standard wall inside a 4.76 mm (3/16 in) steel brake pipe."
+      },
+      "outside": {
+        "mm": 4.76,
+        "sure": "book",
+        "how": "Workshop manual p. 336 specifies 4.76 mm (3/16 in) steel pipe."
+      },
+      "length": {
+        "mm": 1581,
+        "sure": "measured",
+        "how": "Triangulated on both axle tubes; arch over the differential measured in one photo."
+      },
+      "ends": "Double-flared ends with threaded union nuts at the rear axle T-block and right rear wheel cylinder",
+      "ask": "Caño de freno de acero 3/16\" (4,76 mm), 160 cm armado con pestaña doble y niples según muestra",
+      "shops": [
+        "cano freno acero 3/16 4.76 mm por metro",
+        "cano freno armado 3/16 160 cm",
+        "cano freno diferencial Ford Taunus"
+      ],
+      "compare": "Use seamless steel or CuNiFer brake pipe with double flares only. Clip it securely along the axle tube so it cannot rub on the suspension."
+    },
+    "steering-pressure-hose": {
+      "what": "High-pressure hydraulic steering hose assembly: steel pipe lower half (10 mm outside, 434 mm) permanently crimped to braided high-pressure rubber hose (18.4 mm outside, 426 mm)",
+      "carries": "high-pressure power steering fluid (ATF)",
+      "outside": {
+        "mm": 18,
+        "sure": "measured",
+        "how": "18.4 mm rubber hose section; lower steel pipe is 10 mm across in two photos."
+      },
+      "length": {
+        "mm": 859,
+        "sure": "guess",
+        "how": "Lower steel pipe (434 mm) traced in two photos; upper rubber hose (426 mm) estimated to the pump."
+      },
+      "ends": "Threaded hydraulic flare fittings at the steering rack and power steering pump, factory-crimped ferrules joining hose to steel pipe",
+      "ask": "Manguera de alta presión de dirección hidráulica para Ford Taunus 2.3 (82BR-3A719-C), o rehacer con terminales originales prensados en casa de hidráulica",
+      "shops": [
+        "manguera presion direccion hidraulica Ford Taunus",
+        "manguera direccion hidraulica Taunus 2.3",
+        "manguera presion direccion Ford Sierra 2.3"
+      ],
+      "compare": "High pressure (over 70 bar): never clamp ordinary hose here. Take the whole assembly to a hydraulics shop to re-crimp new wire-braid hydraulic hose onto your steel end fittings."
+    },
+    "steering-return-hose": {
+      "what": "Low-pressure power steering return line: steel pipe lower half (11 mm outside, 379 mm) joined to oil/ATF-resistant rubber hose (17.4 mm outside, 494 mm)",
+      "carries": "low-pressure power steering fluid (ATF)",
+      "inside": {
+        "mm": 10,
+        "sure": "usual",
+        "how": "Fits onto the 11 mm steel return pipe and pump reservoir barb (3/8 in / 10 mm hose)."
+      },
+      "outside": {
+        "mm": 17,
+        "sure": "measured",
+        "how": "17.4 mm rubber section; lower steel pipe is 11 mm across in two photos."
+      },
+      "length": {
+        "mm": 873,
+        "sure": "guess",
+        "how": "Lower steel pipe (379 mm) traced in two photos; upper rubber hose (494 mm) estimated to the pump."
+      },
+      "ends": "Threaded fitting at the steering rack, hose clamped onto the steel pipe and power steering pump reservoir stub",
+      "ask": "60 cm de manguera para retorno de dirección hidráulica (ATF / aceite hidráulico) de 10 mm (3/8\") interior, o conjunto 82BR-3A713-C",
+      "shops": [
+        "manguera retorno direccion hidraulica Ford Taunus",
+        "manguera retorno direccion hidraulica 3/8",
+        "manguera aceite hidraulico 10 mm por metro"
+      ],
+      "compare": "Different from the high-pressure hose, but still needs oil- and heat-resistant ATF return hose (SAE J189), never coolant hose. Measure the pump stub to confirm 10 mm (3/8 in) before buying."
+    },
+    "ac-suction-hose": {
+      "what": "Barrier rubber A/C suction hose, size #10 (1/2 in reduced-barrier Galaxy SLE 4890), engine bay half",
+      "carries": "low-pressure refrigerant gas (R-134a / R-12) from evaporator to compressor",
+      "inside": {
+        "mm": 13,
+        "sure": "measured",
+        "how": "Printed 'GALAXY SLE 4890 A/C HOSE 1/2 in (13mm) R-134a / R-1234yf' in photos 161547, 161551 and 151105."
+      },
+      "outside": {
+        "mm": 19,
+        "sure": "measured",
+        "how": "19.2 mm in the 3D model, from the scan."
+      },
+      "length": {
+        "mm": 1075,
+        "sure": "measured",
+        "how": "Engine-bay run from the scan and seven photos (continues another ~500 mm inside the cabin as ac-cabin-hoses, ~1575 mm total)."
+      },
+      "ends": "Crimped aluminium ferrule and threaded union nut on the compressor suction port; runs unbroken through the bulkhead into the cabin",
+      "ask": "Rehacer manguera de baja (succión) de aire acondicionado #10 (1/2\" / 13 mm) barrera para R-134a prensada con terminales originales",
+      "shops": [
+        "manguera aire acondicionado 1/2 r134a",
+        "manguera aire acondicionado n 10 galaxy",
+        "manguera aire acondicionado Ford Taunus"
+      ],
+      "compare": "Must be barrier A/C refrigerant hose crimped at an A/C shop after safely recovering gas. On this car it passes 10 to 15 mm from exhaust header #4 with no heat sleeve—fit a fire/heat sleeve over it."
+    },
+    "ac-discharge-hose": {
+      "what": "Barrier rubber A/C discharge hose, size #8 (13/32 in), with 90-degree aluminium compressor pipe",
+      "carries": "hot high-pressure refrigerant gas from compressor to condenser",
+      "inside": {
+        "mm": 10,
+        "sure": "usual",
+        "how": "Standard #8 (13/32 in / 10 mm) A/C compressor discharge hose matching the 22 mm outside."
+      },
+      "outside": {
+        "mm": 22,
+        "sure": "measured",
+        "how": "Measured in six photos."
+      },
+      "length": {
+        "mm": 781,
+        "sure": "guess",
+        "how": "721 mm rubber hose plus 60 mm aluminium pipe; measured down to the headers, lower run to condenser estimated."
+      },
+      "ends": "Crimped aluminium ferrule and 90-degree pipe with union nut at the compressor; crimped union at the condenser",
+      "ask": "Rehacer manguera de alta (descarga) de aire acondicionado #8 (13/32\") barrera para R-134a prensada con los terminales originales",
+      "shops": [
+        "manguera aire acondicionado 13/32 r134a",
+        "manguera aire acondicionado n 8 barrera",
+        "manguera alta aire acondicionado Ford Taunus"
+      ],
+      "compare": "High-pressure refrigerant line: have an A/C shop recover the gas and re-crimp new #8 barrier hose onto your fittings. Check the exact length once removed from the condenser."
+    },
+    "ac-liquid-hose": {
+      "what": "Barrier rubber A/C liquid hose, size #6 (5/16 in), engine bay half",
+      "carries": "high-pressure liquid refrigerant from the receiver-drier to the evaporator",
+      "inside": {
+        "mm": 8,
+        "sure": "usual",
+        "how": "Standard #6 (5/16 in / 8 mm) A/C liquid hose matching the 16.2 mm outside and 10.8 mm pipe."
+      },
+      "outside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "16.2 mm from the scan; faint 'MADE IN USA' print in photo 161642."
+      },
+      "length": {
+        "mm": 482,
+        "sure": "guess",
+        "how": "441 mm rubber hose plus 41 mm aluminium pipe in the bay (continues ~467 mm inside the cabin as ac-cabin-hoses, ~950 mm total)."
+      },
+      "ends": "Crimped aluminium ferrule and 19 mm hex union nut on the receiver-drier; passes through the bulkhead to the cabin evaporator",
+      "ask": "Rehacer manguera de líquido de aire acondicionado #6 (5/16\") barrera para R-134a prensada con los terminales originales",
+      "shops": [
+        "manguera aire acondicionado 5/16 r134a",
+        "manguera aire acondicionado n 6 barrera",
+        "manguera aire acondicionado Ford Taunus"
+      ],
+      "compare": "High-pressure liquid line running all the way into the cabin evaporator. Have an A/C shop recover refrigerant and re-crimp new #6 barrier hose onto the original metal fittings."
+    },
+    "ac-condenser-pipe": {
+      "what": "Barrier rubber A/C liquid hose, size #6 (5/16 in), with aluminium end pipe",
+      "carries": "high-pressure liquid refrigerant from the condenser to the receiver-drier",
+      "inside": {
+        "mm": 8,
+        "sure": "usual",
+        "how": "Standard #6 (5/16 in / 8 mm) A/C liquid line matching the 16 mm hose and 10.8 mm aluminium pipe."
+      },
+      "outside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "Measured from the scan and three photos."
+      },
+      "length": {
+        "mm": 549,
+        "sure": "guess",
+        "how": "490 mm rubber hose plus 59 mm pipe; last 20 cm to the condenser are hidden and estimated."
+      },
+      "ends": "Crimped aluminium ferrule and union nut at the receiver-drier; hidden fitting at the condenser outlet",
+      "ask": "Rehacer manguera de condensador a filtro deshidratador de aire acondicionado #6 (5/16\") barrera para R-134a",
+      "shops": [
+        "manguera aire acondicionado 5/16 r134a",
+        "manguera aire acondicionado n 6 barrera",
+        "manguera condensador aire acondicionado Taunus"
+      ],
+      "compare": "High-pressure A/C line. Because the condenser end is hidden, remove the whole hose after discharging the system so an A/C shop can match length and fittings."
+    },
+    "ac-cabin-liquid-hose": {
+      "what": "Barrier hose for refrigerant, size 6",
+      "carries": "refrigerant between the bulkhead and the evaporator in the cabin",
+      "inside": {
+        "mm": 8,
+        "sure": "usual",
+        "how": "Size 6 has 8 mm inside."
+      },
+      "outside": {
+        "mm": 16,
+        "sure": "measured",
+        "how": "16.2 mm, like its other half in the engine bay."
+      },
+      "length": {
+        "mm": 467,
+        "sure": "guess",
+        "how": "The part in the footwell; about 95 cm in all."
+      },
+      "ends": "Through the bulkhead without a joint, and crimped to an aluminium end at the expansion valve",
+      "ask": "Rehacer manguera de aire acondicionado #6 (5/16\") barrera R-134a, completa con terminales",
+      "shops": [
+        "manguera aire acondicionado 5/16 r134a",
+        "manguera aire acondicionado Ford Taunus"
+      ],
+      "compare": "It is one piece with the hose in the engine bay: an A/C shop has to empty the system and crimp a whole new hose."
+    },
+    "ac-cabin-suction-hose": {
+      "what": "Barrier hose for refrigerant, size 10",
+      "carries": "refrigerant between the bulkhead and the evaporator in the cabin",
+      "inside": {
+        "mm": 13,
+        "sure": "measured",
+        "how": "Size 10, printed on it in the engine bay."
+      },
+      "outside": {
+        "mm": 19,
+        "sure": "measured",
+        "how": "19.2 mm, like its other half in the engine bay."
+      },
+      "length": {
+        "mm": 500,
+        "sure": "guess",
+        "how": "The part in the footwell; about 158 cm in all."
+      },
+      "ends": "Through the bulkhead without a joint, and crimped to an aluminium end at the evaporator",
+      "ask": "Rehacer manguera de aire acondicionado #10 (1/2\") barrera R-134a, completa con terminales",
+      "shops": [
+        "manguera aire acondicionado 1/2 r134a",
+        "manguera aire acondicionado Ford Taunus"
+      ],
+      "compare": "It is one piece with the hose in the engine bay: an A/C shop has to empty the system and crimp a whole new hose."
+    },
+    "exhaust-front-pipe": {
+      "what": "Non-original 2-inch blackened steel exhaust pipe behind the 4-into-1 tubular headers",
+      "carries": "hot exhaust gas",
+      "inside": {
+        "mm": 48,
+        "sure": "usual",
+        "how": "50.8 mm (2 in) exhaust tube with typical 1.5 mm wall."
+      },
+      "outside": {
+        "mm": 50.8,
+        "sure": "measured",
+        "how": "2 in outside measured in eight underbody photos."
+      },
+      "length": {
+        "mm": 1048,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, good to 10 mm under the gearbox."
+      },
+      "ends": "Bolted flange behind the 4-into-1 header collector at the front, welded into the front silencer at the rear",
+      "ask": "Caño de escape delantero de 2 pulgadas (50,8 mm) exterior a medida para múltiple tubular 4 en 1 de Ford Taunus",
+      "shops": [
+        "cano escape 2 pulgadas 50.8 mm",
+        "bajada escape multiple 4 en 1 Ford Taunus",
+        "cano escape delantero Ford Taunus 2.3"
+      ],
+      "compare": "This car has a non-original 2-inch exhaust with a 4-into-1 header, so a standard Ford front pipe will not bolt up. Have an exhaust shop match the flange and bends."
+    },
+    "exhaust-middle-pipe": {
+      "what": "Non-original 2-inch painted steel exhaust pipe with a brazed joint",
+      "carries": "exhaust gas",
+      "inside": {
+        "mm": 48,
+        "sure": "usual",
+        "how": "50.8 mm (2 in) exhaust tube with typical 1.5 mm wall."
+      },
+      "outside": {
+        "mm": 50.8,
+        "sure": "measured",
+        "how": "2 in outside measured in six underbody photos."
+      },
+      "length": {
+        "mm": 1057,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, from six photos."
+      },
+      "ends": "Welded to the front silencer outlet at the front, bolted two-bolt flange ahead of the rear axle at the rear",
+      "ask": "Caño intermedio de escape de 2 pulgadas (50,8 mm) exterior para Ford Taunus",
+      "shops": [
+        "cano escape 2 pulgadas 50.8 mm",
+        "cano intermedio escape Ford Taunus",
+        "escape deportivo Ford Taunus 2.3"
+      ],
+      "compare": "Non-original 2-inch exhaust with a brazed repair ring in the middle. Check flange hole spacing before ordering a ready-made Ford pipe."
+    },
+    "exhaust-rear-pipe": {
+      "what": "Non-original 2-inch painted steel over-axle exhaust pipe",
+      "carries": "exhaust gas",
+      "inside": {
+        "mm": 48,
+        "sure": "usual",
+        "how": "50.8 mm (2 in) exhaust tube with typical 1.5 mm wall."
+      },
+      "outside": {
+        "mm": 50.8,
+        "sure": "measured",
+        "how": "2 in outside measured in seven underbody photos."
+      },
+      "length": {
+        "mm": 1085,
+        "sure": "measured",
+        "how": "Along the middle of the 3D model, within 5 mm (top of arch over axle good to 20 mm)."
+      },
+      "ends": "Bolted flange ahead of the rear axle at the front, welded into the rear silencer at the back",
+      "ask": "Caño trasero de escape (puente sobre diferencial) de 2 pulgadas (50,8 mm) para Ford Taunus",
+      "shops": [
+        "cano escape trasero Ford Taunus",
+        "puente escape diferencial Ford Taunus",
+        "cano escape 2 pulgadas 50.8 mm"
+      ],
+      "compare": "Non-original 2-inch pipe—original Ford pipes are narrower and may not match the front flange or rear silencer."
+    },
+    "exhaust-tip": {
+      "what": "Non-original chrome-style rolled steel exhaust tailpipe tip",
+      "carries": "exhaust gas",
+      "outside": {
+        "mm": 92,
+        "sure": "measured",
+        "how": "Triangulated in two rear photos; tapers down to the ~51 mm (2 in) tailpipe."
+      },
+      "length": {
+        "mm": 180,
+        "sure": "measured",
+        "how": "Triangulated in two rear photos."
+      },
+      "ends": "Welded or clamped onto the 2-inch rear silencer outlet pipe",
+      "ask": "Colita o puntera de escape de acero de 90 mm de boca para caño de 2 pulgadas (51 mm)",
+      "shops": [
+        "cola de escape 90 mm entrada 2 pulgadas",
+        "puntera escape deportiva entrada 51 mm",
+        "cola escape cromada 2 pulgadas"
+      ],
+      "compare": "Aftermarket tip; measure the exact tailpipe stub outside diameter at the rear silencer before buying a clamp-on replacement."
+    },
+    "washer-hose": {
+      "what": "Three windscreen washer tubes grouped in one 3D part: main line from pump to tee (~1201 mm, 6.5 mm outside), left jet branch (~384 mm, 5.5 mm outside) and right jet branch (~147 mm, 5.5 mm outside)",
+      "carries": "windscreen washer fluid",
+      "inside": {
+        "mm": 4,
+        "sure": "usual",
+        "how": "Pump stub is 6 mm and jet branches are 5.5 mm outside (4 to 5 mm clear PVC or rubber washer tubing)."
+      },
+      "outside": {
+        "mm": 6.5,
+        "sure": "guess",
+        "how": "6.5 mm main hose and 5.5 mm jet branches in the 3D model; route to the jets is hidden."
+      },
+      "length": {
+        "mm": 1732,
+        "sure": "guess",
+        "how": "Sum of main (1201 mm) plus left (384 mm) and right (147 mm) branches; a coil lies on the wing in photo 161545 and the path to the jets is hidden."
+      },
+      "ends": "Push-fit onto the electric washer pump, a plastic T-piece (74BR-17A601-A), and both bonnet washer jets",
+      "ask": "2 metros de manguera de sapito lavaparabrisas de 4 mm (o 5 mm) interior y una T plástica de 4 mm",
+      "shops": [
+        "manguera sapito lavaparabrisas 4 mm",
+        "manguera lavaparabrisas 5 mm por metro",
+        "manguera sapito con T universal"
+      ],
+      "compare": "This 3D group holds the main hose and both jet branches (Ford sold it as a 10 m roll, 2400E-17A605-J1). Measure the pump and jet barbs before choosing 4 mm or 5 mm tubing."
+    },
+    "throttle-cable": {
+      "what": "Bowden steel throttle cable in black plastic sheath (engine-bay portion of Ford 81BR-9C799-A)",
+      "carries": "accelerator pedal pull to the carburettor",
+      "outside": {
+        "mm": 5.6,
+        "sure": "measured",
+        "how": "Sheath measured in three photos."
+      },
+      "length": {
+        "mm": 612,
+        "sure": "guess",
+        "how": "545 mm engine-bay part plus 67 mm cabin part (accelerator-cable); the curved loop near the bulkhead is hidden."
+      },
+      "ends": "Bulkhead grommet, threaded sleeve and spring at the carburettor bracket, barrel end on the throttle lever",
+      "ask": "Cable de acelerador para Ford Taunus 2.3 1981 en adelante (código 81BR-9C799-A)",
+      "shops": [
+        "cable acelerador Ford Taunus 2.3 81",
+        "cable acelerador Ford Taunus Ghia SP5",
+        "cable acelerador Taunus 81BR-9C799-A"
+      ],
+      "compare": "Same physical cable as accelerator-cable inside the cabin. Remove the old cable to compare total length and both end fittings, because earlier Taunus models differ."
+    },
+    "accelerator-cable": {
+      "what": "Cabin end of the throttle cable (same single cable as throttle-cable, Ford 81BR-9C799-A)",
+      "carries": "accelerator pedal pull to the carburettor",
+      "outside": {
+        "mm": 5.6,
+        "sure": "measured",
+        "how": "Matches the throttle-cable sheath measured on the engine side."
+      },
+      "length": {
+        "mm": 612,
+        "sure": "guess",
+        "how": "Only 67 mm is modelled inside the cabin; combined with throttle-cable is ~612 mm (hidden loop estimated)."
+      },
+      "ends": "Hooks onto the top of the accelerator pedal inside the cabin and passes through the bulkhead grommet",
+      "ask": "Cable de acelerador para Ford Taunus 2.3 1981 en adelante (código 81BR-9C799-A)",
+      "shops": [
+        "cable acelerador Ford Taunus 2.3 81",
+        "cable acelerador Ford Taunus Ghia SP5",
+        "cable acelerador Taunus 81BR-9C799-A"
+      ],
+      "compare": "Not a separate cable—this is the pedal end of throttle-cable. Compare the plastic pedal clip and total length against the old cable."
+    },
+    "clutch-cable": {
+      "what": "Heavy-duty steel clutch cable in lined black plastic sheath",
+      "carries": "clutch pedal pull to the gearbox release fork",
+      "outside": {
+        "mm": 13,
+        "sure": "measured",
+        "how": "Sheath measured in photos (17 mm over its protective heat sleeve)."
+      },
+      "length": {
+        "mm": 1335,
+        "sure": "book",
+        "how": "Fremec 187 (Ford 80BR-7K553-B) is 1335 mm overall; the 3D sheath alone is ~1250 mm because its hidden curve under the brake servo is estimated."
+      },
+      "ends": "Hooked to the clutch pedal quadrant at the top, threaded adjuster and rubber damper at the bell housing fork",
+      "ask": "Cable de embrague para Ford Taunus 1981 en adelante, 1335 mm (Fremec 187 / Ford 80BR-7K553-B)",
+      "shops": [
+        "cable embrague Ford Taunus 81 Fremec 187",
+        "cable embrague Ford Taunus 2.3 1335 mm",
+        "cable embrague Ford Taunus 80BR-7K553-B"
+      ],
+      "compare": "Make sure it is the 1981-onwards cable (1335 mm, Fremec 187), not the earlier 74/80 version. Keep the heat sleeve away from the exhaust headers."
+    },
+    "handbrake-cable": {
+      "what": "Long steel parking brake cable with two rear sheaths and a central equaliser",
+      "carries": "handbrake lever pull to both rear drum brakes",
+      "outside": {
+        "mm": 8.8,
+        "sure": "measured",
+        "how": "Rear sheath measured in underbody photos; bare inner wire is 3.8 mm."
+      },
+      "length": {
+        "mm": 3180,
+        "sure": "book",
+        "how": "Fremec 188 (Ford 74BR-2A603-A) is 3180 mm; the 3D model is 3045 mm with the front end estimated."
+      },
+      "ends": "Hooks into both rear brake back plates, loops round the underfloor equaliser pulled by the handbrake rod",
+      "ask": "Cable de freno de mano entre ruedas con compensador para Ford Taunus, 3180 mm (Fremec 188 / Ford 74BR-2A603-A)",
+      "shops": [
+        "cable freno mano Ford Taunus Fremec 188",
+        "cable freno mano Ford Taunus 3180 mm",
+        "cable freno mano entre ruedas Taunus"
+      ],
+      "compare": "Ford kept one rear handbrake cable (74BR-2A603-A, 3180 mm) from 1974 onwards. Check that the equaliser guide and drum clevis ends match."
+    },
+    "speedometer-cable": {
+      "what": "Flexible square-core drive cable in black sheath for the 5-speed gearbox",
+      "carries": "gearbox speedo drive rotation to the speedometer",
+      "outside": {
+        "mm": 7.2,
+        "sure": "usual",
+        "how": "Standard speedometer cable sheath; hidden in photos."
+      },
+      "length": {
+        "mm": 1930,
+        "sure": "book",
+        "how": "Fremec 1252 (Ford 83BR-17260-A) for the 5-speed is 1930 mm; the 3D path is 1170 mm because the hidden route is simplified."
+      },
+      "ends": "Plastic snap-on coupling at the speedometer head, circlip/gearbox nozzle with dust boot at the 5-speed box",
+      "ask": "Cable de velocímetro para Ford Taunus caja de 5 velocidades, 1930 mm con boquilla y acople original (Fremec 1252 / 83BR-17260-A)",
+      "shops": [
+        "cable velocimetro Ford Taunus 5 velocidades",
+        "cable velocimetro Taunus Fremec 1252",
+        "cable velocimetro Taunus 1930 mm"
+      ],
+      "compare": "Must be the 5-speed cable (1930 mm, Fremec 1252): the 4-speed cable (Fremec 1250) is 40 mm shorter and will pull tight."
+    },
+    "spark-plug-lead-1": {
+      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "carries": "high-voltage ignition spark to cylinder 1",
+      "outside": {
+        "mm": 9,
+        "sure": "measured",
+        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+      },
+      "length": {
+        "mm": 774,
+        "sure": "measured",
+        "how": "End-to-end with boots (661 mm wire), measured in seven to fourteen photos."
+      },
+      "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
+      "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
+      "shops": [
+        "cables bujia Ford Taunus 81 85 bobina larga",
+        "cables bujia Ferrazzi 9mm Ford Taunus",
+        "cables bujia Taunus GEN12010 PRE1008"
+      ],
+      "compare": "Sold as a 5-lead set with the long coil lead (81/85). With electronic ignition, choose resistive/suppressor leads—avoid plain metal-wire racing sets (like GEN112010) that cause electrical interference."
+    },
+    "spark-plug-lead-2": {
+      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "carries": "high-voltage ignition spark to cylinder 2",
+      "outside": {
+        "mm": 9,
+        "sure": "measured",
+        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+      },
+      "length": {
+        "mm": 728,
+        "sure": "measured",
+        "how": "End-to-end with boots (612 mm wire), measured in seven to fourteen photos."
+      },
+      "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
+      "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
+      "shops": [
+        "cables bujia Ford Taunus 81 85 bobina larga",
+        "cables bujia Ferrazzi 9mm Ford Taunus",
+        "cables bujia Taunus GEN12010 PRE1008"
+      ],
+      "compare": "Sold as a 5-lead set with the long coil lead (81/85). Buy resistive/suppressor core leads for electronic ignition, not plain copper-wire racing leads."
+    },
+    "spark-plug-lead-3": {
+      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "carries": "high-voltage ignition spark to cylinder 3",
+      "outside": {
+        "mm": 9,
+        "sure": "measured",
+        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+      },
+      "length": {
+        "mm": 767,
+        "sure": "measured",
+        "how": "End-to-end with boots (651 mm wire), measured in seven to fourteen photos."
+      },
+      "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
+      "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
+      "shops": [
+        "cables bujia Ford Taunus 81 85 bobina larga",
+        "cables bujia Ferrazzi 9mm Ford Taunus",
+        "cables bujia Taunus GEN12010 PRE1008"
+      ],
+      "compare": "Sold as a 5-lead set with the long coil lead (81/85). Buy resistive/suppressor leads for electronic ignition, not plain wire-core racing leads."
+    },
+    "spark-plug-lead-4": {
+      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "carries": "high-voltage ignition spark to cylinder 4",
+      "outside": {
+        "mm": 9,
+        "sure": "measured",
+        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+      },
+      "length": {
+        "mm": 742,
+        "sure": "measured",
+        "how": "End-to-end with boots (630 mm wire), measured in seven to fourteen photos."
+      },
+      "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
+      "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
+      "shops": [
+        "cables bujia Ford Taunus 81 85 bobina larga",
+        "cables bujia Ferrazzi 9mm Ford Taunus",
+        "cables bujia Taunus GEN12010 PRE1008"
+      ],
+      "compare": "Sold as a 5-lead set with the long coil lead (81/85). Buy resistive/suppressor leads for electronic ignition, not plain wire-core racing leads."
+    },
+    "coil-lead": {
+      "what": "High-tension black rubber ignition coil lead, long 1981-onwards type",
+      "carries": "high-voltage spark from the ignition coil to the distributor cap centre tower",
+      "outside": {
+        "mm": 7.5,
+        "sure": "measured",
+        "how": "Measured along its whole length in sixteen photos."
+      },
+      "length": {
+        "mm": 842,
+        "sure": "measured",
+        "how": "End-to-end with boots (765 mm cable), measured in sixteen photos."
+      },
+      "ends": "Rubber boots with brass terminals plugging into the ignition coil tower and distributor cap centre",
+      "ask": "Cable de bobina largo (~84 cm) para Ford Taunus 1981/1985 (viene en el juego GEN12010 / PRE1008, Ford 80BR-12298-B)",
+      "shops": [
+        "cable bobina largo Ford Taunus 81 85",
+        "cables bujia Ford Taunus 81 85 bobina larga",
+        "cable bobina encendido 80 cm"
+      ],
+      "compare": "Make sure you get the 81/85 'bobina larga' set (~84 cm)—the 74/80 'bobina corta' coil lead will not reach across the engine bay."
+    },
+    "ignition-module-cable": {
+      "what": "Aftermarket two-core (red and black) sheathed low-voltage ignition cable",
+      "carries": "12 V power and trigger signal between the distributor electronic module and the coil",
+      "outside": {
+        "mm": 6.5,
+        "sure": "measured",
+        "how": "Sheath measured in five photos."
+      },
+      "length": {
+        "mm": 748,
+        "sure": "measured",
+        "how": "Measured in five photos (about 10 cm beside the brake servo is hidden)."
+      },
+      "ends": "Two-pin plug at the distributor electronic pickup module, ring or spade terminals at the coil + and − posts",
+      "ask": "Cable o ficha de 2 vías de distribuidor electrónico a bobina (cable automotriz 2x1,5 mm² con vaina, 80 cm)",
+      "shops": [
+        "ficha distribuidor electronico 2 pines Ford",
+        "cable bipolar automotriz 2x1.5 mm envainado",
+        "kit encendido electronico distribuidor Ford Taunus"
+      ],
+      "compare": "The outer sheath has pulled back at the distributor boot in photo 161658, exposing the red and black wires. Match the 2-pin connector shape if replacing it, or re-sleeve it with heat-shrink."
+    },
+    "battery-cable-positive": {
+      "what": "Heavy copper starter battery cable (about 25 to 35 mm² conductor) in black rubber insulation",
+      "carries": "12 V starter cranking current from the battery + post to the starter solenoid",
+      "outside": {
+        "mm": 10,
+        "sure": "measured",
+        "how": "Upper half measured in six photos."
+      },
+      "length": {
+        "mm": 676,
+        "sure": "guess",
+        "how": "Upper half measured in six photos; lower run over the front rail to the starter is hidden."
+      },
+      "ends": "Brass battery clamp with wing-nut lug at the top, heavy copper eyelet on the starter solenoid stud at the bottom",
+      "ask": "Cable positivo de batería para arranque, cobre 25 o 35 mm² con borne y ojal de 8 mm, largo 75 a 80 cm (Ford 80BR-14300-A)",
+      "shops": [
+        "cable positivo bateria arranque Ford Taunus",
+        "cable bateria 35 mm2 con borne y terminal",
+        "cable bateria 25 mm2 automotriz 80 cm"
+      ],
+      "compare": "Lower run is hidden, so measure the old cable before ordering. Use true 25 to 35 mm² pure copper welding/battery cable (not thin copper-clad aluminium) and keep it clear of the exhaust headers."
+    },
+    "battery-cable-negative": {
+      "what": "Heavy copper battery earth cable (about 25 to 35 mm² conductor) in black rubber insulation",
+      "carries": "12 V starter return current from the engine block to the battery − post",
+      "outside": {
+        "mm": 11,
+        "sure": "measured",
+        "how": "Measured in three photos."
+      },
+      "length": {
+        "mm": 828,
+        "sure": "measured",
+        "how": "Measured in three photos (block bolt position good to 15 mm)."
+      },
+      "ends": "Brass battery clamp at the battery − post, heavy copper eyelet bolted to the engine block",
+      "ask": "Cable negativo (masa) de batería a block, cobre 25 o 35 mm² con borne negativo y ojal, largo 85 a 90 cm (Ford 81BR-14301-A)",
+      "shops": [
+        "cable masa negativo bateria Ford Taunus",
+        "cable bateria negativo 35 mm2 90 cm",
+        "cable masa bateria 25 mm2 con borne"
+      ],
+      "compare": "Bare frayed copper strands are clamped directly under the negative battery terminal in photo 151103. Replace with a crimped-lug 25 to 35 mm² pure copper cable so starter current stays reliable."
+    },
+    "earth-engine-strap": {
+      "what": "Flat bare braided copper earth strap, 13 mm wide",
+      "carries": "electrical earth between the engine/bell housing and the car body",
+      "length": {
+        "mm": 290,
+        "sure": "guess",
+        "how": "Measured in photos 161545, 161547 and 161622; both bolt ends are hidden."
+      },
+      "ends": "Flat crimped eyelets bolted to the bulkhead behind the engine and down onto the bell housing",
+      "ask": "Malla o cinta de masa de cobre trenzado de 13 a 16 mm de ancho por 30 a 35 cm con ojales",
+      "shops": [
+        "malla masa motor cobre trenzado 30 cm",
+        "cinta masa motor cobre 35 cm",
+        "trenza masa chasis motor cobre"
+      ],
+      "compare": "Both bolts are hidden, so measure bolt-to-bolt length and bolt hole sizes (typically 8 or 10 mm) before buying. Clean bare metal under both eyelets when fitting."
+    },
+    "earth-battery-body": {
+      "what": "Black copper body-earth cable (about 10 to 16 mm² conductor)",
+      "carries": "electrical earth from the battery − post to the front body panel",
+      "outside": {
+        "mm": 9,
+        "sure": "measured",
+        "how": "Measured in photo 151103 on the scan."
+      },
+      "length": {
+        "mm": 176,
+        "sure": "guess",
+        "how": "Measured to the front panel edge in photo 151103; the body bolt behind the panel is hidden."
+      },
+      "ends": "Clamped at the negative battery terminal (frayed strands in photo 151103) and bolted to the front panel behind the battery",
+      "ask": "Cable corto de masa de batería a carrocería, cobre 10 a 16 mm² por 25 cm con terminales ojal",
+      "shops": [
+        "cable masa bateria chasis 25 cm",
+        "cable masa bateria 16 mm2 con ojales",
+        "cable negativo bateria doble salida"
+      ],
+      "compare": "Its end at the negative battery clamp has exposed frayed copper strands in photo 151103. Fit a crimped copper lug (or a dual-lead negative battery cable) and check the hidden body bolt for rust."
+    }
+  }
+}

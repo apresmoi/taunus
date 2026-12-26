@@ -124,12 +124,12 @@ loom("loom-regulator", "Branch to the voltage regulator", "Ramal al regulador de
 
 loom("loom-starter", "Loom to the starter motor", "Ramal al motor de arranque", "scan",
      "Black ribbed tube behind the headers, tied up with steel wire: photos 161545, 161547 and 161630, 3 to 8 mm. A red and a yellow wire come out of its end above the starter, photo 161551. The yellow one ends on the small terminal of the solenoid, photos 161903 and 161906, 2 mm; the red one makes a loop and most likely ends at the big stud, where a small red terminal sits (photo 161932)",
-     [("black-tube", 7, [SPLIT, (-270, 588, 1034), (-229, 556, 1036), (-212, 541, 1037), (-196, 526, 1040), (-181, 508, 1044), (-169, 489, 1049), (-161, 466, 1057), (-158, 440, 1067), (-158, 420, 1078), (-160, 408, 1092), (-164, 401, 1110), (-167, 397, 1127)]),
-      ("red", 1.3, [(-167, 398, 1125), (-172, 400, 1133), (-173.5, 400.5, 1137), (-167, 401, 1138.5), (-153, 401.5, 1139.5), (-146, 402, 1143), (-139.5, 402, 1149), (-134.5, 402, 1156), (-133.5, 402, 1163), (-136, 401, 1169), (-139.5, 399, 1173.5), (-142, 396, 1180), (-146, 390, 1205), (-150, 382, 1232), (-152, 376, 1248), (-158, 370, 1257)]),
+     [("black-tube", 7, [SPLIT, (-270, 588, 1034), (-229, 556, 1036), (-212, 541, 1037), (-196, 526, 1040), (-183, 508, 1044), (-174, 489, 1049), (-168, 466, 1057), (-165, 440, 1067), (-164, 420, 1078), (-163, 408, 1092), (-164, 401, 1110), (-167, 397, 1127)]),
+      ("red", 1.3, [(-167, 398, 1125), (-172, 400, 1133), (-173.5, 400.5, 1137), (-167, 401, 1138.5), (-153, 401.5, 1139.5), (-146, 402, 1143), (-139.5, 402, 1149), (-134.5, 402, 1156), (-133.5, 402, 1163), (-136, 401, 1169), (-139.5, 399, 1173.5), (-142, 396, 1180), (-152, 392, 1205), (-159, 384, 1228), (-164, 372, 1244), (-169, 361, 1253)]),
       ("white", 1.5, [(-168, 396, 1125), (-173, 398, 1134), (-175, 399, 1139.5), (-167, 399.5, 1141), (-154, 400, 1142), (-147.5, 400, 1146)]),
-      ("yellow", 1.0, [(-147.5, 400, 1146), (-141, 400, 1149), (-142.5, 400, 1154.5), (-148, 400, 1160.5), (-153, 399, 1166), (-166, 395, 1174), (-181, 387, 1184), (-194, 377, 1194), (-203, 368, 1206), (-206, 362, 1215), (-204, 353, 1224), (-205, 345, 1235), (-209, 338, 1243), (-214, 336, 1249), (-216, 339, 1253), (-212, 343, 1254), (-204, 344, 1254),
-                      (-196, 344, 1253), (-190, 347, 1252), (-187, 351, 1251)])],
-     [("eyelet", (-166, 364, 1259), (0, 0, 1), (.7, .5, -.5))], [(196, "12")], (-.35, .3, 0), 5)
+      ("yellow", 1.0, [(-147.5, 400, 1146), (-141, 400, 1149), (-142.5, 400, 1154.5), (-149.6, 401.3, 1159.7), (-156.2, 401.7, 1164.4), (-170.9, 399.1, 1171.5), (-187.7, 392.7, 1180.5), (-200.9, 382.9, 1190.4), (-210.1, 373.9, 1202.3), (-213.2, 367.9, 1211.2), (-211.4, 358.7, 1220.1), (-212.6, 350.6, 1231), 
+                      (-216.7, 343.6, 1239), (-221.8, 341.7, 1244.9), (-223.7, 344.6, 1249), (-219.6, 348.6, 1250), (-211.6, 349.4, 1250), (-203.6, 349.3, 1249), (-197.6, 352.2, 1248.1), (-194.5, 356.1, 1247.1)])],
+     [("eyelet", (-171.8, 354.1, 1256.5), (0, 0, 1), (.7, .5, -.5))], [(196, "12")], (-.35, .3, 0), 5)
 
 loom("loom-alternator", "Loom to the alternator", "Mazo del alternador", "scan",
      "Black ribbed tube from the battery's corner down behind the compressor: photos 151059, 161542, 162022 and 151118, 10 mm. Its wires at the alternator in photos 161934 and 161940, 3 mm: two thick red ones, a thin orange and a thin black one",
@@ -162,9 +162,9 @@ loom("loom-washer-pump", "Wires to the washer pump", "Cables a la bomba del lava
 
 loom("loom-senders", "Wires to the oil pressure switch and the temperature sender", "Cables al interruptor de presión de aceite y al bulbo de temperatura", "estimated",
      "The pink wire of the oil switch, which the switch in the accessories group brings along, goes behind the thick hose in photos 161611 and 161812, towards the bundle at the bulkhead. The rest and the whole wire of the temperature sender are hidden. Ford's drawing has both in one small loom (manual p. 269, inset 15). No wire leads to the big sender of the oil pressure gauge",
-     [("pink", 1.0, [(39, 692, 1034), (40, 682, 1027), (43, 680, 1012), (47, 696, 1003), (50, 715, 1005)]),
-      ("cable", 1.9, [(53, 715, 1005), (49, 698, 1001), (46, 680, 1007), (52, 666, 1018), (70, 650, 1022), (96, 628, 1026), (112, 606, 1044), (115, 586, 1080), (115, 570, 1120), (122, 558, 1155), (130, 553, 1174), (128, 552, 1179)])],
-     [("plug", (122, 552, 1179), (-1, 0, 0), (9, 9, 12), "plug")], [(196, "13")], (.15, .5, -.1), 4)
+     [("pink", 1.0, [(38.4, 695.1, 1034.3), (39.5, 684.1, 1027.1), (42.7, 681.1, 1012.1), (47, 696, 1003), (50, 715, 1005)]),
+      ("cable", 1.9, [(53, 715, 1005), (49, 698, 1001), (46, 680, 1007), (52, 666, 1018), (70, 650, 1022), (96, 628, 1026), (111.6, 606.3, 1043.9), (114.1, 586.4, 1079.8), (113.5, 570.3, 1119.5), (119.7, 558.1, 1154.3), (127.1, 552.9, 1173.1), (124.4, 551.8, 1177.9)])],
+     [("plug", (118.4, 551.9, 1177.9), (-1, 0, 0), (9, 9, 12), "plug")], [(196, "13")], (.15, .5, -.1), 4)
 
 loom("loom-coil", "Supply wires of the ignition coil", "Cables de alimentación de la bobina", "scan",
      "White and pale violet wire on the coil's + stud, the first 5 cm of the violet one in a white sleeve: photos 161758, 161433 and 161435. All three look the same way, so the line is good to 2 mm but its depth only to 20 mm. They vanish behind the coil, most likely into the black sleeve that runs from there to the recess beside the fuse box",
@@ -215,7 +215,7 @@ loom("added-fuse-box-wires", "Added wires on the fuse box", "Cables agregados en
 # === Earths ==========================================================================================================================
 loom("earth-engine-strap", "Earth braid from the engine to the bodywork", "Malla de masa del motor a la carrocería", "scan",
      "Flat bare braid, about 13 mm wide, from the bulkhead behind the engine down to the bell housing: photos 161545, 161547 and 161622, 3 to 10 mm. Its two bolts are hidden",
-     [("braid", 6.5, [(-202, 482, 973), (-203, 484, 998), (-206, 489, 1018), (-218, 507, 1034), (-222, 511, 1042), (-221, 507, 1047), (-216, 488, 1049), (-205, 458, 1044), (-194, 419, 1034), (-192, 390, 1029), (-192, 372, 1028), (-192, 352, 1032), (-189, 335, 1039), (-174, 323, 1046)])],
+     [("braid", 6.5, [(-202, 482, 973), (-203, 484, 998), (-206, 489, 1018), (-218, 507, 1034), (-222, 511, 1042), (-221, 507, 1047), (-216.6, 489, 1048.7), (-206.3, 459.9, 1043.3), (-196.2, 421.8, 1032.8), (-195.1, 393.8, 1027.3), (-196.1, 376.8, 1025.7), (-197.3, 357.7, 1029.1), (-195.4, 341.5, 1035.5), (-181.6, 330.1, 1041.9)])],
      [("eyelet", (-202, 481, 970), (0, .4, -.9), (0, .2, 1))], [], (-.3, .25, -.1), 6, "body-earth")
 
 loom("earth-battery-body", "Earth cable from the battery to the bodywork", "Cable de masa de batería a carrocería", "scan",

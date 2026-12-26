@@ -45,7 +45,7 @@ IN_THE_GUIDE = {
     "throttle-cable": ("throttle-linkage",),
     "inlet-manifold": ("intake-manifold", "intake-manifold-gasket", "intake-manifold-bolts", "intake-manifold-fittings", "carburettor-base-gasket"),
     "exhaust-headers": ("exhaust-gasket", "exhaust-flange-bolts", *[f"exhaust-port-flange-{k}" for k in (1, 2, 3, 4)]),
-    "crankcase-breather": ("oil-separator", "pcv-valve", "pcv-hoses", "pcv-hose-clamps", "breather-hose"),
+    "crankcase-breather": ("oil-separator", "pcv-valve", "pcv-hose-lower", "pcv-hose-upper", "pcv-hose-clamps", "breather-hose"),
     "fuel-hoses": ("fuel-hose",),
     "engine-oil": ("dipstick", "dipstick-tube"),
     "water-pump": ("water-pump-shaft", "water-pump-gasket", "water-pump-pulley"),

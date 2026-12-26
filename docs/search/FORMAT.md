@@ -2,7 +2,7 @@
 
 The owner clicks a part or a hose on the 3D car and searches for it on MercadoLibre or Google. Two files say with which words, and what to compare before buying. `python tools/search.py` checks both and puts them on the website.
 
-In both files a key is the name of a node in the 3D models (`models/*/*.json`). A `*` stands for anything, so that equal parts share an entry: `front-brake-hose-*`. A key without a `*` wins over one with it, and a longer key over a shorter one.
+In both files a key is the name of a node in the 3D models (`models/*/*.json`). A `*` stands for anything, so that equal parts share an entry: `front-brake-hose-*`. A key without a `*` wins over one with it, and a longer key over a shorter one. Two groups can use the same name for different things: `inside:oil-pressure-gauge` is the gauge, `accessories:oil-pressure-gauge` its sender.
 
 ## `parts.json`: every part
 

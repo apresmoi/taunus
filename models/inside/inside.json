@@ -1248,27 +1248,43 @@
    ],
    "step": 12
   },
-  "ac-cabin-hoses": {
-   "name": "Refrigerant hoses across the driver's footwell",
-   "es": "Mangueras de gas en el habitáculo",
+  "ac-cabin-liquid-hose": {
+   "name": "Refrigerant hose in the driver's footwell, bulkhead to evaporator",
+   "es": "Manguera de gas en el habitáculo, torpedo a evaporador",
    "id": "ac-hoses",
    "catalogue": [
     {
      "page": 226,
      "fig": "17"
-    },
+    }
+   ],
+   "material": "black rubber",
+   "exact": "scan",
+   "source": "measured in photos 162325, 162328 and 162330: 5 to 10 mm near the unit, 30 mm further left",
+   "explode": [
+    0,
+    -0.1,
+    -0.12
+   ],
+   "step": 14
+  },
+  "ac-cabin-suction-hose": {
+   "name": "Refrigerant hose in the driver's footwell, evaporator to bulkhead",
+   "es": "Manguera de gas en el habitáculo, evaporador a torpedo",
+   "id": "ac-hoses",
+   "catalogue": [
     {
      "page": 226,
      "fig": "22"
     }
    ],
    "material": "black rubber",
-   "exact": "scan",
-   "source": "the lower hose measured in photos 162325, 162328 and 162330: 5 to 10 mm near the unit, 30 mm further left; the other lies beside it in Ford's drawing",
+   "exact": "drawing",
+   "source": "it lies beside the other one in Ford's drawing",
    "explode": [
     0,
-    -0.1,
-    -0.12
+    -0.06,
+    -0.16
    ],
    "step": 14
   },

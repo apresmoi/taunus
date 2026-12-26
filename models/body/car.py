@@ -53,7 +53,8 @@ def build():
     nodes["boot-well"] = Node(P.boot_well())
     nodes["engine-bay-edges"] = Node(P.bay_edges())
     pair("front-wheel-house", P.wheel_house(True))
-    pair("rear-wheel-house", P.wheel_house(False))
+    nodes["rear-wheel-house-left"] = Node(P.wheel_house(False))
+    nodes["rear-wheel-house-right"] = Node(P.wheel_house(False, right=True).mirrored())
     pair("drip-rail", F.drip_rail())
 
     # glass

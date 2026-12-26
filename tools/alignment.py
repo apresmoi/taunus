@@ -10,12 +10,15 @@ Reads docs/alignment, laid out as in docs/alignment/FORMAT.md, and writes web/pu
 Reports what is measured and out of line but has no words in lines.json.
 """
 import json
+import math
 import shutil
 import sys
 from fnmatch import fnmatch
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
+from scipy.spatial.transform import Rotation
 
 from closeup import close_up
 
@@ -31,26 +34,25 @@ if (docs / "measured.json").exists():  # what was changed can be shown without i
     measured, words = (json.loads((docs / f"{name}.json").read_text()) for name in ("measured", "lines"))
 values = {value["id"]: value for value in measured["values"]}
 geometry = {value["id"]: value for value in original["geometry"]}
-models = {node: part for file in (root / "models").glob("*/*.json") if file.stem == file.parent.name
-          for node, part in json.loads(file.read_text())["parts"].items()}
-groups = {node: file.stem for file in (root / "models").glob("*/*.json") if file.stem == file.parent.name
-          for node in json.loads(file.read_text())["parts"]}
+published_parts = json.loads((root / "web/public/models/models.json").read_text())["parts"]
+models = {part["node"]: part for part in published_parts}
 guide = {part["id"]: part for file in (root / "docs/guide").glob("*.json") for part in json.loads(file.read_text())["parts"]}
 
 
 def nodes_of(choice):
     """The nodes of the 3D models that a piece in lines.json is made of."""
-    wanted = [node for node in models if groups[node] in choice.get("groups", []) or any(fnmatch(node, name) for name in choice.get("nodes", []))]
+    wanted = [node for node, part in models.items() if part["group"] in choice.get("groups", []) or any(fnmatch(node, name) for name in choice.get("nodes", []))]
     return [node for node in wanted if not any(fnmatch(node, name) for name in choice.get("except", []))]
 
 
 def nodes_named(name):
-    """The nodes for a part of the guide or of the models, by the rule of isSame in web/src/car.ts."""
+    """The nodes for a part of the guide or of the models, by the rule of isSame in web/src/car.ts, or a node itself."""
     known = guide.get(name, {})
     ids = {name, *known.get("model", [])}
     places = {(place["page"], place["fig"]) for place in known.get("catalogue", [])}
-    return [node for node, part in models.items()
-            if part["id"] in ids or any((place["page"], place["fig"]) in places for place in part.get("catalogue") or [])]
+    found = [node for node, part in models.items()
+             if part["id"] in ids or any((place["page"], place["fig"]) in places for place in part.get("catalogue") or [])]
+    return found or [node for node in models if node == name]
 
 
 def number(value):
@@ -74,6 +76,40 @@ def reading(name):
             "measured": now["how"], "known": should.get("how") or ""}
 
 
+def in_words(name):
+    """What is measured without its error, and what Ford has: "375 mm · Ford 350 mm"."""
+    now, should, ways = values[name], geometry[name], words["ways"].get(name)
+    text = amount(abs(now["value"]) if ways else now["value"], now["unit"])
+    if ways:
+        return f"{text} {ways[now['value'] < 0]}" if now["value"] else text
+    return f"{text} · Ford {amount(should['value'], should['unit'])}" if should["value"] else text
+
+
+def ruler(name):
+    """Where to draw what is measured on the car: a line as it is, and one as Ford has it. Metres in the car."""
+    plan = words["rulers"].get(name)
+    if not plan:
+        return None
+    entry = {"label": plan.get("label") or in_words(name)}
+    if "spot" in plan:
+        return entry | {"spot": plan["spot"]}
+
+    def line(measure):
+        if "ends" in plan:  # it is moved, at each end by its share
+            return np.array([np.array(end["at"]) + np.array(plan["along"]) * measure(end.get("value", name)) * end.get("share", 1) / 1000 for end in plan["ends"]])
+        if "arms" in plan:  # it is turned
+            return np.array(plan["pivot"]) + Rotation.from_rotvec(np.array(plan["axis"]) * math.radians(measure(name))).apply(plan["arms"])
+        return np.array([plan["from"], np.array(plan["from"]) + np.array(plan["along"]) * measure(name) / 1000])  # a length
+
+    now = line(lambda value: values[value]["value"])
+    should = line(lambda value: plan.get("enough") or geometry.get(value, {}).get("value") or 0)
+    entry |= {"is": now.round(5).tolist(), "by": (now - should if "enough" not in plan else 0 * now).round(5).tolist()}
+    if "stroke" in plan:  # two lengths stand beside each other
+        should += 2 * np.array(plan["stroke"])
+        entry["stroke"] = plan["stroke"]
+    return entry | {"should": should.round(5).tolist()}
+
+
 def nodes_for(names):
     return sorted({node for name in names for node in nodes_named(name)})
 
@@ -88,14 +124,15 @@ told = {name for line in words["lines"] for name in line["values"]}
 shutil.rmtree(target, ignore_errors=True)
 target.mkdir(parents=True)
 
-pieces = [{key: piece[key] for key in ("id", "name", "modelled", "pivot", "turn", "shift")} | {"nodes": nodes_of(piece)} for piece in words["pieces"]]
+pieces = [{key: piece[key] for key in ("id", "name", "modelled", "still", "pivot", "turn", "shift") if key in piece} | {"nodes": nodes_of(piece)} for piece in words["pieces"]]
 lines = []
 for line in words["lines"]:
-    entry = {key: line[key] for key in ("id", "title", "far", "level", "means", "check")}
+    entry = {key: line[key] for key in ("id", "short", "title", "far", "level", "means", "check")}
     entry |= {key: line[key] for key in ("piece", "look") if key in line}
     if "nodes" in line:
         entry["nodes"] = nodes_of(line)
-    lines.append(entry | {"readings": [reading(name) for name in line["values"]]})
+    drawn = [ruler(name) for name in line.get("rulers", line["values"])]
+    lines.append(entry | {"readings": [reading(name) for name in line["values"]], "rulers": [entry for entry in drawn if entry]})
 changes = []
 for change in original["changed"]:
     entry = {key: change[key] for key in ("id", "name", "now", "ford", "effect", "verdict", "sure")}
@@ -114,7 +151,7 @@ changes.sort(key=lambda change: order.index(change["verdict"]))
 result = {
     "note": words["note"], "pieces": pieces, "lines": lines, "changes": changes,
     "unchanged": [{key: part[key] for key in ("name", "why")} | {"nodes": nodes_for(part["parts"])} for part in original["unchanged"]],
-    "straight": [reading(name) for name in known if name not in told and is_straight(name)],
+    "straight": [reading(name) | {"ruler": ruler(name)} for name in known if name not in told and is_straight(name)],
     "gaps": [{"what": gap["what"], "how": gap["how"]} for gap in measured.get("missing", [])],
 }
 (target / "alignment.json").write_text(json.dumps(result, ensure_ascii=False))

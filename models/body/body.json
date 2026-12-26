@@ -302,7 +302,7 @@
       ],
       "material": "painted steel",
       "exact": "scan",
-      "source": "Crease and window edge measured, the slope behind the window fitted to outlines. Filler cup on the right estimated to fit the neck",
+      "source": "Crease, window edge and arch height measured on each side. Slope behind the window fitted to outlines. Filler cup on the right estimated to fit the neck",
       "explode": [
         0.6,
         0,
@@ -326,7 +326,7 @@
       ],
       "material": "painted steel",
       "exact": "scan",
-      "source": "Crease and window edge measured, the slope behind the window fitted to outlines. Filler cup on the right estimated to fit the neck",
+      "source": "Crease, window edge and arch height measured on each side. Slope behind the window fitted to outlines. Filler cup on the right estimated to fit the neck",
       "explode": [
         -0.6,
         0,
@@ -438,7 +438,7 @@
       ],
       "material": "painted steel",
       "exact": "scan",
-      "source": "Lower edge triangulated in four photos, torn edge beside the tail pipe from 162514 and 162516",
+      "source": "Lower edge triangulated in four photos, torn edge and bend beside the tail pipe from 162514 and 162518",
       "explode": [
         0,
         -0.1,
@@ -631,7 +631,7 @@
       ],
       "material": "painted steel",
       "exact": "estimated",
-      "source": "Sized to clear the wheel",
+      "source": "Lip follows the measured opening. Inner wall estimated to clear the tyre and tank",
       "explode": [
         0.25,
         0.1,
@@ -651,7 +651,7 @@
       ],
       "material": "painted steel",
       "exact": "estimated",
-      "source": "Sized to clear the wheel",
+      "source": "Lip follows the measured opening. Inner wall estimated to clear the tyre and tank",
       "explode": [
         -0.25,
         0.1,
@@ -1116,7 +1116,7 @@
       "catalogue": [],
       "material": "steel",
       "exact": "scan",
-      "source": "Triangulated in two photos; not the original part",
+      "source": "Mouth measured in five photos, sleeve length estimated in two. A replacement part",
       "explode": [
         0,
         -0.1,

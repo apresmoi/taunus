@@ -218,8 +218,8 @@ def ferrule(a, b, r):
     return f.put(out - join(*pits))
 
 
-def hoses():
-    return merge(*[tube(smooth(p, 12), r, 12) for p, r in zip((M.AC_LIQUID, M.AC_SUCTION), M.AC_HOSE_R)])
+def hose(way, r):
+    return tube(smooth(way, 12), r, 12)
 
 
 def hose_ends():
@@ -287,7 +287,8 @@ def parts():
     yield Part("ac-fan-left", "Evaporator fan wheel, left", "Turbina izquierda del evaporador", fan(FANS[1][0] + 10, FANS[1][1] - 6), "white plastic", "drawing", "proportions of Ford's drawing", [(226, "16")], id="ac-fan")
     yield Part("ac-fan-right", "Evaporator fan wheel, right", "Turbina derecha del evaporador", fan(FANS[0][0] + 6, FANS[0][1] - 10), "white plastic", "drawing", "proportions of Ford's drawing", [(226, "15")], id="ac-fan")
     yield Part("ac-expansion-valve", "Expansion valve", "Válvula de expansión", valve(), "brass", "drawing", "shape from Ford's drawing; its place at the left end is estimated", [(226, "18")])
-    yield Part("ac-cabin-hoses", "Refrigerant hoses across the driver's footwell", "Mangueras de gas en el habitáculo", hoses(), "black rubber", "scan", "the lower hose measured in photos 162325, 162328 and 162330: 5 to 10 mm near the unit, 30 mm further left; the other lies beside it in Ford's drawing", [(226, "17"), (226, "22")], id="ac-hoses")
+    yield Part("ac-cabin-liquid-hose", "Refrigerant hose in the driver's footwell, bulkhead to evaporator", "Manguera de gas en el habitáculo, torpedo a evaporador", hose(M.AC_LIQUID, M.AC_HOSE_R[0]), "black rubber", "scan", "measured in photos 162325, 162328 and 162330: 5 to 10 mm near the unit, 30 mm further left", [(226, "17")], id="ac-hoses")
+    yield Part("ac-cabin-suction-hose", "Refrigerant hose in the driver's footwell, evaporator to bulkhead", "Manguera de gas en el habitáculo, evaporador a torpedo", hose(M.AC_SUCTION, M.AC_HOSE_R[1]), "black rubber", "drawing", "it lies beside the other one in Ford's drawing", [(226, "22")], id="ac-hoses")
     yield Part("ac-hose-ends", "Hose ends at the evaporator", "Terminales de las mangueras en el evaporador", hose_ends(), "aluminium", "scan", "the lower ferrule measured in photos 162328 and 162330, 20 mm; the other one and the pipes from the drawing", [(226, "17"), (226, "22")], id="ac-hoses")
     yield Part("ac-low-pressure-switch", "Low-pressure switch at the evaporator", "Interruptor de baja presión del evaporador", low_switch(), "black plastic", "drawing", "on the liquid pipe in Ford's drawing; two wires that end there show in photo 162328", [(226, "10")], id="ac-pressure-switch")
     yield Part("ac-control-panel", "Cooler control panel", "Frente de comando del aire", control_face(), "black plastic", "scan", "photos 162302 and 162322, 4 mm; the knobs of both sliders are missing", [(225, "4")], id="ac-controls")

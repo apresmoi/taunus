@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -15,13 +16,14 @@ from glb import Glb
 here = Path(__file__).resolve().parent
 root = here.parent.parent
 WORK = Path(os.environ.get("PAINT_WORK", Path(tempfile.gettempdir()) / "taunus-paint"))  # results of the steps, to go on from
-sys.path.insert(0, str(root / "models"))
+sys.path.append(str(root / "models"))
 
 GROUPS = ("body", "engine", "accessories", "systems", "front", "drivetrain", "inside", "structure", "wiring")
 # Simple versions of what another group has in full, as in tools/models.py. They would hide the real ones.
 STAND_INS = {"engine": ("crankshaft-pulley", "pulley-bolt", "distributor", "oil-filter"), "body": ("boot-well",)}
 # Materials that show other things: what they mirror, or what is behind them
 MIRRORS = {"paint", "chrome", "glass", "clear", "clear plastic", "mirror", "mirror glass", "chromed metal", "chromed sheet steel"}
+LENS = "clear plastic"  # one sees what is behind it as if it wasn't there
 FAR = 1e30
 
 
@@ -101,7 +103,10 @@ class Car:
     def there(self, time):
         """Which surfaces stood like this in a photo: open or shut, and not taken off."""
         opened, away = stance(time)
-        return np.array([surface.opened == (surface.door in opened) and surface.door not in away and surface.node not in away for surface in self.surfaces])
+        return np.array([
+            surface.opened == (surface.door in opened) and surface.door not in away and surface.node not in away and surface.material != LENS
+            for surface in self.surfaces
+        ])
 
     def view(self, there):
         """These surfaces, as triangles for rays."""
@@ -117,18 +122,36 @@ class Car:
             self.views[state] = View(points, faces, numbers)
         return self.views[state]
 
-    def seen_by(self, camera):
-        """How the car stood in this camera's photo."""
+    def stood(self, camera):
+        """Which surfaces stood in the way they do here when this camera took its photo."""
         there = self.there(camera.time)
-        view = self.view(there)
         ways, _ = camera.grid(48)
+        view = self.view(there)
         hit, far = view.cast(camera.position, ways)
         close = view.numbers[hit[(hit >= 0) & (far < 0.1)]]
         for door in stance(camera.time)[0]:  # it was not quite as far open as in the model, where it now hides the camera
             its = np.array([surface.door == door for surface in self.surfaces] + [False])
             if its[close].sum() > len(ways) / 2:
-                view = self.view(there & ~its[:-1])
-        return view
+                there = there & ~its[:-1]
+        return there
+
+    def seen_by(self, camera):
+        """How the car stood in this camera's photo."""
+        return self.view(self.stood(camera))
+
+    def each_view(self, stood, do, workers=4):
+        """The results of `do(view, i)` for each photo, where `stood` has what stood() says of it. Only one view at a time
+        is in memory, because each takes half a gigabyte."""
+        results, states = [None] * len(stood), {}
+        for i, there in enumerate(stood):
+            states.setdefault(there.tobytes(), []).append(i)
+        for mine in states.values():
+            self.views = {state: view for state, view in self.views.items() if state == stood[mine[0]].tobytes()}
+            view = self.view(stood[mine[0]])
+            with ThreadPoolExecutor(workers) as pool:
+                for i, result in zip(mine, pool.map(lambda i: do(view, i), mine)):
+                    results[i] = result
+        return results
 
 
 def stance(time):

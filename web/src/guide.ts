@@ -102,7 +102,7 @@ export class Guide {
 }
 
 /** Without capitals and accents. */
-function plain(text: string): string {
+export function plain(text: string): string {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 }
 

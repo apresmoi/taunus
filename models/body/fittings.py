@@ -448,13 +448,28 @@ def bumper(front):
     part = Part()
     end = path[-1][0]
     x = np.linspace(-end, end, 25)
+    if not front:
+        px, pw, py = M.PLATE_LAMPS
+        seats = px + np.array([-1, 1])[:, None] * [pw / 2, pw / 2 + .008]
+        x = np.sort(np.r_[x, seats.ravel(), -seats.ravel()])
     line = S.Line(path)
     z = line(np.abs(x))
     across = np.stack([x, z], 1)
     n = outward(across, inner)
     section = [(-.040, low + .004), (-.010, low - .001), (-.002, low + .004), (0, low + .010), (0, edge - .004), (-.003, edge), (-.055, high), (-.058, high - .003), (-.006, edge - .006), (-.006, low + .008), (-.038, low + .008)]
     section = rounded(section, [.001, .002, .003, .003, .003, .003, .0015, .001, 0, 0, 0], 2)
-    part.bar(CHROME, across, n, section[::-1] if front else section, smooth=55)
+    if front:
+        part.bar(CHROME, across, n, section[::-1], smooth=55)
+    else:
+        # Flatten the sloping top locally where each lamp clips into the bumper.
+        out, y = section.T
+        slope = np.clip((-out - .003) / .052, 0, 1)
+        drop = (edge - py + slope * (high - edge)) * S.smooth_step((y - strip1 + .012) / .012)
+        rows = []
+        for (cx, cz), (nx, nz) in zip(across, n):
+            seat = abs(abs(cx) - px) <= pw / 2 + 1e-6
+            rows.append(np.stack([cx + nx * out, y - drop if seat else y, cz + nz * out], 1))
+        part.loft(CHROME, rows, True, True, 55)
     strip = [(-.002, strip0), (.005, strip0 + .001), (.0075, strip0 + .006), (.0075, strip1 - .006), (.005, strip1 - .001), (-.002, strip1)]
     strip = rounded(strip, .0016, 2)
     runs = [(M.STRIP_FRONT_FROM, end), (-end, -M.STRIP_FRONT_FROM)] if front else [(-end, end)]
@@ -478,12 +493,10 @@ def bumper(front):
     for at in centres:
         overrider(part, at, wide, face, float(line(abs(at))) - sign * .050, y0, y1, sign)
     if not front:
-        px, pw, py = M.PLATE_LAMPS
+        # The housings, clips and wires are in inside. Leave the gasket and bright face of the lens here.
         at = float(line(px))
-        # Light escapes upwards from under the rolled top of the small black cover.
-        lamp = Part().block(TRIM, (px - pw / 2, py - .015, at + .002), (px + pw / 2, py + .010, at + .044), .004)
-        lamp.block("plate-white", (px - pw / 2 + .005, py + .009, at + .017), (px + pw / 2 - .005, py + .012, at + .041), .001)
-        lamp.block(TRIM, (px - pw / 2, py + .008, at + .002), (px + pw / 2, py + .013, at + .018), .002)
+        lamp = Part().block(TRIM, (px - pw / 2, py - .001, at - .001), (px + pw / 2, py + .001, at + .036), .001)
+        lamp.block("plate-white", (px - .024, py + .006, at + .038), (px + .024, py + .013, at + .041), .001)
         part.extend(lamp.both())
     return part
 
@@ -591,13 +604,23 @@ def exhaust():
     """The rolled outer sleeve, the funnel behind its lip and the bore up to the tail pipe in systems."""
     x, y, z, r = M.EXHAUST
     throat, d, end = M.EXHAUST_BORE
-    at, axis = (x, y, z), (0, 0, 1)
-    lip = [(r - .0014, .002), (r - .0014, .0006), (r - .001, 0), (r - .0004, 0), (r, .0006), (r, .002),
-           (r, .15), (.026, .18), (.025, end)]
-    part = Part().lathe("steel", lip, 64, at, axis, smooth=58)
-    part.lathe(P.INNER, [(throat, d), (throat + .001, d - .004), (throat + .004, d - .008),
-                          (r - .004, .004), (r - .0014, .002)], 64, at, axis, smooth=52)
-    return part.lathe(DARK, [(0, end - .001), (throat, end - .001), (throat, d)], 64, at, axis)
+    # The end of the tail pipe sits lower and nearer the wheel than the centre of the mouth.
+    a = np.arange(64) * 2 * np.pi / 64
+    circle = np.stack([np.cos(a), np.sin(a), np.zeros_like(a)], 1)
+    px, py, pz = M.EXHAUST_PIPE
+    offset, joint = np.array([px - x, py - y, 0]), pz - z
+
+    def rings(profile):
+        return [np.array([x, y, z + h]) + offset * share + radius * circle for radius, h, share in profile]
+
+    lip = [(r - .0014, .002, 0), (r - .0014, .0006, 0), (r - .001, 0, 0), (r - .0004, 0, 0), (r, .0006, 0),
+           (r, .002, 0), (r, joint + .002, 0), (r - .001, joint + .005, .05), (.027, end - .003, 1), (.027, end, 1.2), (.024, end, 1.2)]
+    part = Part().loft("steel", rings(lip), smooth=58)
+    funnel = [(throat, d, 0), (throat + .001, d - .004, 0), (throat + .004, d - .008, 0),
+              (r - .004, .004, 0), (r - .0014, .002, 0)]
+    part.loft(P.INNER, rings(funnel), smooth=52)
+    bore = [(0, joint - .007, .8), (throat, joint - .007, .8), (throat, d, 0)]
+    return part.loft(DARK, rings(bore))
 
 
 # --- sides ------------------------------------------------------------------------------------------------------

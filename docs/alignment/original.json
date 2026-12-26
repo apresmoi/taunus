@@ -545,7 +545,8 @@
       "id": "wheel-nuts",
       "name": "Two wheel nuts of another kind, right rear",
       "parts": [
-        "wheels"
+        "wheel-nuts-rear-right",
+        "wheel-rear-right"
       ],
       "now": "Two of the four nuts are small, plain ones that sit deep in their holes. The centre cap is missing too.",
       "ford": "The same wide nut on every alloy wheel (75EB-1012-AB) and a centre cap (78BB-1000-AA).",
@@ -893,7 +894,9 @@
       "name": "Round rear silencer and a wide tail pipe through the skirt",
       "parts": [
         "exhaust-tip",
-        "exhaust-system"
+        "exhaust-rear-silencer",
+        "exhaust-rear-pipe",
+        "exhaust-rear-hanger"
       ],
       "now": "The rear silencer is round, 12 cm across. Its tail pipe, 9 cm wide, comes out through a hole broken into the rear skirt.",
       "ford": "An oval silencer of the SP's own (78BR-5K244-C) with a thin, plain pipe below the skirt.",
@@ -1174,7 +1177,9 @@
       "id": "front-silencer",
       "name": "Shorter front silencer and a bolted joint",
       "parts": [
-        "exhaust-system"
+        "exhaust-front-silencer",
+        "exhaust-middle-pipe",
+        "exhaust-joint"
       ],
       "now": "The front silencer is 35 cm long and shorter than Ford's. A flange with two bolts joins the pipes ahead of the rear axle.",
       "ford": "A long oval silencer (78BR-5K214-A). The pipes slide into each other and are held by U-bolt clamps (74BR-5252-A).",
