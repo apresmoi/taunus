@@ -1,11 +1,9 @@
 """Cuts the place that something is about out of one of the owner's photos."""
-from pathlib import Path
 
 from PIL import Image, ImageOps
 
-from places import PRIVATE
+from places import MORE_PHOTOS, ORIGINALS, PRIVATE
 
-project = Path(__file__).resolve().parent.parent
 photos = PRIVATE / "photos/large"
 SHARE = 0.42  # of the photo's longer side
 WIDTH = 700  # of the picture, in pixels
@@ -14,7 +12,7 @@ WIDTH = 700  # of the picture, in pixels
 def open_photo(time, fine=False):
     """The lens-corrected copy. `fine` gives the original with all its pixels, and so does a photo without a copy."""
     name = f"20261224_{time}.jpg"
-    for folder in ([] if fine else [photos]) + [project / "photos-1614", project]:
+    for folder in ([] if fine else [photos]) + [MORE_PHOTOS, ORIGINALS]:
         if (folder / name).exists():
             return ImageOps.exif_transpose(Image.open(folder / name))
     raise FileNotFoundError(name)

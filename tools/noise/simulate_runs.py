@@ -11,7 +11,7 @@ from pair import RATE
 from simulate import click
 from sound import to_shared_clock
 
-HERE = Path(__file__).resolve().parent
+from places import NOISE
 SOURCES = {'hiss-tick': [-.25, .43, 1.09], 'steady-knock': [.06, .70, 1.34], 'left-tick': [-.14, .58, 1.25],
            'starter-clunk': [-.17, .35, 1.18], 'stop-clicks': [.37, .71, 1.08],
            'throttle-roar': [.32, .78, 1.43], 'new': [.27, .59, 1.64]}
@@ -100,7 +100,7 @@ if __name__ == '__main__':
     folder.mkdir(exist_ok=True, parents=True)
     car = Car()
     for seed in (sys.argv[2:] or ['1']):
-        rows = json.loads((HERE / 'runs-next.json').read_text())['runs']
+        rows = json.loads((NOISE / 'runs-next.json').read_text())['runs']
         rng = np.random.default_rng(int(seed))
         fixed = rng.normal(0, .015, 3)
         results, template, errors = [], None, []

@@ -1,5 +1,5 @@
 // How the car is laid out when it is taken apart: twelve plans, one for each system, their assemblies,
-// and the parts of these. models/plans.json says what belongs where, and tools/apart.py works out the
+// and the parts of these. cars/<id>/models/plans.json says what belongs where, and tools/apart.py works out the
 // places.
 
 import { MathUtils, Vector3 } from 'three';

@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from places import ABOUT, BOOKS, PRIVATE
+from places import ABOUT, BOOKS, DOCS, PRIVATE
 from printed import places_of
 from wording import british, capital
 
@@ -31,8 +31,7 @@ NAMES = {"manual": "workshop", "owner": "owner"}  # of the books in docs, and on
 BOOK = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in NAMES else "manual"
 NOTHING = {"sideways": [], "unmarked": [], "misnumbered figures": {}, "also": [], "this car": [], "doubts": [], "goes on": {}, "steps": {}}
 
-root = Path(__file__).resolve().parent.parent
-manual, scans_folder, listed = root / "docs" / BOOK, BOOKS / NAMES[BOOK], PRIVATE / f"books/{NAMES[BOOK]}.json"
+manual, scans_folder, listed = DOCS / BOOK, BOOKS / NAMES[BOOK], PRIVATE / f"books/{NAMES[BOOK]}.json"
 notes = NOTHING | json.loads(Path(__file__).with_name(f"{BOOK}.json").read_text())
 car = json.loads(ABOUT.read_text())
 

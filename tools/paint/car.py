@@ -14,9 +14,10 @@ from scipy.spatial.transform import Rotation
 from glb import Glb
 
 here = Path(__file__).resolve().parent
-root = here.parent.parent
+sys.path.append(str(here.parent))
+from places import FLAT, MODELS, PAINT
 WORK = Path(os.environ.get("PAINT_WORK", Path(tempfile.gettempdir()) / "taunus-paint"))  # results of the steps, to go on from
-sys.path.append(str(root / "models"))
+sys.path.insert(1, str(MODELS))  # fit.py from here, photos.py from the models, before tools/photos.py
 
 GROUPS = ("body", "engine", "accessories", "systems", "front", "drivetrain", "inside", "structure", "wiring")
 # Simple versions of what another group has in full, as in tools/models.py. They would hide the real ones.
@@ -51,7 +52,7 @@ class Surface:
 
 
 def model_file(group):
-    return next((root / "models" / group).glob("*.glb"))
+    return next((MODELS / group).glob("*.glb"))
 
 
 def swing(hinge):
@@ -157,7 +158,7 @@ class Car:
 def stance(time):
     """What stood open in a photo, and what had been taken off."""
     found = {"open": [], "away": []}
-    for change in json.loads((here / "photos.json").read_text())["changes"]:
+    for change in json.loads((PAINT / "photos.json").read_text())["changes"]:
         if change["from"] <= time <= change["to"]:
             for state in found:
                 found[state] += change.get(state, [])

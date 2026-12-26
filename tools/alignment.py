@@ -2,7 +2,7 @@
 
 Usage: python tools/alignment.py, after the models have changed as well
 
-Reads docs/alignment, laid out as in docs/alignment/FORMAT.md, and writes alignment/ for the website:
+Reads cars/<id>/alignment, laid out as in cars/<id>/alignment/FORMAT.md, and writes alignment/ for the website:
 
   alignment.json   everything in one file, as web/src/data/alignment.ts describes it
   *.webp           close-ups of what was changed, *-ford.webp of the same places on an original car
@@ -14,17 +14,15 @@ import math
 import shutil
 import sys
 from fnmatch import fnmatch
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
 from scipy.spatial.transform import Rotation
 
 from closeup import close_up
-from places import PUBLISHED
+from places import HERE, PUBLISHED
 
-root = Path(__file__).resolve().parent.parent
-docs, published = root / "docs/alignment", PUBLISHED / "alignment"
+docs, published = HERE / "alignment", PUBLISHED / "alignment"
 target = published.with_name("alignment.new")  # takes its place at the end, so that a failure leaves the site as it was
 UNITS = {"degrees": "°"}
 
@@ -37,7 +35,7 @@ values = {value["id"]: value for value in measured["values"]}
 geometry = {value["id"]: value for value in original["geometry"]}
 published_parts = json.loads((PUBLISHED / "models/models.json").read_text())["parts"]
 models = {part["node"]: part for part in published_parts}
-guide = {part["id"]: part for file in (root / "docs/guide").glob("*.json") for part in json.loads(file.read_text())["parts"]}
+guide = {part["id"]: part for file in (HERE / "guide").glob("*.json") for part in json.loads(file.read_text())["parts"]}
 
 
 def nodes_of(choice):

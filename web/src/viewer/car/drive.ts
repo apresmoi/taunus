@@ -1,4 +1,4 @@
-// How everything behind the engine turns in each gear, as models/drivetrain/drivetrain.json says it.
+// How everything behind the engine turns in each gear, as cars/<id>/models/drivetrain/drivetrain.json says it.
 
 import { Matrix4, type Object3D, Quaternion, Vector3 } from 'three';
 

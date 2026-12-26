@@ -1,5 +1,5 @@
 // How far the car has moved away from what Ford built, as tools/alignment.py put it together from
-// docs/alignment: what is out of line, and what was changed.
+// cars/<id>/alignment: what is out of line, and what was changed.
 
 import { fileOf, perCar } from '../cars/car';
 import { loadJson } from './json';

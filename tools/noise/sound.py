@@ -4,6 +4,8 @@ First arrivals are used wherever possible: an echo always travels further than t
 so it can blur what follows but it cannot arrive before it.
 """
 import hashlib
+import json
+import sys
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -13,6 +15,25 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 from scipy.linalg import solve_toeplitz
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from places import AUDIO, ORIGINALS, PRIVATE, RESULTS
+
+
+def recording(path):
+    """Paths in a recording can start with a folder from places.py. Others are relative to the file."""
+    folders = {"$AUDIO": AUDIO, "$ORIGINALS": ORIGINALS, "$PRIVATE": PRIVATE, "$RESULTS": RESULTS}
+
+    def paths(row):
+        for key in ("file", "model", "parts", "output"):
+            if isinstance(row.get(key), str):
+                folder, _, name = row[key].partition("/")
+                if folder in folders:
+                    row[key] = str(folders[folder] / name)
+        return row
+
+    return json.loads(path.read_text(), object_hook=paths)
+
 
 SINC = 32          # half-length of the resampling filter
 BLOCK = 4096       # the clock drifts far less than 0.1 sample within one block

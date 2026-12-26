@@ -1,6 +1,6 @@
 """Sharpens the cameras of the photos: where each stood, and how its lens was at that moment.
 
-  tools/heavy python tools/paint/cameras.py          writes tools/paint/cameras.json, in about 4 minutes
+  tools/heavy python tools/paint/cameras.py          writes cars/<id>/paint/cameras.json, in about 4 minutes
 
 The phone moves its lens for every photo, to focus and against shaking hands. The cameras in the website's photos/cameras.json
 and models/cameras.json know nothing of that and miss by up to 60 pixels at the edges of close-ups. Here each photo has a
@@ -28,7 +28,7 @@ import car
 
 from photos import Photo, TIMES  # noqa: E402  (car.py puts models/ on the path)
 
-FILE = car.here / "cameras.json"
+FILE = car.PAINT / "cameras.json"
 FLIP = np.array([[1], [-1], [-1]])  # from right, up, back to right, down, ahead
 FEATURES, FARTHEST = 12000, 6  # per photo; metres
 LENGTH = 512  # of what describes a detail, a list of 128 numbers

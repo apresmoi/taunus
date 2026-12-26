@@ -25,7 +25,7 @@ import light
 import spots
 from seen import Outlines, see
 
-FOLDER = car.root / "models/painted/fits"
+FOLDER = car.MODELS / "painted/fits"
 # Metres between nodes, around a node and between the spots that are compared: finely for what photos show from near by
 NETS = {"near": (0.014, 0.0135, 0.0022), "far": (0.035, 0.034, 0.0055)}
 NEAR = 0.75  # millimetres of a surface that a pixel covers, up to which a part counts as seen from near by

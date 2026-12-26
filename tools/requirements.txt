@@ -1,4 +1,4 @@
-# For the scripts in tools/ and tools/noise. The CAD models have their own, see models/*.
+# For the scripts in tools/ and tools/noise. The CAD models have their own, see cars/<id>/models/*.
 numpy==2.5.5
 scipy==1.18.1
 pillow==13.0.0

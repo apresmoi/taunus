@@ -7,7 +7,7 @@
 
 flat.py knows the colours, but blurs fine print, and gives the same thing another brightness in each photo. So "finish"
 
-1. finds the spots of the car that several photos show, with the 3D parts in models/ and the cameras in tools/paint/,
+1. finds the spots of the car that several photos show, with the 3D parts in models/ and the cameras in cars/<id>/paint/,
    and makes them equal;
 2. sets the brightness by what is known: the white of the battery's label and black rubber;
 3. brings the fine detail back from the photo, but not the edges of shadows and highlights that flat.py removed.
@@ -33,12 +33,13 @@ import trimesh
 from PIL import Image, ImageDraw, ImageFont
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 
-root = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(root / "models"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from places import FLAT, MODELS, MORE_PHOTOS, ORIGINALS, PAINT
+sys.path.insert(0, str(MODELS))
 from photos import EXIF, TIMES, TURNS, ZOOM, Photo  # noqa: E402
 
-flat = root / "photos-flat"
-originals = {file.stem[9:]: file for file in sorted([*root.glob("20261224_*.jpg"), *root.glob("photos-1614/*.jpg")])}
+flat = FLAT
+originals = {file.stem[9:]: file for file in sorted([*ORIGINALS.glob("20261224_*.jpg"), *MORE_PHOTOS.glob("*.jpg")])}
 STEP = 8  # pixels between the places at which photos are compared
 SPOT = 0.015  # metres: the size of a spot of the car
 DARK = 0.004  # added before taking logarithms, so that black stays finite
@@ -58,7 +59,7 @@ AWAY = "windscreen|rear-window|rear-side-window|-door-window|passenger-door|door
 HOOD_SHUT = "162150"  # the hood stood open until then
 DOOR_OPEN = "162234", "162251"  # from the first to the last photo of the open door, which can't be compared with the models
 # Where each photo was taken. These cameras are sharper than those in models/, because each has a lens of its own.
-CAMERAS = json.loads((root / "tools/paint/cameras.json").read_text())["cameras"]
+CAMERAS = json.loads((PAINT / "cameras.json").read_text())["cameras"]
 
 
 def linear(srgb):
@@ -130,7 +131,7 @@ class Car:
     def __init__(self):
         corners, faces, owners, mirrors, self.names, count = [], [], [], [], [], 0
         for group in GROUPS:
-            scene = trimesh.load(next((root / "models" / group).glob("*.glb")))
+            scene = trimesh.load(next((MODELS / group).glob("*.glb")))
             for node in sorted(scene.graph.nodes_geometry):
                 place, shape = scene.graph[node]
                 mesh = scene.geometry[shape]
@@ -144,7 +145,7 @@ class Car:
                 count += len(mesh.vertices)
         self.faces, self.owners, self.mirrors = np.vstack(faces), np.concatenate(owners), np.concatenate(mirrors)
         self.shut = np.vstack(corners)
-        header = (root / "models/body/taunus-coupe.glb").read_bytes()
+        header = (MODELS / "body/taunus-coupe.glb").read_bytes()
         nodes = json.loads(header[20:20 + struct.unpack("<I", header[12:16])[0]])["nodes"]
         hinge = next(node["extras"]["hinge"] for node in nodes if node.get("name") == "hood")
         turn = trimesh.transformations.rotation_matrix(np.radians(hinge["open"]), hinge["axis"], hinge["point"])

@@ -1,5 +1,5 @@
 // The diagnosis guide: problems, the checks that find their cause, and what is known about the
-// parts. The files are described in docs/guide/FORMAT.md and put together by tools/guide.py.
+// parts. The files are described in cars/<id>/guide/FORMAT.md and put together by tools/guide.py.
 
 import { fileOf, perCar } from '../cars/car';
 import { plain, wordsOf } from '../ui/words';

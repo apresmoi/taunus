@@ -1,5 +1,5 @@
 // The whole car as separate parts, which can be lit up, looked through and moved apart. The models
-// are described in models/FORMAT.md and put together by tools/models.py.
+// are described in cars/<id>/models/FORMAT.md and put together by tools/models.py.
 
 import {
   Box3,
@@ -34,7 +34,7 @@ import {
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
-import { beltRunner, place } from '../../../../models/engine/motion.mjs';
+import { beltRunner, place } from './motion.mjs';
 import type { Change, Piece as Crooked } from '../../data/alignment';
 import { loadJson } from '../../data/json';
 import { easeInOut } from '../camera/flying';
@@ -67,7 +67,7 @@ interface Models {
   /** `paint` is the picture of what photos show of a group's surfaces. */
   groups: { id: string; title: string; file: string; bytes: number; paint?: string }[];
   parts: PartEntry[];
-  /** How the engine runs: that entry of models/engine/engine.json. */
+  /** How the engine runs: that entry of cars/<id>/models/engine/engine.json. */
   motion?: { nodes: Record<string, { move: string; cylinder?: number }>; fires_at: Record<number, number> };
   /** How everything behind it turns, and the wheels. */
   drive?: DriveFile;

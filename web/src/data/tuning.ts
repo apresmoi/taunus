@@ -1,4 +1,4 @@
-// The engine tuning program and tool catalogue, as docs/tuning/FORMAT.md describes them.
+// The engine tuning program and tool catalogue, as cars/<id>/tuning/FORMAT.md describes them.
 
 import { fileOf, perCar } from '../cars/car';
 import { loadJson } from './json';

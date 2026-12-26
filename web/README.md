@@ -35,6 +35,8 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 
 ## Another car
 
-1. `cars/<id>/car.json` describes it, as `cars/1983-gt-coupe/car.json` does. The id is its address on the website.
-2. Its models, and what else there is to say, go through the scripts in `tools` with `CAR=<id>` in front. They write `web/public/cars/<id>`.
-3. The website lists it by itself, with the pages that it has the data for.
+1. Make `cars/<id>/car.json` like `cars/1983-gt-coupe/car.json`. The folder name is the address on the website. Give the year, engine and trim of this car.
+2. Put its parts and plans in `cars/<id>/models`. Start with the groups that fit from another car. Check their measurements, part numbers and the way they fit together. The cars share Ford's books in `docs`, the tools and the website, including the engine motion in `src/viewer/car/motion.mjs`.
+3. Put the guide, inspection, alignment, circuits, shop, search and tuning files beside `models`, each in its own folder. Keep each car's cameras in `paint` and its recording plans and runs in `noise`. Check the owner's folders in `tools/places.py` before using photos or recordings.
+4. From the project folder, set `export CAR=<id>` (replace `<id>` with the folder name). Run the scripts in the main README for the files you have. They write `web/public/cars/<id>`. Keep private files out of Git.
+5. Build again in `web`. The website finds each `car.json` and shows the pages for which that car has data.

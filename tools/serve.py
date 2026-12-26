@@ -11,9 +11,9 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from places import CAR, ROOT
+from places import CAR, RESULTS, ROOT
 
-RECORDING = ROOT / "model/noise-runs/20261226"  # the latest
+RECORDING = RESULTS / "noise-runs/20261226"  # the latest
 PLACED = f"/cars/{CAR}/private/noise/placed.json"
 
 

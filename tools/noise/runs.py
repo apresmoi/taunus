@@ -1,4 +1,4 @@
-"""Locate sounds across engine runs. Usage: python runs.py runs-next.json (see README.md)."""
+"""Locate sounds across engine runs. Usage: python runs.py "$noise/runs-next.json" (see README.md)."""
 import json
 import sys
 from pathlib import Path
@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from car import Car
+from sound import recording
 from events import analyse
 from pair import engine, read_pair
 
@@ -140,7 +141,7 @@ def combine(results, car, first_cylinder=None):
 
 def main(path):
     path = Path(path).resolve()
-    config = json.loads(path.read_text())
+    config = recording(path)
     folder = path.parent / config['output']
     folder.mkdir(parents=True, exist_ok=True)
     results, rejected, template = [], [], None

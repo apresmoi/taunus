@@ -7,7 +7,8 @@ import sys
 
 import numpy as np
 
-from car import ROOT, surfaces
+from car import surfaces
+from places import MODELS, RESULTS
 
 # Where a magnet holds on the bodywork, or a mic can lie on the ground and be reached from the front. In cm, in the
 # car's frame. The mic lies flat, so its opening is about 1.5 cm above the steel.
@@ -26,9 +27,9 @@ SUSPECTS = ('exhaust-headers', 'exhaust-front-flange', 'spark-plug-2', 'lash-adj
 
 
 def targets():
-    sys.path.insert(0, str(ROOT / 'models'))
+    sys.path.insert(0, str(MODELS))
     import frame
-    old = json.loads((ROOT / 'model/noise/noise.json').read_text())
+    old = json.loads((RESULTS / 'noise/noise.json').read_text())
     points = list(frame.scan_to_car([n['position']['centre'] for n in old['noises'] if n['id'] in
                                      ('hiss-tick', 'steady-knock', 'left-tick', 'starter-clunk', 'stop-clicks', 'throttle-roar')]))
     clearance = np.full(len(PLACES), np.inf)

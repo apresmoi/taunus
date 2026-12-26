@@ -25,7 +25,7 @@ from scipy.spatial.transform import Rotation
 
 from geometry import best_misfit, clock_from_pairs, grid, log_likelihood, solve_clocks, summarise
 from rhythm import burst_onsets, engine_cycle, engine_speed, hissing_burst, repeated_sound, running_spans
-from sound import align, arrivals, band, find_trains, load, train_delays
+from sound import recording, align, arrivals, band, find_trains, load, train_delays
 
 SPEED_OF_SOUND = 346.0        # m/s at 25 degrees
 
@@ -260,7 +260,7 @@ def place(noise, mics, clocks, model, scale, delays):
 
 def main(path):
     path = Path(path).resolve()
-    config, base = json.loads(path.read_text()), path.parent
+    config, base = recording(path), path.parent
     output = (base / config["output"]).resolve()
     output.mkdir(parents=True, exist_ok=True)
     master = config.get("master") or next(iter(config["recorders"]))

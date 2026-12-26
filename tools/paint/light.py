@@ -9,7 +9,7 @@ from PIL import Image
 import car
 from photos import Photo
 
-FLAT = car.root / "photos-flat"
+FLAT = car.FLAT
 LEVELS = np.arange(256) / 255
 LINEAR = np.where(LEVELS <= 0.04045, LEVELS / 12.92, ((LEVELS + 0.055) / 1.055) ** 2.4).astype(np.float32)  # light for each grey level
 BESIDE, FAR = 0.010, 8  # metres around a plate that are wiped out too, and up to which distance its numbers could be read
@@ -36,7 +36,7 @@ def original(time):
 
 
 def private():
-    return json.loads((car.here / "photos.json").read_text())["private"]
+    return json.loads((car.PAINT / "photos.json").read_text())["private"]
 
 
 @lru_cache

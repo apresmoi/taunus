@@ -6,7 +6,8 @@ import numpy as np
 
 import plan
 import runs
-from car import Car, ROOT
+from car import Car
+from places import NOISE
 from events import measure
 from pair import RATE, Mic
 
@@ -14,7 +15,7 @@ from pair import RATE, Mic
 class TestRuns(unittest.TestCase):
     def test_plan(self):
         self.assertEqual(len(plan.choose()), 13)
-        rows = json.loads((ROOT / 'tools/noise/runs-next.json').read_text())['runs']
+        rows = json.loads((NOISE / 'runs-next.json').read_text())['runs']
         self.assertEqual(len(rows), 13)
         for row in rows:
             place = plan.PLACES[row['notes']]

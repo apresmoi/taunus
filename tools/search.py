@@ -2,7 +2,7 @@
 
 Usage: python3 tools/search.py, after tools/models.py
 
-Reads docs/search/parts.json and hoses.json, laid out as in docs/search/FORMAT.md, and writes
+Reads cars/<id>/search/parts.json and hoses.json, laid out as in cars/<id>/search/FORMAT.md, and writes
 search/search.json for the website: what to search for each part of the 3D models with, and the sizes of
 what is sold by its size. Reports parts without words, and words for parts that are not there.
 """
@@ -10,12 +10,10 @@ import json
 import sys
 from difflib import SequenceMatcher
 from fnmatch import fnmatchcase
-from pathlib import Path
 
-from places import PUBLISHED
+from places import HERE, PUBLISHED
 
-root = Path(__file__).resolve().parent.parent
-source, target = root / "docs/search", PUBLISHED / "search"
+source, target = HERE / "search", PUBLISHED / "search"
 LONGEST = 60  # characters in a search for MercadoLibre
 SURE = {"measured", "book", "usual", "guess"}
 
@@ -58,7 +56,7 @@ for part in models:
         entries.append(entry)
     full, node = names_of(part)
     found[full if any(key and ":" in key for key in keys) else node] = numbers[keys]
-for file in (root / "docs/guide").glob("*.json"):
+for file in (HERE / "guide").glob("*.json"):
     for known in json.loads(file.read_text())["parts"]:
         part = likest(known)
         if part and part["node"] not in missing:

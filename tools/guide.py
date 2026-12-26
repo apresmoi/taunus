@@ -2,25 +2,23 @@
 
 Usage: python tools/guide.py
 
-Reads docs/guide/*.json and docs/inspection/*.json. Run tools/spots.py first when the inspection has
+Reads cars/<id>/guide/*.json and cars/<id>/inspection/*.json. Run tools/spots.py first when the inspection has
 changed. Writes guide/ for the website:
 
-  guide.json     everything in one file, laid out as in docs/guide/FORMAT.md
+  guide.json     everything in one file, laid out as in cars/<id>/guide/FORMAT.md
   findings/      close-ups of what the inspection of the photos found, and drawings of what the recordings show
 """
 import json
 import shutil
 import sys
-from pathlib import Path
 
 from closeup import close_up
-from places import PRIVATE, PUBLISHED
+from places import HERE, MODELS, PRIVATE, PUBLISHED
 
-project = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(project / "models"))
+sys.path.insert(0, str(MODELS))
 from frame import scan_to_car  # noqa: E402
 
-docs, published = project / "docs", PUBLISHED / "guide"
+docs, published = HERE, PUBLISHED / "guide"
 target = published.with_name("guide.new")  # takes its place at the end, so that a failure leaves the site as it was
 
 guide = {"note": "", "parts": [], "problems": [], "findings": []}
@@ -50,7 +48,7 @@ for part in guide["parts"]:
 
 for finding in guide["findings"]:
     if finding.get("from") == "recordings":
-        finding["picture"] = f"{finding['id']}.svg"  # drawn by tools/noise/dec26/pictures.py
+        finding["picture"] = f"{finding['id']}.svg"  # drawn by cars/<id>/noise/dec26/pictures.py
         shutil.copy(docs / "inspection/recordings" / finding["picture"], target / "findings")
         continue
     finding["picture"] = f"{finding['id']}.webp"

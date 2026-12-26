@@ -1,0 +1,47 @@
+# The recordings of 26 December 2026
+
+These scripts are for one afternoon: four phone videos, eight microphone files, and the marks that somebody read off them. From
+the project root, with the noise Python environment, OpenCV, matplotlib and ffmpeg installed, run
+
+    tools/heavy --light python cars/1983-gt-coupe/noise/dec26/run.py       the clocks, the places, the noises, starts and stops, in a minute
+    python -B cars/1983-gt-coupe/noise/dec26/test.py                       quick checks
+    python cars/1983-gt-coupe/noise/dec26/pictures.py                      what the findings show, for cars/1983-gt-coupe/inspection/recordings.json
+
+run.py writes places.json, noise.json and report.md into model/noise-runs/20261226, which Git ignores like everything else there.
+
+It reads the original recordings and the first-look alignment, camera solutions and snap candidates. Keep those inputs, the marks and all outputs private. No gauge data is used. It needs ffmpeg, OpenCV and matplotlib as well as the pair dependencies. The working directory under model/noise-runs/20261226/work holds decoded audio and intermediate results. Its ph*.wav and track*.npy files assume unchanged source files and first-look alignment. Delete those caches to force decoding and recomputation of the independent check.
+
+The optional owner-places.json supplies a partial places map. The website writes it: `/1983-gt-coupe/microphones`. Each key is fixed, battery, cowl, crossbar, corner, exhaust or bumper. Each value has at (a surface point in car metres), facing (outward unit normal) and optionally saved. The prior for the capsule is 15 mm out from the mark with 28 mm scatter per axis. The same file can be updated between runs. In places.json, ownerUsed records the input snapshot. Each fitted place gives at and facing for the placement page, capsule for the acoustic model, prior for the original estimate and checkOwner for a disagreement over 5 cm. Unmarked normals are approximate. The bumper has no accepted direct arrivals and retains its prior.
+
+## Checking alignment
+
+- Phone seconds equal start plus DJI seconds times (1 + drift). Multiply drift by a million for ppm. Phone L and R share one clock. The six phone entries give L and R in the car frame. The first camera uses the third pose as a substitute. The fitted phoneLocal openings are shared in camera coordinates.
+- Hand positions in snaps.py are manual readings in a 256 × 144 picture. Depth is approximate from apparent size. Directions have about 34 mm transverse error. Visible mic priors use the camera rays through the ledges at about 83 cm, the cowl lip at 93 cm, the crossbar at 78 cm and a wider range down the corner ray. The last two priors use the passenger rail and bumper geometry. The order was tested both ways. firstFitCosts compares robust losses, not probabilities.
+- The first main wave is traced from a short rise in power. A quieter finger slide can precede it. The joint fit uses travel differences, a soft loss for timing, geometric priors and one speed near 349 m/s. SLOPE contains measured residual drift in samples/s on the first-look clock. The rates came from shifting one-second engine correlations to maximise the fourth power of the stacked response over fixed stretches. The two halves gave a check on the rate uncertainty. The moving channel in video 4 has much shorter stretches. Its rate is less certain.
+- Per snap, roughDelays, residual, use and heldOut are ordered R minus L, fixed minus L, moving minus L. Zero in use excludes that difference. A discrepancy over 12 samples rejects a strike after masking doubtful paths at the last two stands. nonSnaps lists weak or spurious candidate seconds. db follows L, R, fixed, moving. A rejected strike's xyz can simply be its starting guess.
+- fit summarises complete accepted strikes. Five folds leave out every fifth snap in turn. visibleHeldOut predicts the omitted arrivals from the picture and hand size alone. Its errors include hand depth, camera and onset errors. foldClockMaxChange is the largest shift between refits at the file ends. clockSdAtEnds gives approximate local one-sigma uncertainties in samples, rows for first and last engine times and columns for fixed and moving. These depend on the priors and omit systematic errors. engineCheck gives [residual shift in samples, correlation] for fixed minus L, moving minus L and moving minus fixed relative to early video 3. After moving the mic only fixed minus L is comparable. After tilting the phone the reference changes to 175–233 s of video 4. This checks drift on independent sounds but cannot rule out a common bias.
+
+## Reading the engine results
+
+- All times in noise.json are phone seconds within video 1 to 4 in file order. episodes lists all clunks, approximate cranking durations from the spectrogram, short failed attempts and interpretations of the coast down. The key and exact starter disengagement are inaudible. runs covers selected fixed-position stretches. Its start and stop delimit the measurement window. A nearby start or stop observation is attached to that run even when outside its window. The clock object uses the two phone conversions above. A window with too little idle still has a speed trace. risingRevSeconds marks samples above 1300 rpm with a smoothed rise of 230–2600 rpm/s.
+- The first template uses the battery mic to match the old angle convention. The driver's mic carries it to other stands. target is the searched angle, angle the local maximum, detected the 2.5 dB test and times the measurement windows. A missing tick still has trial windows. pairs contains six raw spectral comparisons. F and M mean fixed and moving. L and R are phone channels, limited to 10.5 kHz in the comparisons. Periodic tones have no trustworthy delay.
+- wave stores the cycle stacks, first arrivals, waveform likeness and a second timing window for the knock. direct lists up to three independent lags M, L, R relative to F. For the knock the two windows must agree within 25 samples and waveform likeness must pass 0.45 at F and R. Impulse times vary the threshold and high-pass filter. pickMad gives the median absolute deviation. Only delays pooled in delays enter the surface fit. La and Ra refer to the initial phone orientation, Lb and Rb to the tilted phone. Repetitions at one stand are pooled once. The phone terms have a wider error and just over half weight. The model includes a shared fixed delay and a broad echo component.
+- levelDifferencesDb gives moving minus fixed. For the hiss and driver pulse the cycle background is subtracted in power with a 1 dB minimum rise. These two maps use levels only, with a wide allowance for shielding. For sounds present with the filter removed, the air cleaner cannot be the common source and is omitted. Radii are conditional model weights around the best surface sample. They do not establish a failed component. Parts are area weighted. A null position means there was no defensible map.
+
+For the last three moving positions, quiet() removes cycles and rising-rev samples around the snap walks. excludedCycles counts omissions from phase profiles, firing comparisons and stacks. The low-frequency rpm statistics still describe the whole interval. withoutStand reruns the knock map after dropping one moving position and all observations made there. The largest shift is a sensitivity check, independent of the model radii. The manual timing readings, hand directions and first-look rate refinements are date-specific constants, retained across reruns with new placement marks.
+
+## The vacuum gauge
+
+For the four phone videos of 26 December, leave the two zero photos beside the videos. With numpy, OpenCV,
+ffmpeg and ffprobe installed, run from the project root, for example
+
+    tools/heavy --light python cars/1983-gt-coupe/noise/dec26/gauge.py audio/2026-12-26/phone/20261226_202955.mp4 model/noise-runs/20261226/gauge_202955.json
+
+The crops, starting angles and scale marks are for this gauge and these shots. Each row of `frames` gives
+video seconds, vacuum in inHg and match quality (0–1). A missing reading is `null` with quality 0. Times
+come from the video packets. Readings below 0.25 inHg are shown as zero. Tenths are for following motion.
+Quality measures the print match and needle contrast. Treat scores below 0.45 as approximate.
+
+Add `--check 5 49 52 78` to draw the thin end on straightened frames near those seconds. Add
+`--rpm o_202955.json` to plot against the phone sound with matplotlib. Its `rpm` field holds a list of
+`[seconds, rpm]` array pairs, one per stretch. Keep all outputs under the ignored noise-runs folder.

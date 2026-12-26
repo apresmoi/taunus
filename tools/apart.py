@@ -20,7 +20,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-from places import PUBLISHED, ROOT
+from places import MODELS, PUBLISHED
 
 # Follow each circuit from union to union. The breather has a loose end on this car.
 ROUTES = """
@@ -329,7 +329,7 @@ PART_ROWS = {
 
 
 def read():
-    spec = json.loads((ROOT / "models/plans.json").read_text())["plans"]
+    spec = json.loads((MODELS / "plans.json").read_text())["plans"]
     plans = [{k: plan[k] for k in ("id", "name", "es")} for plan in spec]
     units, rules, parts = {}, [], {}
     for plan in spec:

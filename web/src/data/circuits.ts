@@ -1,4 +1,4 @@
-// The electrical circuits: the way of the current from the battery to what it works, as docs/circuits
+// The electrical circuits: the way of the current from the battery to what it works, as cars/<id>/circuits
 // describes it. Shown with the problems that they explain.
 
 import { fileOf, perCar } from '../cars/car';

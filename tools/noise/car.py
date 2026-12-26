@@ -1,13 +1,15 @@
 """Read the named surfaces in the published car models. Run python car.py to see their bounds."""
 import json
 import struct
+import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-ROOT = Path(__file__).resolve().parents[2]
-MODELS = ROOT / 'web/public/cars/1983-gt-coupe/models'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from places import PUBLISHED
+MODELS = PUBLISHED / 'models'
 
 
 def surfaces():

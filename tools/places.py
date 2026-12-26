@@ -4,7 +4,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAR = os.environ.get("CAR", "1983-gt-coupe")
-ABOUT = ROOT / "cars" / CAR / "car.json"  # what this car is: its year, engine, trim and so on
+HERE = ROOT / "cars" / CAR
+MODELS = HERE / "models"
+PAINT = HERE / "paint"
+NOISE = HERE / "noise"
+DOCS = ROOT / "docs"  # Ford's books
+ORIGINALS = ROOT  # first photos and videos
+MORE_PHOTOS = ROOT / "photos-1614"  # second set of photos
+FLAT = ROOT / "photos-flat"  # photos without light and shade
+AUDIO = ROOT / "audio"  # original recordings
+RESULTS = ROOT / "model"  # photo reconstruction and noise analysis
+ABOUT = HERE / "car.json"  # what this car is: its year, engine, trim and so on
 PUBLISHED = ROOT / "web/public/cars" / CAR  # what the website shows of this car
 PRIVATE = PUBLISHED / "private"  # what only its owner's copy of the website shows. Git ignores it
 BOOKS = ROOT / "web/public/books"  # the pages of the scanned books. Git ignores them too

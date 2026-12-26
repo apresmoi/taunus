@@ -3,12 +3,10 @@
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 
-from places import PUBLISHED
+from places import HERE, PUBLISHED
 
-project = Path(__file__).resolve().parent.parent
-source = project / "docs/tuning"
+source = HERE / "tuning"
 target = PUBLISHED / "tuning"
 
 subprocess.run([sys.executable, source / "check.py"], check=True)

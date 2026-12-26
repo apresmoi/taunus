@@ -2,7 +2,7 @@
 
 Usage: python tools/models.py [--without group,group] [models-folder] [target-folder]
 
-Collects the groups described in models/FORMAT.md into models/ of the car's files for the website: the
+Collects the groups described in cars/<id>/models/FORMAT.md into models/ of the car's files for the website: the
 .glb files, and models.json with what is known about the parts. On the owner's computer private/models/
 gets a list of its own, which stays out of the public repository: it also has the parts in models/own,
 and the groups on which tools/paint has laid the owner's photos, with their pictures. Reports parts without
@@ -16,15 +16,14 @@ import struct
 import sys
 from pathlib import Path
 
-from places import PUBLISHED
+from places import HERE, MODELS, PUBLISHED
 
-project = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(project / "models/body"))
+sys.path.insert(0, str(MODELS / "body"))
 from measurements import HUB_Y, WHEELBASE  # noqa: E402
 
 parser = argparse.ArgumentParser(description="Put the 3D models of the car's parts on the website.")
 parser.add_argument("--without", default="", help="groups to leave out, such as unfinished ones: front,systems")
-parser.add_argument("source", nargs="?", type=Path, default=project / "models")
+parser.add_argument("source", nargs="?", type=Path, default=MODELS)
 parser.add_argument("target", nargs="?", type=Path, default=PUBLISHED)
 arguments = parser.parse_args()
 source, target, unfinished = arguments.source, arguments.target, arguments.without.split(",")
@@ -98,7 +97,7 @@ def publish(folder, groups):
         found["groups"].append({**entry, "bytes": model.stat().st_size})
         found["parts"] += [{"node": name, "group": group, **part, **colours.get(name, {})} for name, part in described["parts"].items()]
         if group == "engine":
-            found["motion"] = described.get("motion")  # how it runs, for models/engine/motion.mjs
+            found["motion"] = described.get("motion")  # how it runs, for web/src/viewer/car/motion.mjs
         if group == "drivetrain":
             found["drive"] = with_wheels(described["motions"])  # how it turns in each gear, for web/src/viewer/car/drive.ts
     for part in found["parts"]:
@@ -141,7 +140,7 @@ if OWN in groups or (source / "painted").exists():
 known = {part["id"] for part in found["parts"]}
 drawn = {(place["page"], place["fig"]) for part in found["parts"] for place in part.get("catalogue") or []}
 unseen = [
-    part["id"] for name in ("engine", "chassis", "body") for part in json.loads((project / f"docs/guide/{name}.json").read_text())["parts"]
+    part["id"] for name in ("engine", "chassis", "body") for part in json.loads((HERE / f"guide/{name}.json").read_text())["parts"]
     if not ({part["id"], *part.get("model", [])} & known or {(place["page"], place["fig"]) for place in part.get("catalogue", [])} & drawn)
 ]
 print(f"{len(unseen)} parts of the guide have no model: {', '.join(unseen)}")

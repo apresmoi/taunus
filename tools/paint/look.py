@@ -23,7 +23,7 @@ import car
 import light
 from glb import Glb
 
-OUT = car.root / "models/painted"
+OUT = car.MODELS / "painted"
 GREY = (0.33, 0.35, 0.37)
 SUN = np.array([0.35, 0.85, 0.4]) / np.linalg.norm([0.35, 0.85, 0.4])
 

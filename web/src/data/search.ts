@@ -1,5 +1,5 @@
 // With which words to look for a part in shops and on the web, and the sizes of what is sold by them. They come
-// from docs/search, through tools/search.py.
+// from cars/<id>/search, through tools/search.py.
 
 import { fileOf, perCar } from '../cars/car';
 import { loadJson } from './json';

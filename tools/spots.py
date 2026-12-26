@@ -1,11 +1,11 @@
 """Find the places in 3D that spots in the photos belong to.
 
-Usage: python tools/spots.py            adds "spot" and "place" to docs/inspection/*.json
+Usage: python tools/spots.py            adds "spot" and "place" to cars/<id>/inspection/*.json
        python tools/spots.py <time> <x> <y>        prints both for one spot in one photo
 
 "spot" is on the scan of the engine bay, in its own coordinates, for photos of the engine. A finding
 can carry its spot in "at", where the scan lacks the thing itself. "place" is in the car's frame
-(models/FORMAT.md); "about" is one that somebody has set by eye, where the photos can't say it. For the rest of the car there are two ways: where the line of sight meets the
+(cars/<id>/models/FORMAT.md); "about" is one that somebody has set by eye, where the photos can't say it. For the rest of the car there are two ways: where the line of sight meets the
 models of the parts, which works outside and underneath, and where the lines from two photos cross,
 which also works in the cabin. A place outside of the car is thrown away.
 x and y are shares of the upright photo's width and height.
@@ -13,17 +13,15 @@ x and y are shares of the upright photo's width and height.
 import json
 import sys
 from functools import cache
-from pathlib import Path
 
 import numpy as np
 import trimesh
 from scipy.spatial.transform import Rotation
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 
-from places import PRIVATE, PUBLISHED
+from places import HERE, MODELS, PRIVATE, PUBLISHED
 
-project = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(project / "models"))
+sys.path.insert(0, str(MODELS))
 from frame import level_to_car, scan_to_car  # noqa: E402
 
 TURNED = {1: 0, 3: 180, 6: 90, 8: -90}  # degrees by which an upright photo is turned against the sensor
@@ -112,7 +110,7 @@ if __name__ == "__main__":
         time, x, y = sys.argv[1:]
         print(locate([{"time": time, "x": float(x), "y": float(y)}]))
         sys.exit()
-    for file in sorted((project / "docs/inspection").glob("*.json")):
+    for file in sorted((HERE / "inspection").glob("*.json")):
         inspection = json.loads(file.read_text())
         for finding in inspection["findings"]:
             if "photos" not in finding:  # heard in a recording, so somebody has given its place

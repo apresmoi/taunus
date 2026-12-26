@@ -2,7 +2,7 @@
 
 Usage: python tools/shop.py, after tools/book.py when the catalogue has changed
 
-Reads docs/shop/*.json, laid out as in docs/shop/FORMAT.md, and writes shop/ for the website:
+Reads cars/<id>/shop/*.json, laid out as in cars/<id>/shop/FORMAT.md, and writes shop/ for the website:
 
   shop.json   every part with a place in the guide or in Ford's catalogue
   *.webp      a photo of each, where the shop has one
@@ -11,14 +11,12 @@ import json
 import re
 import shutil
 import sys
-from pathlib import Path
 
 from PIL import Image
 
-from places import PRIVATE, PUBLISHED
+from places import HERE, PRIVATE, PUBLISHED
 
-root = Path(__file__).resolve().parent.parent
-docs, published = root / "docs", PUBLISHED / "shop"
+docs, published = HERE, PUBLISHED / "shop"
 target = published.with_name("shop.new")  # takes its place at the end, so that a failure leaves the site as it was
 SIDE = 640  # longest side of a photo, in pixels
 FITS = ["certain", "likely", "ask"]

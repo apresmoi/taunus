@@ -24,11 +24,10 @@ import numpy as np
 from PIL import Image
 
 from fits import DEPENDS, NO, YES, judge, read_years, years_in_words
-from places import ABOUT, BOOKS, PRIVATE
+from places import ABOUT, BOOKS, DOCS, PRIVATE
 from wording import british
 
-root = Path(__file__).resolve().parent.parent
-catalogue, scans_folder, listed = root / "docs/catalogue", BOOKS / "parts", PRIVATE / "books/parts.json"
+catalogue, scans_folder, listed = DOCS / "catalogue", BOOKS / "parts", PRIVATE / "books/parts.json"
 notes = json.loads(Path(__file__).with_name("book.json").read_text())
 
 QUALITY = 45  # of the WebP pages; fine print stays readable

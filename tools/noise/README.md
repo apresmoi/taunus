@@ -2,10 +2,11 @@
 
 ## One fixed mic and one that moves
 
-Take [PLAN.md](PLAN.md) to the car. Copy [runs-next.json](runs-next.json) beside it, give the two files for each run and leave unused pairs blank. Paths are relative to the config. From this folder, with numpy, scipy and soundfile installed, run
+Take `PLAN.md` from `cars/<id>/noise` to the car. Copy `runs-next.json` beside it, give the two files for each run and leave unused pairs blank. Paths start with `$AUDIO`, `$ORIGINALS`, `$PRIVATE` or `$RESULTS` from `tools/places.py`, or are relative to the config. From this folder, with numpy, scipy and soundfile installed, run
 
-    python runs.py runs-next.json
-    python runs.py runs-20261224.json
+    noise=$(python -c 'import sys; sys.path.append(".."); from places import NOISE; print(NOISE)')
+    python runs.py "$noise/runs-next.json"
+    python runs.py "$noise/runs-20261224.json"
     python simulate_runs.py /tmp/taunus-pairs 1 2 3
     python -B plan.py
     python -B test_runs.py
@@ -31,7 +32,7 @@ The first command writes model/noise-runs/noise.json. The second uses both start
 
 ### What went into the estimate
 
-plan.py uses the six old centres converted with models/frame.py plus the centres of suspect parts. It simulates errors in the source and mic positions and missed pairs, more often underneath and behind the bumper. For each fixed position it adds the next stand that most reduces the expected squared error of a local range-difference fit. The fixed choice favours good early runs. This tests a short list of practical positions. Clearance uses conservative part boxes, with at least 20 cm in the model to leave room for placement error. Real clearances take priority.
+plan.py uses the six old centres converted with cars/<id>/models/frame.py plus the centres of suspect parts. It simulates errors in the source and mic positions and missed pairs, more often underneath and behind the bumper. For each fixed position it adds the next stand that most reduces the expected squared error of a local range-difference fit. The fixed choice favours good early runs. This tests a short list of practical positions. Clearance uses conservative part boxes, with at least 20 cm in the model to leave room for placement error. Real clearances take priority.
 
 car.py reads the car's published models, including internal and lower parts. It samples triangle area in the engine and gearbox region, X ±0.72, Y 0.11–1.00, Z 0.56–1.96 metres. The model shows the hood shut so it is excluded. A missed direct path, a bad match and a shared delay at the fixed mic each have a place in the fit. The model allows for 2.5 cm mic uncertainty, clock errors and 2.5% speed uncertainty. Loudness ratios have weak weight because the engine blocks sound. A common reflection or vibration carried by metal can still move the best spot well outside the stated range.
 
@@ -51,14 +52,14 @@ With 12 runs the six familiar sounds were within 15 cm, and half of them within 
 
 Across the 48 pairs the clock missed by about a sample during the engine run, idle speed by less than 20 rpm. The deliberately quieter third pulse was flagged in all of them. A separate matched control test removes the extra tick and checks it is reported missing. Each score in the simulation's own files lists error in cm, 68% radius in cm and number of usable pairs.
 
-For 24 December, the old clock estimates, engine windows and calm spans were supplied. Mic positions were converted with models/frame.py. There are two starts but only one mic placement. Both show idle peaks around 30°, 390° and 510°. The regular knock reached the driver's side 39–40 samples earlier. The starter delays disagree, the left tick and roar have no reliable delay, and the hiss has only one usable timing. There is no credible 3D fix from this pair. Median idle estimates were 894 and 839 rpm. No firing slot was consistently quieter. This cannot rule out a weak cylinder.
+For 24 December, the old clock estimates, engine windows and calm spans were supplied. Mic positions were converted with cars/<id>/models/frame.py. There are two starts but only one mic placement. Both show idle peaks around 30°, 390° and 510°. The regular knock reached the driver's side 39–40 samples earlier. The starter delays disagree, the left tick and roar have no reliable delay, and the hiss has only one usable timing. There is no credible 3D fix from this pair. Median idle estimates were 894 and 839 rpm. No firing slot was consistently quieter. This cannot rule out a weak cylinder.
 
 ## Original method with a phone and two fender mics
 
 `locate.py` finds the source of engine noises from recordings made with microphones at known positions in the 3D model.
 
-    python locate.py recording-20261224.json      # the first recording, without reference clicks
-    python locate.py recording-next.json          # template for the next one: fill in the file names and times
+    python locate.py "$noise/recording-20261224.json"      # the first recording, without reference clicks
+    python locate.py "$noise/recording-next.json"          # template for the next one: fill in the file names and times
     python simulate.py /tmp/test 1 2 3            # checks the tool on made-up recordings with known truth
 
 Needs Python with numpy, scipy and soundfile, plus ffmpeg to read the phone's video and to write the excerpts.
@@ -145,4 +146,4 @@ Sound needs about 3 ms per metre, so a noise reaches each mic at a slightly diff
 ## The recordings of 26 December 2026
 
 A phone filmed the engine from the open hood while two microphones recorded it, one of which went from place to place, and the
-needle of a vacuum gauge moved in the picture. [dec26/](dec26) has what was written for these recordings alone.
+needle of a vacuum gauge moved in the picture. `cars/<id>/noise/dec26` has what was written for these recordings alone.
