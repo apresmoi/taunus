@@ -2,8 +2,8 @@
 
 import { BufferAttribute, type BufferGeometry, Color, Mesh, ShaderMaterial } from 'three';
 
-/** Where one was while it recorded, on the scan. */
-export interface Microphone {
+/** A microphone where it was while it recorded, or the source of a noise, on the scan. */
+export interface NamedSpot {
   name: string;
   position: [number, number, number];
 }
@@ -20,7 +20,9 @@ export interface Noise {
   /** The day of the recording, such as 2026-12-26. */
   recorded?: string;
   /** The microphones in the recording that is played. Missing for the first ones, which all had the same. */
-  microphones?: Microphone[];
+  microphones?: NamedSpot[];
+  /** Where it most likely comes from, also when other parts hide the spot. Missing if that is too vague. */
+  source?: NamedSpot;
   /** Where it comes from, in words if several places of the microphones told. Missing for noises that could not be located. */
   position: { words?: string; leftRight?: { cmFromMiddle: number; uncertaintyCm: number } } | null;
 }

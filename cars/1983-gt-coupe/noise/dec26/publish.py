@@ -10,11 +10,13 @@ import numpy as np
 from scipy import signal
 
 from day import OUT, RATE
+from car import surfaces
 from listen import channels
 from locate import Model
 from maps import surface_score
 from places import MODELS, PRIVATE
 from sound import band
+from ticks import score
 
 sys.path.append(str(MODELS))
 from frame import car_to_scan, scan_to_car
@@ -25,7 +27,8 @@ SCAN = PRIVATE / 'scan/engine-bay.glb'
 
 # What the page calls the places of the microphones
 MICS = {'fixed': 'Mic on the driver’s ledge', 'battery': 'Mic on the battery ledge', 'cowl': 'Mic below the windscreen',
-        'crossbar': 'Mic on the crossbar', 'corner': 'Mic beside the radiator', 'exhaust': 'Mic beside the exhaust'}
+        'crossbar': 'Mic on the crossbar', 'corner': 'Mic beside the radiator', 'exhaust': 'Mic beside the exhaust',
+        'bumper': 'Mic under the front bumper'}
 
 # Noises that were timed against the spark
 AFTER = {'hiss-tick': 'hissAfterMs', 'steady-knock': 'knockAfterMs'}
@@ -43,6 +46,10 @@ CUTS = {
     'stop-clicks': (0, (2000, 16000), 0, None, [
         ('1-48.5', 53.38, 55.03), ('1-56.6', 79.84, 81.45), ('1-145', 176.85, 178.55),
         ('3-176', 227.39, 229.12), ('4-314', 354.91, 356.6), ('4-372.2', 392.23, 393.98)]),
+    'start-clatter': (1, (300, 14000), 0, None, [('3-230.6', 230.15, 235.05), ('4-357.4', 356.85, 363.1)]),
+    'fast-ticks': (0, (1500, 16000), 0, None, [
+        ('1-82.5', 86.8, 87.9), ('1-82.5', 88.5, 89.9), ('1-82.5', 90.2, 91.6), ('1-82.5', 97.6, 99.2),
+        ('1-82.5', 101.2, 102.5), ('1-82.5', 109.6, 110.7), ('1-82.5', 116.0, 117.3)]),
 }
 
 
@@ -124,6 +131,15 @@ def sound(noise, runs, sol, target):
                            start=a, end=b) for k,a,b in cuts])
 
 
+def source(fields, best):
+    """The label at the likely source: the middle of the part that the texts name, or else the best point."""
+    label = fields.pop('source')
+    node = label.get('node')
+    if node:
+        best = next(t.reshape(-1, 3).mean(0) for part, t in surfaces() if f"{part['group']}/{part['node']}" == node)
+    return dict(name=label['name'], position=car_to_scan([best])[0].round(4).tolist())
+
+
 def publish():
     old = original()
     data, sol, texts = (read(OUT / f'{name}.json') for name in ('noise', 'places', 'texts'))
@@ -140,7 +156,11 @@ def publish():
         for key, fields in texts.items():
             if key in CUTS:
                 n = noises[key]
-                logs = surface_score(pts, n['delays'], n['levelDifferencesDb'], runs, runs[n['events'][0]['run']])
+                run = runs[n['events'][0]['run']]
+                if 'arrivals' in n:
+                    logs = score(pts, n['arrivals'], run['speed'])
+                else:
+                    logs = surface_score(pts, n['delays'], n['levelDifferencesDb'], runs, run)
                 values, share = heat(logs, model.area, n['position']['radius68Cm'])
                 row = dict(id=key, recorded='2026-12-26', heat=key+'.heat', audio=key+'.m4a',
                            position=dict(n['position'], surfaceShare68=round(share, 4), frame='car'),
@@ -152,18 +172,20 @@ def publish():
                 numbers = dict(radius=round(n['position']['radius68Cm']), starts=len(data['episodes']))
                 if key in AFTER:
                     numbers['spark'] = round(data['spark'][AFTER[key]])
-                if 'exhaust' in n['levelDifferencesDb']:
+                if 'exhaust' in n.get('levelDifferencesDb', {}):
                     numbers['exhaust'] = round(n['levelDifferencesDb']['exhaust'])
                 if n.get('withoutStand'):
                     numbers['shift'] = round(max(s['changeCm'] for s in n['withoutStand'].values()))
-                fields = {k: [s.format_map(numbers) for s in v] if isinstance(v,list) else v.format_map(numbers)
-                          for k,v in fields.items()}
+                fields = {k: [s.format_map(numbers) for s in v] if isinstance(v,list) else v if isinstance(v,dict)
+                          else v.format_map(numbers) for k,v in fields.items()}
                 print(key, round(share, 3), values.max(), pts[values.argmax()].round(2))
             else:
                 row = dict(saved[key], recorded='2026-12-24')
                 for attr in ('heat','audio'):
                     shutil.copy2(BACKUP / row[attr], stage / row[attr])
             row['position']['words'] = fields.pop('words')
+            if 'source' in fields:
+                row['source'] = source(fields, row['position']['bestPoint'])
             row.update(fields)
             catalog['noises'].append(row)
         for row in catalog['noises']:

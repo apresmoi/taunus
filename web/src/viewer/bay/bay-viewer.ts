@@ -10,7 +10,7 @@ import { Tags } from '../names/tags';
 import { CameraControl } from './bay-camera';
 import { BayScene, type Look } from './bay-scene';
 import { Clearance } from './clearance';
-import { type Microphone, type Noise, Noises } from './noises';
+import { type NamedSpot, type Noise, Noises } from './noises';
 import { type Part, Parts } from './parts';
 
 const HIDDEN_PART = 0.16;
@@ -48,7 +48,7 @@ export class BayViewer {
   private marks?: Marks<Part>;
   private parts?: Parts;
   private noises?: Noises;
-  private microphones: Microphone[] = [];
+  private microphones: NamedSpot[] = [];
   private photoArea: Rect = { x: 0, y: 0, width: 1, height: 1 };
   private pointing = false;
   private redraw = true;
@@ -176,9 +176,9 @@ export class BayViewer {
 
   async showNoise(noise: Noise | null, microphones: boolean) {
     if (!this.noises) return;
-    this.marks?.set('microphones', microphones ? (noise?.microphones ?? this.microphones).map(({ name, position }) => ({
-      name, spot: new Vector3(...position), kind: 'mic', parts: [],
-    })) : []);
+    const marks = (spots: NamedSpot[], kind: 'mic' | 'part') => spots.map(({ name, position }) => ({ name, spot: new Vector3(...position), kind, parts: [] }));
+    this.marks?.set('microphones', microphones ? marks(noise?.microphones ?? this.microphones, 'mic') : []);
+    this.marks?.set('source', noise?.source ? marks([noise.source], 'part') : []);
     this.state.setState({ noiseError: '' });
     try {
       await this.noises.show(noise);

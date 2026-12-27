@@ -43,9 +43,20 @@ spark.py hears the ignition: a click of a few milliseconds, most of it above 16 
 
 ## The ticks after stopping
 
-ticks.py holds the times of the runs, taken from the peaks on the fixed microphone, and picks when each tick reaches the four channels. Only ticks that agree within 12 samples in three bands go into the map. The engine is off, so this is the one map that also uses the microphone under the front skirt. The runs are the same within a few milliseconds, but start 0.2 to 1.1 s after the crank rests. In the videos the whole picture gets a nudge at the first strike and settles after the second, as if the pedal were pressed and let go. The needle of the vacuum gauge is back at zero long before.
+ticks.py holds the times of the runs, taken from the peaks on the fixed microphone, and picks when each tick reaches the four channels. Arrivals that agree within 14 samples in three bands are used. All ticks are then explained by one place at once, each with its own moment, and the likelihood is softened threefold because clocks and phone position shift them all together. The engine is off, so this map also uses the microphone under the front skirt. noise.json keeps the arrivals, and publish.py colours the scan from them.
 
-Videos 1 and 2 have another tick, twice per turn between 1,200 and 1,600 rpm, from the front of the air filter. The vacuum gauge lay on its lid there. The tick is absent in videos 3 and 4 with the filter off, and on 24 December without the gauge, in over a minute at that speed. It is taken for the gauge and left out of the catalog. Next time the gauge should hang free.
+- The place holds when any stop is left out, and does not depend on where a search begins. Scoring each part of the car by itself puts the throttle linkage and shaft first, then the choke. The brake pump, the servo with its valve, the pedals and the starter are far off.
+- The runs are the same within a few milliseconds but start 0.2 to 1.1 s after the crank rests. The needle of the vacuum gauge is back at zero long before.
+- The two strikes also reach the magnet microphones through the metal, about a millisecond early. They point too low and are not used for the place.
+- One hard tick before three quick restarts of video 4, at 113.87, 196.09 and 367.26 s, comes from the same corner and rings alike, as far as three can tell. The softer ticks about 0.9 s before a start come from the footwell.
+
+## After a start
+
+starts.py times two more noises and pools them by microphone place. Echoes scatter the arrivals, so the most common delay counts and not the median.
+
+- The clatter begins with the starter and lasts 4 to 8 s after the engine has caught. It comes from low on the battery side near the starter. No tone at 132 per turn, the teeth of the flywheel, stands out, so the starter's gear is not shown to stay engaged. Tracking the engine against the body in the videos shows the least rocking while the clatter is loudest.
+- The fast ticking comes twice per turn between 1,200 and 1,600 rpm, in videos 1 and 2 only. The vacuum gauge lay on the lid of the air filter there. It is absent with the filter off, and on 24 December without the gauge. Its place is vague. Next time the gauge should hang free.
+- The ring of the three differs, so they are three parts.
 
 ## Engine → Noises
 

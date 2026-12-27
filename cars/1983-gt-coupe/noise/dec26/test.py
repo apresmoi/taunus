@@ -11,6 +11,7 @@ from snaps import PRIOR, START, SLOPE, CAMS, fit, model, phone, unpack
 from maps import region
 import publish
 import spark
+import starts
 import ticks
 
 
@@ -62,6 +63,27 @@ class TestDay(unittest.TestCase):
         x = np.random.default_rng(4).normal(0, .01, 600)
         x[400:] += np.random.default_rng(5).normal(0, .3, 200)
         self.assertAlmostEqual(ticks.onset(x), 400, delta=3)
+
+    def test_place(self):
+        source = np.array([.21, .69, 1.21])
+        rng = np.random.default_rng(6)
+        heard = []
+        for place in (1, 6)*3:                                  # battery ledge and bumper, in turn
+            m = np.vstack([PRIOR[0], PRIOR[place], [-.15, 1.32, 1.65], [.02, 1.31, 1.65]])
+            at = np.linalg.norm(m-source, axis=1)*RATE/345+rng.normal(0, 2, 4)
+            heard.append(dict(at=(at-at[0]).tolist(), spread=[2, 3, 3, 3], position=m.tolist()))
+        points = source+np.array([[0, 0, 0], [.2, 0, 0], [0, -.3, 0], [0, 0, .3], [-.4, -.3, 0]])
+        self.assertEqual(ticks.score(points, heard, 345).argmax(), 0)
+        for tick in heard:
+            tick['spread'] = [2, 40, 40, 40]
+        with self.assertRaises(ValueError):                     # nothing to go by must not look like a perfect fit
+            ticks.score(points, heard, 345)
+
+    def test_usual(self):
+        rng = np.random.default_rng(7)
+        lag, error = starts.usual(np.r_[rng.normal(-40, 6, 200), rng.uniform(-170, 170, 150)])
+        self.assertAlmostEqual(lag, -40, delta=6)
+        self.assertLess(error, 8)
 
     def test_rhythm(self):
         found = ticks.rhythm()

@@ -108,7 +108,9 @@ def report(sol,result):
 | Hissing tick | Battery side again. Strongest beside the exhaust. Loudness alone gives a broad area. | {radii('hiss-tick')} |
 | Softer pulse before the knock | Louder on the driver’s side. May be part of the normal firing sound. | {radii('driver-pulse')} |
 | Clunk before cranking | Battery side first, as on 24 December. Cannot separate the relay from the starter. | {radii('starter-clunk')} |
-| Ticks after stopping | At the carburettor, on the side of the throttle linkage. | {radii('stop-clicks')} |
+| Ticks after stopping | At the back of the carburettor’s base, where the throttle linkage sits. | {radii('stop-clicks')} |
+| Clatter after starting | Low on the battery side, at the back of the engine. | {radii('start-clatter')} |
+| Fast ticking at 1,200 to 1,600 rpm | On the driver’s side, anywhere from the air filter to the front panel. | {radii('fast-ticks')} |
 
 The separate bright battery-side tick from 24 December did not repeat clearly enough to identify. The roar on rising revs has no stable location. A 630 Hz tone in one window and a falling whistle around 1,420 Hz after the last stop give no reliable direction.
 
@@ -126,7 +128,9 @@ D means that speed and vacuum fade over two or three seconds, so it died. S mean
 
 The clicks go on into the last turns in {heard(turns['other'])} stops where the engine died or the reading was unclear, so the ignition did not stop it. They are heard in {heard(turns['at once'])} of the stops that came at once, where the ignition was off.
 
-**The ticks after stopping.** After {ticks['runs']} of 13 stops the same run was heard, {ticks['afterRest'][0]:.1f} to {ticks['afterRest'][1]:.1f} s after the crank had come to rest: two strikes {ticks['betweenStrikesMs'][0]} to {ticks['betweenStrikesMs'][1]} ms apart, then ticks with gaps of {', '.join(map(str,ticks['bouncesMs']))} ms. That is a small part bouncing on a stop, set off by somebody and not by the engine. The throttle lever does this when the pedal is pressed and let go. The one or two ticks about a second before a start are others and come from the driver’s side of the cabin.
+**The ticks after stopping.** After {ticks['runs']} of 13 stops the same run was heard, {ticks['afterRest'][0]:.1f} to {ticks['afterRest'][1]:.1f} s after the crank had come to rest: two strikes {ticks['betweenStrikesMs'][0]} to {ticks['betweenStrikesMs'][1]} ms apart, then ticks with gaps of {', '.join(map(str,ticks['bouncesMs']))} ms. That is a small part bouncing on a stop, the same one each time. The arrival times fit the throttle linkage and shaft best, then the choke, and rule out the brake pump, the servo and the starter. Before three quick restarts in the last video there was one hard tick from the same corner of the engine.
+
+**After a start.** Hard bursts begin with the starter and go on for 4 to 8 s after the engine has caught. In the end they come once per turn, get sparse and stop. The starter’s tones have gone by then and no tone of its gear in the 132 teeth of the flywheel was found, so it is not shown to stay engaged. The engine rocks least while they are loudest. High pitches die away faster than low ones, as with struck metal. In the first two videos there is also a fast ticking on the driver’s side, twice per turn between 1,200 and 1,600 rpm. The vacuum gauge lay on the lid of the air filter there. It is absent with the filter off and was absent on 24 December.
 
 **Confidence.** Estimated clock uncertainty by video was {clocks} samples at one standard deviation. Pictures alone could miss a snap by more than 10 samples, so that limit is unverified. The last mic was screened behind the bumper and excluded. Owner marks used — {marks}. Differences over 5 cm — {flags}.
 

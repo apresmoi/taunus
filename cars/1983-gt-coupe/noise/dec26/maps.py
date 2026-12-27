@@ -8,7 +8,8 @@ import events
 import runs
 from car import Car
 from listen import SPANS, channels, STANDS, stand, quiet, STARTS
-from ticks import bounces
+import starts
+import ticks
 
 PAIRS=list(combinations(range(4),2))
 LABELS=['F','M','L','R']
@@ -80,13 +81,11 @@ def middle(values):
 
 def lag_table(group,by_id):
     """Pool repetitions before fitting. All delays here are relative to fixed."""
-    quiet=group[0]['kind']=='stop'      # The engine is off, so the first wave is clear
     table={}
     for e in group:
         r=by_id[e['run']]
         for k,lag in enumerate(e.get('direct',[])):
-            # The radiator screens the bumper from the engine. Ticks at the carburettor still arrive in time.
-            if lag is None or (k==0 and r['place']=='bumper' and e['kind']!='stop'):
+            if lag is None or (k==0 and r['place']=='bumper'):
                 continue
             pos=([r['moving']]+r['phone'])[k]
             name=r['place'] if k==0 else LABELS[k+1]+('b' if r['video']==4 and e.get('time',r['engine']['start'])>160 else 'a')
@@ -99,11 +98,8 @@ def lag_table(group,by_id):
         phone=name[0] in 'LR'
         if (len(lags)<2 and group[0]['kind']!='idle') or mad>32:
             continue
-        if quiet:
-            sigma=np.hypot(11 if phone else 7,mad*1.48/len(lags)**.5)
-        else:
-            sigma=np.hypot(19 if phone else 14,mad*1.48)
-        out[name]=dict(samples=med,count=len(lags),mad=mad,position=np.median(pos,0).tolist(),sigma=float(sigma),quiet=quiet)
+        out[name]=dict(samples=med,count=len(lags),mad=mad,position=np.median(pos,0).tolist(),
+                       sigma=float(np.hypot(19 if phone else 14,mad*1.48)))
     return out
 
 
@@ -111,23 +107,21 @@ def surface_score(pts,table,levels,by_id,base):
     """Log likelihood before weighting by area, on either the full car or the visible scan."""
     fixed=np.linalg.norm(pts-base['fixed'],axis=1)
     speed=base['speed']
-    quiet=bool(table) and all(d['quiet'] for d in table.values())
     # Allow the fixed arrival to be late, or all picks to share a small error.
-    bias=np.array([-7,0,7] if quiet else [-14,-7,0,7,14,30])[:,None]
-    prior=np.array([.2,.6,.2] if quiet else [.07,.2,.36,.2,.1,.07])[:,None]
+    bias=np.array([-14,-7,0,7,14,30])[:,None]
     score=np.zeros((len(bias),len(fixed)))
     for name,d in table.items():
         pred=(np.linalg.norm(pts-d['position'],axis=1)-fixed)*RATE/speed
         sigma=np.hypot(d['sigma'],{'exhaust':17,'corner':11}.get(name,5))
         gap=d['samples']-pred+bias
         term=.8*np.exp(-.5*(gap/sigma)**2)+.15*sigma/60*np.exp(-.5*((gap-18)/60)**2)+.05*sigma/150
-        score+=np.log(term)*(.55 if name[0] in 'LR' and not quiet else 1)
+        score+=np.log(term)*(.55 if name[0] in 'LR' else 1)
     for key,value in levels.items():
         mic=next(r['moving'] for r in by_id.values() if r['place']==key)
         other=np.linalg.norm(pts-mic,axis=1)
         gap=value-20*np.log10((fixed+.05)/(other+.05))
         score-=np.log1p((gap/6)**2)
-    return np.logaddexp.reduce(score+np.log(prior),axis=0)
+    return np.logaddexp.reduce(score+np.log([.07,.2,.36,.2,.1,.07])[:,None],axis=0)
 
 
 def region(car,group,by_id):
@@ -141,6 +135,14 @@ def region(car,group,by_id):
     if not table and not levels:
         return dict(baselines=0,position=None,parts=[],warning='No repeatable timing or isolated level difference')
     score=surface_score(pts,table,{k:middle(v) for k,v in levels.items()},by_id,by_id[group[0]['run']])
+    return dict(baselines=len(table),delays=table,levelDifferencesDb={k:round(middle(v),2) for k,v in levels.items()},
+                warning=('Broad timing estimate. Reflections can shift it.' if table else 'Loudness only. No reliable delays.'),
+                **spread_over(car,score))
+
+
+def spread_over(car,score):
+    """The best point, how far the likely ones lie from it, and the share of each part."""
+    pts=car.points
     best=score.argmax()
     mass=car.area*np.exp(score-score[best])
     mass/=mass.sum()
@@ -150,9 +152,7 @@ def region(car,group,by_id):
     order=dist.argsort()
     lo,hi=100*np.interp([.68,.95],np.cumsum(mass[order]),dist[order])
     parts=np.bincount(car.part,weights=mass,minlength=len(car.names))
-    return dict(baselines=len(table),delays=table,levelDifferencesDb={k:round(middle(v),2) for k,v in levels.items()},
-                warning=('Broad timing estimate. Reflections can shift it.' if table else 'Loudness only. No reliable delays.'),
-                position=dict(bestPoint=point.round(3).tolist(),bestNode=car.names[car.part[best]][0],centre=centre.round(3).tolist(),
+    return dict(position=dict(bestPoint=point.round(3).tolist(),bestNode=car.names[car.part[best]][0],centre=centre.round(3).tolist(),
                               spreadCm=(100*np.sqrt(mass@(pts-centre)**2)).round(1).tolist(),
                               radius68Cm=round(lo,1),radius95Cm=round(hi,1)),
                 parts=[dict(node=car.names[k][0],name=car.names[k][1],share=round(float(parts[k]),7))
@@ -186,11 +186,6 @@ def single_events(sol,results):
             if direct[0] is not None:
                 e['ratio']=float(db[1]-db[0])
             r['events'].append(e)
-    for e in bounces(sol):
-        video=e.pop('video')
-        r=min((r for r in results if r['video']==video),key=lambda r:abs(r['engine']['stop']-e['time']))
-        assert r['place']==STANDS[stand(video,e['time'])]
-        r['events'].append(e)
 
 
 def idle(e,r,waves):
@@ -240,7 +235,7 @@ def combine(sol,results,waves):
                 name='throttle-roar'
                 e.update(delay=None,error=None)
             else:
-                name='starter-clunk' if kind=='start' else 'stop-clicks'
+                name='starter-clunk'
             groups.setdefault(name,[]).append(dict(e,run=r['id']))
     # A descending whistle on all four channels after the final shutdown.
     m=channels(sol,4,401,403)
@@ -259,6 +254,12 @@ def combine(sol,results,waves):
     present=np.array(['/air-filter-' not in name for name,_ in car.names])[car.part]
     car.points,car.area,car.part=car.points[present],car.area[present],car.part[present]
     noises=[dict(id=name,events=g,**region(car,g,by_id)) for name,g in groups.items()]
+    heard=ticks.heard(sol)
+    noises.append(dict(id='stop-clicks',events=[dict(kind='stop',run='3-176')],arrivals=heard,
+                       **spread_over(car,ticks.score(car.points,heard,sol['speed']))))
+    for name,run,table in starts.found(sol):
+        score=surface_score(car.points,table,{},by_id,by_id[run])
+        noises.append(dict(id=name,events=[dict(kind='burst',run=run)],delays=table,levelDifferencesDb={},**spread_over(car,score)))
     for n in noises:
         if n['id']=='steady-knock' and n['position']:
             # Test whether a single move chose the spot. Omit the phone

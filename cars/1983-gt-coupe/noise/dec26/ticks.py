@@ -47,22 +47,42 @@ def arrivals(sol,video,t):
     return middle,np.abs(found-middle).max(0),m
 
 
-def bounces(sol):
-    """One event per tick whose arrival agrees in every band, for the map."""
+def heard(sol):
+    """When each light tick reaches the four channels, in samples on a clock of its own, and where these were."""
+    out=[]
     for video,rest,_,*ticks in RUNS:
         for after in np.concatenate(ticks):
-            t=rest+after
-            gaps,spread,m=arrivals(sol,video,t)
-            level=[]
-            for mic in m:
-                x=signal.sosfiltfilt(signal.butter(3,[2000,16000],'bandpass',fs=RATE,output='sos'),mic.samples.astype(float))
-                c=int((t-mic.origin)*RATE)
-                level.append(10*np.log10(gaussian_filter1d(x**2,38)[c-150:c+250].max()+1e-12))
-            sure=spread.max()<=12 and abs(gaps[0])<150
-            yield dict(kind='stop',video=video,time=round(t,3),relativeTime=round(float(after),3),db=np.round(level[:2],2).tolist(),
-                       bandHz=[2000,16000],count=1,delay=float(gaps[0]) if sure else None,error=float(spread[0]),
-                       direct=gaps.astype(float).tolist() if sure else [None]*3,pickMad=spread.astype(float).tolist(),
-                       signature=np.round(level,2).tolist())
+            gaps,spread,m=arrivals(sol,video,rest+after)
+            out.append(dict(video=video,time=round(rest+float(after),3),at=[0.,*gaps.astype(float)],spread=[2.,*spread.astype(float)],
+                            position=[q.position.tolist() for q in m]))
+    return out
+
+
+def misfit(points,ticks,speed):
+    """How badly each point explains the ticks, and the number of arrivals to spare. Every tick keeps its own moment."""
+    total,spare=np.zeros(len(points)),-3
+    for tick in ticks:
+        spread=np.array(tick['spread'])
+        use=spread<=14
+        if use.sum()<3:
+            continue
+        far=np.linalg.norm(points[:,None]-np.array(tick['position'])[None,use],axis=2)*RATE/speed
+        weight=1/np.hypot(np.array([5,7,8,8]),spread/1.5)[use]
+        gap=np.array(tick['at'])[use]-far
+        gap-=(gap*weight**2).sum(1,keepdims=True)/(weight**2).sum()
+        # Echoes and the way through the metal make some arrivals far too late or too early.
+        total+=(1.44*(np.sqrt(1+(gap*weight/1.2)**2)-1)).sum(1)
+        spare+=use.sum()-1
+    if spare<10:
+        raise ValueError('Too few clear arrivals to place the ticks')
+    return total,spare
+
+
+def score(points,ticks,speed,least=None):
+    """Log likelihood of each point. Softened, because the clocks and the phone's place shift all ticks together."""
+    total,spare=misfit(points,ticks,speed)
+    least=total.min() if least is None else least
+    return -(total-least)*spare/(2*least)/3
 
 
 def rhythm():
