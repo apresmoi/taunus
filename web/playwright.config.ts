@@ -7,6 +7,7 @@ const address = process.env.SITE ?? 'http://127.0.0.1:4173/';
 export default defineConfig({
   testDir: 'tests',
   timeout: 90_000,
+  expect: { timeout: 20_000 }, // while the car is being painted, a busy computer answers slowly
   workers: 1, // each has a 3D scene
   use: {
     baseURL: address,

@@ -7,6 +7,8 @@ from snaps import solve
 from check import compare
 from maps import analyse, combine
 from waves import stack
+from spark import measure
+from ticks import rhythm
 
 # From the fixed-mic spectrogram: first clunk to sustained acceleration,
 # or to the end of cranking for short attempts. Ambiguity about 0.3 s.
@@ -31,6 +33,8 @@ def episodes():
 def finish(sol,result):
     from report import render
     result['episodes']=list(episodes())
+    result['spark']=measure(sol)
+    result['ticks']=rhythm()
     (OUT/'noise.json').write_text(json.dumps(result,indent=1,allow_nan=False)+'\n')
     render(sol,result)
 

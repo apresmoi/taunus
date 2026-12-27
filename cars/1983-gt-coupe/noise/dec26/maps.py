@@ -7,7 +7,8 @@ from day import RATE, OUT, WORK, FILES
 import events
 import runs
 from car import Car
-from listen import SPANS, channels, STANDS, stand, quiet, STARTS, STOPS, CLICKS
+from listen import SPANS, channels, STANDS, stand, quiet, STARTS
+from ticks import bounces
 
 PAIRS=list(combinations(range(4),2))
 LABELS=['F','M','L','R']
@@ -79,11 +80,13 @@ def middle(values):
 
 def lag_table(group,by_id):
     """Pool repetitions before fitting. All delays here are relative to fixed."""
+    quiet=group[0]['kind']=='stop'      # The engine is off, so the first wave is clear
     table={}
     for e in group:
         r=by_id[e['run']]
         for k,lag in enumerate(e.get('direct',[])):
-            if lag is None or (k==0 and r['place']=='bumper'):
+            # The radiator screens the bumper from the engine. Ticks at the carburettor still arrive in time.
+            if lag is None or (k==0 and r['place']=='bumper' and e['kind']!='stop'):
                 continue
             pos=([r['moving']]+r['phone'])[k]
             name=r['place'] if k==0 else LABELS[k+1]+('b' if r['video']==4 and e.get('time',r['engine']['start'])>160 else 'a')
@@ -96,8 +99,11 @@ def lag_table(group,by_id):
         phone=name[0] in 'LR'
         if (len(lags)<2 and group[0]['kind']!='idle') or mad>32:
             continue
-        out[name]=dict(samples=med,count=len(lags),mad=mad,position=np.median(pos,0).tolist(),
-                       sigma=float(np.hypot(19 if phone else 14,mad*1.48)))
+        if quiet:
+            sigma=np.hypot(11 if phone else 7,mad*1.48/len(lags)**.5)
+        else:
+            sigma=np.hypot(19 if phone else 14,mad*1.48)
+        out[name]=dict(samples=med,count=len(lags),mad=mad,position=np.median(pos,0).tolist(),sigma=float(sigma),quiet=quiet)
     return out
 
 
@@ -105,21 +111,23 @@ def surface_score(pts,table,levels,by_id,base):
     """Log likelihood before weighting by area, on either the full car or the visible scan."""
     fixed=np.linalg.norm(pts-base['fixed'],axis=1)
     speed=base['speed']
+    quiet=bool(table) and all(d['quiet'] for d in table.values())
     # Allow the fixed arrival to be late, or all picks to share a small error.
-    bias=np.array([-14,-7,0,7,14,30])[:,None]
+    bias=np.array([-7,0,7] if quiet else [-14,-7,0,7,14,30])[:,None]
+    prior=np.array([.2,.6,.2] if quiet else [.07,.2,.36,.2,.1,.07])[:,None]
     score=np.zeros((len(bias),len(fixed)))
     for name,d in table.items():
         pred=(np.linalg.norm(pts-d['position'],axis=1)-fixed)*RATE/speed
         sigma=np.hypot(d['sigma'],{'exhaust':17,'corner':11}.get(name,5))
         gap=d['samples']-pred+bias
         term=.8*np.exp(-.5*(gap/sigma)**2)+.15*sigma/60*np.exp(-.5*((gap-18)/60)**2)+.05*sigma/150
-        score+=np.log(term)*(.55 if name[0] in 'LR' else 1)
+        score+=np.log(term)*(.55 if name[0] in 'LR' and not quiet else 1)
     for key,value in levels.items():
         mic=next(r['moving'] for r in by_id.values() if r['place']==key)
         other=np.linalg.norm(pts-mic,axis=1)
         gap=value-20*np.log10((fixed+.05)/(other+.05))
         score-=np.log1p((gap/6)**2)
-    return np.logaddexp.reduce(score+np.log([.07,.2,.36,.2,.1,.07])[:,None],axis=0)
+    return np.logaddexp.reduce(score+np.log(prior),axis=0)
 
 
 def region(car,group,by_id):
@@ -153,36 +161,36 @@ def region(car,group,by_id):
 
 def single_events(sol,results):
     from waves import transient
-    for kind,times in [('start',STARTS),('stop',CLICKS)]:
-        for i,ts in enumerate(times,1):
-            for t in ts:
-                m=channels(sol,i,t-.3,t+.3)
-                gaps,db=transient(m,t,kind)
-                r=min((r for r in results if r['video']==i),
-                      key=lambda r:abs(r['engine']['start' if kind=='start' else 'stop']-t))
-                assert r['place']==STANDS[stand(i,t)]
-                direct=[]
-                errors=[]
-                for p,g in zip(m[1:],gaps.T):
-                    g=g[np.isfinite(g)]
-                    med=middle(g) if len(g) else 0
-                    error=middle(abs(g-med)) if len(g) else 999
-                    reach=RATE/sol['speed']*np.linalg.norm(m[0].position-p.position)
-                    direct.append(med if len(g)>=8 and error<=30 and abs(med)<reach+10 else None)
-                    errors.append(error if len(g) else None)
-                if direct[1] is not None and direct[2] is not None and abs(direct[2]-direct[1])>30:
-                    direct[1:]=[None,None]
-                if r['place']=='bumper':
-                    direct[0]=None
-                if kind=='stop' and db[0]-db[1]<3:
-                    direct=[None]*3
-                origin=min((STARTS if kind=='start' else STOPS)[i-1],key=lambda a:abs(a-t))
-                e=dict(kind=kind,time=t,relativeTime=round(t-origin,3),db=db[:2].round(2).tolist(),
-                       bandHz=[800,20000],count=1,delay=direct[0],error=errors[0],direct=direct,
-                       pickMad=errors,signature=db.round(2).tolist())
-                if direct[0] is not None:
-                    e['ratio']=float(db[1]-db[0])
-                r['events'].append(e)
+    for i,ts in enumerate(STARTS,1):
+        for t in ts:
+            m=channels(sol,i,t-.3,t+.3)
+            gaps,db=transient(m,t)
+            r=min((r for r in results if r['video']==i),key=lambda r:abs(r['engine']['start']-t))
+            assert r['place']==STANDS[stand(i,t)]
+            direct=[]
+            errors=[]
+            for p,g in zip(m[1:],gaps.T):
+                g=g[np.isfinite(g)]
+                med=middle(g) if len(g) else 0
+                error=middle(abs(g-med)) if len(g) else 999
+                reach=RATE/sol['speed']*np.linalg.norm(m[0].position-p.position)
+                direct.append(med if len(g)>=8 and error<=30 and abs(med)<reach+10 else None)
+                errors.append(error if len(g) else None)
+            if direct[1] is not None and direct[2] is not None and abs(direct[2]-direct[1])>30:
+                direct[1:]=[None,None]
+            if r['place']=='bumper':
+                direct[0]=None
+            e=dict(kind='start',time=t,relativeTime=0,db=db[:2].round(2).tolist(),
+                   bandHz=[800,20000],count=1,delay=direct[0],error=errors[0],direct=direct,
+                   pickMad=errors,signature=db.round(2).tolist())
+            if direct[0] is not None:
+                e['ratio']=float(db[1]-db[0])
+            r['events'].append(e)
+    for e in bounces(sol):
+        video=e.pop('video')
+        r=min((r for r in results if r['video']==video),key=lambda r:abs(r['engine']['stop']-e['time']))
+        assert r['place']==STANDS[stand(video,e['time'])]
+        r['events'].append(e)
 
 
 def idle(e,r,waves):

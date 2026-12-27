@@ -11,6 +11,7 @@ import soundfile as sf
 TARGET = Path(__file__).resolve().parents[2] / "inspection/recordings"
 WIDE = 320  # pixels, as the panel that shows them
 TEXT, QUIET, ACCENT, LINE = "#ededeb", "#b1b4b8", "#ff7f45", "#ffffff26"  # as in web/src/styles/base.css
+TO_EXHAUST = 14 + 180 - 64  # degrees from the spark until that cylinder's exhaust valve opens: owner's manual 100, manual 13
 
 
 def words(x, y, text, colour=QUIET, anchor="start", bold=False):
@@ -129,7 +130,32 @@ def cold():
     save("dies-when-cold", 154, *shapes, *(words(across(time), 150, f"{time // 60}:{time % 60:02d}", anchor="middle") for time in (60, 90, 120, 150)))
 
 
+def hiss():
+    heard = json.loads((OUT / "noise.json").read_text())["spark"]["runs"]["4-278"]
+    loud, first = np.array(heard["cycle"]), heard["spark"]
+    top, high, before = 40, 84, 28
+    across = lambda angle: (angle - first + before) / 720 * WIDE
+    angles = np.arange(first - before, first - before + 720)
+    level = np.interp(angles % 720, np.arange(len(loud) + 1) * 2, np.r_[loud, loud[0]])
+    up = top + high - (level - level.min()) / np.ptp(level) * high
+    shapes = [words(0, 10, "Hiss beside the exhaust pipes", TEXT, bold=True), words(0, 25, "Two turns of the idling engine", QUIET)]
+    for spark in first + np.arange(4) * 180:
+        x = across(spark)
+        shapes.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{top + high}" stroke="{TEXT}" stroke-opacity=".55"/><path d="M{x - 4:.1f} {top - 8}h8l-4 7z" fill="{TEXT}"/>')
+    x = across(first + TO_EXHAUST)
+    shapes += [
+        f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{top + high}" stroke="{QUIET}" stroke-dasharray="3 3"/>',
+        rule(top + high), line(across(angles), up, width=2),
+        *(words(across(first + time / heard["msPerDegree"]), top + high + 15, f"{time} ms", anchor="middle") for time in (0, 50, 100)),
+        f'<path d="M0 {top + high + 29}h8l-4 7z" fill="{TEXT}"/>', words(14, top + high + 37, "a spark"),
+        f'<line x1="4" x2="4" y1="{top + high + 44}" y2="{top + high + 56}" stroke="{QUIET}" stroke-dasharray="3 3"/>',
+        words(14, top + high + 54, "exhaust valve opens: a leaky joint would start here"),
+    ]
+    save("hiss-with-spark", top + high + 60, *shapes)
+
+
 if __name__ == "__main__":
     starter()
     idle()
     cold()
+    hiss()

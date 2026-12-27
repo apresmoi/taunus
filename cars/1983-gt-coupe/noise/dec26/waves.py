@@ -4,7 +4,7 @@ import numpy as np
 from scipy import signal
 from day import WORK, OUT, RATE
 from rhythm import repeated_sound, burst_onsets, hissing_burst
-from listen import channels, SPANS, STARTS, CLICKS
+from listen import channels, SPANS
 
 
 def stack(sol):
@@ -35,14 +35,14 @@ def stack(sol):
     return waves
 
 
-def transient(m,t,kind):
+def transient(m,t):
     # Trace the first step before cranking overwhelms it. Vary threshold
     # and band to expose precursor noise and split attacks.
     x=np.stack([p.cut(t-.1,t+.025) for p in m])
     at=[]
     for low in [800,1800,2800]:
         y=abs(signal.sosfilt(signal.butter(2,low,'highpass',fs=RATE,output='sos'),x))
-        a,b=(3450,4480) if kind=='start' else (4280,5240)
+        a,b=3450,4480
         peak=y[:,a:b].max(1)
         for depth in [10,12,14,16]:
             threshold=np.maximum(peak*10**(-depth/20),6*y[:,200:3300].std(1))

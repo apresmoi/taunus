@@ -27,6 +27,9 @@ SCAN = PRIVATE / 'scan/engine-bay.glb'
 MICS = {'fixed': 'Mic on the driver’s ledge', 'battery': 'Mic on the battery ledge', 'cowl': 'Mic below the windscreen',
         'crossbar': 'Mic on the crossbar', 'corner': 'Mic beside the radiator', 'exhaust': 'Mic beside the exhaust'}
 
+# Noises that were timed against the spark
+AFTER = {'hiss-tick': 'hissAfterMs', 'steady-knock': 'knockAfterMs'}
+
 # Mic index, band, attenuation between pulses (dB), time open about each
 # pulse (ms), then the run and cut points in phone seconds.
 CUTS = {
@@ -147,6 +150,8 @@ def publish():
                 row['microphones'] = [dict(name=MICS[place], position=car_to_scan([sol['places'][place]['capsule']])[0].round(4).tolist())
                                       for place in dict.fromkeys(cut['place'] for cut in row['excerpt']['cuts'])]
                 numbers = dict(radius=round(n['position']['radius68Cm']), starts=len(data['episodes']))
+                if key in AFTER:
+                    numbers['spark'] = round(data['spark'][AFTER[key]])
                 if 'exhaust' in n['levelDifferencesDb']:
                     numbers['exhaust'] = round(n['levelDifferencesDb']['exhaust'])
                 if n.get('withoutStand'):

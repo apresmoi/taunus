@@ -4199,23 +4199,47 @@
     "soplido",
     "chistido",
     "pierde por el escape",
-    "junta de escape"
+    "junta de escape",
+    "spark plug leak",
+    "bujía floja",
+    "pierde por la bujía",
+    "junta de tapa"
    ],
    "stop": "",
-   "first": "Your recordings caught it: a short puff of gas, once per camshaft turn and always at the same point, so it comes from one cylinder. It lies about 27 cm to the battery side of the valve cover's centre line, give or take 9 cm. That fits the place where the header pipes meet better than their joints at the head.",
+   "first": "Your recordings caught it: a puff of gas from one cylinder, every second turn of the engine. It starts right after that cylinder's spark and is nearly over when its exhaust valve opens. So the gas more likely gets out past the spark plug or the head gasket than at an exhaust joint.",
    "checks": [
     {
-     "id": "cold",
-     "name": "Is it loudest on a cold start?",
-     "part": "exhaust-headers",
+     "id": "plug-seat",
+     "name": "Does a spark plug leak at its seat?",
+     "part": "spark-plugs",
      "do": [
-      "After a night, start the engine and let it idle. Stand on the battery side and listen for two minutes.",
-      "Listen again when the engine is hot."
+      "Engine cold. Try all four plugs with the plug spanner.",
+      "Take them out one by one. Look at the cone and the thread of each."
      ],
-     "good": "The same cold and hot. That speaks against an exhaust joint, but doesn't rule it out.",
-     "bad": "Loud when cold and softer when hot. The hot metal grows and closes the gap: a leak in the exhaust.",
+     "good": "All are tight, and the cones are clean.",
+     "bad": "One is loose, or its cone and thread are black. Gas blows past it.",
+     "fix": "Clean the seat. Screw the plug in by hand until it touches, then a sixteenth of a turn with the spanner. These plugs seal with a cone and have no washer.",
+     "care": "",
+     "source": [
+      "noises",
+      "manual 243",
+      "general"
+     ]
+    },
+    {
+     "id": "cut-out",
+     "name": "Which cylinder makes it?",
+     "part": "spark-plugs",
+     "do": [
+      "Engine off. Pull one lead off its spark plug, holding the boot.",
+      "Push a spare plug into the boot and clamp its metal body to bare metal of the engine with a jump lead.",
+      "Start the engine and let it idle for half a minute at most. Watch and listen.",
+      "Switch off, put the lead back, and do the next cylinder."
+     ],
+     "good": "It stays with each of the four.",
+     "bad": "It's nearly gone with one of them. That cylinder leaks: at its spark plug, at the head gasket beside it or at its exhaust joint.",
      "fix": "",
-     "care": "Exhaust gas is poisonous. Do this outside.",
+     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
      "source": [
       "noises",
       "general"
@@ -4258,6 +4282,23 @@
      ]
     },
     {
+     "id": "cold",
+     "name": "Is it loudest on a cold start?",
+     "part": "exhaust-headers",
+     "do": [
+      "After a night, start the engine and let it idle. Stand on the battery side and listen for two minutes.",
+      "Listen again when the engine is hot."
+     ],
+     "good": "The same cold and hot. That speaks against an exhaust joint, but doesn't rule it out.",
+     "bad": "Loud when cold and softer when hot. The hot metal grows and closes the gap: a leak in the exhaust.",
+     "fix": "",
+     "care": "Exhaust gas is poisonous. Do this outside.",
+     "source": [
+      "noises",
+      "general"
+     ]
+    },
+    {
      "id": "back-pressure",
      "name": "Does it get louder when you hold the exhaust back?",
      "part": "exhaust-system",
@@ -4270,42 +4311,6 @@
      "fix": "",
      "care": "The gas is hot and poisonous. Three seconds at most, face turned away.",
      "source": [
-      "general"
-     ]
-    },
-    {
-     "id": "cut-out",
-     "name": "Which cylinder makes it?",
-     "part": "spark-plugs",
-     "do": [
-      "Engine off. Pull one lead off its spark plug, holding the boot.",
-      "Push a spare plug into the boot and clamp its metal body to bare metal of the engine with a jump lead.",
-      "Start the engine and let it idle for half a minute at most. Watch and listen.",
-      "Switch off, put the lead back, and do the next cylinder."
-     ],
-     "good": "It stays with each of the four.",
-     "bad": "It's nearly gone with one of them. That cylinder's pipe, joint or spark plug leaks.",
-     "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
-     "source": [
-      "noises",
-      "general"
-     ]
-    },
-    {
-     "id": "plug-seat",
-     "name": "Does a spark plug leak at its seat?",
-     "part": "spark-plugs",
-     "do": [
-      "Engine cold. Try all four plugs with the plug spanner.",
-      "Take out the plug of the cylinder you found. Look at its cone and its thread."
-     ],
-     "good": "All are tight, and the cone is clean.",
-     "bad": "One is loose, or its cone and thread are black. Gas blows past it.",
-     "fix": "Clean the seat. Screw the plug in by hand until it touches, then a sixteenth of a turn with the spanner. These plugs seal with a cone and have no washer.",
-     "care": "",
-     "source": [
-      "manual 243",
       "general"
      ]
     },
@@ -4347,7 +4352,7 @@
     "toc toc"
    ],
    "stop": "",
-   "first": "Your recordings caught a dull metallic knock, once per camshaft turn and with the same sound every time: something solid hits at a fixed point. It lies about 12 cm to the driver's side of the valve cover's centre line, give or take 4 cm. The auxiliary shaft and the fuel pump's lever are there. The lash adjusters sit closer to the middle, but can't be ruled out.",
+   "first": "Your recordings caught a dull metallic knock every second turn of the engine. It lies at the top, towards the front of the valve cover, give or take 18 cm, and comes just as one of the cylinders fires. Cutting out one cylinder at a time tells a piston from the valve gear.",
    "checks": [
     {
      "id": "oil-level",

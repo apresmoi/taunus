@@ -90,6 +90,14 @@ def report(sol,result):
         turning=', '.join(f"{e['starterRpm']}" for e in parts)
         rows.append(f'| {stamp} | {durations} | {turning} | {stops} |')
     table='\n'.join(rows)
+    spark,ticks=result['spark'],result['ticks']
+    kinds={(e['video'],round(e['stop'])):e['stopReading'] for e in result['episodes']}
+    turns={'at once':[],'other':[]}
+    for row in spark['lastTurns']:
+        kind=next(k for (v,t),k in kinds.items() if v==row['video'] and abs(t-row['rest'])<1.5)
+        turns['at once' if kind=='at once' else 'other'].append(len(row['clicks']))
+    heard=lambda some: f"{sum(n>0 for n in some)} of {len(some)}"
+    single,idle=(np.array(spark['clickEnergyDb'][k]) for k in ('single','idle'))
     text=f"""# Taunus 2.3 · 26 December 2026
 
 **Start with the top of the engine for the knock and the exhaust side for the hiss.** Only the knock gives a useful three-dimensional estimate.{sensitivity} Sound can travel through the metal before reaching the air, so even this does not identify a faulty part.
@@ -100,7 +108,7 @@ def report(sol,result):
 | Hissing tick | Battery side again. Strongest beside the exhaust. Loudness alone gives a broad area. | {radii('hiss-tick')} |
 | Softer pulse before the knock | Louder on the driver’s side. May be part of the normal firing sound. | {radii('driver-pulse')} |
 | Clunk before cranking | Battery side first, as on 24 December. Cannot separate the relay from the starter. | {radii('starter-clunk')} |
-| Clicks after stopping | Usually louder on the driver’s side. The old rear-corner guess is uncertain. | {radii('stop-clicks')} |
+| Ticks after stopping | At the carburettor, on the side of the throttle linkage. | {radii('stop-clicks')} |
 
 The separate bright battery-side tick from 24 December did not repeat clearly enough to identify. The roar on rising revs has no stable location. A 630 Hz tone in one window and a falling whistle around 1,420 Hz after the last stop give no reliable direction.
 
@@ -114,8 +122,14 @@ The separate bright battery-side tick from 24 December did not repeat clearly en
 
 D means that speed and vacuum fade over two or three seconds, so it died. S means that both are steady up to the last half second: the key was turned, or the spark cut out. ? means unclear. † marks a short attempt that did not keep running. Times estimate the gap to sustained firing or the end of cranking, uncertain by several tenths.
 
+**Against the spark.** The ignition can be heard: a click above 16 kHz on the driver’s side, four times per cycle. At idle it only shows in the average, with the energy of the single clicks heard when the engine stops, band by band within {abs(single-idle).max():.0f} dB. The hiss starts {spark['hissAfterMs']:.0f} ms after a spark and is gone when that cylinder’s exhaust valve opens. An exhaust joint would start to blow about 25 ms after the spark. So burnt gas escapes from one cylinder while it burns: a spark plug that doesn’t seal, or the head gasket. The knock starts {spark['knockAfterMs']:.0f} ms after the spark of the cylinder one turn away from that one, near the top of the stroke. That fits a piston or its pin there, or a collapsed adjuster of the hissing cylinder, whose valves change over at that moment.
+
+The clicks go on into the last turns in {heard(turns['other'])} stops where the engine died or the reading was unclear, so the ignition did not stop it. They are heard in {heard(turns['at once'])} of the stops that came at once, where the ignition was off.
+
+**The ticks after stopping.** After {ticks['runs']} of 13 stops the same run was heard, {ticks['afterRest'][0]:.1f} to {ticks['afterRest'][1]:.1f} s after the crank had come to rest: two strikes {ticks['betweenStrikesMs'][0]} to {ticks['betweenStrikesMs'][1]} ms apart, then ticks with gaps of {', '.join(map(str,ticks['bouncesMs']))} ms. That is a small part bouncing on a stop, set off by somebody and not by the engine. The throttle lever does this when the pedal is pressed and let go. The one or two ticks about a second before a start are others and come from the driver’s side of the cabin.
+
 **Confidence.** Estimated clock uncertainty by video was {clocks} samples at one standard deviation. Pictures alone could miss a snap by more than 10 samples, so that limit is unverified. The last mic was screened behind the bumper and excluded. Owner marks used — {marks}. Differences over 5 cm — {flags}.
 
-**Checks with the engine off and cold.** Look for soot or a loose joint where the exhaust meets the head. Check for loose covers and fittings. If the knock persists, ask a mechanic to check valve clearance before replacing parts.
+**Checks with the engine off and cold.** Try all four spark plugs with the spanner and look for black traces at their cones. Then cut out one cylinder at a time, with its lead on a spare plug that touches the engine: the hiss goes with its own cylinder, and so does the knock if it is a piston.
 """
     (OUT/'report.md').write_text(text)

@@ -1850,6 +1850,7 @@
           "id": "air-and-exhaust-leaks",
           "title": "Trace the hiss and check both manifolds",
           "why": "Intake leaks change the mixture. Exhaust leaks can make a wideband report excess oxygen.",
+          "finding": "hiss-with-spark",
           "engineState": "off-cold-and-idle",
           "tools": [
             "basic",
@@ -1862,7 +1863,7 @@
           ],
           "instructions": [
             "With the engine cold, inspect the carburettor base, intake joints, throttle shafts, brake-servo hose, PCV plumbing and blanked GNC nipples.",
-            "Look for soot at the header flanges, collector and joints. Use a cold, low-pressure smoke test if the source is unclear. Borrow a smoke tester or use a shop.",
+            "The hiss in the recordings starts with a spark. So first try the four spark plugs with the plug spanner, engine cold. Then look for soot at the header flanges, collector and joints. Use a cold, low-pressure smoke test if the source is unclear. Borrow a smoke tester or use a shop.",
             "At a stationary idle, isolate suspect rubber vacuum branches one at a time with a suitable pinch tool or cap the manifold branch briefly. Restore every connection before driving. Prove a leak with smoke or a separate hold test.",
             "Listen from a safe distance after a cold start. A tick that changes as the header warms can be an exhaust leak. If it persists, follow the knock and tick guide checks."
           ],

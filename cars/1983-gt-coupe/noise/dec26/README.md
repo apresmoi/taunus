@@ -5,6 +5,7 @@ the project root, with the noise Python environment, OpenCV, matplotlib and ffmp
 
     tools/heavy --light python cars/1983-gt-coupe/noise/dec26/run.py       the clocks, the places, the noises, starts and stops, in a minute
     python -B cars/1983-gt-coupe/noise/dec26/test.py                       quick checks
+    python cars/1983-gt-coupe/noise/dec26/spark.py                         only the timing against the spark
     python cars/1983-gt-coupe/noise/dec26/pictures.py                      what the findings show, for cars/1983-gt-coupe/inspection/recordings.json
 
 run.py writes places.json, noise.json and report.md into model/noise-runs/20261226, which Git ignores like everything else there.
@@ -30,6 +31,22 @@ The optional owner-places.json supplies a partial places map. The website writes
 
 For the last three moving positions, quiet() removes cycles and rising-rev samples around the snap walks. excludedCycles counts omissions from phase profiles, firing comparisons and stacks. The low-frequency rpm statistics still describe the whole interval. withoutStand reruns the knock map after dropping one moving position and all observations made there. The largest shift is a sensitivity check, independent of the model radii. The manual timing readings, hand directions and first-look rate refinements are date-specific constants, retained across reruns with new placement marks.
 
+## Against the spark
+
+spark.py hears the ignition: a click of a few milliseconds, most of it above 16 kHz, on the driver's side only. Single clicks stand out in the last turns before the engine rests and at the first compression of a quick restart. The times of these are read by hand, in REST and SINGLE. At idle the click is below the other noise and appears only in the average cycle, four times and always at the same angle. That it is the same click rests on its energy, which agrees band by band (clickEnergyDb), and on the stops: the clicks go on into the last turns when the engine dies by itself and are missing when it stops at once.
+
+- Under spark in noise.json, runs gives angles as heard, in degrees on the scale of the cycle profiles. spark and hiss are where the pulse passes half and 30 percent of its height, knock where the 1.3–4.5 kHz pulse at the fixed microphone passes 30 percent. Travel to the microphones takes 1 to 2 ms and is not removed. Only the battery and exhaust stands hear the hiss directly. Elsewhere it comes late, with the echo.
+- hissAfterMs and knockAfterMs are medians over the battery stands with more than 60 cycles. The manual opens the exhaust valve 64° before bottom centre. With the spark at 14° before top centre that is 130° after it, about 25 ms at idle. The angle of the spark itself has not been measured, but no ignition timing with which the engine runs would make up the difference.
+- lastTurns lists the clicks of each stop in seconds before the crank rests.
+- The same calculation on the recording of 24 December gave the hiss 6 to 7 ms after a click.
+- Which cylinder hisses is open. The knock comes one turn after it, so the two sounds belong to a pair that fires one turn apart, 1 and 4 or 2 and 3, or both to the hissing cylinder, whose valves change over then.
+
+## The ticks after stopping
+
+ticks.py holds the times of the runs, taken from the peaks on the fixed microphone, and picks when each tick reaches the four channels. Only ticks that agree within 12 samples in three bands go into the map. The engine is off, so this is the one map that also uses the microphone under the front skirt. The runs are the same within a few milliseconds, but start 0.2 to 1.1 s after the crank rests. In the videos the whole picture gets a nudge at the first strike and settles after the second, as if the pedal were pressed and let go. The needle of the vacuum gauge is back at zero long before.
+
+Videos 1 and 2 have another tick, twice per turn between 1,200 and 1,600 rpm, from the front of the air filter. The vacuum gauge lay on its lid there. The tick is absent in videos 3 and 4 with the filter off, and on 24 December without the gauge, in over a minute at that speed. It is taken for the gauge and left out of the catalog. Next time the gauge should hang free.
+
 ## Engine → Noises
 
 After rerunning `run.py` with new microphone positions, use the same environment from the project root.
@@ -37,7 +54,7 @@ After rerunning `run.py` with new microphone positions, use the same environment
     tools/heavy --light python cars/1983-gt-coupe/noise/dec26/publish.py
 
 The private `model/noise-runs/20261226/texts.json` gives the display order, wording and
-place descriptions. Keep this file and `model/noise-runs/20261224-website/` locally.
+place descriptions, with numbers from the results in braces. Keep this file and `model/noise-runs/20261224-website/` locally.
 The latter holds the original catalog and its clips and maps. The publisher makes
 that backup only on first use and takes older entries from it on every run.
 It writes only the catalog and named assets in the website's private noise folder.

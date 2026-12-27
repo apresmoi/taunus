@@ -1,14 +1,17 @@
 import type { Finding } from '../../data/guide';
 import { FindingPicture } from './FindingPicture';
 
-const DOUBT = { certain: '', likely: 'Likely, but the photos alone do not prove it.', unsure: 'Not sure: the photos only hint at it.' };
+function doubt({ sure, from }: Finding): string {
+  const source = from ?? 'photos';
+  return { certain: '', likely: `Likely, but the ${source} alone do not prove it.`, unsure: `Not sure: the ${source} only hint at it.` }[sure];
+}
 
 /** Something that caught the eye in the owner's photos, or the ear in recordings of the engine. */
 export function FindingView({ finding }: { finding: Finding }) {
   return (
     <>
       <h2>{finding.title}</h2>
-      {DOUBT[finding.sure] && <p className="quiet">{DOUBT[finding.sure]}</p>}
+      {finding.sure !== 'certain' && <p className="quiet">{doubt(finding)}</p>}
       <FindingPicture finding={finding} />
       <h4>What the {finding.from ?? 'photos'} show</h4>
       <p>{finding.seen}</p>

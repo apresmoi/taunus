@@ -10,6 +10,8 @@ from day import RATE, attack
 from snaps import PRIOR, START, SLOPE, CAMS, fit, model, phone, unpack
 from maps import region
 import publish
+import spark
+import ticks
 
 
 class TestDay(unittest.TestCase):
@@ -47,6 +49,33 @@ class TestDay(unittest.TestCase):
         z[4781:4790] += .5
         z[4810:4821] += .9
         self.assertAlmostEqual(attack(z)[0], 4781, delta=2)
+
+    def test_rise(self):
+        angle = np.arange(720*spark.STEP)/spark.STEP
+        pulse = np.where(angle > 700, angle-700, angle+20)          # climbs from 700, over the end of the cycle, to 10
+        curve = 1+np.interp(pulse, [0, 30, 130], [0, 6, 0])
+        start, top = spark.rise(curve, -40, 60, .3)
+        self.assertAlmostEqual(start, -11, delta=1)
+        self.assertAlmostEqual(top, 10, delta=3)
+
+    def test_onset(self):
+        x = np.random.default_rng(4).normal(0, .01, 600)
+        x[400:] += np.random.default_rng(5).normal(0, .3, 200)
+        self.assertAlmostEqual(ticks.onset(x), 400, delta=3)
+
+    def test_rhythm(self):
+        found = ticks.rhythm()
+        self.assertTrue(all(a > b for a, b in zip(found['bouncesMs'], found['bouncesMs'][1:])))
+
+    def test_cycles(self):
+        starts = np.r_[np.arange(5)*.14, 2+np.arange(4)*.14]
+        a, b = spark.cycles(starts[:, None])
+        self.assertEqual(len(a), 7)
+        np.testing.assert_allclose(b-a, .14)
+        x = np.zeros(RATE)
+        x[round(.14*RATE):round(.28*RATE)] = 1
+        means = spark.fold(x, 0, a[:2], b[:2]).mean(1)
+        np.testing.assert_allclose(means, [0, 1], atol=.01)
 
     def test_clocks(self):
         rng = np.random.default_rng(1)
