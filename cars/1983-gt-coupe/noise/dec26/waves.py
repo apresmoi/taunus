@@ -1,7 +1,6 @@
 """Look for the leading wave after averaging over repetitions. Also keep null results."""
 import json
 import numpy as np
-from scipy import signal
 from day import WORK, OUT, RATE
 from rhythm import repeated_sound, burst_onsets, hissing_burst
 from listen import channels, SPANS
@@ -33,25 +32,6 @@ def stack(sol):
         print(key,flush=True)
     (WORK/'waves.json').write_text(json.dumps(waves,allow_nan=False))
     return waves
-
-
-def transient(m,t):
-    # Trace the first step before cranking overwhelms it. Vary threshold
-    # and band to expose precursor noise and split attacks.
-    x=np.stack([p.cut(t-.1,t+.025) for p in m])
-    at=[]
-    for low in [800,1800,2800]:
-        y=abs(signal.sosfilt(signal.butter(2,low,'highpass',fs=RATE,output='sos'),x))
-        a,b=3450,4480
-        peak=y[:,a:b].max(1)
-        for depth in [10,12,14,16]:
-            threshold=np.maximum(peak*10**(-depth/20),6*y[:,200:3300].std(1))
-            cross=y[:,a:b]>threshold[:,None]
-            ok=cross.any(1)
-            at.append(np.where(ok,a+cross.argmax(1),np.nan))
-    at=np.array(at)
-    gap=at[:,1:]-at[:,:1]
-    return gap,20*np.log10(np.std(x[:,a:b],axis=1)+1e-10)
 
 
 if __name__=='__main__':

@@ -52,7 +52,7 @@ def heard(sol):
     for video,rest,_,*ticks in RUNS:
         for after in np.concatenate(ticks):
             gaps,spread,m=arrivals(sol,video,rest+after)
-            out.append(dict(video=video,time=round(rest+float(after),3),at=[0.,*gaps.astype(float)],spread=[2.,*spread.astype(float)],
+            out.append(dict(video=video,rest=rest,time=round(rest+float(after),3),at=[0.,*gaps.astype(float)],spread=[2.,*spread.astype(float)],
                             position=[q.position.tolist() for q in m]))
     return out
 
@@ -82,6 +82,25 @@ def score(points,ticks,speed,least=None):
     total,spare=misfit(points,ticks,speed)
     least=total.min() if least is None else least
     return -(total-least)*spare/(2*least)/3
+
+
+def rivals(points,ticks,speed,parts):
+    """How often each part, given by the numbers of its points, fits better than all the others in a hundred draws of the stops, and of
+    the errors that all ticks share: 4 samples for the clocks and 2.5 cm for the places."""
+    stops={}
+    for tick in ticks:
+        stops.setdefault(tick['rest'],[]).append(tick)
+    stops=list(stops.values())
+    mine=np.unique(np.concatenate(list(parts.values())))
+    parts={name:np.isin(mine,part) for name,part in parts.items()}
+    rng=np.random.default_rng(1983)
+    first=dict.fromkeys(parts,0)
+    for _ in range(100):
+        off=rng.normal(0,[5.3,5.3,2,2])
+        drawn=[dict(tick,at=tick['at']+off) for k in rng.integers(0,len(stops),len(stops)) for tick in stops[k]]
+        total,_=misfit(points[mine],drawn,speed)
+        first[min(parts,key=lambda name:total[parts[name]].min())]+=1
+    return first
 
 
 def rhythm():

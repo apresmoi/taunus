@@ -26,8 +26,8 @@ __pycache__/
 /cars/*/models/generated/
 /cars/*/models/painted/
 /cars/*/models/own/
-/cars/*/noise/PLAN.pdf
-/cars/*/noise/PLAN.png
+/cars/*/noise/PLAN*.pdf
+/cars/*/noise/PLAN*.png
 /cars/*/paint/points.npz
 /web/public/cars/*/private/
 

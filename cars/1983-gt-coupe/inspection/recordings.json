@@ -17,7 +17,7 @@
    "id": "starter-lets-go-late",
    "from": "recordings",
    "title": "The starter seems to let go too late",
-   "seen": "After every start on 24 and 26 December a hard clatter goes on for 3 to 6 seconds after the engine has caught. Then it stops at once and doesn't come back, not even when you rev. It comes from the starter, give or take 21 cm, and exactly once per turn of the engine. The belts turn the A/C compressor and the steering pump at other speeds, so they can't make it.",
+   "seen": "After every start on 24 and 26 December a hard clatter goes on for 3 to 6 seconds after the engine has caught. Then it stops at once and doesn't come back, not even when you rev. It comes from the same spot as the starter's clunk, give or take 18 cm, and exactly once per turn of the engine. The exhaust pipe runs right beside it, but would also rattle when you rev. The A/C compressor and the steering pump are 38 and 65 cm away, and the belts turn them at other speeds.",
    "matters": "The starter's small gear should leave the flywheel the moment you let go of the key. If it keeps touching the toothed ring, both wear out. The gear is a cheap part. For the ring the gearbox has to come out. It's the same starter that turns too slowly after a pause, so one repair may cure both.",
    "check": "For proof, start it once without the starter, by letting it roll: if the clatter is gone, it's the starter. Then see why. Let go of the key as soon as the engine catches, and if it still clatters for seconds, the gear or its solenoid sticks. “Clatter for a few seconds after starting” leads through it step by step.",
    "sure": "likely",

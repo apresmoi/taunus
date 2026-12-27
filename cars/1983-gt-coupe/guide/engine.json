@@ -4202,7 +4202,7 @@
     "impulsor"
    ],
    "stop": "",
-   "first": "Your recordings caught it after every start: hard bursts, once per turn of the engine, that go on for 3 to 6 seconds after it has caught and then stop at once. They come from the starter, whose small gear seems to keep touching the flywheel. The A/C compressor and the steering pump turn at other speeds, so it isn't them.",
+   "first": "Your recordings caught it after every start: hard bursts, once per turn of the engine, that go on for 3 to 6 seconds after it has caught and then stop at once. They come from the same spot as the starter's clunk, so most likely its small gear keeps touching the flywheel. The A/C compressor and the steering pump are elsewhere and turn at other speeds.",
    "checks": [
     {
      "id": "key",

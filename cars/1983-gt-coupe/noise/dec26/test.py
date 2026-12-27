@@ -74,9 +74,12 @@ class TestDay(unittest.TestCase):
         for place in (1, 6)*3:                                  # battery ledge and bumper, in turn
             m = np.vstack([PRIOR[0], PRIOR[place], [-.15, 1.32, 1.65], [.02, 1.31, 1.65]])
             at = np.linalg.norm(m-source, axis=1)*RATE/345+rng.normal(0, 2, 4)
-            heard.append(dict(at=(at-at[0]).tolist(), spread=[2, 3, 3, 3], position=m.tolist()))
+            heard.append(dict(rest=place, at=(at-at[0]).tolist(), spread=[2, 3, 3, 3], position=m.tolist()))
         points = source+np.array([[0, 0, 0], [.2, 0, 0], [0, -.3, 0], [0, 0, .3], [-.4, -.3, 0]])
         self.assertEqual(ticks.score(points, heard, 345).argmax(), 0)
+        fits = ticks.rivals(points, heard, 345, {'far': [4, 2], 'it': [0], 'beside': [1]})
+        self.assertGreater(fits['it'], 90)
+        self.assertEqual(sum(fits.values()), 100)
         for tick in heard:
             tick['spread'] = [2, 40, 40, 40]
         with self.assertRaises(ValueError):                     # nothing to go by must not look like a perfect fit
@@ -117,8 +120,13 @@ class TestDay(unittest.TestCase):
         score = starts.steer({'a': curves}, {'a': 9}, {'a': way})
         self.assertEqual(score.argmax(), 7)
         self.assertTrue(np.isfinite(score).all())
-        draws = points[7]+np.random.default_rng(12).normal(0, .03, (50, 3))
-        self.assertLess(np.linalg.norm(points[starts.density(points, draws).argmax()]-points[7]), .1)
+        rows = curves+np.random.default_rng(12).normal(0, .1, (20, *curves.shape))
+        key = 'battery', 'v3'
+        far = np.linalg.norm(points-points[7], axis=1).argmax()
+        with patch.multiple(starts, likeness=lambda *_: {key: rows}, travel=lambda *_: {key: way}):
+            found = starts.settle(None, points, {'far': [far], 'it': [7]}, None)
+        self.assertGreater(found['fitsBest']['it'], 90)
+        self.assertLess(np.linalg.norm(points[starts.density(points, found['draws']).argmax()]-points[7]), .15)
 
     def test_usual(self):
         rng = np.random.default_rng(7)

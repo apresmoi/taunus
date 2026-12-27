@@ -1,8 +1,10 @@
-"""What is heard after a start: a clatter low on the battery side, and a fast ticking on the driver's side.
+"""What is heard at a start and after it: the clunk of the starter, a clatter low on the battery side, and a fast ticking on the
+driver's side.
 
 The clatter begins with the starter and goes on for 3 to 6 s after the engine has caught. Its bursts are too ragged to
 time one by one. Instead, the sudden rises in loudness are compared between every two microphones for each delay,
 averaged over all bursts, and added up at every point of the car, with the way that the sound has to go round the parts.
+The clunk goes through the same mill. It is known where that comes from, so it shows how exact the method is.
 The ticking comes twice per turn between 1,200 and 1,600 rpm, and only in videos 1 and 2.
 """
 from itertools import combinations
@@ -12,7 +14,7 @@ from scipy import signal
 from scipy.ndimage import gaussian_filter1d, median_filter
 
 from day import RATE
-from listen import STANDS, channels, stand
+from listen import STANDS, STARTS, channels, stand
 from paths import look, walls, ways
 from snaps import view
 from sound import band
@@ -102,24 +104,48 @@ def steer(curves,counts,far):
     return total
 
 
-def clatter(sol,points):
-    """The best point for a hundred draws of the bursts. Video 1 is left out: the fast ticking lies over its clatter."""
-    groups = likeness(sol,[(video,clunk+caught+.6,clunk+quiet) for video,clunk,caught,quiet in STARTED if video>1])
+def nudge(far,rng):
+    """The same ways with the errors that every sound shares: 4 samples for each clock, 2.5 cm for each microphone. The phone's two
+    openings have one clock and a known gap."""
+    drawn = {}
+    off = lambda size,*what: drawn.setdefault(what,rng.normal(0,size))
+    out = {}
+    for (place,pose),known in far.items():
+        shift = [off(4,'clock',pose[:2],'fixed')+off(3.5,'fixed'),off(4,'clock',pose[:2],'moving')+off(3.5,place),off(2,pose,'L'),off(2,pose,'R')]
+        out[place,pose] = [way+by for way,by in zip(known,shift)]
+    return out
+
+
+def settle(sol,points,parts,spans):
+    """The best point for a hundred draws of the sudden sounds in these spans and of the errors. And how often each part, given by the
+    numbers of its points, fits better than all the others."""
+    groups = likeness(sol,spans)
     far = travel(sol,points,groups)
     counts = {key:len(rows) for key,rows in groups.items()}
     rng = np.random.default_rng(1983)
-    best = []
+    best,first = [],dict.fromkeys(parts,0)
     for _ in range(100):
         curves = {key:rows[rng.integers(0,len(rows),len(rows))].mean(0) for key,rows in groups.items()}
-        best.append(points[steer(curves,counts,far).argmax()])
-    return dict(bursts=sum(counts.values()),draws=np.round(best,3).tolist())
+        score = steer(curves,counts,nudge(far,rng))
+        best.append(points[score.argmax()])
+        first[max(parts,key=lambda name:score[parts[name]].max())] += 1
+    return dict(sounds=sum(counts.values()),draws=np.round(best,3).tolist(),fitsBest=first)
+
+
+def clatter(sol,points,parts):
+    """Video 1 is left out: the fast ticking lies over its clatter."""
+    return settle(sol,points,parts,[(video,clunk+caught+.6,clunk+quiet) for video,clunk,caught,quiet in STARTED if video>1])
+
+
+def clunk(sol,points,parts):
+    """The starter's gear jumps forward, and 30 ms later it is in."""
+    return settle(sol,points,parts,[(video,t-.02,t+.06) for video,times in enumerate(STARTS,1) for t in times])
 
 
 def density(points,draws):
-    """Log likelihood of each point, from the middle and the scatter of the draws. Moving all clocks and microphones at random,
-    by 4 samples and 2.5 cm, adds the 8 cm that are wrong in every draw alike."""
+    """Log likelihood of each point, from the middle and the scatter of the draws."""
     gap = points-np.mean(draws,0)
-    return -.5*((gap@np.linalg.inv(np.cov(np.transpose(draws))+np.eye(3)*.08**2))*gap).sum(1)
+    return -.5*((gap@np.linalg.inv(np.cov(np.transpose(draws))))*gap).sum(1)
 
 
 def usual(values):

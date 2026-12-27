@@ -98,20 +98,23 @@ def report(sol,result):
         kind=next(k for (v,t),k in kinds.items() if v==row['video'] and abs(t-row['rest'])<1.5)
         turns['at once' if kind=='at once' else 'other'].append(len(row['clicks']))
     heard=lambda some: f"{sum(n>0 for n in some)} of {len(some)}"
-    beat,strong,away=result['beat'],result['strength'],noises['start-clatter']['awayCm']
+    beat,strong,away,off=result['beat'],result['strength'],noises['start-clatter']['awayCm'],noises['starter-clunk']['offCm']
+    def fits(key):
+        best=sorted(noises[key]['fitsBest'].items(),key=lambda kv:-kv[1])
+        return ', '.join(f'{name} {n}' for name,n in best if n>=3)
     lasts=[quiet-caught for _,_,caught,quiet in STARTED]
     single,idle=(np.array(spark['clickEnergyDb'][k]) for k in ('single','idle'))
     text=f"""# Taunus 2.3 · 26 December 2026
 
-**Start with the top of the engine for the knock and the exhaust side for the hiss.** Only the knock gives a useful three-dimensional estimate.{sensitivity} Sound can travel through the metal before reaching the air, so even this does not identify a faulty part.
+**Start with the top of the engine for the knock and the exhaust side for the hiss.** Four sounds have a place to within 15 to 20 cm: the knock, the clunk, the clatter and the ticks.{sensitivity} The others are only on one side or the other. Sound can travel through the metal before reaching the air, and in that distance there are always several parts. So the map alone never names the faulty one.
 
 | Sound | What the microphones tell us | Radius in cm, 68% / 95% |
 |---|---|---:|
 | Regular knock | Near the valve cover and cylinder head, closer to centre than the 24 December estimate. Once every two turns. | {radii('steady-knock')} |
 | Hissing tick | Battery side again. Strongest beside the exhaust. Loudness alone gives a broad area. | {radii('hiss-tick')} |
 | Softer pulse before the knock | Louder on the driver’s side. May be part of the normal firing sound. | {radii('driver-pulse')} |
-| Clunk before cranking | Battery side first, as on 24 December. Cannot separate the relay from the starter. | {radii('starter-clunk')} |
-| Ticks after stopping | At the back of the carburettor’s base, where the throttle linkage sits. | {radii('stop-clicks')} |
+| Clunk before cranking | At the starter, as it should be. | {radii('starter-clunk')} |
+| Ticks after stopping | At the back of the carburettor’s base. | {radii('stop-clicks')} |
 | Clatter after starting | At the starter, low on the battery side at the back of the engine. | {radii('start-clatter')} |
 | Fast ticking at 1,200 to 1,600 rpm | On the driver’s side, anywhere from the air filter to the front panel. | {radii('fast-ticks')} |
 
@@ -131,9 +134,11 @@ D means that speed and vacuum fade over two or three seconds, so it died. S mean
 
 The clicks go on into the last turns in {heard(turns['other'])} stops where the engine died or the reading was unclear, so the ignition did not stop it. They are heard in {heard(turns['at once'])} of the stops that came at once, where the ignition was off.
 
-**The ticks after stopping.** After {ticks['runs']} of 13 stops the same run was heard, {ticks['afterRest'][0]:.1f} to {ticks['afterRest'][1]:.1f} s after the crank had come to rest: two strikes {ticks['betweenStrikesMs'][0]} to {ticks['betweenStrikesMs'][1]} ms apart, then ticks with gaps of {', '.join(map(str,ticks['bouncesMs']))} ms. That is a small part bouncing on a stop, the same one each time. The arrival times fit the throttle linkage and shaft best, then the choke, and rule out the brake pump, the servo and the starter. Before three quick restarts in the last video there was one hard tick from the same corner of the engine.
+**The ticks after stopping.** After {ticks['runs']} of 13 stops the same run was heard, {ticks['afterRest'][0]:.1f} to {ticks['afterRest'][1]:.1f} s after the crank had come to rest: two strikes {ticks['betweenStrikesMs'][0]} to {ticks['betweenStrikesMs'][1]} ms apart, then ticks with gaps of {', '.join(map(str,ticks['bouncesMs']))} ms. That is a small part bouncing on a stop, the same one each time. In a hundred recalculations, with the stops drawn again and the clocks and microphones moved by their errors, this part fitted best: {fits('stop-clicks')}. The brake pump, the servo and the starter hardly ever did. Before three quick restarts in the last video there was one hard tick from the same corner of the engine.
 
-**After a start.** Hard bursts begin with the starter and go on for {min(lasts):.0f} to {max(lasts):.0f} s after the engine has caught. Then they stop at once and never come back, not even when the engine is revved. They come once per turn of the engine, measured {beat['strongest']['start-clatter']:g} times. The compressor’s pulley turns {beat['turns']['compressor']:.2f} times and the steering pump’s {beat['turns']['steering pump']:.2f} times meanwhile, and nothing stands out there. The best place on the car is the starter. The compressor is {away['compressor']} cm from it, the heater fan {away['fan']}, the brake servo {away['servo']} and the steering pump {away['pump']} cm. So the starter’s gear most likely keeps touching the toothed ring of the flywheel until it is drawn back. At their source the bursts are {strong['start-clatter']:.0f} dB stronger than the owner’s finger snaps, and the hard ticks after stopping {-strong['stop-clicks']:.0f} dB weaker. In the first two videos there is also a fast ticking on the driver’s side, {beat['strongest']['fast-ticks']:g} times per turn, between 1,200 and 1,600 rpm. The steering pump is near but can’t make that beat. The vacuum gauge lay on the lid of the air filter there. It is absent with the filter off and was absent on 24 December.
+**After a start.** Hard bursts begin with the starter and go on for {min(lasts):.0f} to {max(lasts):.0f} s after the engine has caught. Then they stop at once and never come back, not even when the engine is revved. They come once per turn of the engine, measured {beat['strongest']['start-clatter']:g} times. The compressor’s pulley turns {beat['turns']['compressor']:.2f} times and the steering pump’s {beat['turns']['steering pump']:.2f} times meanwhile, and nothing stands out there. The best place on the car is the starter. The compressor is {away['compressor']} cm from it, the heater fan {away['heater fan']}, the brake servo {away['brake servo']} and the steering pump {away['steering pump']} cm. In a hundred recalculations this part fitted best: {fits('start-clatter')}. So the place alone leaves the neighbours in. The moment and the beat single out the starter: its gear most likely keeps touching the toothed ring of the flywheel until it is drawn back. At their source the bursts are {strong['start-clatter']:.0f} dB stronger than the owner’s finger snaps, and the hard ticks after stopping {-strong['stop-clicks']:.0f} dB weaker. In the first two videos there is also a fast ticking on the driver’s side, {beat['strongest']['fast-ticks']:g} times per turn, between 1,200 and 1,600 rpm. The steering pump is near but can’t make that beat. The vacuum gauge lay on the lid of the air filter there. It is absent with the filter off and was absent on 24 December.
+
+**How exact the map is.** The clunk is the starter’s gear jumping forward, so its place is known. Two of three recalculations put it within {off[0]} cm of the middle of the starter, and 95 of 100 within {off[1]} cm.
 
 **Confidence.** Estimated clock uncertainty by video was {clocks} samples at one standard deviation. Pictures alone could miss a snap by more than 10 samples, so that limit is unverified. The last mic was screened behind the bumper and excluded. Owner marks used — {marks}. Differences over 5 cm — {flags}.
 

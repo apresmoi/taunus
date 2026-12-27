@@ -3,10 +3,11 @@
 These scripts are for one afternoon: four phone videos, eight microphone files, and the marks that somebody read off them. From
 the project root, with the noise Python environment, OpenCV, numba, matplotlib and ffmpeg installed, run
 
-    tools/heavy --light python cars/1983-gt-coupe/noise/dec26/run.py       the clocks, the places, the noises, starts and stops, in two minutes
+    tools/heavy --light python cars/1983-gt-coupe/noise/dec26/run.py       the clocks, the places, the noises, starts and stops, in three minutes
     python -B cars/1983-gt-coupe/noise/dec26/test.py                       quick checks
     python cars/1983-gt-coupe/noise/dec26/spark.py                         only the timing against the spark
     python cars/1983-gt-coupe/noise/dec26/pictures.py                      what the findings show, for cars/1983-gt-coupe/inspection/recordings.json
+    python cars/1983-gt-coupe/noise/dec26/suspects.py                      how surely the next recording will name the part, see ../PLAN.md
 
 run.py writes places.json, noise.json and report.md into model/noise-runs/20261226, which Git ignores like everything else there.
 
@@ -45,20 +46,22 @@ spark.py hears the ignition: a click of a few milliseconds, most of it above 16 
 
 ticks.py holds the times of the runs, taken from the peaks on the fixed microphone, and picks when each tick reaches the four channels. Arrivals that agree within 14 samples in three bands are used. All ticks are then explained by one place at once, each with its own moment, and the likelihood is softened threefold because clocks and phone position shift them all together. The engine is off, so this map also uses the microphone under the front skirt. noise.json keeps the arrivals, and publish.py colours the scan from them.
 
-- The place holds when any stop is left out, and does not depend on where a search begins. Scoring each part of the car by itself puts the throttle linkage and shaft first, then the choke. The brake pump, the servo with its valve, the pedals and the starter are far off.
+- The place holds when any stop is left out, and does not depend on where a search begins. It does not name the part. fitsBest in noise.json counts which part explains the ticks best in a hundred draws of the stops and of the errors that all ticks share. The throttle linkage, the dipstick and the distributor come out about equally often, the brake pump, the servo and the starter never.
 - The runs are the same within a few milliseconds but start 0.2 to 1.1 s after the crank rests. The needle of the vacuum gauge is back at zero long before.
 - The two strikes also reach the magnet microphones through the metal, about a millisecond early. They point too low and are not used for the place.
 - One hard tick before three quick restarts of video 4, at 113.87, 196.09 and 367.26 s, comes from the same corner and rings alike, as far as three can tell. The softer ticks about 0.9 s before a start come from the footwell.
 
-## After a start
+## At a start and after it
 
 The clatter begins with the starter, goes on for 3 to 6 s after the engine has caught and stops at once. starts.py, paths.py, beat.py and strength.py each look at it in another way.
 
-- **Where.** Its bursts are ragged, so no single arrival can be trusted. starts.py takes how fast the loudness rises, compares every two channels for each delay, averages that over all bursts, and adds it up at every point of the car. The source is low and behind other parts. So paths.py follows the sound round every surface of the car model with a fast marching front instead of taking a straight line. A hundred draws of the bursts give the middle and the scatter, and 8 cm are added for clocks and places. The best place is the starter. Video 1 is left out, because the fast ticking lies over its clatter.
+- **Where.** Its bursts are ragged, so no single arrival can be trusted. starts.py takes how fast the loudness rises, compares every two channels for each delay, averages that over all bursts, and adds it up at every point of the car. The source is low and behind other parts. So paths.py follows the sound round every surface of the car model with a fast marching front instead of taking a straight line. A hundred draws of the bursts, each with other errors of the clocks and the microphones, give the middle and the scatter. The best place is the starter. Video 1 is left out, because the fast ticking lies over its clatter.
+- **How exact that is.** The clunk before cranking is the starter's gear jumping forward, so its place is known. It goes through the same steps, and offCm tells how far from the middle of the starter two thirds and 95 of the hundred draws lie. The clatter comes out 6 cm from it.
+- **Which part.** fitsBest counts which of the parts in PARTS of maps.py explains a noise best in each draw. For the clunk it is the starter in half of them, and otherwise something beside it. So the map finds the place and not the part. For the clatter the exhaust pipe, the starter, the steering rack and the oil pan share the draws. The compressor, the heater fan, the servo and the steering pump, which the owner suspected, get none. What singles out the starter is when the clatter comes.
 - **How often.** beat.py counts the turns of the crankshaft from the phase of the firing beat and takes the loudness apart into beats per turn. The clatter comes once per turn. Whatever the belts drive turns at another speed, and nothing stands out there. The start of 24 December has the same clatter and the same beat, checked once with the two recorders of that day.
 - **When.** Later in videos 3 and 4, revs included, there are 0.2 to 0.4 sudden bursts per second, against 15 while it clatters. It lasts as long after a stop of 0.3 s as after minutes, which speaks against oil that has to come back. The sheath of the clutch cable, which shows in videos 3 and 4, doesn't move when it stops, so nobody lets go of the clutch at that moment.
 - **How strong.** strength.py takes the energy back to 1 m from the source and compares it with the owner's finger snaps, whose places are known.
-- Not settled: whether the starter's gear sticks on its shaft, its solenoid or a relay lets go late, or the key was held. No clear tone stands out at the 132 teeth of the flywheel. The exhaust flange is as good a place as the starter, but nothing works there only at a start.
+- Not settled: whether the starter's gear sticks on its shaft, its solenoid or a relay lets go late, or the key was held. No clear tone stands out at the 132 teeth of the flywheel. The exhaust pipe is as good a place as the starter, but nothing works there only at a start.
 
 The fast ticking comes exactly twice per turn, between 1,200 and 1,600 rpm, in videos 1 and 2 only. The steering pump is near but turns 0.78 times. The vacuum gauge lay on the lid of the air filter there. The ticking is absent with the filter off, and on 24 December without the gauge. Its place is vague: a line from the front corner on the driver's side up to the open bonnet fits as well. Next time the gauge should hang free.
 

@@ -7,14 +7,22 @@ from day import RATE, WORK, FILES
 import events
 import runs
 from car import Car
-from listen import SPANS, channels, STANDS, stand, quiet, STARTS
+from listen import SPANS, channels, STANDS, stand, quiet
 import starts
 import ticks
 
 PAIRS=list(combinations(range(4),2))
 LABELS=['F','M','L','R']
-SUSPECTS={'compressor':'accessories/ac-compressor','pump':'front/steering-pump','fan':'systems/heater-blower-motor',
-          'servo':'systems/brake-servo'}
+# What can move or rattle near the noises of a start and a stop. The owner suspects the first four.
+PARTS={'compressor':['accessories/ac-compressor'],'steering pump':['front/steering-pump'],'heater fan':['systems/heater-blower-motor'],
+       'brake servo':['systems/brake-servo'],'brake pump':['systems/brake-master-cylinder'],
+       'starter':['accessories/starter-motor','accessories/starter-nose','accessories/starter-solenoid'],
+       'exhaust':['accessories/exhaust-headers','systems/exhaust-front-flange','systems/exhaust-front-pipe'],
+       'steering rack':['front/steering-rack-housing'],'oil pan':['engine/oil-pan'],'flywheel':['drivetrain/bell-housing'],
+       'alternator':['accessories/alternator-housing'],'fuel pump':['accessories/fuel-pump'],'valve gear':['engine/valve-cover'],
+       'linkage':['accessories/throttle-linkage','accessories/throttle-valves'],'accelerator cable':['accessories/throttle-cable'],
+       'choke':['accessories/automatic-choke'],'ventilation valve':['accessories/pcv-valve'],'dipstick':['accessories/dipstick'],
+       'distributor':['accessories/distributor-housing','accessories/distributor-cap','accessories/distributor-vacuum-unit']}
 # Search all local peaks, plus the weak December events in fixed windows.
 WINDOWS=[(30,(5600,18500)),(220,(1000,5400)),(385,(1200,5100)),(505,(3000,6700))]
 
@@ -90,7 +98,7 @@ def lag_table(group,by_id):
             if lag is None or (k==0 and r['place']=='bumper'):
                 continue
             pos=([r['moving']]+r['phone'])[k]
-            name=r['place'] if k==0 else LABELS[k+1]+('b' if r['video']==4 and e.get('time',r['engine']['start'])>160 else 'a')
+            name=r['place'] if k==0 else LABELS[k+1]+('b' if r['video']==4 and r['engine']['start']>160 else 'a')
             table.setdefault(name,[]).append((lag,pos))
     out={}
     for name,vals in table.items():
@@ -98,7 +106,7 @@ def lag_table(group,by_id):
         med=middle(lags)
         mad=middle(abs(np.array(lags)-med))
         phone=name[0] in 'LR'
-        if (len(lags)<2 and group[0]['kind']!='idle') or mad>32:
+        if mad>32:
             continue
         out[name]=dict(samples=med,count=len(lags),mad=mad,position=np.median(pos,0).tolist(),
                        sigma=float(np.hypot(19 if phone else 14,mad*1.48)))
@@ -161,39 +169,9 @@ def spread_over(car,score):
                        for k in np.argsort(-parts) if parts[k]>5e-8])
 
 
-def away(car,point):
-    """From a point to the nearest spot of the parts that the owner suspects."""
-    names=[name for name,_ in car.names]
-    return {key:round(100*float(np.linalg.norm(car.points[car.part==names.index(node)]-point,axis=1).min())) for key,node in SUSPECTS.items()}
-
-
-def single_events(sol,results):
-    from waves import transient
-    for i,ts in enumerate(STARTS,1):
-        for t in ts:
-            m=channels(sol,i,t-.3,t+.3)
-            gaps,db=transient(m,t)
-            r=min((r for r in results if r['video']==i),key=lambda r:abs(r['engine']['start']-t))
-            assert r['place']==STANDS[stand(i,t)]
-            direct=[]
-            errors=[]
-            for p,g in zip(m[1:],gaps.T):
-                g=g[np.isfinite(g)]
-                med=middle(g) if len(g) else 0
-                error=middle(abs(g-med)) if len(g) else 999
-                reach=RATE/sol['speed']*np.linalg.norm(m[0].position-p.position)
-                direct.append(med if len(g)>=8 and error<=30 and abs(med)<reach+10 else None)
-                errors.append(error if len(g) else None)
-            if direct[1] is not None and direct[2] is not None and abs(direct[2]-direct[1])>30:
-                direct[1:]=[None,None]
-            if r['place']=='bumper':
-                direct[0]=None
-            e=dict(kind='start',time=t,relativeTime=0,db=db[:2].round(2).tolist(),
-                   bandHz=[800,20000],count=1,delay=direct[0],error=errors[0],direct=direct,
-                   pickMad=errors,signature=db.round(2).tolist())
-            if direct[0] is not None:
-                e['ratio']=float(db[1]-db[0])
-            r['events'].append(e)
+def away(points,parts,point):
+    """From a point to the nearest spot of each part, in cm."""
+    return {name:round(100*float(np.linalg.norm(points[mine]-point,axis=1).min())) for name,mine in parts.items()}
 
 
 def idle(e,r,waves):
@@ -227,7 +205,6 @@ def idle(e,r,waves):
 
 
 def combine(sol,results,waves):
-    single_events(sol,results)
     by_id={r['id']:r for r in results}
     groups={}
     for r in results:
@@ -239,11 +216,9 @@ def combine(sol,results,waves):
                 e['detected']=e['riseDb']>=2.5
             elif kind=='tone':
                 continue
-            elif kind=='fast':
+            else:
                 name='throttle-roar'
                 e.update(delay=None,error=None)
-            else:
-                name='starter-clunk'
             groups.setdefault(name,[]).append(dict(e,run=r['id']))
     # A descending whistle on all four channels after the final shutdown.
     m=channels(sol,4,401,403)
@@ -262,13 +237,22 @@ def combine(sol,results,waves):
     present=np.array(['/air-filter-' not in name for name,_ in car.names])[car.part]
     car.points,car.area,car.part=car.points[present],car.area[present],car.part[present]
     noises=[dict(id=name,events=g,**region(car,g,by_id)) for name,g in groups.items()]
+    names=[name for name,_ in car.names]
+    parts={name:np.flatnonzero(np.isin(car.part,[names.index(node) for node in nodes])) for name,nodes in PARTS.items()}
     heard=ticks.heard(sol)
     noises.append(dict(id='stop-clicks',events=[dict(kind='stop',run='3-176')],arrivals=heard,
+                       fitsBest=ticks.rivals(car.points,heard,sol['speed'],parts),
                        **spread_over(car,ticks.score(car.points,heard,sol['speed']))))
-    found=starts.clatter(sol,car.points)
-    noises.append(dict(id='start-clatter',events=[dict(kind='burst',run='3-230.6')],**found,
-                       **spread_over(car,starts.density(car.points,found['draws']))))
-    noises[-1]['awayCm']=away(car,noises[-1]['position']['bestPoint'])
+    for name,event,find in [('starter-clunk',dict(kind='start',run='3-41'),starts.clunk),
+                            ('start-clatter',dict(kind='burst',run='3-230.6'),starts.clatter)]:
+        found=find(sol,car.points,parts)
+        noises.append(dict(id=name,events=[event],**found,**spread_over(car,starts.density(car.points,found['draws']))))
+    # The starter makes the clunk, so this is how far the method is off.
+    off=np.linalg.norm(noises[-2]['draws']-car.points[parts['starter']].mean(0),axis=1)
+    noises[-2]['offCm']=[round(100*float(np.quantile(off,q))) for q in (.68,.95)]
+    for n in noises[-3:]:
+        n['awayCm']=away(car.points,parts,n['position']['bestPoint'])
+        print(n['id'],'fits best',{k:v for k,v in sorted(n['fitsBest'].items(),key=lambda kv:-kv[1]) if v})
     table=starts.ticking(sol)
     score=surface_score(car.points,table,{},by_id,by_id['1-82.5'])
     noises.append(dict(id='fast-ticks',events=[dict(kind='burst',run='1-82.5')],delays=table,levelDifferencesDb={},**spread_over(car,score)))

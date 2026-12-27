@@ -172,7 +172,7 @@ def publish():
                 row['excerpt'] = sound(n, runs, sol, stage / row['audio'])
                 row['microphones'] = [dict(name=MICS[place], position=car_to_scan([sol['places'][place]['capsule']])[0].round(4).tolist())
                                       for place in dict.fromkeys(cut['place'] for cut in row['excerpt']['cuts'])]
-                numbers = dict(radius=round(n['position']['radius68Cm']), starts=len(data['episodes']), **n.get('awayCm', {}))
+                numbers = dict(radius=round(n['position']['radius68Cm']), starts=len(data['episodes']), away=n.get('awayCm'), best=n.get('fitsBest'), off=n.get('offCm'))
                 if key in data['strength']:
                     numbers['strength'] = abs(round(data['strength'][key]))
                 if key in AFTER:
