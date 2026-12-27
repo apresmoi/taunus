@@ -15,6 +15,8 @@ export interface Noise {
   description: string;
   candidates: string[];
   wouldConfirm: string;
+  /** What speaks for the place and the candidates, a sentence or two each. */
+  evidence?: string[];
   heat: string;
   audio: string;
   /** The day of the recording, such as 2026-12-26. */

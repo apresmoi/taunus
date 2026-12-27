@@ -7,9 +7,12 @@ from unittest.mock import patch
 import numpy as np
 
 from day import RATE, attack
+import beat
+import paths
 from snaps import PRIOR, START, SLOPE, CAMS, fit, model, phone, unpack
 from maps import region
 import publish
+from sound import Mic
 import spark
 import starts
 import ticks
@@ -78,6 +81,44 @@ class TestDay(unittest.TestCase):
             tick['spread'] = [2, 40, 40, 40]
         with self.assertRaises(ValueError):                     # nothing to go by must not look like a perfect fit
             ticks.score(points, heard, 345)
+
+    def test_way_round(self):
+        mic, behind, beside = np.array([-.3, .6, 1.2]), [.3, .6, 1.2], [-.3, 1.2, 1.6]
+        with patch.object(paths, 'SIZE', (90, 90, 100)):
+            solid = np.zeros(paths.SIZE, bool)
+            np.testing.assert_allclose(paths.look(paths.ways(solid, mic), [behind, beside]), [.6, np.hypot(.6, .4)], atol=.02)
+            top = 60                                            # a wall in the middle that ends 90 cm above the floor
+            solid[paths.cell([[0, 0, 0]])[0, 0], :top] = True
+            over = 2*np.hypot(.3, top*paths.CELL-.6)
+            way = paths.look(paths.ways(solid, mic), [behind, beside, [0, 9, 0]])
+            np.testing.assert_allclose(way[:2], [over, np.hypot(.6, .4)], atol=.03)
+            self.assertEqual(way[2], np.inf)
+
+    def test_beats(self):
+        turns = np.linspace(0, 100, 7000)                       # 100 turns in 7 s
+        at = np.arange(7000)/1000
+        for rate in (1, beat.TURNS['compressor']):
+            sound = np.random.default_rng(9).normal(0, .001, 7*RATE)
+            for turn in np.arange(1, 99, 1/rate):
+                k = round(turn*.07*RATE)
+                sound[k:k+400] += np.random.default_rng(k).normal(0, .1, 400)
+            mic = Mic('fixed', 'fixed', np.zeros(3), sound, RATE, 0.)
+            strength = np.mean(beat.beats(mic, at, turns, (.1, 6.9)), 0)
+            self.assertAlmostEqual(beat.BEATS[strength.argmax()], rate, delta=.011)
+
+    def test_steer(self):
+        points = np.random.default_rng(10).uniform([-.5, .2, .8], [.5, .9, 1.7], (400, 3))
+        m = np.vstack([PRIOR[0], PRIOR[1], [-.15, 1.32, 1.65], [.02, 1.31, 1.65]])
+        way = [np.linalg.norm(points-p, axis=1)*RATE/345 for p in m]
+        curves = np.random.default_rng(11).normal(0, .1, (6, 2*starts.REACH+1))
+        for curve, (p, q) in zip(curves, starts.PAIRS):
+            curve[round(way[q][7]-way[p][7])+starts.REACH] += 3
+        way[0][3] = np.inf                                      # boxed in
+        score = starts.steer({'a': curves}, {'a': 9}, {'a': way})
+        self.assertEqual(score.argmax(), 7)
+        self.assertTrue(np.isfinite(score).all())
+        draws = points[7]+np.random.default_rng(12).normal(0, .03, (50, 3))
+        self.assertLess(np.linalg.norm(points[starts.density(points, draws).argmax()]-points[7]), .1)
 
     def test_usual(self):
         rng = np.random.default_rng(7)

@@ -1,16 +1,16 @@
 # The recordings of 26 December 2026
 
 These scripts are for one afternoon: four phone videos, eight microphone files, and the marks that somebody read off them. From
-the project root, with the noise Python environment, OpenCV, matplotlib and ffmpeg installed, run
+the project root, with the noise Python environment, OpenCV, numba, matplotlib and ffmpeg installed, run
 
-    tools/heavy --light python cars/1983-gt-coupe/noise/dec26/run.py       the clocks, the places, the noises, starts and stops, in a minute
+    tools/heavy --light python cars/1983-gt-coupe/noise/dec26/run.py       the clocks, the places, the noises, starts and stops, in two minutes
     python -B cars/1983-gt-coupe/noise/dec26/test.py                       quick checks
     python cars/1983-gt-coupe/noise/dec26/spark.py                         only the timing against the spark
     python cars/1983-gt-coupe/noise/dec26/pictures.py                      what the findings show, for cars/1983-gt-coupe/inspection/recordings.json
 
 run.py writes places.json, noise.json and report.md into model/noise-runs/20261226, which Git ignores like everything else there.
 
-It reads the original recordings and the first-look alignment, camera solutions and snap candidates. Keep those inputs, the marks and all outputs private. No gauge data is used. It needs ffmpeg, OpenCV and matplotlib as well as the pair dependencies. The working directory under model/noise-runs/20261226/work holds decoded audio and intermediate results. Its ph*.wav and track*.npy files assume unchanged source files and first-look alignment. Delete those caches to force decoding and recomputation of the independent check.
+It reads the original recordings and the first-look alignment, camera solutions and snap candidates. Keep those inputs, the marks and all outputs private. No gauge data is used. The working directory under model/noise-runs/20261226/work holds decoded audio and intermediate results. Its ph*.wav and track*.npy files assume unchanged source files and first-look alignment. Delete those caches to force decoding and recomputation of the independent check.
 
 The optional owner-places.json supplies a partial places map. The website writes it: `/1983-gt-coupe/microphones`. Each key is fixed, battery, cowl, crossbar, corner, exhaust or bumper. Each value has at (a surface point in car metres), facing (outward unit normal) and optionally saved. The prior for the capsule is 15 mm out from the mark with 28 mm scatter per axis. The same file can be updated between runs. In places.json, ownerUsed records the input snapshot. Each fitted place gives at and facing for the placement page, capsule for the acoustic model, prior for the original estimate and checkOwner for a disagreement over 5 cm. Unmarked normals are approximate. The bumper has no accepted direct arrivals and retains its prior.
 
@@ -52,11 +52,15 @@ ticks.py holds the times of the runs, taken from the peaks on the fixed micropho
 
 ## After a start
 
-starts.py times two more noises and pools them by microphone place. Echoes scatter the arrivals, so the most common delay counts and not the median.
+The clatter begins with the starter, goes on for 3 to 6 s after the engine has caught and stops at once. starts.py, paths.py, beat.py and strength.py each look at it in another way.
 
-- The clatter begins with the starter and lasts 4 to 8 s after the engine has caught. It comes from low on the battery side near the starter. No tone at 132 per turn, the teeth of the flywheel, stands out, so the starter's gear is not shown to stay engaged. Tracking the engine against the body in the videos shows the least rocking while the clatter is loudest.
-- The fast ticking comes twice per turn between 1,200 and 1,600 rpm, in videos 1 and 2 only. The vacuum gauge lay on the lid of the air filter there. It is absent with the filter off, and on 24 December without the gauge. Its place is vague. Next time the gauge should hang free.
-- The ring of the three differs, so they are three parts.
+- **Where.** Its bursts are ragged, so no single arrival can be trusted. starts.py takes how fast the loudness rises, compares every two channels for each delay, averages that over all bursts, and adds it up at every point of the car. The source is low and behind other parts. So paths.py follows the sound round every surface of the car model with a fast marching front instead of taking a straight line. A hundred draws of the bursts give the middle and the scatter, and 8 cm are added for clocks and places. The best place is the starter. Video 1 is left out, because the fast ticking lies over its clatter.
+- **How often.** beat.py counts the turns of the crankshaft from the phase of the firing beat and takes the loudness apart into beats per turn. The clatter comes once per turn. Whatever the belts drive turns at another speed, and nothing stands out there. The start of 24 December has the same clatter and the same beat, checked once with the two recorders of that day.
+- **When.** Later in videos 3 and 4, revs included, there are 0.2 to 0.4 sudden bursts per second, against 15 while it clatters. It lasts as long after a stop of 0.3 s as after minutes, which speaks against oil that has to come back. The sheath of the clutch cable, which shows in videos 3 and 4, doesn't move when it stops, so nobody lets go of the clutch at that moment.
+- **How strong.** strength.py takes the energy back to 1 m from the source and compares it with the owner's finger snaps, whose places are known.
+- Not settled: whether the starter's gear sticks on its shaft, its solenoid or a relay lets go late, or the key was held. No clear tone stands out at the 132 teeth of the flywheel. The exhaust flange is as good a place as the starter, but nothing works there only at a start.
+
+The fast ticking comes exactly twice per turn, between 1,200 and 1,600 rpm, in videos 1 and 2 only. The steering pump is near but turns 0.78 times. The vacuum gauge lay on the lid of the air filter there. The ticking is absent with the filter off, and on 24 December without the gauge. Its place is vague: a line from the front corner on the driver's side up to the open bonnet fits as well. Next time the gauge should hang free.
 
 ## Engine → Noises
 
@@ -69,7 +73,8 @@ place descriptions, with numbers from the results in braces. Keep this file and 
 The latter holds the original catalog and its clips and maps. The publisher makes
 that backup only on first use and takes older entries from it on every run.
 It writes only the catalog and named assets in the website's private noise folder.
-Review the wording if the best points or microphone order change.
+Review the wording if the best points or microphone order change. A label under source sits on the part that node names, or
+else where the map is hottest.
 
 Each new entry records its excerpt's mic, frequency band, gain reduction and cuts in
 phone seconds, and where on the scan it was recorded, which the page marks. Its position is in car coordinates. The heat bytes follow the scan's

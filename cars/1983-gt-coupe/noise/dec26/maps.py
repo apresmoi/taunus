@@ -3,7 +3,7 @@ import json
 from itertools import combinations
 import numpy as np
 
-from day import RATE, OUT, WORK, FILES
+from day import RATE, WORK, FILES
 import events
 import runs
 from car import Car
@@ -13,6 +13,8 @@ import ticks
 
 PAIRS=list(combinations(range(4),2))
 LABELS=['F','M','L','R']
+SUSPECTS={'compressor':'accessories/ac-compressor','pump':'front/steering-pump','fan':'systems/heater-blower-motor',
+          'servo':'systems/brake-servo'}
 # Search all local peaks, plus the weak December events in fixed windows.
 WINDOWS=[(30,(5600,18500)),(220,(1000,5400)),(385,(1200,5100)),(505,(3000,6700))]
 
@@ -159,6 +161,12 @@ def spread_over(car,score):
                        for k in np.argsort(-parts) if parts[k]>5e-8])
 
 
+def away(car,point):
+    """From a point to the nearest spot of the parts that the owner suspects."""
+    names=[name for name,_ in car.names]
+    return {key:round(100*float(np.linalg.norm(car.points[car.part==names.index(node)]-point,axis=1).min())) for key,node in SUSPECTS.items()}
+
+
 def single_events(sol,results):
     from waves import transient
     for i,ts in enumerate(STARTS,1):
@@ -257,9 +265,13 @@ def combine(sol,results,waves):
     heard=ticks.heard(sol)
     noises.append(dict(id='stop-clicks',events=[dict(kind='stop',run='3-176')],arrivals=heard,
                        **spread_over(car,ticks.score(car.points,heard,sol['speed']))))
-    for name,run,table in starts.found(sol):
-        score=surface_score(car.points,table,{},by_id,by_id[run])
-        noises.append(dict(id=name,events=[dict(kind='burst',run=run)],delays=table,levelDifferencesDb={},**spread_over(car,score)))
+    found=starts.clatter(sol,car.points)
+    noises.append(dict(id='start-clatter',events=[dict(kind='burst',run='3-230.6')],**found,
+                       **spread_over(car,starts.density(car.points,found['draws']))))
+    noises[-1]['awayCm']=away(car,noises[-1]['position']['bestPoint'])
+    table=starts.ticking(sol)
+    score=surface_score(car.points,table,{},by_id,by_id['1-82.5'])
+    noises.append(dict(id='fast-ticks',events=[dict(kind='burst',run='1-82.5')],delays=table,levelDifferencesDb={},**spread_over(car,score)))
     for n in noises:
         if n['id']=='steady-knock' and n['position']:
             # Test whether a single move chose the spot. Omit the phone

@@ -1,6 +1,8 @@
 """Rebuild the private 26 December analysis: tools/heavy --light python cars/1983-gt-coupe/noise/dec26/run.py"""
 import json
 
+import beat
+import strength
 from day import OUT, WORK, FILES
 from listen import STARTS, STOPS, fold
 from snaps import solve
@@ -8,6 +10,7 @@ from check import compare
 from maps import analyse, combine
 from waves import stack
 from spark import measure
+from starts import STARTED, TICKING
 from ticks import rhythm
 
 # From the fixed-mic spectrogram: first clunk to sustained acceleration,
@@ -35,6 +38,8 @@ def finish(sol,result):
     result['episodes']=list(episodes())
     result['spark']=measure(sol)
     result['ticks']=rhythm()
+    result['beat']=beat.measure(sol,STARTED,TICKING)
+    result['strength']=strength.measure(sol,result['noises'])
     (OUT/'noise.json').write_text(json.dumps(result,indent=1,allow_nan=False)+'\n')
     render(sol,result)
 

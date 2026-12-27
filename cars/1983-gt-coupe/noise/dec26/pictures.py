@@ -154,8 +154,29 @@ def hiss():
     save("hiss-with-spark", top + high + 60, *shapes)
 
 
+def clatter():
+    heard = json.loads((OUT / "noise.json").read_text())["beat"]
+    first, last, top, high = 0.62, 1.38, 58, 92
+    beats = np.array(heard["perTurn"])
+    mine = (beats >= first) & (beats <= last)
+    strong = np.array(heard["curves"]["start-clatter"])[mine]
+    across = lambda beat: (beat - first) / (last - first) * WIDE
+    up = lambda value: top + high - (value - strong.min()) / np.ptp(strong) * high
+    shapes = [words(0, 10, "Clatter after starting", TEXT, bold=True), words(0, 25, "Beats per turn of the engine", QUIET)]
+    for name, turns in (("steering pump", heard["turns"]["steering pump"]), ("A/C compressor", heard["turns"]["compressor"])):
+        x = across(turns)
+        shapes += [f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top + 14}" y2="{top + high}" stroke="{QUIET}" stroke-dasharray="3 3"/>', words(x, top + 8, name, anchor="middle")]
+    shapes += [
+        words(across(1), top - 8, "once per turn", ACCENT, "middle", bold=True),
+        rule(top + high), line(across(beats[mine]), up(strong), width=2),
+        *(words(across(value), top + high + 15, f"{value:g}", anchor="middle") for value in (0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3)),
+    ]
+    save("starter-lets-go-late", top + high + 22, *shapes)
+
+
 if __name__ == "__main__":
     starter()
     idle()
     cold()
     hiss()
+    clatter()

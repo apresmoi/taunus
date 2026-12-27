@@ -4188,6 +4188,136 @@
    ]
   },
   {
+   "id": "start-clatter",
+   "area": "Noises",
+   "name": "Clatter for a few seconds after starting",
+   "es": "Traqueteo al arrancar",
+   "also": [
+    "starter grinds",
+    "starter stays engaged",
+    "rattle after start",
+    "bendix pegado",
+    "queda enganchado",
+    "ruido del burro de arranque",
+    "impulsor"
+   ],
+   "stop": "",
+   "first": "Your recordings caught it after every start: hard bursts, once per turn of the engine, that go on for 3 to 6 seconds after it has caught and then stop at once. They come from the starter, whose small gear seems to keep touching the flywheel. The A/C compressor and the steering pump turn at other speeds, so it isn't them.",
+   "checks": [
+    {
+     "id": "key",
+     "name": "Does it stop when you let go of the key?",
+     "part": "ignition-switch",
+     "do": [
+      "Gear lever in neutral, handbrake on. Start the engine and let go of the key the moment it catches.",
+      "Watch the key: it must spring back to II by itself. The red brake lamp is lit only while the key is at III, so it must go out.",
+      "Count how long it clatters."
+     ],
+     "good": "The key springs back, the lamp goes out, and it still clatters for seconds. The starter doesn't let go: go on.",
+     "bad": "It stops together with the key. The key was held too long, or it is stiff and stays at III.",
+     "fix": "Let go as soon as the engine catches. If the key doesn't spring back by itself, the lock or its switch needs replacing.",
+     "care": "",
+     "source": [
+      "owner's manual 24",
+      "noises",
+      "general"
+     ]
+    },
+    {
+     "id": "rolling",
+     "name": "Does it clatter without the starter?",
+     "part": "starter-motor",
+     "do": [
+      "On an open, gentle slope, or with helpers who push: key at II, clutch down, fourth gear.",
+      "At 15 to 20 km/h let the clutch up gently with the accelerator halfway down.",
+      "Press the clutch as soon as the engine catches, keep it running and listen."
+     ],
+     "good": "It clatters just the same. Then it isn't the starter: look at the exhaust flange in the next check, and at “Rattle on a cold start”.",
+     "bad": "No clatter. Everything else ran as usual, so it's the starter.",
+     "fix": "Do the other checks here to see what holds its gear. If you'd rather not, have the starter taken out and overhauled, and the flywheel's teeth looked at through its opening.",
+     "care": "Until the engine runs, the brake servo and the power steering don't help: the pedal and the wheel are heavy. Do it away from traffic and with nobody in front.",
+     "source": [
+      "owner's manual 80",
+      "general"
+     ]
+    },
+    {
+     "id": "loose",
+     "name": "Is the starter or something beside it loose?",
+     "part": "starter-motor",
+     "do": [
+      "Engine off and headers cold. Disconnect the battery's negative clamp.",
+      "Try the starter's bolts with a spanner, and try to move the starter by hand.",
+      "Try the bolts of the exhaust flange below the headers. Push and pull at the pipes, and at the wires and hoses beside them."
+     ],
+     "good": "Nothing moves and nothing touches.",
+     "bad": "A bolt turns, or the starter can be moved. Its gear then runs crooked against the ring. If it's the flange, it would also rattle when you rev.",
+     "fix": "Tighten what is loose and listen again. Tie up wires and hoses that touch the pipes.",
+     "care": "Put the car safely on stands before you go under it.",
+     "source": [
+      "noises",
+      "general"
+     ]
+    },
+    {
+     "id": "signal",
+     "name": "Does the starter still get current after you let go?",
+     "part": "starter-motor",
+     "do": [
+      "Headers cold, key off. Find the thin yellow wire on the solenoid, the small cylinder on top of the starter. Leave it connected.",
+      "Multimeter at 20 volts DC: clip the red lead to that terminal and the black one to bare metal of the engine. Lay the meter where you can read it from above.",
+      "Start the engine and watch the meter as the key springs back to II."
+     ],
+     "good": "It falls to zero at once. The wiring is fine, so the starter itself holds on.",
+     "bad": "It stays up while it clatters. The ignition switch, the alarm's cut-out or a relay sticks.",
+     "fix": "Follow the wire back from the starter to the lock. Replace the part behind which the voltage goes away and before which it stays.",
+     "care": "Keep the leads clear of the headers, the fan and the belts. Nobody may be under the car while the engine runs.",
+     "source": [
+      "photos",
+      "manual 272",
+      "general"
+     ]
+    },
+    {
+     "id": "gear",
+     "name": "Does the starter's small gear slide freely?",
+     "part": "starter-motor",
+     "do": [
+      "Headers cold. Disconnect the battery's negative clamp. Mark the starter's wires, take them off, undo its bolts and lift it out.",
+      "Push the small gear out along its shaft and let go.",
+      "Turn it by hand both ways and look at its teeth."
+     ],
+     "good": "It slides without sticking, springs back by itself, turns freely one way only, and its teeth are whole.",
+     "bad": "It sticks or comes back slowly, turns freely both ways or neither, or its teeth are chewed.",
+     "fix": "If it only sticks, clean the shaft with its spiral grooves and put a drop of thin oil on it, no grease. Otherwise replace the gear with its clutch. Shops call it impulsor de arranque or bendix, and list it for the Taunus and Sierra 2.3. Have the bushes and brushes looked at as well, because this starter also turns too slowly after a pause.",
+     "care": "Put the car safely on stands before you go under it. The starter is heavy: support it before the last bolt comes out.",
+     "source": [
+      "noises",
+      "general"
+     ]
+    },
+    {
+     "id": "ring",
+     "name": "Are the flywheel's teeth whole?",
+     "part": "flywheel",
+     "do": [
+      "With the starter out, shine a torch through its opening at the toothed ring.",
+      "Key out, gear lever in neutral. Turn the engine clockwise with a socket on the bolt in the centre of the crankshaft pulley, and look at the ring all the way round."
+     ],
+     "good": "All teeth look alike and have clean edges.",
+     "bad": "One stretch is chewed or bright, or has burrs on its edge. The clatter comes once per turn, so look for one such place.",
+     "fix": "File off small burrs and replace the starter's gear. If teeth are broken, the ring has to be replaced, and the gearbox must come out for that (manual, page 59).",
+     "care": "Only turn it clockwise. The other way the timing belt can jump a tooth.",
+     "source": [
+      "manual 45",
+      "manual 59",
+      "noises",
+      "general"
+     ]
+    }
+   ]
+  },
+  {
    "id": "hiss-tick",
    "area": "Noises",
    "name": "Hissing tick",
@@ -4786,7 +4916,7 @@
     "chatter"
    ],
    "stop": "",
-   "first": "Count the seconds. Light ticking for up to about three seconds after a night is normal: the hydraulic lash adjusters fill with oil. Longer than ten seconds, or a heavy knock, is not.",
+   "first": "Count the seconds. Light ticking for up to about three seconds after a night is normal: the hydraulic lash adjusters fill with oil. Longer than ten seconds, or a heavy knock, is not. A hard clatter for a few seconds after every start, warm or cold, is something else: see “Clatter for a few seconds after starting”.",
    "checks": [
     {
      "id": "oil-level",

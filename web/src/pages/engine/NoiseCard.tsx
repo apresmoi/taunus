@@ -45,6 +45,12 @@ export function NoiseCard({ noise, audio, error, open, onToggle, onCause }: Nois
           <dt>How to check</dt>
           <dd>{noise.wouldConfirm || 'Nothing to check.'}</dd>
         </dl>
+        {!!noise.evidence?.length && (
+          <details key={noise.id} className="quiet">
+            <summary>How do we know?</summary>
+            {noise.evidence.map((line) => <p key={line}>{line}</p>)}
+          </details>
+        )}
         {error && <p role="status">{error}</p>}
         {onCause && <button className={styles.cause} type="button" onClick={onCause}>Find the cause step by step</button>}
       </div>

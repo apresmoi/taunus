@@ -16,6 +16,7 @@ from locate import Model
 from maps import surface_score
 from places import MODELS, PRIVATE
 from sound import band
+from starts import density
 from ticks import score
 
 sys.path.append(str(MODELS))
@@ -131,13 +132,13 @@ def sound(noise, runs, sol, target):
                            start=a, end=b) for k,a,b in cuts])
 
 
-def source(fields, best):
-    """The label at the likely source: the middle of the part that the texts name, or else the best point."""
+def source(fields, hottest):
+    """The label at the likely source: the middle of the part that the texts name, or else where the map is hottest."""
     label = fields.pop('source')
     node = label.get('node')
     if node:
-        best = next(t.reshape(-1, 3).mean(0) for part, t in surfaces() if f"{part['group']}/{part['node']}" == node)
-    return dict(name=label['name'], position=car_to_scan([best])[0].round(4).tolist())
+        hottest = next(t.reshape(-1, 3).mean(0) for part, t in surfaces() if f"{part['group']}/{part['node']}" == node)
+    return dict(name=label['name'], position=car_to_scan([hottest])[0].round(4).tolist())
 
 
 def publish():
@@ -159,6 +160,8 @@ def publish():
                 run = runs[n['events'][0]['run']]
                 if 'arrivals' in n:
                     logs = score(pts, n['arrivals'], run['speed'])
+                elif 'draws' in n:
+                    logs = density(pts, n['draws'])
                 else:
                     logs = surface_score(pts, n['delays'], n['levelDifferencesDb'], runs, run)
                 values, share = heat(logs, model.area, n['position']['radius68Cm'])
@@ -169,7 +172,9 @@ def publish():
                 row['excerpt'] = sound(n, runs, sol, stage / row['audio'])
                 row['microphones'] = [dict(name=MICS[place], position=car_to_scan([sol['places'][place]['capsule']])[0].round(4).tolist())
                                       for place in dict.fromkeys(cut['place'] for cut in row['excerpt']['cuts'])]
-                numbers = dict(radius=round(n['position']['radius68Cm']), starts=len(data['episodes']))
+                numbers = dict(radius=round(n['position']['radius68Cm']), starts=len(data['episodes']), **n.get('awayCm', {}))
+                if key in data['strength']:
+                    numbers['strength'] = abs(round(data['strength'][key]))
                 if key in AFTER:
                     numbers['spark'] = round(data['spark'][AFTER[key]])
                 if 'exhaust' in n.get('levelDifferencesDb', {}):
@@ -185,7 +190,7 @@ def publish():
                     shutil.copy2(BACKUP / row[attr], stage / row[attr])
             row['position']['words'] = fields.pop('words')
             if 'source' in fields:
-                row['source'] = source(fields, row['position']['bestPoint'])
+                row['source'] = source(fields, pts[values.argmax()])
             row.update(fields)
             catalog['noises'].append(row)
         for row in catalog['noises']:

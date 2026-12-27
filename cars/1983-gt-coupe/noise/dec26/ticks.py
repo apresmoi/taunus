@@ -6,7 +6,6 @@ millisecond before the air does, so only the lighter ticks give a place.
 """
 import numpy as np
 from scipy import signal
-from scipy.ndimage import gaussian_filter1d
 
 from day import RATE
 from listen import channels

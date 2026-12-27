@@ -95,7 +95,7 @@
    "id": "starting",
    "name": "Starting",
    "es": "Arranque",
-   "problems": ["starter-dead", "starter-slow"],
+   "problems": ["starter-dead", "starter-slow", "start-clatter"],
    "live": "key III",
    "ways": [
     {

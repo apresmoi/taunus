@@ -1,95 +1,151 @@
-"""What is heard after a start: the hard bursts of the first seconds, and a fast ticking on the driver's side.
+"""What is heard after a start: a clatter low on the battery side, and a fast ticking on the driver's side.
 
-The bursts begin with the starter and go on for 4 to 8 s after the engine has caught, long after the starter's
-tones have gone. The ticking comes twice per turn between 1,200 and 1,600 rpm, and only in videos 1 and 2.
+The clatter begins with the starter and goes on for 3 to 6 s after the engine has caught. Its bursts are too ragged to
+time one by one. Instead, the sudden rises in loudness are compared between every two microphones for each delay,
+averaged over all bursts, and added up at every point of the car, with the way that the sound has to go round the parts.
+The ticking comes twice per turn between 1,200 and 1,600 rpm, and only in videos 1 and 2.
 """
+from itertools import combinations
+
 import numpy as np
 from scipy import signal
 from scipy.ndimage import gaussian_filter1d, median_filter
 
 from day import RATE
 from listen import STANDS, channels, stand
+from paths import look, walls, ways
+from snaps import view
+from sound import band
 from ticks import onset
 
-# Video, start, and the seconds after it in which the bursts are loud enough to time.
-BURSTS = [(1,55.924,.3,4.5),(1,81.856,.3,4.2),(1,144.591,.3,4.8),(2,87.352,2.6,5.2),(3,38.329,1.9,4.8),(3,230.296,.3,4.2),
-          (3,241.716,.3,4.4),(4,28.322,.3,1.2),(4,31.079,.3,3.),(4,114.39,.3,1.),(4,117.33,.3,4.7),(4,197.446,.3,.9),
-          (4,200.944,.3,4.1),(4,356.996,.3,5.6),(4,370.092,2.3,5.6)]
-TICKING = [(57,79),(83,112),(112,141),(145,175)]    # video 1, while the engine runs
+# Video, clunk of the starter, and the seconds from there until the engine catches and until the clatter stops.
+# The other attempts did not keep running long enough.
+STARTED = [(1,55.924,1.6,5.),(1,81.856,1.6,5.5),(1,144.591,2.,4.8),(2,87.352,2.6,6.),(3,38.329,1.8,5.2),(3,230.296,1.2,4.6),
+           (3,241.716,1.4,4.8),(4,31.079,.5,4.2),(4,117.33,1.2,5.),(4,200.944,.5,4.2),(4,356.996,1.45,5.9),(4,370.092,2.2,8.1)]
+TICKING = [(57,79,72),(83,112,125),(112,141,125),(145,175,153)]    # video 1, while the engine runs, and when it idles
 STEP = 12
+REACH = 230         # the longest delay looked at, in samples
+PAIRS = list(combinations(range(4),2))
 
 
-def loudness(sol,video,a,b):
-    m=channels(sol,video,a-.3,b+.3)
-    sos=signal.butter(6,[2000,13500],'bandpass',fs=RATE,output='sos')
-    x=[signal.sosfiltfilt(sos,q.samples.astype(float)) for q in m]
-    n=min(map(len,x))
-    return m,np.array([y[:n] for y in x]),np.array([10*np.log10(gaussian_filter1d(y[:n]**2,STEP)+1e-20)[::STEP] for y in x])
+def loudness(m):
+    return np.array([10*np.log10(gaussian_filter1d(band(q.samples.astype(float),2000,14000,RATE,6)**2,STEP)+1e-20)[::STEP] for q in m])
 
 
-def delays(x,k,reach):
-    """First arrivals about step k, against the fixed microphone."""
-    j=k*STEP
-    at=[j-reach+onset(y[j-reach:j+reach]) for y in x]
-    return np.subtract(at[1:],at[0])
+def sudden(m,a,b,least=7):
+    """When either ledge microphone gets louder by so many dB, the 3 ms after against the 3 ms before."""
+    loud = loudness(m[:2])
+    w = int(.003*RATE/STEP)
+    total = np.c_[np.zeros(2),np.cumsum(loud,1)]
+    k = np.arange(w,loud.shape[1]-w)
+    jump = ((total[:,k+w]-2*total[:,k]+total[:,k-w])/w).max(0)
+    t = m[0].origin+(w+signal.find_peaks(jump,height=least,distance=int(.015*RATE/STEP))[0])*STEP/RATE
+    return t[(t>a)&(t<b)]
 
 
-def bursts(sol,video,a,b):
-    """Jumps in loudness on either microphone: the 3 ms after against the 3 ms before."""
-    m,x,loud=loudness(sol,video,a,b)
-    w=int(.003*RATE/STEP)
-    total=np.c_[np.zeros(4),np.cumsum(loud,1)]
-    k=np.arange(w,loud.shape[1]-w)
-    jump=np.full(loud.shape,-99.)
-    jump[:,k]=(total[:,k+w]-2*total[:,k]+total[:,k-w])/w
-    peaks=signal.find_peaks(jump[:2].max(0),height=8,distance=int(.018*RATE/STEP))[0]
-    return m,[delays(x,p,190) for p in peaks if a<m[0].origin+p*STEP/RATE<b]
+def rises(mic):
+    """How fast the loudness grows, and nothing where it falls. So the first sound counts and not its echoes."""
+    y = band(mic.samples.astype(float),1500,14000 if mic.name in ('fixed','moving') else 13000,RATE,6)
+    return np.maximum(gaussian_filter1d(np.log(gaussian_filter1d(y*y,8)+1e-13),8,order=1),0)
 
 
-def ticking(sol,a,b):
-    """Sharp sounds that are at least 6 dB louder on the driver's ledge than on the battery ledge."""
-    m,x,loud=loudness(sol,1,a,b)
-    up=loud[0]-median_filter(loud[0],int(.12*RATE/STEP)|1)
-    out=[]
-    for p in signal.find_peaks(up,height=9,distance=int(.012*RATE/STEP))[0]:
-        near=slice(max(0,p-8),p+16)
-        if a<m[0].origin+p*STEP/RATE<b and loud[1,near].max()<loud[0,near].max()-6:
-            out.append(delays(x,p,190))
-    return m,out
+def alike(x,y):
+    """Likeness for every delay of y behind x. Both reach beyond the 1040 samples that are compared."""
+    x = x[REACH:-REACH]-x[REACH:-REACH].mean()
+    y = y-y.mean()
+    return signal.correlate(y,x,'valid',method='fft')/(np.linalg.norm(x)*np.linalg.norm(y))
+
+
+def likeness(sol,spans):
+    """One row for each burst and pair, sorted by the place of the moving microphone and the pose of the phone."""
+    out = {}
+    for video,a,b in spans:
+        m = channels(sol,video,a-.4,b+.4)
+        change = [rises(q) for q in m]
+        for t in sudden(m,a,b):
+            i = round((t-m[0].origin)*RATE)
+            cut = [x[i-REACH-420:i+REACH+620] for x in change]
+            out.setdefault((STANDS[stand(video,t)],view(video,t)),[]).append([alike(cut[p],cut[q]) for p,q in PAIRS])
+    return {key:np.array(rows) for key,rows in out.items()}
+
+
+def travel(sol,points,groups):
+    """Samples that sound takes from every point to the four channels of each group, round the parts in between."""
+    out = {}
+    for fitted in (True,False):                         # the air filter was on in the first two videos
+        some = [key for key in groups if (key[1]<'v3')==fitted]
+        if not some:
+            continue
+        solid,known = walls(fitted),{}
+        for place,pose in some:
+            mics = [tuple(sol['places'][p]['capsule']) for p in ('fixed',place)]+[tuple(p) for p in sol['phone'][pose]]
+            for mic in mics:
+                if mic not in known:
+                    known[mic] = look(ways(solid,np.array(mic)),points)*RATE/sol['speed']
+            out[place,pose] = [known[mic] for mic in mics]
+    return out
+
+
+def steer(curves,counts,far):
+    """How well each point explains the delays. Every curve counts in units of its own scatter."""
+    total = 0
+    for key,rows in curves.items():
+        z = gaussian_filter1d(rows,7,axis=1)
+        z -= np.median(z,1,keepdims=True)
+        z /= 1.4826*np.median(abs(z),1,keepdims=True)
+        for curve,(p,q) in zip(z,PAIRS):
+            with np.errstate(invalid='ignore'):         # where no sound gets out
+                at = np.nan_to_num(far[key][q]-far[key][p],nan=1e6,posinf=1e6,neginf=1e6)+REACH
+            at = np.rint(at).astype(int)
+            inside = (at>=0)&(at<len(curve))
+            total = total+np.sqrt(counts[key])*np.where(inside,curve[at*inside],0)
+    return total
+
+
+def clatter(sol,points):
+    """The best point for a hundred draws of the bursts. Video 1 is left out: the fast ticking lies over its clatter."""
+    groups = likeness(sol,[(video,clunk+caught+.6,clunk+quiet) for video,clunk,caught,quiet in STARTED if video>1])
+    far = travel(sol,points,groups)
+    counts = {key:len(rows) for key,rows in groups.items()}
+    rng = np.random.default_rng(1983)
+    best = []
+    for _ in range(100):
+        curves = {key:rows[rng.integers(0,len(rows),len(rows))].mean(0) for key,rows in groups.items()}
+        best.append(points[steer(curves,counts,far).argmax()])
+    return dict(bursts=sum(counts.values()),draws=np.round(best,3).tolist())
+
+
+def density(points,draws):
+    """Log likelihood of each point, from the middle and the scatter of the draws. Moving all clocks and microphones at random,
+    by 4 samples and 2.5 cm, adds the 8 cm that are wrong in every draw alike."""
+    gap = points-np.mean(draws,0)
+    return -.5*((gap@np.linalg.inv(np.cov(np.transpose(draws))+np.eye(3)*.08**2))*gap).sum(1)
 
 
 def usual(values):
     """The most common value and its error. Echoes scatter the rest, so a median would be drawn to them."""
-    grid=np.arange(-170,171)
-    peak=lambda some: grid[np.exp(-.5*((grid[:,None]-some)/14)**2).sum(1).argmax()]
-    rng=np.random.default_rng(1983)
+    grid = np.arange(-170,171)
+    peak = lambda some: grid[np.exp(-.5*((grid[:,None]-some)/14)**2).sum(1).argmax()]
+    rng = np.random.default_rng(1983)
     return float(peak(values)),float(np.std([peak(rng.choice(values,len(values))) for _ in range(60)]))
 
 
-def table(groups):
-    """One row for the moving microphone at each place, and for each channel of the phone at each of its two poses."""
-    out={}
-    for (place,pose),(m,rows) in groups.items():
-        for k,name in enumerate([place,'L'+pose,'R'+pose]):
-            values=np.array(rows)[:,k]
-            lag,error=usual(values)
-            row=dict(samples=lag,count=len(values),mad=float(np.median(abs(values-lag))),position=m[k+1].position.tolist(),
-                     sigma=float(np.hypot(19 if k else 14,error)))
-            # The phone hung the same way at several places. The one with most bursts counts.
-            if name not in out or out[name]['count']<row['count']:
-                out[name]=row
+def ticking(sol):
+    """Usual delays of the sharp sounds in video 1 that are at least 6 dB louder on the driver's ledge than on the battery ledge."""
+    rows = []
+    for a,b,_ in TICKING:
+        m = channels(sol,1,a-.3,b+.3)
+        x = [band(q.samples.astype(float),2000,13500,RATE,6) for q in m]
+        loud = loudness(m)
+        up = loud[0]-median_filter(loud[0],int(.12*RATE/STEP)|1)
+        for p in signal.find_peaks(up,height=9,distance=int(.012*RATE/STEP))[0]:
+            near = slice(max(0,p-8),p+16)
+            if a<m[0].origin+p*STEP/RATE<b and loud[1,near].max()<loud[0,near].max()-6:
+                at = [onset(y[p*STEP-190:p*STEP+190]) for y in x]           # first arrivals about the peak
+                rows.append(np.subtract(at[1:],at[0]))
+    out = {}
+    for name,values,mic in zip(['battery','La','Ra'],np.array(rows).T,m[1:]):
+        lag,error = usual(values)
+        out[name] = dict(samples=lag,count=len(values),mad=float(np.median(abs(values-lag))),position=mic.position.tolist(),
+                         sigma=float(np.hypot(14 if name=='battery' else 19,error)))
     return out
-
-
-def found(sol):
-    groups={}
-    for video,start,a,b in BURSTS:
-        m,rows=bursts(sol,video,start+a,start+b)
-        key=STANDS[stand(video,start+a)],'b' if video==4 and start>160 else 'a'
-        groups.setdefault(key,(m,[]))[1].extend(rows)
-    yield 'start-clatter','3-230.6',table(groups)
-    rows=[]
-    for a,b in TICKING:
-        m,more=ticking(sol,a,b)
-        rows+=more
-    yield 'fast-ticks','1-82.5',table({('battery','a'):(m,rows)})
