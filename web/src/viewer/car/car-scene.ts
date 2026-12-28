@@ -53,6 +53,8 @@ interface Models {
   motion?: { nodes: Record<string, { move: string; cylinder?: number }>; fires_at: Record<number, number> };
   /** How everything behind it turns, and the wheels. */
   drive?: DriveFile;
+  /** The same for versions with another gearbox. */
+  drives?: { versions: string[]; drive: DriveFile }[];
   /** What Ford fitted where this car has something else. `change` is what was changed, as in alignment.ts. */
   fords?: { file: string; parts: FordPart[] };
   /** Another car that it shares parts with, and patterns for group/part that tell which of them. */
@@ -119,6 +121,8 @@ interface PartEntry {
 }
 
 export interface CarPart extends PartEntry {
+  /** The part of the measured car that it stands in for, if some version has another one: "gearbox-case" for "gearbox-case-four". Else its own name. */
+  like: string;
   /** A ball around the part, when everything is in its place. */
   ball: Sphere;
 }
@@ -288,6 +292,8 @@ export class CarScene {
   private readonly ways = new Map<Assembly, Vector3>();
   private motion: Models['motion'];
   private drive: Drive | null = null;
+  /** That of the measured car, and those of versions with another gearbox. */
+  private drives: { versions: string[] | null; drive: Drive }[] = [];
   /** Runs the timing belt, whose mesh bends as it goes round. */
   private runBelt: ((angle: number) => void) | null = null;
   /** What is out of line with a part. */
@@ -349,12 +355,13 @@ export class CarScene {
       hasPlans ? Apart.load(`${beside}apart.json`) : Apart.none(),
       base ? loadNamed<Models>(`${theirs}models.json`) : null,
       loadJson<Sight>(`${beside}sight.json`),
-      sold ? loadNamed<Pick<Models, 'parts'>>(`${folder}${sold.folder}models.json`) : null,
+      sold ? loadNamed<Pick<Models, 'parts' | 'drives'>>(`${folder}${sold.folder}models.json`) : null,
     ]);
     signal.throwIfAborted();
     const { motion, drive } = other ?? own;
     Object.assign(this, { motion, pack, layout, stripes: own.stripes ?? [], versionLooks: (base ?? sold)?.looks ?? [] });
-    if (drive) this.drive = new Drive(drive);
+    this.drives = [...((cabins ?? own).drives ?? []).map((one) => ({ versions: one.versions, drive: new Drive(one.drive) })), ...(drive ? [{ versions: null, drive: new Drive(drive) }] : [])];
+    this.drive = this.drives.find(({ versions }) => !versions)?.drive ?? null;
     if (own.fords) this.fords = { url: `${folder}${own.fords.file}`, parts: own.fords.parts };
     this.photoFiles = own.groups.flatMap(({ paint }) => (paint ? [`${folder}${paint}`] : []));
     this.crowd = new Crowd(() => this.daylight, {
@@ -425,13 +432,20 @@ export class CarScene {
     nodes.forEach(({ group, name }, i) => objects[i].position.add(new Vector3(...(described.get(keyOf({ group, node: name }))?.lift ?? [0, 0, 0]))));
     this.car.updateMatrixWorld(true);
 
+    // Only the measured car's parts have plain names. What stands in for one has something behind that.
+    const plain = new Set(entries.filter(({ versions }) => !versions || versions.includes(OWN) || versions.length === 0).map(({ node }) => node));
+    const likenessOf = ({ node, id }: PartEntry) => {
+      for (let name = node; name.includes('-'); name = name.slice(0, name.lastIndexOf('-'))) if (plain.has(name)) return name;
+      return id;
+    };
+
     const made = new Map<number, Piece>();
     for (const { id, title } of groups) this.groups.push({ id, title, parts: [] });
     nodes.forEach((entry, i) => {
       const about = described.get(keyOf({ group: entry.group, node: entry.name }));
       const object = objects[i];
       if (!about) return;
-      const part: CarPart = { ...about, ball: new Sphere() };
+      const part: CarPart = { ...about, like: likenessOf(about), ball: new Sphere() };
       const piece: Piece = {
         part,
         object,
@@ -566,11 +580,11 @@ export class CarScene {
     for (const piece of pieces) {
       const { part, swinging } = piece;
       piece.assembly = ASSEMBLIES.find(
-        ({ nodes, group, opensLike }) => (nodes.test(part.node) && (!group || group === part.group)) || (opensLike && swinging?.opening === opensLike),
+        ({ nodes, group, opensLike }) => (nodes.test(part.like) && (!group || group === part.group)) || (opensLike && swinging?.opening === opensLike),
       );
     }
     for (const assembly of ASSEMBLIES) {
-      this.ways.set(assembly, atLeast(pieces.find(({ part }) => part.node === assembly.main)?.away ?? new Vector3(), FAR_ENOUGH[1]));
+      this.ways.set(assembly, atLeast(pieces.find(({ part }) => part.like === assembly.main)?.away ?? new Vector3(), FAR_ENOUGH[1]));
     }
   }
 
@@ -612,6 +626,7 @@ export class CarScene {
   setVersion(version: string | null, paint: Paint | null, trim: Trim | null) {
     this.version = version;
     this.seats = trim?.seats ?? version;
+    this.setDrive(this.drives.find(({ versions }) => version && versions?.includes(version)) ?? this.drives.find(({ versions }) => !versions));
     this.paintwork.set(paint, this.stripes.filter(({ versions }) => version && versions.includes(version)));
     this.trimwork.set(trim, new Set(this.patches.filter((patch) => this.isFitted(this.partOf.get(patch))).map(({ material }) => material)));
     this.crowd.setExtra('CLOTHED', trim !== null);
@@ -635,7 +650,7 @@ export class CarScene {
 
   /** Whether the version that is shown has a part. */
   isFitted(part?: CarPart): boolean {
-    return !part?.versions || part.versions.includes((SEATS.test(part.node) ? this.seats : this.version) ?? OWN);
+    return !part?.versions || part.versions.includes((SEATS.test(part.like) ? this.seats : this.version) ?? OWN);
   }
 
   /** Shows what lies over the paint of somebody's own car, and what they have on the seats and the doors. Null is a car as new. */
@@ -885,10 +900,10 @@ export class CarScene {
   /** The assembly with this main part, and everything that belongs to it. The main part comes first. */
   whole(main: string): { assembly: Assembly; parts: CarPart[] } | null {
     const pieces = [...this.pieces.values()];
-    const assembly = pieces.find(({ part, assembly: its }) => its?.main === main && part.node === main)?.assembly;
+    const assembly = pieces.find(({ part, assembly: its }) => its?.main === main && part.like === main)?.assembly;
     if (!assembly) return null;
     const parts = pieces.filter((piece) => piece.assembly === assembly && this.isFitted(piece.part)).map(({ part }) => part);
-    return { assembly, parts: parts.sort((one, other) => Number(other.node === main) - Number(one.node === main)) };
+    return { assembly, parts: parts.sort((one, other) => Number(other.like === main) - Number(one.like === main)) };
   }
 
   isLoose(what: CarPart | Assembly): boolean {
@@ -949,6 +964,18 @@ export class CarScene {
   /** How often the engine turns for one turn of the propeller shaft and of the wheels. Null in neutral. */
   get ratios(): Drive['ratios'] {
     return this.drive?.ratios ?? null;
+  }
+
+  /** The gears of the version that is shown. */
+  get gears(): Gear[] {
+    return this.drive?.gears ?? [];
+  }
+
+  private setDrive(other?: { drive: Drive }) {
+    if (!other || other.drive === this.drive) return;
+    const gear = this.drive?.gear ?? 'N';
+    this.drive = other.drive;
+    this.drive.gear = this.drive.gears.includes(gear) ? gear : 'N';
   }
 
   setGear(gear: Gear) {

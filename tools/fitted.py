@@ -16,6 +16,16 @@ VERSIONS = {"1974-gxl-saloon": ("l", "gxl"), "1975-gt-coupe": ("gt", "gt-sp"), "
 EARLY, SALOONS = ("1974-gxl-saloon", "1975-gt-coupe"), ("1974-gxl-saloon", "1981-ghia-saloon")
 
 
+# How the four-speed gearbox turns in each gear, in the form of drivetrain.json. Only the SP5 has the measured one with five
+FOUR_SPEED = {"early": FITTED / "engine/gearbox-early.json", "late": FITTED / "engine/gearbox-late.json"}
+
+
+def four_speed(car):
+    """The versions of a car with four gears, and the file that says how these turn."""
+    versions = [version for version in VERSIONS[car] if version != "sp5"]
+    return versions, FOUR_SPEED["early" if car in EARLY else "late"]
+
+
 def among(names, car, version):
     """Whether a list of versions as in equipment.json has this one."""
     kinds = {"all", "early" if car in EARLY else "late", "saloons" if car in SALOONS else "coupes", f"{car}/{version}"}
@@ -41,16 +51,21 @@ def looks_by_version(car):
     return found
 
 
-def lent_to(car, measured):
-    """What a sister of the measured car gets of its cabin, as fits.json says it for everything else: a pattern for what it
-    has, one for what it has not, and the versions of each part that not all of them have."""
-    lent, kept, some = [], [], {}
-    for part in filter(decided, measured):
-        versions = having(part, car)
-        (lent if versions else kept).append(part)
-        if versions and len(versions) < len(VERSIONS[car]):
+def lent_to(car, measured, fits):
+    """What a sister of the measured car gets of it, given as group/node: what equipment.json decides, and for everything
+    else its own fits.json. A pattern for all of these parts, and the versions of those that not every version has."""
+    yes, no = ([re.compile(pattern) for pattern in fits[key]] for key in ("fits", "not"))
+    lent, some = [], {}
+    for part in measured:
+        if decided(part):
+            versions = having(part, car)
+        else:
+            versions = VERSIONS[car] if any(one.search(part) for one in yes) and not any(one.search(part) for one in no) else ()
+        if versions:
+            lent.append(part)
+        if 0 < len(versions) < len(VERSIONS[car]):
             some[part] = versions
-    return *(f"^({'|'.join(parts)})$" for parts in (lent, kept)), some
+    return f"^({'|'.join(lent)})$", some
 
 
 def looks_of(group, name, materials):

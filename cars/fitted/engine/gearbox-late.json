@@ -1,0 +1,768 @@
+{
+  "how": "For one turn of the crankshaft in its running direction a part in 'turns' makes that many turns about its axis: right-handed about 'direction', point and direction in metres in the car's frame, clutch engaged, car driving straight. 'slides' move a part (metres, car's frame) and 'swings' tilt one (degrees, right-handed about an axis) when a gear is chosen. The parts in drivetrain.glb stand in neutral with all teeth meshing; if every part turns from there, they keep meshing. teeth: [driven, driving] of each pair in the power's way. N is neutral, R reverse.",
+  "gears": {
+    "N": {
+      "ratio": null,
+      "power": []
+    },
+    "1": {
+      "ratio": 3.6519,
+      "printed": 3.652,
+      "teeth": [
+        [
+          34,
+          18
+        ],
+        [
+          29,
+          15
+        ]
+      ],
+      "overall": 12.088,
+      "power": [
+        "input-shaft-late",
+        "layshaft-late",
+        "gear-first",
+        "synchro-first-second",
+        "main-shaft"
+      ]
+    },
+    "2": {
+      "ratio": 2.1353,
+      "printed": 2.135,
+      "teeth": [
+        [
+          34,
+          18
+        ],
+        [
+          26,
+          23
+        ]
+      ],
+      "overall": 7.068,
+      "power": [
+        "input-shaft-late",
+        "layshaft-late",
+        "gear-second-late",
+        "synchro-first-second",
+        "main-shaft"
+      ]
+    },
+    "3": {
+      "ratio": 1.3678,
+      "printed": 1.368,
+      "teeth": [
+        [
+          34,
+          18
+        ],
+        [
+          21,
+          29
+        ]
+      ],
+      "overall": 4.527,
+      "power": [
+        "input-shaft-late",
+        "layshaft-late",
+        "gear-third",
+        "synchro-third-fourth",
+        "main-shaft"
+      ]
+    },
+    "4": {
+      "ratio": 1.0,
+      "printed": 1,
+      "teeth": [],
+      "overall": 3.31,
+      "power": [
+        "input-shaft-late",
+        "synchro-third-fourth",
+        "main-shaft"
+      ]
+    },
+    "R": {
+      "ratio": 3.6597,
+      "printed": 3.66,
+      "teeth": [
+        [
+          34,
+          18
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          31,
+          18
+        ]
+      ],
+      "overall": 12.114,
+      "power": [
+        "input-shaft-late",
+        "layshaft-late",
+        "reverse-idler",
+        "synchro-first-second",
+        "main-shaft"
+      ]
+    }
+  },
+  "final-drive": {
+    "ratio": 3.31,
+    "teeth": [
+      [
+        43,
+        13
+      ]
+    ]
+  },
+  "differential": {
+    "note": "In a bend the side gears turn at different speeds; the spider gears then turn on the pin.",
+    "teeth": {
+      "side-gear": 16,
+      "spider-gear": 10
+    }
+  },
+  "axes": {
+    "gearbox": {
+      "point": [
+        0.0045,
+        0.35184,
+        1.05702
+      ],
+      "direction": [
+        -0.017187,
+        -0.075059,
+        -0.997031
+      ]
+    },
+    "layshaft": {
+      "point": [
+        0.00602,
+        0.28006,
+        1.0624
+      ],
+      "direction": [
+        -0.017187,
+        -0.075059,
+        -0.997031
+      ]
+    },
+    "reverse-idler": {
+      "point": [
+        0.04801,
+        0.30049,
+        1.06013
+      ],
+      "direction": [
+        -0.017187,
+        -0.075059,
+        -0.997031
+      ]
+    },
+    "speedometer": {
+      "point": [
+        -0.00361,
+        0.28265,
+        0.55085
+      ],
+      "direction": [
+        0.99963,
+        0.01975,
+        -0.018719
+      ]
+    },
+    "propshaft": {
+      "point": [
+        -0.00992,
+        0.28886,
+        0.22051
+      ],
+      "direction": [
+        -0.004931,
+        -0.040211,
+        -0.999179
+      ]
+    },
+    "pinion": {
+      "point": [
+        -0.016,
+        0.25145,
+        -1.29025
+      ],
+      "direction": [
+        -0.0,
+        0.043619,
+        -0.999048
+      ]
+    },
+    "rear-axle": {
+      "point": [
+        0.0,
+        0.28,
+        -1.289
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "universal-joints": {
+    "how": "A joint's cross stands in two forks at once. Turn 'propshaft-fork' (a direction, as the GLB shows it) with the propshaft: that is the cross's own x axis. Its y axis is the partner's axis crossed with x, made one long, where the partner's axis is 'direction' in 'axes' with its sign turned round. Its z axis is x crossed with y. Its middle stays at 'centre'.",
+    "propshaft-joint-front": {
+      "centre": [
+        -0.00992,
+        0.28886,
+        0.22051
+      ],
+      "propshaft-fork": [
+        0.999988,
+        -0.000198,
+        -0.004927
+      ],
+      "partner": "gearbox"
+    },
+    "propshaft-joint-rear": {
+      "centre": [
+        -0.016,
+        0.23928,
+        -1.01151
+      ],
+      "propshaft-fork": [
+        0.999988,
+        -0.000198,
+        -0.004927
+      ],
+      "partner": "pinion"
+    }
+  },
+  "swings": {
+    "reverse-lever": {
+      "point": [
+        0.0634,
+        0.3636,
+        0.74219
+      ],
+      "direction": [
+        -0.99963,
+        -0.01975,
+        0.018719
+      ],
+      "degrees": {
+        "R": 22.02
+      }
+    },
+    "gear-lever-four": {
+      "point": [
+        -0.00982,
+        0.38079,
+        0.32291
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "degrees": {
+        "1": 9,
+        "2": -9,
+        "3": 9,
+        "R": 9,
+        "4": -9
+      }
+    },
+    "gear-knob-round": {
+      "point": [
+        -0.00982,
+        0.38079,
+        0.32291
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "degrees": {
+        "1": 9,
+        "2": -9,
+        "3": 9,
+        "R": 9,
+        "4": -9
+      }
+    }
+  },
+  "turns": {
+    "clutch-disc": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "R": 1,
+        "4": 1
+      }
+    },
+    "clutch-pressure-plate": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "R": 1,
+        "4": 1
+      }
+    },
+    "input-shaft-late": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "R": 1,
+        "4": 1
+      }
+    },
+    "layshaft-late": {
+      "axis": "layshaft",
+      "per_crank_turn": {
+        "N": -0.52941176,
+        "1": -0.52941176,
+        "2": -0.52941176,
+        "3": -0.52941176,
+        "R": -0.52941176,
+        "4": -0.52941176
+      }
+    },
+    "gear-first": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.27383367,
+        "1": 0.27383367,
+        "2": 0.27383367,
+        "3": 0.27383367,
+        "R": 0.27383367,
+        "4": 0.27383367
+      }
+    },
+    "gear-second-late": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.46832579,
+        "1": 0.46832579,
+        "2": 0.46832579,
+        "3": 0.46832579,
+        "R": 0.46832579,
+        "4": 0.46832579
+      }
+    },
+    "gear-third": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.73109244,
+        "1": 0.73109244,
+        "2": 0.73109244,
+        "3": 0.73109244,
+        "R": 0.73109244,
+        "4": 0.73109244
+      }
+    },
+    "reverse-idler": {
+      "axis": "reverse-idler",
+      "per_crank_turn": {
+        "N": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "R": 0.47058824,
+        "4": 0
+      }
+    },
+    "speedometer-gear": {
+      "axis": "speedometer",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.17603593,
+        "2": 0.30106658,
+        "3": 0.469988,
+        "R": -0.17565736,
+        "4": 0.64285714
+      }
+    },
+    "main-shaft": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "synchro-first-second": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "synchro-third-fourth": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "baulk-rings-first-second": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "baulk-rings-third-fourth": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "propshaft-slip-yoke": {
+      "axis": "gearbox",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "propshaft": {
+      "axis": "propshaft",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "pinion": {
+      "axis": "pinion",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "pinion-flange": {
+      "axis": "pinion",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.27383367,
+        "2": 0.46832579,
+        "3": 0.73109244,
+        "R": -0.27324478,
+        "4": 1.0
+      }
+    },
+    "crown-wheel": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "differential-case": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "cross-pin": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "spider-gear-upper": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "spider-gear-lower": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "side-gear-left": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "side-gear-right": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "half-shaft-left": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "half-shaft-right": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "rear-brake-drum-left": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "rear-brake-drum-right": {
+      "axis": "rear-axle",
+      "per_crank_turn": {
+        "N": 0.0,
+        "1": 0.08272921,
+        "2": 0.14148815,
+        "3": 0.22087385,
+        "R": -0.08255129,
+        "4": 0.3021148
+      }
+    },
+    "layshaft-bearing-four": {
+      "axis": "layshaft",
+      "per_crank_turn": {
+        "N": -0.30255882,
+        "1": -0.30255882,
+        "2": -0.30255882,
+        "3": -0.30255882,
+        "R": -0.30255882,
+        "4": -0.30255882
+      }
+    }
+  },
+  "slides": {
+    "synchro-first-second": {
+      "1": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "2": [
+        0.00015,
+        0.00068,
+        0.00897
+      ]
+    },
+    "selector-fork-first-second": {
+      "1": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "2": [
+        0.00015,
+        0.00068,
+        0.00897
+      ]
+    },
+    "synchro-third-fourth": {
+      "3": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "4": [
+        0.00015,
+        0.00068,
+        0.00897
+      ]
+    },
+    "selector-fork-third-fourth": {
+      "3": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "4": [
+        0.00015,
+        0.00068,
+        0.00897
+      ]
+    },
+    "selector-rail": {
+      "1": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "2": [
+        0.00015,
+        0.00068,
+        0.00897
+      ],
+      "3": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "4": [
+        0.00015,
+        0.00068,
+        0.00897
+      ],
+      "R": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ]
+    },
+    "selector-interlock": {
+      "1": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "2": [
+        0.00015,
+        0.00068,
+        0.00897
+      ],
+      "3": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ],
+      "4": [
+        0.00015,
+        0.00068,
+        0.00897
+      ],
+      "R": [
+        -0.00015,
+        -0.00068,
+        -0.00897
+      ]
+    },
+    "reverse-idler": {
+      "R": [
+        0.00046,
+        0.00199,
+        0.02642
+      ]
+    }
+  },
+  "gear-lever": {
+    "pivot": [
+      -0.00982,
+      0.38079,
+      0.32291
+    ],
+    "pattern": [
+      [
+        "R",
+        "1",
+        "3"
+      ],
+      [
+        null,
+        "2",
+        "4"
+      ]
+    ],
+    "degrees_fore_and_aft": 9,
+    "degrees_between_gates": 6
+  },
+  "joint-angles": {
+    "front": 2.1,
+    "rear": 4.8,
+    "note": "degrees, measured in the photos to about 0.5"
+  },
+  "tooth-counts-from": "Input and second inferred from 1981 ratios and catalogue pp.321\u2013322. Other pairs from manual pp.149\u2013150. Idler estimated."
+}

@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import { figure, t } from '../../lang';
-import { GEARS } from '../../viewer/car/drive';
 import { STROKES } from '../../viewer/car/markers';
 import { Note } from './Dock';
 import styles from './Running.module.css';
@@ -17,7 +16,7 @@ export function Running() {
     <div className={styles.running}>
       <Note className={styles.gears}>
         <span>{t('Gear')}</span>
-        {GEARS.map((one) => (
+        {engine.gears.map((one) => (
           <button key={one} type="button" aria-pressed={one === gear} onClick={() => engine.change(one)}>
             {one}
           </button>

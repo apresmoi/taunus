@@ -2929,6 +2929,2955 @@
     0.0
    ],
    "step": 4
+  },
+  "air-filter-housing-cross-single": {
+   "group": "accessories",
+   "name": "Air cleaner with transverse inlet",
+   "es": "Carcasa de filtro de aire con toma transversal",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "blue enamel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 81BR-9600 A/B. Measured lid and rim. Snorkel and lettering estimated from bay-2300-late-ac-steering.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.008,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-housing-cross-twin": {
+   "group": "accessories",
+   "name": "Air cleaner with transverse inlet",
+   "es": "Carcasa de filtro de aire con toma transversal",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "blue enamel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 81BR-9600 A/B. Measured lid and rim. Snorkel and lettering estimated from bay-2300-late-ac-steering.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.008,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-label-20": {
+   "group": "accessories",
+   "name": "2.0 air cleaner decal",
+   "es": "Calcomanía 2.0 del filtro de aire",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Ford 277–278, 81BR-9600 A/B. Measured lid and rim. Snorkel and lettering estimated from bay-2300-late-ac-steering.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.028,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-label-23": {
+   "group": "accessories",
+   "name": "2.3 air cleaner decal",
+   "es": "Calcomanía 2.3 del filtro de aire",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Ford 277–278, 81BR-9600 A/B. Measured lid and rim. Snorkel and lettering estimated from bay-2300-late-ac-steering.",
+   "versions": [
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.028,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breather-hose-cross": {
+   "group": "accessories",
+   "name": "Air cleaner to oil cap hose",
+   "es": "Manguera de respiradero a tapa de aceite",
+   "id": "crankcase-breather",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford 279, bay-l-1980-2000-elbow. Estimated route to measured filler cap.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.019,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-base-gasket-galileo": {
+   "group": "accessories",
+   "name": "Single throat adaptor",
+   "es": "Adaptador de una boca",
+   "id": "inlet-manifold",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.04,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-throttle-body-galileo": {
+   "group": "accessories",
+   "name": "Throttle housing",
+   "es": "Base del carburador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-idle-screws-galileo": {
+   "group": "accessories",
+   "name": "Idle mixture screw",
+   "es": "Tornillo de mezcla de ralentí",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.046,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-body-galileo": {
+   "group": "accessories",
+   "name": "Main casting and float bowl",
+   "es": "Cuerpo con cuba",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-cover-gasket-galileo": {
+   "group": "accessories",
+   "name": "Bowl gasket",
+   "es": "Junta de tapa de cuba",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-cover-galileo": {
+   "group": "accessories",
+   "name": "Air horn and bowl lid",
+   "es": "Tapa de cuba y boca de aire",
+   "id": "carburettor-cover",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-float-galileo": {
+   "group": "accessories",
+   "name": "Hinged float and needle",
+   "es": "Flotante y punzúa",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-power-valve-galileo": {
+   "group": "accessories",
+   "name": "Power valve",
+   "es": "Válvula de potencia",
+   "id": "power-valve",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-accelerator-pump-galileo": {
+   "group": "accessories",
+   "name": "Plunger pump and rocker",
+   "es": "Bomba de pique y balancín",
+   "id": "accelerator-pump",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.032,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-venturi-galileo": {
+   "group": "accessories",
+   "name": "Venturi and auxiliary diffuser",
+   "es": "Difusor y centrador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-galileo": {
+   "group": "accessories",
+   "name": "Slotted air corrector",
+   "es": "Surtidor de aire",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-valves-galileo": {
+   "group": "accessories",
+   "name": "Throttle butterfly and spindle",
+   "es": "Mariposa y eje de aceleración",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-plate-galileo": {
+   "group": "accessories",
+   "name": "Choke butterfly",
+   "es": "Mariposa del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-venturi-primary": {
+   "group": "accessories",
+   "name": "Venturi and auxiliary diffuser",
+   "es": "Difusor y centrador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-holder-primary": {
+   "group": "accessories",
+   "name": "Jet well",
+   "es": "Portasurtidor",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-primary": {
+   "group": "accessories",
+   "name": "Slotted air corrector",
+   "es": "Surtidor de aire",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-valves-primary": {
+   "group": "accessories",
+   "name": "Throttle butterfly and spindle",
+   "es": "Mariposa y eje de aceleración",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-plate-primary": {
+   "group": "accessories",
+   "name": "Choke butterfly",
+   "es": "Mariposa del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-venturi-secondary": {
+   "group": "accessories",
+   "name": "Venturi and auxiliary diffuser",
+   "es": "Difusor y centrador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-holder-secondary": {
+   "group": "accessories",
+   "name": "Jet well",
+   "es": "Portasurtidor",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-secondary": {
+   "group": "accessories",
+   "name": "Slotted air corrector",
+   "es": "Surtidor de aire",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-valves-secondary": {
+   "group": "accessories",
+   "name": "Throttle butterfly and spindle",
+   "es": "Mariposa y eje de aceleración",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-plate-secondary": {
+   "group": "accessories",
+   "name": "Choke butterfly",
+   "es": "Mariposa del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-linkage-galileo": {
+   "group": "accessories",
+   "name": "Throttle lever and return spring",
+   "es": "Palanca y resorte de aceleración",
+   "id": "throttle-cable",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.037,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-spindle-galileo": {
+   "group": "accessories",
+   "name": "Choke spindle",
+   "es": "Eje del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.038,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-linkage-progressive": {
+   "group": "accessories",
+   "name": "Throttle lever and return spring",
+   "es": "Palanca y resorte de aceleración",
+   "id": "throttle-cable",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-spindle-progressive": {
+   "group": "accessories",
+   "name": "Choke spindle",
+   "es": "Eje del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-cable-single": {
+   "group": "accessories",
+   "name": "Manual choke cable and lever",
+   "es": "Cable y palanca de cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford 264–266, manual 135–141, carb-spacer-taunus. Estimated around measured manifold and fuel connection.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.046,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "automatic-choke-progressive": {
+   "group": "accessories",
+   "name": "Water heated choke",
+   "es": "Cebador automático",
+   "id": "automatic-choke",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "ghia"
+   ],
+   "explode": [
+    0.028,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-manifold-cast": {
+   "group": "accessories",
+   "name": "Cast exhaust manifold",
+   "es": "Múltiple de escape de fundición",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 249,
+     "fig": "33"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "photo",
+   "source": "74BR-9430-A, exhaust-cast-taunus. Port centres measured, depth estimated.",
+   "versions": [
+    "l",
+    "ghia"
+   ],
+   "explode": [
+    -0.028,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-flange-bolts-cast": {
+   "group": "accessories",
+   "name": "Manifold bolts",
+   "es": "Bulones del múltiple",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 249,
+     "fig": "35"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Measured hole positions, Ford p. 249.",
+   "versions": [
+    "l",
+    "ghia"
+   ],
+   "explode": [
+    -0.017,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-rear-hook": {
+   "group": "systems",
+   "name": "Rear silencer hook",
+   "es": "Gancho del silenciador trasero",
+   "id": "exhaust-rear-hanger",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "21"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford p. 172, detail C. Hook length estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-front-flange-standard": {
+   "group": "systems",
+   "name": "Outlet flanges, gasket and fasteners",
+   "es": "Bridas de salida con junta y fijaciones",
+   "id": "exhaust-front-flange",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "3"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "l",
+    "ghia"
+   ],
+   "explode": [
+    -0.034,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-front-pipe-standard": {
+   "group": "systems",
+   "name": "Front pipe",
+   "es": "Caño de escape delantero",
+   "id": "exhaust-front-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "l",
+    "ghia"
+   ],
+   "explode": [
+    -0.011,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-clamp-1": {
+   "group": "systems",
+   "name": "U-bolt clamp",
+   "es": "Abrazadera en U",
+   "id": "exhaust-clamp",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "10"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford p. 172, detail B. Locations estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.029,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-clamp-2": {
+   "group": "systems",
+   "name": "U-bolt clamp",
+   "es": "Abrazadera en U",
+   "id": "exhaust-clamp",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "10"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford p. 172, detail B. Locations estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.047,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-front-silencer-ford": {
+   "group": "systems",
+   "name": "Front silencer",
+   "es": "Silenciador delantero",
+   "id": "exhaust-front-silencer",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "11"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.022,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-middle-pipe-ford": {
+   "group": "systems",
+   "name": "Middle pipe",
+   "es": "Caño intermedio",
+   "id": "exhaust-middle-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "11"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.032,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-rear-pipe-ford": {
+   "group": "systems",
+   "name": "Over-axle pipe",
+   "es": "Caño sobre el puente trasero",
+   "id": "exhaust-rear-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.078,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-rear-silencer-standard": {
+   "group": "systems",
+   "name": "Rear silencer",
+   "es": "Silenciador trasero",
+   "id": "exhaust-rear-silencer",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "l",
+    "ghia"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-tail-pipe-standard": {
+   "group": "systems",
+   "name": "Tailpipe",
+   "es": "Caño de salida",
+   "id": "exhaust-tail-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "l",
+    "ghia"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-front-flange-sp": {
+   "group": "systems",
+   "name": "Outlet flanges, gasket and fasteners",
+   "es": "Bridas de salida con junta y fijaciones",
+   "id": "exhaust-front-flange",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "3"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "ghia-s"
+   ],
+   "explode": [
+    -0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-headers-sp": {
+   "group": "accessories",
+   "name": "Paired exhaust headers",
+   "es": "Múltiple de escape tubular",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "48"
+    }
+   ],
+   "material": "painted steel tube",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "ghia-s"
+   ],
+   "explode": [
+    -0.036,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-front-collector-sp": {
+   "group": "systems",
+   "name": "Twin downpipe",
+   "es": "Bajada doble",
+   "id": "exhaust-front-collector",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "49"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "ghia-s"
+   ],
+   "explode": [
+    -0.049,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-front-pipe-sp": {
+   "group": "systems",
+   "name": "Front pipe",
+   "es": "Caño de escape delantero",
+   "id": "exhaust-front-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "ghia-s"
+   ],
+   "explode": [
+    -0.004,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-rear-silencer-sp": {
+   "group": "systems",
+   "name": "Rear silencer",
+   "es": "Silenciador trasero",
+   "id": "exhaust-rear-silencer",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-tail-pipe-sp": {
+   "group": "systems",
+   "name": "Tailpipe",
+   "es": "Caño de salida",
+   "id": "exhaust-tail-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "valve-cover-oval-blue": {
+   "group": "engine",
+   "name": "Embossed Ford oval",
+   "es": "Óvalo estampado de tapa de válvulas",
+   "id": "valve-cover",
+   "catalogue": [],
+   "material": "blue enamel",
+   "exact": "estimated",
+   "source": "Cam cover crown measured. Relief estimated from bay-l-1980-2000-elbow and bay-1980-canister-distributor.",
+   "versions": [
+    "l",
+    "ghia"
+   ],
+   "explode": [
+    0.001,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "valve-cover-oval-bright": {
+   "group": "engine",
+   "name": "Embossed Ford oval",
+   "es": "Óvalo estampado de tapa de válvulas",
+   "id": "valve-cover",
+   "catalogue": [],
+   "material": "chromed metal",
+   "exact": "estimated",
+   "source": "Cam cover crown measured. Relief estimated from bay-l-1980-2000-elbow and bay-1980-canister-distributor.",
+   "versions": [
+    "ghia-s"
+   ],
+   "explode": [
+    0.001,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-housing": {
+   "group": "accessories",
+   "name": "Distributor body",
+   "es": "Cuerpo del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.042,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-terminals": {
+   "group": "accessories",
+   "name": "Cap electrodes and carbon brush",
+   "es": "Electrodos y carbón de la tapa",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-rotor": {
+   "group": "accessories",
+   "name": "Distributor rotor",
+   "es": "Rotor del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.042,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-plate": {
+   "group": "accessories",
+   "name": "Breaker plate",
+   "es": "Placa portaplatinos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-cam": {
+   "group": "accessories",
+   "name": "Four-lobe cam",
+   "es": "Leva de cuatro lóbulos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-arm": {
+   "group": "accessories",
+   "name": "Breaker arm and rubbing block",
+   "es": "Martillo de platinos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-moving-point": {
+   "group": "accessories",
+   "name": "Moving contact",
+   "es": "Platino móvil",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "polished aluminium",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-fixed-point": {
+   "group": "accessories",
+   "name": "Stationary contact",
+   "es": "Platino fijo",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "polished aluminium",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-spring": {
+   "group": "accessories",
+   "name": "Contact spring",
+   "es": "Fleje de platinos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.045,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-weight-a": {
+   "group": "accessories",
+   "name": "Centrifugal weight",
+   "es": "Contrapeso de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-return-a": {
+   "group": "accessories",
+   "name": "Advance spring",
+   "es": "Resorte de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-weight-b": {
+   "group": "accessories",
+   "name": "Centrifugal weight",
+   "es": "Contrapeso de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-return-b": {
+   "group": "accessories",
+   "name": "Advance spring",
+   "es": "Resorte de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-carrier": {
+   "group": "accessories",
+   "name": "Advance weight carrier",
+   "es": "Portacontrapesos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-condenser": {
+   "group": "accessories",
+   "name": "Ignition condenser",
+   "es": "Condensador del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-terminal": {
+   "group": "accessories",
+   "name": "Insulated primary terminal",
+   "es": "Borne aislado del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.046,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-coil-wire": {
+   "group": "accessories",
+   "name": "Coil negative lead",
+   "es": "Cable de bobina a platinos",
+   "id": "ignition-module-cable",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured coil negative stud and harness route. Single wire and ends estimated, manual 257.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.073,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "crankshaft-pulley-single": {
+   "group": "accessories",
+   "name": "Single-groove crankshaft pulley",
+   "es": "Polea de cigüeñal de un canal",
+   "id": "crankshaft-pulley",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Catalogue 260, measured hub and 10 mm fan belt. Web estimated.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.002,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "battery-45": {
+   "group": "accessories",
+   "name": "12 V 45 Ah battery",
+   "es": "Batería de 12 V 45 Ah",
+   "id": "battery",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Owner manual 103, measured tray and posts. Common case estimated.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.082,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "battery-55": {
+   "group": "accessories",
+   "name": "12 V 55 Ah battery",
+   "es": "Batería de 12 V 55 Ah",
+   "id": "battery",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Owner manual 103, measured tray and posts. Common case estimated.",
+   "versions": [
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.082,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "battery-foot-clamp": {
+   "group": "accessories",
+   "name": "Battery foot clamp",
+   "es": "Traba inferior de batería",
+   "id": "battery-foot-clamp",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Catalogue 198. Lower wedge and screw estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.064,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-drain-hose": {
+   "group": "systems",
+   "name": "Radiator overflow tube",
+   "es": "Manguera de rebalse del radiador",
+   "id": "coolant-overflow-tank",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Catalogue 168, measured neck and estimated open end from bay-1980-canister-distributor.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-cap-81": {
+   "group": "systems",
+   "name": "Radiator pressure cap",
+   "es": "Tapa de radiador",
+   "id": "radiator-cap",
+   "catalogue": [],
+   "material": "polished aluminium",
+   "exact": "estimated",
+   "source": "Catalogue 168, measured neck. Top estimated from bay-sp-early-chrome-headers.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.017,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-support-plate": {
+   "group": "structure",
+   "name": "Vehicle identification plate",
+   "es": "Placa de identificación",
+   "id": "radiator-support-plate",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Blank plate from id-plate-radiator-support. Estimated size on measured crossmember.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-box-74": {
+   "group": "accessories",
+   "name": "Nine-way fuse box",
+   "es": "Caja de nueve fusibles",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-box-cover-74": {
+   "group": "accessories",
+   "name": "Fuse box lid",
+   "es": "Tapa de fusiblera",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "clear plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-1-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-2-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-3-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-4-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-5-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-6-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-7-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-8-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-9-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "gearbox-case-four": {
+   "group": "drivetrain",
+   "name": "Gearbox case",
+   "es": "Carcasa de la caja",
+   "id": "gearbox-case",
+   "catalogue": [
+    {
+     "page": 317,
+     "fig": 2
+    }
+   ],
+   "material": "cast iron",
+   "exact": "estimated",
+   "source": "Four-speed case 74BR-7005-D and extension 74BR-7A039-C. Section from manual p.152, proportions from four-bell and four-tail. Measured bell and crossmember interfaces.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    -0.06,
+    -0.76
+   ],
+   "step": 4
+  },
+  "gearbox-extension-four": {
+   "group": "drivetrain",
+   "name": "Gearbox extension housing",
+   "es": "Extensión de la caja",
+   "id": "gearbox-extension",
+   "catalogue": [
+    {
+     "page": 317,
+     "fig": 13
+    }
+   ],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Four-speed case 74BR-7005-D and extension 74BR-7A039-C. Section from manual p.152, proportions from four-bell and four-tail. Measured bell and crossmember interfaces.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    -0.06,
+    -1.0
+   ],
+   "step": 4
+  },
+  "gearbox-cover-four": {
+   "group": "drivetrain",
+   "name": "Gearbox top cover",
+   "es": "Tapa de la caja",
+   "id": "gearbox-cover",
+   "catalogue": [
+    {
+     "page": 317,
+     "fig": 17
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "71WG-7211-BB, ten screws. Pressings estimated from four-lid.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    0.62,
+    -0.76
+   ],
+   "step": 4
+  },
+  "layshaft-pin-four": {
+   "group": "drivetrain",
+   "name": "Layshaft spindle",
+   "es": "Árbol intermediario",
+   "id": "layshaft-pin",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 32
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Four-speed case 74BR-7005-D and extension 74BR-7A039-C. Section from manual p.152, proportions from four-bell and four-tail. Measured bell and crossmember interfaces.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.42,
+    0.02,
+    -0.76
+   ],
+   "step": 4
+  },
+  "layshaft-bearing-four": {
+   "group": "drivetrain",
+   "name": "Layshaft needle rollers and spacers",
+   "es": "Rodillos y espaciadores del eje quíntuple",
+   "id": "layshaft-bearing",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 30
+    },
+    {
+     "page": 320,
+     "fig": 31
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Catalogue p.322, 21 needles at each end. Spacers and length estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.3,
+    0.02,
+    -0.85
+   ],
+   "step": 4
+  },
+  "layshaft-late": {
+   "group": "drivetrain",
+   "name": "Layshaft cluster, 34, 29, 23, 16 and 15 teeth",
+   "es": "Tren fijo de engranajes",
+   "id": "layshaft",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 35
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "80BR-7003-A. Input and second counts inferred from Ford ratios and changed parts on pp.321–322.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.3,
+    0.02,
+    -0.76
+   ],
+   "step": 4
+  },
+  "input-shaft-late": {
+   "group": "drivetrain",
+   "name": "Input shaft with fourth gear, 18 teeth",
+   "es": "Árbol primario",
+   "id": "input-shaft",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 2
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "80BR-7003-A. Input and second counts inferred from Ford ratios and changed parts on pp.321–322.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    0.3,
+    -0.58
+   ],
+   "step": 4
+  },
+  "gear-second-late": {
+   "group": "drivetrain",
+   "name": "Second gear, 26 teeth",
+   "es": "Piñón de 2ª velocidad",
+   "id": "gear-second",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 11
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "80BR-7003-A. Input and second counts inferred from Ford ratios and changed parts on pp.321–322.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    0.42,
+    -0.752
+   ],
+   "step": 4
+  },
+  "floor-boot-1981": {
+   "group": "structure",
+   "name": "Boot floor",
+   "es": "Piso de baúl",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "2"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Measured pressing extended behind the spare to the Ghia boot frame. Bolt centres unchanged.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    -0.42,
+    -0.35
+   ],
+   "step": 4
+  },
+  "floor-boot-left-1981": {
+   "group": "structure",
+   "name": "Raised side of the boot floor with its side extension, left",
+   "es": "Lateral y extensión de piso de baúl izquierdos",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "2"
+    },
+    {
+     "page": 21,
+     "fig": "13"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Measured pressing extended behind the spare to the Ghia boot frame. Bolt centres unchanged.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.3,
+    -0.42,
+    -0.35
+   ],
+   "step": 4
+  },
+  "floor-boot-right-1981": {
+   "group": "structure",
+   "name": "Raised side of the boot floor with its side extension and the fuel filler's tube, right",
+   "es": "Lateral y extensión de piso de baúl derechos, con tubo de llenado",
+   "id": "floor",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "2"
+    },
+    {
+     "page": 21,
+     "fig": "13"
+    },
+    {
+     "page": 21,
+     "fig": "18"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Measured pressing extended behind the spare to the Ghia boot frame. Bolt centres unchanged.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.3,
+    -0.42,
+    -0.35
+   ],
+   "step": 4
+  },
+  "rear-beam-1981": {
+   "group": "structure",
+   "name": "Inner panel across the rear end of the boot floor",
+   "es": "Travesaño de panel de piso trasero",
+   "id": "rear-beam",
+   "catalogue": [
+    {
+     "page": 21,
+     "fig": "11"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Measured pressing extended behind the spare to the Ghia boot frame. Bolt centres unchanged.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    -0.1,
+    -0.62
+   ],
+   "step": 4
+  },
+  "rear-rail-extension-left-1981": {
+   "group": "structure",
+   "name": "Rear end of the rear rail, left",
+   "es": "Extensión larguero trasero izquierdo",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "10"
+    },
+    {
+     "page": 19,
+     "fig": "12"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Measured pressing extended behind the spare to the Ghia boot frame. Bolt centres unchanged.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.1,
+    -0.58,
+    -0.35
+   ],
+   "step": 4
+  },
+  "rear-rail-extension-right-1981": {
+   "group": "structure",
+   "name": "Rear end of the rear rail, right",
+   "es": "Extensión larguero trasero derecho",
+   "id": "body-rails",
+   "catalogue": [
+    {
+     "page": 19,
+     "fig": "9"
+    },
+    {
+     "page": 19,
+     "fig": "12"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Measured pressing extended behind the spare to the Ghia boot frame. Bolt centres unchanged.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.1,
+    -0.58,
+    -0.35
+   ],
+   "step": 4
+  },
+  "rear-bumper-arms-1981": {
+   "group": "structure",
+   "name": "Arms of the rear bumper",
+   "es": "Brazos de paragolpe trasero",
+   "id": "rear-bumper-arms",
+   "catalogue": [
+    {
+     "page": 99,
+     "fig": "21"
+    },
+    {
+     "page": 99,
+     "fig": "9"
+    },
+    {
+     "page": 99,
+     "fig": "20"
+    },
+    {
+     "page": 99,
+     "fig": "10"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Measured pressing extended behind the spare to the Ghia boot frame. Bolt centres unchanged.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    -0.06,
+    -0.8
+   ],
+   "step": 4
+  },
+  "loom-tail-1981": {
+   "group": "wiring",
+   "name": "Loom across the boot to the lamp on the passenger's side",
+   "es": "Ramal por el baúl a la luz trasera derecha",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "24"
+    },
+    {
+     "page": 204,
+     "fig": "8"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured harness routed to Ghia rear skirt and heated window. Hidden slack estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0,
+    0.3,
+    -0.45
+   ],
+   "step": 4
+  },
+  "loom-number-plate-1981": {
+   "group": "wiring",
+   "name": "Wires to the number plate lamps",
+   "es": "Cables a las luces de patente",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 204,
+     "fig": "15"
+    },
+    {
+     "page": 205,
+     "fig": "15"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured harness routed to Ghia rear skirt and heated window. Hidden slack estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0,
+    -0.1,
+    -0.6
+   ],
+   "step": 4
+  },
+  "loom-rear-window-1981": {
+   "group": "wiring",
+   "name": "Wires of the heated rear window",
+   "es": "Cables de la luneta térmica",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": "71"
+    },
+    {
+     "page": 197,
+     "fig": "68"
+    },
+    {
+     "page": 197,
+     "fig": "65"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured harness routed to Ghia rear skirt and heated window. Hidden slack estimated.",
+   "versions": [
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.2,
+    0.35,
+    -0.3
+   ],
+   "step": 4
+  },
+  "loom-sill-1981": {
+   "group": "wiring",
+   "name": "Main loom along the driver's sill to the rear",
+   "es": "Mazo principal por el zócalo izquierdo hacia atrás",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": "24"
+    },
+    {
+     "page": 204,
+     "fig": "8"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured harness routed to Ghia rear skirt and heated window. Hidden slack estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.5,
+    0.05,
+    0
+   ],
+   "step": 4
+  },
+  "fuel-filler-neck-1981": {
+   "group": "systems",
+   "name": "Fuel filler neck",
+   "es": "Caño de llenado de combustible",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Measured tank and neck through the boot floor, upper end set back behind this body's flap.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.42,
+    -0.1,
+    -0.35
+   ],
+   "step": 4
+  },
+  "fuel-cap-1981": {
+   "group": "systems",
+   "name": "Fuel tank cap with lock",
+   "es": "Tapa de tanque de combustible",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured tank and neck through the boot floor, upper end set back behind this body's flap.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.66,
+    0.02,
+    -0.36
+   ],
+   "step": 4
+  },
+  "fuel-filler-seal-1981": {
+   "group": "systems",
+   "name": "Rubber seal round the filler neck, with two clamps",
+   "es": "Sello de tubo de llenado con abrazaderas",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "12"
+    },
+    {
+     "page": 169,
+     "fig": "13"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured tank and neck through the boot floor, upper end set back behind this body's flap.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.52,
+    -0.06,
+    -0.36
+   ],
+   "step": 4
+  },
+  "door-drains-driver-door-1981": {
+   "group": "structure",
+   "name": "Front door drains, left",
+   "es": "Desagües de puerta delantera izquierda",
+   "id": "door-drains",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": 23
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Catalogue p.63, spaced along the lower edge of the saloon door.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-drains-passenger-door-1981": {
+   "group": "structure",
+   "name": "Front door drains, right",
+   "es": "Desagües de puerta delantera derecha",
+   "id": "door-drains",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": 23
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Catalogue p.63, spaced along the lower edge of the saloon door.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-drains-rear-door-left-1981": {
+   "group": "structure",
+   "name": "Rear door drains, left",
+   "es": "Desagües de puerta trasera izquierda",
+   "id": "door-drains",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": 23
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Catalogue p.63, spaced along the lower edge of the saloon door.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-drains-rear-door-right-1981": {
+   "group": "structure",
+   "name": "Rear door drains, right",
+   "es": "Desagües de puerta trasera derecha",
+   "id": "door-drains",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": 23
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Catalogue p.63, spaced along the lower edge of the saloon door.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "loom-door-driver-switch": {
+   "group": "wiring",
+   "name": "Courtesy light switch lead, driver side",
+   "es": "Ramal de interruptor de puerta izquierda",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": 25
+    },
+    {
+     "page": 196,
+     "fig": 26
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured pillar switch leads without speaker branches.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "loom-door-passenger-switch": {
+   "group": "wiring",
+   "name": "Courtesy light switch lead, passenger side",
+   "es": "Ramal de interruptor de puerta derecha",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": 25
+    },
+    {
+     "page": 196,
+     "fig": 26
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured pillar switch leads without speaker branches.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "loom-roof-lamps-front": {
+   "group": "wiring",
+   "name": "Front interior lamp lead",
+   "es": "Ramal de luz interior delantera",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": 43
+    },
+    {
+     "page": 197,
+     "fig": 26
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured front branch up the windscreen pillar to the common lamp.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.066,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "rear-window-seal-1981": {
+   "group": "structure",
+   "name": "Rear window seal",
+   "es": "Burlete de luneta",
+   "id": "window-seals",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": 2
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Twin-lip section of the measured seal along the saloon glass.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "windscreen-seal-1981": {
+   "group": "structure",
+   "name": "Windscreen seal",
+   "es": "Burlete de parabrisas",
+   "id": "window-seals",
+   "catalogue": [
+    {
+     "page": 43,
+     "fig": 2
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Twin-lip section of the measured seal along the saloon glass.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.0,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "parcel-shelf-1981": {
+   "group": "structure",
+   "name": "Parcel shelf panel",
+   "es": "Panel portapaquetes",
+   "id": "parcel-shelf",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": 13
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Catalogue p.91. Saloon rear glass, wheel houses and parcel shelf trim determine the outline. Pressings estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "quarter-inner-panel-left-1981": {
+   "group": "structure",
+   "name": "Inner quarter and boot hinge support, left",
+   "es": "Panel interior trasero izquierdo",
+   "id": "quarter-inner-panel",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": 14
+    },
+    {
+     "page": 91,
+     "fig": 15
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Catalogue p.91. Saloon rear glass, wheel houses and parcel shelf trim determine the outline. Pressings estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "quarter-inner-panel-right-1981": {
+   "group": "structure",
+   "name": "Inner quarter and boot hinge support, right",
+   "es": "Panel interior trasero derecho",
+   "id": "quarter-inner-panel",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": 14
+    },
+    {
+     "page": 91,
+     "fig": 15
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Catalogue p.91. Saloon rear glass, wheel houses and parcel shelf trim determine the outline. Pressings estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "floor-side-left": {
+   "group": "structure",
+   "name": "Side of the rear floor, left",
+   "es": "Costado del piso trasero, izquierdo",
+   "id": "floor-side",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Between the measured edge of the floor and the wheel house of the body. Pressing estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "parcel-shelf-end-left-saloon": {
+   "group": "structure",
+   "name": "End of the parcel shelf, left",
+   "es": "Extremo de panel portapaquetes, izquierdo",
+   "id": "parcel-shelf-end",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": 14
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "In line with the measured board behind the backrest, down to the wheel house of the body. Pressing estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "floor-side-right": {
+   "group": "structure",
+   "name": "Side of the rear floor, right",
+   "es": "Costado del piso trasero, derecho",
+   "id": "floor-side",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Between the measured edge of the floor and the wheel house of the body. Pressing estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "parcel-shelf-end-right-saloon": {
+   "group": "structure",
+   "name": "End of the parcel shelf, right",
+   "es": "Extremo de panel portapaquetes, derecho",
+   "id": "parcel-shelf-end",
+   "catalogue": [
+    {
+     "page": 91,
+     "fig": 14
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "In line with the measured board behind the backrest, down to the wheel house of the body. Pressing estimated.",
+   "versions": [
+    "l",
+    "ghia",
+    "ghia-s"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "spare-wheel-1981-ghia-saloon-l": {
+   "group": "structure",
+   "name": "Spare wheel",
+   "es": "Llanta de auxilio",
+   "id": "spare-wheel",
+   "catalogue": [
+    {
+     "page": 163,
+     "fig": 1
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Catalogue p.164. Body's 13 inch wheel in the measured spare well.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.036,
+    0.2,
+    0.0
+   ],
+   "step": 4
   }
  }
 }

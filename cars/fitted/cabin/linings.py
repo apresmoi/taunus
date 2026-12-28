@@ -81,13 +81,18 @@ def insulation():
     return Mesh(points[used], faces.reshape(-1, 3))
 
 
-def wheel_trim():
+def wheel_trim(more=0):
+    """`more` makes it larger all round but towards the cabin, for the sheet that hides it from the road."""
     # [m] The rear door turns around the arch. [e] Carry the side of the seat pan
     # up to the shelf, returning behind the cushion at the measured wheel house.
     rows = [(258, -810, 653), (292, -836, 658), (365, -841, 653), (425, -858, 642), (504, -897, 620),
             (585, -972, 592), (660, -1063, 576), (720, -1102, 590), (800, -1135, 616),
             (860, -1153, 632), (925, -1169, 643)]
-    return loft([[(a, y, -1310), (a+18, y, -1310), (712, y, z-15), (695, y, z),
+    rows = [(y + (-more if i == 0 else more if i == len(rows) - 1 else 0), z + more, a + more) for i, (y, z, a) in enumerate(rows)]
+    # [b] It ends at the wheel house, a circle of 375 about y 290, z -1289, and [m] above that at the board behind the backrest.
+    def end(y):
+        return -1127 - .2525 * (y - 524) if y > 673 else -1289 + np.sqrt(383 ** 2 - (y - 290) ** 2)
+    return loft([[(a, y, end(y)), (a+18, y, end(y)), (712+more, y, z-15), (695, y, z),
                   (669, y, z), (a, y, z-48)] for y,z,a in rows])
 
 
@@ -189,7 +194,7 @@ def parts():
     yield Part("bulkhead-insulation", VERSIONS, "Bulkhead insulation", "Aislante de torpedo", insulation, "black board",
                id="bulkhead-insulation", source="Laid over the measured bulkhead. Outline estimated.")
     yield from pair("pillar-trim-wheel", SALOONS, "Rear wheel arch trim", "Tapizado de pasarruedas trasero",
-                    wheel_trim(), "panel cover", "pillar-trim", "Rear door contour and bench cut-out. Return estimated.")
+                    {"panel cover": wheel_trim(), "black board": wheel_trim(4)}, "", "pillar-trim", "Rear door contour and bench cut-out. Return estimated.")
     yield Part("carpet-rear-saloon", SALOONS, "Rear carpet extension", "Prolongación de alfombra trasera",
                carpet, "floor carpet", id="carpet", source="Measured carpet edge and underside of bench.")
     for side, label in (("left", "izquierdo"), ("right", "derecho")):

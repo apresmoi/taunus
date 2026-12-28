@@ -26,6 +26,9 @@
   ".*: white print": {"finish": "white print", "color": "#d9d8d0"},
   ".*: red print": {"finish": "white print", "color": "#b5281f"},
   ".*: yellow print": {"finish": "white print", "color": "#d8a02a"},
-  ".*: blue enamel": {"color": "#16336f"}
+  ".*: blue enamel": {"color": "#16336f"},
+  "valve-cover-oval-blue: blue enamel": {"finish": "painted steel", "color": "#2f6cb4"},
+  "air-filter-housing-.*: blue enamel": {"finish": "painted steel", "color": "#3b7fbf"},
+  "washer-tank-.*: white vinyl": {"finish": "yellowed plastic", "color": "#ece9d7"}
  }
 }

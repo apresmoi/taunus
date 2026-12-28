@@ -87,7 +87,7 @@ def painted(group, model, parts):
 
 def with_wheels(motions):
     """How everything behind the engine turns, and the road wheels with it: the front ones roll along."""
-    sys.path.insert(0, str(source / "body"))
+    sys.path.insert(0, str(ROOT / "cars" / fitted.MEASURED / "models/body"))  # all of them stand on the same wheels
     from measurements import HUB_Y, WHEELBASE
     motions["axes"]["front-wheels"] = {"point": [0, HUB_Y, WHEELBASE / 2], "direction": motions["axes"]["rear-axle"]["direction"]}
     for end, axis in (("front", "front-wheels"), ("rear", "rear-axle")):
@@ -154,7 +154,9 @@ def publish(folder, groups):
     if kept:
         plans.write_bytes(kept)
     factory = source / "ford/as-built.json"
-    spec = json.loads(factory.read_text()) if folder != PRIVATE and factory.exists() else {"omit": [], "parts": {}}
+    spec = json.loads(factory.read_text()) if factory.exists() else {"omit": [], "parts": {}}
+    # On the owner's computer the changed parts stay, for the car as it stands. Its versions have what Ford built.
+    changed = spec["omit"] if folder == PRIVATE else []
     found = {"groups": [], "parts": []}
     models = []
     for group, (title, model, described) in groups.items():
@@ -165,7 +167,7 @@ def publish(folder, groups):
             entry["paint"] = f"{folder}/{group}.bc7"
             shutil.copy(texture(group), target / entry["paint"])
         found["groups"].append(entry)
-        omit = [name for name in described["parts"] if any(fnmatchcase(f"{group}/{name}", pattern) for pattern in spec["omit"])]
+        omit = [name for name in described["parts"] if not changed and any(fnmatchcase(f"{group}/{name}", pattern) for pattern in spec["omit"])]
         models.append({"id": group, "model": str(model), "omit": omit})
         found["parts"] += [{"node": name, "group": group, **part, **looks_of(group, name, part, paint)} for name, part in described["parts"].items() if name not in omit]
         if group == "engine":
@@ -175,8 +177,9 @@ def publish(folder, groups):
     take = {key: part for key, part in spec["parts"].items() if part["group"] in groups}
     if take:
         models.append({"model": str(source / "ford/ford.glb"), "take": take})
-        found["parts"].extend({**part, **looks_of(part["group"], part["node"], part, None)} for part in take.values())
-        if "drive" in found:
+        built = [{**part, **looks_of(part["group"], part["node"], part, None)} for part in take.values()]
+        found["parts"].extend(built)
+        if "drive" in found and not changed:
             split_shaft(found["drive"])
     for part in found["parts"]:
         other, nodes = STAND_INS.get(part["group"], ("", []))
@@ -184,10 +187,14 @@ def publish(folder, groups):
             part["standIn"] = True
     if (fits := source.parent / "fits.json").exists():  # which parts it has in common with another car
         shared, base = json.loads(fits.read_text()), json.loads(ABOUT.read_text())["base"]
-        lent, kept, some = fitted.lent_to(CAR, measured_parts(base))
-        found["base"] = {"car": base, "fits": [*shared["fits"], lent], "not": [*shared["not"], kept], "versions": some, "looks": fitted.looks_by_version(CAR)}
+        lent, some = fitted.lent_to(CAR, measured_parts(base), shared)
+        found["base"] = {"car": base, "fits": [lent], "not": [], "versions": some, "looks": fitted.looks_by_version(CAR)}
+        for part in found["parts"]:  # what only stands in the bodywork until something better is there
+            if fitted.decided(name := f"{part['group']}/{part['node']}"):
+                part["versions"] = fitted.having(name, CAR)
         if FITTED.exists():
             entry, parts = fitted_parts()
+            found["drives"] = drives_of(CAR)
             models.append(entry)
             found["parts"] += parts
             here = {group["id"] for group in found["groups"]}
@@ -196,8 +203,12 @@ def publish(folder, groups):
         # Ford's versions share only some of what this car has.
         for part in found["parts"]:
             name = f"{part['group']}/{part['node']}"
-            versions = fitted.having(name, CAR)
-            if fitted.decided(name) and len(versions) < len(fitted.VERSIONS[CAR]):
+            versions = fitted.having(name, CAR) if fitted.decided(name) else [*fitted.VERSIONS[CAR]]
+            if changed and any(part is one for one in built):
+                part["versions"] = versions
+            elif any(fnmatchcase(name, pattern) for pattern in changed):
+                part["versions"] = [fitted.OWN]
+            elif len(versions) < len(fitted.VERSIONS[CAR]):
                 part["versions"] = [fitted.OWN, *versions]
         found["sold"] = {"folder": "models/sold/", "looks": fitted.looks_by_version(CAR)}
     if stripes := stripes_of(groups):
@@ -229,6 +240,14 @@ def fitted_parts():
     return {"id": "inside", "model": str(FITTED), "belong": {name: part["group"] for name, part in described.items()}}, parts
 
 
+def drives_of(car):
+    """How the four-speed gearbox turns, and everything behind it, for the versions that have it."""
+    versions, file = fitted.four_speed(car)
+    drive = with_wheels(json.loads(file.read_text()))
+    split_shaft(drive)
+    return [{"versions": versions, "drive": drive}]
+
+
 def publish_sold():
     """What Ford fitted to the versions of the measured car's body. The website only loads it for them."""
     folder = target / "models/sold"
@@ -236,7 +255,7 @@ def publish_sold():
     entry, parts = fitted_parts()
     for part in parts:
         part.pop("source", None)
-    (folder / "models.json").write_text(json.dumps({"parts": parts}, ensure_ascii=False))
+    (folder / "models.json").write_text(json.dumps({"parts": parts, "drives": drives_of(CAR)}, ensure_ascii=False))
     with tempfile.NamedTemporaryFile("w", suffix=".json") as listed:
         json.dump({"groups": [entry]}, listed)
         listed.flush()

@@ -1325,6 +1325,2173 @@
     0.0
    ],
    "step": 4
+  },
+  "air-filter-bracket-bath": {
+   "group": "accessories",
+   "name": "Oil bath support",
+   "es": "Soporte del filtro en baño de aceite",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.07,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-housing-bath": {
+   "group": "accessories",
+   "name": "Oil bath sump",
+   "es": "Cuba del filtro de aire",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.07,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-element-bath": {
+   "group": "accessories",
+   "name": "Oil wetted mesh",
+   "es": "Malla filtrante",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.07,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-lid-bath": {
+   "group": "accessories",
+   "name": "Cleaner hood and outlet",
+   "es": "Tapa y salida del filtro",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.067,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-clips-bath": {
+   "group": "accessories",
+   "name": "Spring catches",
+   "es": "Broches del filtro",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.075,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-hose-bath": {
+   "group": "accessories",
+   "name": "Corrugated intake hose",
+   "es": "Manguera corrugada de admisión",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-hose-clamp-filter": {
+   "group": "accessories",
+   "name": "Intake hose clamp",
+   "es": "Abrazadera de admisión",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.049,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-hose-clamp-elbow": {
+   "group": "accessories",
+   "name": "Intake hose clamp",
+   "es": "Abrazadera de admisión",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "air-filter-elbow-twin": {
+   "group": "accessories",
+   "name": "Carburettor intake elbow",
+   "es": "Codo de entrada al carburador",
+   "id": "air-filter",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford 277–278, 80BR-9600-A. bay-gt-1975-front and bay-2300-1979-canister-overhead. Estimated from radiator and servo.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breather-hose-bath": {
+   "group": "accessories",
+   "name": "Air cleaner to oil cap hose",
+   "es": "Manguera de respiradero a tapa de aceite",
+   "id": "crankcase-breather",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford 279, bay-l-1980-2000-elbow. Estimated route to measured filler cap.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.029,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-venturi-primary": {
+   "group": "accessories",
+   "name": "Venturi and auxiliary diffuser",
+   "es": "Difusor y centrador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-holder-primary": {
+   "group": "accessories",
+   "name": "Jet well",
+   "es": "Portasurtidor",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-primary": {
+   "group": "accessories",
+   "name": "Slotted air corrector",
+   "es": "Surtidor de aire",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-valves-primary": {
+   "group": "accessories",
+   "name": "Throttle butterfly and spindle",
+   "es": "Mariposa y eje de aceleración",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-plate-primary": {
+   "group": "accessories",
+   "name": "Choke butterfly",
+   "es": "Mariposa del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-venturi-secondary": {
+   "group": "accessories",
+   "name": "Venturi and auxiliary diffuser",
+   "es": "Difusor y centrador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-holder-secondary": {
+   "group": "accessories",
+   "name": "Jet well",
+   "es": "Portasurtidor",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "carburettor-jet-secondary": {
+   "group": "accessories",
+   "name": "Slotted air corrector",
+   "es": "Surtidor de aire",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-valves-secondary": {
+   "group": "accessories",
+   "name": "Throttle butterfly and spindle",
+   "es": "Mariposa y eje de aceleración",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-plate-secondary": {
+   "group": "accessories",
+   "name": "Choke butterfly",
+   "es": "Mariposa del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.035,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "throttle-linkage-progressive": {
+   "group": "accessories",
+   "name": "Throttle lever and return spring",
+   "es": "Palanca y resorte de aceleración",
+   "id": "throttle-cable",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-spindle-progressive": {
+   "group": "accessories",
+   "name": "Choke spindle",
+   "es": "Eje del cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "choke-cable-twin": {
+   "group": "accessories",
+   "name": "Manual choke cable and lever",
+   "es": "Cable y palanca de cebador",
+   "id": "carburettor",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford 268–270, manual 128–134, carb-solex-34 and carb-solex-36-linkage. Measured 34 mm bores and shaft positions.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-manifold-cast": {
+   "group": "accessories",
+   "name": "Cast exhaust manifold",
+   "es": "Múltiple de escape de fundición",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 249,
+     "fig": "33"
+    }
+   ],
+   "material": "cast iron",
+   "exact": "photo",
+   "source": "74BR-9430-A, exhaust-cast-taunus. Port centres measured, depth estimated.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.028,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-flange-bolts-cast": {
+   "group": "accessories",
+   "name": "Manifold bolts",
+   "es": "Bulones del múltiple",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 249,
+     "fig": "35"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Measured hole positions, Ford p. 249.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.017,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-rear-hook": {
+   "group": "systems",
+   "name": "Rear silencer hook",
+   "es": "Gancho del silenciador trasero",
+   "id": "exhaust-rear-hanger",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "21"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford p. 172, detail C. Hook length estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-front-flange-standard": {
+   "group": "systems",
+   "name": "Outlet flanges, gasket and fasteners",
+   "es": "Bridas de salida con junta y fijaciones",
+   "id": "exhaust-front-flange",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "3"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.034,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-front-pipe-standard": {
+   "group": "systems",
+   "name": "Front pipe",
+   "es": "Caño de escape delantero",
+   "id": "exhaust-front-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.011,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-clamp-1": {
+   "group": "systems",
+   "name": "U-bolt clamp",
+   "es": "Abrazadera en U",
+   "id": "exhaust-clamp",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "10"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford p. 172, detail B. Locations estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.029,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-clamp-2": {
+   "group": "systems",
+   "name": "U-bolt clamp",
+   "es": "Abrazadera en U",
+   "id": "exhaust-clamp",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "10"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford p. 172, detail B. Locations estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.047,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-front-silencer-ford": {
+   "group": "systems",
+   "name": "Front silencer",
+   "es": "Silenciador delantero",
+   "id": "exhaust-front-silencer",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "11"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.022,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-middle-pipe-ford": {
+   "group": "systems",
+   "name": "Middle pipe",
+   "es": "Caño intermedio",
+   "id": "exhaust-middle-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "11"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.032,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-rear-pipe-ford": {
+   "group": "systems",
+   "name": "Over-axle pipe",
+   "es": "Caño sobre el puente trasero",
+   "id": "exhaust-rear-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.078,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-rear-silencer-standard": {
+   "group": "systems",
+   "name": "Rear silencer",
+   "es": "Silenciador trasero",
+   "id": "exhaust-rear-silencer",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-tail-pipe-standard": {
+   "group": "systems",
+   "name": "Tailpipe",
+   "es": "Caño de salida",
+   "id": "exhaust-tail-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-front-flange-sp": {
+   "group": "systems",
+   "name": "Outlet flanges, gasket and fasteners",
+   "es": "Bridas de salida con junta y fijaciones",
+   "id": "exhaust-front-flange",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "3"
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    -0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-headers-sp": {
+   "group": "accessories",
+   "name": "Paired exhaust headers",
+   "es": "Múltiple de escape tubular",
+   "id": "exhaust-headers",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "48"
+    }
+   ],
+   "material": "painted steel tube",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    -0.036,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-front-collector-sp": {
+   "group": "systems",
+   "name": "Twin downpipe",
+   "es": "Bajada doble",
+   "id": "exhaust-front-collector",
+   "catalogue": [
+    {
+     "page": 247,
+     "fig": "49"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    -0.049,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-front-pipe-sp": {
+   "group": "systems",
+   "name": "Front pipe",
+   "es": "Caño de escape delantero",
+   "id": "exhaust-front-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    -0.004,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "exhaust-rear-silencer-sp": {
+   "group": "systems",
+   "name": "Rear silencer",
+   "es": "Silenciador trasero",
+   "id": "exhaust-rear-silencer",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "exhaust-tail-pipe-sp": {
+   "group": "systems",
+   "name": "Tailpipe",
+   "es": "Caño de salida",
+   "id": "exhaust-tail-pipe",
+   "catalogue": [
+    {
+     "page": 172,
+     "fig": "12"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford pp. 172–174, 249–250. Measured mounting points, bends and sections estimated. SP pairing inferred from engine-sp-1979-headers and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "valve-cover-oval-blue": {
+   "group": "engine",
+   "name": "Embossed Ford oval",
+   "es": "Óvalo estampado de tapa de válvulas",
+   "id": "valve-cover",
+   "catalogue": [],
+   "material": "blue enamel",
+   "exact": "estimated",
+   "source": "Cam cover crown measured. Relief estimated from bay-l-1980-2000-elbow and bay-1980-canister-distributor.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.001,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "valve-cover-oval-bright": {
+   "group": "engine",
+   "name": "Embossed Ford oval",
+   "es": "Óvalo estampado de tapa de válvulas",
+   "id": "valve-cover",
+   "catalogue": [],
+   "material": "chromed metal",
+   "exact": "estimated",
+   "source": "Cam cover crown measured. Relief estimated from bay-l-1980-2000-elbow and bay-1980-canister-distributor.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    0.001,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "timing-band-2300": {
+   "group": "engine",
+   "name": "2300 OHC transfer",
+   "es": "Calcomanía 2300 OHC",
+   "id": "timing-cover",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "photo",
+   "source": "Measured timing cover. Printing estimated from bay-l-1980-2000-elbow and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.002,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "timing-band-2300-sp": {
+   "group": "engine",
+   "name": "2300 OHC transfer",
+   "es": "Calcomanía 2300 OHC",
+   "id": "timing-cover",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "photo",
+   "source": "Measured timing cover. Printing estimated from bay-l-1980-2000-elbow and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    0.002,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-housing": {
+   "group": "accessories",
+   "name": "Distributor body",
+   "es": "Cuerpo del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.042,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-terminals": {
+   "group": "accessories",
+   "name": "Cap electrodes and carbon brush",
+   "es": "Electrodos y carbón de la tapa",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "brass",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-rotor": {
+   "group": "accessories",
+   "name": "Distributor rotor",
+   "es": "Rotor del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.042,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-plate": {
+   "group": "accessories",
+   "name": "Breaker plate",
+   "es": "Placa portaplatinos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-cam": {
+   "group": "accessories",
+   "name": "Four-lobe cam",
+   "es": "Leva de cuatro lóbulos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-arm": {
+   "group": "accessories",
+   "name": "Breaker arm and rubbing block",
+   "es": "Martillo de platinos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-moving-point": {
+   "group": "accessories",
+   "name": "Moving contact",
+   "es": "Platino móvil",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "polished aluminium",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-fixed-point": {
+   "group": "accessories",
+   "name": "Stationary contact",
+   "es": "Platino fijo",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "polished aluminium",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.043,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-spring": {
+   "group": "accessories",
+   "name": "Contact spring",
+   "es": "Fleje de platinos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.045,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-weight-a": {
+   "group": "accessories",
+   "name": "Centrifugal weight",
+   "es": "Contrapeso de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.044,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-return-a": {
+   "group": "accessories",
+   "name": "Advance spring",
+   "es": "Resorte de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-weight-b": {
+   "group": "accessories",
+   "name": "Centrifugal weight",
+   "es": "Contrapeso de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.039,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-return-b": {
+   "group": "accessories",
+   "name": "Advance spring",
+   "es": "Resorte de avance",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-carrier": {
+   "group": "accessories",
+   "name": "Advance weight carrier",
+   "es": "Portacontrapesos",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-condenser": {
+   "group": "accessories",
+   "name": "Ignition condenser",
+   "es": "Condensador del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-terminal": {
+   "group": "accessories",
+   "name": "Insulated primary terminal",
+   "es": "Borne aislado del distribuidor",
+   "id": "distributor",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Ford drawings 290–297 and workshop manual 257–260. Measured shaft, cap and boots. Internal dimensions estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.046,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "breaker-coil-wire": {
+   "group": "accessories",
+   "name": "Coil negative lead",
+   "es": "Cable de bobina a platinos",
+   "id": "ignition-module-cable",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured coil negative stud and harness route. Single wire and ends estimated, manual 257.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.073,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "crankshaft-pulley-single": {
+   "group": "accessories",
+   "name": "Single-groove crankshaft pulley",
+   "es": "Polea de cigüeñal de un canal",
+   "id": "crankshaft-pulley",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Catalogue 260, measured hub and 10 mm fan belt. Web estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.002,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "battery-45": {
+   "group": "accessories",
+   "name": "12 V 45 Ah battery",
+   "es": "Batería de 12 V 45 Ah",
+   "id": "battery",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Owner manual 103, measured tray and posts. Common case estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.082,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "battery-top-clamp": {
+   "group": "accessories",
+   "name": "Battery hold-down",
+   "es": "Traba superior de batería",
+   "id": "battery-top-clamp",
+   "catalogue": [],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "Catalogue 35–37, 198. Rods estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.082,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "washer-tank-74": {
+   "group": "systems",
+   "name": "Windscreen washer bottle",
+   "es": "Depósito de lavaparabrisas",
+   "id": "washer-tank",
+   "catalogue": [],
+   "material": "white vinyl",
+   "exact": "estimated",
+   "source": "74BR-17618-A, catalogue 54. Shape estimated from bay-gxl-1974-overhead and bay-gt-1975-front.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-drain-hose": {
+   "group": "systems",
+   "name": "Radiator overflow tube",
+   "es": "Manguera de rebalse del radiador",
+   "id": "coolant-overflow-tank",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Catalogue 168, measured neck and estimated open end from bay-1980-canister-distributor.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.041,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-cap-74": {
+   "group": "systems",
+   "name": "Radiator pressure cap",
+   "es": "Tapa de radiador",
+   "id": "radiator-cap",
+   "catalogue": [],
+   "material": "polished aluminium",
+   "exact": "estimated",
+   "source": "Catalogue 168, measured neck. Top estimated from bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.017,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fan-shroud-sp": {
+   "group": "systems",
+   "name": "Fan shroud",
+   "es": "Encauzador del ventilador",
+   "id": "fan-shroud",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue 167–168, measured radiator and fan. Depth estimated from bay-gt-1975-front and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    0.0,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fan-shroud-74": {
+   "group": "systems",
+   "name": "Fan shroud",
+   "es": "Encauzador del ventilador",
+   "id": "fan-shroud",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue 167–168, measured radiator and fan. Depth estimated from bay-gt-1975-front and bay-sp-early-chrome-headers.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.0,
+    0.2,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-support-plate": {
+   "group": "structure",
+   "name": "Vehicle identification plate",
+   "es": "Placa de identificación",
+   "id": "radiator-support-plate",
+   "catalogue": [],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Blank plate from id-plate-radiator-support. Estimated size on measured crossmember.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-box-74": {
+   "group": "accessories",
+   "name": "Nine-way fuse box",
+   "es": "Caja de nueve fusibles",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-box-cover-74": {
+   "group": "accessories",
+   "name": "Fuse box lid",
+   "es": "Tapa de fusiblera",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "clear plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-1-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-2-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-3-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-4-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-5-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-6-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-7-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-8-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuse-9-74": {
+   "group": "accessories",
+   "name": "Torpedo fuse",
+   "es": "Fusible torpedo",
+   "id": "fuse-box",
+   "catalogue": [],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "Catalogue 198–199, nine links inferred from quantities. Pitch and order estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "gearbox-case-four": {
+   "group": "drivetrain",
+   "name": "Gearbox case",
+   "es": "Carcasa de la caja",
+   "id": "gearbox-case",
+   "catalogue": [
+    {
+     "page": 317,
+     "fig": 2
+    }
+   ],
+   "material": "cast iron",
+   "exact": "estimated",
+   "source": "Four-speed case 74BR-7005-D and extension 74BR-7A039-C. Section from manual p.152, proportions from four-bell and four-tail. Measured bell and crossmember interfaces.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.0,
+    -0.06,
+    -0.76
+   ],
+   "step": 4
+  },
+  "gearbox-extension-four": {
+   "group": "drivetrain",
+   "name": "Gearbox extension housing",
+   "es": "Extensión de la caja",
+   "id": "gearbox-extension",
+   "catalogue": [
+    {
+     "page": 317,
+     "fig": 13
+    }
+   ],
+   "material": "brushed aluminium",
+   "exact": "estimated",
+   "source": "Four-speed case 74BR-7005-D and extension 74BR-7A039-C. Section from manual p.152, proportions from four-bell and four-tail. Measured bell and crossmember interfaces.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.0,
+    -0.06,
+    -1.0
+   ],
+   "step": 4
+  },
+  "gearbox-cover-four": {
+   "group": "drivetrain",
+   "name": "Gearbox top cover",
+   "es": "Tapa de la caja",
+   "id": "gearbox-cover",
+   "catalogue": [
+    {
+     "page": 317,
+     "fig": 17
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "71WG-7211-BB, ten screws. Pressings estimated from four-lid.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.0,
+    0.62,
+    -0.76
+   ],
+   "step": 4
+  },
+  "layshaft-pin-four": {
+   "group": "drivetrain",
+   "name": "Layshaft spindle",
+   "es": "Árbol intermediario",
+   "id": "layshaft-pin",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 32
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Four-speed case 74BR-7005-D and extension 74BR-7A039-C. Section from manual p.152, proportions from four-bell and four-tail. Measured bell and crossmember interfaces.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.42,
+    0.02,
+    -0.76
+   ],
+   "step": 4
+  },
+  "layshaft-bearing-four": {
+   "group": "drivetrain",
+   "name": "Layshaft needle rollers and spacers",
+   "es": "Rodillos y espaciadores del eje quíntuple",
+   "id": "layshaft-bearing",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 30
+    },
+    {
+     "page": 320,
+     "fig": 31
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Catalogue p.322, 21 needles at each end. Spacers and length estimated.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.3,
+    0.02,
+    -0.85
+   ],
+   "step": 4
+  },
+  "layshaft-early": {
+   "group": "drivetrain",
+   "name": "Layshaft cluster, 33, 29, 24, 16 and 15 teeth",
+   "es": "Tren fijo de engranajes",
+   "id": "layshaft",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 35
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Manual pp.149–152, 74BR-7003-E.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.3,
+    0.02,
+    -0.76
+   ],
+   "step": 4
+  },
+  "input-shaft-early": {
+   "group": "drivetrain",
+   "name": "Input shaft with fourth gear, 19 teeth",
+   "es": "Árbol primario",
+   "id": "input-shaft",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 2
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Manual pp.149–152, 74BR-7003-E.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.0,
+    0.3,
+    -0.58
+   ],
+   "step": 4
+  },
+  "gear-second-early": {
+   "group": "drivetrain",
+   "name": "Second gear, 25 teeth",
+   "es": "Piñón de 2ª velocidad",
+   "id": "gear-second",
+   "catalogue": [
+    {
+     "page": 320,
+     "fig": 11
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Manual pp.149–152, 74BR-7003-E.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.0,
+    0.42,
+    -0.752
+   ],
+   "step": 4
+  },
+  "fuel-filler-neck-1975": {
+   "group": "systems",
+   "name": "Fuel filler neck",
+   "es": "Caño de llenado de combustible",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "1"
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Measured tank and neck through the boot floor, upper end set back behind this body's flap.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.42,
+    -0.1,
+    -0.35
+   ],
+   "step": 4
+  },
+  "fuel-cap-1975": {
+   "group": "systems",
+   "name": "Fuel tank cap with lock",
+   "es": "Tapa de tanque de combustible",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "14"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured tank and neck through the boot floor, upper end set back behind this body's flap.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.66,
+    0.02,
+    -0.36
+   ],
+   "step": 4
+  },
+  "fuel-filler-seal-1975": {
+   "group": "systems",
+   "name": "Rubber seal round the filler neck, with two clamps",
+   "es": "Sello de tubo de llenado con abrazaderas",
+   "id": "fuel-tank",
+   "catalogue": [
+    {
+     "page": 169,
+     "fig": "12"
+    },
+    {
+     "page": 169,
+     "fig": "13"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured tank and neck through the boot floor, upper end set back behind this body's flap.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.52,
+    -0.06,
+    -0.36
+   ],
+   "step": 4
+  },
+  "loom-door-driver-switch": {
+   "group": "wiring",
+   "name": "Courtesy light switch lead, driver side",
+   "es": "Ramal de interruptor de puerta izquierda",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": 25
+    },
+    {
+     "page": 196,
+     "fig": 26
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured pillar switch leads without speaker branches.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "loom-door-passenger-switch": {
+   "group": "wiring",
+   "name": "Courtesy light switch lead, passenger side",
+   "es": "Ramal de interruptor de puerta derecha",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 196,
+     "fig": 25
+    },
+    {
+     "page": 196,
+     "fig": 26
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured pillar switch leads without speaker branches.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "loom-roof-lamps-front": {
+   "group": "wiring",
+   "name": "Front interior lamp lead",
+   "es": "Ramal de luz interior delantera",
+   "id": "wiring",
+   "catalogue": [
+    {
+     "page": 197,
+     "fig": 43
+    },
+    {
+     "page": 197,
+     "fig": 26
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Measured front branch up the windscreen pillar to the common lamp.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.066,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-support-left-early": {
+   "group": "structure",
+   "name": "Headlamp panel and radiator upright, left",
+   "es": "Soporte de radiador izquierdo",
+   "id": "radiator-support",
+   "catalogue": [
+    {
+     "page": 24,
+     "fig": 4
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "P74BR-F002K83-D, catalogue pp.24,26. Headlamp opening sized to early body.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radiator-support-right-early": {
+   "group": "structure",
+   "name": "Headlamp panel and radiator upright, right",
+   "es": "Soporte de radiador derecho",
+   "id": "radiator-support",
+   "catalogue": [
+    {
+     "page": 24,
+     "fig": 4
+    }
+   ],
+   "material": "black painted steel",
+   "exact": "estimated",
+   "source": "P74BR-F002K83-D, catalogue pp.24,26. Headlamp opening sized to early body.",
+   "versions": [
+    "gt",
+    "gt-sp"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "spare-wheel-1975-gt-coupe-gt": {
+   "group": "structure",
+   "name": "Spare wheel",
+   "es": "Llanta de auxilio",
+   "id": "spare-wheel",
+   "catalogue": [
+    {
+     "page": 163,
+     "fig": 1
+    }
+   ],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "Catalogue p.164. Body's 13 inch wheel in the measured spare well.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.036,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "spare-wheel-1975-gt-coupe-gt-sp": {
+   "group": "structure",
+   "name": "Spare wheel",
+   "es": "Llanta de auxilio",
+   "id": "spare-wheel",
+   "catalogue": [
+    {
+     "page": 163,
+     "fig": 1
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "estimated",
+   "source": "Catalogue p.164. Body's 13 inch wheel in the measured spare well.",
+   "versions": [
+    "gt-sp"
+   ],
+   "explode": [
+    0.036,
+    0.2,
+    0.0
+   ],
+   "step": 4
   }
  }
 }

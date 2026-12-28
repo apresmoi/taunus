@@ -2,7 +2,7 @@
 
 import { Matrix4, type Object3D, Quaternion, Vector3 } from 'three';
 
-export const GEARS = ['N', '1', '2', '3', '4', '5', 'R'] as const;
+const GEARS = ['N', '1', '2', '3', '4', '5', 'R'] as const;
 export type Gear = (typeof GEARS)[number];
 
 type Triple = [number, number, number];
@@ -24,6 +24,11 @@ export class Drive {
   gear: Gear = 'N';
 
   constructor(private readonly file: DriveFile) {}
+
+  /** Those that this gearbox has, in their order on the lever. */
+  get gears(): Gear[] {
+    return GEARS.filter((gear) => gear in this.file.gears);
+  }
 
   /** Whether a part moves in any gear. */
   moves(node: string): boolean {

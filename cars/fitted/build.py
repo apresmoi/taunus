@@ -24,8 +24,9 @@ import fitted  # noqa: E402
 import kit  # noqa: E402
 from shapes import merge  # noqa: E402
 
-MODULES = ("fascia", "wheels", "consoles", "chairs", "benches", "panels", "panels_saloon", "linings", "headliner")
-MOST = 260_000                  # triangles for one body
+MODULES = ("fascia", "wheels", "consoles", "chairs", "benches", "panels", "panels_saloon", "linings", "headliner",
+           "intake", "exhausts", "covers", "ignition", "belts_and_bottles", "gearbox", "underneath")
+MOST = 320_000                  # triangles for one body
 
 
 def from_measured(car):

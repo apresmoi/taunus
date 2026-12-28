@@ -51,6 +51,11 @@ export class RunningEngine {
     this.viewer.redraw();
   }
 
+  /** The gears that this version has. */
+  get gears(): Gear[] {
+    return this.viewer.scene.gears;
+  }
+
   /** How often the engine turns for one turn of the propeller shaft and of the wheels. Null in neutral. */
   get ratios() {
     return this.viewer.scene.ratios;

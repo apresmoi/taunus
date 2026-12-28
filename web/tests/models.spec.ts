@@ -95,6 +95,16 @@ test('each version has the cabin that Ford fitted, in the upholsteries that it c
   await expect(page.getByRole('heading', { name: /^Steering wheel/ })).toBeVisible();
 });
 
+test('each version has its own engine bay and gearbox', async ({ page }) => {
+  // The early cars breathe through an oil bath beside the engine.
+  await page.goto('1975-gt-coupe?as=ar-1975-gt-coupe&part=accessories:air-filter-housing-bath');
+  await expect(page.getByRole('heading', { name: 'Oil bath sump' })).toBeVisible({ timeout: 60_000 });
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Run the engine' }).click();
+  await expect(page.getByRole('button', { name: '4', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: '5', exact: true })).toBeHidden();
+});
+
 test('the car that greets people keeps its own cabin', async ({ page }) => {
   await openCar(page, '?part=inside:front-seat-backrest-left');
   await expect(page.getByRole('heading', { name: /^Backrest of the driver/ })).toBeVisible();

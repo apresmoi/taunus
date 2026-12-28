@@ -1,10 +1,10 @@
 # Taunus
 
-The Ford Taunus in 3D, to find out what is wrong with one and to take it apart without getting dirty: every part, symptoms and what to check, wiring, figures from Ford's books, a tune-up step by step, and every version that Ford Argentina sold from 1974 to 1984 with its own cabin, in its colours and upholsteries.
+The Ford Taunus in 3D, to find out what is wrong with one and to take it apart without getting dirty: every part, symptoms and what to check, wiring, figures from Ford's books, a tune-up step by step, and every version that Ford Argentina sold from 1974 to 1984 with its own cabin, engine bay and gearbox, in its colours and upholsteries.
 
 It is at https://apresmoi.github.io/taunus/ in Argentine Spanish and at https://apresmoi.github.io/taunus/en/ in English. GitHub builds that from this repository whenever `main` changes (`.github/workflows/pages.yml`).
 
-*En castellano: el Ford Taunus en 3D, para encontrar qué le pasa y desarmarlo sin ensuciarse. Cada pieza, síntomas y qué revisar, el circuito eléctrico, los datos de los libros de Ford, la puesta a punto paso a paso y todas las versiones que vendió Ford Argentina de 1974 a 1984, cada una con su interior, en sus colores y tapizados.*
+*En castellano: el Ford Taunus en 3D, para encontrar qué le pasa y desarmarlo sin ensuciarse. Cada pieza, síntomas y qué revisar, el circuito eléctrico, los datos de los libros de Ford, la puesta a punto paso a paso y todas las versiones que vendió Ford Argentina de 1974 a 1984, cada una con su interior, su vano motor y su caja, en sus colores y tapizados.*
 
 ## Open it on your computer
 
