@@ -1,6 +1,7 @@
 // What can be seen of the running car at one moment, as a row of numbers: small enough to be sent to the picture sixty
 // times a second, and to keep the last turns of the engine on film.
 
+import { wheelbase } from './cars';
 import type { Machine } from './machine';
 import type { Line } from './pipes';
 
@@ -36,11 +37,11 @@ const FIELDS = {
   voltage: 1, batteryCurrent: 1, charge: 1, starterCurrent: 1, starterEngaged: 1, alternatorCurrent: 1, alternatorSpeed: 1, chargeLamp: 1, lamps: 1,
   water: 1, head: 1, waterNeedle: 1, thermostat: 1, steam: 1, oilPressure: 1, oilTemperature: 1, oilLamp: 1,
   beltSwing: 1, beltJumps: 1,
-  key: 1, rocking: 1, acceleratorPedal: 1, clutchPedal: 1, brakePedal: 1, handbrake: 1, inputAngle: 1, outputAngle: 1,
-  x: 1, y: 1, z: 1, yaw: 1, roll: 1, pitch: 1, roadSpeed: 1, lateral: 1, rack: 1, steeringMoment: 1, gear: 1, clutchMoment: 1, clutchHeat: 1, shaftSpeed: 1,
+  key: 1, wiper: 1, rocking: 1, acceleratorPedal: 1, clutchPedal: 1, brakePedal: 1, handbrake: 1, inputAngle: 1, outputAngle: 1,
+  x: 1, y: 1, z: 1, yaw: 1, roll: 1, pitch: 1, roadSpeed: 1, lateral: 1, rack: 1, steeringMoment: 1, crashed: 1, gear: 1, clutchMoment: 1, clutchHeat: 1, shaftSpeed: 1,
   // At all places along the pipes: Pa, K, shares of petrol and of burnt gas, how far a flame has come, and m/s
   gasPressure: stations, gasTemperature: stations, gasFuel: stations, gasBurnt: stations, gasFlame: stations, gasSpeed: stations,
-  wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreSlip: 4, brakeHeat: 4,
+  wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreLateral: 4, tyreSlip: 4, brakeHeat: 4,
 } as const;
 export type Field = keyof typeof FIELDS;
 
@@ -65,12 +66,15 @@ const every = (field: Field) => Array.from({ length: FIELDS[field] }, (_, i) => 
 /** What goes round, and how much a turn of it is. The engine only turns forwards, the wheels go the shorter way. */
 const ROUND: [at: number, turn: number, both: boolean][] = [
   ...(['crank', 'camshaft', 'distributor'] as const).map((field): [number, number, boolean] => [AT[field], 720, false]),
+  [AT.yaw, 2 * Math.PI, true],
+  [AT.roll, 2 * Math.PI, true],
+  [AT.pitch, 2 * Math.PI, true],
   [AT.rotor, 360, false],
   ...(['inputAngle', 'outputAngle'] as const).map((field): [number, number, boolean] => [AT[field], ROUNDS, true]),
   ...every('wheelAngle').map((at): [number, number, boolean] => [at, 2 * Math.PI, true]),
 ];
 /** What has nothing between one number and the next. */
-const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key'] as const).flatMap(every);
+const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key', 'crashed'] as const).flatMap(every);
 const KICKED_BACK = 0.97; // of a turn forwards is a little backwards
 
 /** Writes into `out` what is to be seen between two moments, by so much of the way from the first to the second. */
@@ -80,7 +84,8 @@ export function blend(one: Float32Array, two: Float32Array, share: number, out: 
   for (const [at, turn, both] of ROUND) {
     let way = (((two[at] - one[at]) % turn) + turn) % turn;
     if (way > turn * (both ? 0.5 : KICKED_BACK)) way -= turn;
-    out[at] = (((one[at] + way * share) % turn) + turn) % turn;
+    const value = one[at] + way * share;
+    out[at] = at === AT.yaw || at === AT.pitch || at === AT.roll ? value : ((value % turn) + turn) % turn;
   }
 }
 
@@ -180,6 +185,8 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('beltSwing', belt.swing);
   set('beltJumps', belt.slipped);
   const { controls } = machine;
+  // Estimated 45 sweeps and returns per minute.
+  set('wiper', controls.wipers ? (1 - Math.cos(machine.time * 1.5 * Math.PI)) / 2 : 0);
   set('key', KEYS.indexOf(controls.key));
   set('rocking', machine.mounts.lean);
   set('acceleratorPedal', controls.throttle);
@@ -188,9 +195,12 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('handbrake', controls.handbrake);
   set('inputAngle', car.drive.inputAngle % ROUNDS);
   set('outputAngle', car.drive.outputAngle % ROUNDS);
-  set('x', car.x);
-  set('y', car.y);
-  set('z', car.z);
+  // The models have their origin on the road midway between the wheels, a little behind the centre of gravity and below it.
+  const { spec } = car;
+  const back = (spec.frontShare - 0.5) * wheelbase;
+  set('x', car.x - back * car.zx - spec.height * car.yx);
+  set('y', car.y + spec.height * (1 - car.yy) - back * car.zy);
+  set('z', car.z - back * car.zz - spec.height * car.yz);
   set('yaw', car.yaw);
   set('roll', car.roll);
   set('pitch', car.pitch);
@@ -198,6 +208,7 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('lateral', car.lateral);
   set('rack', car.rack);
   set('steeringMoment', car.steeringMoment);
+  set('crashed', Number(car.crashed || car.yy < 0));
   set('gear', car.drive.gear);
   set('clutchMoment', car.drive.clutch);
   set('clutchHeat', car.drive.temperature);
@@ -221,6 +232,7 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
     set('tyreDeflection', wheel.deflection, i);
     set('tyreBulge', wheel.bulge, i);
     set('tyrePressure', wheel.pressure, i);
+    set('tyreLateral', wheel.lateral, i);
     set('tyreSlip', wheel.squeal, i);
     set('brakeHeat', wheel.brakeHeat, i);
   });

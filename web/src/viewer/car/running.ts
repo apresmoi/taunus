@@ -9,11 +9,14 @@ import { NO_WISHES, type Wishes } from '../../running/driver';
 import type { Place } from '../../running/orders';
 import { blend, Film as Pictures, KEYS, Sight, WIDTH } from '../../sim/sight';
 import { fileOf } from '../../cars/car';
+import type { Sold } from '../../data/family';
 import { type FaultsChosen, faultsFrom } from '../../data/faults';
 import type { Controls } from '../../sim/types';
+import { isInCabin } from './cabin';
 import type { CarViewer } from './car-viewer';
 import type { Gear } from './drive';
-import type { Kind } from './flows';
+import type { Flows, Kind } from './flows';
+import type { Ride, Seat } from './ride';
 
 const { clamp } = MathUtils;
 
@@ -26,6 +29,10 @@ const STROBE = { strobe: 110, again: 170 };
 /** What the car runs as that greets people, whichever parts its owner has changed. */
 const GREETING = 'ar-1983-gt-sp5-coupe';
 const PHONE = window.matchMedia('(pointer: coarse)').matches;
+const ENGINE = new Vector3(0, 0.6, 0.6); // about where the sound comes from
+const VISOR = 'sun-visor'; // in openings.ts
+const START = 20; // metres along the road where one begins
+const CRUISE = 22; // m/s of the driver when nobody looks at the road
 const BETWEEN_FILMS = 0.25; // seconds
 const REST_AFTER = { off: 2.5, on: 25, start: 25 }; // seconds without a movement after which the car's thread may rest, by the key: with that on, needles creep
 const SHOWS_GEARS_AT = 1500; // rpm, fast enough for any gear
@@ -37,7 +44,7 @@ export interface RunningState {
   /** Whether this browser lets it be heard. */
   hasSound: boolean;
   volume: number;
-  controls: Pick<Controls, 'key' | 'choke' | 'handbrake' | 'headlamps'>;
+  controls: Pick<Controls, 'key' | 'choke' | 'handbrake' | 'headlamps'> & Partial<Pick<Controls, 'wipers'>>;
   /** What the person does with pedals, wheel and lever. A driver who knows the car does the rest. */
   wishes: Wishes;
   /** The revolutions at which the pedal is held, if it is. */
@@ -46,9 +53,15 @@ export interface RunningState {
   faults: FaultsChosen;
   /** What went bang last, to be seen again. */
   bang: Film['why'] | null;
+  /** Whether it stands in the workshop or on the road, and which share of the world out there is loaded while one waits for that. */
+  place: 'workshop' | 'road';
+  loading: number | null;
+  seat: Seat;
+  /** Whether it has run into something, or lies on its roof. */
+  crashed: boolean;
 }
 
-const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null };
+const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null, place: 'workshop', loading: null, seat: 'behind', crashed: false };
 
 /** Something that is drawn over the running car, such as the gas in its cylinders. */
 export interface Show {
@@ -76,6 +89,15 @@ export class Running {
   private isLeftToDriver = false;
   /** Where the driver has turned the key to. */
   private key: Controls['key'] = 'off';
+  /** The world outside, once somebody has been there, and where on the road the car was put last, in metres along it. */
+  private ride: Ride | null = null;
+  private loads: AbortController | null = null;
+  private station = 0;
+  /** Whether one sees the world, or only that the car is out there. */
+  private isOutside = false;
+  /** What there is to be seen of a car on the road that nobody has started yet. */
+  private parked: Sight | null = null;
+  private last: Sight | null = null;
   private readonly shows = new Set<Show>();
   private endSmoke = () => {};
 
@@ -96,10 +118,11 @@ export class Running {
     return () => this.filmed.delete(watcher);
   }
 
-  /** Draws something over the car while it runs. `onEngine` says that it rocks with the engine. Returns how to end that. */
-  show(show: Show, onEngine = true): () => void {
+  /** Draws something over the car while it runs: it rocks with the engine, leans with the car, or stays on the ground. Returns how to end that. */
+  show(show: Show, on: 'engine' | 'car' | 'ground'): () => void {
     const { scene } = this.viewer;
-    (onEngine ? scene.onEngine : scene.ground).add(show.group);
+    if (on === 'car') scene.add(show.group);
+    else (on === 'engine' ? scene.onEngine : scene.ground).add(show.group);
     this.shows.add(show);
     return () => {
       show.group.removeFromParent();
@@ -115,8 +138,7 @@ export class Running {
     let end: (() => void) | null = () => {};
     import('./gases').then(({ Gases }) => {
       if (!end || !scene.motion) return;
-      const bore = state.getState().sold?.version.engine.startsWith('2.0') ? 89.3 : 96;
-      end = this.show(new Gases({ motion: scene.motion, cut: scene.cut, bore, phone: PHONE }));
+      end = this.show(new Gases({ motion: scene.motion, cut: scene.cut, bore: boreOf(state.getState().sold), phone: PHONE }), 'engine');
     });
     return () => {
       end?.();
@@ -134,12 +156,20 @@ export class Running {
       .then((flows) => {
         stop.signal.throwIfAborted();
         flows.setShown(kinds);
-        const setVersion = () => flows.setVersion(state.getState().sold?.version.version ?? null);
-        setVersion();
-        const [unwatch, unshow] = [state.subscribe(setVersion), this.show(flows, false)];
+        flows.setPlace(this.flowPlace);
+        const setCar = () => {
+          const { sold } = state.getState();
+          flows.setVersion(sold?.version.version ?? null);
+          flows.setBore(boreOf(sold));
+        };
+        const setFaults = () => flows.setFaults(faultsFrom(this.state.getState().faults));
+        setCar();
+        setFaults();
+        const ends = [state.subscribe(setCar), this.state.subscribe(setFaults), this.show(flows, 'car')];
+        this.flows = flows;
         end = () => {
-          unwatch();
-          unshow();
+          this.flows = null;
+          for (const one of ends) one();
         };
       })
       .catch((error) => stop.signal.aborted || console.error(error));
@@ -149,10 +179,100 @@ export class Running {
     };
   }
 
+  private flows: Flows | null = null;
+  private flowPlace = '';
+
+  /** Says which place along the flow one looks at. */
+  setFlowPlace(place: string) {
+    this.flowPlace = place;
+    this.flows?.setPlace(place);
+  }
+
   /** And what comes out of the car. */
   private async showSmoke() {
     const { Smoke } = await import('./smoke');
-    if (this.car) this.endSmoke = this.show(new Smoke({ phone: PHONE }), false);
+    if (this.car) this.endSmoke = this.show(new Smoke({ phone: PHONE }), 'ground');
+  }
+
+  // Out on the road
+
+  /** Takes the car out on the road, to so many metres along it, or shows it where it is out there. */
+  async goOut(station?: number) {
+    const { state, viewer: { scene, camera } } = this;
+    if (state.getState().loading !== null) return;
+    if (!this.ride) {
+      state.setState({ loading: 0 });
+      const { signal } = (this.loads = new AbortController());
+      try {
+        const { Ride } = await import('./ride');
+        this.ride = await Ride.load(scene, camera, (loading) => signal.aborted || state.setState({ loading }), signal);
+      } catch (error) {
+        if (!signal.aborted) throw error;
+        return;
+      } finally {
+        if (!signal.aborted) state.setState({ loading: null });
+      }
+    }
+    const { ride } = this;
+    const isThere = state.getState().place === 'road';
+    scene.road = ride.road;
+    scene.goOut(ride.world);
+    this.isOutside = true;
+    ride.sit(state.getState().seat);
+    this.foldVisor();
+    if (station !== undefined || !isThere) this.put(station ?? START);
+    state.setState({ place: 'road' });
+    this.viewer.redraw();
+  }
+
+  /** Puts it down on the road, so many metres along it, standing still. */
+  private put(station: number) {
+    this.station = station;
+    this.parked = this.ride!.parked(station);
+    this.awake?.go(station);
+    this.set({ handbrake: 0 });
+    this.viewer.redraw();
+  }
+
+  /** Puts it back on the road where it is, for whoever has left that. */
+  putBack() {
+    if (this.ride && this.last) this.put(this.ride.stationOf(this.last));
+  }
+
+  /** Looks at the car itself again. It stays on the road, where the driver goes on without the person. */
+  lookInside() {
+    if (!this.isOutside) return;
+    this.isOutside = false;
+    this.viewer.scene.goOut(null);
+    this.viewer.scene.rig.matrix.identity();
+    this.foldVisor();
+    const { wishes } = this.state.getState();
+    if (this.car && wishes.pace === null) this.drive({ throttle: 0, brake: 0, steering: 0, steers: true, gear: null, pace: CRUISE });
+  }
+
+  /** Brings it back into the workshop. */
+  comeBack() {
+    if (this.state.getState().place === 'workshop') return;
+    this.lookInside();
+    this.viewer.scene.road = null;
+    this.awake?.go(null);
+    this.state.setState({ place: 'workshop' });
+    this.drive(NO_WISHES);
+    this.set({ handbrake: 1 });
+    if (!this.car) this.viewer.scene.follow(null);
+  }
+
+  sit(seat: Seat) {
+    this.state.setState({ seat });
+    if (this.isOutside) this.ride?.sit(seat);
+    this.foldVisor();
+    this.viewer.redraw();
+  }
+
+  /** Whoever sits at the wheel pushes it out of sight first. */
+  private foldVisor() {
+    const isUp = this.isOutside && this.state.getState().seat === 'wheel';
+    if (this.viewer.scene.isOpen(VISOR) !== isUp) this.viewer.setOpen(VISOR, isUp);
   }
 
   // What the driver does
@@ -177,9 +297,10 @@ export class Running {
     car.onFilm = (film) => this.develop(film);
     car.setVolume(volume);
     this.state.setState({ life: 'awake', hasSound: car.hasSound });
-    const { controls, wishes } = this.state.getState();
+    const { controls, wishes, place } = this.state.getState();
     car.set(controls);
     car.drive(wishes);
+    if (place === 'road') car.go(this.station);
     if (this.isLeftToDriver) car.startUp();
     this.showSmoke();
     document.addEventListener('visibilitychange', this.hide);
@@ -255,10 +376,16 @@ export class Running {
     this.car = null;
     this.strip = null;
     this.key = 'off';
-    this.banged = null;
-    const { volume, faults } = this.state.getState();
-    this.state.setState({ ...ASLEEP, volume, faults });
-    this.viewer.scene.follow(null);
+    this.banged = this.parked = this.last = null;
+    this.loads?.abort();
+    this.isOutside = false;
+    const { volume, faults, seat } = this.state.getState();
+    this.state.setState({ ...ASLEEP, volume, faults, seat });
+    const { scene } = this.viewer;
+    scene.goOut(null);
+    scene.road = null;
+    scene.rig.matrix.identity();
+    scene.follow(null);
     this.viewer.redraw();
   }
 
@@ -277,14 +404,16 @@ export class Running {
     }
   }
 
-  /** Moves everything on to this moment. Returns whether the picture has to be drawn anew. */
-  move(seconds: number): boolean {
+  /** Moves everything on to the time of a picture, so many seconds after the one before. Returns whether it has to be drawn anew. */
+  move(seconds: number, time: number): boolean {
     const { car } = this;
-    const sight = car?.now();
-    if (!car || !sight) return false;
+    const sight = car?.now(time);
+    if (!car || !sight) return this.waitOutside(seconds);
     const key = KEYS[sight.get('key')];
     if (key !== this.key) this.state.setState(({ controls }) => ({ controls: { ...controls, key: (this.key = key) } }));
-    this.hear();
+    const crashed = sight.get('crashed') > 0;
+    if (crashed !== this.state.getState().crashed) this.state.setState({ crashed });
+    this.hear(seconds);
     const moves = sight.get('speed') > 0 || sight.get('starterEngaged') > 0 || Math.abs(sight.get('roadSpeed')) > 0.01;
     this.still = moves ? 0 : this.still + seconds;
     if (this.still > REST_AFTER[key]) car.rest(true);
@@ -297,8 +426,22 @@ export class Running {
     const { pace } = this.state.getState();
     const shown = pace === 'strobe' || pace === 'again' ? (this.flash(STROBE[pace] * seconds) ?? sight) : sight;
     this.viewer.scene.follow(shown);
+    this.last = sight;
+    if (this.isOutside) this.ride!.follow(shown, seconds);
     for (const show of this.shows) show.follow(shown, seconds);
+    if (this.isOutside) return this.waitOutside(seconds);
     if (this.still > REST_AFTER[key]) return false;
+    this.viewer.redraw();
+    return true;
+  }
+
+  /** Out there the grass always moves, even if the car does not. */
+  private waitOutside(seconds: number): boolean {
+    if (!this.isOutside) return false;
+    if (!this.car && this.parked) {
+      this.viewer.scene.follow(this.parked);
+      this.ride!.follow(this.parked, seconds);
+    }
     this.viewer.redraw();
     return true;
   }
@@ -329,21 +472,31 @@ export class Running {
   private readonly ahead = new Vector3();
   private readonly up = new Vector3();
 
+  /** Metres of the ears from the car, when they were there last. */
+  private away = 0;
+
   /** The ears are where the camera is. */
-  private hear() {
+  private hear(seconds: number) {
     const { camera } = this.viewer.scene;
     this.at.setFromMatrixPosition(camera.matrixWorld);
     const { elements: m } = camera.matrixWorld;
     this.ahead.set(-m[8], -m[9], -m[10]);
     this.up.set(m[4], m[5], m[6]);
     this.car!.listenFrom(this.at.toArray(), this.ahead.toArray(), this.up.toArray());
+    // Beside the road the sound comes later, and higher as long as the car comes closer.
+    const metres = this.at.distanceTo(ENGINE);
+    const isBeside = this.isOutside && this.state.getState().seat === 'roadside';
+    const faster = seconds > 0 ? (metres - this.away) / seconds : 0;
+    this.away = metres;
+    this.car!.listenFromAfar(isBeside && Math.abs(faster) < 90 ? { metres, faster } : isBeside ? { metres, faster: 0 } : null);
     const ways = muffles(this.at, this.viewer.state.getState().open);
     for (const [place, muffle] of Object.entries(ways)) this.car!.muffle(place as Place, muffle);
   }
 }
 
-/** The room between dashboard, floor, roof and rear window: from the lower corner to the upper one. */
-const CABIN = { from: [-0.72, 0.3, -1.35], to: [0.72, 1.32, 0.62] };
+/** Millimetres of the cylinders. */
+const boreOf = (sold: Sold | null) => (sold?.version.engine.startsWith('2.0') ? 89.3 : 96);
+
 /** What the sheets and linings of a car of that time let through, estimated from tests of such cars: 20 to 25 dB less than outside, and hardly any high notes. */
 const SHUT_IN: Record<Place, Muffle> = {
   tail: { gain: 0.3, upTo: 260 },
@@ -358,7 +511,7 @@ const UNDER_THE_HOOD: Muffle = { gain: 0.5, upTo: 2600 };
 
 /** What lies between each place and an ear, by what stands open. */
 function muffles(ear: Vector3, open: string[]): Record<Place, Muffle> {
-  const inside = [ear.x, ear.y, ear.z].every((value, i) => value > CABIN.from[i] && value < CABIN.to[i]);
+  const inside = isInCabin(ear);
   const hood = open.includes('hood');
   const ways = open.filter((id) => /door|window/.test(id)).length;
   const out = Object.fromEntries((Object.keys(SHUT_IN) as Place[]).map((place) => {

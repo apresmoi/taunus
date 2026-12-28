@@ -12,7 +12,7 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `machine.ts` | assembles one version, advances the parts in order and applies changes to the fault settings |
 | `cars.ts` | mass, gearing, tyres, steering and suspension by version |
 | `mounts.ts` | motion of the engine and gearbox under torque |
-| `road.ts` | the closed route, surface profile, road normals and station along the route |
+| `road.ts`, `scenery.ts` | the closed route, road normals, seeded layout and collision index |
 | `sight.ts` | packs instrument and gas readings into a row, interpolates rows and keeps recent cycles |
 | `gas.ts` | the gases and their flow through an opening |
 | `builds.ts` | bore, compression ratio, runners and exhaust dimensions by engine and year |
@@ -20,14 +20,14 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `ignition.ts`, `electrics.ts` | coil, breaker, distributor, leads, plugs, battery, starter, alternator, regulator, everything that wants current |
 | `carburettor.ts`, `petrol.ts` | four carburettor configurations, tank, pump, filter, bowl, and the petrol on the walls of the manifold |
 | `belt.ts`, `oil.ts`, `cooling.ts`, `noises.ts` | timing belt, oil and lash adjusters, water and thermostat, what is struck, and how it rings |
-| `drivetrain.ts`, `tyre.ts`, `car.ts` | clutch, gears, shafts, differential, tyres with their air, the body on its springs, brakes, wind, road |
+| `drivetrain.ts`, `tyre.ts`, `car.ts`, `rigid.ts`, `shell.ts` | clutch, gears, shafts, differential, tyres with their air, the body on its springs, brakes, wind, road |
 | `bench/` | scripts that run it without a browser and print what it does: `node run.mjs src/sim/bench/<name>.ts` in `web/` |
 
 ## Running a car
 
 Create a `Machine` with a version from `cars.ts`. It starts stationary, warm and switched off. Pass a temperature in kelvins as `start` for a cold start. The driver in `../running/driver.ts` can manage the key, choke, pedals and gears. Call its `step(machine.dt)` before each machine step. The worker in `../running/car.worker.ts` sends sound and instrument readings to the page.
 
-One step writes one sample of all eleven voices, in Pa at one metre. At 48 kHz the electrics advance every eight samples and the oil and cooling every 240. The body advances at 800 Hz. The crank, valves, spark and gas advance every sample. Reuse the buffers from `makeVoices` and keep allocations out of the sample loop. The whole car has a budget of 0.35 seconds per simulated second on the development Mac, including about 0.2 seconds for the engine.
+One step writes one sample of all twelve voices, in Pa at one metre. At 48 kHz the electrics advance every eight samples and the oil and cooling every 240. The body advances at 800 Hz. The crank, valves, spark and gas advance every sample. Reuse the buffers from `makeVoices` and keep allocations out of the sample loop. The whole car has a budget of 0.35 seconds per simulated second on the development Mac, including about 0.2 seconds for the engine.
 
 `machine.change({ deadPlug: [true] })` disconnects the first plug. Each call replaces the entire fault list. Pass `{}` to repair the car. The shared object keeps its identity so that existing parts see the change. A repair leaves accumulated state such as heat and unburnt petrol in place.
 
@@ -76,16 +76,53 @@ The SP peaks at 79.7 kW at 5000 rpm on the 250 rpm sweep. At 5500 rpm it falls a
 
 ## Road readings
 
-The first number comes from `driving.ts` and the second from the corresponding Corsa issue in `bench/tests.json`. The bench interpolates torque from Ford's figures, uses estimated payloads and shifts only through fourth. Drag and grip were fitted in part to these tests. Use `driver.ts` to exercise the simulated engine and automatic shifts together.
+Each cell gives the old flat model, the spatial model and the Corsa reference, in that order. The bench interpolates Ford's torque figures, estimates payload and shifts only through fourth. Its launch now uses mean rear speed, since a single tyre can spin. Early casing grip and sliding losses were refitted against these same stops. Small changes in acceleration and top speed remain, including slightly larger top speed errors for the L and SP5.
 
 | Car and issue | 0–100 km/h, s | Standing km, s | Top speed, km/h | Stop from 100 km/h, m |
 | --- | --- | --- | --- | --- |
-| 1974 L, 586 | 18.38 / 18.4 | 38.93 / 38.2 | 148.93 / 147.79 | 59.99 / 58.48 |
-| 1974 GXL, 444 | 12.91 / 12.1 | 34.65 / 33.2 | 164.40 / 161.66 | 59.95 / 58.6 |
-| 1975 GT, 467 | 12.66 / 12 | 34.32 / 33.4 | 167.61 / 173.73 | 60.07 / 58.5 |
-| 1979 GT SP, 730 | 11.15 / 10.54 | 33.27 / 32.67 | 174.01 / 175.48 | 57.31 / 55.3 |
-| 1982 Ghia S, 841 | 11.97 / 12.75 | 33.88 / 33.98 | 165.94 / 165.5 | 50.34 / 47.9 |
-| 1983 GT SP5, 914 | 11.00 / 10.84 | 33.30 / 33.36 | 169.18 / 164.7 | 46.17 / 45.5 |
+| 1974 L, 586 | 18.38 / 18.36 / 18.4 | 38.93 / 38.93 / 38.2 | 148.93 / 148.98 / 147.79 | 59.99 / 57.78 / 58.48 |
+| 1974 GXL, 444 | 12.91 / 12.89 / 12.1 | 34.65 / 34.65 / 33.2 | 164.40 / 164.41 / 161.66 | 59.95 / 57.77 / 58.6 |
+| 1975 GT, 467 | 12.66 / 12.66 / 12 | 34.32 / 34.34 / 33.4 | 167.61 / 167.61 / 173.73 | 60.07 / 57.86 / 58.5 |
+| 1979 GT SP, 730 | 11.15 / 11.15 / 10.54 | 33.27 / 33.29 / 32.67 | 174.01 / 174.03 / 175.48 | 57.31 / 55.33 / 55.3 |
+| 1982 Ghia S, 841 | 11.97 / 11.97 / 12.75 | 33.88 / 33.90 / 33.98 | 165.94 / 166.03 / 165.5 | 50.34 / 50.29 / 47.9 |
+| 1983 GT SP5, 914 | 11.00 / 10.99 / 10.84 | 33.30 / 33.32 / 33.36 | 169.18 / 169.26 / 164.7 | 46.17 / 46.08 / 45.5 |
+
+| Other check | Before | After |
+| --- | --- | --- |
+| Full machine, driver to 100 km/h | 12.2 s | 12.2 s |
+| Station at 430.7 s after crossing the start at 20 m | 53 m | 50 m |
+| Sound / worn damper vertical RMS | 0.009 / 0.049 m/s | 0.009 / 0.049 m/s |
+| Soft front tyre drift | 0.199 m | 0.293 m |
+| Worn clutch slip | 781.66 rad/s | 781.67 rad/s |
+| 200 kPa, 3 kN, rolling coefficient / estimated peak | 0.01430 / 2193 N | 0.01430 / 2346 N |
+| Simulation tests | 8 passed | 15 passed |
+| 48 kHz idle / 35% throttle, seconds per second | 0.325 / 0.347 | 0.319 / 0.305 |
+
+Run `driver.ts ar-1983-gt-sp5-coupe 425` to cross the start again. Both runs crossed the seam and passed the starting point at station 20 m. Timing varies with other work on the Mac, including a run at 0.357 / 0.363 s. The warmed chassis alone used about 0.47 microseconds per sample.
+
+## Handling and impacts
+
+Run `body.ts` for these SP5 fixtures. The skidpad holds 16 m/s through the centre of gravity and averages the last half second, including change in lateral velocity at the limit. These are comparisons with similar cars, not measurements of this Taunus.
+
+| Manoeuvre | Reading | Comparison |
+| --- | --- | --- |
+| Steady circle | 1.52°/g at 0.40 g | [Gillespie, p. 4](https://downloads.regulations.gov/CPSC-2009-0087-0707/attachment_3.pdf), 1–2°/g for sports cars |
+| Saturated turn | 0.72 g | [1979 Ford comparison, p. 7](https://s3.amazonaws.com/amv-prod-cad-assets/files/1979-ford-mustang-vs-capri1979-ford-mustang-vs-capri-aug-1978.pdf), 0.69 g |
+| Two-second steering sine | 2.61 m across | Peak roll 2.2° |
+| Right rear on gravel | 44.1 rad/s faster than left | Open differential |
+| Abrupt 140 mm kerb | 65 kN peak left front | Ideal step exaggerates peak force |
+| Synthetic crest at 32 m/s | 1.20 s unloaded | Includes any bounce after landing |
+| Ditch at 40 m/s | 7.70 rad peak roll | Includes subsequent roadside contacts |
+| Bridge parapet at 16 m/s | 453 mm permanent set | Coolant leaks and fan belt stops |
+| Rail / bridge joint | 0.028 / 0.020 Pa | Peak of body voice alone |
+
+[Measured Vehicle Inertial Parameters, figures 7–9](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/sae1999-01-1336.pdf) gives light passenger car data. Multiply mass by 0.65 times half track squared for roll, and by 0.86 and 0.94 times half wheelbase squared for pitch and yaw. At 1130 kg these give about 372, 1615 and 1765 kg m². The shell excludes the 158 kg moving on the springs from roll and pitch. Products of inertia and gyroscopic coupling to the spinning engine are neglected. The rear four links constrain the axle to bounce and roll, with estimated roll centre and beam inertia. The front ball joint arcs use the measured pivots. Link compliance, camber thrust and the friction ellipse are estimates.
+
+[Vehicle Crash Mechanics, section 7.11 and tables 7.14–15](https://roadsafellc.com/NCHRP22-24/Literature/Papers/Vehicle_Crash_Mechanics.pdf) describes the 1970s CRASH3 categories and later Ford barrier tests. The latter's 193 lbf/in and 70 lbf/in² across 1.70 m imply about 57 kN and 0.82 MN/m for residual crush. The dynamic envelope here is estimated at 65 kN plus 1.1 MN/m in front and 0.85 MN/m elsewhere. Elastic unloading, break energies, fluid loss and sound modes are estimates. The four crush depths apply to entire faces. Boxes approximate scenery, and broken objects remain visible. The model cannot predict injury or reconstruct a real crash.
+
+The viewer and collision index call the same layout functions. Desktop and phone geometry hashes before and after the extraction matched across all 60 tiles, including vertex positions, indices, colours, texture coordinates, detail attributes and tree records. This checks the drawing inputs without measuring final pixels. Both sound and position have a shared contract with the worker. The body voice plays at the existing road source and the angles interpolate on their shortest arc.
+
+Use `at(metres, -1.825)` from `road.ts`, then `car.put(point.x, point.z, point.heading)` to right the car. This preserves damage. The sight row transforms the model origin below and behind the centre of gravity with the full orientation.
 
 ## Running the engine alone
 

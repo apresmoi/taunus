@@ -47,6 +47,16 @@ export const VIEWS: RunView[] = localised<RunView>([
     },
   },
   {
+    id: 'road',
+    name: 'On the road',
+    es: 'en la ruta',
+    show: (viewer) => {
+      viewer.scene.openUp(null);
+      viewer.running.goOut();
+      return () => viewer.running.lookInside();
+    },
+  },
+  {
     id: 'bay',
     name: 'Engine bay',
     es: 'vano motor',

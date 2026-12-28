@@ -9,9 +9,15 @@ import { type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RAT
 import speakerModule from './speaker.worklet.ts?worker&url';
 
 const SOFTER = 0.06; // seconds in which a filter goes to where it should be
+const SOUND = 343; // m/s
+/** Seconds ahead for which it is laid down how long the sound is under way, and in which it fades for a jump. */
+const [AHEAD, HUSH] = [0.07, 0.05];
+const FARTHEST = 500; // metres
 const MOST = 120; // looks that are kept, in case the page was asleep
 /** Sound pressures in pascals become numbers for the loudspeaker: a pascal, as loud as a lorry close by, is this much of the most that it can do. */
 const PASCAL = 0.5;
+/** Seconds in which the clock of the picture comes back to that of the loudspeaker, and beyond which it jumps there. */
+const KEEPS_UP = { slowly: 0.5, atOnce: 0.09 };
 /** The ear goes from a whisper to an aeroplane, a small loudspeaker does not: loud becomes less loud. Decibels, seconds. */
 const SQUEEZE = { threshold: -34, knee: 22, ratio: 3.2, attack: 0.004, release: 0.35 };
 
@@ -38,6 +44,8 @@ export class RunningCar {
   private seen = false;
   private heard: Heard | null = null;
   private began = performance.now();
+  /** Which frame of sound the picture shows, and when that was, in milliseconds. */
+  private shown = { frame: -1, time: 0 };
   /** Since when nothing goes on, if so. */
   private resting: number | null = null;
   private readonly ears: Ears | null;
@@ -131,13 +139,19 @@ export class RunningCar {
     this.ears?.listenFrom(at, forwards, up);
   }
 
+  /** How many metres the sound has to go to ears that don't go along with the car, and by how many more in a second. Null is for those that do. */
+  listenFromAfar(way: { metres: number; faster: number } | null) {
+    this.ears?.listenFromAfar(way);
+  }
+
   muffle(place: Place, muffle: Muffle) {
     this.ears?.muffle(place, muffle);
   }
 
-  /** What is to be seen now. Null until something is. The same object each time. */
-  now(): Sight | null {
-    const { looks, frame } = this;
+  /** What is to be seen at the time of a picture, in milliseconds. Null until something is. The same object each time. */
+  now(time: number): Sight | null {
+    const { looks } = this;
+    const frame = this.keepUp(time);
     while (looks.length > 1 && looks[1].frame <= frame) looks.shift();
     const [one, two] = looks;
     if (one && one.frame <= frame) {
@@ -146,6 +160,17 @@ export class RunningCar {
       this.seen = true;
     }
     return this.seen ? this.sight : null;
+  }
+
+  /** The loudspeaker says in steps how far it is, and a car that drives in steps trembles. So the picture has a clock of its own, which keeps close to that. */
+  private keepUp(time: number): number {
+    const { frame: heard, shown } = this;
+    const passed = ((time - shown.time) / 1000) * RATE;
+    const off = heard - (shown.frame + passed);
+    const isLost = heard < 0 || Math.abs(off) > KEEPS_UP.atOnce * RATE;
+    const frame = isLost ? heard : shown.frame + passed + off * (1 - Math.exp(-passed / (KEEPS_UP.slowly * RATE)));
+    this.shown = { frame, time };
+    return frame;
   }
 
   /** Which frame comes out of the loudspeaker at this moment. */
@@ -183,13 +208,20 @@ async function openLoudspeaker(): Promise<{ context: AudioContext; node: AudioWo
 /** Brings the voices from their places on the car to the two ears. */
 class Ears {
   private readonly volume: GainNode;
+  /** The time that the sound needs to somebody beside the road. While that gets shorter, all is heard higher. */
+  private readonly underWay: DelayNode;
+  private readonly hush: GainNode;
+  /** Until when that is laid down. Null while the ears go along with the car. */
+  private laidDown: number | null = null;
   private readonly ways: Record<Place, { gain: GainNode; filter: BiquadFilterNode }>;
 
   constructor(private readonly context: AudioContext, node: AudioWorkletNode) {
     this.volume = new GainNode(context, { gain: 1 });
     const squeeze = new DynamicsCompressorNode(context, SQUEEZE);
     const scale = new GainNode(context, { gain: PASCAL });
-    scale.connect(squeeze).connect(this.volume).connect(context.destination);
+    this.underWay = new DelayNode(context, { maxDelayTime: FARTHEST / SOUND, delayTime: 0 });
+    this.hush = new GainNode(context, { gain: 1 });
+    scale.connect(this.underWay).connect(this.hush).connect(squeeze).connect(this.volume).connect(context.destination);
     this.ways = Object.fromEntries(PLACE_NAMES.map((place, i) => {
       const [positionX, positionY, positionZ] = PLACES[place].at;
       const filter = new BiquadFilterNode(context, { type: 'lowpass', frequency: NOTHING_BETWEEN.upTo, Q: 0.5 });
@@ -200,6 +232,27 @@ class Ears {
       filter.connect(gain).connect(from).connect(scale);
       return [place, { gain, filter }];
     })) as typeof this.ways;
+  }
+
+  listenFromAfar(way: { metres: number; faster: number } | null) {
+    const { context: { currentTime: now }, underWay: { delayTime }, hush: { gain } } = this;
+    const delayAt = (time: number) => Math.min(FARTHEST, Math.max(0, way!.metres + way!.faster * (time - now))) / SOUND;
+    const isJump = (way === null) !== (this.laidDown === null) || (way !== null && Math.abs(delayAt(now) - delayTime.value) > 0.08);
+    if (isJump) {
+      // Somebody listens from another place now. That is no movement, and must not be heard as one.
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(0, now);
+      gain.linearRampToValueAtTime(1, now + 3 * HUSH);
+      delayTime.cancelScheduledValues(now);
+      delayTime.setValueAtTime(way ? delayAt(now + HUSH) : 0, now + HUSH);
+      this.laidDown = way && now + HUSH;
+    }
+    if (!way) return;
+    // In straight pieces, one after the other, or the pitch would tremble.
+    const end = now + AHEAD;
+    if (end - this.laidDown! < 0.008) return;
+    delayTime.linearRampToValueAtTime(delayAt(end), end);
+    this.laidDown = end;
   }
 
   setVolume(volume: number) {

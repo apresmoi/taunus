@@ -65,6 +65,44 @@ def port(kind, index):
     return car_frame(np.add(points, [0, accessories['HEAD_FACE'], 0]))
 
 
+def tank_rings():
+    """Sample the same pressed corners and rising floor as systems/fuel.py."""
+    source = MODELS / 'systems/fuel.py'
+    definitions = ast.parse(source.read_text())
+    functions = {'rise', 'flange_height', 'outline', 'level'}
+    definitions.body = [node for node in definitions.body
+                        if isinstance(node, ast.FunctionDef) and node.name in functions]
+    scope = dict(np=np, M=SimpleNamespace(**systems), unit=unit)
+    exec(compile(definitions, str(source), 'exec'), scope)
+    floor = systems['TANK_FLOOR']
+    base = np.array([floor[key] for key in ('front', 'passenger', 'rear', 'driver')])
+    level = scope['level']
+    rings = [level(base, lambda x, z: floor['y'] + scope['rise'](z)),
+             level(base - 32, lambda x, z: floor['y'] + 14 + scope['rise'](z)),
+             level([24] * 4, scope['flange_height'])]
+    for height, *inset in systems['TANK_WALL'][-6::2]:
+        rings.append(level(inset, height))
+    # Equally many vertices in each corner and straight run. Metres as for the hoses.
+    return np.round(np.array(rings)[:, ::3] / 1000, 4).reshape(len(rings), -1).tolist()
+
+
+def sump_rings():
+    """Inside the deep well, up to the step. Same profile as oil_side._pan."""
+    pan = {key: item['value'] for key, item in engine['oil_pan'].items()}
+    sheet = pan['sheet']
+    half = pan['half_width'] - sheet - pan['deep_inset']
+    rear = sheet - engine['block']['rear']['value']
+    shallow, deep = pan['shallow_y'] + sheet, pan['deep_y'] + sheet
+    front, toe = np.array(pan['step_z']) - sheet
+    bevel, rise = pan['deep_edge']
+    rings = []
+    for height, back in [(deep, rear + bevel), (deep + rise, rear), (shallow, rear)]:
+        end = np.interp(height, [deep, shallow], [toe, front])
+        corners = [(-half, height, back), (half, height, back), (half, height, end), (-half, height, end)]
+        rings.append(np.round(car_frame(corners) / 1000, 4).flatten().tolist())
+    return rings
+
+
 def paths(car, version, add):
     # Bore radii and connections inside closed castings are estimates unless specified by the model.
     own = version == 'own'
@@ -99,6 +137,10 @@ def paths(car, version, add):
     rim = np.array(accessories['FUEL_PUMP']['rim'])
     height = accessories['FUEL_PUMP']['plate'][0]
     add('petrol', 'diaphragm', 'fuel-pump', 29, car_frame([rim+[0, height-3, 0], rim+[0, height, 0]]))
+    # Estimated check discs inside the cup, either side of the plunger.
+    for index, offset in enumerate((-13, 13)):
+        disc = rim + [0, height - 13, offset]
+        add('petrol', 'check', 'fuel-pump', 7, car_frame([disc, disc + [0, 2, 0]]), index, True)
     add('petrol', 'plunger', 'fuel-pump', 3, car_frame([rim+[0, height, 0], rim+[0, 56, 0]]))
     add('petrol', 'spring', 'fuel-pump', 1, car_frame([rim+[0, height+1, 0], rim+[0, 51, 0]]))
     add('petrol', 'float', 'carburettor-body', 8, [(174, 727, 1333), (216, 727, 1333)])
@@ -167,7 +209,7 @@ def paths(car, version, add):
 def electrical(own, add):
     centre = car_frame(accessories['DISTRIBUTOR']['top'])[0]
     coil = accessories['COIL']['at']
-    add('ignition', 'rotor', 'distributor-cap', 2, [centre, car_frame(accessories['CAP_BOOTS'][1][0])[0]])
+
     add('ignition', 'coil', 'coil-lead', 2, [coil, *accessories['COIL_LEAD'][::-1], centre])
     add('ignition', 'field', 'ignition-coil', 27, [coil, coil + np.array(accessories['COIL']['axis'])*accessories['COIL']['long']])
     # Measured cap frame and breaker wire from fitted/engine/ignition.py.
@@ -175,18 +217,35 @@ def electrical(own, add):
     up = unit(np.array(distributor['axis']))
     right = unit(np.array([1, 0, 0]) - up[0]*up)
     frame = np.stack([right, np.cross(up, right), up])
-    terminals = car_frame(np.array([(45, -12, -57), (29, -29, -81)]) @ frame + distributor['top'])
+
+    def in_cap(points):
+        return car_frame(np.array(points) @ frame + distributor['top'])
+
+    # Rotor strip and brass inserts in fitted/engine/ignition.py.
+    angle = np.radians(-35.31)
+    tip = [(radius * np.cos(angle), radius * np.sin(angle), -22) for radius in (0, 22.3)]
+    add('ignition', 'rotor', 'distributor-cap', 1.4, in_cap(tip))
+    terminals = in_cap([(45, -12, -57), (29, -29, -81)])
     wire = accessories['MODULE_CABLE']
     if own:
         add('ignition', 'module', 'ignition-module-cable', 1.5, wire)
     else:
+        add('ignition', 'contact', 'breaker-moving-point', 1.9, in_cap([(11, 12, -55), (13, 12, -55)]))
+        add('ignition', 'condenser', 'breaker-condenser', 6.5, in_cap([(-20, -12, -53), (-20, 11, -53)]))
         add('ignition', 'points', 'breaker-coil-wire', 1, [(282, 832, 953), (284, 824, 963), (295, 828, 967), *wire[:-2], *terminals])
     for number, lead in accessories['LEADS'].items():
         foot = car_frame([*accessories['PLUG_FOOT'], accessories['PLUG_Z'][number-1]])[0]
         boot = car_frame(accessories['CAP_BOOTS'][number][0])[0]
         add('ignition', 'lead', f'spark-plug-lead-{number}', 2, [boot, *lead[::-1], foot], number-1)
-        # An estimated 0.9 mm gap, surrounded by the luminous gas at the electrodes.
-        add('ignition', 'spark', f'spark-plug-{number}', 1, [foot, foot+[.6, -.7, 0]], number-1)
+        # From the centre electrode to the inside of the bent strap in top_end.spark_plug.
+        plug = engine['spark_plug']
+        angle = np.radians(accessories['PLUG_ANGLE'])
+        start = plug['centre_profile']['value'][0][1]
+        end = plug['strap_thickness']['value'] - plug['electrode']['value']
+        axis = np.array([-np.sin(angle), np.cos(angle), 0])
+        base = np.array([*accessories['PLUG_FOOT'], accessories['PLUG_Z'][number - 1]])
+        gap = car_frame([base + start * axis, base + end * axis])
+        add('ignition', 'spark', f'spark-plug-{number}', .35, gap, number - 1)
     for sign, *_, cable in ford['CABLES']:
         earth = sign == 'negative'
         add('current', 'earth' if earth else 'starter', 'battery-earth-cable' if earth else 'battery-starter-cable', 4, cable[::-1] if earth else cable)
@@ -197,6 +256,38 @@ def electrical(own, add):
                 if name == 'bulkhead' and i:
                     continue
                 add('current', name+'Wire', loom['node'], radius*.65, points[::-1] if name in ('alternator', 'battery-plus', 'engine-bay-passenger', 'bulkhead') else points, i)
+
+
+def head_passages(add, neck):
+    """The passages in top_end.py and the sixteen holes in the gasket."""
+    head = {key: item['value'] for key, item in engine['head'].items()}
+    block = {key: item['value'] for key, item in engine['block'].items()}
+    face = accessories['HEAD_FACE']
+    back = head['water_end'] - head['rear']
+    front = head['front'] - head['water_end']
+    spacing = engine['cylinders']['spacing']['value']
+    liner = engine['cylinders']['bore']['value'] / 2 + block['liner_wall']
+    offset = (liner + block['jacket_width'] / 2) / np.sqrt(2)
+    for index, side in enumerate((-1, 1)):
+        across, up = head['water_low']
+        x = side * np.mean(across)
+        y = face + np.mean(up)
+        line = car_frame([(x, y, back), (x, y, front)])
+        add('water', 'head', 'cylinder-head', np.ptp(up) / 2, line, index)
+        add('water', 'outletNeck', 'cylinder-head', 8, [line[-1], neck], index, True)
+        for number in range(8):
+            z = spacing * (1.5 - number // 2) + (-offset if number % 2 else offset)
+            # Estimated short turn from each gasket hole into the lower passage.
+            path = [(side * offset, face - 14, z), (side * offset, face, z), (x, y, z)]
+            add('water', 'deck', 'cylinder-head', block['water_hole'] / 2,
+                car_frame(path), index * 8 + number, True)
+    across, up = head['water_high']
+    x = np.mean(across)
+    y = face + np.mean(up)
+    high = car_frame([(x, y, back), (x, y, front)])
+    add('water', 'head', 'cylinder-head', np.ptp(up) / 2, high, 2)
+    for index, z in enumerate((back, front)):
+        add('water', 'riser', 'cylinder-head', 5, car_frame([(x, face + 12, z), (x, y, z)]), index, True)
 
 
 def cooling(own, add):
@@ -215,9 +306,12 @@ def cooling(own, add):
     # The 2 by 32 mm flat tubes of systems/cooling.py have an estimated 0.3 mm wall.
     x = tubes['one_at'] - 24*tubes['pitch']
     add('water', 'core', 'radiator', .7, [(x, top+15, z), (x, bottom-15, z)])
+    # The block cavity is generated around the liners in the viewer. The paths
+    # here supply its inlet and the estimated passages up into the head.
     for side in (-1, 1):
-        jacket = car_frame([(side*57, y, z) for y, z in [(100, 192), (136, 0), (155, -190), (242, -190), (247, 185)]])
-        add('water', 'jacket', 'cylinder-block', 13, [lower[-1], *jacket, neck[0]], int(side > 0), True)
+        jacket = car_frame([(side*57, y, z) for y, z in [(121, 192), (155, 176)]])
+        add('water', 'jacket', 'cylinder-block', 11, [lower[-1], *jacket], int(side > 0), True)
+    head_passages(add, neck[0])
     for name, key in [('choke-hose-feed', 'HOSE_CHOKE'), ('choke-hose-return', 'HOSE_CHOKE_BACK')]:
         inlet, outlet = accessories['CARB']['choke_necks']
         path = [*systems['HEATER_BRANCH'][:-1], *systems[key], *inlet[-2::-1], *outlet] if key == 'HOSE_CHOKE' else systems[key]
@@ -321,9 +415,15 @@ def publish(car, folder=None):
     systems_by_kind = {}
     for line in lines.values():
         systems_by_kind.setdefault(line.pop('kind'), []).append(line)
+    for line in systems_by_kind['petrol']:
+        if line['name'] == 'tank':
+            line['rings'] = tank_rings()
+    for line in systems_by_kind['oil']:
+        if line['name'] == 'sump':
+            line['rings'] = sump_rings()
     output = json.dumps(systems_by_kind, separators=(',', ':'))
     print(car, len(lines), len(output))
-    assert len(output) <= 60000
+    assert len(output) < 80000
     (folder / 'flows.json').write_text(output)
 
 

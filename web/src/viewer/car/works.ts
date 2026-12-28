@@ -7,7 +7,7 @@ import type { CarPart } from './car-scene';
 import type { Drive } from './drive';
 import { place } from './motion.mjs';
 
-type Triple = [number, number, number];
+export type Triple = [number, number, number];
 
 /** What engine.json says about the movements in the engine. */
 export interface EngineMotion {
@@ -49,15 +49,15 @@ interface Mover {
 
 const { PI, sin, cos } = Math;
 const TURN = 2 * PI;
-const RADIANS = PI / 180;
+export const RADIANS = PI / 180;
 
 // Where things turn, in metres in the car, from the scripts and measurements that built them.
-const ALONG_ENGINE: Triple = [0.01219222, 0.06366144, 0.99789707];
+export const ALONG_ENGINE: Triple = [0.01219222, 0.06366144, 0.99789707];
 const DISTRIBUTOR = { point: [0.1875, 0.5468, 1.4046] as Triple, about: [0.351716, 0.933924, -0.063877] as Triple };
 const COLUMN = { lean: 24.3 * RADIANS, yaw: 2.8 * RADIANS };
 const TOWARDS_DRIVER: Triple = [sin(COLUMN.yaw) * cos(COLUMN.lean), sin(COLUMN.lean), -cos(COLUMN.lean) * cos(COLUMN.yaw)];
 const PEDALS: Triple = [0.371, 0.686, 0.888];
-const ACROSS: Triple = [1, 0, 0];
+export const ACROSS: Triple = [1, 0, 0];
 const UP: Triple = [0, 1, 0];
 const STEERING_RATIO = 18.7; // docs/manual, page 304
 /** Pulleys on the belts of the engine: how often each turns for one turn of the crankshaft, by the depths of their grooves. */
@@ -68,7 +68,7 @@ const PULLEYS: { parts: RegExp; middle: Triple; ratio: number }[] = [
   { parts: /^steering-pump-pulley$/, middle: [0.2962, 0.612, 1.6394], ratio: 1.16 },
   { parts: /^ac-clutch-(pulley|coil)$/, middle: [-0.2182, 0.6601, 1.6312], ratio: 1.12 },
 ];
-const WHEELS = [
+export const WHEELS = [
   { side: 'left', end: 'front', x: 0.711, z: 1.289 },
   { side: 'right', end: 'front', x: -0.711, z: 1.289 },
   { side: 'left', end: 'rear', x: 0.711, z: -1.289 },
@@ -136,14 +136,66 @@ function rackTravel(): Movement {
   return { along: ACROSS, go: ({ sight }) => -0.105 * sin(sight.get('rack')) };
 }
 
+// In the car frame the plate normal starts seven degrees clockwise of vertical.
+export const THROTTLE_ARC = 97 * RADIANS;
+export const FORWARD: Triple = [0, 0, 1];
+export const GEARBOX = normal([0.017187, 0.075059, 0.997031]);
+const LEVER: Triple = [-0.00982, 0.38079, 0.32291];
+const choke: Movement = { point: [0.195, 0.766, 1.268], about: ACROSS, turn: ({ sight }) => 72 * RADIANS * sight.get('chokePlate') };
+
+// The throttle plates are drawn seven degrees off shut (accessories/air_fuel.py and fitted/engine/intake.py).
+function throttle(single: boolean, secondary: boolean): Movement {
+  const point: Triple = single ? [0.195, 0.700, 1.268] : [secondary ? 0.174 : 0.216, 0.690, 1.268];
+  return { point, about: FORWARD, turn: ({ sight }) => THROTTLE_ARC * sight.get('barrelPlate', Number(secondary)) };
+}
+
+// The fitted parts often share a catalogue name, even when they move independently.
+const FITTED: Mover[] = [
+  { parts: /^throttle-(valves|linkage)-galileo$/, moves: [throttle(true, false)] },
+  { parts: /^throttle-valves-primary$/, moves: [throttle(false, false)] },
+  { parts: /^throttle-valves-secondary$/, moves: [throttle(false, true)] },
+  { parts: /^choke-(plate|spindle)-/, moves: [choke] },
+  { parts: /^breaker-(arm|moving-point)$/, moves: [{
+    point: [0.200, 0.542, 1.421], about: DISTRIBUTOR.about,
+    turn: ({ sight }) => {
+      if (sight.get('pointsClosed')) return 0;
+      // Four lobes, 52 degrees dwell. The measured arm gives 0.4 mm at full opening.
+      const phase = (sight.get('distributor') + sight.get('advance')) * RADIANS;
+      return -0.82 * RADIANS * Math.max(0, (cos(2 * (phase - 38 * RADIANS)) - cos(76 * RADIANS)) / (1 - cos(76 * RADIANS)));
+    },
+  }] },
+  { parts: /^(breaker-(rotor|cam|carrier|weight-[ab]|return-[ab])|distributor-rotor)$/, moves: [{ ...DISTRIBUTOR, turn: ({ sight }) => -sight.get('rotor') * RADIANS }] },
+  { parts: /^(gear-lever(-four)?|gear-knob(-.*)?)$/, moves: [
+    // The gate in drivetrain.json is six degrees wide. Reverse is left of first.
+    { point: LEVER, about: FORWARD, turn: ({ sight }) => {
+      const gear = sight.get('gear');
+      return (gear < 0 ? -2 : gear ? Math.ceil(gear / 2) - 2 : 0) * 6 * RADIANS;
+    } },
+    { point: LEVER, about: ACROSS, turn: ({ sight }) => {
+      const gear = sight.get('gear');
+      return (gear ? (gear % 2 ? 1 : -1) : 0) * 9 * RADIANS;
+    } },
+  ] },
+];
+
 const MOVERS: Mover[] = [
   ...PULLEYS.map(({ parts, middle, ratio }): Mover => ({ parts, group: undefined, moves: [{ point: middle, about: ALONG_ENGINE, turn: ({ crank }) => -crank * ratio * TURN }] })),
   { parts: /^alternator-(pulley|fan|rotor)$/, moves: [{ point: [-0.2037, 0.4603, 1.62], about: ALONG_ENGINE, turn: ({ alternator }) => -alternator * TURN }] },
   { parts: /^starter-armature$/, moves: [{ point: [-0.1358, 0.3094, 1.1277], about: [0.0122, 0.0637, 0.9979], turn: ({ starter }) => starter * TURN }] },
   // The gear is pushed 17 mm into the flywheel's ring first.
   { parts: /^starter-drive$/, moves: [{ point: [-0.137, 0.3033, 1.0778], about: [0.0122, 0.0637, 0.9979], turn: ({ starter }) => starter * TURN }, { along: ALONG_ENGINE, go: ({ sight }) => -0.017 * sight.get('starterEngaged') }] },
-  { parts: /^(distributor-(rotor|shaft)|breaker-(rotor|cam|carrier|weight-[ab]|return-[ab]))$/, moves: [{ ...DISTRIBUTOR, turn: ({ sight }) => (-sight.get('distributor') / 720) * TURN }] },
-  { parts: /^throttle-valves-(primary|secondary)$/, moves: [] },
+  { parts: /^distributor-shaft$/, moves: [{ ...DISTRIBUTOR, turn: ({ sight }) => (-sight.get('distributor') / 720) * TURN }] },
+  // Estimated strokes. The fork pivots 92 mm from the release bearing (drivetrain/clutch.py).
+  { parts: /^clutch-fork$/, moves: [{ point: [-0.089, 0.339, 0.934], about: UP, turn: ({ sight }) => -0.012 / 0.092 * sight.get('clutchPedal') }] },
+  { parts: /^clutch-release-bearing$/, moves: [{ along: GEARBOX, go: ({ sight }) => 0.012 * sight.get('clutchPedal') }] },
+  { parts: /^handbrake-lever$/, moves: [{ point: [-0.012, 0.443, -0.075], about: ACROSS, turn: ({ sight }) => -0.32 * sight.get('handbrake') }] },
+  { parts: /^rear-brake-shoe-front-/, moves: [{ along: FORWARD, go: ({ sight }) => 0.0004 * Math.max(sight.get('brakePedal'), sight.get('handbrake')) }] },
+  { parts: /^rear-brake-shoe-rear-/, moves: [{ along: FORWARD, go: ({ sight }) => -0.0004 * Math.max(sight.get('brakePedal'), sight.get('handbrake')) }] },
+  // Measured spindle axes from systems/wipers.py, estimated sweep.
+  { parts: /^wiper-left$/, moves: [{ point: [0.490, 0.906, 0.736], about: normal([0, 0.82, 0.57]), turn: ({ sight }) => -1.42 * sight.get('wiper') }] },
+  { parts: /^wiper-right$/, moves: [{ point: [-0.085, 0.906, 0.771], about: normal([0, 0.82, 0.57]), turn: ({ sight }) => -1.32 * sight.get('wiper') }] },
+  // Ford p. 334 gives 296 mm to the pedal and 67 to the pushrod.
+  { parts: /^brake-servo-pushrod$/, moves: [{ along: FORWARD, go: ({ sight }) => 0.067 * sin(0.2 * sight.get('brakePedal')) }] },
   { parts: /^(steering-wheel(-emblem)?|steering-column-shaft)$/, moves: [{ point: [0.308, 0.851, 0.286], about: TOWARDS_DRIVER, turn: ({ sight }) => STEERING_RATIO * sight.get('rack') }] },
   { parts: /^steering-intermediate-shaft$/, moves: [{ point: [0.2493, 0.4705, 1.0486], about: normal([0.1036, 0.3162, -0.4656]), turn: ({ sight }) => STEERING_RATIO * sight.get('rack') }] },
   { parts: /^steering-rack$/, moves: [rackTravel()] },
@@ -243,7 +295,7 @@ export class Works {
         this.swinging.push({ move, value: MEASURED[mark], there: move.drawn, way: turned });
       }
       const way = new Matrix4();
-      const move = this.engineMover(one, way) ?? (gears(part.node) ? this.driveMover(one, way) : null) ?? listedMover(part, way);
+      const move = this.engineMover(one, way) ?? (gears(part.node) && !/^gear-(lever|knob)/.test(part.node) ? this.driveMover(one, way) : null) ?? listedMover(part, way);
       const mounted = ON_ENGINE[part.group]?.test(part.like) ?? false;
       if (mounted) this.onEngine.push(part);
       if (ON_AXLE.test(part.like) || /^(tyre|wheel|wheel-cap)-rear-/.test(part.like)) this.onAxle.push(part);
@@ -325,7 +377,9 @@ export class Works {
       if (!drive?.moves(part.node)) return void way.identity();
       there.copy(position);
       turned.copy(quaternion);
-      drive.place(part.node, { position: there, quaternion: turned }, sight.get('inputAngle') / TURN, sight.get('outputAngle') / TURN);
+      // The cover is bolted to the flywheel even with the clutch disengaged.
+      const input = part.node === 'clutch-pressure-plate' ? sight.get('crank') / 360 : sight.get('inputAngle') / TURN;
+      drive.place(part.node, { position: there, quaternion: turned }, input, sight.get('outputAngle') / TURN);
       way.compose(there, turned, size).multiply(back);
     };
   }
@@ -333,7 +387,17 @@ export class Works {
 
 /** The movements that the list has for a part, one after the other. */
 function listedMover(part: CarPart, way: Matrix4): ((now: Now) => void) | null {
-  const mover = MOVERS.find(({ parts, group }) => parts.test(part.like) && (!group || group === part.group));
+  const adjuster = /^lash-adjuster-(intake|exhaust)-([1-4])$/.exec(part.node);
+  if (adjuster) {
+    // Estimated 0.08 mm of hydraulic compliance under full cam load.
+    const field = adjuster[1] === 'intake' ? 'inletLift' : 'exhaustLift';
+    const cylinder = Number(adjuster[2]) - 1;
+    return ({ sight }) => {
+      const give = -0.008 * sight.get(field, cylinder);
+      way.makeTranslation(-0.0209 * give, 0.99777 * give, -0.0634 * give);
+    };
+  }
+  const mover = FITTED.find(({ parts }) => parts.test(part.node)) ?? MOVERS.find(({ parts, group }) => parts.test(part.like) && (!group || group === part.group));
   return mover?.moves.length ? (now) => follow(mover.moves, now, way) : null;
 }
 
@@ -388,7 +452,7 @@ function read(scale: NeedleMove['scale'], value: number): number {
   return one + ((two - one) * (value - from)) / (to - from);
 }
 
-function normal([x, y, z]: Triple): Triple {
+export function normal([x, y, z]: Triple): Triple {
   const length = Math.hypot(x, y, z);
   return [x / length, y / length, z / length];
 }

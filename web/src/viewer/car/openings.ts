@@ -28,6 +28,8 @@ interface Plan extends Opening {
   path?: Path;
   /** For what the model file has open together with it, about a hinge of its own. */
   partner?: Path;
+  /** Whether nothing comes to light by it that was hidden while all is shut. */
+  indoors?: true;
   /** Or what moves, and how. With a material only those pieces of a part, such as the glass without its frame. */
   moves?: { nodes: RegExp; material?: RegExp; hinge: Hinge }[];
 }
@@ -74,6 +76,8 @@ export const OPENINGS: Plan[] = localised<Plan>([
     ],
   },
   { id: 'fuel-flap', name: 'Fuel flap', es: 'tapa de nafta', moves: [{ nodes: /^fuel-flap$/, hinge: hinge([-0.842, 0.75, -1.764], [0, 1, 0], 95) }] },
+  // It hangs down a little on the measured car.
+  { id: 'sun-visor', name: "Driver's sun visor, up", es: 'visera del conductor, arriba', indoors: true, moves: [{ nodes: /^sun-visor-left$/, hinge: hinge([0.327, 1.262, 0.28], [1, 0, 0], 14) }] },
   { id: 'glovebox', name: 'Glovebox', es: 'guantera', moves: [{ nodes: /^glovebox-lid$/, hinge: hinge([-0.32, 0.778, 0.52], [-1, 0, 0], 70) }] },
   { id: 'front-seats', name: 'Front seats', es: 'asientos delanteros', moves: [{ nodes: /^front-(headrest|seat-backrest)/, hinge: SEAT }] },
 ]);

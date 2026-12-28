@@ -145,7 +145,8 @@ export class Crowd {
 
   constructor(private readonly light: () => Light, private readonly options: CrowdOptions) {
     this.many = options.shapes.length;
-    this.homes = new DataTexture(new Float32Array(this.many * 16), 4, this.many, RGBAFormat, FloatType);
+    // And four rows more for the tyres
+    this.homes = new DataTexture(new Float32Array((this.many + 4) * 16), 4, this.many + 4, RGBAFormat, FloatType);
     this.looks = new DataTexture(new Uint16Array(this.many * NUMBERS * 4), NUMBERS, this.many, RGBAFormat, HalfFloatType);
     this.rows = { homes: { value: this.homes }, looks: { value: this.looks } };
     this.passes = new Uint8Array(this.many);
@@ -245,6 +246,16 @@ export class Crowd {
   has(level: number): boolean {
     const there = this.levels[level];
     return there !== undefined && this.light().isLit(there.number);
+  }
+
+  /** Says how the tyre of a wheel stands on the road, in 16 numbers that the shaders read. Null is a round one again. */
+  setTyre(piece: number, wheel: number, numbers: Float32Array | null) {
+    const rows = this.homes.image.data as Float32Array;
+    // They are in one of the last four rows. A negative step says in which.
+    const row = this.many + wheel;
+    rows[piece * 16 + 15] = numbers ? -row : this.shapeOf(piece).step;
+    if (numbers) rows.set(numbers, row * 16);
+    this.homes.needsUpdate = true;
   }
 
   /** Puts a piece where its part is. */
@@ -383,8 +394,8 @@ export class Crowd {
         values[at + 4] = Math.round(u * 32767);
         values[at + 5] = Math.round(v * 32767);
       }
-      data.clearUpdateRanges();
-      data.addUpdateRange(from * width, many * width);
+      // Several joints and the timing belt can share this buffer between uploads.
+      if (!data.updateRanges.some(({ start }) => start === from * width)) data.addUpdateRange(from * width, many * width);
       data.needsUpdate = true;
     };
   }

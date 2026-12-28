@@ -69,6 +69,16 @@ export class Drivetrain {
   private pinionAngle = 0;
 
   constructor(readonly spec: CarSpec) {}
+  get propellerTorque() {
+    return this.propellerShaft.torque;
+  }
+
+  /** Unwind the shafts when the car is lifted back onto the road. */
+  stop() {
+    this.input = this.output = this.pinion = this.carrier = this.clutch = 0;
+    for (const shaft of [this.mesh, this.propellerShaft, this.crown, this.halves]) shaft.twist = shaft.torque = shaft.impact = 0;
+  }
+
   get wheelTorque() {
     return this.halves.torque * 0.5;
   }

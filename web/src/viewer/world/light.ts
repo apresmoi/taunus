@@ -15,15 +15,12 @@ import {
 } from 'three';
 import { bridge, holes, hump, rails, repairs, village, gravel } from '../../sim/road';
 
+import { randomSource } from '../../sim/scenery';
+
 // Estimated clear afternoon, 27 degrees elevation. Shading is in display RGB
 // so the painted atlas, aerial perspective and sky use the same colour scale.
 export const sunlight = new Vector3(-0.76, 0.51, 0.65).normalize();
-export function randomSource(seed: number) {
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-}
+export { randomSource };
 const common = `
 uniform sampler2D grain,panorama;
 uniform vec3 sun,eye;
@@ -55,6 +52,8 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     sunMatrix: { value: new Matrix4() },
     carMap: { value: null as Texture | null },
     carMatrix: { value: new Matrix4() },
+    carFloor: { value: null as Texture | null },
+    carPlane: { value: new Matrix4() },
     withCar: { value: false },
     portraits: { value: null as Texture | null },
     grain: { value: grain },
@@ -132,8 +131,30 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     uniform sampler2D atlas,shade,portraits,aggregate;
     uniform bool withCar;
     uniform highp sampler2DShadow depthMap;
-    uniform sampler2D carMap;
-    uniform mat4 sunMatrix,carMatrix;
+    uniform highp sampler2D carMap;
+    uniform sampler2D carFloor;
+    uniform mat4 sunMatrix,carMatrix,carPlane;
+    // Which share of the sun the car lets past. Its shadow gets softer the farther the ground lies behind it.
+    float pastCar(vec3 point){
+      vec3 at=(carMatrix*vec4(point,1.)).xyz;
+      if(any(greaterThan(abs(at-.5),vec3(.5))))return 1.;
+      vec2 texel=at.xy*vec2(textureSize(carMap,0))-.5;
+      ivec2 base=ivec2(floor(texel));
+      vec2 share=fract(texel);
+      float open=0.;
+      for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++){
+        vec2 weight=clamp(vec2(1.5)-abs(vec2(x,y)-share),0.,1.);
+        open+=weight.x*weight.y*step(at.z-.0014,texelFetch(carMap,base+ivec2(x,y),0).r);
+      }
+      return open/4.;
+    }
+    // And of the sky, on the ground under it.
+    float underCar(vec3 point){
+      vec3 at=(carPlane*vec4(point,1.)).xyz;
+      vec2 spot=vec2(at.x,-at.z)/14.+.5;
+      float far=length(spot-.5)*2.;
+      return mix(texture2D(carFloor,spot).r,1.,smoothstep(.5,.95,far));
+    }
     float visibility(vec3 point){
       vec3 location=(sunMatrix*vec4(point,1.)).xyz;
       location.z-=.00083;
@@ -256,10 +277,6 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
         vec2 tile=vec2(mod(floor(station/100.),8.),floor(station/800.));
         vec2 local=vec2(left/32.+.5,fract(station/100.));
         if(side<15.9)baked=texture2D(shade,(tile+local)/8.).r;
-        if(withCar){
-          vec3 car=(carMatrix*vec4(place,1.)).xyz;
-          if(all(lessThan(abs(car-.5),vec3(.5))))color*=mix(vec3(.38,.45,.57),vec3(1.),step(car.z-.001,texture2D(carMap,car.xy).r));
-        }
       }else if(info.z>8.5){
         color=texture2D(atlas,coords).rgb*(.94+.11*mottling);
       }else if(info.z>4.5){
@@ -300,7 +317,12 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
           color*=.56+.44*smoothstep(.23,.93,trunk);
           color*=1.-.18*exp(-abs(side-4.)*12.);
         }
-        color*=mix(vec3(.39,.475,.61),vec3(1.08,1.025,.94),light);
+        float sky=1.;
+        if(withCar&&info.z<.5&&depth<90.){
+          light*=pastCar(place);
+          sky=underCar(place);
+        }
+        color*=mix(vec3(.39,.475,.61)*(.1+.9*sky),vec3(1.08,1.025,.94)*(.55+.45*sky),light);
       }
       if(coverage<.01)discard;
 

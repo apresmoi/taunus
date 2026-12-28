@@ -24,7 +24,7 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 | `src/lang` | the two languages: `t('…')`, names, figures |
 | `src/ui` | plain pieces without any knowledge of cars: menus, panels, rows, buttons |
 | `src/data` | the files of a car: their types, and how they are loaded |
-| `src/viewer` | the 3D scenes and cameras. Nothing in here knows React. `car/crowd.ts` draws the car, `look` has its light and surfaces. `look/weaves.ts` draws the cloths and veneers of Ford's cabins from formulas, and `car/trimwork.ts` puts them on seats, doors and dashboards |
+| `src/viewer` | the 3D scenes and cameras. Nothing in here knows React. `world` is the road and everything along it, drawn from formulas and seeded chance. `car/crowd.ts` draws the car, `look` has its light and surfaces. `look/weaves.ts` draws the cloths and veneers of Ford's cabins from formulas, and `car/trimwork.ts` puts them on seats, doors and dashboards |
 | `plugins` | tell the build which cars there are, give it the Spanish of the texts, and every page its own file in each language |
 | `tests` | what `npm test` does |
 | `pack.mjs` | packs a car's models for the website. `tools/models.py` runs it |
@@ -60,6 +60,8 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 - **One clock.** The thread works out sound a little ahead and sends a row of numbers sixty times a second, each with the frame of sound that it belongs to (`sim/sight.ts`). The page shows the row whose frame is heard at that moment, so that one sees the bang when one hears it.
 - **`viewer/car/running.ts`** is what the pages talk to: the key, the pedals, what is wrong with the car, how fast one sees it. Its `show` takes anything that draws something over the running car: the fire in the cylinders (`gases.ts`), what flows (`flows.ts`), smoke (`smoke.ts`).
 - **`viewer/car/works.ts`** says how each part moves by these numbers, and which lamps burn. The engine's own movements are in `motion.mjs`, those of the gearbox in the models (`drive.ts`).
+- **Out on the road** (`car/ride.ts`, `viewer/world`) the car stays where the scene has it, and the world moves the other way under it, so everything that works in the studio works out there. `look/outdoors.ts` lights it: the sun with the shadows of the car itself and of the trees, the sky, and what the paint mirrors, out of pictures that are taken around the car all the time. The simulation and the drawing take the road from the same file (`sim/road.ts`), and what stands beside it, too (`sim/scenery.ts`), so that one hits a tree where one sees it.
+- **Tyres** bend in the shaders that place all corners (`look/corners.ts`), after pressure, load and side force.
 - **`scene.openUp`** saws castings open with a plane. The faces of the cut are painted where the plane goes through metal (`look/sections.ts`), as on a cutaway engine in a school.
 - **A fault is a cause.** `data/faults.ts` lists what can be switched on. Each changes a size in the simulation, never what one sees or hears.
 - **A slow computer** works the car out in steps twice as long. It behaves the same and only loses its highest notes. When nothing moves, the thread rests.

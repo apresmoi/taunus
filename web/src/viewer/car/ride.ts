@@ -1,0 +1,178 @@
+// Out on the road: loads the world around the car, and carries the camera along with it. That sits behind the car, at the
+// wheel, or beside the road, where it waits for the car to pass.
+
+import { MathUtils, Matrix4, Quaternion, Vector3 } from 'three';
+import type { Ground } from '../../sim/car';
+import { halfTrack, wheelbase } from '../../sim/cars';
+import { along, lane, position, relief, route } from '../../sim/road';
+import { nearby } from '../../sim/scenery';
+import { AT, type Field, Sight, WIDTH } from '../../sim/sight';
+import type { Orbit } from '../camera/orbit';
+import { World } from '../world/world';
+import type { CarScene } from './car-scene';
+
+const { clamp, degToRad, lerp } = MathUtils;
+const TURN = 2 * Math.PI;
+
+export type Seat = 'behind' | 'wheel' | 'roadside';
+
+/** Where somebody of middle height has their eyes. The headrest and the steering wheel say where the head is. */
+const EYES = new Vector3(0.365, 1.115, -0.2);
+const FROM_BEHIND = { target: new Vector3(0, 0.5, 0.2), azimuth: Math.PI, polar: degToRad(80), distance: 7 };
+const FIELDS = { behind: degToRad(62), wheel: degToRad(74) };
+/** Seconds in which the camera behind the car comes round after it, rises with it, and leans after the road. */
+const LAGS = { heading: 0.28, level: 0.16, slope: 0.6 };
+/** Of the nodding and swaying of the body the driver's neck takes this share, and gives it up in so many seconds. */
+const NECK = { share: 0.7, seconds: 0.45 };
+const JUMP = 15; // metres from one picture to the next
+const LOWEST = 0.35; // metres of the camera above the ground
+/** Beside the road: metres from its middle, above the ground, and ahead of the car, more so when that is fast. */
+const BESIDE = { left: 5.6, up: [0.55, 1.75], ahead: 26, seconds: 2.1, gone: 75 };
+const CLEAR = 3.4; // metres from a tree
+const FILLS = 0.62; // of the picture's width that the car takes from there, at most
+
+export class Ride {
+  seat: Seat = 'behind';
+  private heading = 0;
+  private level = 0;
+  private slope = 0;
+  private isNew = true;
+  /** Where the camera stands beside the road, and which of the spots it is. */
+  private readonly spot = new Vector3();
+  private spots = 0;
+  private readonly neck = { pitch: 0, roll: 0 };
+
+  private constructor(private readonly scene: CarScene, private readonly orbit: Orbit, readonly world: World) {}
+
+  static async load(scene: CarScene, orbit: Orbit, onProgress: (share: number) => void, signal: AbortSignal): Promise<Ride> {
+    const world = scene.prepareWorld(World);
+    await world.load(onProgress, signal);
+    signal.throwIfAborted();
+    return new Ride(scene, orbit, world);
+  }
+
+  readonly road = route;
+
+  /** What is to be seen of a car that stands so many metres along the road with nobody in it. */
+  parked(metres: number): Sight {
+    const { x, z, heading } = position(metres, lane);
+    const [one, two, three, four] = [1, -1].flatMap((front) => [halfTrack, -halfTrack].map((left) => {
+      const under: Ground = { height: 0, nx: 0, ny: 1, nz: 0, surface: 'asphalt' };
+      const ahead = (front * wheelbase) / 2;
+      route(x + left * Math.cos(heading) + ahead * Math.sin(heading), z - left * Math.sin(heading) + ahead * Math.cos(heading), under);
+      return under.height;
+    }));
+    const row = new Float32Array(WIDTH);
+    const known: Partial<Record<Field, number>> = { x, z, yaw: heading, y: (one + two + three + four) / 4, pitch: (one + two - three - four) / (2 * wheelbase), roll: (one + three - two - four) / (4 * halfTrack), handbrake: 1 };
+    for (const [field, value] of Object.entries(known) as [Field, number][]) row[AT[field]] = value;
+    return new Sight(row);
+  }
+
+  /** How far along the road the car is. */
+  stationOf(sight: Sight): number {
+    return along(sight.get('x'), sight.get('z')).metres;
+  }
+
+  sit(seat: Seat) {
+    this.seat = seat;
+    this.isNew = true;
+    if (seat === 'behind') this.orbit.standBeside(FROM_BEHIND, FIELDS.behind);
+    else if (seat === 'wheel') this.orbit.sit(EYES, { azimuth: Math.PI, polar: degToRad(85) }, FIELDS.wheel);
+    else this.orbit.sit(new Vector3(), { azimuth: 0, polar: Math.PI / 2 }, degToRad(40));
+  }
+
+  private readonly wanted = new Matrix4();
+  private readonly back = new Matrix4();
+
+  private readonly last = new Vector3();
+
+  /** Puts the camera where it belongs at this moment, after the scene has moved. */
+  follow(sight: Sight, seconds: number) {
+    const { scene, seat, wanted, last } = this;
+    // Somebody has put the car somewhere else.
+    if (Math.hypot(sight.get('x') - last.x, sight.get('z') - last.z) > JUMP) this.isNew = true;
+    last.set(sight.get('x'), 0, sight.get('z'));
+    if (seat === 'behind') this.goBehind(sight, seconds);
+    else if (seat === 'roadside') this.watchFrom(sight);
+    else return this.look(seconds);
+    scene.rig.matrix.copy(this.back.copy(scene.standing).invert()).multiply(wanted);
+    scene.rig.updateMatrixWorld(true);
+  }
+
+  private goBehind(sight: Sight, seconds: number) {
+    const { scene, wanted } = this;
+    const { elements: standing } = scene.standing;
+    const [x, z, yaw] = [sight.get('x'), sight.get('z'), sight.get('yaw')];
+    const slope = Math.asin(clamp(standing[9], -1, 1));
+    if (this.isNew) [this.heading, this.level, this.slope, this.isNew] = [yaw, standing[13], slope, false];
+    this.heading = yaw - nearest(yaw - this.heading) * Math.exp(-seconds / LAGS.heading);
+    this.level = lerp(standing[13], this.level, Math.exp(-seconds / LAGS.level));
+    this.slope = lerp(slope, this.slope, Math.exp(-seconds / LAGS.slope));
+    wanted.makeRotationY(this.heading).multiply(this.back.makeRotationX(-this.slope)).setPosition(x, this.level, z);
+    // Behind a crest the road would hide everything.
+    const eye = new Vector3().setFromMatrixPosition(scene.camera.matrix).applyMatrix4(wanted);
+    const { metres, left } = along(eye.x, eye.z);
+    const lack = relief(metres, left) + LOWEST - eye.y;
+    if (lack > 0) wanted.elements[13] += lack;
+  }
+
+  private watchFrom(sight: Sight) {
+    const { spot, orbit, wanted } = this;
+    const middle = new Vector3(sight.get('x'), sight.get('y') + 0.7, sight.get('z'));
+    const [speed, here] = [sight.get('roadSpeed'), along(middle.x, middle.z)];
+    const away = middle.distanceTo(spot);
+    const isPast = new Vector3(Math.sin(sight.get('yaw')), 0, Math.cos(sight.get('yaw'))).dot(middle.clone().sub(spot)) * Math.sign(speed || 1) > 0;
+    if (this.isNew || (isPast && away > BESIDE.gone) || away > 400) {
+      this.isNew = false;
+      this.spots++;
+      const left = (this.spots % 2 ? 1 : -1) * BESIDE.left;
+      const ahead = here.metres + Math.sign(speed || 1) * (BESIDE.ahead + BESIDE.seconds * Math.abs(speed));
+      const { x, z, metres } = [0, 4, -4, 8, -8, 12, 16].map((step) => position(ahead + step, left)).find(isOpen) ?? position(ahead, left);
+      const [low, high] = BESIDE.up;
+      spot.set(x, relief(metres, left) + (this.spots % 3 ? high : low), z);
+    }
+    wanted.lookAt(spot, middle, UP).setPosition(spot);
+    // It zooms in on the car, as somebody with a film camera does.
+    orbit.setWidth(2 * Math.atan(4.4 / FILLS / 2 / Math.max(middle.distanceTo(spot), 3)));
+  }
+
+  private readonly nod = new Quaternion();
+  private readonly sway = new Quaternion();
+
+  /** The head goes along with the body, but the neck keeps it steady. */
+  private look(seconds: number) {
+    const { scene, neck } = this;
+    const { elements: ground } = scene.ground.matrix;
+    // How the body leans against the road under it
+    const [pitch, roll] = [-ground[9], ground[4]];
+    if (this.isNew) [neck.pitch, neck.roll, this.isNew] = [pitch, roll, false];
+    neck.pitch = lerp(pitch, neck.pitch, Math.exp(-seconds / NECK.seconds));
+    neck.roll = lerp(roll, neck.roll, Math.exp(-seconds / NECK.seconds));
+    this.nod.setFromAxisAngle(ACROSS, NECK.share * (pitch - neck.pitch));
+    this.sway.setFromAxisAngle(AHEAD, -NECK.share * (roll - neck.roll));
+    const turned = this.wanted.makeRotationFromQuaternion(this.nod.multiply(this.sway));
+    // About the eyes, not about the road
+    turned.setPosition(EYES.clone().sub(EYES.clone().applyMatrix4(turned)));
+    scene.rig.matrix.copy(this.back.copy(scene.ground.matrixWorld).invert()).multiply(turned);
+    scene.rig.updateMatrixWorld(true);
+  }
+
+  dispose() {
+    this.scene.rig.matrix.identity();
+    this.world.dispose();
+  }
+}
+
+/** Whether no tree and no pole is so close to a spot beside the road that it hides half of what goes by. */
+function isOpen({ x, z, metres }: { x: number; z: number; metres: number }): boolean {
+  return nearby(metres).every((thing) => thing.top - thing.bottom < 1 || Math.hypot(thing.x - x, thing.z - z) > CLEAR);
+}
+
+const UP = new Vector3(0, 1, 0);
+const ACROSS = new Vector3(1, 0, 0);
+const AHEAD = new Vector3(0, 0, 1);
+
+/** The same angle, less than half a turn away from none. */
+function nearest(angle: number): number {
+  return angle - TURN * Math.round(angle / TURN);
+}

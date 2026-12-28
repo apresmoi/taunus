@@ -216,7 +216,7 @@ export class CarViewer {
     const { scene, camera, plans, comparison, microphones, running, due } = this;
     const seconds = Math.min((time - this.last) / 1000, 0.05);
     this.last = time;
-    const moves = [scene.move(seconds), comparison?.move(seconds), running.move(seconds)];
+    const moves = [scene.move(seconds), comparison?.move(seconds), running.move(seconds, time)];
     if (moves.some(Boolean)) this.marks.follow((part) => scene.ballOf(part).center);
     this.pointed.update();
     // Only draw when something changed, to leave the battery alone.

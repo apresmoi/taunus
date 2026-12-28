@@ -4,7 +4,7 @@
 import { Car } from '../car';
 import { cars, wheelbase, type CarSpec } from '../cars';
 import type { Controls, Faults } from '../types';
-import tests from './tests.json';
+import tests from './tests.json' with { type: 'json' };
 
 export const pedals = (): Controls => ({
   key: 'on',
@@ -64,8 +64,9 @@ export function run(spec: CarSpec, faults: Faults = {}, seconds = 90) {
         : rpm < rated
           ? peak + ((high - peak) * (rpm - best)) / (rated - best)
           : high - (rpm - rated) * 0.041;
-    const rear = car.wheels[2];
-    const pedal = gear === 1 ? Math.max(0.3, 1 - 0.08 * Math.max(0, rear.speed * rear.radius - car.speed - 1.5)) : 1;
+    // The driver feels the mean speed of the two rear wheels through the open differential.
+    const rear = (car.wheels[2].speed * car.wheels[2].radius + car.wheels[3].speed * car.wheels[3].radius) / 2;
+    const pedal = gear === 1 ? Math.max(0.3, 1 - 0.08 * Math.max(0, rear - car.speed - 1.5)) : 1;
     const engine = gear === 1 && time < 0.45 ? Math.min(full, (320 - crankSpeed) * 5) : controls.clutch > 0.2 && gear > 1 ? -52 : full * pedal;
     crankSpeed += (dt * (engine - car.step(dt, crankSpeed, controls, faults))) / 0.16;
     const kph = car.speed * 3.6;

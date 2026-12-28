@@ -59,3 +59,28 @@ test('one can measure it, and look at its systems at work', async ({ page }) => 
   await page.getByRole('button', { name: 'Cooling' }).click();
   await expect(page).toHaveURL(new RegExp(`${CAR}/run/water`));
 });
+
+/** Kilometres an hour, beside the gear that is in. */
+async function speed(page: Page): Promise<number> {
+  return Number((await page.getByText(/^\d+ km\/h/).innerText()).replace(/\D.*$/s, ''));
+}
+
+test('one drives it with the keys, lets it drive by itself, and looks into it meanwhile', async ({ page }) => {
+  await openCar(page, '/run/road');
+  await expect(page.getByText('handbrake')).toBeVisible({ timeout: 60_000 });
+  await page.getByRole('button', { name: 'Start the engine' }).click();
+  await page.waitForTimeout(3000);
+  await page.keyboard.down('ArrowUp');
+  await expect.poll(() => speed(page)).toBeGreaterThan(25);
+  await page.keyboard.up('ArrowUp');
+  await page.keyboard.down('ArrowDown');
+  await expect.poll(() => speed(page)).toBeLessThan(8);
+  await page.keyboard.up('ArrowDown');
+  await page.getByRole('button', { name: 'Drives by itself' }).click();
+  await page.getByRole('button', { name: 'At the wheel' }).click();
+  await expect.poll(() => speed(page)).toBeGreaterThan(30);
+  await page.getByRole('button', { name: 'Gearbox' }).click();
+  await expect(page.getByText('It is out on the road, and drives by itself.')).toBeVisible();
+  await page.getByRole('button', { name: 'Back to the workshop' }).click();
+  await expect(page.getByText('It is out on the road, and drives by itself.')).toBeHidden();
+});

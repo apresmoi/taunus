@@ -69,7 +69,7 @@ export abstract class FlyingCamera {
 
   protected size = { width: 1, height: 1 };
   protected area: Rect = { x: 0, y: 0, width: 1, height: 1 };
-  private changed = true;
+  protected changed = true;
 
   /** `field` is the angle of view across the longer side of the window. */
   protected constructor(
@@ -150,6 +150,7 @@ export abstract class FlyingCamera {
   protected jump(view: View) {
     this.goal = copyOf(view);
     this.now = copyOf(view);
+    this.changed = true;
   }
 
   /** Brings `now` closer to `goal`. Returns whether it moved. */

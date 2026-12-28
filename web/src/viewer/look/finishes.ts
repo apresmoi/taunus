@@ -108,6 +108,9 @@ const FINISHES: [RegExp, Finish][] = [
 
 const OTHER: Finish = { roughness: 0.7, wear: 0.3 };
 
+/** What rusts away was painted black once. */
+export const beforeRust = (material: string) => (/rusty/.test(material) ? 'blackened steel' : material);
+
 /** `material` is its name in the model file. */
 export function finishOf(material: string): Finish {
   return FINISHES.find(([name]) => name.test(material))?.[1] ?? OTHER;

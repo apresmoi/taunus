@@ -15,9 +15,14 @@ export class World {
   // Estimated linear irradiance relative to the sun at the end of the afternoon.
   readonly sunColor = new Color(1, 0.86, 0.64);
   readonly skyColor = new Color(0.17, 0.21, 0.28);
-  carShadow: { map: Texture | null; matrix: Matrix4 } = { map: null, matrix: new Matrix4() };
+  /** What the car hides on the ground: a map of depths from the sun with the way to it from the world, and how much of the sky each spot of the ground under it sees, with the way to the car's ground from the world. */
+  carShadow: { map: Texture; matrix: Matrix4; floor: Texture; plane: Matrix4 } | null = null;
   private sunlightMap?: ReturnType<typeof shadows>;
   private blades?: ReturnType<typeof verge>;
+  /** Where the trees let the sun through: a map of depths around the eye, and the way to it. */
+  get treeShade() {
+    return this.sunlightMap ? { map: this.sunlightMap.depth, matrix: this.sunlightMap.matrix } : null;
+  }
   sunAt(x: number, z: number) {
     return this.sunlightMap?.sunAt(x, z) ?? 1;
   }
@@ -103,9 +108,14 @@ export class World {
     if (!this.light) return;
     this.woods?.update(eye);
     this.blades?.update(along(eye.x, eye.z).metres);
-    this.light.uniforms.carMap.value = this.carShadow.map;
-    this.light.uniforms.carMatrix.value = this.carShadow.matrix;
-    this.light.uniforms.withCar.value = !!this.carShadow.map;
+    const { uniforms } = this.light;
+    uniforms.withCar.value = this.carShadow !== null;
+    if (this.carShadow) {
+      uniforms.carMap.value = this.carShadow.map;
+      uniforms.carMatrix.value = this.carShadow.matrix;
+      uniforms.carFloor.value = this.carShadow.floor;
+      uniforms.carPlane.value = this.carShadow.plane;
+    }
     this.light.sky.position.copy(eye);
     this.light.uniforms.eye.value.copy(eye);
     this.light.uniforms.time.value = seconds;

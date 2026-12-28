@@ -213,7 +213,7 @@ export interface Motion {
 }
 
 /** The voices of the car. Each comes from its own place on it, so it is louder there. */
-export const VOICES = ['tailpipe', 'exhaust', 'intake', 'engine', 'belt', 'starter', 'gearbox', 'axle', 'tyres', 'wind', 'brakes'] as const;
+export const VOICES = ['tailpipe', 'exhaust', 'intake', 'engine', 'belt', 'starter', 'gearbox', 'axle', 'tyres', 'wind', 'brakes', 'body'] as const;
 export type Voice = (typeof VOICES)[number];
 /** A row of sound pressures in pascals, one metre from its source, for each voice. */
 export type Voices = Record<Voice, Float32Array>;

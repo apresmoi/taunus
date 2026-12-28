@@ -7,6 +7,7 @@ import { CORNERS } from './corners';
 import { beyond, TIMES } from './sections';
 import type { Finish } from './finishes';
 import { LAMPS } from './lamps';
+import { OUTDOORS } from './outdoors';
 import { RELIEFS, STEEPEST } from './relief';
 import { KINDS, SKIN } from './skin';
 
@@ -103,8 +104,8 @@ export interface SurfaceOptions {
   painted?: boolean;
 }
 
-/** What is only there at times, and need not be paid for at others: what lies over the paint of somebody's own car (skin.ts), cloths with a pattern (cloths.ts), and castings that are sawn open (sections.ts). */
-export type Extra = 'OWNED' | 'CLOTHED' | 'CUT';
+/** What is only there at times, and need not be paid for at others: what lies over the paint of somebody's own car (skin.ts), cloths with a pattern (cloths.ts), castings that are sawn open (sections.ts), and the light outside (outdoors.ts). */
+export type Extra = 'OWNED' | 'CLOTHED' | 'CUT' | 'OUTSIDE';
 
 /** `before` and `after` are the light on the corners of the level that it is for. */
 export function makeSurface(uniforms: Record<string, IUniform>, { clear = false, painted = false }: SurfaceOptions = {}): ShaderMaterial {
@@ -140,7 +141,7 @@ export function makeSurface(uniforms: Record<string, IUniform>, { clear = false,
         vPlace = placeIn(home, position);
         vWay = turnIn(home, facing);
         vec4 inPart = texelFetch(homes, ivec2(3, vPiece), 0);
-        vPart = position * inPart.w + inPart.xyz;
+        vPart = position * (inPart.w < 0.0 ? length(homeOf(int(piece))[0].xyz) : inPart.w) + inPart.xyz;
         ivec2 texel = texelOf(gl_VertexID);
         vec4 light = mix(known(texelFetch(before, texel, 0), facing), known(texelFetch(after, texel, 0), facing), blend);
         vLight = vec4(turnIn(home, light.xyz), light.w);
@@ -171,7 +172,12 @@ uniform float zoneSides[${ZONES}];
 #ifdef CLOTHED
   ${CLOTHS}
 #endif
-uniform vec2 lamp; // light from the viewer, so that nothing is quite black: everywhere, and more where no other gets
+uniform float sitsInside; // whether one looks out of the cabin
+#ifdef OUTSIDE
+  #define lamp mix(vec2(0.012, 0.16), vec2(0.03, 0.3), sitsInside)
+#else
+  uniform vec2 lamp; // light from the viewer, so that nothing is quite black: everywhere, and more where no other gets
+#endif
 flat varying int vPiece;
 varying highp vec3 vPlace, vPart;
 varying vec3 vWay;
@@ -185,7 +191,11 @@ vec2 fold(vec3 way) {
   if (way.z >= 0.0) return at;
   return (1.0 - abs(at.yx)) * vec2(at.x >= 0.0 ? 1.0 : -1.0, at.y >= 0.0 ? 1.0 : -1.0);
 }
+#ifdef OUTSIDE
+${OUTDOORS}
+#else
 ${LAMPS}
+#endif
 
 /** A picture laid over the part from three sides: how steep it is there, and the stains. */
 vec4 laidOver(float kind, vec3 at, vec3 share, vec3 dx, vec3 dy) {
@@ -350,11 +360,18 @@ void main() {
   float ahead = mix(clamp(dot(smooth_, toEye), 0.02, 1.0), straight, 0.35);
   float torch = lamp.x * ahead + lamp.y * ahead * (1.0 - open) * (1.0 - open);
   bool isIndoors = (bits & 1) == 1;
-  float light = open * lightFrom(normalize(from + (normal - smooth_))) + torch + (isIndoors ? ${AMONG_THEMSELVES} * (1.0 - open) : 0.0);
+  LIGHT light = open * lightFrom(normalize(from + (normal - smooth_))) + torch + (isIndoors ? ${AMONG_THEMSELVES} * (1.0 - open) : 0.0);
+  #ifdef OUTSIDE
+    vec3 sun = sunLight * sunAt(vPlace, smooth_);
+    light += sun * max(dot(normal, sunWay), 0.0);
+  #endif
   vec3 base = mix(vec3(0.04), color, metalness);
   vec2 share = mirrors(roughness, straight);
   float gleam = shine.z > 0.0 ? 1.0 : 1.0 + 1.1 * metalness * smoothstep(0.15, 0.4, roughness);
   vec3 shining = (base * share.x + share.y) * mirroredFrom(mirrored, roughness) * inSight(from, open, mirrored, roughness) * gleam + base * torch * 0.5;
+  #ifdef OUTSIDE
+    shining += base * glint(normal, toEye, roughness) * sun;
+  #endif
   vec3 matt = color * (1.0 - metalness) * light + glow.rgb;
   #ifdef CLOTHED
     matt += (color + 0.02) * covering.w * 1.6 * pow(1.0 - straight, 3.0) * light;
@@ -366,6 +383,9 @@ void main() {
     float covered = shine.z * (0.04 + 0.96 * pow(1.0 - flat_, 5.0));
     vec2 coat = mirrors(shine.w, flat_);
     shining = shining * (1.0 - covered) + shine.z * (0.04 * coat.x + coat.y) * (mirroredFrom(off, shine.w) * inSight(from, open, off, shine.w) + torch * 0.3);
+    #ifdef OUTSIDE
+      shining += 0.04 * shine.z * glint(smooth_, toEye, shine.w) * sun;
+    #endif
     matt *= 1.0 - covered;
   }
   #ifndef CLEAR
@@ -374,10 +394,21 @@ void main() {
     shining *= used;
   #endif
   #ifdef CLEAR
+    // From inside a window mirrors only the dark that one sits in, and is as clear as on the day when it was washed.
+    #ifdef OUTSIDE
+      colored.a *= 1.0 - 0.85 * sitsInside;
+      shining *= 1.0 - 0.9 * sitsInside;
+    #endif
     gl_FragColor = vec4(matt * colored.a + shining, colored.a);
   #else
     gl_FragColor = vec4(matt + shining, 1.0);
   #endif
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
+  #ifdef OUTSIDE
+    if (vPiece == mirrorPiece) {
+      vec4 at = toMirrored * vec4(vPlace, 1.0);
+      gl_FragColor = vec4(texture2D(mirrorPicture, at.xy / at.w).rgb * 0.86, 1.0);
+    }
+  #endif
 }`;

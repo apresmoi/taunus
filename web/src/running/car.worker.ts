@@ -2,10 +2,10 @@
 
 import { level } from '../sim/car';
 import { Machine, makeVoices } from '../sim/machine';
-import { at, route } from '../sim/road';
+import { at, lane, route } from '../sim/road';
 import { AT, Film, look, WIDTH } from '../sim/sight';
-import type { Voices } from '../sim/types';
-import { Driver, LANE, NO_WISHES } from './driver';
+import type { Faults, Voices } from '../sim/types';
+import { Driver, NO_WISHES } from './driver';
 import { type Hunger, type News, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
 
 const CHUNK = 480; // frames that are worked out at a time
@@ -29,6 +29,8 @@ let speaker: MessagePort | null = null;
 /** Steps of the car for one frame of sound, in real time. */
 let steps = 1;
 let pace = 1;
+/** What the page has made wrong with it. A crash adds to that. */
+let chosen: Faults = {};
 let hold: number | null = null;
 /** How far the pedal is down for that. */
 let pressed = 0;
@@ -67,7 +69,8 @@ self.onmessage = ({ data }: MessageEvent<Order>) => {
       pressed = 0.02;
       break;
     case 'break':
-      machine?.change(data.faults);
+      chosen = data.faults;
+      machine?.change({ ...chosen });
       break;
     case 'pace':
       pace = Math.min(1, Math.max(0.0005, data.pace));
@@ -90,6 +93,7 @@ self.onmessage = ({ data }: MessageEvent<Order>) => {
 
 function start({ version, start: heat, faults }: Start) {
   steps = quickEnough() ? 1 : 0.5;
+  chosen = faults;
   machine = new Machine({ version, start: heat, faults: { ...faults }, rate: RATE * steps });
   driver = new Driver(machine);
   driver.wishes = { ...NO_WISHES };
@@ -99,12 +103,14 @@ function start({ version, start: heat, faults }: Start) {
   isBanging = false;
 }
 
-/** The workshop has a flat floor without an end. */
+/** Puts the car down somewhere, whole again. The workshop has a flat floor without an end. */
 function go(road: number | null) {
   if (!machine) return;
   const { car } = machine;
+  car.repair();
+  machine.change({ ...chosen });
   car.road = road === null ? level : route;
-  const { x, z, heading } = road === null ? { x: 0, z: 0, heading: 0 } : at(road, LANE);
+  const { x, z, heading } = road === null ? { x: 0, z: 0, heading: 0 } : at(road, lane);
   car.put(x, z, heading);
 }
 

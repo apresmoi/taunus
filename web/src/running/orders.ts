@@ -11,7 +11,7 @@ export const PLACES = {
   front: { voices: ['belt'], at: [0, 0.62, 1.68] },
   gearbox: { voices: ['gearbox'], at: [0, 0.4, 0.55] },
   axle: { voices: ['axle', 'brakes'], at: [0, 0.32, -1.28] },
-  road: { voices: ['tyres', 'wind'], at: [0, 0.2, 0] },
+  road: { voices: ['tyres', 'wind', 'body'], at: [0, 0.2, 0] },
 } as const satisfies Record<string, { voices: readonly Voice[]; at: readonly [number, number, number] }>;
 export type Place = keyof typeof PLACES;
 export const PLACE_NAMES = Object.keys(PLACES) as Place[];

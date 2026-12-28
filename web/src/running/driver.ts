@@ -2,7 +2,7 @@
 // if asked, follow the road. They have the same pedals as anybody else, and can stall it, too.
 
 import { type Machine, neededChoke } from '../sim/machine';
-import { along, at, length } from '../sim/road';
+import { along, at, lane, length } from '../sim/road';
 import type { Controls } from '../sim/types';
 
 export interface Wishes {
@@ -21,7 +21,6 @@ export const NO_WISHES: Wishes = { throttle: 0, brake: 0, steering: 0, gear: 'N'
 
 const RPM = 30 / Math.PI;
 const EVERY = 1 / 200; // seconds from one look to the next
-export const LANE = -1.825; // metres from the middle of the road to where one drives
 const [BITE_FROM, BITE_TO] = [0.78, 0.25]; // of the pedal's way, between which the clutch slips
 const PRESS = 9; // ways of a pedal in a second
 const GRIP = 6.5; // m/s² sideways that a careful driver doesn't go beyond, with a keyboard
@@ -39,6 +38,7 @@ const STARTING = {
 };
 const COLD = 313; // kelvins of the water
 const GIVES_UP = 11;
+const DEAD = 60; // rpm below which it has stalled, and they turn the key again
 /** An engine that dies again so soon has drowned, or is too cold. They go on where the pedal is down. */
 const DROWNED = { within: 2, below: 300, from: { warm: 4.2, cold: 5 } };
 
@@ -60,6 +60,10 @@ export class Driver {
   private caught: number | null = null;
   /** Steers against what is left over in a long bend. */
   private lean = 0;
+  /** Seconds that the car has stood against something, or lain on its roof. */
+  private trapped = 0;
+  /** Whether they have tried to start it for long enough. */
+  private gaveUp = false;
 
   constructor(private readonly machine: Machine) {}
 
@@ -67,6 +71,7 @@ export class Driver {
   startUp() {
     this.starting = 0;
     this.caught = null;
+    this.gaveUp = false;
   }
 
   step(dt: number) {
@@ -76,6 +81,14 @@ export class Driver {
     this.since += time;
     const { machine, wishes } = this;
     const { controls, engine, car, spec } = machine;
+    this.trapped = car.yy < 0 || (car.crashed && Math.abs(car.speed) < 0.7) ? this.trapped + time : 0;
+    if (this.trapped >= 2) {
+      controls.key = 'off';
+      controls.throttle = 0;
+      controls.clutch = controls.brake = 1;
+      this.caught = this.starting = null;
+      return;
+    }
     let { throttle: wanted, brake } = wishes.pace === null ? wishes : this.paceOf(wishes.pace);
     this.steer(time);
     const rpm = engine.motion.speed * RPM;
@@ -85,6 +98,9 @@ export class Driver {
     if (this.caught !== null && rpm < DROWNED.below && controls.key === 'on') this.starting = DROWNED.from[this.heat];
     const isWrongWay = wishes.gear === 'R' ? car.speed > 0.5 : wishes.gear !== 'N' && wanted > 0.02 && car.speed < -0.5;
     if (isWrongWay) [wanted, brake] = [0, Math.max(brake, 0.45)];
+    // Without a foot on any pedal it shall not go on backwards.
+    else if (wishes.gear === null && car.speed < -0.5) brake = Math.max(brake, 0.3);
+    if (rpm < DEAD && controls.key === 'on' && wanted > 0.02 && !this.gaveUp) this.starting = 0;
     // Nobody lets it roll away.
     if (speed < 0.3 && wanted < 0.02 && !controls.handbrake) brake = Math.max(brake, 0.25);
     // They push the knob in as it gets warm.
@@ -105,7 +121,7 @@ export class Driver {
     }
     if (this.doing !== 'change') {
       const isTooSlow = wishes.pace !== null && wishes.gear !== null && numberOf(wishes.gear) > 1 && revsIn(wishes.gear) < PULLS;
-      this.goal = isWrongWay ? 'N' : wishes.gear === null || isTooSlow ? this.bestGear(throttle, brake, revsIn, controls.gear) : wishes.gear;
+      this.goal = isWrongWay ? 'N' : wishes.gear === null || isTooSlow ? this.bestGear(wanted, brake, revsIn, controls.gear) : wishes.gear;
       if (this.goal !== controls.gear) this.begin('change');
     }
     if (this.doing === 'change') {
@@ -159,7 +175,8 @@ export class Driver {
     controls.clutch = 1;
     controls.throttle = isOver ? 0 : STARTING[this.heat].findLast(([from]) => from <= this.starting!)![1];
     if (!isOver) return;
-    this.caught = this.starting! > GIVES_UP ? null : 0;
+    this.gaveUp = this.starting! > GIVES_UP;
+    this.caught = this.gaveUp ? null : 0;
     this.starting = null;
   }
 
@@ -176,7 +193,7 @@ export class Driver {
   private bestGear(throttle: number, brake: number, revsIn: (gear: Controls['gear']) => number, now: Controls['gear']): Controls['gear'] {
     const { car, spec } = this.machine;
     const top = spec.ratios.length - 2;
-    if (Math.abs(car.speed) < 0.8 && throttle < 0.02) return 'N';
+    if (car.speed < -0.5 || (Math.abs(car.speed) < 0.8 && throttle < 0.02)) return 'N';
     if (now === 'N' || now === 'R') {
       if (throttle < 0.02 && Math.abs(car.speed) < 2) return 'N';
       for (let gear = top; gear > 1; gear--) if (revsIn(named(gear)) > 1500) return named(gear);
@@ -218,11 +235,11 @@ export class Driver {
       // They look at a spot in their lane, the farther ahead the faster they are.
       const { metres, left } = along(car.x, car.z);
       const far = 5 + 0.8 * Math.max(car.speed, 0);
-      const spot = at((metres + far) % length, LANE);
+      const spot = at((metres + far) % length, lane);
       const [dx, dz] = [spot.x - car.x, spot.z - car.z];
       const side = dx * Math.cos(car.yaw) - dz * Math.sin(car.yaw);
       const ahead = dx * Math.sin(car.yaw) + dz * Math.cos(car.yaw);
-      this.lean = clamp(this.lean + ((LANE - left) * 0.02 * time * Number(car.speed > 3)) / (1 + (car.speed * car.speed) / 25), -0.02, 0.02);
+      this.lean = clamp(this.lean + ((lane - left) * 0.02 * time * Number(car.speed > 3)) / (1 + (car.speed * car.speed) / 25), -0.02, 0.02);
       const angle = Math.atan2(2 * 2.5781 * side, side * side + ahead * ahead) + this.lean;
       this.steering = towards(this.steering, clamp(-angle / lock, -1, 1), 2.4 * time);
     } else {

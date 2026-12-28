@@ -2,6 +2,11 @@
 // The dynamometer has a speed brake, so its readings are independent of the starter and transmission.
 
 import { expect, test } from '@playwright/test';
+import { manoeuvre } from '../src/sim/bench/body';
+import { dt, pedals, rolling } from '../src/sim/bench/driving';
+import { route } from '../src/sim/road';
+import { nearby } from '../src/sim/scenery';
+import { AT, WIDTH, blend, look } from '../src/sim/sight';
 import { Driver } from '../src/running/driver';
 import { crankingPressure, simple, test as measure } from '../src/sim/bench/simple';
 import { cars, pressures } from '../src/sim/cars';
@@ -99,4 +104,116 @@ test('halving cold tyre pressure increases deflection under the same load', () =
   normal.contact(3000); // N, the coast bench load.
   soft.contact(3000);
   expect(soft.deflection).toBeGreaterThan(normal.deflection);
+});
+
+test('the body flies, lands, crosses a kerb and can roll over in a ditch', () => {
+  const crest = manoeuvre('crest');
+  expect(crest.air).toBeGreaterThan(0.2);
+  expect(crest.car.wheels.some(wheel => wheel.load > 0)).toBeTruthy();
+  const kerb = manoeuvre('kerb');
+  expect(kerb.load).toBeGreaterThan(10000);
+  expect(kerb.sound).toBeGreaterThan(0.1);
+  expect(manoeuvre('ditch').roll).toBeGreaterThan(Math.PI);
+  expect(manoeuvre('rail').sound).toBeGreaterThan(0.01);
+  expect(manoeuvre('joint').sound).toBeGreaterThan(0.005);
+});
+
+test('open differential, cornering and a lane change', () => {
+  expect(manoeuvre('split').spin).toBeGreaterThan(20);
+  const { gradient } = manoeuvre('circle');
+  expect(gradient).toBeGreaterThan(1);
+  expect(gradient).toBeLessThan(3);
+  const { lateral } = manoeuvre('limit');
+  expect(lateral).toBeGreaterThan(0.6);
+  expect(lateral).toBeLessThan(0.85);
+  const { car } = manoeuvre('change');
+  expect(car.x).toBeGreaterThan(2);
+  expect(Math.abs(car.yawRate)).toBeLessThan(0.05);
+});
+
+test('a parapet crushes the nose and ruptures the radiator while a sign snaps', () => {
+  const { car, faults, sound } = manoeuvre('wall');
+  expect(car.crushed.front).toBeGreaterThan(0.3);
+  expect(faults.coolant).toBeLessThan(1);
+  expect(faults.fanBelt).toBe(0);
+  expect(Math.abs(car.speed)).toBeLessThan(3);
+  expect(sound).toBeGreaterThan(1);
+  const depth = car.crushed.front;
+  car.put(0, 20, 0);
+  expect(car.crushed.front).toBe(depth);
+  expect(manoeuvre('post').car.broken.size).toBeGreaterThan(0);
+});
+
+test('an offset strike on the same tree reverses spin when mirrored', () => {
+  const tree = nearby(100).find(item => item.top - item.bottom > 7 && item.energy === Infinity)!;
+  function strike(offset: number) {
+    const car = rolling(cars[9], 0);
+    const controls = pedals();
+    controls.gear = 'N';
+    car.road = route;
+    car.put(tree.x + offset, tree.z - 4, 0);
+    car.speed = 14;
+    const faults = {};
+    for (let i = 0; i < 0.5 / dt; i++) car.step(dt, 0, controls, faults);
+    expect(car.crushed.front).toBeGreaterThan(0.2);
+    return car.yaw;
+  }
+  expect(Math.abs(strike(0))).toBeLessThan(0.02);
+  expect(strike(-0.4) * strike(0.4)).toBeLessThan(-0.01);
+});
+
+test('the roof supports the car, the driver cuts ignition and put restores the attitude', () => {
+  const machine = new Machine({ version: cars[9].id, rate });
+  const { car, controls } = machine;
+  const driver = new Driver(machine);
+  car.y = 1;
+  car.rollRate = 8;
+  controls.key = 'on';
+  const faults = {};
+  for (let i = 0; i < 5 / dt; i++) {
+    car.step(dt, 0, controls, faults);
+    driver.step(dt);
+  }
+  expect(car.yy).toBeLessThan(-0.99);
+  expect(Math.abs(car.rollRate)).toBeLessThan(0.01);
+  expect(controls.key).toBe('off');
+  car.put(0, 0, 0);
+  expect(car.yy).toBe(1);
+  const one = new Float32Array(WIDTH), two = new Float32Array(WIDTH), out = new Float32Array(WIDTH);
+  look(machine, one);
+  expect(one[AT.z]).toBeCloseTo(-0.103, 3);
+  for (const index of [AT.roll, AT.pitch, AT.yaw]) {
+    one[index] = Math.PI - 0.1;
+    two[index] = -Math.PI + 0.1;
+  }
+  blend(one, two, 0.5, out);
+  for (const index of [AT.roll, AT.pitch, AT.yaw]) expect(out[index]).toBeCloseTo(Math.PI);
+});
+
+test('propeller shaft torque unloads the right rear on a level, uniform surface', () => {
+  const car = rolling(cars[9], 0);
+  const controls = pedals();
+  const faults = {};
+  for (let i = 0; i < 0.4 / dt; i++) {
+    controls.clutch = 1 - 2 * i * dt;
+    car.step(dt, 220, controls, faults);
+  }
+  expect(car.drive.propellerTorque).toBeGreaterThan(0);
+  expect(car.wheels[2].load - car.wheels[3].load).toBeGreaterThan(100);
+});
+
+test('the nose passes through vertical twice without jumping in heading or roll', () => {
+  const car = rolling(cars[9], 0);
+  const controls = pedals();
+  controls.gear = 'N';
+  const faults = {};
+  car.y = 50;
+  car.pitchRate = 4;
+  for (let i = 0; i < 2 / dt; i++) {
+    car.step(dt, 0, controls, faults);
+    if (Math.abs(car.yaw) > 0.001 || Math.abs(car.roll) > 0.001) throw Error('Attitude jumped');
+  }
+  expect(car.pitch).toBeCloseTo(8, 2);
+  expect(car.zy).toBeCloseTo(Math.sin(car.pitch), 5);
+  expect(car.zz).toBeCloseTo(Math.cos(car.pitch), 5);
 });

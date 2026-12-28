@@ -188,7 +188,9 @@ export function at(metres: number, left = 0) {
     left,
   };
 }
-export const start = at(places[0].at, -1.825);
+/** Metres to the left of the middle of the road where one drives: on the right. */
+export const lane = -1.825;
+export const start = at(places[0].at, lane);
 
 // Seed the closest-point iteration from a sparse grid. Outside it search every eighth metre.
 const grid = new Map<number, number>();
@@ -207,7 +209,7 @@ for (let i = 0; i < length; i += 4) {
         grid.set(cell, i);
     }
 }
-function nearest(x: number, z: number) {
+export function nearest(x: number, z: number) {
   let index = grid.get(key(x, z));
   if (index === undefined) {
     let best = Infinity;

@@ -134,7 +134,7 @@ function makePass(homes: { value: unknown }, fragment: string, position: string)
         int number = int(piece);
         vPlace = placeIn(homeOf(number), position);
         vec4 inPart = texelFetch(homes, ivec2(3, number), 0);
-        vPart = position * inPart.w + inPart.xyz;
+        vPart = position * (inPart.w < 0.0 ? length(homeOf(int(piece))[0].xyz) : inPart.w) + inPart.xyz;
         kind = int(texelFetch(looks, ivec2(3, number), 0).w + 0.5) >> 9;
         gl_Position = ${position};
       }`,

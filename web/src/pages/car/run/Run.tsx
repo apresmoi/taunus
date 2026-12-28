@@ -9,13 +9,16 @@ import { Dock, Note, Reset } from '../Dock';
 import { useGo, useViewer } from '../viewer';
 import { Accelerator } from './Accelerator';
 import { Bang } from './Bang';
+import { BeforeDriving, Driving } from './Driving';
 import { FaultPanel } from './FaultPanel';
 import { Gears } from './Gears';
 import { Ignition } from './Ignition';
 import { Pace } from './Pace';
+import { Places } from './Places';
 import { Readings } from './Readings';
 import { Revs } from './Revs';
 import styles from './Run.module.css';
+import { SYSTEMS } from './systems';
 import { SYSTEM_VIEWS, VIEWS } from './views';
 import { Volume } from './Volume';
 
@@ -29,7 +32,9 @@ export function Run() {
   const go = useGo();
   const params = useParams();
   const view = [...VIEWS, ...SYSTEM_VIEWS].find(({ id }) => id === (params.view ?? '')) ?? VIEWS[0];
-  const { life, faults, hasSound } = useStore(running.state);
+  const { life, faults, hasSound, place } = useStore(running.state);
+  const isOnRoad = view.id === 'road';
+  const system = SYSTEMS.find(({ id }) => id === view.id);
   const [panels, setPanels] = useState<('faults' | 'readings')[]>([]);
   const [again, setAgain] = useState(0);
   const wrong = Object.keys(faults).length;
@@ -47,7 +52,16 @@ export function Run() {
       <Dock
         above={
           <>
-            {life === null && view.id !== 'gearbox' && (
+            {isOnRoad && <BeforeDriving />}
+            {!isOnRoad && place === 'road' && (
+              <Note>
+                <p>{t('It is out on the road, and drives by itself.')}</p>
+                <button type="button" onClick={() => running.comeBack()}>
+                  {t('Back to the workshop')}
+                </button>
+              </Note>
+            )}
+            {life === null && !isOnRoad && view.id !== 'gearbox' && (
               <Note className={styles.hint}>
                 <p>{t('Turn the key: click for a start, or hold it as in the car. Nothing here is a recording. Gas, sparks, petrol and iron are worked out as they happen.')}</p>
               </Note>
@@ -59,6 +73,7 @@ export function Run() {
             )}
             <Bang onLook={(kind) => SEEN_AT[kind].includes(view.id) || look(SEEN_AT[kind][0])} />
             {view.id === 'gearbox' && <Gears />}
+            {system && <Places key={system.id + again} system={system} />}
             <Note className={styles.views}>
               <Segments label={t('Look at')} options={VIEWS.map(({ id, name }) => ({ value: id, name }))} value={view.id} onChange={look} />
               <Menu name={SYSTEM_VIEWS.includes(view) ? view.name : t('Systems at work')} lit={SYSTEM_VIEWS.includes(view)}>
@@ -73,9 +88,15 @@ export function Run() {
         }
       >
         <Ignition />
-        <Accelerator />
-        <Revs />
-        <Pace />
+        {isOnRoad ? (
+          <Driving />
+        ) : (
+          <>
+            <Accelerator />
+            <Revs />
+            <Pace />
+          </>
+        )}
         <button type="button" aria-pressed={panels.includes('faults')} onClick={() => toggle('faults')}>
           {wrong ? t('Faults: {n}', { n: wrong }) : t('Faults')}
         </button>

@@ -15,6 +15,8 @@ const MARGIN = { wide: 0.94, tall: 0.76 }; // how much of the view a whole may f
 const STRAIGHT_DOWN = 0.0001; // or it would not be known which way is up
 const LONG_LENS = degToRad(8); // for a map: hardly anything is seen from the side
 const BALL_SIZE = 0.6; // how much of the view a part fills when flying to it
+const SEATED = 0.001; // metres from the eye to what it turns around
+const [NARROWEST, WIDEST] = [degToRad(4), degToRad(100)]; // of a view from a seat
 
 /** Where to look from, as in View. */
 export type Side = Pick<View, 'azimuth' | 'polar'>;
@@ -34,6 +36,8 @@ export class Orbit extends FlyingCamera implements Steerable {
   private frame: (() => View) | null = null;
   /** Looks straight down, on something as flat as a map: a finger moves that instead of turning it. */
   private flat = false;
+  /** Sits somewhere and only turns its head. */
+  private seated = false;
 
   constructor(
     camera: PerspectiveCamera,
@@ -104,9 +108,40 @@ export class Orbit extends FlyingCamera implements Steerable {
   }
 
   private leaveMap() {
-    this.flat = false;
+    this.flat = this.seated = false;
     this.field = FIELD;
     this.frame = null;
+  }
+
+  /** Takes a seat, and looks to one side from there, at once. */
+  sit(at: Vector3, side: Side, field: number) {
+    this.leaveMap();
+    this.atHome = false;
+    this.seated = true;
+    this.field = field;
+    this.flight = null;
+    this.jump({ ...side, target: at, distance: SEATED });
+  }
+
+  /** Stands beside something that moves along with it, at once. */
+  standBeside(view: View, field: number) {
+    this.leaveMap();
+    this.atHome = false;
+    this.field = field;
+    this.flight = null;
+    this.jump(view);
+  }
+
+  /** How much is in view, as an angle across the longer side of the window. */
+  setField(field: number) {
+    this.field = clamp(field, NARROWEST, WIDEST);
+    this.changed = true;
+  }
+
+  /** The same across its width. */
+  setWidth(field: number) {
+    const { width, height } = this.size;
+    this.setField(2 * Math.atan(Math.tan(field / 2) * Math.max(1, height / width)));
   }
 
   /** Flies to where the whole car is seen from another side. */
@@ -146,6 +181,7 @@ export class Orbit extends FlyingCamera implements Steerable {
   }
 
   grab(x: number, y: number) {
+    if (this.seated) return;
     const { target, rotation } = this.drawn;
     const { back } = axes(rotation);
     const { position } = this.camera;
@@ -165,6 +201,13 @@ export class Orbit extends FlyingCamera implements Steerable {
   turn(dx: number, dy: number) {
     if (this.flat) return this.pan(0, 0, dx, dy);
     const { goal, anchor } = this;
+    if (this.seated) {
+      // What one sees goes along with the finger.
+      const way = 1 / this.focal();
+      goal.azimuth += dx * way;
+      goal.polar = clamp(goal.polar + dy * way, STEEPEST, Math.PI - STEEPEST);
+      return;
+    }
     const before = upright(goal.azimuth, goal.polar).invert();
     goal.azimuth -= dx * TURN;
     goal.polar = clamp(goal.polar - dy * TURN, STEEPEST, Math.PI - STEEPEST);
@@ -173,6 +216,7 @@ export class Orbit extends FlyingCamera implements Steerable {
   }
 
   pan(fromX: number, fromY: number, toX: number, toY: number) {
+    if (this.seated) return;
     this.frame = null;
     const { right, up } = axes(upright(this.goal.azimuth, this.goal.polar));
     const size = this.goal.distance / this.focal(); // of a pixel, at the depth of what was grabbed
@@ -181,6 +225,7 @@ export class Orbit extends FlyingCamera implements Steerable {
 
   /** Moves towards the spot the gesture started on (scale < 1) or away from it. */
   zoom(scale: number) {
+    if (this.seated) return this.setField(this.field * scale);
     this.frame = null;
     const { goal, anchor } = this;
     const { back } = axes(upright(goal.azimuth, goal.polar));

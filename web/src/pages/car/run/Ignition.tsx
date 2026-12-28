@@ -37,6 +37,8 @@ export function Ignition() {
         if (event.detail === 0) return void (isOn ? running.turnKey('off') : running.startUp());
         if (isOn && !pressed.current) running.turnKey('off');
         pressed.current = 0;
+        // Or the handbrake, which is the space bar, would turn the key again.
+        event.currentTarget.blur();
       }}
     >
       <svg viewBox="0 0 40 40" aria-hidden="true">

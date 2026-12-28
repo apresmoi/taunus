@@ -68,6 +68,11 @@ export class Tyre {
     this.inflate();
   }
 
+  /** The patch is no longer stretched after the wheel leaves the ground. */
+  release() {
+    this.stretch = this.shear = this.forward = this.lateral = 0;
+  }
+
   inflate() {
     // Fixed air mass, ideal gas at nearly constant volume. A displaced bead vents to atmosphere.
     this.pressure = this.unseated ? 0 : Math.max(0, ((101325 + this.cold) * this.temperature) / COLD - 101325);
@@ -94,12 +99,15 @@ export class Tyre {
     // Relative friction of early casings and HR compounds is estimated from Corsa stopping distances.
     this.grip =
       (road[0] *
-        (this.spec.year < 1981 ? (this.spec.width === 0.185 ? 0.9 : 0.86) : this.spec.width === 0.185 ? 1.09 : 1) *
+        (this.spec.year < 1981 ? (this.spec.width === 0.185 ? 0.96 : 0.92) : this.spec.width === 0.185 ? 1.09 : 1) *
         load *
         (0.46 + 0.54 * support) *
         (1 - 0.11 * Math.max(0, pressureRatio - 1))) /
       (1 + 0.4 * this.wear);
-    this.cornering = load * 13 * support * Math.min(1, this.width / (0.8 * sectionWidth));
+    // Estimated diminishing return with load about the 3 kN coast-test reference.
+    const sensitivity = Math.max(0.65, 1 - 0.09 * (load / 3000 - 1));
+    this.grip *= 0.75 + 0.25 * sensitivity;
+    this.cornering = load * 13 * sensitivity * support * Math.min(1, this.width / (0.8 * sectionWidth));
   }
   // Angle is measured from the bottom in radians. Both displacements are positive metres on either side.
   inward(angle: number) {
@@ -123,12 +131,15 @@ export class Tyre {
     this.shear = (this.shear - dt * sideways) / (1 + (dt * travel) / (1.5 * relax));
     const x = (load * 15 * this.stretch) / relax;
     const y = (this.cornering * this.shear) / (1.5 * relax);
-    const demand = Math.sqrt(x * x + y * y);
+    // Estimated lateral peak relative to straight braking, fitted to the period skidpad comparison.
+    const demand = Math.sqrt(x * x + (y / 0.8) ** 2);
     const sliding = Math.sqrt(slip * slip + sideways * sideways);
     const scale = Math.min(1, this.grip / Math.max(0.01, demand));
     this.stretch *= scale;
     this.shear *= scale;
-    const friction = scale * (1 - ((1 - scale) * 0.22 * sliding) / (1 + sliding));
+    // Sliding loss fitted separately from peak traction against the locked-wheel road tests.
+    const loss = this.spec.year < 1981 ? 0.18 + 0.1 * Math.min(1, sliding / 12) : 0.195;
+    const friction = scale * (1 - ((1 - scale) * loss * sliding) / (1 + sliding));
     this.forward = x * friction;
     this.lateral = y * friction;
     // Estimate bead retention from inflation force over a strip of the rim seat.

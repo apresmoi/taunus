@@ -1,6 +1,6 @@
-// The four contact patches load a sprung body with small roll and pitch angles. Ford's steering and brake
-// dimensions come from the tables used by cars.ts. The body advances at 800 Hz while wheel rotation follows the audio clock.
-
+import { route } from './road';
+import { nearby } from './scenery';
+import { Shell } from './shell';
 import { pressures, cars, halfTrack, wheelbase, type CarSpec } from './cars';
 import { Drivetrain } from './drivetrain';
 import { Tyre, type Surface } from './tyre';
@@ -32,7 +32,8 @@ class Wheel extends Tyre {
   readonly staticSag: number;
   /** Hub displacement above static height in metres. */
   lift = 0;
-  /** Vertical speed in m/s. */
+  acceleration = 0;
+  /** Speed along the suspension relative to the shell in m/s. */
   vertical = 0;
   /** Normal force in N. */
   load = 0;
@@ -65,35 +66,11 @@ class Wheel extends Tyre {
 
 // Heading, lateral velocity and steer are positive to the left. Positive roll lifts the left side,
 // positive pitch lifts the nose. Vertical displacements are relative to static ride height.
-export class Car {
+export class Car extends Shell {
   /** Clutch through rear half shafts. */
   readonly drive: Drivetrain;
   /** Front left, front right, rear left and rear right. */
   readonly wheels: Wheel[] = [];
-  /** World position across the road at zero heading in metres. */
-  x = 0;
-  /** World position along the road at zero heading in metres. */
-  z = 0;
-  /** Height above static ride height in metres. */
-  y = 0;
-  /** Heading in radians. */
-  yaw = 0;
-  /** Body roll in radians. */
-  roll = 0;
-  /** Body pitch in radians. */
-  pitch = 0;
-  /** Forward speed in m/s. */
-  speed = 0;
-  /** Speed to the left in m/s. */
-  lateral = 0;
-  /** Vertical speed in m/s. */
-  vertical = 0;
-  /** Heading rate in rad/s. */
-  yawRate = 0;
-  /** Roll rate in rad/s. */
-  rollRate = 0;
-  /** Pitch rate in rad/s. */
-  pitchRate = 0;
   /** Steer angle at the front axle centre in radians. */
   rack = 0;
   /** Reaction at the steering wheel in Nm. */
@@ -112,7 +89,7 @@ export class Car {
   wind = 0;
   /** Brake sound pressure in Pa. */
   brakes = 0;
-  private axleDifference = 0;
+
   private elapsed = BODY_INTERVAL;
   private seed = 2731;
   private air = 0;
@@ -129,6 +106,8 @@ export class Car {
     public road: Road = level,
     payload = 75,
   ) {
+    super();
+    if (road === route) nearby(0);
     this.mass = spec.mass + payload;
     this.drive = new Drivetrain(spec);
     const outer = spec.circle / 2;
@@ -151,17 +130,31 @@ export class Car {
   /** Puts it down somewhere, standing still on its springs. */
   put(x: number, z: number, yaw: number) {
     const { road, wheels } = this;
+    if (road === route) nearby(0);
+    this.drive.stop();
+    this.elapsed = BODY_INTERVAL;
+    this.rackSpeed = this.steeringMoment = 0;
     Object.assign(this, { x, z, yaw, speed: 0, lateral: 0, vertical: 0, yawRate: 0, rollRate: 0, pitchRate: 0, rack: 0 });
     const [sine, cosine] = [Math.sin(yaw), Math.cos(yaw)];
     for (const wheel of wheels) {
       road(x + wheel.x * cosine + wheel.z * sine, z + wheel.z * cosine - wheel.x * sine, wheel.ground);
-      Object.assign(wheel, { lift: wheel.ground.height, vertical: 0, speed: 0 });
+      wheel.release();
+      wheel.load = wheel.weight;
+      Object.assign(wheel, { lift: wheel.ground.height, vertical: 0, compression: 0, speed: 0 });
     }
     const [one, two, three, four] = wheels.map(({ lift }) => lift);
     this.y = (one + two + three + four) / 4;
     this.roll = (one + three - two - four) / (4 * halfTrack);
     this.pitch = (one + two - three - four) / (2 * wheelbase);
     this.y -= (this.pitch * (wheels[0].z + wheels[2].z)) / 2;
+    this.orient();
+    this.crashed = this.touching = false;
+  }
+
+  /** Straightens what a crash has bent, and sets up again what it has knocked over. */
+  repair() {
+    Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });
+    this.broken.clear();
   }
 
   /** Returns resisting Nm to subtract from crank torque. Call once per audio sample. */
@@ -187,12 +180,15 @@ export class Car {
       wheel.angle += wheel.speed * dt;
       wheel.tone += dt * (4800 + 800 * wheel.squeal + 50 * i);
       const flap = Math.max(0, Math.cos(wheel.angle) - 0.96) * wheel.bulge * wheel.bulge * 10;
-      sound += wheel.noise * (0.0013 * this.rumble + 0.00012 * Math.sin(57 * wheel.angle) + flap) + 0.15 * wheel.squeal * Math.sin(wheel.tone);
+      sound +=
+        wheel.noise * (0.0013 * this.rumble + 0.00012 * Math.sin(57 * wheel.angle) + flap) + 0.15 * wheel.squeal * Math.sin(wheel.tone);
     }
     this.tyres = sound;
     this.wind = this.air * (this.hiss - this.rumble);
     this.brakes = this.brakeNoise * (random + 0.6 * Math.sin(wheels[0].tone * 3));
+    const body = this.metal(dt, random);
     if (voices) {
+      voices.body[index] = body;
       voices.gearbox[index] = this.drive.gearbox;
       voices.axle[index] = this.drive.axle;
       voices.tyres[index] = sound;
@@ -209,13 +205,9 @@ export class Car {
     const forwardAirSpeed = this.speed - this.windX * sine - this.windZ * cosine;
     const lateralAirSpeed = this.lateral - this.windX * cosine + this.windZ * sine;
     // Dynamic pressure at sea level, with an estimated 2.2 m² side drag area.
-    let forward = -0.6125 * spec.dragArea * forwardAirSpeed * Math.abs(forwardAirSpeed);
-    let left = -1.35 * lateralAirSpeed * Math.abs(lateralAirSpeed);
+    const forward = -0.6125 * spec.dragArea * forwardAirSpeed * Math.abs(forwardAirSpeed);
+    const left = -1.35 * lateralAirSpeed * Math.abs(lateralAirSpeed);
     this.air = 0.00012 * (forwardAirSpeed * forwardAirSpeed + lateralAirSpeed * lateralAirSpeed);
-    let up = 0;
-    let roll = 0;
-    let pitch = 0;
-    let yaw = 0;
     let align = 0;
     // Estimated driver hand stiffness and damping referred to the rack.
     this.rackSpeed +=
@@ -228,83 +220,131 @@ export class Car {
       (Math.PI * MASTER_RADIUS ** 2);
     this.brakePressure += (target - this.brakePressure) * Math.min(1, dt / 0.065);
     this.brakeNoise = 0;
-    for (let i = 0; i < 4; i++) {
-      const wheel = this.wheels[i];
-      wheel.compression = wheel.lift - this.y - this.roll * wheel.x - this.pitch * wheel.z;
-    }
+    this.vx = this.lateral * cosine + this.speed * sine;
+    this.vz = this.speed * cosine - this.lateral * sine;
+    this.fx = left * cosine + forward * sine;
+    this.fz = forward * cosine - left * sine;
+    this.fy = this.tx = this.ty = this.tz = 0;
+    const sprung = this.mass - 158;
+    const rearLeft = this.wheels[2],
+      rearRight = this.wheels[3];
+    // The heavier rear axle puts the sprung centre slightly ahead of the whole car's.
+    // At full droop the two spring preloads must leave no steady pitching moment in free fall.
+    const sprungCentre = (-2 * (this.wheels[0].mass * this.wheels[0].z + rearLeft.mass * rearLeft.z)) / sprung;
+    const axleRoll = (rearLeft.compression - rearRight.compression) / (2 * halfTrack);
+    const reaction = this.drive.propellerTorque;
+    this.tz += reaction;
+    let bump = 0;
+    let transfer = 0;
     for (let i = 0; i < 4; i++) {
       const wheel = this.wheels[i];
       const front = i < 2;
       const ground = wheel.ground;
-      this.road(this.x + wheel.x * cosine + wheel.z * sine, this.z + wheel.z * cosine - wheel.x * sine, ground);
+      const travel = wheel.compression;
+      // Circular paths of the two ball joints about their pivots (front/measurements.py).
+      const lower = Math.sqrt(Math.max(0, 0.301 ** 2 + 0.0315 ** 2 - (travel - 0.0315) ** 2)) - 0.301;
+      const upper = Math.sqrt(Math.max(0, 0.227 ** 2 + 0.0197 ** 2 - (travel - 0.0197) ** 2)) - 0.227;
+      const lean = front ? (Math.sign(wheel.x) * (lower - upper)) / 0.2208 : axleRoll;
+      const x = wheel.x + (front ? Math.sign(wheel.x) * lower : 0);
+      const z = wheel.z;
+      const y = travel - spec.height;
+      this.road(this.x + x * this.xx + y * this.yx + z * this.zx, this.z + x * this.xz + y * this.yz + z * this.zz, ground);
       wheel.cold = faults.tyrePressure?.[i] ?? pressures[0][front ? 0 : 1];
       wheel.inflate();
-      const relative = wheel.vertical - this.vertical - this.rollRate * wheel.x - this.pitchRate * wheel.z;
       const pair = this.wheels[i ^ 1];
-      // Front anti-roll bar and rear links, in N/m of differential travel. The live axle shares
-      // heave and roll inertia, with the springs inboard of the rear contact patches.
-      const spring = (front ? spec.frontRate : spec.rearRate) * wheel.compression + (front ? 6100 : -2200) * (wheel.compression - pair.compression);
-      const stop = Math.sign(wheel.compression) * Math.max(0, Math.abs(wheel.compression) - 0.085) * 140000;
-      const suspension = spring + stop + spec.damping * (1 - 0.92 * (faults.wornDampers ?? 0)) * relative;
-      const gap = wheel.staticSag + ground.height - wheel.lift;
-      const normalY = Math.max(0.1, ground.ny);
-      const slope = (ground.nx * (this.lateral * cosine + this.speed * sine) + ground.nz * (this.speed * cosine - this.lateral * sine)) / normalY;
+      const spring = (front ? spec.frontRate : spec.rearRate) * travel + (front ? 6100 : -2200) * (travel - pair.compression);
+      const stop = Math.sign(travel) * Math.max(0, Math.abs(travel) - 0.085) * 140000;
+      const suspension = spring + stop + spec.damping * (1 - 0.92 * (faults.wornDampers ?? 0)) * wheel.vertical;
+      wheel.lift = this.y + spec.height + x * this.xy + y * this.yy + z * this.zy;
+      const gap = wheel.staticSag + (ground.height - wheel.lift) * ground.ny;
+      const across = this.yawRate * z - this.rollRate * y;
+      const rise = wheel.vertical + this.rollRate * x + this.pitchRate * z;
+      const along = -this.pitchRate * y - this.yawRate * x;
+      const vx = this.vx + this.xx * across + this.yx * rise + this.zx * along;
+      const vy = this.vertical + this.xy * across + this.yy * rise + this.zy * along;
+      const vz = this.vz + this.xz * across + this.yz * rise + this.zz * along;
+      const { nx, ny, nz } = ground;
+      const normalSpeed = vx * nx + vy * ny + vz * nz;
+      const load = wheel.load;
       wheel.load =
-        gap <= 0 ? 0 : Math.max(0, gap * wheel.stiffness + Math.max(0, gap - spec.sidewall * 0.85) * 800000 - 190 * (wheel.vertical + slope));
-      wheel.vertical += (dt * (wheel.load - wheel.weight - suspension)) / wheel.mass;
-      up += suspension;
-      roll += suspension * wheel.x;
-      pitch += suspension * wheel.z;
+        gap <= 0 || this.yy < 0.1
+          ? 0
+          : Math.max(0, gap * wheel.stiffness + Math.max(0, gap - spec.sidewall * 0.85) * 800000 - 190 * normalSpeed);
+      bump += Math.abs(wheel.load - load) / 65000 + Math.abs(stop) / 90000;
       wheel.steer = front ? Math.atan((wheelbase * curvature) / (1 - wheel.x * curvature)) : 0;
-      const steerCosine = Math.cos(wheel.steer);
-      const steerSine = Math.sin(wheel.steer);
-      const along = this.speed - this.yawRate * wheel.x;
-      const across = this.lateral + this.yawRate * wheel.z;
-      // The rear hubs share the axle's camber. Estimate half the body roll at the front wishbones.
-      const camber = front ? this.roll * 0.5 : (this.wheels[2].lift - this.wheels[3].lift) / (2 * halfTrack);
-      wheel.step(
-        dt,
-        along * steerCosine + across * steerSine,
-        across * steerCosine - along * steerSine + camber * 0.065 * Math.abs(along),
-        wheel.load,
-        ground.surface,
-      );
+      const steerCosine = Math.cos(wheel.steer),
+        steerSine = Math.sin(wheel.steer);
+      // The rolling direction is the intersection of the wheel plane with the road.
+      const hx = this.xx * steerCosine - this.zx * steerSine + lean * this.yx;
+      const hy = this.xy * steerCosine - this.zy * steerSine + lean * this.yy;
+      const hz = this.xz * steerCosine - this.zz * steerSine + lean * this.yz;
+      const dx = hy * nz - hz * ny,
+        dy = hz * nx - hx * nz,
+        dz = hx * ny - hy * nx;
+      const scale = 1 / Math.sqrt(Math.max(0.001, dx * dx + dy * dy + dz * dz));
+      const ux = dx * scale,
+        uy = dy * scale,
+        uz = dz * scale;
+      const sx = ny * uz - nz * uy,
+        sy = nz * ux - nx * uz,
+        sz = nx * uy - ny * ux;
+      const rolling = vx * ux + vy * uy + vz * uz;
+      const camber = hx * nx + hy * ny + hz * nz;
+      // Estimate 0.34 degrees of compliance steer per kN in the front links and steering.
+      const compliance = front ? wheel.lateral * 0.000006 : 0;
+      wheel.step(dt, rolling, vx * sx + vy * sy + vz * sz + (camber * 0.065 + compliance) * Math.abs(rolling), wheel.load, ground.surface);
       wheel.resistance = wheel.rolling * wheel.load * wheel.radius;
-      const sideForce = wheel.lateral * steerCosine + wheel.forward * steerSine + wheel.load * (ground.nx * cosine - ground.nz * sine);
-      const forwardForce = wheel.forward * steerCosine - wheel.lateral * steerSine + wheel.load * (ground.nz * cosine + ground.nx * sine);
-      left += sideForce;
-      forward += forwardForce;
-      yaw += sideForce * wheel.z - forwardForce * wheel.x;
-      this.applyBrake(wheel, front, i, along, dt, controls, faults);
+      const fx = wheel.lateral * sx + wheel.forward * ux + wheel.load * nx;
+      const fy = wheel.lateral * sy + wheel.forward * uy + wheel.load * ny;
+      const fz = wheel.lateral * sz + wheel.forward * uz + wheel.load * nz;
+      const sideForce = fx * this.xx + fy * this.xy + fz * this.xz;
+      const forwardForce = fx * this.zx + fy * this.zy + fz * this.zz;
+      const normal = fx * this.yx + fy * this.yy + fz * this.yz;
+      // Estimated roll centres from the wishbone slopes and rear link convergence. Jacking
+      // acts in opposite directions at the two ends. Positive shaft torque lifts the right hub.
+      transfer += sideForce * (front ? 0.08 : 0.27);
+      if (i % 2) {
+        const jacking = transfer / (2 * halfTrack * wheel.mass);
+        pair.acceleration -= jacking;
+        wheel.acceleration = jacking;
+        transfer = 0;
+      } else wheel.acceleration = 0;
+      const drive = front ? 0 : reaction / (2 * wheel.x);
+      const support = suspension + wheel.weight - wheel.mass * 9.81;
+      wheel.acceleration += (normal - support - drive) / wheel.mass;
+      const correction = support - normal;
+      this.fx += fx + correction * this.yx;
+      this.fy += fy + correction * this.yy;
+      this.fz += fz + correction * this.yz;
+      this.tx += y * forwardForce - (z - sprungCentre) * suspension;
+      this.ty += z * sideForce - x * forwardForce;
+      this.tz += x * suspension - (y + (front ? 0.08 : 0.27)) * sideForce;
+      this.applyBrake(wheel, front, i, rolling, dt, controls, faults);
       if (front)
         align -= wheel.lateral * (wheel.radius * Math.tan(Math.PI / 60) + 0.13 * wheel.length) + wheel.forward * Math.sign(wheel.x) * 0.035;
     }
-    // Approximate the axle as a uniform beam. Its moment of inertia is one third of two end masses.
-    const rearLeft = this.wheels[2];
-    const rearRight = this.wheels[3];
-    const difference = rearLeft.vertical - rearRight.vertical;
-    // Couple only changes in velocity, retaining the previous angular velocity.
-    const correction = difference - this.axleDifference;
-    rearLeft.vertical += correction;
-    rearRight.vertical -= correction;
-    this.axleDifference = rearLeft.vertical - rearRight.vertical;
-    for (let i = 0; i < 4; i++) this.wheels[i].lift += this.wheels[i].vertical * dt;
     this.steeringMoment = align / spec.steeringRatio;
-    // Small-angle sprung body, estimated radii of gyration in metres from body dimensions.
-    const sprung = this.mass - 158;
-    this.vertical += (dt * up) / sprung;
-    this.rollRate += (dt * (roll + left * spec.height)) / (sprung * 0.65 ** 2);
-    this.pitchRate += (dt * (pitch + forward * spec.height)) / (sprung * 1.19 ** 2);
-    this.yawRate += (dt * yaw) / (this.mass * 1.22 ** 2);
-    this.roll += dt * this.rollRate;
-    this.pitch += dt * this.pitchRate;
-    this.yaw += dt * this.yawRate;
-    this.y += dt * this.vertical;
-    const previousSpeed = this.speed;
-    this.speed += dt * (forward / this.mass + this.lateral * this.yawRate);
-    this.lateral += dt * (left / this.mass - previousSpeed * this.yawRate);
-    this.x += dt * (this.lateral * cosine + this.speed * sine);
-    this.z += dt * (this.speed * cosine - this.lateral * sine);
+    // Only the sprung mass follows motion along the struts. The live beam carries two hubs
+    // and a central differential, estimated roll inertia 60% of two equal end masses.
+    const verticalForce = this.fx * this.yx + this.fy * this.yy + this.fz * this.yz;
+    const extra = verticalForce * (this.mass / sprung - 1);
+    this.fx += extra * this.yx;
+    this.fy += extra * this.yy;
+    this.fz += extra * this.yz;
+    this.contacts(this.road, spec.height, (spec.frontShare - 0.5) * wheelbase, faults, dt, bump);
+    const oldRoll = this.rollRate,
+      oldPitch = this.pitchRate;
+    this.advance(dt, this.mass, halfTrack, wheelbase);
+    const bounce = (rearLeft.acceleration + rearRight.acceleration) / 2;
+    const rotation = (rearLeft.acceleration - rearRight.acceleration) / 1.2;
+    rearLeft.acceleration = bounce + rotation;
+    rearRight.acceleration = bounce - rotation;
+    for (let i = 0; i < 4; i++) {
+      const wheel = this.wheels[i];
+      wheel.vertical +=
+        dt * (wheel.acceleration - verticalForce / sprung) - (this.rollRate - oldRoll) * wheel.x - (this.pitchRate - oldPitch) * wheel.z;
+      wheel.compression += dt * wheel.vertical;
+    }
   }
 
   private applyBrake(wheel: Wheel, front: boolean, i: number, along: number, dt: number, controls: Controls, faults: Faults) {
@@ -318,5 +358,4 @@ export class Car {
     wheel.brakeHeat += (dt * (power - (wheel.brakeHeat - 293.15) * (10 + Math.abs(along)))) / (front ? 3400 : 4300);
     this.brakeNoise += Math.min(0.025, power * 0.000001);
   }
-
 }

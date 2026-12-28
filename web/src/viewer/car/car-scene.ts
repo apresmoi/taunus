@@ -3,6 +3,8 @@
 
 import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, NeutralToneMapping, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, Vector4, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { Road } from '../../sim/car';
+import { halfTrack, wheelbase } from '../../sim/cars';
 import type { Sight as Moment } from '../../sim/sight';
 import { beltRunner } from './motion.mjs';
 import type { Change, Piece as Crooked } from '../../data/alignment';
@@ -10,10 +12,12 @@ import { loadJson, loadNamed } from '../../data/json';
 import type { Trim } from '../../data/family';
 import { type Borrowed, borrows } from '../../data/parts';
 import { easeInOut } from '../camera/flying';
-import { finishOf } from '../look/finishes';
+import { beforeRust, finishOf } from '../look/finishes';
 import { Floor } from '../look/floor';
 import { evenly, Lamps } from '../look/lamps';
 import { Light } from '../look/light';
+import { Mirror } from '../look/mirror';
+import { Outdoors, outdoorUniforms } from '../look/outdoors';
 import { SAWN, Sections } from '../look/sections';
 import { Reliefs } from '../look/relief';
 import { lay, type LayingOptions } from '../look/laying';
@@ -21,6 +25,7 @@ import { type Arches, KINDS, type PhotoSkin, Skin } from '../look/skin';
 import { asNew, type Look, lookOf, PLAIN } from '../look/surface';
 import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
+import { isInCabin } from './cabin';
 import { type Connection, Connections } from './connections';
 import { Crowd } from './crowd';
 import { Drive, type DriveFile, type Gear, type Ratios } from './drive';
@@ -35,7 +40,9 @@ import { FAR, MID, Pack, type NodeEntry, type Shape } from './pack';
 import { Rays } from './rays';
 import { Sharpness } from './sharpness';
 import type { System } from './systems';
-import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, Works } from './works';
+import { flex, jointOf } from './joints';
+import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, WHEELS, Works } from './works';
+import type { World } from '../world/world';
 
 const { clamp, degToRad } = MathUtils;
 
@@ -335,13 +342,24 @@ export class CarScene {
   private moment: Moment | null = null;
   /** The pieces that it moves. */
   private moving: { piece: Piece; way: Matrix4; patches: Patch[] }[] = [];
+  /** Move what is within a piece, and bend the tyres, for a moment or back to rest. */
+  private readonly joints: ((moment: Moment | null) => void)[] = [];
+  private readonly tyres: ((moment: Moment | null) => void)[] = [];
+  /** The ground under the wheels, as the car sees it. */
+  private readonly roadPlane = FLOOR.clone();
   /** How one looks into what runs, if one does. */
   private opened: Opened | null = null;
   /** The plane that cuts castings open: which way it looks, and how far along that it is. Everything lies before the first one. */
   readonly cut = { value: new Vector4(0, 0, 0, 1) };
   private sections!: Sections;
-  /** The ground, seen from the car, with the camera that stands on it: the body rises, leans and nods on its springs. */
+  /** The ground under the wheels, seen from the car: the body rises, leans and nods on its springs. */
   readonly ground = new Object3D();
+  /** Carries the camera, beside or behind the car. */
+  readonly rig = new Object3D();
+  private outside: World | null = null;
+  private outdoors: Outdoors | null = null;
+  private readonly outdoorLight = outdoorUniforms();
+  private mirror: Mirror | null = null;
   /** What is put in here rocks with the engine in its mounts. */
   readonly onEngine = new Object3D();
   private readonly lamps: Lamps;
@@ -349,6 +367,8 @@ export class CarScene {
   private daylight!: Light;
   private floor!: Floor;
   private readonly eye = { value: new Vector3() };
+  /** Whether that is in the cabin: then one looks out through the glass, and is used to the dark. */
+  private readonly sitsInside = { value: 0 };
   private readonly photos: Photos;
   private readonly sharpness = new Sharpness();
   /** Whether something has moved or changed its look since the light was last worked out. */
@@ -368,8 +388,9 @@ export class CarScene {
     this.lamps = new Lamps(this.renderer);
     this.reliefs = new Reliefs(this.renderer);
     this.photos = new Photos(this.renderer);
-    this.ground.matrixAutoUpdate = false;
-    this.ground.add(this.camera);
+    this.ground.matrixAutoUpdate = this.rig.matrixAutoUpdate = false;
+    this.ground.add(this.rig);
+    this.rig.add(this.camera);
     this.onEngine.matrixAutoUpdate = false;
     this.scene.add(this.ground, this.onEngine, this.over, this.connections.group);
   }
@@ -408,7 +429,7 @@ export class CarScene {
       painted: pack.painted,
       errors: pack.errors,
       shadeError: pack.shadeError,
-      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, eye: this.eye, cut: this.cut },
+      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, ...this.outdoorLight, sitsInside: this.sitsInside, eye: this.eye, cut: this.cut },
     });
     this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, this.cut, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
@@ -524,7 +545,7 @@ export class CarScene {
         material: plainName,
         mark,
         own: lookOf(finish, plain, { color: special.color ? undefined : (about?.colors?.[plainName] ?? about?.color), layer: about?.plain ? undefined : painted.get(nodes[node].group) }, special.indoors),
-        fresh: lookOf(asNew(finish), plain, {}, special.indoors),
+        fresh: lookOf(asNew(beforeRust(plainName) === plainName ? finish : finishOf(beforeRust(plainName))), plain, {}, special.indoors),
         rest: matrixWorld.clone(),
         still: matrixWorld.clone(),
         home: matrixWorld.clone(),
@@ -557,6 +578,65 @@ export class CarScene {
       const needles = this.works!.needles.get(piece.part) ?? {};
       const [way, others] = [wayOf(piece), piece.patches.filter(({ mark }) => !mark || !(mark in needles))];
       return [...(way ? [{ piece, way, patches: others }] : []), ...Object.entries(needles).map(([mark, turned]) => ({ piece, way: turned, patches: piece.patches.filter((patch) => patch.mark === mark) }))];
+    });
+    this.findJoints();
+    this.findTyres();
+  }
+
+  /** Finds what moves within a piece: its corners bend with it, at each level of detail that is there. */
+  private findJoints() {
+    const single = this.partsNamed(['throttle-valves-galileo'])[0];
+    const hasOneBarrel = () => single !== undefined && this.isFitted(single);
+    for (const piece of this.pieces.values()) {
+      for (const { number, rest, material } of piece.patches) {
+        const joint = jointOf(piece.part.node, material, hasOneBarrel);
+        if (!joint) continue;
+        const levels = new Map<number, { last: number; run: (value: number) => void }>();
+        this.joints.push((moment) => {
+          if (moment && !piece.shown) return;
+          const value = moment ? joint.read(moment) : 0;
+          for (const level of [0, 1, 2]) {
+            let bend = levels.get(level);
+            if (!bend && value) {
+              const triangles = this.crowd.trianglesOf(level);
+              if (!triangles || triangles.firstPlace[number] === triangles.firstPlace[number + 1]) continue;
+              bend = { last: 0, run: this.crowd.bend(level, number, (places, ways) => flex(joint, rest, places, ways, triangles, number)) };
+              levels.set(level, bend);
+            }
+            if (!bend || bend.last === value) continue;
+            bend.run(value);
+            bend.last = value;
+          }
+        });
+      }
+    }
+  }
+
+  /** Finds the tyres, which the shaders bend on the road: `loaded` in look/corners.ts reads these numbers. */
+  private findTyres() {
+    WHEELS.forEach(({ end, side, x, z }, i) => {
+      const piece = [...this.pieces.values()].find(({ part, patches }) => patches.length && part.like === `tyre-${end}-${side}`);
+      if (!piece) return;
+      // Measured on the four body models: the rear rims stand 15 mm farther out.
+      const hub = new Vector3(x + Math.sign(x) * (end === 'front' ? 0.008 : 0.023), 0.28, z);
+      const row = new Float32Array(16);
+      const direction = new Vector3();
+      this.tyres.push((moment) => {
+        if (moment) {
+          const way = this.works!.ways.get(piece.part)!;
+          const full = moment.get('tyrePressure', i) / 200000; // 1 at 2 bar
+          direction.copy(hub).applyMatrix4(way).toArray(row);
+          row[3] = full;
+          direction.set(1, 0, 0).transformDirection(way).toArray(row, 4);
+          // It gives way sideways by the force over an estimated stiffness in N/m, which falls with its air.
+          row[7] = moment.get('tyreLateral', i) / (45000 + 55000 * Math.min(1.35, full));
+          direction.set(0, -1, 0).transformDirection(way).toArray(row, 8);
+          row[11] = moment.get('tyreBulge', i);
+          this.roadPlane.normal.toArray(row, 12);
+          row[15] = this.roadPlane.constant;
+        }
+        for (const { number } of piece.patches) this.crowd.setTyre(number, i, moment ? row : null);
+      });
     });
   }
 
@@ -655,7 +735,7 @@ export class CarScene {
   dispose() {
     this.lifetime.abort();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
-    for (const thing of [this.crowd, this.daylight, this.sections, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
+    for (const thing of [this.outdoors, this.mirror, this.crowd, this.daylight, this.sections, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
     this.renderer.forceContextLoss();
   }
 
@@ -1053,9 +1133,11 @@ export class CarScene {
     const switched = (moment === null) !== (this.moment === null);
     this.moment = moment;
     if (switched) this.dress();
+    for (const joint of this.joints) joint(moment);
     if (!moment) {
       this.switchLamps(null);
       this.ground.matrix.identity();
+      for (const tyre of this.tyres) tyre(null);
       this.onEngine.matrix.identity();
       this.onEngine.updateMatrixWorld(true);
       this.runBelt?.(0);
@@ -1073,6 +1155,8 @@ export class CarScene {
     this.onEngine.updateMatrixWorld(true);
     if (this.opened) this.runBelt?.(moment.get('crank'));
     this.stand(moment);
+    this.roadPlane.copy(FLOOR).applyMatrix4(this.ground.matrix);
+    for (const tyre of this.tyres) tyre(moment);
   }
 
   private readonly burning = new Map<Lamp, number>();
@@ -1103,13 +1187,78 @@ export class CarScene {
     }
   }
 
+  /** The ground on which the car stands, from there to the world. */
+  readonly standing = new Matrix4();
+  /** And the body on its springs. */
+  private readonly pose = new Matrix4();
+  /** The road that it is on. Null is a flat floor. */
+  road: Road | null = null;
+
   /** The car is drawn where it is, so the ground and whoever looks on move the other way under it. */
   private stand(moment: Moment) {
-    const [up, roll, pitch] = [moment.get('y'), moment.get('roll'), moment.get('pitch')];
-    // The left side rises with the roll, the nose with the pitch. For such small angles that is a shear.
-    this.ground.matrix.set(1, 0, 0, 0, -roll, 1, -pitch, -up, 0, 0, 1, 0, 0, 0, 0, 1);
-    this.ground.updateMatrixWorld(true);
+    const { ground, standing, pose, road, outside } = this;
+    const [x, y, z, yaw] = [moment.get('x'), moment.get('y'), moment.get('z'), moment.get('yaw')];
+    if (road) {
+      const [frontLeft, frontRight, rearLeft, rearRight] = CONTACTS.map(([left, ahead]) => heightAt(road, x + left * Math.cos(yaw) + ahead * Math.sin(yaw), z - left * Math.sin(yaw) + ahead * Math.cos(yaw)));
+      const [front, rear] = [frontLeft + frontRight, rearLeft + rearRight];
+      const bank = (frontLeft + rearLeft - frontRight - rearRight) / (4 * HALF_TRACK);
+      leaning(standing, x, (front + rear) / 4, z, yaw, (front - rear) / (4 * HALF_BASE), bank);
+    } else leaning(standing, x, 0, z, yaw, 0, 0);
+    leaning(pose, x, y, z, yaw, moment.get('pitch'), moment.get('roll'));
+    outside?.group.matrix.copy(standing).invert();
+    ground.matrix.copy(pose).invert().multiply(standing);
+    ground.updateMatrixWorld(true);
   }
+
+  /** Leaves the studio for the world outside, or comes back for null. */
+  goOut(world: World | null) {
+    if (world === this.outside) return;
+    this.outside?.group.removeFromParent();
+    this.outside = world;
+    this.crowd.setExtra('OUTSIDE', world !== null);
+    if (world) {
+      this.outdoors ??= new Outdoors(this.renderer, this.outdoorLight, this.crowd.rows.homes, PHONE);
+      world.group.matrixAutoUpdate = false;
+      this.ground.add(world.group);
+    }
+    this.changed = true;
+  }
+
+  /** Makes a world that this scene can go out into. It has to be loaded. */
+  prepareWorld(make: typeof World): World {
+    return new make(this.renderer, { phone: PHONE });
+  }
+
+  /** Shows in the mirror over the windscreen what is behind, for whoever sits in the car. */
+  private lookInMirror() {
+    const glass = [...this.pieces.values()].find(({ part, shown, patches }) => shown && part.like === 'inside-mirror-glass' && patches.length);
+    if (PHONE || !this.sitsInside.value || !glass) return void (this.outdoorLight.mirrorPiece.value = -1);
+    this.mirror ??= new Mirror(this.renderer, this.outdoorLight);
+    this.mirror.look(this.eye.value, this.boxOf(glass.patches).getCenter(new Vector3()), glass.patches[0].number, (eye, target) => {
+      this.crowd.choose(eye, target.height);
+      this.renderer.setRenderTarget(target);
+      this.renderer.render(this.scene, eye);
+    });
+  }
+
+  private readonly toWorld = new Matrix4();
+  private readonly plane = new Matrix4();
+  private readonly shadowOnRoad = new Matrix4();
+  private clock = 0;
+
+  /** Before a picture outside: the shadows of this moment, and what the car mirrors. */
+  private lightOutside(world: World, seconds: number) {
+    const { outdoors, toWorld, daylight } = this;
+    const { group } = world;
+    toWorld.copy(group.matrixWorld).invert();
+    this.clock += seconds;
+    world.update(new Vector3().setFromMatrixPosition(this.camera.matrixWorld).applyMatrix4(toWorld), this.clock);
+    outdoors!.prepare({ body: toWorld, world: group, sun: world.sun, trees: world.treeShade }, AROUND, this.crowd.casters());
+    const { map, matrix } = outdoors!.ownShadow;
+    this.plane.copy(group.matrix);
+    world.carShadow = { map, matrix: this.shadowOnRoad.multiplyMatrices(matrix, group.matrixWorld), floor: daylight.floor.after.value!, plane: this.plane };
+  }
+
 
   /** Whether the plane cuts a part. What moves stays whole. */
   private isSawn(part: CarPart): boolean {
@@ -1297,11 +1446,18 @@ export class CarScene {
       const { elements } = camera.matrixWorld; // its third column points back at the viewer
       this.lamps.follow(Math.atan2(elements[8], elements[10]), Math.asin(clamp(elements[9], -1, 1)));
       this.eye.value.setFromMatrixPosition(camera.matrixWorld);
-      this.floor.mesh.visible = !this.focus && this.onFloor;
+      this.sitsInside.value = Number(isInCabin(this.eye.value));
+      this.floor.mesh.visible = !this.outside && !this.focus && this.onFloor;
       this.crowd.isShut = this.isShut;
       if (this.opened) this.sections.look(renderer, camera, (material, picture) => this.crowd.drawSolid(renderer, camera, material, picture, true));
-      this.crowd.choose(camera, renderer.domElement.height);
       this.scene.updateMatrixWorld();
+      if (this.outside) {
+        [camera.near, camera.far] = OUTSIDE;
+        camera.updateProjectionMatrix();
+        this.lightOutside(this.outside, seconds);
+        this.lookInMirror();
+      }
+      this.crowd.choose(camera, renderer.domElement.height);
       renderer.render(this.scene, camera);
       const { wanted } = this.crowd;
       if (wanted !== null) this.loadLevel(this.crowd.trianglesOf(MID) ? wanted : MID).catch(ignore);
@@ -1311,7 +1467,7 @@ export class CarScene {
 
   /** Whether the car stands there as a whole, with nothing open or see-through. */
   private get isShut(): boolean {
-    return this.body === 'solid' && !this.focus && !this.onlyLit && !this.places && this.arrived === 1 && !this.open.size && !this.loose.size && !this.opened && this.crookedness <= 1;
+    return this.body === 'solid' && !this.focus && !this.onlyLit && !this.places && this.arrived === 1 && [...this.open.keys()].every((id) => OPENINGS.find((one) => one.id === id)?.indoors) && !this.loose.size && !this.opened && this.crookedness <= 1;
   }
 
   /** The room that everything takes which throws shadows. */
@@ -1406,6 +1562,27 @@ export class CarScene {
     const hit = this.rays.first(ray, shown.map(({ number }) => number), isAway);
     return hit && { point: hit.point, facing: hit.facing, part: this.partOf.get(this.patches[hit.piece])! };
   }
+}
+
+/** Metres between which things are drawn on the road. */
+const OUTSIDE = [0.07, 3200];
+/** Everything that throws the shadow of the car. */
+const AROUND = new Sphere(new Vector3(0, 0.66, 0), 2.42);
+const [HALF_BASE, HALF_TRACK] = [wheelbase / 2, halfTrack];
+/** Metres to the left and ahead of the middle between them. */
+const CONTACTS = [[HALF_TRACK, HALF_BASE], [-HALF_TRACK, HALF_BASE], [HALF_TRACK, -HALF_BASE], [-HALF_TRACK, -HALF_BASE]];
+
+const under: Parameters<Road>[2] = { height: 0, nx: 0, ny: 1, nz: 0, surface: 'asphalt' };
+function heightAt(road: Road, x: number, z: number): number {
+  road(x, z, under);
+  return under.height;
+}
+
+const turnAcross = new Matrix4();
+const turnAhead = new Matrix4();
+/** From something that stands at a place and faces some way to the world. The nose rises with the pitch, the left side with the roll. */
+function leaning(out: Matrix4, x: number, y: number, z: number, yaw: number, pitch: number, roll: number) {
+  out.makeRotationY(yaw).multiply(turnAcross.makeRotationX(-pitch)).multiply(turnAhead.makeRotationZ(roll)).setPosition(x, y, z);
 }
 
 /** Where a piece is in the resting car, as the shader knows it. */

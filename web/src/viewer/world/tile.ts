@@ -1,5 +1,6 @@
+import { fences } from '../../sim/scenery';
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
-import { position, profile, relief } from '../../sim/road';
+import { position, relief } from '../../sim/road';
 import { randomSource, sunlight } from './light';
 
 // Local dimensions, colours and placements throughout the scenery are estimates in metres.
@@ -178,22 +179,5 @@ export function surface(tile: Tile) {
       tile.face([last[column - 1], last[column], next[column], next[column - 1]], 0xffffff, 1, 0);
     last = next;
   }
-  for (const side of [-1, 1]) {
-    for (let i = tile.begin; i < tile.begin + 100; i += 5) {
-      const station = i + 2.5;
-      if ((station > 3999 && station < 4301) || (station > 3549 && station < 3601)) continue;
-      const left = side * 13;
-      const base = profile(station, left) - 0.06;
-      tile.box(station, left, base, 0.125, 0.13, 1.36, 0x77624c);
-      tile.shadow(station, left, 1.3, 0.14);
-      for (const rise of tile.phone ? [0.45, 1.1] : [0.28, 0.6, 0.89, 1.16]) {
-        tile.beam(
-          [station, left, base + rise],
-          [station + 5, left, profile(station + 5, left) + rise - 0.06],
-          0.014,
-          0x514737,
-        );
-      }
-    }
-  }
+  fences(tile);
 }

@@ -1,4 +1,4 @@
-import { position, profile } from '../../sim/road';
+export { countryside } from '../../sim/scenery';
 import { canvas, Tile, type Point } from './tile';
 import { randomSource } from './light';
 
@@ -95,18 +95,6 @@ export async function foliage(phone: boolean, pause: () => Promise<void>) {
   }
   return brush.canvas;
 }
-export function tree(tile: Tile, station: number, left: number, village = false) {
-  const random = tile.random;
-  const height = village ? 6 + random() * 3 : 7 + random() * 11;
-  const base = profile(station, left) - 0.1;
-  const point = position(station, left);
-  const variety = (village ? 0 : random() < 0.24 ? 8 : 4) + Math.floor(random() * 4);
-  tile.trees.push({ x: point.x, y: base, z: point.z, height, variety, angle: random() * 6.28 });
-  tile.shadow(station, left, height * 0.64, 0.35);
-  for (let i = 0; i < 9; i++)
-    tile.shadow(station + random() * 4 - 2, left + random() * 4 - 2, height * (0.55 + 0.4 * random()), 0.08, 3, 0.21);
-}
-
 // Estimated shapes of mature street planes, eucalypts and she-oaks at ten metres high.
 export function crown(tile: Tile, variety: number, coarse: boolean) {
   const random = randomSource(471 + variety);
@@ -210,134 +198,4 @@ export function crown(tile: Tile, variety: number, coarse: boolean) {
   const geometry = tile.geometry();
   geometry.translate(0, 0, -30);
   return geometry;
-}
-
-export function countryside(tile: Tile, grass: Tile) {
-  const random = tile.random;
-
-  for (let i = 0; i < 100; i++) {
-    const station = tile.begin + i;
-    if ((station >= 4000 && station < 4300) || (station >= 3550 && station <= 3600)) continue;
-    for (const side of [-1, 1]) {
-      if ((i % 7 === 0 && station > 655 && station < 920 && side === 1) || random() < 0.033)
-        tree(tile, station, side * (10 + random() * 7.9));
-      {
-        const random = randomSource(721 + station * 3 + side);
-        if (!tile.phone && i % 4 === 1) {
-          const x = station + random(),
-            left = side * (5.32 + random() * 1.6);
-          const base = profile(x, left);
-          for (let stem = 0; stem < 4; stem++) {
-            const tip: Point = [x + random() * 0.36, left + random() * 0.27, base + 0.42 + random() * 0.42];
-            grass.beam([x, left, base - 0.03], tip, 0.009, 0x797937);
-            for (let j = 0; j < 6; j++) {
-              const end: Point = [tip[0] + Math.cos(j) * 0.053, tip[1] + Math.sin(j) * 0.053, tip[2] + 0.054];
-              grass.beam(tip, end, 0.006, 0x8f8b43);
-              grass.beam(end, [end[0], end[1], end[2] + 0.022], 0.038, i % 3 ? 0xd2b453 : 0x9c7192);
-            }
-          }
-        }
-        for (let j = 0; j < (tile.phone ? 3 : 9); j++) {
-          const x = station + random(),
-            left = side * (5.45 + random() ** 2 * 6.5);
-          grass.card(
-            x,
-            left,
-            profile(x, left) - 0.075,
-            0.52 + random() * 0.48,
-            0.26 + random() ** 2 * 0.48,
-            random() * Math.PI,
-            0,
-            0.62 + random() * 0.35,
-          );
-        }
-      }
-    }
-    if (station < 1850 && i === 0) {
-      const grove = randomSource(191 * station + 71);
-      const side = grove() > 0.5 ? 1 : -1;
-      const offset = side * (74 + grove() * 205);
-      for (let j = 0; j < 25; j++) {
-        const point = position(station + j * 5, offset + grove() * 10);
-        tile.trees.push({
-          x: point.x,
-          y: -0.18,
-          z: point.z,
-          height: 8 + grove() * 10,
-          variety: 4 + Math.floor(grove() * 8),
-          angle: grove() * 6.28,
-        });
-      }
-    }
-    if (station % 40 === 0) {
-      const base = profile(station, -10);
-      tile.box(station, -10, base, 0.24, 0.24, 9, 0x775840);
-      tile.box(station, -10, base + 8.55, 0.15, 2.3, 0.15, 0x79583b);
-      tile.shadow(station, -10, 9, 0.25);
-      if (station === 3520 || station === 3960) continue;
-      for (const left of [-11, -10, -9]) {
-        tile.box(station, left, base + 8.7, 0.072, 0.072, 0.25, 0x526364);
-        for (const rise of [8.77, 8.84, 8.91]) tile.box(station, left, base + rise, 0.156, 0.156, 0.038, 0xabbab1);
-        const wire = (fraction: number): [number, number, number] => [
-          station + 40 * fraction,
-          left,
-          8.94 + base + (profile(station + 40, -10) - base) * fraction - 4 * fraction * (1 - fraction),
-        ];
-        for (let j = 0; j < 8; j++) tile.beam(wire(j / 8), wire((j + 1) / 8), 0.033, 0x332e28);
-      }
-    }
-    if (station >= 2030 && station < 3000) {
-      if (i % 4 === 0) {
-        const base = profile(station, -4.6);
-        tile.box(station, -4.6, base, 0.13, 0.16, 0.81, 0x797c79);
-        for (const rise of [0.49, 0.66])
-          tile.beam(
-            [station, -4.6, base + rise],
-            [station + 4, -4.6, profile(station + 4, -4.6) + rise],
-            0.178,
-            rise > 0.5 ? 0xc7c7b8 : 0x878987,
-          );
-        for (const rise of [0.48, 0.66]) tile.box(station, -4.499, base + rise, 0.056, 0.035, 0.054, 0x60594e);
-        tile.shadow(station, -4.6, 0.81, 0.15);
-      }
-      if (i % 2 === 0) {
-        const height = 2 + 5 * (0.5 + 0.5 * Math.sin(station * 0.027));
-        const base = profile(station, 9);
-        // Fractured shelves with tapered ends and loose stone below the cut.
-        for (let j = 0; j < 12; j++) {
-          const loose = j > 5;
-          const rock = loose ? 5.8 + random() * 1.8 : 8.6 + random() * 4;
-          const size = loose ? 0.11 + random() * 0.53 : 1.55 + random() * 1.6;
-          const x = station + random() * 2;
-          const floor = loose ? profile(x, rock) - size * 0.22 : base - 1;
-          const top = loose ? floor + size * 0.71 : floor + height * (0.51 + random() * 0.6) + 0.97;
-          let last: Point[] = [];
-          const tone = 0.64 + random() * 0.39;
-          for (let layer = 0; layer <= (loose ? 1 : 3); layer++) {
-            const fraction = layer / (loose ? 1 : 3);
-            const ring: Point[] = [];
-            for (let k = 0; k < 6; k++) {
-              const angle = (k * Math.PI) / 3;
-              const radius = size * (0.83 + 0.24 * random() - 0.44 * fraction ** 3);
-              ring.push([
-                x + Math.cos(angle) * radius,
-                rock + Math.sin(angle) * radius * 0.66 + fraction * size * 0.62,
-                floor + (top - floor) * fraction + size * (0.13 * Math.sin(angle) + 0.16 * random()),
-              ]);
-            }
-            if (layer)
-              for (let k = 0; k < 6; k++)
-                tile.face(
-                  [last[k], last[(k + 1) % 6], ring[(k + 1) % 6], ring[k]],
-                  0x89776a,
-                  tone * (0.74 + 0.23 * Math.sin(k + layer)),
-                  4,
-                );
-            last = ring;
-          }
-          for (let k = 1; k < 5; k++) tile.face([last[0], last[k], last[k + 1], last[0]], 0xa6927a, tone, 4);
-        }
-      }
-    }
-  }
 }
