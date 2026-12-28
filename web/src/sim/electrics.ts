@@ -1,11 +1,13 @@
 // The battery, starter, lamps and alternator share one bus. A bisection finds the voltage at which their
 // currents balance, using Ford's ratings on pp. 103–105 and the field resistance on p. 286.
 
+import { Flasher } from './flasher';
 import type { Controls, Faults } from './types';
 
 const FIELD_RESISTANCE = 4.2; // ohms, Ford p. 286
 const FIELD_INDUCTANCE = 0.18; // H, estimated
 const SATURATION = 125; // A, estimated starter field saturation
+const INDICATOR = 21; // W, Ford p. 105
 
 export interface Switches extends Controls {
   radio?: boolean;
@@ -65,7 +67,8 @@ export class Electrics {
   alternatorMoment = 0;
   /** Fraction of belt speed lost at the pulley. */
   slip = 0;
-  private readonly heat = new Float64Array(5);
+  readonly flasher = new Flasher();
+  private readonly heat = new Float64Array(7);
   private phase = 0;
   private sensed = 12;
   private surface = 0;
@@ -135,7 +138,8 @@ export class Electrics {
         (controls.radio ? 1 : 0) +
         (controls.compressor ? 10 : 0)
       : 0;
-    const loads = lighting + (accessories + (controls.horn ? 9 : 0) + (live ? 0.6 : 0) + (start ? (this.bridged ? 8 : 25) : 0)) / 12;
+    const signals = this.signals(dt, controls.indicators, live);
+    const loads = lighting + signals + (accessories + (controls.horn ? 9 : 0) + (live ? 0.6 : 0) + (start ? (this.bridged ? 8 : 25) : 0)) / 12;
 
     // The regulator chops the field supply. Winding resistance is from Ford p. 286,
     // inductance estimated at 0.18 H. The parallel wire beside the charge lamp is
@@ -181,6 +185,24 @@ export class Electrics {
     this.lampVoltage = lights ? this.voltage - this.lampCurrent * 0.04 : 0;
     const hot = this.heat[main ? 0 : 1];
     this.brightness = lights ? (hot * hot * hot * hot * this.lampVoltage * this.lampVoltage) / 144 : 0;
+  }
+
+  /** How brightly the turn signals of each side burn, 1 being right. A filament glows on for a moment. */
+  get signalLeft(): number {
+    return this.heat[5] ** 4;
+  }
+  get signalRight(): number {
+    return this.heat[6] ** 4;
+  }
+
+  /** The stalk gets its current by way of the key, the hazard lights in any case. Returns what the lamps conduct. */
+  private signals(dt: number, indicators: Controls['indicators'], live: boolean): number {
+    const flashes = indicators === 'both' || (live && indicators !== 'off');
+    const [left, right] = [flashes && indicators !== 'right' ? 2 - Number(this.faults.deadIndicator ?? false) : 0, flashes && indicators !== 'left' ? 2 : 0];
+    const { flasher } = this;
+    flasher.step(dt, flashes ? this.voltage : 0, ((left + right) * INDICATOR) / 12);
+    const lit = flasher.isClosed;
+    return ((this.filament(5, lit && left > 0, dt) * left + this.filament(6, lit && right > 0, dt) * right) * INDICATOR) / 144;
   }
 
   private solveBus(

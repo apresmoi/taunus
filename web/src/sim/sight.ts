@@ -35,6 +35,8 @@ const FIELDS = {
   bowl: 1, film: 1, tank: 1, pump: 1, pumpFlow: 1, linePressure: 1, returned: 1,
   pointsClosed: 1, primaryCurrent: 1, secondaryVoltage: 1, terminal: 1, rotor: 1,
   voltage: 1, batteryCurrent: 1, charge: 1, starterCurrent: 1, starterEngaged: 1, alternatorCurrent: 1, alternatorSpeed: 1, chargeLamp: 1, lamps: 1, mainBeam: 1,
+  // The turn signals of each side, the front left one by itself, as its bulb can be dead, and the stalk: 1 down for left, -1 up for right
+  signalLeft: 1, signalFrontLeft: 1, signalRight: 1, stalk: 1,
   water: 1, head: 1, waterNeedle: 1, thermostat: 1, steam: 1, oilPressure: 1, oilTemperature: 1, oilLamp: 1,
   beltSwing: 1, beltJumps: 1,
   key: 1, wiper: 1, rocking: 1, acceleratorPedal: 1, clutchPedal: 1, brakePedal: 1, handbrake: 1, inputAngle: 1, outputAngle: 1,
@@ -186,8 +188,11 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('beltSwing', belt.swing);
   set('beltJumps', belt.slipped);
   const { controls } = machine;
-  // Estimated 45 sweeps and returns per minute.
-  set('wiper', controls.wipers ? (1 - Math.cos(machine.time * 1.5 * Math.PI)) / 2 : 0);
+  set('wiper', machine.dash.wiper);
+  set('signalLeft', electrics.signalLeft);
+  set('signalRight', electrics.signalRight);
+  set('signalFrontLeft', machine.faults.deadIndicator ? 0 : electrics.signalLeft);
+  set('stalk', controls.indicators === 'left' ? 1 : controls.indicators === 'right' ? -1 : 0);
   set('key', KEYS.indexOf(controls.key));
   set('rocking', machine.mounts.lean);
   set('acceleratorPedal', controls.throttle);

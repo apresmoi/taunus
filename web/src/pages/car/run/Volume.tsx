@@ -6,11 +6,11 @@ import styles from './Volume.module.css';
 const USUAL = 0.8;
 
 /** How loud it is, and a click for silence. */
-export function Volume() {
+export function Volume({ slim }: { slim: boolean }) {
   const { running } = useViewer();
   const { volume } = useStore(running.state);
   return (
-    <span className={styles.volume}>
+    <span className={`${styles.volume} ${slim ? styles.slim : ''}`}>
       <button type="button" aria-label={volume ? t('Silence') : t('Sound on')} title={volume ? t('Silence') : t('Sound on')} onClick={() => running.setVolume(volume ? 0 : USUAL)}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path className={styles.body} d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z" />

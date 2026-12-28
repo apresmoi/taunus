@@ -4,7 +4,7 @@ import numpy as np
 import measurements as M
 from part import Part
 from room import skin_x
-from shapes import (Frame, area, as_solid, box, curve, cylinder, disc, ease, grown, hexagon, hull, join, loft, merge, outline, plate, rect, resample, rod, round_corners,
+from shapes import (Frame, area, as_solid, ball, box, curve, cylinder, disc, ease, grown, hexagon, hull, join, loft, merge, outline, plate, rect, resample, rod, round_corners,
                     screw, skin, slot, smooth, soft_max, sweep, tube, turned, unit, vec)
 
 SIDE = Frame((M.DOOR_TRIM_X, 0, 0), x=(0, 0, 1), y=(0, 1, 0))       # x along the car, y up, z into the cabin; the trim's face is z = 0
@@ -293,6 +293,15 @@ def cowl_trim():
     return f.put(join(plate(shape, -3, 0, .8), screw(4.6, 1.8).translate((*M.COWL_TRIM_SCREW, 0))))
 
 
+def mirror_control():
+    """A chromed cup in the front corner of the window, with the little lever that turns the mirror outside."""
+    f = Frame(M.MIRROR_CONTROL, y=(0, 1, 0), z=(-1, 0, 0))
+    cup = turned([(0, -1), (18.4, -1), (18.6, 1.6), (17.8, 4.4), (16, 6.2), (14.2, 6.4), (12.6, 5), (11.4, 2), (9, .8), (0, .4)], 40)
+    tip = vec(-2.5, -2.5, 19)                                    # leaning back towards the driver
+    lever = join(rod(vec(0, 0, 0), tip, 2.3, 12), ball(tip, 5.4, 20), cylinder(6, 0, 2.4, 20, 1))
+    return f.put(cup), f.put(lever)
+
+
 def parts():
     for side in ("driver", "passenger"):
         s = 1 if side == "driver" else -1
@@ -302,6 +311,8 @@ def parts():
         both = "; seen from both sides of the car, " + ("this one in photos 162312 and 162453" if s > 0 else "this one on the open door in six photos")
         yield Part(f"door-trim-{lr}", f"Door trim panel, {lr}", f"Panel tapizado de puerta {es}", own(trim()), "black vinyl", "scan", "outline and seams measured, 3 to 5 mm; padding depth estimated from 162309" + both, [(63, "43")], id="door-trim", door=side)
         yield Part(f"door-rail-{lr}", f"Wooden door rail, {lr}", f"Baguette de madera de puerta {es}", own(rail()), "varnished wood", "scan", "measured, 4 mm; solid wood, not an original part" + both, [(63, "49")], id="door-rail", door=side)
+        cup, lever = mirror_control()
+        yield Part(f"door-mirror-control-{lr}", f"Mirror control, {lr}", f"Comando del espejo exterior {'izquierdo' if s > 0 else 'derecho'}", {"chromed metal": own(cup), "black plastic": own(lever)}, "chromed metal", "scan", "measured on the driver's side in four photos, 8 mm; on the passenger's seen in one", id="door-mirror-control", door=side)
         yield Part(f"door-armrest-{lr}", f"Armrest, {lr}", f"Apoyabrazo {'izquierdo' if s > 0 else 'derecho'}", own(armrest()), "black vinyl", "scan", "measured, 4 mm" + both, [(63, "36")], id="door-armrest", door=side, crease=55)
         yield Part(f"door-inside-handle-{lr}", f"Inside door handle, {lr}", f"Manija interior de puerta {es}", own(inside_handle()), "black plastic", "scan", "cup measured, 3 mm; the lever from the drawing" + both, [(71, "21"), (71, "22"), (71, "24")], id="door-inside-handle", door=side)
         yield Part(f"window-crank-{lr}", f"Window crank, {lr}", f"Manija levantavidrio {es}", own(winder(turn)), "chromed metal", "scan", "axis, length and position measured, 4 mm" + both, [(71, "4"), (71, "6")], id="window-winder", door=side)

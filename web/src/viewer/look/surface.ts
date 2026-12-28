@@ -7,12 +7,14 @@ import { CORNERS } from './corners';
 import { beyond, TIMES } from './sections';
 import type { Finish } from './finishes';
 import { LAMPS } from './lamps';
+import { MIRRORS } from './mirror';
 import { OUTDOORS } from './outdoors';
 import { RELIEFS, STEEPEST } from './relief';
 import { KINDS, SKIN } from './skin';
 
 const PHOTO_METAL = 0.25; // how much of a metal is left to the material, where a photo already shows how it looks
 const USED_TO_THE_DARK = '0.55'; // times brighter that the cabin gets in its darkest corners
+const USED_TO_THE_CABIN = '1.1'; // times brighter that what is black in it looks to whoever sits there, with the bright road outside, and what is light hardly at all
 const AMONG_THEMSELVES = '0.16'; // light that the seats and the linings of a cabin throw at each other, where no other gets
 const NO_LIGHT_YET = 0.55; // how much of the light reaches something of which that is not known
 
@@ -259,7 +261,7 @@ void main() {
 
   vec3 dx = dFdx(vPart), dy = dFdy(vPart);
   float pixel = max(length(dx), length(dy)); // metres
-  bool isYarn = relief.x == ${RELIEFS.indexOf('weave') + 1}.0 || relief.x == ${RELIEFS.indexOf('loops') + 1}.0;
+  bool isYarn = relief.x == ${RELIEFS.indexOf('weave') + 1}.0 || relief.x == ${RELIEFS.indexOf('loops') + 1}.0 || relief.x == ${RELIEFS.indexOf('holes') + 1}.0;
   bool isRough = relief.x > 0.0 && pixel * relief.y < (isYarn ? 0.4 : 0.06);
   bool isWorn = age.x + age.y > 0.0;
   if (isRough || isWorn) {
@@ -461,6 +463,9 @@ void main() {
   }
   #ifndef CLEAR
     float used = isIndoors ? 1.0 + ${USED_TO_THE_DARK} * (1.0 - open) : 1.0;
+    #ifdef OUTSIDE
+      if (isIndoors) used *= 1.0 + ${USED_TO_THE_CABIN} * sitsInside / (1.0 + 10.0 * used * dot(matt + shining, vec3(0.3, 0.6, 0.1)));
+    #endif
     matt *= used;
     shining *= used;
   #endif
@@ -480,9 +485,6 @@ void main() {
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   #ifdef OUTSIDE
-    if (vPiece == mirrorPiece) {
-      vec4 at = toMirrored * vec4(vPlace, 1.0);
-      gl_FragColor = vec4(texture2D(mirrorPicture, at.xy / at.w).rgb * 0.86, 1.0);
-    }
+    for (int i = 0; i < ${MIRRORS}; i++) if (vPiece == mirrorPieces[i]) gl_FragColor = seenIn(i, vPlace);
   #endif
 }`;

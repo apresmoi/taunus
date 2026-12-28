@@ -53,6 +53,7 @@
   {"in": ["1983-gt-coupe/sp5"], "parts": "drivetrain/(gear-lever|gear-knob|gear-knob-pattern)"},
   {"in": ["coupes"], "parts": "inside/(door-inside-handle|window-crank|window-crank-knob|window-winder|window-channels|door-latch|door-lock-barrel|door-striker|door-hinge-upper|door-hinge-lower|door-switch|door-seal|sill-plate)-(left|right)"},
   {"in": ["coupes"], "parts": "inside/boot-(latch|striker|seal)"},
+  {"in": ["1981-ghia-saloon/ghia", "1981-ghia-saloon/ghia-s", "1983-gt-coupe/gt", "1983-gt-coupe/sp", "1983-gt-coupe/sp5"], "parts": "inside/door-mirror-control-(left|right)", "why": "Owner's manual, 42."},
   {"in": ["1983-gt-coupe/gt", "1983-gt-coupe/sp", "1983-gt-coupe/sp5"], "parts": "inside/(grab-handle|quarter-window-latch|seat-belt-(reel-cover|reel|front|guide|buckle))-(left|right)"},
   {"in": ["1983-gt-coupe/gt", "1983-gt-coupe/sp", "1983-gt-coupe/sp5"], "parts": "inside/(number-plate-lamp-(left|right)|interior-lamp-rear)"},
   {"in": ["late"], "parts": "accessories/air-filter-(lid|wing-nuts|element)", "why": "277, 278. The round filter took over in 1982. The late cars are shown like that."},

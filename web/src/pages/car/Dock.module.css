@@ -118,11 +118,21 @@
 }
 
 /* One line, that a finger moves along */
+@media (max-width: 1180px) {
+  .bar {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* Its lists open over the middle, or the bar would cut them off */
+  .bar > div {
+    position: static;
+  }
+}
+
 @media (max-width: 700px) {
   .bar {
     gap: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
 
   .bar button {

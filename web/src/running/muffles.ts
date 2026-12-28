@@ -21,4 +21,7 @@ export const SHUT_IN: Record<Place, Muffle> = {
   road: { gain: 0.22, upTo: 700 },
   // It comes in round the doors and windows.
   air: { gain: 0.115, upTo: 2500 },
+  dash: { gain: 0.75, upTo: 16000 },
 };
+/** What gets out of a shut car from behind its dashboard. */
+export const SHUT_OUT: Muffle = { gain: 0.05, upTo: 900 };

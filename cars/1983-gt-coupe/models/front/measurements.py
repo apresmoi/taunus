@@ -117,10 +117,19 @@ WHEEL_TILT = 24.3                                         # [m] degrees the colu
 WHEEL_R = 187.                                            # [m] outside, round within 2 mm; the manual gives 375 x 350 for an older oval one [M 309]
 WHEEL_TUBE = 14.5                                         # [1]
 WHEEL_YAW = 2.8                                           # [m] degrees; the column runs slightly inwards going forwards
-WHEEL_SPOKES = (28., -36.)                                # [1] degrees from level, on both sides
-WHEEL_PAD = (150., 95., 25.)                              # [1] width and height of the centre pad, and how far it lies behind the rim
-HORN_RADIUS = 29.                                         # [1] radius of the horn push
-HORN_OVAL = (32., 13.)                                    # [e] estimated against the push in 162328, 162330 and 162333
+# The middle of the wheel, [m] in 162333 and 162314 laid flat on its plane, 2 to 3 mm. Millimetres off its centre: across, up, and
+# behind the plane of the rim. The other half is the same mirrored.
+WHEEL_FACE, WHEEL_BACK = 11., 41.                         # front and back of the centre pad
+WHEEL_PAD = [(84, 51), (86.5, 30.5), (81, 26.5), (80.5, -25), (85.5, -29.5), (74, -50)]        # its edge, from the top corner down
+WHEEL_FLANK = (59., 27., -24.5, 4.5)                      # between the spokes its face falls away: from there outwards, between these heights, by so much at its edge
+WHEEL_SPOKES = [(76, 51), (133, 70.5), (137, 80), (149, 87), (162, 62), (163, 42), (155, 41.5), (88, 31), (76, 29)], \
+               [(74, -29), (87, -29), (132, -64), (144, -67), (158, -73), (129, -118), (118, -104), (120, -93), (75, -47), (70, -47)]
+WHEEL_DISH = (92., 12., 172., -12.)                       # their faces rise from so far behind the rim's plane at the pad to its front
+WHEEL_SPOKE_DEEP = 28.                                    # [1] their side walls, in 162333
+HORN_RADIUS = 30.2                                        # of the horn push
+HORN_OVAL = (35.5, 15.)
+WHEEL_HUB = 25.                                           # [g] where its hub begins behind the pad, for the column's shaft
+WHEEL_COLLAR = (36., 134.)                                # [m] radius of the round collar on its back, and how far that reaches: up to the column's cover, four photos, 2 mm
 COLUMN_LENGTH = 640.                                      # [g] from the wheel to the joint in the engine bay, 3 cm past the firewall
 DASH_BEAM = (724., 637., 669.)                            # [g] y of the underside of the dashboard's crossmember, z of its flat part: agreed with structure/measurements.py
 COLUMN_BOLTS = (234.5, 346.5)                             # [g] x of the bolts that hold the column's bracket to it: agreed with structure

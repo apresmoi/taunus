@@ -1,13 +1,16 @@
 // The same seeded layout feeds the drawing tile and a collision index. All scenery dimensions are estimates in metres.
 import { bridge, rails, profile, position, length } from './road';
 
+// Surface codes shared with the drawing tile. The collision index ignores them.
+export const scenerySurface = { RAIL: 1.25, ROCK: 4, TIMBER: 11 };
+
 type Point = [number, number, number];
 interface Tile {
   begin: number;
   phone: boolean;
   random: () => number;
   trees: { x: number; y: number; z: number; height: number; variety: number; angle: number }[];
-  face(points: Point[], ...values: number[]): void;
+  face(points: Point[], color: number, brightness?: number, kind?: number, card?: number): void;
   box(...values: number[]): void;
   rod(from: Point, to: Point, radius: number, color: number): void;
   beam(from: Point, to: Point, width: number, color: number): void;
@@ -54,8 +57,12 @@ export function fences(tile: Tile) {
       const left = side * 13;
       const base = profile(station, left) - 0.06;
       tile.part?.(station, left);
-      tile.box(station, left, base, 0.125, 0.13, 1.36, 0x77624c);
+      tile.box(station, left, base, 0.125, 0.13, 1.36, 0x77624c, scenerySurface.TIMBER);
       tile.part?.(station, left, 5);
+      if (!tile.phone) {
+        const foot = (base + profile(station + 5, left) - 0.06) / 2 - 0.04;
+        tile.beam([station + 2.5, left, foot + 0.2], [station + 2.5, left, foot + 1.23], 0.026, 0x746659);
+      }
       for (const rise of tile.phone ? [0.45, 1.1] : [0.28, 0.6, 0.89, 1.16]) {
         const end = profile(station + 5, left) + rise - 0.06;
         const middle: Point = [station + 2.5, left, (base + rise + end) / 2 - 0.04];
@@ -133,7 +140,7 @@ export function countryside(tile: Tile, grass?: Tile) {
     if (station % 40 === 0) {
       const base = profile(station, -10);
       tile.part?.(station, -10);
-      tile.box(station, -10, base, 0.24, 0.24, 9, 0x775840);
+      tile.box(station, -10, base, 0.24, 0.24, 9, 0x775840, scenerySurface.TIMBER);
       tile.box(station, -10, base + 8.55, 0.15, 2.3, 0.15, 0x79583b);
       tile.part?.();
       if (station === 3520 || station === 3960) continue;
@@ -180,7 +187,7 @@ export function countryside(tile: Tile, grass?: Tile) {
             [corner(0, j - 1), corner(4, j - 1), corner(4, j), corner(0, j)],
             0xa7aaa6,
             [0.82, 0.9, 0.95, 0.99, 1.1, 0.88, 1, 1.08, 1.15][j],
-            1.25,
+            scenerySurface.RAIL,
           );
         for (const rise of [0.485, 0.66]) {
           tile.box(station, -4.408, base + rise, 0.05, 0.03, 0.044, 0x575754);
@@ -235,7 +242,7 @@ export function countryside(tile: Tile, grass?: Tile) {
                   [last[k], last[(k + 1) % 6], ring[(k + 1) % 6], ring[k]],
                   0x89776a,
                   tone * (0.89 + 0.19 * Math.sin(k + layer)),
-                  4,
+                  scenerySurface.ROCK,
                 );
             last = ring;
           }
@@ -244,12 +251,12 @@ export function countryside(tile: Tile, grass?: Tile) {
             const ledge = last[4];
             const rise = ledge[2] - 0.13;
             const lip: Point = [ledge[0], ledge[1] - 0.34, rise];
-            tile.face([last[3], lip, last[5], ledge], 0xb09979, tone, 4);
-            tile.face([last[3], lip, last[5], [ledge[0], ledge[1] + 0.08, rise - 0.58]], 0x786352, tone, 4);
+            tile.face([last[3], lip, last[5], ledge], 0xb09979, tone, scenerySurface.ROCK);
+            tile.face([last[3], lip, last[5], [ledge[0], ledge[1] + 0.08, rise - 0.58]], 0x786352, tone, scenerySurface.ROCK);
             if (station % 6 === 0) tile.card(lip[0], lip[1] + 0.06, rise - 0.12, 1.22, 0.69, 0.6, 0);
           }
-          tile.face([last[0], last[1], last[2], last[3]], 0xa6927a, tone, 4);
-          tile.face([last[3], last[4], last[5], last[0]], 0xa6927a, tone, 4);
+          tile.face([last[0], last[1], last[2], last[3]], 0xa6927a, tone, scenerySurface.ROCK);
+          tile.face([last[3], last[4], last[5], last[0]], 0xa6927a, tone, scenerySurface.ROCK);
         }
       }
     }

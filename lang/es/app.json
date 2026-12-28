@@ -817,5 +817,10 @@
  "Drive it": "Manejarlo",
  "Lights, horn": "Luces y bocina",
  "Hear it on the running car": "Escuchalo en el auto en marcha",
- "The same engine, with one thing wrong. Does yours sound like that?": "El mismo motor, con una sola falla. ¿El tuyo suena así?"
+ "The same engine, with one thing wrong. Does yours sound like that?": "El mismo motor, con una sola falla. ¿El tuyo suena así?",
+ "Battery, charging and lamps": "Batería, carga y luces",
+ "The front left one stays dark, and that side flashes twice as fast: with half the current the flasher lets go early. The green arrow and the ticking tell it from the driver’s seat.": "El delantero izquierdo no prende y ese lado titila el doble de rápido: con la mitad de la corriente, el destellador suelta antes. Desde el asiento se nota en la flecha verde y en el tictac.",
+ "Turn signal, left": "Guiño izquierdo",
+ "Turn signal, right": "Guiño derecho",
+ "Hazard lights": "Balizas"
 }

@@ -17,7 +17,6 @@ import { beforeRust, finishOf } from '../look/finishes';
 import { Floor } from '../look/floor';
 import { evenly, Lamps } from '../look/lamps';
 import { Light } from '../look/light';
-import { Mirror } from '../look/mirror';
 import { Outdoors, outdoorUniforms } from '../look/outdoors';
 import { SAWN, Sections } from '../look/sections';
 import { Reliefs } from '../look/relief';
@@ -39,6 +38,7 @@ import { Trimwork } from './trimwork';
 import { Photos } from './photos';
 import { FAR, MID, Pack, type NodeEntry, type Shape } from './pack';
 import { Rays } from './rays';
+import { GLASS_OF, type Hanging, Seat } from './seat';
 import { Sharpness } from './sharpness';
 import type { System } from './systems';
 import { flex, jointOf } from './joints';
@@ -121,8 +121,8 @@ interface PartEntry {
   colors?: Record<string, string>;
   /** Whether the photos are not shown on it. */
   plain?: boolean;
-  /** For its materials, or for all of them under a star, another finish or colour, from cars/<id>/paint/looks.json. */
-  looks?: Record<string, { finish?: string; color?: string; indoors?: boolean }>;
+  /** For its materials, or for all of them under a star, another finish or colour, or no photos on them, from cars/<id>/paint/looks.json. */
+  looks?: Record<string, { finish?: string; color?: string; bare?: boolean; indoors?: boolean }>;
   /** Shown only with its group on its own. Another group has the part in full. */
   standIn?: boolean;
   /** Which versions of the car have it, if not all of them do. */
@@ -360,7 +360,7 @@ export class CarScene {
   private outside: World | null = null;
   private outdoors: Outdoors | null = null;
   private readonly outdoorLight = outdoorUniforms();
-  private mirror: Mirror | null = null;
+  private seat: Seat | null = null;
   /** What is put in here rocks with the engine in its mounts. */
   readonly onEngine = new Object3D();
   private readonly lamps: Lamps;
@@ -432,6 +432,7 @@ export class CarScene {
       shadeError: pack.shadeError,
       uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, ...this.outdoorLight, sitsInside: this.sitsInside, eye: this.eye, cut: this.cut },
     });
+    this.seat = new Seat(this.renderer, this.scene, this.crowd, this.outdoorLight);
     this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, this.cut, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
     this.sections = new Sections(this.crowd.rows, this.cut, { ...this.lamps.uniforms, eye: this.eye });
@@ -545,7 +546,7 @@ export class CarScene {
         shape,
         material: plainName,
         mark,
-        own: lookOf(finish, plain, { color: special.color ? undefined : (about?.colors?.[plainName] ?? about?.color), layer: about?.plain ? undefined : painted.get(nodes[node].group) }, special.indoors),
+        own: lookOf(finish, plain, { color: special.color ? undefined : (about?.colors?.[plainName] ?? about?.color), layer: about?.plain || special.bare ? undefined : painted.get(nodes[node].group) }, special.indoors),
         fresh: lookOf(asNew(beforeRust(plainName) === plainName ? finish : finishOf(beforeRust(plainName))), plain, {}, special.indoors),
         rest: matrixWorld.clone(),
         still: matrixWorld.clone(),
@@ -630,7 +631,7 @@ export class CarScene {
     if (this.dents === dents || (!dents.length && !this.dents.length)) return;
     this.dents = dents;
     this.crowd.setDents(dents, this.frontSet);
-    this.forgetSeat();
+    this.seat?.forget();
     this.changed = true;
     for (const { part: { group, like }, patches } of this.pieces.values()) {
       const mounted = ON_ENGINE[group]?.test(like);
@@ -780,7 +781,7 @@ export class CarScene {
   dispose() {
     this.lifetime.abort();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
-    for (const thing of [this.outdoors, this.mirror, this.crowd, this.daylight, this.sections, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
+    for (const thing of [this.outdoors, this.seat, this.crowd, this.daylight, this.sections, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
     this.renderer.forceContextLoss();
   }
 
@@ -883,7 +884,7 @@ export class CarScene {
   }
 
   private dress() {
-    this.forgetSeat();
+    this.seat?.forget();
     const hinting = new Set([...LANDMARKS, ...[...this.lit, ...this.suspects].map(({ group }) => group)]);
     const looks = new Map<Piece, { special: Look | null; veil: keyof typeof VEILS | null; isCut: boolean }>();
     const { opened } = this;
@@ -1275,49 +1276,21 @@ export class CarScene {
     return new make(this.renderer, { phone: PHONE });
   }
 
-  /** Where somebody's eyes were when they began to look around in the car, which pieces they have seen since, and in how many glances. */
-  private readonly seat = { eye: new Vector3(), seen: new Uint8Array(), glances: 0 };
-
-  private forgetSeat() {
-    if (this.crowd) this.crowd.fromSeat = null;
-    this.seat.glances = 0;
-  }
-
-  /** Finds out what somebody who sits in the car can see at all, with a glance for each picture: the engine behind the dashboard need not be drawn. */
+  /** Before a picture outside: what somebody sees who sits in the car, if one does. */
   private lookFromSeat() {
-    const { crowd, seat, eye: { value: eye } } = this;
-    if (!this.sitsInside.value || !this.isShut || seat.eye.distanceTo(eye) > MOVES) this.forgetSeat();
-    if (!this.sitsInside.value || !this.isShut || crowd.fromSeat) return;
-    if (!seat.glances) {
-      seat.eye.copy(eye);
-      // Small things turn into sight, such as needles and what the steering wheel hides.
-      seat.seen = Uint8Array.from(this.patches, ({ shape: { half }, home }) => Number(Math.hypot(...half) < SMALL && isInCabin(new Vector3().setFromMatrixPosition(home))));
-    }
-    const way = GLANCES[seat.glances % GLANCES.length];
-    const look = new PerspectiveCamera(95, 1, 0.03, 30);
-    // The head sways, and finds other gaps to look through.
-    look.position.copy(seat.eye).add(SWAYS[Math.floor(seat.glances / GLANCES.length)]);
-    look.lookAt(way.clone().add(look.position));
-    look.updateMatrixWorld(true);
-    // It is much wider than what one sees on the screen, but the shapes have to be as exact.
-    const numbers = crowd.numbersIn(this.renderer, look, GLANCE, GLANCE, 2 * this.renderer.domElement.height);
-    for (let i = 0; i < numbers.length; i += 4) {
-      const number = numbers[i] + 256 * numbers[i + 1];
-      if (number) seat.seen[number - 1] = 1;
-    }
-    seat.glances++;
-    if (seat.glances === GLANCES.length * SWAYS.length) crowd.fromSeat = seat.seen;
+    const { seat, camera, eye: { value: eye } } = this;
+    if (!this.sitsInside.value) return seat?.leave();
+    if (this.isShut) seat?.lookAround(eye, this.patches);
+    else seat?.forget();
+    if (!PHONE) seat?.lookInMirrors(eye, camera, this.glasses());
   }
 
-  /** Shows in the mirror over the windscreen what is behind, for whoever sits in the car. */
-  private lookInMirror() {
-    const glass = [...this.pieces.values()].find(({ part, shown, patches }) => shown && part.like === 'inside-mirror-glass' && patches.length);
-    if (PHONE || !this.sitsInside.value || !glass) return void (this.outdoorLight.mirrorPiece.value = -1);
-    this.mirror ??= new Mirror(this.renderer, this.outdoorLight);
-    this.mirror.look(this.eye.value, this.boxOf(glass.patches).getCenter(new Vector3()), glass.patches[0].number, (eye, target) => {
-      this.crowd.choose(eye, target.height);
-      this.renderer.setRenderTarget(target);
-      this.renderer.render(this.scene, eye);
+  /** The mirrors that the car has now, for whoever sits in it. */
+  private glasses(): Hanging[] {
+    return [...this.pieces.values()].flatMap(({ part, shown, patches }) => {
+      const name = GLASS_OF[part.node];
+      const glass = name && shown && patches.find(({ material }) => material.startsWith('mirror'));
+      return glass ? [{ name, number: glass.number, middle: this.boxOf([glass]).getCenter(new Vector3()) }] : [];
     });
   }
 
@@ -1425,7 +1398,7 @@ export class CarScene {
   }
 
   private arrange() {
-    this.forgetSeat();
+    this.seat?.forget();
     const turn = new Quaternion();
     const way = easeInOut(this.arrived);
     for (const piece of this.pieces.values()) {
@@ -1537,7 +1510,6 @@ export class CarScene {
         camera.updateProjectionMatrix();
         this.lightOutside(this.outside, seconds);
         this.lookFromSeat();
-        this.lookInMirror();
       }
       this.crowd.choose(camera, renderer.domElement.height);
       renderer.render(this.scene, camera);
@@ -1646,12 +1618,6 @@ export class CarScene {
   }
 }
 
-const MOVES = 0.12; // metres of the head, after which one looks around anew
-const SMALL = 0.045; // metres
-const GLANCE = 700; // pixels
-const vectors = (...rows: number[][]) => rows.map((row) => new Vector3(...row));
-const GLANCES = vectors([0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0], [0, 1, 0.01], [0, -1, 0.01]);
-const SWAYS = vectors([0, 0, 0], [0.05, 0, 0], [-0.05, 0, 0], [0, 0.04, 0], [0, -0.04, 0], [0, 0, 0.06]);
 /** Metres between which things are drawn on the road. */
 const OUTSIDE = [0.07, 3200];
 /** Everything that throws the shadow of the car. */

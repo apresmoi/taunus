@@ -3,11 +3,13 @@ import { useStore } from 'zustand';
 import { figure, localised, type Named, t } from '../../../lang';
 import { NO_WISHES, type Wishes } from '../../../running/driver';
 import type { Sight } from '../../../sim/sight';
+import type { Controls } from '../../../sim/types';
 import { Choice, Menu, Switch } from '../../../ui/Menu';
 import { Segments } from '../../../ui/Segments';
 import type { CarViewer } from '../../../viewer/car/car-viewer';
 import type { Gear } from '../../../viewer/car/drive';
 import type { Seat } from '../../../viewer/car/ride';
+import type { Running } from '../../../viewer/car/running';
 import { Note } from '../Dock';
 import { useViewer } from '../viewer';
 import styles from './Driving.module.css';
@@ -36,6 +38,9 @@ const STANDS = 0.4; // m/s below which the brake becomes the way back
 const PATIENCE = 0.3; // seconds that one has to hold it for that
 const BACK = 0.45; // of the pedal's way
 const TOOT = 450; // milliseconds
+const SIGNALS: Record<string, Controls['indicators']> = { KeyZ: 'left', KeyX: 'right', KeyB: 'both' };
+/** The cam behind the steering wheel puts the stalk back, once the front wheels have been turned so far and come back by so much: radians, estimated. */
+const CAM = { turned: 0.05, back: 0.025 };
 
 /** What fingers on the screen and a gamepad ask for, from 0 to 1, and from -1 on the left to 1. */
 interface Touch {
@@ -84,9 +89,23 @@ class Hands {
     this.choose(order[Math.max(0, Math.min(order.length - 1, order.indexOf(now) + by))]);
   }
 
+  /** How far the wheel has been turned towards the side that is signalled. */
+  private farthest = 0;
+
+  /** Whoever comes out of a corner has the stalk put back. */
+  private cancel(sight: Sight) {
+    const { running } = this.viewer;
+    const { indicators } = running.state.getState().controls;
+    const side = indicators === 'left' ? 1 : indicators === 'right' ? -1 : 0;
+    const turned = side * sight.get('rack');
+    this.farthest = side ? Math.max(this.farthest, turned) : 0;
+    if (this.farthest > CAM.turned && turned < this.farthest - CAM.back) running.set({ indicators: 'off' });
+  }
+
   /** Looks at everything once for each picture. */
   look(sight: Sight, seconds: number) {
     const { held, touch, viewer: { running } } = this;
+    this.cancel(sight);
     const pad = this.pad();
     const gas = Math.max(Number(held.has('gas')), touch.gas, pad.gas);
     const brake = Math.max(Number(held.has('brake')), touch.brake, pad.brake);
@@ -134,6 +153,7 @@ export function Driving() {
       else if (event.code === 'KeyE') hands.shift(1);
       else if (event.code === 'KeyQ') hands.shift(-1);
       else if (event.code === 'KeyH') running.set({ horn: true });
+      else if (event.code in SIGNALS) switchSignal(running, SIGNALS[event.code]);
       else if (event.code === 'KeyL') running.set({ headlamps: running.state.getState().controls.headlamps === 'off' ? 'dipped' : 'off' });
       else return;
       event.preventDefault();
@@ -238,12 +258,27 @@ function Lever({ hands }: { hands: Hands }) {
   );
 }
 
+/** Switches the turn signals of a side on, or off again. */
+function switchSignal(running: Running, side: Controls['indicators']) {
+  running.set({ indicators: running.state.getState().controls.indicators === side ? 'off' : side });
+}
+
 /** What else there is to switch on the dashboard. */
-function Switches() {
+export function Switches() {
   const { running } = useViewer();
-  const { controls: { headlamps, wipers, horn } } = useStore(running.state);
+  const { controls: { headlamps, wipers, horn, indicators } } = useStore(running.state);
+  const signals = [
+    { side: 'left', name: t('Turn signal, left'), note: 'Z' },
+    { side: 'right', name: t('Turn signal, right'), note: 'X' },
+    { side: 'both', name: t('Hazard lights'), note: 'B' },
+  ] as const;
   return (
-    <Menu name={t('Lights, horn')} lit={headlamps !== 'off' || wipers}>
+    <Menu name={t('Lights, horn')} lit={headlamps !== 'off' || wipers || indicators !== 'off'}>
+      {signals.map(({ side, name, note }) => (
+        <Switch key={side} on={indicators === side} onSwitch={() => switchSignal(running, side)} note={note}>
+          {name}
+        </Switch>
+      ))}
       <Switch on={headlamps === 'dipped'} onSwitch={(on) => running.set({ headlamps: on ? 'dipped' : 'off' })} note="L">
         {t('Low beam')}
       </Switch>

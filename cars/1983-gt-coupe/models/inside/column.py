@@ -97,7 +97,8 @@ def switch_body(paths, side):
     """The block with the contacts that the stalks move, beside the column."""
     root = np.mean([p[0] for p in paths], axis=0)
     q = COLUMN.local(root)
-    c = box(-13, 13, -20, 20, q[2] - (16 if len(paths) > 1 else 11), q[2] + (16 if len(paths) > 1 else 11), 2).translate((side * 44, q[1], 0))
+    half = 16 if len(paths) > 1 else 11
+    c = box(-13, 13, -20, 20, max(q[2] - half, M.COVER_FROM + 3), q[2] + half, 2).translate((side * 44, q[1], 0))          # clear of the wheel's collar
     return COLUMN.put(join(c, box(side * 26, side * 34, q[1] - 14, q[1] + 14, q[2] - 6, q[2] + 6)))
 
 

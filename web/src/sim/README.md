@@ -23,6 +23,7 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `drivetrain.ts`, `tyre.ts`, `car.ts` | clutch, gears, shafts, differential, tyres with their air, springs, dampers, brakes and steering |
 | `rigid.ts`, `shell.ts` | the body as a mass that turns freely in space, and what its sheets do when they meet the ground or an obstacle |
 | `horns.ts` | the two horns behind the grille |
+| `flasher.ts`, `dash.ts` | the can with the hot wire that makes the turn signals flash, and what one hears from behind the dashboard: its contact and the wipers |
 | `rolling.ts` | the sound of rubber on the road, of a sliding or flat tyre, of stones, and of the air around the body |
 | `bench/` | scripts that run it without a browser and print what it does: `node run.mjs src/sim/bench/<name>.ts` in `web/` |
 
@@ -60,7 +61,7 @@ Run `node run.mjs src/sim/bench/<name>.ts`. Optional arguments are in the file h
 | Does it take the pedal without a hole, and what goes bang? | `pedal` steps through the way of the pedal for every carburettor. `bangs` tells how strong and how loud each burn in the pipes is. |
 | How does an engine behave at a prescribed speed? | `dyno`, `cranking`, `idle`, `faults`, `speed` use the fixtures in `simple.ts`. |
 | Does the car start, idle and recover from faults? | `starting` isolates the choke. `cold`, `idle-stop`, `machine`, `change` and `half-rate` use the complete car. |
-| Does a part agree with its reference? | `flow`, `belt`, `carburettor`, `petrol`, `ignition`, `electrics`, `oil`, `cooling` and `tyre`. |
+| Does a part agree with its reference? | `flow`, `belt`, `carburettor`, `petrol`, `ignition`, `electrics`, `flasher`, `oil`, `cooling` and `tyre`. |
 | Does the car follow the road? | `driver` uses the full machine. `straight` lets it go on with nobody steering, and gives the wheel a push. `road` checks the surface and lap. `driving`, `driving-faults` and `driving-speed` isolate the chassis. |
 | How loud is it at the wheel? | `inside` gives dB(A) at steady speeds, and what of it comes from where. |
 | What reaches the ear? | `listen` measures the engine alone. `noises` compares its spectrum with that of a recorded engine, where `mine/noise/idle-bands.json` has one, at 128 Pa full scale. `record` writes individual voices at 20 Pa full scale. All share `wave.ts`. Give them an output folder outside the project. |

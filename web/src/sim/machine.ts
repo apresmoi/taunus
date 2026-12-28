@@ -10,6 +10,7 @@ import { Electrics } from './electrics';
 import { Engine } from './engine';
 import { AIR_OUTSIDE } from './gas';
 import { Distributor, initialTiming } from './ignition';
+import { Dash } from './dash';
 import { Horns } from './horns';
 import { Mounts } from './mounts';
 import { Noises } from './noises';
@@ -25,7 +26,7 @@ const SKIN = 38; // kelvins by which the inner face of a cylinder is hotter than
 
 export const REST: Controls = {
   key: 'off', throttle: 0, choke: 0, clutch: 0, gear: 'N', brake: 0, handbrake: 1, steering: 0,
-  headlamps: 'off', heatedWindow: false, heaterFan: 0, wipers: false, horn: false, compressor: false,
+  headlamps: 'off', heatedWindow: false, heaterFan: 0, wipers: false, horn: false, indicators: 'off', compressor: false,
 };
 
 export interface MachineOptions {
@@ -61,6 +62,7 @@ export class Machine {
   readonly cooling: Cooling;
   readonly noises: Noises;
   readonly horns = new Horns();
+  readonly dash = new Dash();
   readonly mounts = new Mounts();
   readonly car: Car;
   readonly controls: Controls = { ...REST };
@@ -140,6 +142,8 @@ export class Machine {
     voices.exhaust[index] = engine.exhaust;
     this.horns.step(dt, controls.horn, electrics.voltage);
     voices.horn[index] = this.horns.sound;
+    this.dash.step(dt, electrics.flasher.isClosed, controls.wipers && electrics.supply > 6);
+    voices.dash[index] = this.dash.sound;
   }
 
   /** Runs on by so many samples. */

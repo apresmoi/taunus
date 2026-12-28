@@ -7925,6 +7925,14 @@
       ],
       "compare": "Compare mounting hole spacing and the side."
     },
+    "door-mirror-control-*": {
+      "shops": [
+        "comando espejo exterior Taunus Coupé",
+        "joystick espejo Taunus",
+        "desarme Taunus Coupé"
+      ],
+      "compare": "Compare the diameter of the chromed ring, and whether the cables to the mirror come with it."
+    },
     "door-inside-handle-*": {
       "shops": [
         "manija interior puerta Taunus Coupé",

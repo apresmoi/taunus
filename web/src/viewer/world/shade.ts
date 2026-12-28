@@ -16,7 +16,7 @@ import {
 } from 'three';
 import { along } from '../../sim/road';
 import { sunlight } from './light';
-import { WIRE } from './tile';
+import { Surface, surfaces } from './surfaces';
 
 // Estimated coverage of the local map, with room for tall trees on the sunward edge.
 export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture) {
@@ -35,6 +35,7 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
     side: DoubleSide,
     uniforms: { atlas: { value: atlas } },
     vertexShader: `
+      ${surfaces}
       attribute vec3 detail;
       varying vec3 sampleAt;
       void main(){
@@ -45,13 +46,13 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
         #endif
         sampleAt=vec3(uv,detail.z);
         gl_Position=projectionMatrix*viewMatrix*point;
-        if(detail.z<.5||detail.z>6.5||detail.z==2.||abs(detail.z-${WIRE.toFixed(2)})<.01)gl_Position=vec4(2.,2.,2.,1.);
+        if(detail.z==GROUND||detail.z==PORTRAIT||detail.z==SIGN||detail.z==BLADE||detail.z==TUFT||detail.z==WIRE)gl_Position=vec4(2.,2.,2.,1.);
       }`,
     fragmentShader: `
       uniform sampler2D atlas;
       varying vec3 sampleAt;
       void main(){
-        if(abs(sampleAt.z-3.)<.1&&texture2D(atlas,sampleAt.xy).a<.38)discard;
+        if(abs(sampleAt.z-${Surface.LEAF}.)<.1&&texture2D(atlas,sampleAt.xy).a<.38)discard;
         gl_FragColor=vec4(gl_FragCoord.z,fract(gl_FragCoord.z*255.),0.,1.);
       }`,
   });
@@ -145,7 +146,9 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
     matrix,
     update,
     sunAt,
-    invalidate() { centre.x = Infinity; },
+    invalidate() {
+      centre.x = Infinity;
+    },
     dispose() {
       caster.dispose();
       target.dispose();

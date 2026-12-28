@@ -32,6 +32,7 @@ import {
 import { CORNERS } from './corners';
 import { DULL, makePicture, skyMatrix, SPOT } from './lamps';
 import type { Casters } from './light';
+import { MIRRORED, mirrorUniforms } from './mirror';
 import { Sheet } from './sheet';
 
 /** A white sheet that faces the sun is so bright, and one in the shade that faces the sky. The world is painted to match (world/light.ts). */
@@ -63,9 +64,7 @@ uniform highp sampler2D ownShade;
 uniform highp sampler2DShadow treeShade;
 uniform mat4 toOwnShade, toTreeShade;
 uniform bool hasTrees;
-uniform int mirrorPiece;
-uniform sampler2D mirrorPicture;
-uniform mat4 toMirrored;
+${MIRRORED}
 /** The light of the sky on something matt that faces this way. */
 vec3 lightFrom(vec3 towards) {
   vec4 at = vec4(towards, 1.0);
@@ -133,10 +132,7 @@ export const outdoorUniforms = () => ({
   treeShade: { value: null as Texture | null },
   toTreeShade: { value: new Matrix4() },
   hasTrees: { value: false },
-  /** The number of the piece that is a mirror, the picture in it (mirror.ts), and the way there from the car. */
-  mirrorPiece: { value: -1 },
-  mirrorPicture: { value: null as Texture | null },
-  toMirrored: { value: new Matrix4() },
+  ...mirrorUniforms(),
 });
 
 export class Outdoors {

@@ -4,8 +4,8 @@ import numpy as np
 import measurements as M
 from part import Part
 from room import DASH
-from shapes import (Frame, as_solid, box, curve, cylinder, disc, grown, hull, join, loft, merge, outline, plate, rect, screw,
-                    skin, slot, soft_max, turned, vec)
+from shapes import (Frame, as_solid, box, curve, cylinder, disc, ease, grown, hull, join, loft, merge, outline, plate, rect, screw,
+                    skin, slot, smooth, soft_max, tube, turned, vec)
 
 uv = DASH.uv
 
@@ -43,10 +43,11 @@ def steel_body():
     back = line + [2.2, 0]
     back[:2] += [0, -2.0]
     back[-1] += [3, -1]
-    sheet = along_x(np.vstack([line, back[::-1]]), 720, -720)
-    left, right = M.STEEL_ENDS
-    shape = [(left[0][0] - 1, 800), *left, (627, 640), (-706, 640), *right[::-1], (right[0][0], 800)]
-    sheet = sheet ^ from_front(shape, 400, 800)
+    section = np.vstack([line, back[::-1]])
+    ends = [[(side * (x - BEND), y) for y, x in M.STEEL_BENDS[side]] for side in (1, -1)]
+    left, right = (sorted(end, key=lambda p: -p[1]) for end in ends)
+    shape = [(left[0][0], 800), *left, (left[-1][0], 640), (right[-1][0], 640), *right[::-1], (right[0][0], 800)]
+    sheet = along_x(section, 720, -720) ^ from_front(shape, 400, 800)
     notch = from_front(M.COLUMN_NOTCH, 400, 800)
     sheet = sheet - notch
     # the frame behind the panels, with its shelf under the crash pad
@@ -61,35 +62,115 @@ def steel_body():
     shelf = Frame((0, top[1] - .8, 0), x=(1, 0, 0), y=(0, 0, 1)).put(shelf)
     low = DASH(0, .5, -15)
     ledge = along_x([(495, 784.5), (low[2] + 1, low[1] + 1), (low[2] + 1, low[1] - .6), (495, 782.9)], 584, -684) - notch
-    return merge(sheet, face, shelf, ledge)
+    return merge(sheet, face, shelf, ledge, *(steel_end(section, side) for side in (1, -1)))
+
+
+BEND = 14.                                                      # half of how much of the width the bend takes
+
+
+def steel_end(section, side):
+    """From where the sheet begins to bend forwards to the seal of the door."""
+    z, y = section.T
+    begins, seal_x, seal_z = curve(M.STEEL_BENDS[side])(y), curve(M.DASH_SEAL_X[side])(y), curve(M.DASH_SEAL)(y)
+    rows = []
+    for t in (0, .05, .1, .15, .2, .25, .3, .5, .75, 1):
+        x = begins - BEND + t * (seal_x - begins + BEND)
+        bent = np.where(x < begins + BEND, (x - begins + BEND) ** 2 / (4 * BEND), x - begins)
+        rows.append(np.c_[side * x, y, z + bent * np.maximum(seal_z - z, 0) / (seal_x - begins)])
+    return loft(rows)
 
 
 # --- Crash pad -------------------------------------------------------------------------------------------------------------
-def crash_pad():
-    top, fall, lip, front, rear = curve(M.PAD_TOP), curve(M.PAD_FALL), curve(M.PAD_LIP), curve(M.PAD_FRONT), curve([(x, z) for x, z in M.PAD_REAR])
-    left, right = (curve([(y, x) for x, y in side]) for side in M.PAD_IN)
-    panel_z = lambda y: DASH.origin[2] + (y - DASH.origin[1]) * .3292          # the dashboard's face at this height
-    x_lip, x_door, y_low = M.PAD_END
-    z_lip, z_door = 470., 578.
+class PadEnd:
+    """One end of the crash pad, which comes down beside the panels. Every size belongs to a height."""
 
-    def field(p):
+    def __init__(self, side):
+        self.inner, self.outer, self.front, self.panel = (curve(M.PAD_ENDS[side][name]) for name in ("inner", "outer", "z", "panel"))
+        self.seal_x, self.seal_z = curve(M.DASH_SEAL_X[side]), curve(M.DASH_SEAL)
+
+    def outside(self, x, y, z):
+        """How far a place lies outside the face that runs from the lip to the seal of the door, and past the end of the rail on the door."""
+        def beyond(x0, z0, x1, z1):
+            across, along = x1 - x0, np.maximum(z1 - z0, 0)
+            return ((x - x0) * along - (z - z0) * across) / np.hypot(across, along)
+
+        lip, seal = (self.outer(y), self.front(y)), (self.seal_x(y), self.seal_z(y))
+        face = beyond(*lip, *seal)
+        rail = M.DOOR_RAIL["section"][4][0] - 4, np.maximum(M.DOOR_RAIL["z"][1] + 5, seal[1] - 3)
+        beside = ease((y - 812) / 14) * ease((932 - y) / 14)
+        return face + beside * np.maximum(np.minimum(beyond(*lip, *rail), beyond(*rail, seal[0], seal[1] + 3)) - face, 0)
+
+    def beside(self, x, y, z):
+        """And how far beyond the cheek, which goes from the lip to the edge of the panel."""
+        lip, panel, deep = self.inner(y), self.panel(y), panel_z(y) - self.front(y)
+        way = np.clip((z - self.front(y)) / np.maximum(deep, 1), 0, 1)
+        return (x - lip - (panel - lip) * way) * np.clip(deep, 1, None) / np.hypot(np.clip(deep, 1, None), panel - lip)
+
+
+def panel_z(y):
+    """The face of the panels at this height."""
+    return DASH.origin[2] + (y - DASH.origin[1]) * .3292
+
+
+def pad_field():
+    """How far a place lies outside the pad, and outside the opening under it, and how far forward its lip stands."""
+    top, fall, lip, front, rear = curve(M.PAD_TOP), curve(M.PAD_FALL), curve(M.PAD_LIP), curve(M.PAD_FRONT), curve(M.PAD_REAR)
+    ends = PadEnd(1), PadEnd(-1)
+
+    def of_end(x, what):
+        return np.where(x > 0, *(what(end) for end in ends))
+
+    def face(x, y):
+        return front(x) + (of_end(x, lambda end: end.front(y)) - front(x)) * ease((np.abs(x) - 500) / 60)
+
+    def opening(p):
+        x, y, z = p.T
+        ax = np.abs(x)
+        under = lip(x) - M.PAD_RISE * np.maximum(z - front(x), 0)
+        return soft_max((y - under) * .93, of_end(x, lambda end: end.beside(ax, y, z)), 30)
+
+    def body(p):
         x, y, z = p.T
         ax = np.abs(x)
         height = top(x) - fall(z)
-        cheek = x_lip + (x_door - x_lip) * np.clip((z - z_lip) / (z_door - z_lip), 0, 1.15) - .50 * np.maximum(y - 838, 0)
-        body = soft_max(y - height, front(x) - z, 16)
-        body = soft_max(body, (ax - cheek) * .88, 26)
-        body = soft_max(body, z - rear(ax), 6)
-        body = soft_max(body, y_low - y, 5)
-        low = lip(x) - M.PAD_RISE * np.maximum(z - front(x), 0)
-        # everything between its two ends and below its lip is open
-        side = np.maximum(x - left(y), right(y) - x)
-        hollow = soft_max((y - low) * .93, side + .12 * np.maximum(z - front(x), 0), 34)
-        behind = np.maximum(y - (height - 17), ax - (cheek - 15))               # and the inside behind the panels
-        hollow = np.minimum(hollow, np.maximum(behind, panel_z(y) + 1 - z))
-        body = soft_max(body, -hollow, 7)
-        return np.maximum(body, z - np.where(y < 905, 600, 900))
-    return skin(field, (-720, 770, 440), (720, 985, 730), 4., 6800)
+        outside = of_end(x, lambda end: end.outside(ax, y, z))
+        out = soft_max(y - height, face(x, y) - z, 16)
+        out = soft_max(out, outside, 14)
+        out = soft_max(out, ax - of_end(x, lambda end: end.seal_x(y)) - 3, 6)
+        out = soft_max(out, z - rear(ax), 6)
+        out = soft_max(out, M.PAD_LOW - y, 5)
+        # Behind the panels it is only a skin. It goes on a little beyond their face, which cuts it off cleanly.
+        behind = np.maximum(np.maximum(y - (height - 17), outside + 15), panel_z(y) + 9 - z)
+        out = soft_max(out, -np.minimum(opening(p), behind), 6)
+        return np.maximum(out, z - np.where(y < 905, 600, 900))
+    return body, opening, face
+
+
+def crash_pad():
+    body, opening, face = pad_field()
+    return merge(skin(body, (-724, 768, 440), (724, 985, 730), 4., 9000), bead(opening, face))
+
+
+def bead(opening, face):
+    """The thin welt along the edge of its lip, from one lower end up and over to the other."""
+    start, path = np.array([-300., 860.]), []
+    for angle in np.radians(np.r_[np.linspace(-14, 90, 60), 90.]):
+        path.append(edge_from(opening, face, start, (-np.cos(angle), np.sin(angle))))
+    for x in np.linspace(-300, 440, 60)[1:]:
+        path.append(edge_from(opening, face, (x, 860.), (0, 1)))
+    for angle in np.radians(np.linspace(90, -28, 60))[1:]:
+        path.append(edge_from(opening, face, (440., 860.), (np.cos(angle), np.sin(angle))))
+    path = np.array([place for place in path if place[1] > M.PAD_LOW + 5])
+    return tube(smooth(path[::2], 6), 1.9, 8, bend=5)
+
+
+def edge_from(opening, face, start, way):
+    """Where the lip's edge lies in a direction across its face, a little outside of it."""
+    far = np.linspace(20, 420, 1601)
+    x, y = (start[i] + far * way[i] for i in (0, 1))
+    z = face(x, y)
+    at_edge = np.argmax(opening(np.c_[x, y, z]) > 3)
+    return x[at_edge], y[at_edge], z[at_edge] - .3
 
 
 # --- Panels ----------------------------------------------------------------------------------------------------------------
@@ -293,9 +374,9 @@ def radio():
 def parts():
     n = DASH.axes[:, 2]
     yield Part("dashboard", "Dashboard body", "Torpedo (panel de instrumentos de chapa)", steel_body(), "black painted steel", "scan",
-               "lip, face and ends measured in six photos, 2 to 5 mm; the frame behind the panels is estimated", [(55, "1"), (55, "2")])
+               "lip, face and where its ends begin to bend measured in nine photos, 2 to 5 mm; the frame behind the panels is estimated", [(55, "1"), (55, "2")])
     yield Part("crash-pad", "Crash pad", "Tapizado del torpedo (almohadilla)", crash_pad(), "black vinyl", "scan",
-               "edges and lip measured in eight photos, 3 to 6 mm; its end under the windscreen is estimated", [(55, "28")])
+               "edges and lip measured in eleven photos, 2 to 6 mm; its end under the windscreen is estimated", [(55, "28")])
     yield Part("dash-panel", "Wood panel round the instruments", "Marco del tablero imitación madera", wood_panel(), "wood trim", "scan",
                "face and openings measured in nine photos, 2 mm; its left end 10 mm", [(59, "33"), (59, "34")])
     for side, spot, dx in (("left", M.VENT_LEFT, .10), ("right", M.VENT_RIGHT, -.10)):

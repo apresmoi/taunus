@@ -1664,7 +1664,7 @@
    ],
    "material": "black plastic",
    "exact": "scan",
-   "source": "Fitted in three photos: 374 mm across, column leaning 24 degrees",
+   "source": "Fitted in three photos: 374 mm across, column leaning 24 degrees. Pad and spokes measured in two of them laid flat, 3 mm",
    "explode": [
     0.0,
     0.22,
@@ -1688,7 +1688,7 @@
    ],
    "material": "aluminium",
    "exact": "estimated",
-   "source": "Oval and lettering estimated against the horn button in 162333",
+   "source": "Oval measured on the horn button in 162333, 1 mm; its lettering drawn after it",
    "explode": [
     0.0,
     0.22,

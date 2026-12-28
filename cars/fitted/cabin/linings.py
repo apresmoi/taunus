@@ -228,7 +228,8 @@ def parts():
         yield from pair("coat-hook", versions, "Coat hook", "Perchero de techo", hook.moved(np.eye(3), shift),
                         "black plastic", "coat-hook", "Catalogue pp102–103, position estimated.", [(102, "11")], suffix)
     handle = roof.handle()
-    rear_handle = merge(handle, hook.moved(np.eye(3), M.GRAB_HANDLE[0]))
+    foot_z, foot_y, _ = M.GRAB_HANDLE[0]                          # of its front leg
+    rear_handle = merge(handle, hook.moved(np.eye(3), (M.GRAB_X - 9, foot_y - 5, foot_z - 3)))
     for key, es, shift in (("rear-left", "trasero izquierdo", (0, 48, 0)), ("rear-right", "trasero derecho", (0, 48, 0)),
                            ("front-right", "delantero derecho", (0, 54, 636))):
         mesh = rear_handle if key.startswith("rear") else handle

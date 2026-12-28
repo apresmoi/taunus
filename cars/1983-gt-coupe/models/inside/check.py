@@ -7,6 +7,7 @@ many edges do and between which corners of the car (millimetres), so that a glan
 --apart moves the group's parts out step by step instead and lists what bumps into what on the way.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from trimesh.ray.ray_pyembree import RayMeshIntersector
 HERE = Path(__file__).resolve().parent
 GROUPS = {"body": "taunus-coupe.glb", "systems": "systems.glb", "front": "front.glb", "drivetrain": "drivetrain.glb", "accessories": "accessories.glb", "engine": "engine.glb", "structure": "structure.glb", "wiring": "wiring.glb"}
 FIELDS = {"name", "es", "id", "catalogue", "material", "exact", "source", "explode", "step"}
+MAY = {"moves"}
 KINDS = {"manual", "catalogue", "scan", "drawing", "estimated"}
 # What belongs together: a part may cross those listed with it
 TOGETHER = [("dash", "glovebox", "vent", "crash", "ashtray", "brake-warning", "bonnet", "switch", "cigar", "radio"), ("instrument", "gauge", "speedometer", "tachometer", "-lamp"), ("column", "ignition", "stalk"), ("ac-",),
@@ -29,7 +31,10 @@ def load(path, prefix=""):
     for node in scene.graph.nodes_geometry:
         place, geometry = scene.graph[node]
         mesh = scene.geometry[geometry]
-        out[prefix + node] = (trimesh.transform_points(mesh.vertices, place), np.asarray(mesh.faces))
+        # A part of several materials comes as several nodes, such as voltmeter_1 and voltmeter_2.
+        name = prefix + re.sub(r"_\d+$", "", node)
+        points, faces = out.get(name, (np.zeros((0, 3)), np.zeros((0, 3), int)))
+        out[name] = (np.vstack([points, trimesh.transform_points(mesh.vertices, place)]), np.vstack([faces, np.asarray(mesh.faces) + len(points)]))
     return out
 
 
@@ -80,7 +85,7 @@ def main():
     about = json.loads((HERE / "inside.json").read_text())["parts"]
     total = sum(len(f) for _, f in mine.values())
     assert set(mine) == set(about), set(mine) ^ set(about)
-    assert all(set(v) == FIELDS and v["exact"] in KINDS for v in about.values())
+    assert all(set(v) - MAY == FIELDS and v["exact"] in KINDS for v in about.values())
     assert total < 420_000, total
     kinds = {k: sum(v["exact"] == k for v in about.values()) for k in sorted(KINDS)}
     print(f"{len(mine)} nodes, {total} triangles, sizes from {kinds}")

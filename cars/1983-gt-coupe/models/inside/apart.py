@@ -43,7 +43,7 @@ BOTH = {
     "front-headrest": ((0, 1.18, 0), 2), "front-seat-backrest": ((0, 1.14, 0), 3), "front-seat-cushion": ((0, 1.12, .24), 4), "front-seat-hinges": ((0, 1.0, 0), 5), "front-seat-rails": ((0, .92, 0), 6),
     "sun-visor": ((0, .55, .45), 1), "grab-handle": ((0, .70, 0), 1), "quarter-window-latch": ((0, .30, -.35), 1),
     # In the door
-    "window-crank-knob": ((.30, 0, 0), 1), "window-crank": ((.34, 0, 0), 1), "door-armrest": ((.38, 0, 0), 1), "door-rail": ((.42, .02, 0), 1), "door-inside-handle": ((.46, 0, 0), 1), "door-speaker": ((.46, 0, 0), 1),
+    "door-mirror-control": ((.26, .04, 0), 1), "window-crank-knob": ((.30, 0, 0), 1), "window-crank": ((.34, 0, 0), 1), "door-armrest": ((.38, 0, 0), 1), "door-rail": ((.42, .02, 0), 1), "door-inside-handle": ((.46, 0, 0), 1), "door-speaker": ((.46, 0, 0), 1),
     "door-trim": ((.52, 0, 0), 1), "window-winder": ((.60, 0, 0), 1), "door-latch": ((.66, 0, 0), 1), "window-channels": ((.74, .04, 0), 1), "door-lock-barrel": ((.80, 0, 0), 1),
     # Round its opening
     "door-hinge-upper": ((.34, 0, 0), 1), "door-hinge-lower": ((.34, 0, 0), 1), "door-striker": ((.50, 0, 0), 1), "door-switch": ((.30, 0, 0), 1), "door-seal": ((.20, 0, 0), 2), "sill-plate": ((.10, .10, 0), 3), "cowl-side-trim": ((-.08, 0, -.05), 12),

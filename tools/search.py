@@ -75,6 +75,8 @@ for part in models:
     found[full if any(key and ":" in key for key in keys) else node] = numbers[keys]
 for file in (HERE / "guide").glob("*.json"):
     for known in json.loads(file.read_text())["parts"]:
+        if "name" not in known:                             # removal.json only says what has to come off first
+            continue
         part = likest(known)
         if part and part["node"] not in missing:
             found.setdefault(known["id"], numbers[key_for(words, part), key_for(hoses, part)])

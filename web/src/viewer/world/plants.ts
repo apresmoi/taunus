@@ -1,3 +1,4 @@
+import { Surface } from './surfaces';
 export { countryside } from '../../sim/scenery';
 import { canvas, Tile, type Point } from './tile';
 import { randomSource } from './light';
@@ -14,26 +15,36 @@ export async function foliage(phone: boolean, pause: () => Promise<void>) {
     brush.rect(6, 6, 372, 372);
     brush.clip();
     if (!card) {
-      for (let i = 0; i < 285; i++) {
-        const x = 192 + (random() + random() - 1) * 145,
-          y = 339 - 288 * random() ** 1.65;
+      for (let i = 0; i < (phone ? 285 : 405); i++) {
+        const x = 192 + (random() - 0.5) * 339,
+          y = 339 - 288 * random() ** 1.65 * (1 - 0.7 * ((x - 192) / 169) ** 4);
         const lean = (random() - 0.5) * 76;
         brush.fillStyle = ['#9f8d44', '#ccad60', '#726d34', '#595829', '#d8bb72'][i % 5];
         brush.beginPath();
         brush.moveTo(x, 384);
         brush.quadraticCurveTo(x + lean * 0.24, y, x + lean, y);
-        brush.quadraticCurveTo(x + lean * 0.24 + 1, y + 10, x + 1.8, 384);
+        brush.quadraticCurveTo(x + lean * 0.24 + 1, y + 10, x + 3.1, 384);
         brush.fill();
         if (i % 11 === 0) {
           brush.fillStyle = '#e6d39c';
           brush.fillRect(x + lean, y, 1.7, 11);
+        }
+        if (!phone && i % 13 === 0) {
+          // Three clover leaflets on a short stalk below the seed heads.
+          brush.fillStyle = i % 2 ? '#768138' : '#899644';
+          for (let j = 0; j < 3; j++) {
+            const angle = j * 2.094;
+            brush.beginPath();
+            brush.ellipse(x + 4 * Math.cos(angle), 332 + 4 * Math.sin(angle), 5, 3, angle, 0, 6.29);
+            brush.fill();
+          }
         }
       }
     } else if (card < 9) {
       const plane = card <= 4;
       const needles = card === 8;
       // Estimated leaf dimensions relative to a two metre spray.
-      for (let twig = 0; twig < 29; twig++) {
+      for (let twig = 0; twig < (phone ? 29 : 22); twig++) {
         const x = 192 + (random() + random() - 1) * 173;
         const y = 29 + random() * 225;
         brush.strokeStyle = '#534634';
@@ -47,7 +58,7 @@ export async function foliage(phone: boolean, pause: () => Promise<void>) {
           brush.save();
           brush.translate(x + (192 - x) * fraction ** 2, y + 67 - 218 * fraction + (417 - y) * fraction ** 2);
           brush.rotate((random() - 0.5) * (plane ? 5 : 1.8));
-          const length = 15 + random() * (plane ? 16 : 58);
+          const length = 15 + random() * (plane ? 16 : 46);
           brush.scale((random() < 0.5 ? -1 : 1) * (plane ? 0.74 : needles ? 0.033 : 0.129) * length, length);
           brush.fillStyle = (
             plane
@@ -101,47 +112,85 @@ export function crown(tile: Tile, variety: number, coarse: boolean) {
   const plane = variety < 4,
     needles = variety >= 8;
   const spread = plane ? 4.6 : needles ? 2.1 : 3.2;
-  function limb(from: Point, to: Point, radius: number, end: number) {
-    const count = coarse ? 3 : radius > 0.12 ? 11 : 6;
-    const angle = Math.atan2(to[1] - from[1], to[0] - from[0]);
-    const slope = Math.atan2(Math.hypot(to[1] - from[1], to[0] - from[0]), to[2] - from[2]);
-    const ring = (point: Point, width: number, index: number): Point => {
-      const turn = (index * 2 * Math.PI) / count;
-      if (radius > 0.18) return [point[0] + width * Math.cos(turn), point[1] + width * Math.sin(turn), point[2]];
-      const x = Math.cos(turn) * width,
-        z = Math.sin(turn) * width;
-      return [
-        point[0] + x * Math.cos(angle) * Math.cos(slope) - z * Math.sin(angle),
-        point[1] + x * Math.sin(angle) * Math.cos(slope) + z * Math.cos(angle),
-        point[2] - x * Math.sin(slope),
-      ];
-    };
-    for (let i = 0; i < count; i++)
-      tile.face(
-        [ring(from, radius, i), ring(from, radius, i + 1), ring(to, end, i + 1), ring(to, end, i)],
-        plane ? 0x86795d : needles ? 0x594533 : 0xb5a38b,
-        0.74 + 0.19 * Math.sin(angle + (i * 6.28) / count),
-        plane ? 5 : 6,
-      );
+  const kind = plane ? Surface.PLANE : needles ? Surface.OAK : Surface.GUM;
+  function limb(from: Point, to: Point, radius: number, end: number, trunk = false) {
+    const sides = trunk ? 14 : radius > 0.08 ? 7 : 5;
+    const count = tile.phone ? (coarse ? 3 : trunk ? 9 : 4) : coarse ? (trunk ? 6 : 3) : sides;
+    const angle = trunk ? 0 : Math.atan2(to[1] - from[1], to[0] - from[0]);
+    const slope = trunk ? 0 : Math.atan2(Math.hypot(to[1] - from[1], to[0] - from[0]), to[2] - from[2]);
+    function ring(point: Point, width: number) {
+      const points: Point[] = [];
+      const normals: Point[] = [];
+      for (let i = 0; i < count; i++) {
+        const turn = (i * 2 * Math.PI) / count + (trunk ? point[2] * 0.13 : 0);
+        const x = Math.cos(turn),
+          z = Math.sin(turn);
+        const forward = x * Math.cos(angle) * Math.cos(slope) - z * Math.sin(angle);
+        const lateral = x * Math.sin(angle) * Math.cos(slope) + z * Math.cos(angle);
+        const up = -x * Math.sin(slope);
+        const flare = trunk ? 1 + (0.41 + 0.21 * Math.sin(turn * 5)) * Math.exp(-point[2] * 3) : 1;
+        const reach = width * flare;
+        points.push([point[0] + forward * reach, point[1] + lateral * reach, point[2] + up * reach]);
+        normals.push([lateral, up, forward]);
+      }
+      return { points, normals };
+    }
+    const lower = ring(from, radius),
+      upper = ring(to, end);
+    for (let i = 0; i < count; i++) {
+      const next = (i + 1) % count;
+      tile.face([lower.points[i], lower.points[next], upper.points[next], upper.points[i]], 0xffffff, 1, kind, 0, [
+        lower.normals[i],
+        lower.normals[next],
+        upper.normals[next],
+        upper.normals[i],
+      ]);
+    }
   }
   let root: Point = [30, 0, 0];
   const rotation = random() * 6.28;
-  if (!plane && !needles && !coarse)
-    for (let i = 0; i < 12; i++) {
-      const angle = i * 2.4;
-      const peel = (height: number, offset: number): Point => [
-        30 + Math.sin(angle + offset) * 0.32,
-        Math.cos(angle + offset) * 0.32,
+  // Bark and roots must never advance the seed used to place the branches.
+  const weather = randomSource(827 + variety);
+  if (!coarse && !tile.phone) {
+    for (let i = 0; i < 7; i++) {
+      const angle = rotation + i * 2.4;
+      const radial = (radius: number, height: number, offset = 0): Point => [
+        30 + Math.cos(angle + offset) * radius,
+        Math.sin(angle + offset) * radius,
         height,
       ];
-      tile.face(
-        [peel(0.04, 0), peel(0.04, 0.21), peel(0.35 + random() * 0.69, 0.17), peel(0.73 + random() * 0.57, 0.05)],
-        0x6a5240,
+      limb(
+        radial(0.21, 0.23 + weather() * 0.14),
+        radial(0.64 + weather() * 0.61, -0.19),
+        0.09 + weather() * 0.05,
+        0.02,
       );
     }
+  }
   for (let i = 0; i < 12; i++) {
     const tip: Point = [root[0] + (random() - 0.5) * 0.36, root[1] + (random() - 0.5) * 0.36, 1.38 + i * 0.73];
-    limb(root, tip, 0.315 - i * 0.024, 0.291 - i * 0.024);
+    limb(root, tip, 0.315 - i * 0.024, 0.315 - (i + 1) * 0.024, true);
+    if (!i && !plane && !needles && !coarse && !tile.phone) {
+      for (let strip = 0; strip < 5; strip++) {
+        const angle = rotation + strip * 2.4;
+        const height = 0.74 + weather() * 0.61;
+        const point = (width: number, y: number, turn: number): Point => [
+          30 + ((tip[0] - 30) * y) / tip[2] + Math.cos(angle + turn) * width,
+          (tip[1] * y) / tip[2] + Math.sin(angle + turn) * width,
+          y,
+        ];
+        const bottom = height - 0.22 - weather() * 0.42;
+        tile.face(
+          [
+            point(0.43, bottom, 0),
+            point(0.42, bottom + 0.08, 0.046),
+            point(0.27, height, 0.18),
+            point(0.27, height, 0.08),
+          ],
+          0x735745,
+        );
+      }
+    }
     root = tip;
     if (i === 0) continue;
     const angle = rotation + i * 2.4;
@@ -177,9 +226,9 @@ export function crown(tile: Tile, variety: number, coarse: boolean) {
           const x = next[0] + Math.cos(offset) * 0.56,
             z = next[1] + Math.sin(offset) * 0.56;
           const y = next[2] + random() * 1.4 - 0.7;
-          if (coarse && i > (tile.phone ? 0 : 1)) continue;
+          if (coarse && tile.phone && i > 0) continue;
           if (!coarse && !tile.phone) limb(next, [x, z, y], 0.01, 0.004);
-          const size = width * (coarse ? (tile.phone ? 1.64 : 1.26) : 1);
+          const size = width * (coarse && tile.phone ? 1.64 : 1);
           tile.card(
             x,
             z,
@@ -188,7 +237,7 @@ export function crown(tile: Tile, variety: number, coarse: boolean) {
             size,
             offset,
             plane ? 1 + (i % 4) : needles ? 8 : 5 + (i % 3),
-            0.64 + 0.039 * y + 0.13 * Math.sin(offset),
+            0.55 + 0.043 * y + 0.17 * Math.sin(offset) + 0.06 * Math.hypot(x - 30, z),
           );
         }
       }

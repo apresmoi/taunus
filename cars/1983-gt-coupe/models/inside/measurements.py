@@ -35,7 +35,10 @@ GLOVEBOX_DEEP = 160.0                         # [e] just clears the water channe
 
 # Section of the lower steel panel, (z, y) from the top of its lip to the lower edge
 STEEL = [(512, 789), (497, 784), (491.5, 775), (491, 757), (505, 744), (530, 724), (583, 685), (602, 673)]      # [p]
-STEEL_ENDS = [(585, 780), (604, 730), (619, 700), (627, 672)], [(-686, 780), (-687, 730), (-687, 700), (-687, 680)]     # [1] (x, y)
+# At both ends it bends forwards to the door's seal: by height, how far from the car's middle that begins, driver's side [1], passenger's [p]
+STEEL_BENDS = {1: [(672, 627), (700, 619), (730, 604), (780, 588)], -1: [(672, 657), (693, 655), (730, 648), (770, 641.5)]}
+DASH_SEAL = [(675, 608), (700, 603), (740, 592), (777, 575), (800, 564), (840, 545), (880, 520), (920, 490), (950, 463)]      # (y, z) where the dashboard meets it [p], and the seals of ./doors.py lie
+DASH_SEAL_X = {1: [(675, 687), (840, 684), (880, 677), (920, 663), (950, 648)], -1: [(675, 697), (777, 694.5), (840, 689.5), (880, 684), (920, 677), (950, 671)]}     # [p] at the passenger's door, three photos. Driver's: the seal
 COLUMN_NOTCH = [(425, 822), (420, 762), (440, 712), (468, 660), (468, 600), (150, 600), (150, 660), (172, 712), (196, 760), (214, 789), (214, 822)]     # [1] (x, y)
 PANEL_NOTCH = [(214, 780), (222, 806), (392, 806), (400, 780)]                 # [d 59] (x, y) in the lower edge of the wood panel, behind the column's cover
 BRAKE_LAMP = (574.0, 746.5)                   # [1] x, y on the steel panel
@@ -45,10 +48,19 @@ LEVER_STRIP = (447.0, 474.0, 750.0, 706.0)    # [1] x from, to, y from, to: bonn
 PAD_TOP = [(-640, 958), (-300, 963), (-170, 963), (-110, 972), (300, 973), (640, 966)]      # [p] (x, y) at the front of the pad, z 480
 PAD_FALL = [(440, 0), (560, 0), (680, 20), (760, 36)]    # [p] (z, how much lower than that the top is further forward)
 PAD_LIP = [(-640, 900), (-560, 906), (-172, 907), (-146, 928), (-112, 951), (560, 952), (640, 940)]      # [p] (x, y) lower edge of its lip
-PAD_FRONT = [(-645, 474), (-560, 466), (-300, 455), (560, 455), (640, 474)]        # [p] (x, z) of that lip
+PAD_FRONT = [(-645, 474), (-560, 466), (-300, 455), (560, 455)]        # [p] (x, z) of that lip
 PAD_RISE = .40                                # [p] its underside falls by this towards the panel: 32 mm over 80
-PAD_IN = [(640, 783), (637, 880), (600, 925), (540, 956)], [(-616, 783), (-634, 880), (-612, 900), (-560, 912)]      # [p] (x, y) inner edge of its ends
-PAD_END = (645.0, 684.0, 783.0)               # [p] x at the lip and at the door, y of its lower end
+PAD_LOW = 776.0                               # [p] y of the lower edge of its ends
+# Each end comes down beside the panels. By height: from where to where, off the car's middle, its lip goes, how far forward (z) that
+# stands, and where the cheek behind it meets the panel. Driver's end: lip [p] in six photos, 2 mm among each other, the wood panel's edge
+# [p] in two, 5 mm. Passenger's: lip [p] in two, 3 mm, and the edge of the vent panel
+PAD_ENDS = {
+    1: {"inner": [(783, 600), (820, 590.5), (860, 580), (900, 569), (930, 560)], "outer": [(783, 613), (820, 610), (860, 603.5), (900, 593.5), (930, 583.5)],
+        "z": [(783, 488), (860, 472), (930, 458)],
+        "panel": [(787, 590), (803, 587), (820, 584), (850, 578), (860, 575.5), (877, 569.5), (889, 562), (896, 555), (902, 546), (909, 530)]},
+    -1: {"inner": [(783, 630.5), (860, 630.5), (880, 626.5), (900, 616)], "outer": [(783, 641.5), (860, 641.5), (880, 638), (900, 628)],
+         "z": [(785, 488.5), (820, 482), (860, 476.5), (900, 470)], "panel": [(784, 614), (868, 594), (887, 575)]},
+}
 PAD_REAR = [(0, 704), (300, 688), (500, 632), (600, 584), (690, 556)]              # [e] (x, z) where it ends, ahead of the windscreen's rubber and the water channel
 
 # Ashtray and the moulding round it (catalogue 55, figs 22 and 35)
@@ -90,11 +102,11 @@ CONSOLE_PLANE = ((0, .4719, -.8815), -130.1, 460.0)   # [p] grey front of the co
 # The column's line is that of ../front: from the middle of the steering wheel, leaning down and slightly inwards.
 COLUMN_AT, COLUMN_LEAN, COLUMN_YAW = (308.0, 851.0, 286.0), 24.3, 2.8         # [a]
 # Edges of the cover, by distance along the column from the wheel's middle: across (+ to the driver's side) and up from the line
-COVER_RIGHT = [(133, -29), (146, -36), (160, -55), (180, -69), (200, -72), (225, -78), (250, -88), (270, -93), (320, -95)]       # [p] 3 mm
+COVER_RIGHT = [(133, -46), (146, -52), (160, -60), (180, -69), (200, -72), (225, -78), (250, -88), (270, -93), (320, -95)]       # [p] 3 mm
 COVER_LEFT = [(133, 50), (150, 58), (170, 78), (200, 88), (250, 92), (320, 94)]        # [1] from its outline before the steel panel
-COVER_TOP = [(133, 33), (146, 37), (165, 41), (200, 45), (320, 47)]                    # [p] 3 mm
+COVER_TOP = [(133, 40), (146, 42), (165, 43), (200, 45), (320, 47)]                    # [p] 3 mm
 COVER_LOW = [(133, -52), (146, -59), (165, -70), (200, -76), (250, -80), (320, -78)]   # [p] 4 mm
-COVER_FROM, COVER_TO, COVER_SPLIT = 134.0, (248.0, 296.0), -2.5      # [p], [e] hidden behind the dashboard, [p] height of the joint between its halves
+COVER_FROM, COVER_TO, COVER_SPLIT = 136.5, (248.0, 296.0), -2.5      # [p] right behind the collar of the wheel, [e] hidden behind the dashboard, [p] height of the joint between its halves
 LOCK_AT, LOCK_WAY = (247.5, 715.5, 489.0), (-.93, .15, -.33)                   # [p] twelve photos, 3 mm; [1] its direction, 8 degrees
 LOCK_R, LOCK_CORE_R = 15.8, 11.2              # [1]
 LOCK_LONG = 74.0                              # [d 177]
@@ -167,6 +179,7 @@ TUNNEL_SIDE = [(0, 1), (78, 1), (95, .92), (113, .75), (138, .57), (168, .43), (
 CARPET_SIDE = dict(sill=[(636, 0), (664, 72)], crossmember=[(586, 0), (626, 46)], toe=(866.0, 900.0, .905))        # [p] it rises along the sill and ends under the sill plate; [a] over the turned-up ends of the crossmember; narrower at the toe board: z from, to, by this factor
 CARPET_EDGE = 664.0                           # [p] x
 DOOR_TRIM_X, DOOR_TRIM_THICK = 689.0, 4.0     # [p] face of the trim panel, 4 mm
+MIRROR_CONTROL = (727.0, 943.0, 420.0)        # [p] y and z in four photos, 8 mm, on the black triangle of ../body behind the mirror
 DOOR_TRIM = [(-475, 860), (-481, 409), (-440, 404), (-70, 394), (82, 386.5), (379, 379), (519, 376), (569, 380), (596, 392), (606, 416), (603, 480), (597, 560), (584, 680), (546, 830), (512, 860)]      # [p] (z, y) 5 mm; its lower edge from the passenger's door, 6 mm
 DOOR_TRIM_ROUND = (0, 14, 60, 0, 0, 0, 30, 20, 16, 16, 0, 0, 0, 0, 0)
 # The three padded bands between pairs of seams: upper and lower edge, (z, y)
@@ -308,7 +321,10 @@ MIRROR = ((102.0, 1192.8, 314.0), (96.0, 1140.5, 307.5), (-79.0, 1141.0, 279.0),
 MIRROR_HINGE, MIRROR_FOOT = (-2.0, 1175.6, 371.0), (-26.0, 1180.0, 423.0)      # [p] 10 mm; the foot is glued to the windscreen of ../body
 LAMP_FRONT, LAMP_REAR = (-37.0, 1254.0, 175.0), (-8.0, 1210.0, -1104.0)        # [p] middle; height taken from the roof of ../body, 10 mm
 LAMP_SIZE_ROOF = (87.0, 38.0, 13.0)           # [p] 3 mm
-GRAB_HANDLE = [(531, 1238, -598), (545, 1224, -606), (553, 1206, -648), (554, 1198, -700), (553, 1194, -750), (547, 1204, -786), (536, 1219, -797)]        # [p] 5 mm
+# The side of a grab handle, (z, y) and the radius of each corner: along its lower edge from the front end back, and along the upper one forwards
+GRAB_HANDLE = [(-595, 1243, 4), (-595, 1228, 5), (-647, 1194, 14), (-772, 1185, 14), (-799, 1217, 4.5), (-798, 1229, 4), (-774, 1229, 4), (-751, 1204, 9), (-650, 1213, 9), (-622, 1243, 4)]       # [p] corners in three photos, 4 mm
+GRAB_X, GRAB_THICK = 540.0, 21.0              # [p] its middle, 8 mm; [1]
+GRAB_CAPS = [(-606, 1229, 33.0), (-789, 1212, 128.0)]                          # [1] (z, y) of the middle of the caps over its two screws, and which way they lie
 QUARTER_PLATE = [(-1242, 1073), (-1173, 1075), (-1132, 1008), (-1196, 1009)]   # [p] (z, y) of the plate behind the quarter window, at x 645: 6 mm
 QUARTER_LATCH = [(650, 1044, -1150), (657, 1036, -1118), (666, 1044, -1086), (688, 1066, -1047)]                 # [p] from the plate to the knob on the glass of ../body, 8 mm
 

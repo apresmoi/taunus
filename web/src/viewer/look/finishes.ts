@@ -73,6 +73,7 @@ const FINISHES: [RegExp, Finish][] = [
   [/^cabin veneer$/, { roughness: 0.42, coat: [1, 0.12], relief: ['fibres', 0.17, 0.000014], wear: 0.5 }],
   [/^seat leather$/, { roughness: 0.38, coat: [1, 0.3], relief: [...LEATHER], wear: 0.1 }],
   [/^trim vinyl$/, { roughness: 0.42, coat: [0.6, 0.34], relief: ['cover', 0.2, 0.0001], wear: 0.1 }],
+  [/^pinholed vinyl$/, { roughness: 0.5, relief: ['holes', 0.16, 0.0002], wear: 0.05 }],
   [/^cabin plastic$/, { roughness: 0.48, relief: ['grains', 0.06, 0.00004], wear: 0.08, dust: 0.02 }],
   [/^gloss plastic$/, { roughness: 0.3, coat: [0.8, 0.12] }],
   [/^wheel grip$/, { roughness: 0.42, relief: ['cells', 0.06, 0.00004], wear: 0.1 }],

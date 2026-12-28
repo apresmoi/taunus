@@ -1,3 +1,4 @@
+import { Surface } from './surfaces';
 import {
   Color,
   DoubleSide,
@@ -42,7 +43,7 @@ export async function forest(
       attribute vec3 detail,tint;
       varying vec3 painted,sampleAt;
       void main(){
-        painted=tint;
+        painted=detail.z==${Surface.LEAF}. ? tint : vec3(.53, .46, .37);
         sampleAt=vec3(uv,detail.z);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
@@ -51,8 +52,8 @@ export async function forest(
       varying vec3 painted,sampleAt;
       void main(){
         vec4 leaf=texture2D(atlas,sampleAt.xy);
-        if(abs(sampleAt.z-3.)<.1&&leaf.a<.34)discard;
-        gl_FragColor=vec4(painted*(abs(sampleAt.z-3.)<.1?leaf.rgb*.81:vec3(.76)),1.);
+        if(abs(sampleAt.z-${Surface.LEAF}.)<.1&&leaf.a<.34)discard;
+        gl_FragColor=vec4(painted*(abs(sampleAt.z-${Surface.LEAF}.)<.1?leaf.rgb*.81:vec3(.76)),1.);
       }`,
   });
   portraits.scissorTest = true;
@@ -70,7 +71,7 @@ export async function forest(
       ],
       0xffffff,
       1,
-      7,
+      Surface.PORTRAIT,
     );
     const far = flat.geometry().translate(0, 0, -30);
     const uv = far.getAttribute('uv');
@@ -115,10 +116,11 @@ export async function forest(
           z = eye.z - tree.z;
         const distance = Math.hypot(x, z);
         if (distance > (phone ? 460 : 950)) continue;
-        const near = phone ? 14 : 29, far = phone ? 43 : 104;
-        const distanceToChange = distance < near + 5 ? distance - near : (distance - far) * .44;
+        const near = phone ? 14 : 29,
+          far = phone ? 43 : 104;
+        const distanceToChange = distance < near + 5 ? distance - near : (distance - far) * 0.44;
         const level = distance < near + 5 ? 0 : 1;
-        const fade = Math.min(1, Math.max(0, .5 + distanceToChange / 10));
+        const fade = Math.min(1, Math.max(0, 0.5 + distanceToChange / 10));
         const width = tree.height / 10;
         for (let i = 0; i < 2; i++) {
           // The next level comes in before the last one goes, or one would see the sky through both of them.

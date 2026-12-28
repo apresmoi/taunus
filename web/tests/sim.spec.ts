@@ -98,6 +98,26 @@ test('retarding the spark by 50 crank degrees ignites petrol in the exhaust', ()
   expect(afterfires.count - before).toBeGreaterThan(1);
 });
 
+test('the turn signals flash at a lawful rate, and about twice as fast with a dead bulb', () => {
+  function flashes(faults: { deadIndicator?: boolean }) {
+    const machine = new Machine({ version: 'ar-1983-gt-sp5-coupe', rate, faults });
+    const voices = makeVoices(1);
+    Object.assign(machine.controls, { key: 'on', indicators: 'left' });
+    let [count, wasClosed] = [0, false];
+    for (let i = 0; i < 6 * rate; i++) {
+      machine.step(voices, 0);
+      const { isClosed } = machine.electrics.flasher;
+      if (isClosed && !wasClosed) count++;
+      wasClosed = isClosed;
+    }
+    return count * 10; // a minute
+  }
+  const sound = flashes({});
+  expect(sound).toBeGreaterThanOrEqual(60);
+  expect(sound).toBeLessThanOrEqual(120);
+  expect(flashes({ deadIndicator: true }) / sound).toBeGreaterThan(1.7);
+});
+
 test('halving cold tyre pressure increases deflection under the same load', () => {
   const normal = new Tyre(cars[2]);
   const soft = new Tyre(cars[2], pressures[0][0] / 2);

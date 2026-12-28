@@ -194,6 +194,8 @@ const MOVERS: Mover[] = [
   // Measured spindle axes from systems/wipers.py, estimated sweep.
   { parts: /^wiper-left$/, moves: [{ point: [0.490, 0.906, 0.736], about: normal([0, 0.82, 0.57]), turn: ({ sight }) => -1.42 * sight.get('wiper') }] },
   { parts: /^wiper-right$/, moves: [{ point: [-0.085, 0.906, 0.771], about: normal([0, 0.82, 0.57]), turn: ({ sight }) => -1.32 * sight.get('wiper') }] },
+  // Estimated 9 degrees each way about the steering column, down for left.
+  { parts: /^indicator-stalk$/, moves: [{ point: [0.308, 0.8, 0.41], about: TOWARDS_DRIVER, turn: ({ sight }) => 0.16 * sight.get('stalk') }] },
   // Ford p. 334 gives 296 mm to the pedal and 67 to the pushrod.
   { parts: /^brake-servo-pushrod$/, moves: [{ along: FORWARD, go: ({ sight }) => 0.067 * sin(0.2 * sight.get('brakePedal')) }] },
   { parts: /^(steering-wheel(-emblem)?|steering-column-shaft)$/, moves: [{ point: [0.308, 0.851, 0.286], about: TOWARDS_DRIVER, turn: ({ sight }) => STEERING_RATIO * sight.get('rack') }] },
@@ -257,6 +259,14 @@ export const LAMPS: Lamp[] = [
   { parts: /^inside\/brake-warning-lamp$/, material: /./, color: 0xff2210, strength: 1.4, burns: (sight) => isOn(sight) * Number(sight.get('handbrake') > 0.1) },
   { parts: /^inside\/high-beam-lamp$/, material: /./, color: 0x2a5cff, strength: 1.6, burns: (sight) => sight.get('mainBeam') },
   { parts: /^body\/headlamp-(left|right)$/, material: /^(clear|glass)$/, color: 0xfff1d0, strength: 2.2, burns: (sight) => sight.get('lamps') },
+  { parts: /^inside\/indicator-lamp-left$/, material: /./, color: 0x18ff48, strength: 1.4, burns: (sight) => sight.get('signalLeft') },
+  { parts: /^inside\/indicator-lamp-right$/, material: /./, color: 0x18ff48, strength: 1.4, burns: (sight) => sight.get('signalRight') },
+  // The bulbs in front have a second filament of 5 W, for the sidelights.
+  { parts: /^body\/indicator-left$/, material: /^orange$/, color: 0xff7208, strength: 1.9, burns: (sight) => Math.max(sight.get('signalFrontLeft'), 0.24 * sight.get('lamps')) },
+  { parts: /^body\/indicator-right$/, material: /^orange$/, color: 0xff7208, strength: 1.9, burns: (sight) => Math.max(sight.get('signalRight'), 0.24 * sight.get('lamps')) },
+  { parts: /^body\/tail-lamp-left$/, material: /^orange$/, color: 0xff7208, strength: 1.9, burns: (sight) => sight.get('signalLeft') },
+  { parts: /^body\/tail-lamp-right$/, material: /^orange$/, color: 0xff7208, strength: 1.9, burns: (sight) => sight.get('signalRight') },
+  { parts: /^body\/tail-lamp-(left|right)$/, material: /^plate-white$/, color: 0xfff1d6, strength: 1.5, burns: (sight) => isOn(sight) * Number(sight.get('gear') < 0) },
   { parts: /^body\/tail-lamp-(left|right)$/, material: /^red$/, color: 0xff1508, strength: 1.2, burns: (sight) => Math.max(isOn(sight) * Number(sight.get('brakePedal') > 0.03), 0.3 * sight.get('lamps')) },
 ];
 

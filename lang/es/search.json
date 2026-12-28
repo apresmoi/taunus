@@ -696,5 +696,6 @@
  "Measure diameter and mounting depth.": "Medí el diámetro y la profundidad de montaje.",
  "Trace any spare cable before replacing it. Check for wiring left by a GNC conversion.": "Antes de cambiar un cable suelto, seguí su recorrido. Fijate si quedaron cables de una instalación de GNC.",
  "Trace any extra wire back to its source before replacing it.": "Antes de cambiar un cable agregado, seguilo hasta donde nace.",
- "Trace the added wires and match the terminal width and wire gauge.": "Seguí el recorrido de los cables agregados y compará el ancho de los terminales y la sección de los cables."
+ "Trace the added wires and match the terminal width and wire gauge.": "Seguí el recorrido de los cables agregados y compará el ancho de los terminales y la sección de los cables.",
+ "Compare the diameter of the chromed ring, and whether the cables to the mirror come with it.": "Compará el diámetro del aro cromado y fijate si viene con los cables al espejo."
 }

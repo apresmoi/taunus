@@ -20,6 +20,7 @@ export const pedals = (): Controls => ({
   heaterFan: 0,
   wipers: false,
   horn: false,
+  indicators: 'off',
   compressor: false,
 });
 // Use every fourth sample for the long road tests. The timing bench runs the full audio rate.

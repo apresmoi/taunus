@@ -9,7 +9,7 @@ import { Dock, Note, Reset } from '../Dock';
 import { useGo, useViewer } from '../viewer';
 import { Accelerator } from './Accelerator';
 import { Bang } from './Bang';
-import { BeforeDriving, Driving } from './Driving';
+import { BeforeDriving, Driving, Switches } from './Driving';
 import { FaultPanel } from './FaultPanel';
 import { Gears } from './Gears';
 import { Ignition } from './Ignition';
@@ -101,6 +101,7 @@ export function Run() {
           <>
             <Accelerator />
             <Revs />
+            <Switches />
             <Pace />
           </>
         )}
@@ -110,7 +111,7 @@ export function Run() {
         <button type="button" aria-pressed={panels.includes('readings')} onClick={() => toggle('readings')}>
           {t('Measure')}
         </button>
-        {hasSound && <Volume />}
+        {hasSound && <Volume slim={isOnRoad} />}
         <Reset onReset={() => setAgain(again + 1)} />
       </Dock>
     </>

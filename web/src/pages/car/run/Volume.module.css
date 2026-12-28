@@ -34,3 +34,10 @@
     display: none;
   }
 }
+
+/* The road needs more of the bar */
+@media (max-width: 1300px) {
+  .slim input {
+    display: none;
+  }
+}

@@ -16,7 +16,7 @@
    ],
    "material": "black painted steel",
    "exact": "scan",
-   "source": "lip, face and ends measured in six photos, 2 to 5 mm; the frame behind the panels is estimated",
+   "source": "lip, face and where its ends begin to bend measured in nine photos, 2 to 5 mm; the frame behind the panels is estimated",
    "explode": [
     0,
     0,
@@ -36,7 +36,7 @@
    ],
    "material": "black vinyl",
    "exact": "scan",
-   "source": "edges and lip measured in eight photos, 3 to 6 mm; its end under the windscreen is estimated",
+   "source": "edges and lip measured in eleven photos, 2 to 6 mm; its end under the windscreen is estimated",
    "explode": [
     0,
     0.42,
@@ -3023,6 +3023,21 @@
    ],
    "step": 1
   },
+  "door-mirror-control-left": {
+   "name": "Mirror control, left",
+   "es": "Comando del espejo exterior izquierdo",
+   "id": "door-mirror-control",
+   "catalogue": [],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "measured on the driver's side in four photos, 8 mm; on the passenger's seen in one",
+   "explode": [
+    0.26,
+    0.04,
+    0
+   ],
+   "step": 1
+  },
   "door-armrest-left": {
    "name": "Armrest, left",
    "es": "Apoyabrazo izquierdo",
@@ -3439,6 +3454,21 @@
    "explode": [
     -0.42,
     0.02,
+    0
+   ],
+   "step": 1
+  },
+  "door-mirror-control-right": {
+   "name": "Mirror control, right",
+   "es": "Comando del espejo exterior derecho",
+   "id": "door-mirror-control",
+   "catalogue": [],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "measured on the driver's side in four photos, 8 mm; on the passenger's seen in one",
+   "explode": [
+    -0.26,
+    0.04,
     0
    ],
    "step": 1

@@ -64,14 +64,13 @@ def lamp():
 
 
 def handle():
-    line = smooth(M.GRAB_HANDLE, 9)
-    s = np.linspace(0, 1, len(line))
-    size = 1 + .22 * (np.abs(2 * s - 1) ** 6)
-    body = tube_flat(line, size)
-    ends = []
-    for k, way in ((0, line[0] - line[2]), (-1, line[-1] - line[-3])):
-        ends.append(Frame(line[k], z=way, x=(1, 0, 0)).put(box(-9, 9, -14, 14, -4, 16, 3)))
-    return merge(body, *ends)
+    """A straight bar on two bent legs, with a cap over the screw in each."""
+    side = np.array(M.GRAB_HANDLE, float)
+    half = M.GRAB_THICK / 2
+    inwards = Frame((M.GRAB_X, 0, 0), x=(0, 0, 1), y=(0, 1, 0))                  # x forwards, y up, z to the middle of the car
+    bar = plate(outline(side[:, :2], side[:, 2], 4), -half, half, 3.4, 2, 3)
+    caps = [plate(rect(-8.5, 8.5, -4.6, 4.6, 1.5), half - 1, half + .5, .4).rotate((0, 0, turn)).translate((z, y, 0)) for z, y, turn in M.GRAB_CAPS]
+    return merge(inwards.put(join(bar, *caps)))
 
 
 def tube_flat(line, size):

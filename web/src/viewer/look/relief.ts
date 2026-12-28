@@ -7,8 +7,8 @@ import { Sheet, WHOLE } from './sheet';
 
 const SIZE = 512;
 
-/** Grains as on castings, cells as on leather, fibres as in wood, a weave, the loops of a carpet, and a cover over padding: grained, and never quite flat. */
-export const RELIEFS = ['grains', 'cells', 'fibres', 'weave', 'loops', 'cover'] as const;
+/** Grains as on castings, cells as on leather, fibres as in wood, a weave, the loops of a carpet, a cover over padding: grained, and never quite flat, and pinholes in a black headliner, through which its pale back shows. */
+export const RELIEFS = ['grains', 'cells', 'fibres', 'weave', 'loops', 'cover', 'holes'] as const;
 export type Relief = (typeof RELIEFS)[number];
 
 /** Heights for one width of the picture that its brightest colour stands for. */
@@ -101,12 +101,18 @@ vec2 loops(vec2 at) {
   return highest;
 }
 
+/** 1 in the holes of a grid, 32 to a picture. */
+float holes(vec2 at) {
+  return smoothstep(0.19, 0.12, length(fract(at * 32.0) - 0.5));
+}
+
 float heightAt(vec2 at) {
   if (kind == 0) return (hills(at, ivec2(256), 1) + 0.8 * hills(at, ivec2(128), 2) + 0.64 * hills(at, ivec2(64), 3)) / 2.44;
   if (kind == 1) return cells(at, 40);
   if (kind == 2) return (hills(at, ivec2(8, 256), 4) + 0.7 * hills(at, ivec2(16, 512), 5) + 0.49 * hills(at, ivec2(4, 64), 6)) / 2.19;
   if (kind == 4) return loops(at).x;
   if (kind == 5) return cells(at, 80) + 1.7 * hills(at, ivec2(3), 21) + 0.9 * hills(at, ivec2(8), 22);
+  if (kind == 6) return 0.25 * hills(at, ivec2(256), 1) + 0.4 * hills(at, ivec2(5), 21) - holes(at);
   vec2 turn = at * 64.0 * 6.2831853;
   return 0.5 + 0.25 * sin(turn.x) * sin(turn.y) + 0.5 * (hills(at, ivec2(128), 7) - 0.5);
 }
@@ -125,6 +131,9 @@ void main() {
   } else if (kind == 4) {
     vec2 loop = loops(at);
     stain = 0.18 + 0.2 * loop.x + 0.2 * loop.y + 0.2 * hills(at, ivec2(170), 34);
+    all = 1.0;
+  } else if (kind == 6) {
+    stain = 0.36 + 0.64 * holes(at) + 0.12 * (hills(at, ivec2(11), 35) - 0.5);
     all = 1.0;
   } else for (int i = 0; i < 5; i++) {
     stain += share * hills(at, ivec2(i == 0 ? 4 : i == 1 ? 9 : i == 2 ? 21 : i == 3 ? 50 : 110), 20 + i);

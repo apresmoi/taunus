@@ -12,7 +12,7 @@ export function HearIt({ problem }: { problem: Problem }) {
   if (!viewer.scene.canRun || !kinds.length) return null;
   const hear = (kind: FaultKind) => {
     viewer.running.setFaults({ [kind.id]: newlyChosen(kind) });
-    go(`run/${viewOf(kind)}`, { state: { start: true } });
+    go(['run', viewOf(kind)].filter(Boolean).join('/'), { state: { start: true } });
   };
   return (
     <section className={styles.hear}>

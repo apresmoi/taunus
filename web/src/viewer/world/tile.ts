@@ -1,6 +1,8 @@
+import { Surface } from './surfaces';
+import { timber } from './timber';
 import { fences } from '../../sim/scenery';
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
-import { position, relief } from '../../sim/road';
+import { position, profile, relief } from '../../sim/road';
 import { randomSource, sunlight } from './light';
 
 // Local dimensions, colours and placements throughout the scenery are estimates in metres.
@@ -13,7 +15,17 @@ export function canvas(width: number, height: number) {
 }
 /** The sun is wider than a wire some metres up, so that it casts no shadow to be seen. */
 const THIN = 0.035; // metres
-export const WIRE = 1.05;
+// Interpolate the same cross sections as the ground triangles in the ditch.
+export function soil(distance: number, left: number) {
+  const side = Math.abs(left);
+  if (side <= 5.5 || side >= 11) return profile(distance, left);
+  const start = side < 8 ? 5.5 : 8;
+  const end = side < 8 ? 8 : 11;
+  return (
+    profile(distance, start) + ((profile(distance, end) - profile(distance, start)) * (side - start)) / (end - start)
+  );
+}
+
 export class Tile {
   readonly animals: import('./herd').Animal[] = [];
   animal(station: number, left: number, index: number) {
@@ -40,17 +52,20 @@ export class Tile {
   ) {
     this.random = randomSource(1729 + begin);
   }
-  face(points: Point[], color: number, brightness = 1, kind = 1, card = 0) {
+  face(points: Point[], color: number, brightness = 1, kind = Surface.WALL, card = 0, normals?: Point[]) {
     const base = this.positions.length / 3;
     for (let i = 0; i < 4; i++) {
       const [station, left, height] = points[i];
       const point = position(station, left);
       this.positions.push(point.x, height, point.z);
-      this.colors.push(
-        ((color >> 16) * brightness) / 255,
-        (((color >> 8) & 255) * brightness) / 255,
-        ((color & 255) * brightness) / 255,
-      );
+      // Tree vertices carry local normals in the colour channels.
+      if (normals) this.colors.push(...normals[i]);
+      else
+        this.colors.push(
+          ((color >> 16) * brightness) / 255,
+          (((color >> 8) & 255) * brightness) / 255,
+          ((color & 255) * brightness) / 255,
+        );
       this.details.push(station, left, kind);
       this.coordinates.push(
         ((card % 4) + (i === 1 || i === 2 ? 0.998 : 0.002)) / 4,
@@ -59,7 +74,20 @@ export class Tile {
     }
     this.indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
   }
-  box(station: number, left: number, base: number, depth: number, width: number, height: number, color: number) {
+  box(
+    station: number,
+    left: number,
+    base: number,
+    depth: number,
+    width: number,
+    height: number,
+    color: number,
+    kind = Surface.WALL,
+  ) {
+    if (!this.phone && kind === Surface.TIMBER) {
+      timber(this, station, left, base, width, height);
+      return;
+    }
     const front = station - depth / 2,
       back = station + depth / 2,
       right = left - width / 2,
@@ -105,7 +133,12 @@ export class Tile {
         point[1] + direction.y * sign,
         point[2] + direction.z * sign,
       ];
-      this.face([shift(from, -1), shift(to, -1), shift(to, 1), shift(from, 1)], color, 1, width < THIN ? WIRE : 1);
+      this.face(
+        [shift(from, -1), shift(to, -1), shift(to, 1), shift(from, 1)],
+        color,
+        1,
+        width < THIN ? Surface.WIRE : Surface.WALL,
+      );
     }
   }
   card(
@@ -120,16 +153,20 @@ export class Tile {
   ) {
     const x = (Math.cos(angle) * width) / 2,
       z = (Math.sin(angle) * width) / 2;
+    // Keep both ends of a clump buried on the sloping banks.
+    const foot = (distance: number, offset: number) =>
+      card === 0 && Math.abs(left) > 5 && !this.phone ? soil(distance, offset) - 0.065 : base;
+    const lean = card > 0 && card <= 8 ? 0.34 * Math.sin(angle * 5 + base) : 0;
     this.face(
       [
-        [station - x, left - z, base],
-        [station + x, left + z, base],
-        [station + x, left + z, base + height],
-        [station - x, left - z, base + height],
+        [station - x, left - z, foot(station - x, left - z)],
+        [station + x, left + z, foot(station + x, left + z)],
+        [station + x - lean * z, left + z + lean * x, base + height],
+        [station - x - lean * z, left - z + lean * x, base + height],
       ],
       0xffffff,
       brightness,
-      card === 0 ? 2 : card > 8 ? 9 : 3,
+      card === 0 ? Surface.TUFT : card > 8 ? Surface.SIGN : Surface.LEAF,
       card,
     );
   }
@@ -190,7 +227,7 @@ export function surface(tile: Tile) {
     i += close ? 1 : tile.phone ? 20 : 10;
     const next = row(tile.begin + Math.min(1000, i) / 10);
     for (let column = 1; column < columns.length; column++)
-      tile.face([last[column - 1], last[column], next[column], next[column - 1]], 0xffffff, 1, 0);
+      tile.face([last[column - 1], last[column], next[column], next[column - 1]], 0xffffff, 1, Surface.GROUND);
     last = next;
   }
   fences(tile);
@@ -198,13 +235,17 @@ export function surface(tile: Tile) {
   const scatter = randomSource(tile.begin + 489);
   for (let i = 0; i < (tile.phone ? 48 : 166); i++) {
     const station = tile.begin + scatter() * 100;
-    const leaf = station > 4000 && station < 4300 || scatter() < .14;
-    const left = (i % 2 ? -1 : 1) * (3.61 + scatter() * .63 - (leaf ? scatter() * .87 : 0));
-    const base = relief(station, left) + .009;
-    const length = .018 + scatter() * (leaf ? .11 : .044);
-    const tip = (scatter() - .5) * length;
-    const corner: Point[] = [[station-length,left,base],[station+tip,left-length*.41,base+.011],
-      [station+length,left+tip,base],[station-tip,left+length*.38,base+.005]];
-    tile.face(corner,leaf ? i % 3 ? 0x97753d : 0xb99a52 : i % 3 ? 0x86735e : 0xd1b790);
+    const leaf = (station > 4000 && station < 4300) || scatter() < 0.14;
+    const left = (i % 2 ? -1 : 1) * (3.61 + scatter() * 0.63 - (leaf ? scatter() * 0.87 : 0));
+    const base = relief(station, left) + 0.009;
+    const length = 0.018 + scatter() * (leaf ? 0.11 : 0.044);
+    const tip = (scatter() - 0.5) * length;
+    const corner: Point[] = [
+      [station - length, left, base],
+      [station + tip, left - length * 0.41, base + 0.011],
+      [station + length, left + tip, base],
+      [station - tip, left + length * 0.38, base + 0.005],
+    ];
+    tile.face(corner, leaf ? (i % 3 ? 0x97753d : 0xb99a52) : i % 3 ? 0x86735e : 0xd1b790);
   }
 }

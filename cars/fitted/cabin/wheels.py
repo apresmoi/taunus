@@ -169,6 +169,9 @@ def parts():
             (0, -32),
         ]
     )
+    # It reaches back to the column's cover, as on the measured car [m front/measurements.py, WHEEL_COLLAR].
+    ends = 2.5 - M.COVER_FROM
+    collar = turned([(33, -38), (37.5, -38), (36, ends + 1.5), (34.5, ends), (33, ends)], 40)
     for version, key, name, photo, figures in [
         (L74, "l", "L, 1974–80", "TaunusL74-Tablero and test-L77-dash", (4, 7, 9, 10)),
         (GXL, "gxl", "GXL, 1974–80", "TaunusGXL74-Tablero and test-GXL74-dash", (4, 7, 9, 10)),
@@ -178,7 +181,7 @@ def parts():
         (SP81, "sp81", "GT SP, 1981–83", "SP81-2 and volanteSP", (4, 11, 12, 13)),
     ]:
         shapes = early(version) if version in (L74, GXL, GT75) else late_l() if version == L81 else sport(version == SP81)
-        shapes[BLACK] = merge(shapes[BLACK], hub)
+        shapes[BLACK] = merge(shapes[BLACK], hub, collar)
         yield Part(
             "steering-wheel-" + key,
             (version,),

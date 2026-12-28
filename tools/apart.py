@@ -176,6 +176,8 @@ heater-pipe-clips heater-pipe-upper
 door-hinge-lower-left driver-door driver-door-handle
 door-hinge-lower-right passenger-door passenger-door-handle
 driver-door-mirror driver-door
+door-mirror-control-left driver-door-mirror
+door-mirror-control-right passenger-door-mirror
 passenger-door-mirror passenger-door
 door-drains-left driver-door driver-door-window
 door-drains-right passenger-door passenger-door-window
@@ -366,7 +368,7 @@ PART_ROWS = {
     "loom-regulator loom-battery-plus loom-alternator loom-ac-clutch loom-washer-pump / "
     "loom-engine-bay-passenger loom-bulkhead loom-engine-bay-driver / "
     "earth-* loom-starter loom-gearbox loom-heater-fan loom-senders loom-coil / plug-* added-*",
-    "door": "*-door-mirror *-door-window window-channels-* door-rail-* / "
+    "door": "*-door-mirror door-mirror-control-* *-door-window window-channels-* door-rail-* / "
     "door-hinge-upper-* *-door door-seal-* door-trim-* door-hinge-lower-* / "
     "door-speaker-* door-armrest-* door-inside-handle-* window-winder-* window-crank-* / "
     "door-switch-* door-latch-* door-lock-barrel-* *-door-handle door-drains-*",
@@ -394,9 +396,11 @@ def read(folder):
             rules.extend((pattern, uid) for pattern in assembly["parts"])
 
     models = json.loads((folder / "models.json").read_text())
-    entries = {(p["group"], p["node"]): p for p in models["parts"] if p["group"] != "own"}
+    private = folder.parent == PRIVATE
+    # Where the owner's own car stands beside Ford's versions, it is that one which is laid out.
+    entries = {(p["group"], p["node"]): p for p in models["parts"] if p["group"] != "own" and (not private or "own" in p.get("versions", ["own"]))}
     meshes = defaultdict(list)
-    for key, mesh, transform in meshes_of(MODELS, entries, folder.parent == PRIVATE):
+    for key, mesh, transform in meshes_of(MODELS, entries, private):
         vertices = trimesh.transform_points(mesh.vertices, transform)
         meshes[key].append((vertices.astype(np.float32), mesh.faces.astype(np.int32)))
     for (group, node), entry in entries.items():

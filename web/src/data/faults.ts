@@ -2,7 +2,7 @@
 // and what one sees and hears follows from that.
 
 import { figure, localised, type Named, t } from '../lang';
-import type { Faults } from '../sim/types';
+import type { Controls, Faults } from '../sim/types';
 
 export interface FaultKind extends Named {
   id: string;
@@ -17,6 +17,10 @@ export interface FaultKind extends Named {
   amount?: { from: number; to: number; step: number; sound: number; begin: number; say: (value: number) => string };
   /** Or one of a few. */
   choices?: string[];
+  /** What has to be switched on for it to show. */
+  shows?: Partial<Pick<Controls, 'indicators'>>;
+  /** Where one sees it best, if that isn't where its area belongs. */
+  view?: string;
   /** Whether it is about one of the cylinders, or of the wheels. */
   one?: 'cylinder' | 'wheel';
   /** Puts it into the car. `which` is the cylinder or the wheel, from 0. */
@@ -33,7 +37,7 @@ const AREAS = {
   compression: t('Compression'),
   exhaust: t('Exhaust'),
   heat: t('Water and oil'),
-  current: t('Battery and charging'),
+  current: t('Battery, charging and lamps'),
   running: t('Wheels and drive'),
 };
 
@@ -299,6 +303,11 @@ const KINDS = localised<FaultKind>([
     amount: { ...share, begin: 0.6 },
     put: (faults, value) => (faults.wornStarter = value),
   },
+  {
+    id: 'dead-indicator', area: AREAS.current, name: 'A burnt-out turn signal bulb', es: 'una lámpara de guiño quemada', problem: 'indicators', shows: { indicators: 'left' }, view: '',
+    signs: t('The front left one stays dark, and that side flashes twice as fast: with half the current the flasher lets go early. The green arrow and the ticking tell it from the driver’s seat.'),
+    put: (faults) => (faults.deadIndicator = true),
+  },
   // Wheels and drive
   {
     id: 'tyre', area: AREAS.running, name: 'Pressure in a tyre', es: 'presión de una cubierta', problem: 'pulls-to-side', one: 'wheel',
@@ -357,7 +366,8 @@ export function faultsFor(problem: string, car: { hasPoints: boolean }): FaultKi
 }
 
 /** Where one sees best what it does, among the views of the running car (pages/car/run/views.ts). */
-export function viewOf({ area }: FaultKind): string {
+export function viewOf({ area, view }: FaultKind): string {
+  if (view !== undefined) return view;
   const views = { [AREAS.ignition]: 'ignition', [AREAS.mixture]: 'mixture', [AREAS.exhaust]: 'exhaust', [AREAS.heat]: 'water', [AREAS.current]: 'current', [AREAS.running]: 'road' };
   return views[area] ?? 'engine';
 }
@@ -370,6 +380,11 @@ export function faultsFrom(chosen: FaultsChosen): Faults {
     if (one) kind.put(faults, one.value, one.which);
   }
   return faults;
+}
+
+/** What has to be switched on for what has been chosen just now to show. */
+export function shownWith(chosen: FaultsChosen, before: FaultsChosen): FaultKind['shows'] {
+  return KINDS.find(({ id, shows }) => shows && id in chosen && !(id in before))?.shows;
 }
 
 export function newlyChosen({ amount }: FaultKind): FaultsChosen[string] {

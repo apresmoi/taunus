@@ -6,12 +6,12 @@ import { createStore } from 'zustand/vanilla';
 import type { Film } from '../../running/running-car';
 import { RunningCar } from '../../running/running-car';
 import { NO_WISHES, type Wishes } from '../../running/driver';
-import { type Muffle, NOTHING_BETWEEN, SHUT_IN } from '../../running/muffles';
+import { type Muffle, NOTHING_BETWEEN, SHUT_IN, SHUT_OUT } from '../../running/muffles';
 import type { Place } from '../../running/orders';
 import { blend, Film as Pictures, KEYS, Sight, WIDTH } from '../../sim/sight';
 import { fileOf } from '../../cars/car';
 import type { Sold } from '../../data/family';
-import { type FaultsChosen, faultsFrom } from '../../data/faults';
+import { type FaultsChosen, faultsFrom, shownWith } from '../../data/faults';
 import type { Controls } from '../../sim/types';
 import { isInCabin } from './cabin';
 import type { CarViewer } from './car-viewer';
@@ -45,7 +45,7 @@ export interface RunningState {
   /** Whether this browser lets it be heard. */
   hasSound: boolean;
   volume: number;
-  controls: Pick<Controls, 'key' | 'choke' | 'handbrake' | 'headlamps' | 'wipers' | 'horn'>;
+  controls: Pick<Controls, 'key' | 'choke' | 'handbrake' | 'headlamps' | 'wipers' | 'horn' | 'indicators'>;
   /** What the person does with pedals, wheel and lever. A driver who knows the car does the rest. */
   wishes: Wishes;
   /** The revolutions at which the pedal is held, if it is. */
@@ -62,7 +62,7 @@ export interface RunningState {
   crashed: boolean;
 }
 
-const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off', wipers: false, horn: false }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null, place: 'workshop', loading: null, seat: 'behind', crashed: false };
+const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off', wipers: false, horn: false, indicators: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null, place: 'workshop', loading: null, seat: 'behind', crashed: false };
 
 /** Something that is drawn over the running car, such as the gas in its cylinders. */
 export interface Show {
@@ -346,8 +346,11 @@ export class Running {
 
   /** Makes something else wrong with it. */
   setFaults(faults: FaultsChosen) {
+    const before = this.state.getState().faults;
     this.state.setState({ faults });
     this.awake?.setFaults(faultsFrom(faults));
+    const needed = shownWith(faults, before);
+    if (needed) this.set(needed);
   }
 
   setVolume(volume: number) {
@@ -523,6 +526,7 @@ function muffles(ear: Vector3, open: string[]): Record<Place, Muffle> {
   const ways = open.filter((id) => /door|window/.test(id)).length;
   const out = Object.fromEntries((Object.keys(SHUT_IN) as Place[]).map((place) => {
     const underHood = ['intake', 'engine', 'front'].includes(place);
+    if (!inside && place === 'dash') return [place, ways ? NOTHING_BETWEEN : SHUT_OUT];
     if (!inside) return [place, underHood && !hood ? UNDER_THE_HOOD : NOTHING_BETWEEN];
     const { upTo } = SHUT_IN[place];
     const gain = SHUT_IN[place].gain * USED_TO_QUIET;

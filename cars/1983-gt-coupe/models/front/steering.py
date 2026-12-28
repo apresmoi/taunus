@@ -18,42 +18,71 @@ COUPLING = PINION + PINION_AXIS * M.COUPLING_AT
 
 
 # --- Steering wheel and column ------------------------------------------------------------------------------------------
+def on_wheel(p):
+    """Places as seen on the wheel: across, up, and behind the plane of its rim."""
+    q = p - WHEEL
+    return q @ ACROSS, q @ UP, q @ COLUMN
+
+
+def wheel_at(a, b, c=0.):
+    return WHEEL + ACROSS * a + UP * b + COLUMN * c
+
+
 def steering_wheel():
     r, tube = M.WHEEL_R - M.WHEEL_TUBE, M.WHEEL_TUBE
-    w, h, back = M.WHEEL_PAD
-    at = lambda a, b, c=0.: WHEEL + ACROSS * a + UP * b + COLUMN * c
+    face, back = M.WHEEL_FACE, M.WHEEL_BACK
 
     def rim(p):
-        q = p - WHEEL
-        c = q @ COLUMN
-        d = np.hypot(np.hypot(q @ ACROSS, q @ UP) - r, c)
-        return d - tube
+        a, b, c = on_wheel(p)
+        return np.hypot(np.hypot(a, b) - r, c) - tube
 
-    corners = [(-w / 2, h / 2 - 4), (w / 2, h / 2 - 4), (w / 2 - 8, 0), (w / 2 - 2, -h / 2 + 4), (-w / 2 + 2, -h / 2 + 4), (-w / 2 + 8, 0)]
-    face = sheet(at(0, 0, back), ACROSS, UP, round_corners([(a, b) for a, b in corners[::-1]], 10), 0, 36, 5)
-    spokes = []
+    def spoke(shape):
+        """A flat arm, hollow behind, that widens into the rim and lies flush with it."""
+        edge = outline(round_corners(shape, 3))
+        r0, c0, r1, c1 = M.WHEEL_DISH
+
+        def f(p):
+            a, b, c = on_wheel(p)
+            front = c0 + (c1 - c0) * np.clip((np.hypot(a, b) - r0) / (r1 - r0), 0, 1) ** 1.15
+            deep = M.WHEEL_SPOKE_DEEP - 14 * np.clip((b - 38) / 24, 0, 1)                 # the upper ones are thinner at their upper edge
+            return rounded(edge(np.stack([np.abs(a), b], 1)), np.maximum(front - c, c - front - deep), 3.5)
+        return f
+
+    hub = turned(wheel_at(0, 0, M.WHEEL_HUB), COLUMN, [(10, 0), (10, 34), (44, 26), (62, 25), (62, 0)])
+    arms = join(join(*(spoke(shape) for shape in M.WHEEL_SPOKES)), rim, k=9)
+    arms = cut(join(arms, hub, k=5), drum(wheel_at(0, 0, M.WHEEL_HUB + 34), wheel_at(0, 0, M.WHEEL_HUB + 80), 11.4), drum(wheel_at(0, 0, M.WHEEL_HUB + 13), wheel_at(0, 0, M.WHEEL_HUB + 56.5), 15))
+    box = np.array([wheel_at(a * 190, b * 190, c) for a in (1, -1) for b in (1, -1) for c in (-16, 78)])
+    wheel = surface(arms, box.min(0) - 4, box.max(0) + 4, 1.7, 9000)
+
+    collar, ends = M.WHEEL_COLLAR
+    return wheel + pad() + cad(lathe(WHEEL, COLUMN, [(M.WHEEL_BACK - 4, collar - 3), (M.WHEEL_BACK - 4, collar + 1.5), (ends - 1.5, collar), (ends, collar - 1.5), (ends, collar - 3)]), angle=.2)
+
+
+def pad():
+    """The cover in the middle with the horn push in its socket. Its soft edges make the seams to the spokes."""
+    deep, radius = M.WHEEL_BACK - M.WHEEL_FACE, M.HORN_RADIUS
+    right = round_corners([(-20, M.WHEEL_PAD[0][1]), *M.WHEEL_PAD, (-20, M.WHEEL_PAD[-1][1])], 5)
+    right = [tuple(corner) for corner in right if corner[0] > 0]
+    plane = cq.Workplane(cq.Plane(origin=tuple(wheel_at(0, 0, M.WHEEL_FACE)), xDir=tuple(-ACROSS), normal=tuple(-COLUMN)))      # as the driver sees it
+    cover = plane.polyline(right + [(-a, b) for a, b in right[::-1]]).close().extrude(-deep)
+    cover = cover.faces(cq.selectors.DirectionMinMaxSelector(cq.Vector(*-COLUMN))).edges().fillet(3.4)
+    # Between the spokes the face falls away, and turns round softly into the side.
+    begins, high, low, falls = M.WHEEL_FLANK
+    edge = M.WHEEL_PAD[2][0]
+    fall = [(begins, 1), (begins, 0), (edge - 4, -falls * .85), (edge - 1.8, -falls - .3), (edge - .5, -falls - 2.2), (edge + .3, -falls - 5), (edge + 20, -falls - 5), (edge + 20, 1)]
     for side in (1, -1):
-        for angle, y in zip(np.radians(M.WHEEL_SPOKES), (h / 2 - 16, -h / 2 + 16)):
-            spokes.append(oval([at(side * (w / 2 - 14), y, back + 12), at(side * (w / 2 + 26), y * 1.0 + 26 * np.tan(angle), back + 4), at(side * r * np.cos(angle), r * np.sin(angle), 2)],
-                               [19, 18, 24], [8.5, 7.5, 9], UP, 8))
-    hub = turned(at(0, 0, back), COLUMN, [(10, 0), (10, 34), (44, 26), (62, 25), (62, 0)])
-    # Cut the entire socket before meshing. Its narrow clearance would disappear on the distance grid.
-    centre = at(0, 0, back)
-    radius = M.HORN_RADIUS
-    socket = turned(centre, COLUMN, [(-12, 0), (-12, radius + 4), (0, radius + 3), (2, radius + 2), (8, radius + 2), (8, 0)])
-    body = join(rim, face, *spokes, hub, k=12)
-    body = cut(body, socket, drum(at(0, 0, back + 34), at(0, 0, back + 80), 11.4), drum(at(0, 0, back + 13), at(0, 0, back + 56.5), 15))
-    box = np.array([at(a * 190, b * 190, c) for a in (1, -1) for b in (1, -1) for c in (-16, 92)])
-    wheel = surface(body, box.min(0) - 4, box.max(0) + 4, 2., 6200)
-    # Lip and depth estimated from the shadow around the button in 162333.
-    button = lathe(centre, COLUMN, [(-3, 0), (-3, radius - 3), (-2.5, radius - 1), (-1, radius), (7, radius), (7, 0)])
-    return wheel + cad(button, angle=.24)
+        flank = cq.Plane(origin=tuple(wheel_at(0, low, M.WHEEL_FACE)), xDir=tuple(ACROSS * side), normal=tuple(UP * side))
+        cover = cover.cut(cq.Workplane(flank).polyline([(a, z) for a, z in fall]).close().extrude((high - low) * side))
+    centre = wheel_at(0, 0, M.WHEEL_FACE)
+    cover = cover.cut(lathe(centre, COLUMN, [(-1, 0), (-1, radius + 1.6), (0, radius + 1.6), (.9, radius + .8), (9, radius + .8), (9, 0)]))
+    button = lathe(centre, COLUMN, [(.3, 0), (.6, radius * .6), (1.2, radius - 2.5), (2., radius - 1), (3.2, radius - .6), (12, radius - .6), (12, 0)])
+    return cad(cover, angle=.3) + cad(button, angle=.16)
 
 
 def horn_oval():
     """The bright edge and script on the horn button. Stroke drawing as on the badges in body/fittings.py."""
     w, h = M.HORN_OVAL
-    centre = WHEEL + COLUMN * (M.WHEEL_PAD[2] - 3)
+    centre = wheel_at(0, .5, M.WHEEL_FACE + .5)
     plane = cq.Plane(origin=tuple(centre), xDir=tuple(-ACROSS), normal=tuple(-COLUMN))
     edge = cq.Workplane(plane).ellipse(w / 2, h / 2).extrude(.65)
     hole = cq.Workplane(plane).ellipse(w / 2 - 1.1, h / 2 - 1.1).extrude(1.)
@@ -68,7 +97,7 @@ def horn_oval():
         [(98, 32, 4.6), (89, 21, 4.), (80, 6, 4.1), (82, 2, 2.7), (91, 10, 1.)],
     ]
     for stroke in strokes:
-        path = np.array([centre - ACROSS * ((x - 50) * .21) + UP * ((y - 20) * .19) - COLUMN * .4 for x, y, _ in stroke])
+        path = np.array([centre - ACROSS * ((x - 50) * w / 152) + UP * ((y - 20) * h / 68) - COLUMN * .4 for x, y, _ in stroke])
         badge += sweep(path, np.maximum(.15, np.array(stroke)[:, 2] * .105), 6)
     return badge
 
@@ -88,11 +117,8 @@ def column_tube():
         outer += [(f, r), (f + 3.4, r + 3), (f + 6.6, r + 3), (f + 10, r)]
     outer += [(t1, r)]
     tube = lathe(WHEEL, COLUMN, [(t0, 14.5)] + outer + [(t1, 19.4), (t0 + 34, 19.4), (t0 + 34, 14.5)])
-    p = cq.Plane(origin=tuple(on_column(100)), xDir=tuple(ACROSS), normal=tuple(COLUMN))
-    head = cq.Workplane(p).rect(78, 58).extrude(30).edges(cq.selectors.ParallelDirSelector(cq.Vector(*COLUMN))).fillet(9).cut(rod(on_column(90), on_column(140), 21.9))
-    lugs = [cq.Workplane(p).center(s * 44, 12).rect(22, 14).extrude(16).cut(rod(on_column(95) + ACROSS * s * 47 + UP * 12, on_column(125) + ACROSS * s * 47 + UP * 12, 2.6)) for s in (1, -1)]
-    lock = rod(on_column(118) - ACROSS * 24 - UP * 6, on_column(118) - ACROSS * 78 - UP * 30, 17, 2).cut(rod(on_column(90), on_column(140), 21.9))       # steering lock
-    key = ring(on_column(118) - ACROSS * 78 - UP * 30, on_column(118) - ACROSS * 82 - UP * 31.8, 12, 3)
+    p = cq.Plane(origin=tuple(on_column(150)), xDir=tuple(ACROSS), normal=tuple(COLUMN))          # under the cover of ../inside, which also has the lock
+    head = cq.Workplane(p).rect(56, 46).extrude(30).edges(cq.selectors.ParallelDirSelector(cq.Vector(*COLUMN))).fillet(9).cut(rod(on_column(140), on_column(190), 21.9))
     # bracket under the dashboard's crossmember: a saddle of sheet, its two wings bent level where they reach it
     y, z0, z1 = M.DASH_BEAM
     y -= .2
@@ -109,12 +135,12 @@ def column_tube():
         flat = cq.Workplane(cq.Plane(origin=(middle + s * 54 + 20, 0, 0), xDir=(0, 0, 1), normal=(-1, 0, 0))).polyline([(z - 1.8, y - 3.4), (z - .5, y), (z1, y), (z1, y - 3.4)]).close().extrude(40)
         lips.append(flat.cut(rod((x, y - 10, (z0 + z1) / 2), (x, y + 10, (z0 + z1) / 2), 4.4)))
         screws.append(bolt((x, y - 3.5, (z0 + z1) / 2), Y, 13, 6, 26, 4, 2))
-    return cad(tube, head, *lugs, lock, key, wings, rest, *lips, *screws)
+    return cad(tube, head, wings, rest, *lips, *screws)
 
 
 def column_shaft():
     """Upper shaft: splines and nut for the wheel, two bearings, a square lower end for the joint."""
-    n, end = M.WHEEL_PAD[2], M.COLUMN_LENGTH - 18
+    n, end = M.WHEEL_HUB, M.COLUMN_LENGTH - 18
     shaft = lathe(WHEEL, COLUMN, [(n + 40, 0), (n + 40, 7), (n + 41, 8), (n + 56, 8), (n + 58, 9.4), (n + 80, 10.8), (108, 10.8), (109, 12.2), (150, 12.2), (152, 10.5), (end - 60, 10.5), (end - 58, 9.5), (end, 9.5), (end, 0)])
     nut = hexagon(on_column(n + 56), -COLUMN, 24, 12, 8.05)
     upper = ring(on_column(110), on_column(124), 14.3, 12.3)

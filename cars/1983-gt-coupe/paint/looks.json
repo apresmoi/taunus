@@ -1,5 +1,5 @@
 {
-  "about": "How single parts look, where the name of their material and the photos do not tell. `plain`: parts on which the photos are not shown, as patterns for group/part, because they were taken in patches of sunlight, from too far beside, or while the part stood otherwise. Their colours still come from the photos. `looks`: for a part, or with `: ` behind it for one of its materials, the finish of another material (a name that web/src/viewer/look/finishes.ts knows), and its colour. `indoors`: parts and materials inside the cabin, where the eye gets used to the dark, so they are shown brighter.",
+  "about": "How single parts look, where the name of their material and the photos do not tell. `plain`: parts on which the photos are not shown, as patterns for group/part, because they were taken in patches of sunlight, from too far beside, or while the part stood otherwise. Their colours still come from the photos. `looks`: for a part, or with `: ` behind it for one of its materials, the finish of another material (a name that web/src/viewer/look/finishes.ts knows), and its colour. `bare`: the photos are not shown on that material either. `indoors`: parts and materials inside the cabin, where the eye gets used to the dark, so they are shown brighter.",
   "indoors": [
     "inside/.*",
     "front/steering-(wheel|column).*",
@@ -38,7 +38,7 @@
     "inside/seat-belt-.*: brown webbing": {"color": "#3b332e"},
     "inside/sun-visor-.*": {"color": "#4a4642"},
     "body/door-frame-.*: inner": {"finish": "black vinyl", "color": "#303032"},
-    "body/roof: inner": {"finish": "black cloth", "color": "#393637"},
+    "body/roof: inner": {"finish": "pinholed vinyl", "color": "#33302f", "bare": true},
     "front/steering-wheel-emblem": {"finish": "silver paint", "color": "#e4dfd0"},
     "front/steering-wheel": {"finish": "wheel grip", "color": "#383837"},
     "front/steering-column-.*": {"finish": "painted steel", "color": "#323133"},
