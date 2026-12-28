@@ -64,8 +64,8 @@ export function PhotoDialog({ title, help, marks, onPoint, onPhoto, onClose, chi
   );
 }
 
-/** The photo, with a lens beside the finger, which hides what it points at. */
-function Stage({ photo, marks, onPoint }: { photo: HTMLCanvasElement } & Pick<PhotoDialogProps, 'marks' | 'onPoint'>) {
+/** The photo, with a lens beside the finger, which hides what it points at. `onDone` is called when that is lifted. */
+export function Stage({ photo, marks, onPoint, onDone }: { photo: HTMLCanvasElement; onDone?: () => void } & Pick<PhotoDialogProps, 'marks' | 'onPoint'>) {
   const place = useRef<HTMLDivElement>(null);
   const lens = useRef<HTMLCanvasElement>(null);
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
@@ -92,7 +92,10 @@ function Stage({ photo, marks, onPoint }: { photo: HTMLCanvasElement } & Pick<Ph
         point(event, true);
       }}
       onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && point(event, false)}
-      onPointerUp={() => setAt(null)}
+      onPointerUp={() => {
+        setAt(null);
+        onDone?.();
+      }}
       onPointerCancel={() => setAt(null)}
     >
       {marks}

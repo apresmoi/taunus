@@ -13,6 +13,7 @@ import { Segments } from '../../ui/Segments';
 import type { Brush } from '../../viewer/car/own-car';
 import { VIEWS } from '../../viewer/car/views';
 import { Dock, Reset } from './Dock';
+import { LayPhoto } from './LayPhoto';
 import { useCarState, useViewer } from './viewer';
 import styles from './Yours.module.css';
 
@@ -52,7 +53,7 @@ const BRIGHTER = 1.2; // steps by which the light of a paint from a photo can be
 function Workshop({ own, version }: { own: OwnTaunus; version: Version }) {
   const viewer = useViewer();
   const { family } = viewer;
-  const [photo, setPhoto] = useState<'paint' | 'seats' | null>(null);
+  const [photo, setPhoto] = useState<'paint' | 'seats' | 'body' | null>(null);
   const [mark, setMark] = useState<Brush['mark'] | null>(null);
   const [radius, setRadius] = useState(SIZES[1].value);
 
@@ -65,6 +66,23 @@ function Workshop({ own, version }: { own: OwnTaunus; version: Version }) {
 
   const paint = paintOf(own, family);
   const seats = VIEWS.find(({ id }) => id === 'cabin')!;
+  if (photo === 'body') {
+    return (
+      <>
+        <LayPhoto
+          paint={paint.hex}
+          onClose={() => setPhoto(null)}
+          onLaid={(laid) => {
+            changeOwn({ laid });
+            setPhoto(null);
+          }}
+        />
+        <Dock>
+          <Views />
+        </Dock>
+      </>
+    );
+  }
   return (
     <>
       <SidePanel label={t('Your Taunus')}>
@@ -125,6 +143,25 @@ function Workshop({ own, version }: { own: OwnTaunus; version: Version }) {
           </button>
         </div>
 
+        <h3 className={styles.title}>{t('Photos on the bodywork')}</h3>
+        <p>{t('What a photo shows of the car is laid on it: rust, stickers, dirt. You show where it was taken from by touching a few spots.')}</p>
+        <div className={styles.brushes}>
+          <button
+            type="button"
+            onClick={() => {
+              setMark(null);
+              setPhoto('body');
+            }}
+          >
+            {own.laid ? t('Lay on another one') : t('Lay on a photo')}
+          </button>
+          {own.laid && (
+            <button type="button" onClick={() => changeOwn({ laid: undefined })}>
+              {t('Take them off')}
+            </button>
+          )}
+        </div>
+
         <h3 className={styles.title}>{t('Seats and doors')}</h3>
         <div className={styles.row}>
           <span>{own.seats ? t('Your cloth') : t('Black, as from Ford')}</span>
@@ -158,17 +195,7 @@ function Workshop({ own, version }: { own: OwnTaunus; version: Version }) {
         </div>
       </SidePanel>
       <Dock>
-        {VIEWS.filter(({ id }) => ['left', 'right', 'front', 'rear', 'above', 'cabin'].includes(id)).map((view) => (
-          <button key={view.id} type="button" onClick={() => viewer.lookFrom(view)}>
-            {view.name}
-          </button>
-        ))}
-        <Reset
-          onReset={() => {
-            viewer.tidyUp();
-            viewer.camera.reset();
-          }}
-        />
+        <Views inside />
       </Dock>
       {photo === 'paint' && (
         <ColourFromPhoto
@@ -189,6 +216,26 @@ function Workshop({ own, version }: { own: OwnTaunus; version: Version }) {
           }}
         />
       )}
+    </>
+  );
+}
+
+/** From where to look at the car, also into it. */
+function Views({ inside = false }: { inside?: boolean }) {
+  const viewer = useViewer();
+  return (
+    <>
+      {VIEWS.filter(({ id }) => ['left', 'right', 'front', 'rear', 'above', ...(inside ? ['cabin'] : [])].includes(id)).map((view) => (
+        <button key={view.id} type="button" onClick={() => viewer.lookFrom(view)}>
+          {view.name}
+        </button>
+      ))}
+      <Reset
+        onReset={() => {
+          viewer.tidyUp();
+          viewer.camera.reset();
+        }}
+      />
     </>
   );
 }

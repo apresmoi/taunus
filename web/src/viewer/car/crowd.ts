@@ -4,6 +4,7 @@
 import {
   BufferAttribute,
   BufferGeometry,
+  type Camera,
   Color,
   DataTexture,
   DataUtils,
@@ -399,6 +400,26 @@ export class Crowd {
     const pixels = new Uint8Array(width * height * 4);
     renderer.readRenderTargetPixels(picture, 0, 0, width, height, pixels);
     return pixels;
+  }
+
+  /** Draws everything solid with another material into a picture, however far away it is. */
+  drawSolid(renderer: WebGLRenderer, camera: Camera, material: ShaderMaterial, target: WebGLRenderTarget) {
+    const { stage, passes } = this;
+    const [solid] = (this.levels[MID] ?? this.levels[FAR])!.runs;
+    solid.clear();
+    for (let piece = 0; piece < this.many; piece++) if (passes[piece] === SOLID) solid.add(piece);
+    solid.finish();
+    const parent = solid.object.parent!;
+    stage.add(solid.object);
+    stage.overrideMaterial = material;
+    const [color, alpha] = [renderer.getClearColor(new Color()), renderer.getClearAlpha()];
+    renderer.setClearColor(0x000000, 0);
+    renderer.setRenderTarget(target);
+    renderer.clear();
+    renderer.render(stage, camera);
+    renderer.setRenderTarget(null);
+    renderer.setClearColor(color, alpha);
+    parent.add(solid.object);
   }
 
   dispose() {

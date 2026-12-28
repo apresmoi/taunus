@@ -150,7 +150,7 @@ export class CarViewer {
     this.engine = new RunningEngine(this);
     this.own = new OwnCar(scene, () => this.redraw());
     this.pointed = new Pointed(canvas, layer(), signal, (x, y) => {
-      const part = scene.pick(x, y)?.part ?? null;
+      const part = this.own.isPainting ? null : (scene.pick(x, y)?.part ?? null);
       if (this.plans.isOpen && scene.point(part)) this.redraw();
       return part ? [part.name, beside(part.other) ?? ''] : null;
     });

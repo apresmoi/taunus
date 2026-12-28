@@ -1,0 +1,98 @@
+.match {
+  position: fixed;
+  top: calc(var(--head) + 8px);
+  bottom: calc(var(--bottom) + var(--under));
+  left: var(--left);
+  display: flex;
+  flex-direction: column;
+  width: min(48vw, 780px);
+  padding: 14px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 8px;
+  background: #232528;
+}
+
+.match header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.match h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.match header button {
+  width: var(--control);
+  padding: 0;
+  font-size: 20px;
+  color: var(--quiet);
+}
+
+.match footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.match footer button,
+.open {
+  display: grid;
+  align-items: center;
+  height: var(--control);
+  padding: 0 14px;
+  border-radius: 6px;
+  background: #ffffff1f;
+  cursor: pointer;
+}
+
+.match footer .main,
+.open {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.open {
+  width: fit-content;
+  margin-top: 14px;
+}
+
+.open input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.spot,
+.expected {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px #000000b3;
+  pointer-events: none;
+}
+
+.expected {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-style: dashed;
+  background: none;
+}
+
+@media (max-width: 700px) {
+  .match {
+    top: auto;
+    right: var(--right);
+    width: auto;
+    height: 54dvh;
+  }
+}

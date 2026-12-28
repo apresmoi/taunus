@@ -13,7 +13,8 @@ import { Floor } from '../look/floor';
 import { evenly, Lamps } from '../look/lamps';
 import { Light } from '../look/light';
 import { Reliefs } from '../look/relief';
-import { type Arches, KINDS, Skin } from '../look/skin';
+import { lay, type LayingOptions } from '../look/laying';
+import { type Arches, KINDS, type PhotoSkin, Skin } from '../look/skin';
 import { type Look, lookOf, PLAIN } from '../look/surface';
 import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
@@ -23,6 +24,7 @@ import { Drive, type DriveFile, type Gear } from './drive';
 import { inView } from './in-view';
 import { EDGES, makeFords, MARKERS, STROKES, VEILS } from './markers';
 import { type Hinge, type Opening, OPENINGS, type Path } from './openings';
+import type { Shot } from './match';
 import { type Paint, Paintwork, type Zone } from './paintwork';
 import { Photos } from './photos';
 import { FAR, MID, Pack, type NodeEntry, type Shape } from './pack';
@@ -590,6 +592,12 @@ export class CarScene {
     this.dress();
   }
 
+  /** Lays a photo on the bodywork. The car has to be shut, and to be shown as somebody's own. */
+  lay(photo: HTMLCanvasElement, shot: Shot, options: Omit<LayingOptions, 'size'>): PhotoSkin {
+    const size = PHONE ? { width: 1024, height: 320 } : { width: 2048, height: 640 };
+    return lay(this.renderer, this.crowd.rows as never, (camera, material, target) => this.crowd.drawSolid(this.renderer, camera, material, target), photo, shot, { ...options, size });
+  }
+
   /** The middles of the wheels on the driver's side. */
   get arches(): Arches {
     const [front, rear] = ['front', 'rear'].map((end) => this.ballOf(this.partsNamed([`tyre-${end}-left`])[0]).center);
@@ -951,6 +959,12 @@ export class CarScene {
     return [...this.pieces.keys()];
   }
 
+  /** Whether a part is on the car as it is shown now, which has not everything that its other versions have. */
+  isShown(part: CarPart): boolean {
+    const piece = this.pieces.get(part)!;
+    return piece.patches.length > 0 && isSeen(piece);
+  }
+
   /** The room that some parts take when they are laid out like this. */
   roomFor(parts: CarPart[], places: Places): Box3 {
     const room = new Box3();
@@ -1119,6 +1133,37 @@ export class CarScene {
     const { center, radius } = this.ballOf(part);
     const seen = this.firstSeen(new Ray(eye, center.clone().sub(eye).normalize()));
     return !seen || seen.part === part || seen.point.distanceTo(eye) > center.distanceTo(eye) - radius;
+  }
+
+  /** The corner of a part that lies farthest in a direction. */
+  cornerOf(part: CarPart, way: Vector3): Vector3 | null {
+    let best: Vector3 | null = null;
+    let far = -Infinity;
+    const at = new Vector3();
+    for (const { number, home } of this.pieces.get(part)!.patches) {
+      const places = this.rays.geometryOf(number).getAttribute('position');
+      for (let i = 0; i < places.count; i++) {
+        const much = at.fromBufferAttribute(places, i).applyMatrix4(home).dot(way);
+        if (much > far) [best, far] = [at.clone(), much];
+      }
+    }
+    return best;
+  }
+
+  /** The middle of a part on that of its faces which looks most towards a place, straight along the car or across it. */
+  outsideOf(part: CarPart, eye: Vector3): Vector3 {
+    const room = this.boxOf(this.pieces.get(part)!.patches);
+    const middle = room.getCenter(new Vector3());
+    const isFlat = room.getSize(new Vector3());
+    // A wheel or a handle is seen from the side, a plate from the front.
+    if (isFlat.x < isFlat.z) return middle.setX(eye.x > 0 ? room.max.x : room.min.x);
+    return middle.setZ(eye.z > 0 ? room.max.z : room.min.z);
+  }
+
+  /** Whether a spot on the car can be seen from a place, with no more than so many metres of something before it. */
+  sees(eye: Vector3, at: Vector3, slack: number): boolean {
+    const first = this.firstSeen(new Ray(eye, at.clone().sub(eye).normalize()));
+    return !first || first.point.distanceTo(eye) > at.distanceTo(eye) - slack;
   }
 
   /** The spot on the floor under a window position. Null above the horizon. */

@@ -2,8 +2,9 @@
 
 import type { OwnTaunus } from '../../data/own-taunus';
 import { Color } from 'three';
-import type { Mark } from '../look/skin';
+import type { Mark, PhotoSkin } from '../look/skin';
 import type { CarScene } from './car-scene';
+import type { Shot } from './match';
 
 export interface Brush {
   mark: Mark | 'nothing';
@@ -23,6 +24,10 @@ export class OwnCar {
     this.brush = brush;
   }
 
+  get isPainting(): boolean {
+    return this.brush !== null;
+  }
+
   /** `onPainted` gets everything that lies on the paint, whenever a stroke has ended. */
   answer(onPainted: (marks: Uint8Array) => void) {
     this.onPainted = onPainted;
@@ -35,6 +40,7 @@ export class OwnCar {
         if (own.marks) skin.painted = own.marks;
         else skin.clear();
       }
+      if (own.laid !== shown?.laid) skin.setLaid(own.laid ?? null);
       for (const which of ['seats', 'doors'] as const) {
         const cover = own[which];
         if (cover && cover !== shown?.[which]) skin.setCover(which, cover);
@@ -44,6 +50,13 @@ export class OwnCar {
     this.scene.setOwned(own && { tired: own.tired, dust: own.dust, seats: Boolean(own.seats), doors: Boolean(own.doors) });
     this.shown = own;
     this.redraw();
+  }
+
+  /** Lays a photo on the bodywork that was taken from there. */
+  lay(photo: HTMLCanvasElement, shot: Shot, paint: string, everything: boolean): PhotoSkin {
+    const laid = this.scene.lay(photo, shot, { paint: new Color(paint), everything, before: this.shown?.laid ?? null });
+    this.redraw();
+    return laid;
   }
 
   /** Puts rust or mud where it gathers on every car. */

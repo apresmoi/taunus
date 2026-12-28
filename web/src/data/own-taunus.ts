@@ -2,6 +2,7 @@
 // time. All of it is kept in this browser only.
 
 import { create } from 'zustand';
+import type { PhotoSkin } from '../viewer/look/skin';
 import type { Colour, Family } from './family';
 import { t } from '../lang';
 
@@ -24,6 +25,8 @@ export interface OwnTaunus {
   /** Rust, primer and so on that was painted on it, as viewer/look/skin.ts has it, and the colour of panels from another car. */
   marks?: Uint8Array;
   other: string;
+  /** What photos have shown of the bodywork. */
+  laid?: PhotoSkin;
   seats?: CoverPicture;
   doors?: CoverPicture;
 }

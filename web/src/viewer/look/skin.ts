@@ -2,12 +2,12 @@
 // show. It is laid over the bodywork from five sides, as pictures with the measures of the car, so it needs no unwrapped
 // model and fits every body. How much there is of each is painted or worked out roughly here, and the shader breaks it up.
 
-import { DataArrayTexture, LinearFilter, LinearMipmapLinearFilter, MathUtils, NoColorSpace, RepeatWrapping, SRGBColorSpace, Vector2, Vector3 } from 'three';
+import { DataArrayTexture, LinearFilter, LinearMipmapLinearFilter, MathUtils, RepeatWrapping, SRGBColorSpace, Vector2, Vector3 } from 'three';
 
 const { clamp, smoothstep } = MathUtils;
 
 /** In the order of the pictures: the driver's side, the other one, the front, the rear, and from above. */
-const SIDES = 5;
+export const SIDES = 5;
 /** What part of the resting car they show, in metres. */
 export const ROOM = { from: new Vector3(-1, 0, -2.5), size: new Vector3(2, 1.5, 5) };
 const [WIDE, HIGH] = [1024, 320];
@@ -22,6 +22,13 @@ export type Mark = (typeof MARKS)[number];
 export interface Arches {
   front: Vector3;
   rear: Vector3;
+}
+
+/** What photos have shown of the bodywork: the roots of the light, times how much there is of it. Its rows and sides follow each other. */
+export interface PhotoSkin {
+  width: number;
+  height: number;
+  pixels: Uint8Array;
 }
 
 /** What seats and door panels are covered with: a square picture that repeats, and how often in a metre. */
@@ -45,9 +52,7 @@ export class Skin {
   };
 
   constructor() {
-    const { marks, laid, covers } = this.uniforms;
-    for (const { value } of [marks, laid]) value.colorSpace = NoColorSpace;
-    Object.assign(covers.value, { wrapS: RepeatWrapping, wrapT: RepeatWrapping, colorSpace: SRGBColorSpace, anisotropy: 8 });
+    Object.assign(this.uniforms.covers.value, { wrapS: RepeatWrapping, wrapT: RepeatWrapping, colorSpace: SRGBColorSpace, anisotropy: 8 });
   }
 
   /** Puts so much of something in a round spot on the car, or takes everything away there. */
@@ -107,6 +112,13 @@ export class Skin {
   set painted(amounts: Uint8Array) {
     this.amounts.set(amounts.subarray(0, this.amounts.length));
     this.uniforms.marks.value.needsUpdate = true;
+  }
+
+  /** Lays on what photos have shown, or takes that away. */
+  setLaid(laid: PhotoSkin | null) {
+    const { value } = this.uniforms.laid;
+    value.dispose();
+    this.uniforms.laid.value = laid ? picturesOf(laid.pixels, laid.width, laid.height, SIDES) : picturesOf(new Uint8Array(SIDES * 4), 1, 1, SIDES);
   }
 
   /** Covers the seats or the doors with something. */

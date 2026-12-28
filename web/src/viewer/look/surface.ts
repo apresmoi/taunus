@@ -281,7 +281,10 @@ void main() {
         color = mix(color, mix(vec3(0.045, 0.014, 0.007), vec3(0.31, 0.105, 0.028), smoothstep(0.25, 0.75, 0.6 * speck + 0.4 * fine)), rust);
         normal = normalize(normal + (speck - 0.5) * 0.5 * (rust + 0.5 * lifted) * normalize(vec3(way.y + 0.3, way.z - 0.2, way.x + 0.1)));
         vec4 photo = fromFiveSides(laid, vPart, dx, dy, way);
-        color = color * (1.0 - photo.a) + photo.rgb;
+        if (photo.a > 0.004) {
+          vec3 shown = photo.rgb / photo.a;
+          color = mix(color, shown * shown, photo.a);
+        }
         float muddy = smoothstep(fine - 0.45, fine + 0.3, many.b * 1.35 - 0.25) * step(0.02, many.b);
         color = mix(color, vec3(0.19, 0.145, 0.095) * (0.8 + 0.4 * speck), 0.92 * muddy);
         float dull = max(max(max(primed, rust), 0.55 * lifted), max(0.95 * muddy, 0.8 * photo.a));
