@@ -308,6 +308,66 @@
    ],
    "step": 7
   },
+  "hazard-switch-sign": {
+   "name": "Hazard switch symbol",
+   "es": "Símbolo de balizas",
+   "id": "hazard-switch-sign",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "38"
+    }
+   ],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "double triangle in 162335",
+   "explode": [
+    0.02,
+    0.1,
+    -0.76
+   ],
+   "step": 7
+  },
+  "heated-window-switch-sign": {
+   "name": "Heated window switch symbol",
+   "es": "Símbolo de luneta térmica",
+   "id": "heated-window-switch-sign",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "37"
+    }
+   ],
+   "material": "white print",
+   "exact": "estimated",
+   "source": "window and three arrows in 162335",
+   "explode": [
+    -0.02,
+    0.1,
+    -0.76
+   ],
+   "step": 7
+  },
+  "cigar-lighter-centre": {
+   "name": "Cigar lighter centre and bezel",
+   "es": "Centro y marco del encendedor",
+   "id": "cigar-lighter-centre",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "44"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "dark centre and bezel in 162335",
+   "explode": [
+    0,
+    0.12,
+    -0.76
+   ],
+   "step": 7
+  },
   "dash-dimmer": {
    "name": "Dashboard light dimmer",
    "es": "Reóstato de luz de tablero",
@@ -864,7 +924,7 @@
    ],
    "material": "black plastic",
    "exact": "scan",
-   "source": "ends measured in up to eight photos, 5 mm; their roots 10 mm",
+   "source": "ends measured in up to eight photos, 5 mm; their roots 10 mm; paddle thickness estimated from 162335",
    "explode": [
     -0.04,
     -0.16,
@@ -1479,6 +1539,36 @@
    ],
    "step": 8
   },
+  "console-socket-contacts": {
+   "name": "Exposed USB charger contacts",
+   "es": "Contactos expuestos del cargador USB",
+   "id": "console-socket-contacts",
+   "catalogue": [],
+   "material": "steel",
+   "exact": "estimated",
+   "source": "two open ports and post in 162322",
+   "explode": [
+    0,
+    0.1,
+    -0.86
+   ],
+   "step": 8
+  },
+  "gear-lever-boot-stitching": {
+   "name": "Gear lever boot stitching",
+   "es": "Costura del guardapolvo de la palanca",
+   "id": "gear-lever-boot-stitching",
+   "catalogue": [],
+   "material": "red thread",
+   "exact": "estimated",
+   "source": "collar and rear seam in 162322; front seam inferred",
+   "explode": [
+    0,
+    0.3,
+    -0.62
+   ],
+   "step": 6
+  },
   "gear-lever-boot": {
    "name": "Gear lever boot",
    "es": "Guardapolvo de palanca de cambios",
@@ -1553,6 +1643,171 @@
     0
    ],
    "step": 16
+  },
+  "floor-mat-front-left": {
+   "name": "Left front floor mat",
+   "es": "Alfombra de goma delantera izquierda",
+   "id": "floor-mat-front-left",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "floor-mat-rear-left": {
+   "name": "Left rear floor mat",
+   "es": "Alfombra de goma trasera izquierda",
+   "id": "floor-mat-rear-left",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "floor-mat-front-right": {
+   "name": "Right front floor mat",
+   "es": "Alfombra de goma delantera derecha",
+   "id": "floor-mat-front-right",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "floor-mat-rear-right": {
+   "name": "Right rear floor mat",
+   "es": "Alfombra de goma trasera derecha",
+   "id": "floor-mat-rear-right",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "floor-mat-bridge": {
+   "name": "Rear tunnel mat",
+   "es": "Alfombra del túnel trasero",
+   "id": "floor-mat-bridge",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "mat-panel-left": {
+   "name": "Mat badge backing, left",
+   "es": "Placa de alfombra izquierda",
+   "id": "mat-panel-left",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "mat-script-left": {
+   "name": "Taunus lettering, left",
+   "es": "Inscripción Taunus izquierda",
+   "id": "mat-script-left",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "mat-panel-right": {
+   "name": "Mat badge backing, right",
+   "es": "Placa de alfombra derecha",
+   "id": "mat-panel-right",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "mat-script-right": {
+   "name": "Taunus lettering, right",
+   "es": "Inscripción Taunus derecha",
+   "id": "mat-script-right",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "mat-panel-bridge": {
+   "name": "Mat badge backing, bridge",
+   "es": "Placa de alfombra central",
+   "id": "mat-panel-bridge",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
+  },
+  "mat-script-bridge": {
+   "name": "Taunus lettering, bridge",
+   "es": "Inscripción Taunus central",
+   "id": "mat-script-bridge",
+   "catalogue": [],
+   "material": "red plastic",
+   "exact": "estimated",
+   "source": "Estimated from the footwells in 162255, 162257, 162319, 162320 and the rear tunnel in 162442",
+   "explode": [
+    0,
+    0.18,
+    0
+   ],
+   "step": 14
   },
   "sun-visor-left": {
    "name": "Sun visor, left",
@@ -2220,7 +2475,7 @@
    ],
    "material": "black vinyl",
    "exact": "scan",
-   "source": "measured on the driver's side, 3 to 5 mm",
+   "source": "measured; padding depth and lower seams estimated from 162435 and 162455 on the driver's side, 3 to 5 mm",
    "explode": [
     0.42,
     0,
@@ -2363,7 +2618,7 @@
    ],
    "material": "black vinyl",
    "exact": "scan",
-   "source": "measured on the driver's side, 3 to 5 mm, and mirrored. In the photos this side lies 13 mm further out and 8 mm higher; the rest agrees within 5 to 12 mm",
+   "source": "measured; padding depth and lower seams estimated from 162435 and 162455 on the driver's side, 3 to 5 mm, and mirrored. In the photos this side lies 13 mm further out and 8 mm higher; the rest agrees within 5 to 12 mm",
    "explode": [
     -0.42,
     0,
@@ -2542,7 +2797,7 @@
    ],
    "material": "black vinyl",
    "exact": "scan",
-   "source": "outline and seams measured, 3 to 5 mm; seen from both sides of the car, this one in photos 162312 and 162453",
+   "source": "outline and seams measured, 3 to 5 mm; padding depth estimated from 162309; seen from both sides of the car, this one in photos 162312 and 162453",
    "explode": [
     0.52,
     0,
@@ -2962,7 +3217,7 @@
    ],
    "material": "black vinyl",
    "exact": "scan",
-   "source": "outline and seams measured, 3 to 5 mm; seen from both sides of the car, this one on the open door in six photos",
+   "source": "outline and seams measured, 3 to 5 mm; padding depth estimated from 162309; seen from both sides of the car, this one on the open door in six photos",
    "explode": [
     -0.52,
     0,

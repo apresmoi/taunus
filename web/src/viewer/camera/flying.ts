@@ -1,7 +1,7 @@
 // What the cameras of all pages have in common: views that follow the pointer smoothly, and flights
 // from one view to another.
 
-import { MathUtils, type PerspectiveCamera, Quaternion, Sphere, Vector2, Vector3 } from 'three';
+import { MathUtils, type PerspectiveCamera, Quaternion, Vector2, Vector3 } from 'three';
 
 const { lerp, radToDeg } = MathUtils;
 
@@ -107,12 +107,6 @@ export abstract class FlyingCamera {
     this.changed = false;
     this.apply(pose);
     return true;
-  }
-
-  /** A ball around what is in view at the depth of the target. */
-  get seen(): Sphere {
-    const { target, distance, focal } = this.drawn;
-    return new Sphere(target, (distance * Math.max(this.size.width, this.size.height)) / 2 / focal);
   }
 
   protected destination(): Pose {

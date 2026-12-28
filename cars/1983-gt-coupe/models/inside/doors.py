@@ -4,7 +4,7 @@ import numpy as np
 import measurements as M
 from part import Part
 from room import skin_x
-from shapes import (Frame, area, box, curve, cylinder, disc, ease, grown, hexagon, hull, join, loft, merge, outline, plate, rect, resample, rod, round_corners,
+from shapes import (Frame, area, as_solid, box, curve, cylinder, disc, ease, grown, hexagon, hull, join, loft, merge, outline, plate, rect, resample, rod, round_corners,
                     screw, skin, slot, smooth, soft_max, sweep, tube, turned, unit, vec)
 
 SIDE = Frame((M.DOOR_TRIM_X, 0, 0), x=(0, 0, 1), y=(0, 1, 0))       # x along the car, y up, z into the cabin; the trim's face is z = 0
@@ -16,9 +16,26 @@ def trim_shape():
     return outline(M.DOOR_TRIM[::-1], M.DOOR_TRIM_ROUND[::-1], 4)
 
 
-def band(upper, lower):
-    a, b = smooth(upper, 22), smooth(lower, 22)
-    return outline(np.vstack([a, b[::-1]])[::-1])
+def padding(upper, lower, height):
+    """Rounded vinyl between two welds. Crown and rolled edges estimated from 162309 and 162435."""
+    def edge(points):
+        line = smooth(points, 10)
+        d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+        return np.column_stack([np.interp(np.linspace(0, d[-1], int(d[-1] / 40) + 2), d, v) for v in line.T])
+
+    a, b = edge(upper), edge(lower)
+    n = max(len(a), len(b))
+    def match(line):
+        return np.column_stack([np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(line)), v) for v in line.T])
+
+    rows = []
+    for top, bottom in zip(match(a), match(b)):
+        span = np.linalg.norm(top - bottom)
+        roll = min(.42, 16 / span)
+        profile = [(0, -1), (0, .2), (.12 * roll, .46), (.36 * roll, .72), (roll, .92)]
+        section = profile + [(.5, 1)] + [(1 - t, h) for t, h in profile[::-1]]
+        rows.append([(*((1 - t) * top + t * bottom), max(-1, h * height)) for t, h in section])
+    return as_solid(loft(rows))
 
 
 def trim():
@@ -27,7 +44,15 @@ def trim():
     shape = trim_shape() - rect(z0 + 2, z1 - 2, y0 + 2, y1 - 2, 6) - rect(s0 + 6, s1 - 6, s2 + 6, s3 - 6, 4)
     body = [plate(shape, -M.DOOR_TRIM_THICK, 0, 1.2)]
     keep = trim_shape() - rect(z0 - 5, z1 + 5, y0 - 5, y1 + 5, 6) - rect(s0 - 1, s1 + 1, s2 - 1, s3 + 1, 4) - disc(17, M.WINDER, 24)
-    body += [plate(grown(band(*edges), -.8) ^ keep, -.5, 2.6, 2) for edges in M.DOOR_BANDS]
+    # Between the measured welt lines the broad panels puff out. Leave the welds recessed.
+    _, middle, foot = M.DOOR_BANDS
+    pads = [padding(*edges, h) for edges, h in zip(M.DOOR_BANDS, (7, 5, 7))]
+    pads += [padding([(-474, 831), (534, 831)], [(-474, 794), (310, 785), (380, 786), (534, 793)], 8),
+             padding([(-475, 758), (-234, 753), (187, 748), (352, 748), (400, 722)],
+                     [(-475, 690), (-206, 672), (140, 668), (405, 663)], 10),
+             padding([(z, y - 2) for z, y in middle[1]], [(z, y + 3) for z, y in foot[0]], 9),
+             padding([(z, y - 3) for z, y in foot[1]], [(-478, 416), (410, 392)], 6)]
+    body.extend(pad ^ plate(keep, -2, 14) for pad in pads)
     return SIDE.put(join(*body))
 
 
@@ -275,7 +300,7 @@ def parts():
         own = (lambda m: merge(m)) if s > 0 else (lambda m: merge(m).mirrored())
         turn = M.WINDER_HANDLE["turn"][side]
         both = "; seen from both sides of the car, " + ("this one in photos 162312 and 162453" if s > 0 else "this one on the open door in six photos")
-        yield Part(f"door-trim-{lr}", f"Door trim panel, {lr}", f"Panel tapizado de puerta {es}", own(trim()), "black vinyl", "scan", "outline and seams measured, 3 to 5 mm" + both, [(63, "43")], id="door-trim", door=side)
+        yield Part(f"door-trim-{lr}", f"Door trim panel, {lr}", f"Panel tapizado de puerta {es}", own(trim()), "black vinyl", "scan", "outline and seams measured, 3 to 5 mm; padding depth estimated from 162309" + both, [(63, "43")], id="door-trim", door=side)
         yield Part(f"door-rail-{lr}", f"Wooden door rail, {lr}", f"Baguette de madera de puerta {es}", own(rail()), "varnished wood", "scan", "measured, 4 mm; solid wood, not an original part" + both, [(63, "49")], id="door-rail", door=side)
         yield Part(f"door-armrest-{lr}", f"Armrest, {lr}", f"Apoyabrazo {'izquierdo' if s > 0 else 'derecho'}", own(armrest()), "black vinyl", "scan", "measured, 4 mm" + both, [(63, "36")], id="door-armrest", door=side, crease=55)
         yield Part(f"door-inside-handle-{lr}", f"Inside door handle, {lr}", f"Manija interior de puerta {es}", own(inside_handle()), "black plastic", "scan", "cup measured, 3 mm; the lever from the drawing" + both, [(71, "21"), (71, "22"), (71, "24")], id="door-inside-handle", door=side)

@@ -6,6 +6,7 @@ import { createStore } from 'zustand/vanilla';
 import { fileOf } from '../../cars/car';
 import type { Car } from '../../cars/types';
 import { type Alignment, loadAlignment } from '../../data/alignment';
+import { type Family, loadFamily, type Sold, soldAs } from '../../data/family';
 import { Failing } from '../../data/failing';
 import { listen } from '../camera/input';
 import { Orbit, type Side } from '../camera/orbit';
@@ -52,9 +53,11 @@ export interface CarState {
   running: boolean;
   /** Null until one is chosen. */
   gear: Gear | null;
+  /** The version and the paint that it is shown in. Null for the owner's car as it is. */
+  sold: Sold | null;
 }
 
-const AT_REST: CarState = { glass: false, open: [], systems: [], named: false, off: [], aside: false, running: false, gear: null };
+const AT_REST: CarState = { glass: false, open: [], systems: [], named: false, off: [], aside: false, running: false, gear: null, sold: null };
 
 /** What only the page can do. */
 export interface Requests {
@@ -104,12 +107,15 @@ export class CarViewer {
     const canvas = addCanvas(host, '3D model of the car', signal);
     const scene = makeScene(canvas);
     signal.addEventListener('abort', () => scene.dispose());
-    const [alignment] = await Promise.all([
+    let viewer: CarViewer | null = null;
+    const [alignment, family] = await Promise.all([
       loadAlignment(car),
-      scene.load(fileOf(car, ''), car.has.ownModels ? 'private/models/models.json' : 'models/models.json', onProgress, signal),
+      loadFamily(),
+      scene.load(fileOf(car, ''), car.has.ownModels ? 'private/models/models.json' : 'models/models.json', onProgress, () => viewer?.redraw(), signal),
     ]);
     signal.throwIfAborted();
-    return new CarViewer(scene, canvas, host, covers, alignment, signal);
+    viewer = new CarViewer(scene, canvas, host, covers, alignment, family, car, signal);
+    return viewer;
   }
 
   private constructor(
@@ -118,6 +124,8 @@ export class CarViewer {
     host: HTMLElement,
     private readonly covers: Covers,
     alignment: Alignment | null,
+    readonly family: Family,
+    private readonly car: Car,
     signal: AbortSignal,
   ) {
     const layer = () => addLayer(host, signal);
@@ -140,7 +148,7 @@ export class CarViewer {
     this.listen(signal);
     this.resize();
     // The pictures are large, so the car does not wait for them.
-    scene.loadPaint(() => this.redraw()).catch(console.error);
+    scene.loadPhotos().catch((error) => signal.aborted || console.error(error));
   }
 
   private listen(signal: AbortSignal) {
@@ -156,7 +164,10 @@ export class CarViewer {
       },
       onHover: (x, y) => (plans.isOpen && !plans.showsParts ? plans.point(x, y) : this.pointed.moveTo(x, y)),
     }, signal);
-    canvas.addEventListener('webglcontextrestored', () => this.redraw(), { signal });
+    canvas.addEventListener('webglcontextrestored', () => {
+      scene.restore();
+      this.redraw();
+    }, { signal });
     const size = new ResizeObserver(() => this.resize());
     size.observe(canvas);
     covers.onChange = () => this.resize();
@@ -205,7 +216,7 @@ export class CarViewer {
     const changed = camera.update(seconds) || due.picture;
     if (changed || this.refining) {
       due.picture = false;
-      this.refining = scene.render(changed, camera.seen);
+      this.refining = scene.render(changed, seconds);
     }
     if (changed) {
       this.tags.update();
@@ -231,6 +242,7 @@ export class CarViewer {
   /** Puts the car together as it stands in the yard, seen from where one sees it first. A tab of the page begins with this. */
   start(tab: 'car' | 'plans' | 'diagnose' | 'compare' | 'microphones') {
     this.wholeCar = tab === 'car';
+    if (!this.wholeCar) this.showAs(soldAs(this.family, this.car, new URLSearchParams()));
     this.nameEverything(this.state.getState().named);
     this.diagnosis.end();
     this.comparison?.end();
@@ -278,12 +290,29 @@ export class CarViewer {
     this.redraw();
   }
 
+  /** Shows the car as Ford sold one of its versions, in one of the paints. Null shows the owner's as it is. */
+  showAs(sold: Sold | null) {
+    const before = this.state.getState().sold;
+    if (sold?.version === before?.version && sold?.colour === before?.colour) return;
+    this.state.setState({ sold });
+    const paint = sold && this.family.colours[sold.colour];
+    this.scene.setPaint(paint && { ...paint, metallic: paint.kind === 'metallic', stripe: sold.version.stripes?.[sold.colour] }, sold?.version.version ?? null);
+    this.redraw();
+  }
+
+  /** The same as it left the factory. */
+  get asNew(): Sold | null {
+    const { version: id, colour } = this.car.factory ?? {};
+    const version = this.family.versions.find((one) => one.id === id);
+    return version && colour ? { version, colour } : null;
+  }
+
   lookFrom({ azimuth, polar, at, open }: View) {
     const side: Side = { azimuth: degToRad(azimuth), polar: degToRad(polar) };
     if (!at) return this.camera.lookFrom(side);
     if (!this.inside.size) this.setGlass(false);
     if (open) this.setOpen(open, true);
-    this.camera.showBall(new Vector3(...at.center), at.radius, 0.85, side);
+    this.camera.showBall(new Vector3(...at.center), at.radius, 0.85, side, at.farthest);
   }
 
   // Parts

@@ -1,0 +1,1480 @@
+{
+  "parts": {
+    "hood": {
+      "name": "Hood",
+      "es": "Capó",
+      "id": "hood",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.9,
+        0.15
+      ],
+      "step": 1
+    },
+    "hood-rod": {
+      "name": "Hood support rod",
+      "es": "Varilla del capó",
+      "id": "hood-rod",
+      "catalogue": [],
+      "material": "steel and rubber",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.35,
+        0.2
+      ],
+      "step": 2
+    },
+    "hood-catch": {
+      "name": "Hood striker, spring and safety hook",
+      "es": "Perno, resorte y gancho de seguridad del capó",
+      "id": "hood-catch",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        -0.18,
+        0.15
+      ],
+      "step": 2,
+      "parent": "hood"
+    },
+    "boot-lid": {
+      "name": "Boot lid",
+      "es": "Tapa de baúl",
+      "id": "boot-lid",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.6,
+        -0.55
+      ],
+      "step": 1
+    },
+    "driver-door": {
+      "name": "Driver's door",
+      "es": "Puerta del conductor",
+      "id": "front-door",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.85,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "driver-door-window": {
+      "name": "Door window, left",
+      "es": "Cristal de puerta izquierda",
+      "id": "door-window",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "16"
+        }
+      ],
+      "material": "glass",
+      "exact": "scan",
+      "source": "Traced in four photos, guide and wipe sections estimated to fit the moving glass",
+      "explode": [
+        0.18,
+        0.1,
+        0
+      ],
+      "step": 3,
+      "parent": "driver-door"
+    },
+    "driver-door-handle": {
+      "name": "Door handle, left",
+      "es": "Manija exterior de puerta izquierda",
+      "id": "door-handle",
+      "catalogue": [],
+      "material": "chromed metal",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.15,
+        0,
+        0
+      ],
+      "step": 3,
+      "parent": "driver-door"
+    },
+    "driver-door-mirror": {
+      "name": "Door mirror, left",
+      "es": "Espejo retrovisor exterior izquierdo",
+      "id": "door-mirror",
+      "catalogue": [],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.22,
+        0.08,
+        0
+      ],
+      "step": 3,
+      "parent": "driver-door"
+    },
+    "passenger-door": {
+      "name": "Passenger's door",
+      "es": "Puerta del acompañante",
+      "id": "front-door",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.85,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "passenger-door-window": {
+      "name": "Door window, right",
+      "es": "Cristal de puerta derecha",
+      "id": "door-window",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "16"
+        }
+      ],
+      "material": "glass",
+      "exact": "scan",
+      "source": "Traced in four photos, guide and wipe sections estimated to fit the moving glass",
+      "explode": [
+        -0.18,
+        0.1,
+        0
+      ],
+      "step": 3,
+      "parent": "passenger-door"
+    },
+    "passenger-door-handle": {
+      "name": "Door handle, right",
+      "es": "Manija exterior de puerta derecha",
+      "id": "door-handle",
+      "catalogue": [],
+      "material": "chromed metal",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.15,
+        0,
+        0
+      ],
+      "step": 3,
+      "parent": "passenger-door"
+    },
+    "front-fender-left": {
+      "name": "Front fender, left",
+      "es": "Guardabarro delantero izquierdo",
+      "id": "front-fender",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.55,
+        0,
+        0.25
+      ],
+      "step": 4
+    },
+    "front-fender-right": {
+      "name": "Front fender, right",
+      "es": "Guardabarro delantero derecho",
+      "id": "front-fender",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.55,
+        0,
+        0.25
+      ],
+      "step": 4
+    },
+    "rear-fender-left": {
+      "name": "Rear quarter panel, left",
+      "es": "Panel lateral trasero izquierdo",
+      "id": "rear-fender",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.6,
+        0,
+        -0.25
+      ],
+      "step": 6
+    },
+    "rear-fender-right": {
+      "name": "Rear quarter panel, right",
+      "es": "Panel lateral trasero derecho",
+      "id": "rear-fender",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.6,
+        0,
+        -0.25
+      ],
+      "step": 6
+    },
+    "fuel-flap": {
+      "name": "Fuel flap",
+      "es": "Tapa del tubo de llenado de combustible",
+      "id": "fuel-flap",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.75,
+        0,
+        -0.25
+      ],
+      "step": 2
+    },
+    "roof": {
+      "name": "Roof",
+      "es": "Techo",
+      "id": "roof",
+      "catalogue": [
+        {
+          "page": 102,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Edges measured, crown fitted to outlines; no photo shows it from above",
+      "explode": [
+        0,
+        1.1,
+        0
+      ],
+      "step": 6
+    },
+    "cowl": {
+      "name": "Cowl panel",
+      "es": "Panel superior torpedo",
+      "id": "cowl",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.55,
+        0.3
+      ],
+      "step": 5
+    },
+    "front-panel": {
+      "name": "Front skirt",
+      "es": "Panel inferior - parrilla radiador",
+      "id": "front-panel",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        -0.1,
+        0.45
+      ],
+      "step": 4
+    },
+    "rear-panel": {
+      "name": "Rear skirt",
+      "es": "Panel trasero inferior",
+      "id": "rear-panel",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        -0.1,
+        -0.45
+      ],
+      "step": 5
+    },
+    "sill-left": {
+      "name": "Sill, left",
+      "es": "Zócalo izquierdo",
+      "id": "sill",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.45,
+        -0.15,
+        0
+      ],
+      "step": 6
+    },
+    "sill-right": {
+      "name": "Sill, right",
+      "es": "Zócalo derecho",
+      "id": "sill",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.45,
+        -0.15,
+        0
+      ],
+      "step": 6
+    },
+    "door-frame-left": {
+      "name": "Door frame and seal, left",
+      "es": "Marco y burlete de puerta izquierdo",
+      "id": "door-frame",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 7
+    },
+    "door-frame-right": {
+      "name": "Door frame and seal, right",
+      "es": "Marco y burlete de puerta derecho",
+      "id": "door-frame",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.3,
+        0,
+        0
+      ],
+      "step": 7
+    },
+    "boot-frame": {
+      "name": "Boot opening and seal",
+      "es": "Marco y burlete de baúl",
+      "id": "boot-frame",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.3,
+        -0.3
+      ],
+      "step": 6
+    },
+    "boot-well": {
+      "name": "Boot floor",
+      "es": "Piso de baúl",
+      "id": "boot-well",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        -0.35,
+        -0.2
+      ],
+      "step": 7
+    },
+    "engine-bay-edges": {
+      "name": "Engine bay edges",
+      "es": "Bordes del compartimiento motor",
+      "id": "engine-bay-edges",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.3,
+        0.1
+      ],
+      "step": 5
+    },
+    "front-wheel-house-left": {
+      "name": "Front wheel house, left",
+      "es": "Guardapolvo izquierdo",
+      "id": "front-wheel-house",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.25,
+        0.1,
+        0.1
+      ],
+      "step": 7
+    },
+    "front-wheel-house-right": {
+      "name": "Front wheel house, right",
+      "es": "Guardapolvo derecho",
+      "id": "front-wheel-house",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.25,
+        0.1,
+        0.1
+      ],
+      "step": 7
+    },
+    "rear-wheel-house-left": {
+      "name": "Rear wheel house, left",
+      "es": "Pasarruedas trasero izquierdo",
+      "id": "rear-wheel-house",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.25,
+        0.1,
+        -0.1
+      ],
+      "step": 7
+    },
+    "rear-wheel-house-right": {
+      "name": "Rear wheel house, right",
+      "es": "Pasarruedas trasero derecho",
+      "id": "rear-wheel-house",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.25,
+        0.1,
+        -0.1
+      ],
+      "step": 7
+    },
+    "drip-rail-left": {
+      "name": "Drip rail, left",
+      "es": "Gotero lateral izquierdo",
+      "id": "drip-rail",
+      "catalogue": [
+        {
+          "page": 102,
+          "fig": "4"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Traced in three photos",
+      "explode": [
+        0.25,
+        0.45,
+        0
+      ],
+      "step": 5
+    },
+    "drip-rail-right": {
+      "name": "Drip rail, right",
+      "es": "Gotero lateral derecho",
+      "id": "drip-rail",
+      "catalogue": [
+        {
+          "page": 102,
+          "fig": "4"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Traced in three photos",
+      "explode": [
+        -0.25,
+        0.45,
+        0
+      ],
+      "step": 5
+    },
+    "lamp-panel": {
+      "name": "Lamp panel",
+      "es": "Soporte de radiador",
+      "id": "lamp-panel",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        0.2
+      ],
+      "step": 6
+    },
+    "windscreen": {
+      "name": "Windscreen",
+      "es": "Parabrisas",
+      "id": "windscreen",
+      "catalogue": [
+        {
+          "page": 43,
+          "fig": "1"
+        }
+      ],
+      "material": "glass",
+      "exact": "scan",
+      "source": "Opening traced in three photos, its bow is a guess",
+      "explode": [
+        0,
+        0.55,
+        0.6
+      ],
+      "step": 4
+    },
+    "rear-window": {
+      "name": "Rear window",
+      "es": "Luneta",
+      "id": "rear-window",
+      "catalogue": [
+        {
+          "page": 91,
+          "fig": "1"
+        }
+      ],
+      "material": "glass",
+      "exact": "scan",
+      "source": "Opening traced in four photos",
+      "explode": [
+        0,
+        0.7,
+        -0.35
+      ],
+      "step": 4
+    },
+    "rear-side-window-left": {
+      "name": "Rear side window, left",
+      "es": "Ventana lateral trasera izquierda",
+      "id": "rear-side-window",
+      "catalogue": [
+        {
+          "page": 88,
+          "fig": "1"
+        }
+      ],
+      "material": "glass",
+      "exact": "scan",
+      "source": "Opening traced in three photos. The section of the pop-out window seal is estimated",
+      "explode": [
+        0.45,
+        0.1,
+        0
+      ],
+      "step": 4
+    },
+    "rear-side-window-right": {
+      "name": "Rear side window, right",
+      "es": "Ventana lateral trasera derecha",
+      "id": "rear-side-window",
+      "catalogue": [
+        {
+          "page": 88,
+          "fig": "1"
+        }
+      ],
+      "material": "glass",
+      "exact": "scan",
+      "source": "Opening traced in three photos. The section of the pop-out window seal is estimated",
+      "explode": [
+        -0.45,
+        0.1,
+        0
+      ],
+      "step": 4
+    },
+    "headlamp-left": {
+      "name": "Headlamp, left",
+      "es": "Faro delantero izquierdo",
+      "id": "headlamp",
+      "catalogue": [
+        {
+          "page": 201,
+          "fig": "1"
+        }
+      ],
+      "material": "clear glass",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.05,
+        0,
+        0.4
+      ],
+      "step": 3
+    },
+    "headlamp-right": {
+      "name": "Headlamp, right",
+      "es": "Faro delantero derecho",
+      "id": "headlamp",
+      "catalogue": [
+        {
+          "page": 201,
+          "fig": "1"
+        }
+      ],
+      "material": "clear glass",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.05,
+        0,
+        0.4
+      ],
+      "step": 3
+    },
+    "fog-lamp-left": {
+      "name": "Driving lamp, left",
+      "es": "Proyector de profundidad izquierdo",
+      "id": "fog-lamp",
+      "catalogue": [
+        {
+          "page": 201,
+          "fig": "11"
+        }
+      ],
+      "material": "clear glass",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        0.62
+      ],
+      "step": 2,
+      "versions": [
+        "gt",
+        "gt-sp",
+        "gxl"
+      ]
+    },
+    "fog-lamp-right": {
+      "name": "Driving lamp, right",
+      "es": "Proyector de profundidad derecho",
+      "id": "fog-lamp",
+      "catalogue": [
+        {
+          "page": 201,
+          "fig": "11"
+        }
+      ],
+      "material": "clear glass",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        0.62
+      ],
+      "step": 2,
+      "versions": [
+        "gt",
+        "gt-sp",
+        "gxl"
+      ]
+    },
+    "indicator-left": {
+      "name": "Front indicator, left",
+      "es": "Faro de giro delantero izquierdo",
+      "id": "indicator",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "1"
+        }
+      ],
+      "material": "orange plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.15,
+        0,
+        0.42
+      ],
+      "step": 3
+    },
+    "indicator-right": {
+      "name": "Front indicator, right",
+      "es": "Faro de giro delantero derecho",
+      "id": "indicator",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "1"
+        }
+      ],
+      "material": "orange plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.15,
+        0,
+        0.42
+      ],
+      "step": 3
+    },
+    "grille": {
+      "name": "Grille and badge",
+      "es": "Parrilla de radiador y emblema",
+      "id": "grille",
+      "catalogue": [
+        {
+          "page": 27,
+          "fig": "3"
+        }
+      ],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        0.48
+      ],
+      "step": 3,
+      "versions": [
+        "gt"
+      ]
+    },
+    "front-bumper": {
+      "name": "Front bumper and overriders",
+      "es": "Paragolpe delantero y uñas",
+      "id": "front-bumper",
+      "catalogue": [],
+      "material": "chromed steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        0.8
+      ],
+      "step": 1
+    },
+    "front-plate": {
+      "name": "Front number plate holder",
+      "es": "Soporte de placa patente delantera",
+      "id": "number-plate",
+      "catalogue": [],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        0.95
+      ],
+      "step": 1
+    },
+    "tail-lamp-left": {
+      "name": "Tail lamp, left",
+      "es": "Faro trasero izquierdo",
+      "id": "tail-lamp",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "8"
+        }
+      ],
+      "material": "orange and red plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.15,
+        0,
+        -0.4
+      ],
+      "step": 3
+    },
+    "tail-lamp-right": {
+      "name": "Tail lamp, right",
+      "es": "Faro trasero derecho",
+      "id": "tail-lamp",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "8"
+        }
+      ],
+      "material": "orange and red plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.15,
+        0,
+        -0.4
+      ],
+      "step": 3
+    },
+    "rear-bumper": {
+      "name": "Rear bumper, overriders and plate lamps",
+      "es": "Paragolpe trasero, uñas y luces de patente",
+      "id": "rear-bumper",
+      "catalogue": [],
+      "material": "chromed steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        -0.75
+      ],
+      "step": 1
+    },
+    "rear-plate": {
+      "name": "Rear number plate holder",
+      "es": "Soporte de placa patente trasera",
+      "id": "number-plate",
+      "catalogue": [],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        -0.25
+      ],
+      "step": 2
+    },
+    "boot-badges": {
+      "name": "Badges and boot lock",
+      "es": "Emblemas y cerradura de baúl",
+      "id": "boot-badges",
+      "catalogue": [],
+      "material": "chromed metal",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        -0.18
+      ],
+      "step": 2,
+      "parent": "boot-lid",
+      "versions": [
+        "gt",
+        "gt-sp"
+      ]
+    },
+    "wiper-right": {
+      "name": "Wiper, right",
+      "es": "Limpiaparabrisas derecho",
+      "id": "wiper",
+      "catalogue": [],
+      "material": "black metal and rubber",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.45,
+        0.65
+      ],
+      "step": 1
+    },
+    "wiper-left": {
+      "name": "Wiper, left",
+      "es": "Limpiaparabrisas izquierdo",
+      "id": "wiper",
+      "catalogue": [],
+      "material": "black metal and rubber",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0,
+        0.45,
+        0.65
+      ],
+      "step": 1
+    },
+    "aerial": {
+      "name": "Aerial",
+      "es": "Antena",
+      "id": "aerial",
+      "catalogue": [],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.1,
+        0.45,
+        0.2
+      ],
+      "step": 1
+    },
+    "wheel-front-left": {
+      "name": "Pressed sports wheel",
+      "es": "Llanta deportiva",
+      "id": "wheel",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.7,
+        0,
+        0.1
+      ],
+      "step": 2,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    },
+    "wheel-nuts-front-left": {
+      "name": "Wheel nuts, front left",
+      "es": "Tuercas de rueda delantera izquierda",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1
+    },
+    "tyre-front-left": {
+      "name": "Tyre",
+      "es": "Neumático",
+      "id": "tyre",
+      "catalogue": [],
+      "material": "rubber",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.95,
+        0,
+        0.1
+      ],
+      "step": 1
+    },
+    "wheel-front-right": {
+      "name": "Pressed sports wheel",
+      "es": "Llanta deportiva",
+      "id": "wheel",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.7,
+        0,
+        0.1
+      ],
+      "step": 2,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    },
+    "wheel-nuts-front-right": {
+      "name": "Wheel nuts, front right",
+      "es": "Tuercas de rueda delantera derecha",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1
+    },
+    "tyre-front-right": {
+      "name": "Tyre",
+      "es": "Neumático",
+      "id": "tyre",
+      "catalogue": [],
+      "material": "rubber",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.95,
+        0,
+        0.1
+      ],
+      "step": 1
+    },
+    "wheel-rear-left": {
+      "name": "Pressed sports wheel",
+      "es": "Llanta deportiva",
+      "id": "wheel",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.7,
+        0,
+        -0.1
+      ],
+      "step": 2,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    },
+    "wheel-nuts-rear-left": {
+      "name": "Wheel nuts, rear left",
+      "es": "Tuercas de rueda trasera izquierda",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1
+    },
+    "tyre-rear-left": {
+      "name": "Tyre",
+      "es": "Neumático",
+      "id": "tyre",
+      "catalogue": [],
+      "material": "rubber",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.95,
+        0,
+        -0.1
+      ],
+      "step": 1
+    },
+    "wheel-rear-right": {
+      "name": "Pressed sports wheel",
+      "es": "Llanta deportiva",
+      "id": "wheel",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.7,
+        0,
+        -0.1
+      ],
+      "step": 2,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    },
+    "wheel-nuts-rear-right": {
+      "name": "Wheel nuts, rear right",
+      "es": "Tuercas de rueda trasera derecha",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1
+    },
+    "tyre-rear-right": {
+      "name": "Tyre",
+      "es": "Neumático",
+      "id": "tyre",
+      "catalogue": [],
+      "material": "rubber",
+      "exact": "estimated",
+      "source": "[g] Adapted from measured 1983 coupé. [d] Ford 13, [p] AR10,71 and EU06. See measurements.py.",
+      "explode": [
+        -0.95,
+        0,
+        -0.1
+      ],
+      "step": 1
+    },
+    "grille-gt-sp": {
+      "name": "Grille gt-sp",
+      "es": "Parrilla gt-sp",
+      "id": "grille-gt-sp",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt-sp"
+      ]
+    },
+    "grille-gxl": {
+      "name": "Grille gxl",
+      "es": "Parrilla gxl",
+      "id": "grille-gxl",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gxl"
+      ]
+    },
+    "tail-blackout": {
+      "name": "Satin black tail panel",
+      "es": "Panel negro satinado",
+      "id": "tail-blackout",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "parent": "boot-lid",
+      "versions": [
+        "gt",
+        "gt-sp"
+      ],
+      "lift": [
+        0,
+        0,
+        -0.0025
+      ]
+    },
+    "sp-left": {
+      "name": "SP emblem",
+      "es": "Emblema SP",
+      "id": "sp-left",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt-sp"
+      ]
+    },
+    "sp-right": {
+      "name": "SP emblem",
+      "es": "Emblema SP",
+      "id": "sp-right",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt-sp"
+      ]
+    },
+    "wheel-front-left-sp": {
+      "name": "Chrome sports wheel",
+      "es": "Llanta cromada",
+      "id": "wheel-front-left-sp",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt-sp"
+      ]
+    },
+    "wheel-front-right-sp": {
+      "name": "Chrome sports wheel",
+      "es": "Llanta cromada",
+      "id": "wheel-front-right-sp",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt-sp"
+      ]
+    },
+    "wheel-rear-left-sp": {
+      "name": "Chrome sports wheel",
+      "es": "Llanta cromada",
+      "id": "wheel-rear-left-sp",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt-sp"
+      ]
+    },
+    "wheel-rear-right-sp": {
+      "name": "Chrome sports wheel",
+      "es": "Llanta cromada",
+      "id": "wheel-rear-right-sp",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt-sp"
+      ]
+    },
+    "wing-shield-left": {
+      "name": "Engine shield",
+      "es": "Escudo del motor",
+      "id": "wing-shield-left",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    },
+    "wing-shield-right": {
+      "name": "Engine shield",
+      "es": "Escudo del motor",
+      "id": "wing-shield-right",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    },
+    "boot-badges-gxl": {
+      "name": "GXL badges",
+      "es": "Emblemas GXL",
+      "id": "boot-badges-gxl",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "parent": "boot-lid",
+      "versions": [
+        "gxl"
+      ]
+    },
+    "front-guard-trim": {
+      "name": "Bright guard edges",
+      "es": "Bordes cromados de uñas",
+      "id": "front-guard-trim",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    },
+    "rear-guard-trim": {
+      "name": "Bright guard edges",
+      "es": "Bordes cromados de uñas",
+      "id": "rear-guard-trim",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "[p] AR00,10,71. [g] dimensions",
+      "explode": [
+        0,
+        0.16,
+        0
+      ],
+      "step": 1,
+      "versions": [
+        "gt",
+        "gxl"
+      ]
+    }
+  },
+  "stripes": [
+    {
+      "versions": [
+        "gt-sp"
+      ],
+      "place": "side",
+      "height": [
+        0.24,
+        0.446
+      ],
+      "along": [
+        -2.19,
+        1.94
+      ],
+      "colour": "second"
+    },
+    {
+      "versions": [
+        "gt-sp"
+      ],
+      "place": "side",
+      "height": [
+        0.446,
+        0.456
+      ],
+      "along": [
+        -2.19,
+        1.94
+      ],
+      "colour": "#f2f2ee"
+    },
+    {
+      "versions": [
+        "gt-sp"
+      ],
+      "place": "side",
+      "height": [
+        0.456,
+        0.494
+      ],
+      "along": [
+        -2.19,
+        1.94
+      ],
+      "colour": "second"
+    },
+    {
+      "versions": [
+        "gt-sp"
+      ],
+      "place": "hood",
+      "height": [
+        0.73,
+        0.95
+      ],
+      "along": [
+        0.763,
+        2.04
+      ],
+      "colour": "second"
+    },
+    {
+      "versions": [
+        "gt-sp"
+      ],
+      "place": "boot-lid",
+      "height": [
+        0.86,
+        1.01
+      ],
+      "along": [
+        -2.209,
+        -1.795
+      ],
+      "colour": "second"
+    }
+  ]
+}

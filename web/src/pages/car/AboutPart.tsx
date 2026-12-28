@@ -5,7 +5,7 @@ import { loadGuide } from '../../data/guide';
 import { PartCard } from '../../features/parts/PartCard';
 import { keyOf } from '../../viewer/car/apart';
 import { chosenIn } from './chosen';
-import { planPath, useCarState, useGo, useViewer } from './viewer';
+import { planPath, useCarState, useGo, useViewer, withPart } from './viewer';
 
 const CONNECTED = 6; // neighbours of a part to name on its card
 
@@ -33,8 +33,8 @@ export function AboutPart({ onPlans }: { onPlans: boolean }) {
     run: () => {
       const unit = onPlans ? viewer.plans.unitOf(other) : null;
       if (unit) go(`${planPath(viewer.plans.planOf(unit), unit)}?part=${keyOf(other)}`);
-      else setAddress({ part: keyOf(other) }, { replace: true });
+      else setAddress((now) => withPart(now, keyOf(other)), { replace: true });
     },
   }));
-  return <PartCard part={info} guide={guide} actions={actions} connected={connected} onProblem={({ id }) => go(`diagnose/${id}`)} onClose={() => setAddress({}, { replace: true })} over={!onPlans} />;
+  return <PartCard part={info} guide={guide} actions={actions} connected={connected} onProblem={({ id }) => go(`diagnose/${id}`)} onClose={() => setAddress((now) => withPart(now, null), { replace: true })} over={!onPlans} />;
 }

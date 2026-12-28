@@ -399,7 +399,9 @@ def grille():
     wide, low, high = M.SLATS
     middle = rect(-wide + .005, wide - .005, low + .004, high - .004, .004, 2)
     pods = [rect(sign * .280 - .096, sign * .280 + .096, .581, .689, .005, 2) for sign in (1, -1)]
-    loops = [[(ring(nose(q)[0]), edge)] for q in (rect(-half, half, y0, y1, .005, 2), middle, *pods)]
+    fog_pods = getattr(M, "GRILLE_FOG_PODS", True)
+    apertures = (middle, *pods) if fog_pods else (middle,)
+    loops = [[(ring(nose(q)[0]), edge)] for q in (rect(-half, half, y0, y1, .005, 2), *apertures)]
     panel(part, TRIM, chart, loops, step=.06)
     x = np.linspace(-wide, wide, 9)
     for centre in (.6538, .6096):                          # two broad slats
@@ -411,7 +413,7 @@ def grille():
     for at in (-.083, 0, .083):
         p, _ = nose(np.array([[at, .629]]))
         part.block(TRIM, (at - .002, low, p[0, 2] - .040), (at + .002, high, p[0, 2] - .006), .0013)
-    for sign in (1, -1):                                   # the plates that carry the fog lamps
+    for sign in ((1, -1) if fog_pods else ()):               # the plates that carry the fog lamps
         p, n = nose(rect(sign * .280 - .097, sign * .280 + .097, .580, .690, .005, 2))
         q, _ = nose(rect(sign * M.FOG_LAMP[0] - M.FOG_LAMP[2] / 2 + .004, sign * M.FOG_LAMP[0] + M.FOG_LAMP[2] / 2 - .004, M.FOG_LAMP[1] - .040, M.FOG_LAMP[1] + .040, .012, 2))
         part.loft(TRIM, [p - n * .014, q - n * .014], True, False)

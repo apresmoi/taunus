@@ -315,3 +315,11 @@ BOOT_SEAL = [(0, 643, -2175), (263, 643, -2174), (467, 643, -2171), (618, 645, -
              (611, 955, -1848), (596, 968, -1824), (513, 973, -1821), (374, 980, -1825), (223, 982, -1827), (0, 983, -1828)]         # [a] half of the line on which the lid of ../body closes; 3650 mm long in all [c 96]
 BOOT_LATCH = (0.0, 676.0, -2177.5)            # [p] x and y of the lock seen from outside; behind it the inner side of the lid
 BOOT_STRIKER = (0.0, 665.0, -2172.0)          # [a] top of the rear panel of ../body
+
+# [e] Rubber mats, estimated against the footwells and the tunnel in 162255, 162257, 162319, 162320 and 162442.
+# Inner and outer edges, rear and front ends, then the level of the flat carpet underneath.
+MAT_FRONT = (300, 620, 145, 840, 238)
+MAT_REAR = (170, 610, -474, -282, 238)
+MAT_PITCH = 17.                                  # distance between the points of neighbouring diamonds
+MAT_BADGE = (140, 54)                            # width and height of the recessed panel
+MAT_BRIDGE = (156, -455, -330)                   # half width and ends over the rear tunnel

@@ -1,0 +1,1878 @@
+{
+  "parts": {
+    "driver-door": {
+      "name": "Driver's door",
+      "es": "Puerta del conductor",
+      "id": "front-door",
+      "catalogue": [
+        {
+          "page": 65,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.85,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "passenger-door": {
+      "name": "Passenger's door",
+      "es": "Puerta del acompañante",
+      "id": "front-door",
+      "catalogue": [
+        {
+          "page": 65,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.85,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "hood": {
+      "name": "Hood",
+      "es": "Capó",
+      "id": "hood",
+      "catalogue": [
+        {
+          "page": 31,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Shut lines traced in five photos, frame from 161422, 161424 and 162050, pressing depth estimated",
+      "explode": [
+        0,
+        0.9,
+        0.15
+      ],
+      "step": 1
+    },
+    "hood-catch": {
+      "name": "Hood striker, spring and safety hook",
+      "es": "Perno, resorte y gancho de seguridad del capó",
+      "id": "hood-catch",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "Shape from 162111 and 161424, placed above the lock plate. Spring length estimated",
+      "explode": [
+        0,
+        -0.18,
+        0.15
+      ],
+      "step": 2,
+      "parent": "hood"
+    },
+    "hood-rod": {
+      "name": "Hood support rod",
+      "es": "Varilla del capó",
+      "id": "hood-rod",
+      "catalogue": [
+        {
+          "page": 31,
+          "fig": "24"
+        }
+      ],
+      "material": "steel and rubber",
+      "exact": "scan",
+      "source": "80BR-16C608-A. Pivot, tip and sleeves measured in 161418, 161420, 161422, 162058 and 162107. Stowed angle estimated from the crossmember",
+      "explode": [
+        0,
+        0.35,
+        0.2
+      ],
+      "step": 2
+    },
+    "boot-lid": {
+      "name": "Boot lid",
+      "es": "Tapa de baúl",
+      "id": "boot-lid",
+      "catalogue": [
+        {
+          "page": 95,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        0.6,
+        -0.55
+      ],
+      "step": 1
+    },
+    "front-fender-left": {
+      "name": "Front fender, left",
+      "es": "Guardabarro delantero izquierdo",
+      "id": "front-fender",
+      "catalogue": [
+        {
+          "page": 36,
+          "fig": "11"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Crease, step, arch and inner edge traced in up to eight photos",
+      "explode": [
+        0.55,
+        0,
+        0.25
+      ],
+      "step": 4
+    },
+    "front-fender-right": {
+      "name": "Front fender, right",
+      "es": "Guardabarro delantero derecho",
+      "id": "front-fender",
+      "catalogue": [
+        {
+          "page": 36,
+          "fig": "10"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Crease, step, arch and inner edge traced in up to eight photos",
+      "explode": [
+        -0.55,
+        0,
+        0.25
+      ],
+      "step": 4
+    },
+    "rear-fender-left": {
+      "name": "Rear quarter panel, left",
+      "es": "Panel lateral trasero izquierdo",
+      "id": "rear-fender",
+      "catalogue": [
+        {
+          "page": 83,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.6,
+        0,
+        -0.25
+      ],
+      "step": 6
+    },
+    "rear-fender-right": {
+      "name": "Rear quarter panel, right",
+      "es": "Panel lateral trasero derecho",
+      "id": "rear-fender",
+      "catalogue": [
+        {
+          "page": 83,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.6,
+        0,
+        -0.25
+      ],
+      "step": 6
+    },
+    "fuel-flap": {
+      "name": "Fuel flap",
+      "es": "Tapa del tubo de llenado de combustible",
+      "id": "fuel-flap",
+      "catalogue": [
+        {
+          "page": 82,
+          "fig": "19"
+        },
+        {
+          "page": 82,
+          "fig": "20"
+        },
+        {
+          "page": 82,
+          "fig": "22"
+        },
+        {
+          "page": 82,
+          "fig": "23"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.75,
+        0,
+        -0.25
+      ],
+      "step": 2
+    },
+    "roof": {
+      "name": "Roof",
+      "es": "Techo",
+      "id": "roof",
+      "catalogue": [
+        {
+          "page": 103,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        1.1,
+        0
+      ],
+      "step": 6
+    },
+    "cowl": {
+      "name": "Cowl panel",
+      "es": "Panel superior torpedo",
+      "id": "cowl",
+      "catalogue": [
+        {
+          "page": 39,
+          "fig": "2"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Air slots and wiper pivots triangulated",
+      "explode": [
+        0,
+        0.55,
+        0.3
+      ],
+      "step": 5
+    },
+    "front-panel": {
+      "name": "Front skirt",
+      "es": "Panel inferior - parrilla radiador",
+      "id": "front-panel",
+      "catalogue": [
+        {
+          "page": 25,
+          "fig": "6"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Slots and lower edge triangulated in four photos",
+      "explode": [
+        0,
+        -0.1,
+        0.45
+      ],
+      "step": 4
+    },
+    "rear-panel": {
+      "name": "Rear skirt",
+      "es": "Panel trasero inferior",
+      "id": "rear-panel",
+      "catalogue": [
+        {
+          "page": 98,
+          "fig": "15"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        -0.1,
+        -0.45
+      ],
+      "step": 5
+    },
+    "lamp-panel": {
+      "name": "Lamp panel",
+      "es": "Soporte de radiador",
+      "id": "lamp-panel",
+      "catalogue": [
+        {
+          "page": 24,
+          "fig": "1"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Closes the gaps around the lamps. The drilled upper flange is part of the engine bay edges",
+      "explode": [
+        0,
+        0,
+        0.2
+      ],
+      "step": 6
+    },
+    "sill-left": {
+      "name": "Sill, left",
+      "es": "Zócalo izquierdo",
+      "id": "sill",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.45,
+        -0.15,
+        0
+      ],
+      "step": 6
+    },
+    "sill-right": {
+      "name": "Sill, right",
+      "es": "Zócalo derecho",
+      "id": "sill",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.45,
+        -0.15,
+        0
+      ],
+      "step": 6
+    },
+    "door-frame-left": {
+      "name": "Door frame and seal, left",
+      "es": "Marco y burlete de puerta izquierdo",
+      "id": "door-frame",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "40"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 7
+    },
+    "door-frame-right": {
+      "name": "Door frame and seal, right",
+      "es": "Marco y burlete de puerta derecho",
+      "id": "door-frame",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "40"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.3,
+        0,
+        0
+      ],
+      "step": 7
+    },
+    "boot-frame": {
+      "name": "Boot opening and seal",
+      "es": "Marco y burlete de baúl",
+      "id": "boot-frame",
+      "catalogue": [
+        {
+          "page": 94,
+          "fig": "10"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        0.3,
+        -0.3
+      ],
+      "step": 6
+    },
+    "boot-well": {
+      "name": "Boot floor",
+      "es": "Piso de baúl",
+      "id": "boot-well",
+      "catalogue": [],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        -0.35,
+        -0.2
+      ],
+      "step": 7
+    },
+    "engine-bay-edges": {
+      "name": "Engine bay edges",
+      "es": "Bordes del compartimiento motor",
+      "id": "engine-bay-edges",
+      "catalogue": [
+        {
+          "page": 36,
+          "fig": "37"
+        },
+        {
+          "page": 31,
+          "fig": "25"
+        },
+        {
+          "page": 31,
+          "fig": "26"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "scan",
+      "source": "Meets the scan of the engine bay, slam panel holes and fasteners from 161422 and 161426",
+      "explode": [
+        0,
+        0.3,
+        0.1
+      ],
+      "step": 5
+    },
+    "front-wheel-house-left": {
+      "name": "Front wheel house, left",
+      "es": "Guardapolvo izquierdo",
+      "id": "front-wheel-house",
+      "catalogue": [
+        {
+          "page": 36,
+          "fig": "3"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Sized to clear the wheel",
+      "explode": [
+        0.25,
+        0.1,
+        0.1
+      ],
+      "step": 7
+    },
+    "front-wheel-house-right": {
+      "name": "Front wheel house, right",
+      "es": "Guardapolvo derecho",
+      "id": "front-wheel-house",
+      "catalogue": [
+        {
+          "page": 36,
+          "fig": "2"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Sized to clear the wheel",
+      "explode": [
+        -0.25,
+        0.1,
+        0.1
+      ],
+      "step": 7
+    },
+    "rear-wheel-house-left": {
+      "name": "Rear wheel house, left",
+      "es": "Pasarruedas trasero izquierdo",
+      "id": "rear-wheel-house",
+      "catalogue": [
+        {
+          "page": 82,
+          "fig": "25"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.25,
+        0.1,
+        -0.1
+      ],
+      "step": 7
+    },
+    "rear-wheel-house-right": {
+      "name": "Rear wheel house, right",
+      "es": "Pasarruedas trasero derecho",
+      "id": "rear-wheel-house",
+      "catalogue": [
+        {
+          "page": 82,
+          "fig": "25"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.25,
+        0.1,
+        -0.1
+      ],
+      "step": 7
+    },
+    "drip-rail-left": {
+      "name": "Drip rail, left",
+      "es": "Gotero lateral izquierdo",
+      "id": "drip-rail",
+      "catalogue": [
+        {
+          "page": 104,
+          "fig": "16"
+        },
+        {
+          "page": 104,
+          "fig": "18"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.25,
+        0.45,
+        0
+      ],
+      "step": 5
+    },
+    "drip-rail-right": {
+      "name": "Drip rail, right",
+      "es": "Gotero lateral derecho",
+      "id": "drip-rail",
+      "catalogue": [
+        {
+          "page": 104,
+          "fig": "16"
+        },
+        {
+          "page": 104,
+          "fig": "18"
+        }
+      ],
+      "material": "painted steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.25,
+        0.45,
+        0
+      ],
+      "step": 5
+    },
+    "windscreen": {
+      "name": "Windscreen",
+      "es": "Parabrisas",
+      "id": "windscreen",
+      "catalogue": [
+        {
+          "page": 44,
+          "fig": "1"
+        }
+      ],
+      "material": "glass",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        0.55,
+        0.6
+      ],
+      "step": 4
+    },
+    "rear-window": {
+      "name": "Rear window",
+      "es": "Luneta",
+      "id": "rear-window",
+      "catalogue": [
+        {
+          "page": 92,
+          "fig": "1"
+        },
+        {
+          "page": 92,
+          "fig": "2"
+        }
+      ],
+      "material": "glass",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        0.7,
+        -0.35
+      ],
+      "step": 4
+    },
+    "driver-door-window": {
+      "name": "Door window, left",
+      "es": "Cristal de puerta izquierda",
+      "id": "door-window",
+      "catalogue": [
+        {
+          "page": 65,
+          "fig": "16"
+        }
+      ],
+      "material": "glass",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.18,
+        0.1,
+        0
+      ],
+      "step": 3,
+      "parent": "driver-door"
+    },
+    "passenger-door-window": {
+      "name": "Door window, right",
+      "es": "Cristal de puerta derecha",
+      "id": "door-window",
+      "catalogue": [
+        {
+          "page": 65,
+          "fig": "16"
+        }
+      ],
+      "material": "glass",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.18,
+        0.1,
+        0
+      ],
+      "step": 3,
+      "parent": "passenger-door"
+    },
+    "driver-door-handle": {
+      "name": "Door handle, left",
+      "es": "Manija exterior de puerta izquierda",
+      "id": "door-handle",
+      "catalogue": [
+        {
+          "page": 71,
+          "fig": "27"
+        }
+      ],
+      "material": "chromed metal",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.15,
+        0,
+        0
+      ],
+      "step": 3,
+      "parent": "driver-door"
+    },
+    "passenger-door-handle": {
+      "name": "Door handle, right",
+      "es": "Manija exterior de puerta derecha",
+      "id": "door-handle",
+      "catalogue": [
+        {
+          "page": 71,
+          "fig": "27"
+        }
+      ],
+      "material": "chromed metal",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.15,
+        0,
+        0
+      ],
+      "step": 3,
+      "parent": "passenger-door"
+    },
+    "driver-door-mirror": {
+      "name": "Door mirror, left",
+      "es": "Espejo retrovisor exterior izquierdo",
+      "id": "door-mirror",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "29"
+        }
+      ],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.22,
+        0.08,
+        0
+      ],
+      "step": 3,
+      "parent": "driver-door"
+    },
+    "passenger-door-mirror": {
+      "name": "Door mirror, right",
+      "es": "Espejo retrovisor exterior derecho",
+      "id": "door-mirror",
+      "catalogue": [
+        {
+          "page": 63,
+          "fig": "29"
+        }
+      ],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.22,
+        0.08,
+        0
+      ],
+      "step": 3,
+      "parent": "passenger-door",
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "headlamp-left": {
+      "name": "Headlamp, left",
+      "es": "Faro delantero izquierdo",
+      "id": "headlamp",
+      "catalogue": [
+        {
+          "page": 201,
+          "fig": "1"
+        }
+      ],
+      "material": "clear glass",
+      "exact": "scan",
+      "source": "Corners triangulated in four photos",
+      "explode": [
+        0.05,
+        0,
+        0.4
+      ],
+      "step": 3
+    },
+    "headlamp-right": {
+      "name": "Headlamp, right",
+      "es": "Faro delantero derecho",
+      "id": "headlamp",
+      "catalogue": [
+        {
+          "page": 201,
+          "fig": "1"
+        }
+      ],
+      "material": "clear glass",
+      "exact": "scan",
+      "source": "Corners triangulated in four photos",
+      "explode": [
+        -0.05,
+        0,
+        0.4
+      ],
+      "step": 3
+    },
+    "indicator-left": {
+      "name": "Front indicator, left",
+      "es": "Faro de giro delantero izquierdo",
+      "id": "indicator",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "1"
+        }
+      ],
+      "material": "orange plastic",
+      "exact": "scan",
+      "source": "Outline traced in four photos",
+      "explode": [
+        0.15,
+        0,
+        0.42
+      ],
+      "step": 3
+    },
+    "indicator-right": {
+      "name": "Front indicator, right",
+      "es": "Faro de giro delantero derecho",
+      "id": "indicator",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "1"
+        }
+      ],
+      "material": "orange plastic",
+      "exact": "scan",
+      "source": "Outline traced in four photos",
+      "explode": [
+        -0.15,
+        0,
+        0.42
+      ],
+      "step": 3
+    },
+    "tail-lamp-left": {
+      "name": "Tail lamp, left",
+      "es": "Faro trasero izquierdo",
+      "id": "tail-lamp",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "8"
+        }
+      ],
+      "material": "orange and red plastic",
+      "exact": "scan",
+      "source": "Corners triangulated, outline on the side from two photos",
+      "explode": [
+        0.15,
+        0,
+        -0.4
+      ],
+      "step": 3
+    },
+    "tail-lamp-right": {
+      "name": "Tail lamp, right",
+      "es": "Faro trasero derecho",
+      "id": "tail-lamp",
+      "catalogue": [
+        {
+          "page": 205,
+          "fig": "8"
+        }
+      ],
+      "material": "orange and red plastic",
+      "exact": "scan",
+      "source": "Corners triangulated, outline on the side from two photos",
+      "explode": [
+        -0.15,
+        0,
+        -0.4
+      ],
+      "step": 3
+    },
+    "grille": {
+      "name": "Grille and badge",
+      "es": "Parrilla de radiador y emblema",
+      "id": "grille",
+      "catalogue": [
+        {
+          "page": 28,
+          "fig": "3"
+        },
+        {
+          "page": 28,
+          "fig": "13"
+        }
+      ],
+      "material": "black plastic",
+      "exact": "scan",
+      "source": "Measured in the straight front photo",
+      "explode": [
+        0,
+        0,
+        0.48
+      ],
+      "step": 3
+    },
+    "front-bumper": {
+      "name": "Front bumper and overriders",
+      "es": "Paragolpe delantero y uñas",
+      "id": "front-bumper",
+      "catalogue": [
+        {
+          "page": 28,
+          "fig": "31"
+        },
+        {
+          "page": 28,
+          "fig": "30"
+        },
+        {
+          "page": 28,
+          "fig": "33"
+        }
+      ],
+      "material": "chromed steel",
+      "exact": "scan",
+      "source": "Edges and overriders triangulated; the overriders sit unevenly on this car",
+      "explode": [
+        0,
+        0,
+        0.8
+      ],
+      "step": 1
+    },
+    "rear-bumper": {
+      "name": "Rear bumper, overriders and plate lamps",
+      "es": "Paragolpe trasero, uñas y luces de patente",
+      "id": "rear-bumper",
+      "catalogue": [
+        {
+          "page": 99,
+          "fig": "23"
+        },
+        {
+          "page": 99,
+          "fig": "22"
+        },
+        {
+          "page": 99,
+          "fig": "25"
+        }
+      ],
+      "material": "chromed steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        -0.75
+      ],
+      "step": 1
+    },
+    "front-plate": {
+      "name": "Front number plate holder",
+      "es": "Soporte de placa patente delantera",
+      "id": "number-plate",
+      "catalogue": [
+        {
+          "page": 25,
+          "fig": "8"
+        }
+      ],
+      "material": "black plastic",
+      "exact": "scan",
+      "source": "Triangulated in two photos",
+      "explode": [
+        0,
+        0,
+        0.95
+      ],
+      "step": 1
+    },
+    "rear-plate": {
+      "name": "Rear number plate holder",
+      "es": "Soporte de placa patente trasera",
+      "id": "number-plate",
+      "catalogue": [
+        {
+          "page": 98,
+          "fig": "27"
+        }
+      ],
+      "material": "black plastic",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        -0.25
+      ],
+      "step": 2,
+      "parent": "boot-lid"
+    },
+    "boot-badges": {
+      "name": "Badges and boot lock",
+      "es": "Emblemas y cerradura de baúl",
+      "id": "boot-badges",
+      "catalogue": [
+        {
+          "page": 94,
+          "fig": "36"
+        },
+        {
+          "page": 94,
+          "fig": "28"
+        },
+        {
+          "page": 94,
+          "fig": "18"
+        }
+      ],
+      "material": "chromed metal",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0,
+        0,
+        -0.18
+      ],
+      "step": 2,
+      "parent": "boot-lid"
+    },
+    "exhaust-tip": {
+      "name": "Exhaust tip",
+      "es": "Salida de escape",
+      "id": "exhaust-tip",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "scan",
+      "source": "Mouth measured in five photos, sleeve length estimated in two. A replacement part",
+      "explode": [
+        0,
+        -0.1,
+        -0.6
+      ],
+      "step": 2
+    },
+    "wiper-right": {
+      "name": "Wiper, right",
+      "es": "Limpiaparabrisas derecho",
+      "id": "wiper",
+      "catalogue": [
+        {
+          "page": 50,
+          "fig": "18"
+        },
+        {
+          "page": 50,
+          "fig": "19"
+        }
+      ],
+      "material": "black metal and rubber",
+      "exact": "scan",
+      "source": "Pivot triangulated, blade seen in two photos",
+      "explode": [
+        0,
+        0.45,
+        0.65
+      ],
+      "step": 1
+    },
+    "wiper-left": {
+      "name": "Wiper, left",
+      "es": "Limpiaparabrisas izquierdo",
+      "id": "wiper",
+      "catalogue": [
+        {
+          "page": 50,
+          "fig": "18"
+        },
+        {
+          "page": 50,
+          "fig": "19"
+        }
+      ],
+      "material": "black metal and rubber",
+      "exact": "scan",
+      "source": "Pivot triangulated, blade seen in two photos",
+      "explode": [
+        0,
+        0.45,
+        0.65
+      ],
+      "step": 1
+    },
+    "aerial": {
+      "name": "Aerial",
+      "es": "Antena",
+      "id": "aerial",
+      "catalogue": [
+        {
+          "page": 214,
+          "fig": "1"
+        }
+      ],
+      "material": "black plastic",
+      "exact": "scan",
+      "source": "Foot triangulated in two photos; not the original part",
+      "explode": [
+        0.1,
+        0.45,
+        0.2
+      ],
+      "step": 1
+    },
+    "wheel-front-left": {
+      "name": "Alloy wheel, front left",
+      "es": "Llanta delantera izquierda",
+      "id": "wheel",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "1"
+        }
+      ],
+      "material": "aluminium",
+      "exact": "scan",
+      "source": "13 x 5 1/2 in; rim and 16 slots measured in four photos",
+      "explode": [
+        0.7,
+        0,
+        0.1
+      ],
+      "step": 2,
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "tyre-front-left": {
+      "name": "Tyre, front left",
+      "es": "Cubierta delantera izquierda",
+      "id": "tyre",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "12"
+        }
+      ],
+      "material": "rubber",
+      "exact": "scan",
+      "source": "Pirelli P400 Touring, 161857, 161910 and 162611. P185/70 R13 assumed from the rear left, front size illegible. 580 mm across in photos, depth estimated",
+      "explode": [
+        0.95,
+        0,
+        0.1
+      ],
+      "step": 1
+    },
+    "wheel-nuts-front-left": {
+      "name": "Wheel nuts, front left",
+      "es": "Tuercas de rueda delantera izquierda",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "scan",
+      "source": "Wide alloy-wheel nuts, as in 161442; cap profile estimated",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1,
+      "parent": "wheel-front-left",
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "wheel-front-right": {
+      "name": "Alloy wheel, front right",
+      "es": "Llanta delantera derecha",
+      "id": "wheel",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "1"
+        }
+      ],
+      "material": "aluminium",
+      "exact": "scan",
+      "source": "13 x 5 1/2 in; rim and 16 slots measured in four photos",
+      "explode": [
+        -0.7,
+        0,
+        0.1
+      ],
+      "step": 2,
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "tyre-front-right": {
+      "name": "Tyre, front right",
+      "es": "Cubierta delantera derecha",
+      "id": "tyre",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "12"
+        }
+      ],
+      "material": "rubber",
+      "exact": "scan",
+      "source": "Pirelli P400 Touring, 161857, 161910 and 162611. P185/70 R13 assumed from the rear left, front size illegible. 580 mm across in photos, depth estimated",
+      "explode": [
+        -0.95,
+        0,
+        0.1
+      ],
+      "step": 1
+    },
+    "wheel-nuts-front-right": {
+      "name": "Wheel nuts, front right",
+      "es": "Tuercas de rueda delantera derecha",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "scan",
+      "source": "Wide alloy-wheel nuts, as in 161442; cap profile estimated",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1,
+      "parent": "wheel-front-right",
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "wheel-rear-left": {
+      "name": "Alloy wheel, rear left",
+      "es": "Llanta trasera izquierda",
+      "id": "wheel",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "1"
+        }
+      ],
+      "material": "aluminium",
+      "exact": "scan",
+      "source": "13 x 5 1/2 in; rim and 16 slots measured in four photos",
+      "explode": [
+        0.7,
+        0,
+        -0.1
+      ],
+      "step": 2,
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "tyre-rear-left": {
+      "name": "Tyre, rear left",
+      "es": "Cubierta trasera izquierda",
+      "id": "tyre",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "12"
+        }
+      ],
+      "material": "rubber",
+      "exact": "scan",
+      "source": "Pirelli P400 Touring, 161857, 161910 and 162611. P185/70 R13 read on the rear tyres. 580 mm across in photos, depth estimated",
+      "explode": [
+        0.95,
+        0,
+        -0.1
+      ],
+      "step": 1
+    },
+    "wheel-nuts-rear-left": {
+      "name": "Wheel nuts, rear left",
+      "es": "Tuercas de rueda trasera izquierda",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "scan",
+      "source": "Wide alloy-wheel nuts, as in 161442; cap profile estimated",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1,
+      "parent": "wheel-rear-left",
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "wheel-rear-right": {
+      "name": "Alloy wheel, rear right",
+      "es": "Llanta trasera derecha",
+      "id": "wheel",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "1"
+        }
+      ],
+      "material": "aluminium",
+      "exact": "scan",
+      "source": "13 x 5 1/2 in; rim and 16 slots measured in four photos",
+      "explode": [
+        -0.7,
+        0,
+        -0.1
+      ],
+      "step": 2,
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "tyre-rear-right": {
+      "name": "Tyre, rear right",
+      "es": "Cubierta trasera derecha",
+      "id": "tyre",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "12"
+        }
+      ],
+      "material": "rubber",
+      "exact": "scan",
+      "source": "Formula GT1, 162540 and 162608. P185/70 R13 read on the rear tyres. 580 mm across in photos, depth estimated",
+      "explode": [
+        -0.95,
+        0,
+        -0.1
+      ],
+      "step": 1
+    },
+    "wheel-nuts-rear-right": {
+      "name": "Wheel nuts, rear right",
+      "es": "Tuercas de rueda trasera derecha",
+      "id": "wheel-nuts",
+      "catalogue": [],
+      "material": "steel",
+      "exact": "scan",
+      "source": "Two wide nuts and two plain hex nuts, centre cap missing in 161450",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1,
+      "parent": "wheel-rear-right",
+      "versions": [
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "boot-badge-l": {
+      "name": "Trim emblem",
+      "es": "Emblema de versión",
+      "id": null,
+      "catalogue": [
+        {
+          "page": 96,
+          "fig": "30"
+        }
+      ],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "boot-lid",
+      "versions": [
+        "l"
+      ]
+    },
+    "boot-badge-ghia": {
+      "name": "Trim emblem",
+      "es": "Emblema de versión",
+      "id": null,
+      "catalogue": [
+        {
+          "page": 96,
+          "fig": "33"
+        }
+      ],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "boot-lid",
+      "versions": [
+        "ghia"
+      ]
+    },
+    "boot-badge-ghia-s": {
+      "name": "Trim emblem",
+      "es": "Emblema de versión",
+      "id": null,
+      "catalogue": [
+        {
+          "page": 96,
+          "fig": "33"
+        }
+      ],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "boot-lid",
+      "versions": [
+        "ghia-s"
+      ]
+    },
+    "vinyl-roof": {
+      "name": "Optional vinyl roof covering",
+      "es": "Cubierta de techo de vinilo opcional",
+      "id": null,
+      "catalogue": [
+        {
+          "page": 106,
+          "fig": "1"
+        }
+      ],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "Ford side view 35 and catalogue, see measurements.py",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "versions": [
+        "vinyl"
+      ],
+      "lift": [
+        0,
+        0.003,
+        0
+      ]
+    },
+    "rear-door-left": {
+      "name": "Rear door, left",
+      "es": "Puerta trasera izquierda",
+      "id": "rear-door",
+      "catalogue": [
+        {
+          "page": 76,
+          "fig": "1"
+        }
+      ],
+      "material": "paint",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "rear-door-left-window": {
+      "name": "Rear door window, left",
+      "es": "Ventanilla trasera izquierda",
+      "id": "rear-door-window",
+      "catalogue": [
+        {
+          "page": 76,
+          "fig": "13"
+        },
+        {
+          "page": 76,
+          "fig": "14"
+        }
+      ],
+      "material": "glass",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "rear-door-left"
+    },
+    "rear-door-left-handle": {
+      "name": "Rear door handle, left",
+      "es": "Manija trasera izquierda",
+      "id": "rear-door-handle",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "rear-door-left"
+    },
+    "rear-air-extractor-left": {
+      "name": "Rear pillar air extractor",
+      "es": "Rejilla de extracción trasera",
+      "id": null,
+      "catalogue": [
+        {
+          "page": 86,
+          "fig": "40"
+        },
+        {
+          "page": 86,
+          "fig": "41"
+        }
+      ],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "front-door-moulding-left": {
+      "name": "Front door moulding left",
+      "es": "Llanta de acero",
+      "id": null,
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "driver-door",
+      "versions": [
+        "l",
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "rear-door-moulding-left": {
+      "name": "Rear door moulding, left",
+      "es": "Moldura de puerta trasera izquierda",
+      "id": "rear-door-moulding",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "rear-door-left",
+      "versions": [
+        "l",
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "rear-door-right": {
+      "name": "Rear door, right",
+      "es": "Puerta trasera derecha",
+      "id": "rear-door",
+      "catalogue": [
+        {
+          "page": 76,
+          "fig": "1"
+        }
+      ],
+      "material": "paint",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.3,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "rear-door-right-window": {
+      "name": "Rear door window, right",
+      "es": "Ventanilla trasera derecha",
+      "id": "rear-door-window",
+      "catalogue": [
+        {
+          "page": 76,
+          "fig": "13"
+        },
+        {
+          "page": 76,
+          "fig": "14"
+        }
+      ],
+      "material": "glass",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "rear-door-right"
+    },
+    "rear-door-right-handle": {
+      "name": "Rear door handle, right",
+      "es": "Manija trasera derecha",
+      "id": "rear-door-handle",
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "rear-door-right"
+    },
+    "rear-air-extractor-right": {
+      "name": "Rear pillar air extractor",
+      "es": "Rejilla de extracción trasera",
+      "id": null,
+      "catalogue": [
+        {
+          "page": 86,
+          "fig": "40"
+        },
+        {
+          "page": 86,
+          "fig": "41"
+        }
+      ],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2
+    },
+    "front-door-moulding-right": {
+      "name": "Front door moulding right",
+      "es": "Llanta de acero",
+      "id": null,
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "passenger-door",
+      "versions": [
+        "l",
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "rear-door-moulding-right": {
+      "name": "Rear door moulding, right",
+      "es": "Moldura de puerta trasera derecha",
+      "id": "rear-door-moulding",
+      "catalogue": [],
+      "material": "trim",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        -0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "rear-door-right",
+      "versions": [
+        "l",
+        "ghia",
+        "ghia-s"
+      ]
+    },
+    "steel-wheel-front-left": {
+      "name": "Steel wheel front left",
+      "es": "Llanta de acero",
+      "id": null,
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "versions": [
+        "l"
+      ]
+    },
+    "steel-wheel-front-left-cap": {
+      "name": "Steel wheel front left cap",
+      "es": "Taza de rueda",
+      "id": null,
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "steel-wheel-front-left",
+      "versions": [
+        "l"
+      ]
+    },
+    "steel-wheel-front-right": {
+      "name": "Steel wheel front right",
+      "es": "Llanta de acero",
+      "id": null,
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "versions": [
+        "l"
+      ]
+    },
+    "steel-wheel-front-right-cap": {
+      "name": "Steel wheel front right cap",
+      "es": "Taza de rueda",
+      "id": null,
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "steel-wheel-front-right",
+      "versions": [
+        "l"
+      ]
+    },
+    "steel-wheel-rear-left": {
+      "name": "Steel wheel rear left",
+      "es": "Llanta de acero",
+      "id": null,
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "versions": [
+        "l"
+      ]
+    },
+    "steel-wheel-rear-left-cap": {
+      "name": "Steel wheel rear left cap",
+      "es": "Taza de rueda",
+      "id": null,
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "steel-wheel-rear-left",
+      "versions": [
+        "l"
+      ]
+    },
+    "steel-wheel-rear-right": {
+      "name": "Steel wheel rear right",
+      "es": "Llanta de acero",
+      "id": null,
+      "catalogue": [],
+      "material": "steel",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "versions": [
+        "l"
+      ]
+    },
+    "steel-wheel-rear-right-cap": {
+      "name": "Steel wheel rear right cap",
+      "es": "Taza de rueda",
+      "id": null,
+      "catalogue": [],
+      "material": "chrome",
+      "exact": "estimated",
+      "source": "Ford side view 35, reference 14 and catalogue. See measurements.py.",
+      "explode": [
+        0.3,
+        0,
+        0
+      ],
+      "step": 2,
+      "parent": "steel-wheel-rear-right",
+      "versions": [
+        "l"
+      ]
+    }
+  }
+}

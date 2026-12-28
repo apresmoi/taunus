@@ -102,4 +102,6 @@ export class Guide {
   }
 }
 
-export const loadGuide = perCar(async (car) => new Guide(await loadJson(fileOf(car, 'guide/guide.json'))));
+const NOTHING = { note: '', parts: [], problems: [], findings: [] };
+
+export const loadGuide = perCar(async (car) => new Guide(car.has.guide ? await loadJson(fileOf(car, 'guide/guide.json')) : NOTHING));

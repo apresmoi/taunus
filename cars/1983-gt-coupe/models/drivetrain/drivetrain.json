@@ -912,7 +912,7 @@
    "step": 2
   },
   "gear-knob": {
-   "name": "Gear knob: R 1 3 5 / 2 4",
+   "name": "Gear knob",
    "es": "Perilla de la palanca de cambios",
    "id": "gear-knob",
    "catalogue": [
@@ -923,7 +923,27 @@
    ],
    "material": "plastic",
    "exact": "scan",
-   "source": "photos 162302, 162305, 162322 and 162325",
+   "source": "photos 162302, 162305, 162322 and 162325; taper and slope of the face estimated",
+   "explode": [
+    -0.35,
+    0.46,
+    0.0
+   ],
+   "step": 1
+  },
+  "gear-knob-pattern": {
+   "name": "Gear pattern on the knob",
+   "es": "Diagrama de cambios de la perilla",
+   "id": "gear-knob-pattern",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "3"
+    }
+   ],
+   "material": "white print",
+   "exact": "scan",
+   "source": "R 1 3 5 over 2 4 in 162322 and 162325; stroke widths estimated",
    "explode": [
     -0.35,
     0.46,

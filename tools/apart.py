@@ -20,7 +20,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-from places import MODELS, PUBLISHED
+from places import MODELS, PUBLISHED, model_of
 
 # Follow each circuit from union to union. The breather has a loose end on this car.
 ROUTES = """
@@ -120,6 +120,8 @@ ignition-coil-bracket ignition-coil
 aerial front-fender-left
 ac-low-pressure-switch ac-hose-ends
 sill-plate-* carpet
+mat-script-left mat-panel-left
+mat-script-right mat-panel-right
 cowl-side-trim-* sill-plate-*
 grab-handle-* roof
 sun-visor-* roof
@@ -345,7 +347,7 @@ def read():
         if group["id"] == "own":
             continue
         entries = {p["node"]: p for p in models["parts"] if p["group"] == group["id"]}
-        scene = trimesh.load_scene(PUBLISHED / group["file"], process=False)
+        scene = trimesh.load_scene(model_of(group["id"]), process=False)
         meshes = defaultdict(list)
         # A door can own several meshes as well as a separately moving window.
         for child in sorted(scene.graph.nodes_geometry):

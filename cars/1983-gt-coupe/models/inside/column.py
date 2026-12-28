@@ -54,6 +54,8 @@ def lock():
     """The barrel with its ring, and the housing that grips the column."""
     ring = turned([(M.LOCK_CORE_R + .5, -5), (M.LOCK_R, -5), (M.LOCK_R, 2.4), (M.LOCK_R - 1.4, 4), (M.LOCK_CORE_R + 1, 4), (M.LOCK_CORE_R + .5, 2.8)], 40)
     core = cylinder(M.LOCK_CORE_R, -16, 3, 32, .5) - plate(rect(-6.6, 6.6, -1.9, 1.9, .4), 1.4, 4) - box(-5.2, 5.2, -.7, .7, -5, 4)
+    # Diagonal keyway and deep shadow at its mouth in 162325 and 162335 (angle estimated).
+    core = core.rotate((0, 0, 35))
     marks = [box(M.LOCK_R - 3.2, M.LOCK_R - 1.6, -.3, .3, 3.6, 4.3).rotate((0, 0, a)) for a in (200, 150, 118, 92)]
     barrel = cylinder(12.6, -M.LOCK_LONG + 16, -4, 32)
     body = box(-16, 15, -14, 16, -M.LOCK_LONG + 14, -22, 3)
@@ -83,6 +85,11 @@ def stalk(path, wide, thick, shaft, tip, up=(0, 1, 0)):
         w, h = (4.2 + (thick / 2 - 4.2) * grow[i]) * end[i], (4.2 + (wide / 2 - 4.2) * grow[i]) * end[i]
         rows.append(c + ring[:, :1] * w * across[i] + ring[:, 1:] * h * ups[i])
     block = Frame(line[-1], x=across[-1], z=line[-1] - line[-3]).put(plate(rect(-thick / 2 - .8, thick / 2 + .8, -wide / 2 - .8, wide / 2 + .8, 3.4), -tip, .5, 2))
+    if path == M.STALK_LIGHT:
+        # Small hollow rectangular end, unlike the broad wiper paddle (162335, estimated).
+        end_frame = Frame(line[-1], x=across[-1], z=line[-1] - line[-3])
+        block = block - end_frame.put(box(-4, 4, -2.5, 2.5, -3, 2))
+        rows = rows[:-1]
     return merge(loft(rows), block)
 
 
@@ -102,5 +109,5 @@ def parts():
     yield Part("ignition-lock", "Ignition lock", "Cerradura de encendido y traba de volante", lock(), "chromed metal", "scan", "ring measured in twelve photos, 3 mm; its housing from the drawing", [(177, "13"), (177, "16")])
     yield Part("ignition-switch", "Ignition switch", "Interruptor de encendido", switch(), "black plastic", "drawing", "on the inner end of the lock, hidden by the cover", [(177, "10")])
     yield Part("indicator-stalk", "Indicator stalk, with the horn button", "Llave de luz de giro y bocina", merge(stalk(M.STALK_INDICATOR, 21, 11, 104, 16), switch_body([M.STALK_INDICATOR], 1)), "black plastic", "scan", "its end measured in two photos, 10 mm", [(177, "8")])
-    yield Part("light-wiper-stalks", "Light and wiper stalks", "Llaves de luces y limpiaparabrisas", merge(stalk(M.STALK_WIPER, 25, 14, 92, 14), stalk(M.STALK_LIGHT, 19, 12, 84, 13), switch_body([M.STALK_WIPER, M.STALK_LIGHT], -1)), "black plastic", "scan",
-               "ends measured in up to eight photos, 5 mm; their roots 10 mm", [(177, "9")])
+    yield Part("light-wiper-stalks", "Light and wiper stalks", "Llaves de luces y limpiaparabrisas", merge(stalk(M.STALK_WIPER, 19, 13, 68, 16), stalk(M.STALK_LIGHT, 10, 13, 60, 12), switch_body([M.STALK_WIPER, M.STALK_LIGHT], -1)), "black plastic", "scan",
+               "ends measured in up to eight photos, 5 mm; their roots 10 mm; paddle thickness estimated from 162335", [(177, "9")])

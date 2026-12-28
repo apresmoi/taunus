@@ -14,16 +14,16 @@
     ]},
     {"id": "cabin", "name": "Cabin", "es": "habitáculo", "assemblies": [
       {"id": "instruments", "name": "Instruments", "parts": ["instrument-*", "speedometer", "fuel-gauge", "inside:temperature-gauge", "tachometer", "indicator-lamp-*", "oil-pressure-lamp", "high-beam-lamp", "charge-lamp"]},
-      {"id": "dashboard", "name": "Dashboard", "parts": ["dashboard", "crash-pad", "dash-panel", "air-vent-*", "vent-panel", "glovebox*", "ashtray*", "brake-warning-lamp", "bonnet-release", "hazard-switch", "heated-window-switch", "dash-dimmer", "cigar-lighter", "radio"]},
+      {"id": "dashboard", "name": "Dashboard", "parts": ["dashboard", "crash-pad", "dash-panel", "air-vent-*", "vent-panel", "glovebox*", "ashtray*", "brake-warning-lamp", "bonnet-release", "hazard-switch", "hazard-switch-sign", "heated-window-switch", "heated-window-switch-sign", "dash-dimmer", "cigar-lighter", "cigar-lighter-centre", "radio"]},
       {"id": "column-switches", "name": "Switches on the steering column", "parts": ["column-cover-*", "ignition-lock", "ignition-switch", "indicator-stalk", "light-wiper-stalks"]},
-      {"id": "console", "name": "Console", "parts": ["console*", "inside:oil-pressure-gauge", "voltmeter", "gear-lever-boot", "handbrake-cover", "parcel-tray"]},
+      {"id": "console", "name": "Console", "parts": ["console*", "inside:oil-pressure-gauge", "voltmeter", "gear-lever-boot", "gear-lever-boot-stitching", "handbrake-cover", "parcel-tray"]},
       {"id": "roof-trim", "name": "Mirror, visors and roof lamps", "parts": ["sun-visor-*", "grab-handle-*", "inside-mirror*", "interior-lamp-*"]},
       {"id": "seat-right", "name": "Passenger's seat", "parts": ["front-headrest-right", "front-seat-*-right"]},
       {"id": "seat-left", "name": "Driver's seat", "parts": ["front-headrest-left", "front-seat-*-left"]},
       {"id": "seat-belts", "name": "Seat belts", "parts": ["seat-belt-*"]},
       {"id": "rear-seat", "name": "Rear seat", "parts": ["rear-seat-*"]},
       {"id": "side-trim", "name": "Side trim and rear shelf", "parts": ["rear-shelf", "rear-side-trim-*", "rear-side-rail-*", "cowl-side-trim-*"]},
-      {"id": "carpet", "name": "Carpet and sill plates", "parts": ["carpet", "sill-plate-*"]}
+      {"id": "carpet", "name": "Carpet and sill plates", "parts": ["carpet", "floor-mat-*", "mat-panel-*", "mat-script-*", "sill-plate-*"]}
     ]},
     {"id": "frame", "name": "Floor and frame", "es": "piso y largueros", "assemblies": [
       {"id": "bulkhead", "name": "Bulkhead and engine bay", "parts": ["bulkhead", "water-channel", "cowl-drains", "dashboard-crossmember", "hinge-pillar-*", "inner-wing-*", "hood-hinge-plates", "battery-tray", "radiator-support-*", "front-bumper-arms"]},
@@ -92,7 +92,7 @@
     {"id": "drive", "name": "Gearbox and rear axle", "es": "transmisión", "assemblies": [
       {"id": "clutch", "name": "Clutch", "parts": ["clutch-disc", "clutch-pressure-plate", "clutch-release-bearing", "clutch-fork*", "clutch-cable", "bell-housing", "engine-rear-plate"]},
       {"id": "gearbox", "name": "Gearbox", "parts": ["gearbox-*", "input-*", "main-shaft*", "gear-first", "gear-second", "gear-third", "gear-fifth", "synchro-*", "baulk-*", "fifth-cone", "layshaft*", "reverse-idler", "reverse-lever", "selector-*"]},
-      {"id": "gear-lever", "name": "Gear lever", "parts": ["gear-lever", "gear-knob"]},
+      {"id": "gear-lever", "name": "Gear lever", "parts": ["gear-lever", "gear-knob", "gear-knob-pattern"]},
       {"id": "speedometer-drive", "name": "Speedometer drive", "parts": ["speedometer-*"]},
       {"id": "driveshaft", "name": "Driveshaft", "parts": ["propshaft*"]},
       {"id": "rear-axle", "name": "Rear axle", "parts": ["rear-axle-*", "pinion*", "crown-wheel", "differential-*", "side-gear-*", "cross-pin", "spider-gear-*", "half-shaft-*", "wheel-bearing-*"]}
@@ -105,7 +105,7 @@
       {"id": "suspension-front-right", "name": "Front suspension, passenger's side", "parts": ["front-lower-arm-right", "front-upper-arm-right", "front-upper-ball-joint-right", "front-lower-ball-joint-right", "front-strut-rod-right", "front-spring-right", "front-shock-absorber-right", "front-bump-stop-right", "front-knuckle-right", "front-hub-right", "front-inner-bearing-right", "front-outer-bearing-right", "front-hub-nut-right", "front-wheel-studs-right"]},
       {"id": "wheel-front-left", "name": "Front wheel, driver's side", "parts": ["wheel-front-left", "tyre-front-left", "wheel-nuts-front-left"]},
       {"id": "suspension-front-left", "name": "Front suspension, driver's side", "parts": ["front-lower-arm-left", "front-upper-arm-left", "front-upper-ball-joint-left", "front-lower-ball-joint-left", "front-strut-rod-left", "front-spring-left", "front-shock-absorber-left", "front-bump-stop-left", "front-knuckle-left", "front-hub-left", "front-inner-bearing-left", "front-outer-bearing-left", "front-hub-nut-left", "front-wheel-studs-left"]},
-      {"id": "steering-column", "name": "Steering wheel and column", "parts": ["steering-wheel", "steering-column-*", "steering-intermediate-shaft"]},
+      {"id": "steering-column", "name": "Steering wheel and column", "parts": ["steering-wheel", "steering-wheel-emblem", "steering-column-*", "steering-intermediate-shaft"]},
       {"id": "wheel-rear-right", "name": "Rear wheel, passenger's side", "parts": ["wheel-rear-right", "tyre-rear-right", "wheel-nuts-rear-right"]},
       {"id": "suspension-rear-right", "name": "Rear suspension, passenger's side", "parts": ["rear-lower-arm*-right", "rear-upper-arm*-right", "rear-spring-right", "rear-shock-right", "rear-bump-rubber-right"]},
       {"id": "wheel-rear-left", "name": "Rear wheel, driver's side", "parts": ["wheel-rear-left", "tyre-rear-left", "wheel-nuts-rear-left"]},

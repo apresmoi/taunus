@@ -18,6 +18,7 @@ const PAGES: PageEntry[] = [
   { path: 'inside', name: 'Inside', needs: 'cabin' },
   { path: 'books', name: 'Books', needs: 'partsBook', parts: ['books/parts', 'books/workshop', 'books/owner'] },
   { path: 'tune', name: 'Tune', needs: 'tuning' },
+  { path: 'models', name: 'Models', needs: 'models' },
 ];
 
 export function pagesOf({ has }: Pick<Car, 'has'>): PageEntry[] {

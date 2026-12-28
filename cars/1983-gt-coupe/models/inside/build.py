@@ -22,8 +22,8 @@ from apart import way_of
 from shapes import merge
 
 HERE = Path(__file__).resolve().parent
-MODULES = ("dashboard", "instruments", "column", "electrics", "aircon", "console", "roof", "seats", "belts", "doors", "boot")
-MOST = 250_000                                                  # triangles
+MODULES = ("dashboard", "instruments", "column", "electrics", "aircon", "console", "mats", "roof", "seats", "belts", "doors", "boot")
+MOST = 420_000                                                  # triangles, most of them in the seams of the seats
 COLOURS = {   # one plain colour per material, as seen in the photos; black things light enough to show their shape
     "black vinyl": (58, 59, 63), "black plastic": (46, 47, 51), "black painted steel": (66, 69, 76), "black rubber": (38, 38, 41), "black board": (74, 73, 72), "black webbing": (52, 50, 54), "brown webbing": (104, 84, 70),
     "black leather": (50, 50, 54), "black carpet": (36, 38, 42), "black cloth": (62, 62, 64), "dark grey plastic": (88, 90, 94), "grey plastic": (146, 146, 142), "grey metal": (150, 151, 148),

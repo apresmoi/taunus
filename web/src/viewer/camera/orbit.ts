@@ -117,11 +117,11 @@ export class Orbit extends FlyingCamera implements Steerable {
     this.fly(0.9, easeInOut);
   }
 
-  /** Flies until a ball around something fills a share of the view, seen from the side it is on now or from another. */
-  showBall(center: Vector3, radius: number, share = BALL_SIZE, side: Partial<Side> = {}) {
+  /** Flies until a ball around something fills a share of the view, seen from the side it is on now or from another, or as far as it may be. */
+  showBall(center: Vector3, radius: number, share = BALL_SIZE, side: Partial<Side> = {}, farthest = FARTHEST.ball) {
     this.atHome = false;
     this.frame = null;
-    this.jump({ ...this.goal, ...side, target: center, distance: this.distanceFor(radius, share) });
+    this.jump({ ...this.goal, ...side, target: center, distance: Math.min(this.distanceFor(radius, share), farthest) });
     this.fly(0.8, easeInOut);
   }
 

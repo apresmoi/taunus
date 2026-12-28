@@ -29,7 +29,7 @@ The old source notes in the published drivetrain call this car's `shop` folder `
 
 ## Files
 
-`<folder>/<folder>.glb`: one named node per part, in metres in the car's frame, so it needs no placing. One plain material per part, no textures and no gloss: the website gives each material its real look by its name (`web/src/viewer/look/finishes.ts`), and `tools/paint` lays the owner's photos over the parts. Several equal parts (four pistons) are separate nodes that share one mesh.
+`<folder>/<folder>.glb`: one named node per part, in metres in the car's frame, so it needs no placing. One plain material per part, no textures and no gloss: the website gives each material its real look by its name (`web/src/viewer/look/finishes.ts`), `paint/looks.json` says it for single parts, and `tools/paint` lays the owner's photos over the parts. Several equal parts (four pistons) are separate nodes that share one mesh.
 
 `<folder>/<folder>.json`:
 
@@ -54,6 +54,7 @@ The old source notes in the published drivetrain call this car's `shop` folder `
 - `id` is the same for equal parts on different corners or cylinders. Where the diagnosis guide has the part, use the guide's `id`: then a problem there lights the part up.
 - `catalogue` gives the page of the drawing (`docs/catalogue/pages`) and the number on it.
 - `exact` says where the size comes from: `manual`, `catalogue`, `scan` (measured in the photos or the scan), `drawing` (proportions of a drawing with a known size in it) or `estimated`.
+- `versions` names the versions of the car that have the part, if not all do. `lift` moves something thin off what it lies on, in metres, or the two show through each other.
 - `explode` is how far the part moves, in metres, when the car is taken apart. `step` is the order in which it comes off, 1 first.
 - Left and right are the car's own: the driver sits on the left.
 

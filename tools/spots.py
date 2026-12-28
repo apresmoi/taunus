@@ -39,7 +39,7 @@ def cameras(file):
 def rays(kind):
     if kind == "scan":
         return RayMeshIntersector(trimesh.load(PRIVATE / "scan/engine-bay.glb", force="mesh", process=False))
-    files = sorted((PUBLISHED / "models").glob("*.glb"))
+    files = sorted(path for path in MODELS.glob("*/*.glb") if path.parent.name not in ("painted", "generated", "own"))
     if not files:
         return None
     return RayMeshIntersector(trimesh.util.concatenate([trimesh.load(file, force="mesh", process=False) for file in files]))

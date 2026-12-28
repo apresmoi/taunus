@@ -8,7 +8,7 @@ import { type Car, CONTENTS, type Content } from '../src/cars/types.ts';
 
 const MODULE = 'virtual:cars';
 
-/** `web` is the folder of the website. The cars are described in the folder beside it. */
+/** `web` is the folder of the website. The cars are described in the folder beside it. The owner's comes first. */
 export function listCars(web: string): Car[] {
   const folder = join(web, '../cars');
   return readdirSync(folder)
@@ -17,7 +17,9 @@ export function listCars(web: string): Car[] {
       const about = JSON.parse(readFileSync(join(folder, id, 'car.json'), 'utf8'));
       const has = Object.fromEntries(Object.entries(CONTENTS).map(([what, file]) => [what, existsSync(join(web, 'public/cars', id, file))]));
       return { ...about, id, has: has as Record<Content, boolean> };
-    });
+    })
+    .filter(({ has }) => has.models)
+    .sort((one, other) => Number(other.mine ?? false) - Number(one.mine ?? false));
 }
 
 export function cars(): Plugin {

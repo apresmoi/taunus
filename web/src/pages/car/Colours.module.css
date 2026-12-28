@@ -1,0 +1,44 @@
+.versions {
+  display: grid;
+  gap: 14px;
+  width: min(330px, calc(100vw - 48px));
+  padding: 8px 10px 10px;
+}
+
+.versions > button {
+  margin: 0 -8px -6px;
+}
+
+.versions h3 {
+  margin: 0 0 7px;
+  font-size: 13px;
+}
+
+.versions h3 span {
+  margin: 0 0 0 4px;
+  font-weight: 400;
+}
+
+.versions a,
+.shown a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
+.shown {
+  gap: 12px;
+}
+
+.shown button {
+  height: calc(var(--control) - 6px);
+  background: #ffffff14;
+}
+
+@media (max-width: 700px) {
+  .shown {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px 12px;
+    text-align: center;
+  }
+}

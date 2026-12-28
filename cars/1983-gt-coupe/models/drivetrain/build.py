@@ -22,13 +22,13 @@ import gearbox as G
 import measurements as M
 import propshaft as P
 import suspension as U
-from shapes import ball, ball_bearing, cylinder, put, rod, turned, union, wire
+from shapes import ball, ball_bearing, cylinder, outline, prism, put, rod, turned, union, wire
 
 HERE = Path(__file__).resolve().parent
 MATERIALS = {                                      # one plain colour each, as seen (sRGB)
     "cast iron": (.36, .37, .38), "steel": (.60, .61, .63), "gear steel": (.66, .64, .60), "painted steel": (.17, .18, .19), "aluminium": (.72, .73, .74),
     "bronze": (.74, .58, .32), "rubber": (.10, .10, .11), "friction material": (.45, .36, .29), "plastic": (.14, .14, .15), "silver paint": (.70, .71, .72),
-    "bearing steel": (.70, .72, .75), "wire": (.30, .31, .33),
+    "bearing steel": (.70, .72, .75), "wire": (.30, .31, .33), "white print": (.91, .91, .89),
 }
 SAY = {"scan": "scan", "manual": "manual", "catalogue": "catalogue", "drawing": "drawing", "estimated": "estimated"}
 
@@ -83,6 +83,31 @@ def lever_line():
 
 SIDES = ((1, "left", "driver's side", "izquierdo"), (-1, "right", "passenger's side", "derecho"))
 T9 = "layout and proportions from the catalogue's drawing"
+
+
+def gear_pattern():
+    """Thin strokes on the flat insert. Letter sizes and gate spacing estimated from 162322 and 162325."""
+    letters = {
+        "R": [[(0, 0), (0, 5), (2.5, 5), (3.4, 4.2), (3.4, 3.2), (2.5, 2.5), (0, 2.5)], [(1.5, 2.5), (3.6, 0)]],
+        "1": [[(.5, 4), (2, 5), (2, 0)]],
+        "2": [[(0, 4), (.8, 5), (2.6, 5), (3.4, 4.2), (3.4, 3.4), (0, 0), (3.5, 0)]],
+        "3": [[(0, 5), (3.4, 5), (1.4, 2.8), (2.6, 2.8), (3.4, 2), (3.4, .8), (2.6, 0), (.6, 0), (0, .7)]],
+        "4": [[(2.7, 0), (2.7, 5), (0, 1.5), (3.8, 1.5)]],
+        "5": [[(3.4, 5), (.3, 5), (0, 2.8), (2.6, 2.8), (3.4, 2), (3.4, .8), (2.6, 0), (.6, 0), (0, .7)]],
+    }
+    paths = [[(-12, 0), (12, 0)]]
+    for x, high, low in zip((-12, -4, 4, 12), "R135", " 24 "):
+        paths.append([(x, -4 if low.strip() else 0), (x, 4)])
+        for letter, y in ((high, 5.5), (low, -10.5)):
+            paths.extend(np.array(line) + [x - 1.7, y] for line in letters.get(letter, []))
+    strokes = []
+    for path in paths:
+        for a, b in zip(np.array(path), np.array(path)[1:]):
+            along = (b - a) / np.linalg.norm(b - a)
+            side = np.array([-along[1], along[0]]) * .42
+            a, b = a - .22 * along, b + .22 * along
+            strokes.append(prism(outline([a - side, b - side, b + side, a + side]), 0, .16))
+    return union(strokes)
 
 
 def parts():
@@ -150,8 +175,26 @@ def parts():
     stick = union([wire([*lever], 6.2, 12, 12), ball(13, lever[0], 24), rod(7, lever[0], foot, 16, 5), put(turned([(8, 0), (33, 0), (33, 4), (24, 7), (20, 18), (14, 26), (8, 26)], 40), M.gearbox_to_car((0, M.RAIL_UP + 29.1, M.LEVER_S))[0], AXES[:, 1])])
     add("gear-lever", "Gear lever", "Palanca de cambios", stick, CAR, "steel", (191, "1"), "scan", "the stick is measured in the photos 162302, 162305 and 162325; the ball joint from the drawing", (-.35, .34, 0), 2)
     top, low = np.array(M.KNOB_TOP), lever[-1]
-    knob = put(turned([(0, -8), (12.5, -8), (14, 0), (15.5, 22), (20, 48), (25, 62), (26, 70), (23, 76), (14, 79), (0, 80)], 32) - cylinder(6.3, -10, 1, 16), low, top - low)
-    add("gear-knob", "Gear knob: R 1 3 5 / 2 4", "Perilla de la palanca de cambios", knob, CAR, "plastic", (191, "3"), "scan", "photos 162302, 162305, 162322 and 162325", (-.35, .46, 0), 1)
+    # Shear the upper rings towards the driver, keeping the bore on the measured stick.
+    height = np.linalg.norm(top - low)
+    grip = turned([(0, -7), (11, -7), (13, -5), (14, 1), (15, 23), (17, 39), (21, 53),
+                   (25, 63), (26, 69), (25.6, 73), (24, 76), (21, height), (0, height)], 48)
+    def on_stick(body):
+        return put(body, low, top - low, (-1, 0, 0))
+
+    def crown(p):
+        x, y, z = p
+        t = max(0, (z - 28) / (height - 28))
+        # The insert and shoulders are a rounded square in 162325.
+        gain = 1 + .13 * t * np.sin(2 * np.arctan2(y, x)) ** 2
+        x, y = x * gain, y * gain
+        return x, y, z + t * (.21 * x + .17 * y)
+
+    knob = grip.warp(crown)
+    knob = on_stick(knob - cylinder(6.3, -10, 1, 16))
+    pattern = on_stick(gear_pattern().transform([[1, 0, 0, 0], [0, 1, 0, 0], [.21, .17, 1, height + .025]]))
+    add("gear-knob", "Gear knob", "Perilla de la palanca de cambios", knob, CAR, "plastic", (191, "3"), "scan", "photos 162302, 162305, 162322 and 162325; taper and slope of the face estimated", (-.35, .46, 0), 1)
+    add("gear-knob-pattern", "Gear pattern on the knob", "Diagrama de cambios de la perilla", pattern, CAR, "white print", (191, "3"), "scan", "R 1 3 5 over 2 4 in 162322 and 162325; stroke widths estimated", (-.35, .46, 0), 1)
 
     # --- Mount
     add("gearbox-mount", "Gearbox rubber mount", "Aislador del soporte trasero", G.mount(), BOX_LEVEL, "rubber", (165, "15", "18"), "drawing", "533 mm behind the engine (published); shape from the drawing and the photo of Gacri 70108, docs/shop/more.json", (0, -.16, -1.0), 5)

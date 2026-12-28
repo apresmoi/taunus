@@ -221,7 +221,7 @@ def lever_strip():
     return along_x(np.vstack([[(p - .4, q) for p, q in path], face[::-1]]), x1, x0) - along_x(np.vstack([[(p - 5.2, q - 6) for p, q in path], [(p - 20, q - 12) for p, q in path[::-1]]]), x1 - 3.5, x0 + 3.5)
 
 
-def rocker(left):
+def rocker(left, sign=False):
     """One of the two switches. left: hazard lights, otherwise the heated rear window."""
     x0, x1, y0, y1 = M.SWITCHES
     middle = (x0 + x1) / 2
@@ -231,12 +231,14 @@ def rocker(left):
     window = plate(rect(u0 + 5, u1 - 5, v1 - 17, v1 - 5.5, 1), -3, 1.6, .6)
     c = (u0 + u1) / 2
     rock = hull(box(u0 + 5, u1 - 5, v0 + 5.5, v1 - 19, -3, -1), box(u0 + 5.4, u1 - 5.4, v0 + 8, v0 + 17, -2, 8.6, 1), box(u0 + 5.4, u1 - 5.4, v1 - 24, v1 - 20, -2, 1.6, .5))
-    ribs = [box(u0 + 6, u1 - 6, v0 + 10 + 1.9 * i, v0 + 10.9 + 1.9 * i, 8, 9.5) for i in range(5)]
+    # Fine grooves run up the projecting lip of each paddle (162335, estimated).
+    ribs = [box(x - .35, x + .35, v0 + 9, v0 + 16, 8, 9.3, .25) for x in np.linspace(c - 6, c + 6, 9)]
     case = box(u0 + 3, u1 - 3, v0 + 6, v1 - 8, -34, -2.5, 1)
     pins = [box(c + s - .4, c + s + .4, v0 + q, v0 + q + 6, -42, -33) for s in (-6, 0, 6) for q in (12, 26)]
-    # the sign on it, slightly raised
-    s, mid = window_sign(left), (c, v1 - 11.2)
-    return merge(DASH.put(join(body, window, rock, *ribs, case, *pins)), DASH.put(s.translate((*mid, 1.4))))
+    if sign:
+        return DASH.put(window_sign(left).translate((c, v1 - 11.2, 1.63)))
+    return DASH.put(join(body, window, rock, *ribs, case, *pins))
+
 
 
 def window_sign(left):
@@ -244,7 +246,8 @@ def window_sign(left):
         triangle = lambda r: outline([(0, r), (-r * .87, -r / 2), (r * .87, -r / 2)])
         return plate((triangle(5) - triangle(3.4)) + (triangle(2) - triangle(.9)), 0, .7)
     frame = rect(-4.8, 4.8, -3, 3, 1) - rect(-3.9, 3.9, -2.1, 2.1, .6)
-    waves = [rect(x - .35, x + .35, -4, 1.4) for x in (-2, 0, 2)]
+    waves = [outline([(x - .36, -4), (x + .36, -4), (x + .36, .5), (x + .93, .5),
+                      (x, 1.95), (x - .93, .5), (x - .36, .5)]) for x in (-2, 0, 2)]
     return plate(frame + waves[0] + waves[1] + waves[2], 0, .7)
 
 
@@ -256,14 +259,16 @@ def dimmer():
     return DASH.put(join(knob, body).translate((u, v, 0)))
 
 
-def lighter():
+def lighter(centre=False):
     x, y, r = M.LIGHTER
     u, v = uv(x, y)
-    glow = turned([(r - 3.2, -2), (r - .6, -2), (r - .6, .8), (r - 1.4, 1.6), (r - 3.2, 1.6)], 40)                        # ring that lights up
-    ring = turned([(r - 5.8, -2), (r - 3, -2), (r - 3, 3), (r - 4, 4.2), (r - 5, 4.2), (r - 5.8, 2.6)], 40)
-    knob = turned([(0, -2), (r - 6.2, -2), (r - 6.2, 2), (8, 1), (0, .4)], 40)
+    # The black centre is recessed inside a thin polished rim (162335, profile estimated).
+    ring = turned([(12, -2), (14, -2), (14, 2.6), (13.6, 3.5), (12.5, 3.5), (12, 2.8)], 40)
+    bezel = turned([(14, -2), (r - .4, -2), (r - .4, .6), (r - 1.4, 1.8), (14, 1.8)], 40)
+    knob = turned([(0, -1.4), (11.8, -1.4), (11.8, 2.2), (11, 2.6), (9, 1.8), (0, 1.2)], 40)
     case = join(cylinder(11.5, -44, -1.5, 32), cylinder(13, -30, -8, 32), box(-3, 3, -.5, .5, -54, -43.5))
-    return DASH.put(join(glow, ring, knob, case).translate((u, v, 0)))
+    body = join(bezel, knob) if centre else join(ring, case)
+    return DASH.put(body.translate((u, v, 0)))
 
 
 # --- Radio -------------------------------------------------------------------------------------------------------------------
@@ -273,14 +278,16 @@ def radio():
     (a, c), (b, d) = uv(x1 - .8, y0 + .8), uv(x0 + .8, y1 - .8)
     frame = plate(rect(a, b, c, d, 1.5) - rect(a + 4, b - 4, c + 3, d - 3, 1), -6, 5, 1)
     face = plate(rect(a + 3, b - 3, c + 2, d - 2), -9, -1)
-    disc_slot = box(a + 22, b - 30, d - 13, d - 10, -4, 1)
-    step = box(a + 8, b - 8, c + 5, c + 22, -4, .8, 1)
+    disc_slot = box(a + 22, b - 30, d - 15, d - 8, -8, 1)
+    step = box(a + 9, b - 10, c + 5, c + 19, -5, 1, 1)
     plug = join(box(b - 42, b - 20, c + 17, c + 31, -2, 3.2, .6)) - box(b - 40, b - 22, c + 19, c + 29, 1, 5)
     contacts = [box(b - 39 + 3.2 * i, b - 37.4 + 3.2 * i, c + q, c + q + 3.6, 0, 1.9) for i in range(5) for q in (20, 24.6)]
     button = box(a + 9, a + 18, d - 15, d - 6, -2, 1.2, .6)
     clip = join(box(a - 4, a + 6, c + 14, c + 20, -1, 2, .6), cylinder(3.6, -1, 2.6, 16).translate((a - 3, c + 17, 0)))
     case = box(a + 3, b - 3, c + 1.5, d - 1.5, -150, -8, 1)
-    return DASH.put(join(frame, face - disc_slot, step, plug, *contacts, button, clip, case))
+    # The lower channel is recessed, with two catches alongside it (162322, estimated).
+    catches = [join(cylinder(2.8, -4, 2, 12), screw(2, 1).translate((0, 0, 2))).translate((x, c + 16, 0)) for x in (a + 34, b - 14)]
+    return DASH.put(join(frame, face - disc_slot - step, plug, *contacts, button, clip, case, *catches))
 
 
 def parts():
@@ -304,6 +311,9 @@ def parts():
     yield Part("bonnet-release", "Bonnet release handle", "Manija de apertura de capot", lever_strip(), "black plastic", "scan", "photos 162328 and 162330, on the measured steel panel, 5 mm", [(31, "20")])
     yield Part("hazard-switch", "Hazard light switch", "Tecla de balizas", rocker(True), "dark red plastic", "scan", "measured in ten photos, 2 mm; hidden part from the drawing", [(59, "38")])
     yield Part("heated-window-switch", "Heated rear window switch", "Tecla de luneta térmica", rocker(False), "black plastic", "scan", "measured in ten photos, 2 mm; hidden part from the drawing", [(59, "37")], id="heated-window-relay")
+    yield Part("hazard-switch-sign", "Hazard switch symbol", "Símbolo de balizas", rocker(True, True), "white print", "estimated", "double triangle in 162335", [(59, "38")])
+    yield Part("heated-window-switch-sign", "Heated window switch symbol", "Símbolo de luneta térmica", rocker(False, True), "white print", "estimated", "window and three arrows in 162335", [(59, "37")])
+    yield Part("cigar-lighter-centre", "Cigar lighter centre and bezel", "Centro y marco del encendedor", lighter(True), "black plastic", "estimated", "dark centre and bezel in 162335", [(59, "44")])
     yield Part("dash-dimmer", "Dashboard light dimmer", "Reóstato de luz de tablero", dimmer(), "black plastic", "drawing", "place from Ford's drawing; the steering wheel hides it in the photos", [(59, "41"), (59, "43")])
     yield Part("cigar-lighter", "Cigar lighter", "Encendedor", lighter(), "chromed metal", "scan", "measured in nine photos, 2 mm; hidden part from the drawing", [(59, "44"), (59, "45")])
     yield Part("radio", "Radio without its front", "Radio (sin frente)", radio(), "grey metal", "scan", "a CD radio, not the original; front measured in seven photos, 2 mm; depth as standard", [(208, "1")])

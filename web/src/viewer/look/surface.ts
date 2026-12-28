@@ -1,203 +1,277 @@
-// What a surface looks like close up, and how it takes the soft light of the dome.
+// What the car's surfaces look like in the light: the shader of everything that is solid or as clear as glass. How a
+// piece looks is in a picture with a row of numbers for each, so that all of them can be drawn at once.
 
-import {
-  Color,
-  type IUniform,
-  type Material,
-  MeshPhysicalMaterial,
-  MeshStandardMaterial,
-  type Texture,
-  Vector4,
-} from 'three';
-import { type Dome, DOME_SHADER } from './dome';
-import { makePatterns, type Pattern, PATTERNS } from './patterns';
+import { AddEquation, Color, CustomBlending, DoubleSide, type IUniform, NoBlending, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector2 } from 'three';
+import { CORNERS } from './corners';
+import type { Finish } from './finishes';
+import { LAMPS } from './lamps';
+import { RELIEFS, STEEPEST } from './relief';
 
-/** What a surface is made of, as far as one can see it. */
-export interface Finish {
-  /** 0 is a mirror, 1 is matt. */
+const PHOTO_METAL = 0.25; // how much of a metal is left to the material, where a photo already shows how it looks
+const USED_TO_THE_DARK = '0.55'; // times brighter that the cabin gets in its darkest corners
+const NO_LIGHT_YET = 0.55; // how much of the light reaches something of which that is not known
+
+/** The numbers for a piece: five times four. */
+export const NUMBERS = 5;
+/** How many areas of the bodywork can have a colour of their own. */
+export const ZONES = 8;
+
+export interface Look {
+  color: Color;
+  opacity: number;
   roughness: number;
-  metalness?: number;
-  /** The plain colour, if it isn't the one in the model file. */
-  color?: number;
-  /** A clear, hard layer on top, as on car paint: how much of it, and how matt. */
-  coat?: [number, number];
-  /** Fine relief: which pattern, how wide one picture of it is, and how deep. Both in metres. */
-  relief?: [Pattern, number, number];
-  /** How much its colour and its shine differ from spot to spot. */
-  wear?: number;
-  /** How much dust lies on what faces up. */
-  dust?: number;
-  /** Light shining through it, as in lamps, as a share of its colour. */
-  glow?: number;
+  metalness: number;
+  /** A clear, hard layer on top: how much of it, and how matt. */
+  coat: [number, number];
+  /** Light that it gives off. */
+  glow: Color;
+  /** Which of the pictures with the owner's photos it is on, if any. */
+  photo: number | null;
+  /** Which relief it has, how often that fits into a metre, and how steep it is. */
+  relief: [kind: number, perMetre: number, steepness: number] | null;
+  /** Which of these areas show on it, as a sum of powers of two. */
+  zones: number;
+  /** Whether it is in the cabin, where the eye gets used to the dark. */
+  indoors: boolean;
+  wear: number;
+  dust: number;
 }
 
-/** What the owner's photos show of a part. */
-export interface Paint {
-  /** The picture of its group, for which the model has places. */
-  picture: IUniform<Texture | null>;
-  /** The typical colour of the part, for the sides that no photo shows. */
+export const PLAIN: Look = { color: new Color(1, 1, 1), opacity: 1, roughness: 0.8, metalness: 0, coat: [0, 0], glow: new Color(0, 0, 0), photo: null, relief: null, zones: 0, indoors: false, wear: 0, dust: 0 };
+
+/** What the owner's photos show of a part: its usual colour, and in which of the pictures it is. */
+interface Photographed {
   color?: string;
+  layer?: number;
 }
 
-const LOOKS_LIKE = 0.25; // how much of a metal is left to the material, where a photo already shows how it looks
+/** What something looks like that has this finish. `own` is how the plain model has it. */
+export function lookOf(finish: Finish, own: { color: Color; opacity: number }, { color: seen, layer }: Photographed = {}, indoors = false): Look {
+  const { roughness, metalness = 0, coat = [0, 0], relief, wear = 0, dust = 0, glow = 0 } = finish;
+  const color = new Color(seen ?? finish.color ?? withoutTint(own.color));
+  return {
+    color,
+    opacity: finish.opacity ?? own.opacity,
+    roughness,
+    metalness: seen ? metalness * PHOTO_METAL : metalness,
+    coat,
+    glow: color.clone().multiplyScalar(glow),
+    photo: layer ?? null,
+    relief: relief ? [RELIEFS.indexOf(relief[0]), 1 / relief[1], (STEEPEST * relief[2]) / relief[1]] : null,
+    zones: 0,
+    indoors,
+    wear,
+    dust,
+  };
+}
 
-const LAMP = 0.22; // light from the viewer, so that nothing is quite black
-const DUST = 'vec3(0.26, 0.235, 0.2)';
-
-export class Surfaces {
-  private readonly patterns = { value: makePatterns() };
-  private readonly lamp = { value: LAMP };
-
-  constructor(private readonly dome: Dome) {}
-
-  /** A new material for a part. `own` is the plain one from the model file. */
-  make(own: MeshStandardMaterial, finish: Finish, paint?: Paint): Material {
-    const Kind = finish.coat ? MeshPhysicalMaterial : MeshStandardMaterial;
-    const { opacity, transparent, side } = own;
-    const { metalness = 0 } = finish;
-    const material = new Kind({
-      color: paint?.color ?? finish.color ?? withoutTint(own.color),
-      roughness: finish.roughness,
-      metalness: paint?.color ? metalness * LOOKS_LIKE : metalness,
-      opacity,
-      transparent,
-      side,
-      depthWrite: !transparent,
-      premultipliedAlpha: transparent,
-    });
-    material.name = own.name;
-    if (material instanceof MeshPhysicalMaterial && finish.coat) [material.clearcoat, material.clearcoatRoughness] = finish.coat;
-    if (finish.glow) material.emissive.copy(material.color).multiplyScalar(finish.glow);
-    return this.light(material, finish, paint);
-  }
-
-  /** Lets a material take the light of the dome. */
-  light<T extends MeshStandardMaterial>(material: T, { relief, wear = 0, dust = 0 }: Partial<Finish> = {}, paint?: Paint): T {
-    const [pattern, width, depth]: [Pattern, number, number] = relief ?? ['grains', 1, 0];
-    const own: Record<string, IUniform> = {
-      patterns: this.patterns,
-      viewerLamp: this.lamp,
-      reliefKind: { value: new Vector4(...PATTERNS[pattern]) },
-      reliefSize: { value: [1 / width, depth] },
-      wearAndDust: { value: [wear, dust] },
-    };
-    if (paint) own.paint = paint.picture;
-    // One program for each mix of these
-    const kinds = [relief ? 'RELIEF' : '', wear || dust ? 'WORN' : '', paint ? 'PAINTED' : '', material.transparent ? 'CLEAR' : ''].filter(Boolean);
-    const defines = kinds.map((kind) => `#define ${kind}\n`).join('');
-    const { onBeforeCompile, customProgramCacheKey } = material;
-    const key = `dome ${kinds.join(' ')} ${customProgramCacheKey.call(material)}`;
-    material.customProgramCacheKey = () => key;
-    material.onBeforeCompile = (shader, renderer) => {
-      onBeforeCompile.call(material, shader, renderer);
-      Object.assign(shader.uniforms, this.dome.uniforms, own);
-      shader.vertexShader = (defines + shader.vertexShader)
-        .replace('#include <common>', `#include <common>\n${VARYINGS}`)
-        .replace('#include <project_vertex>', `#include <project_vertex>\n${VERTEX}`);
-      shader.fragmentShader = defines + CHANGES.reduce((text, [after, code]) => text.replace(after, `${after}\n${code}`), shader.fragmentShader);
-    };
-    return material;
-  }
+/** The numbers of a look, in the order in which the shader reads them. `pass` is where it is drawn, 0 for nowhere. */
+export function numbersOf({ color, opacity, roughness, metalness, coat, glow, photo, relief, zones, indoors, wear, dust }: Look, pass: number, edge: number): number[] {
+  const [kind, perMetre, steepness] = relief ?? [-1, 0, 0];
+  return [color.r, color.g, color.b, opacity, roughness, metalness, ...coat, glow.r, glow.g, glow.b, photo === null ? 0 : photo + 1, kind + 1, perMetre, steepness, Number(indoors) + 2 * zones, wear, dust, pass, edge];
 }
 
 /** Black rubber and plastic have no colour of their own. The plain models give them a tinge of blue. */
 function withoutTint(color: Color): Color {
   const { r, g, b } = color;
-  return Math.max(r, g, b) < 0.1 && Math.min(r, g, b) > Math.max(r, g, b) * 0.6 ? new Color((r + g + b) / 3, (r + g + b) / 3, (r + g + b) / 3) : color;
+  const grey = (r + g + b) / 3;
+  return Math.max(r, g, b) < 0.1 && Math.min(r, g, b) > Math.max(r, g, b) * 0.6 ? new Color(grey, grey, grey) : color;
 }
 
-const VARYINGS = /* glsl */ `
-varying vec3 vPlace; // in the car
-varying vec3 vPart; // and in the part itself, which goes along when that moves
-varying vec3 vPartNormal;
-#ifdef PAINTED
-  varying vec2 vPaint;
-#endif
-`;
+export interface SurfaceOptions {
+  /** For glass and the like, through which one sees what is behind. */
+  clear?: boolean;
+  /** Whether there are pictures from the owner's photos. */
+  painted?: boolean;
+}
 
-const VERTEX = /* glsl */ `
-vPlace = (modelMatrix * vec4(transformed, 1.0)).xyz;
-vPart = position;
-vPartNormal = normal;
-#ifdef PAINTED
-  vPaint = uv;
-#endif
-`;
+/** `before` and `after` are the light on the corners of the level that it is for. */
+export function makeSurface(uniforms: Record<string, IUniform>, { clear = false, painted = false }: SurfaceOptions = {}): ShaderMaterial {
+  return new ShaderMaterial({
+    uniforms: { ...uniforms, lamp: { value: new Vector2(0.22, 0.8) } },
+    defines: { ...(clear && { CLEAR: '' }), ...(painted && { PAINTED: '' }) },
+    side: DoubleSide,
+    forceSinglePass: true,
+    transparent: clear,
+    depthWrite: !clear,
+    // What glass mirrors is as bright as on anything else.
+    ...(clear ? { blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor } : { blending: NoBlending }),
+    vertexShader: /* glsl */ `
+      uniform sampler2D before, after; // light: from where, and how much
+      uniform float blend;
+      flat varying int vPiece;
+      varying highp vec3 vPlace; // in the car
+      varying highp vec3 vPart; // and in the part itself, which goes along when that moves
+      varying vec3 vWay;
+      varying vec4 vLight;
+      ${CORNERS}
+      #ifdef PAINTED
+        attribute vec2 spot;
+        varying highp vec2 vSpot;
+      #endif
+      vec4 known(vec4 light, vec3 facing) {
+        return light.w == 0.0 && light.x == 0.0 ? vec4(facing, ${NO_LIGHT_YET}) : vec4(normalize(light.xyz - 0.5), light.w * light.w);
+      }
+      void main() {
+        vPiece = int(piece);
+        mat3x4 home = homeOf(vPiece);
+        vec3 facing = unfold(way);
+        vPlace = placeIn(home, position);
+        vWay = turnIn(home, facing);
+        vec4 inPart = texelFetch(homes, ivec2(3, vPiece), 0);
+        vPart = position * inPart.w + inPart.xyz;
+        ivec2 texel = texelOf(gl_VertexID);
+        vec4 light = mix(known(texelFetch(before, texel, 0), facing), known(texelFetch(after, texel, 0), facing), blend);
+        vLight = vec4(turnIn(home, light.xyz), light.w);
+        #ifdef PAINTED
+          vSpot = spot;
+        #endif
+        gl_Position = projectionMatrix * viewMatrix * vec4(vPlace, 1.0);
+      }`,
+    fragmentShader: SURFACE,
+  });
+}
 
-/** What to add to the fragment shader, and after which of its lines. */
-const CHANGES: [string, string][] = [
-  ['#include <common>', /* glsl */ `
-${VARYINGS}
-${DOME_SHADER}
-uniform sampler2D patterns;
-uniform float viewerLamp;
-uniform vec4 reliefKind;
-uniform float reliefSize[2];
-uniform float wearAndDust[2];
+const SURFACE = /* glsl */ `
+uniform highp sampler2D looks, homes;
+uniform sampler2DArray reliefs;
 #ifdef PAINTED
-  uniform sampler2D paint;
+  uniform sampler2DArray photos;
+  uniform float photosShown; // how many of them are there already
+  varying highp vec2 vSpot;
 #endif
+uniform vec3 eye;
+uniform vec4 zoneRooms[${ZONES}];
+uniform vec3 zoneColors[${ZONES}];
+uniform float zoneSides[${ZONES}];
+uniform vec2 lamp; // light from the viewer, so that nothing is quite black: everywhere, and more where no other gets
+flat varying int vPiece;
+varying highp vec3 vPlace, vPart;
+varying vec3 vWay;
+varying vec4 vLight;
 
-/** The patterns laid over the part from three sides. */
-vec4 patternAt(float scale) {
-  vec3 share = pow(abs(normalize(vPartNormal)), vec3(4.0));
-  share /= share.x + share.y + share.z;
-  vec3 at = vPart * scale;
-  return texture2D(patterns, at.zy) * share.x + texture2D(patterns, at.xz) * share.y + texture2D(patterns, at.xy) * share.z;
-}`],
-  ['#include <color_fragment>', /* glsl */ `
-float stain = 0.5;
-#ifdef WORN
-  stain = patternAt(3.1).a;
-  float dusty = wearAndDust[1] * smoothstep(-0.3, 0.9, normalize(vPartNormal).y) * smoothstep(0.25, 0.75, stain);
-  diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 + (stain - 0.5) * 1.6 * wearAndDust[0]), ${DUST}, dusty);
-#endif
-#ifdef PAINTED
-  vec4 painted = texture2D(paint, vPaint);
-  diffuseColor.rgb = mix(diffuseColor.rgb, painted.rgb, painted.a);
-#endif`],
-  ['#include <roughnessmap_fragment>', /* glsl */ `
-#ifdef WORN
-  roughnessFactor = clamp(roughnessFactor + (stain - 0.5) * 0.7 * wearAndDust[0] + dusty * 0.5, 0.05, 1.0);
-#endif`],
-  ['#include <metalnessmap_fragment>', /* glsl */ `
-#ifdef WORN
-  metalnessFactor *= 1.0 - dusty;
-#endif
-#ifdef PAINTED
-  // The photo already shows how the metal looks.
-  metalnessFactor = mix(metalnessFactor, min(metalnessFactor, ${LOOKS_LIKE}), painted.a);
-#endif`],
-  ['#include <normal_fragment_maps>', /* glsl */ `
-#ifdef RELIEF
-  {
-    float height = dot(patternAt(reliefSize[0]), reliefKind) * reliefSize[1];
-    vec3 alongX = dFdx(vViewPosition), alongY = dFdy(vViewPosition);
-    vec3 r1 = cross(alongY, normal), r2 = cross(normal, alongX);
-    float area = dot(alongX, r1);
-    vec3 slope = sign(area) * (dFdx(height) * r1 + dFdy(height) * r2);
-    normal = normalize(abs(area) * normal + slope);
+vec2 fold(vec3 way) {
+  vec2 at = way.xy / (abs(way.x) + abs(way.y) + abs(way.z));
+  if (way.z >= 0.0) return at;
+  return (1.0 - abs(at.yx)) * vec2(at.x >= 0.0 ? 1.0 : -1.0, at.y >= 0.0 ? 1.0 : -1.0);
+}
+${LAMPS}
+
+/** A picture laid over the part from three sides: how steep it is there, and the stains. */
+vec4 laidOver(float kind, vec3 at, vec3 share, vec3 dx, vec3 dy) {
+  vec4 sum = vec4(0.0);
+  if (share.x > 0.02) {
+    vec4 one = textureGrad(reliefs, vec3(at.zy, kind), dx.zy, dy.zy);
+    sum += vec4(0.0, one.y * 2.0 - 1.0, one.x * 2.0 - 1.0, one.w) * share.x;
   }
-#endif`],
-  ['#include <aomap_fragment>', /* glsl */ `
-{
-  vec3 mirrored = transformDirectionByInverseViewMatrix(reflect(-geometryViewDir, geometryNormal), viewMatrix);
-  vec3 facet = normalize(cross(dFdx(vPlace), dFdy(vPlace)));
-  vec2 dome = domeLight(vPlace, facet, transformNormalByInverseViewMatrix(geometryNormal, viewMatrix), mirrored, material.roughness);
-  float lamp = viewerLamp * saturate(dot(geometryNormal, geometryViewDir));
-  reflectedLight.indirectDiffuse = material.diffuseContribution * (dome.x + lamp);
-  float gleam = 1.0;
-  #ifndef USE_CLEARCOAT
-    // Dull metal has no colour but what it mirrors. In a dark studio it would look like soot.
-    gleam += 1.1 * material.metalness * smoothstep(0.15, 0.4, material.roughness);
+  if (share.y > 0.02) {
+    vec4 one = textureGrad(reliefs, vec3(at.xz, kind), dx.xz, dy.xz);
+    sum += vec4(one.x * 2.0 - 1.0, 0.0, one.y * 2.0 - 1.0, one.w) * share.y;
+  }
+  if (share.z > 0.02) {
+    vec4 one = textureGrad(reliefs, vec3(at.xy, kind), dx.xy, dy.xy);
+    sum += vec4(one.xy * 2.0 - 1.0, 0.0, one.w) * share.z;
+  }
+  return sum;
+}
+
+/** Which part of what is mirrored in this direction is not hidden, as the light comes from a cone about \`from\`. */
+float inSight(vec3 from, float open, vec3 towards, float roughness) {
+  float edge = sqrt(1.0 - open), soft = 0.3 + 0.35 * roughness;
+  return smoothstep(edge - soft, edge + soft, dot(from, towards));
+}
+
+/** How much a surface mirrors, for all directions together, as a share of its colour and beside that. */
+vec2 mirrors(float roughness, float straight) {
+  vec4 r = roughness * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04);
+  return vec2(-1.04, 1.04) * (min(r.x * r.x, exp2(-9.28 * straight)) * r.x + r.y) + r.zw;
+}
+
+void main() {
+  vec4 colored = texelFetch(looks, ivec2(0, vPiece), 0); // and its opacity
+  vec4 shine = texelFetch(looks, ivec2(1, vPiece), 0); // roughness, metalness, clear coat, and how rough that is
+  vec4 glow = texelFetch(looks, ivec2(2, vPiece), 0); // and which photo
+  vec4 relief = texelFetch(looks, ivec2(3, vPiece), 0); // which, how many in a metre, how steep, and 1 for the cabin with twice the zones
+  vec4 age = texelFetch(looks, ivec2(4, vPiece), 0); // wear and dust
+
+  vec3 toEye = normalize(eye - vPlace);
+  float side = gl_FrontFacing ? 1.0 : -1.0;
+  vec3 normal = normalize(vWay) * side;
+  vec3 from = normalize(vLight.xyz + vWay * 1e-3) * side;
+  float open = clamp(vLight.w, 0.0, 1.0); // which rounding can push over the edge
+  vec3 color = colored.rgb;
+  float roughness = shine.x, metalness = shine.y;
+
+  vec3 dx = dFdx(vPart), dy = dFdy(vPart);
+  float pixel = max(length(dx), length(dy)); // metres
+  bool isRough = relief.x > 0.0 && pixel * relief.y < 0.06;
+  bool isWorn = age.x + age.y > 0.0;
+  if (isRough || isWorn) {
+    mat3x4 home = mat3x4(texelFetch(homes, ivec2(0, vPiece), 0), texelFetch(homes, ivec2(1, vPiece), 0), texelFetch(homes, ivec2(2, vPiece), 0));
+    vec3 inPart = normalize(home[0].xyz * normal.x + home[1].xyz * normal.y + home[2].xyz * normal.z);
+    vec3 share = inPart * inPart;
+    share *= share;
+    share /= share.x + share.y + share.z;
+    if (isWorn) {
+      bool isWood = relief.x == ${RELIEFS.indexOf('fibres') + 1}.0;
+      float wide = isWood ? relief.y : 3.1; // pictures in a metre
+      float stain = laidOver(isWood ? relief.x - 1.0 : 0.0, vPart * wide, share, dx * wide, dy * wide).w;
+      float dusty = age.y * smoothstep(-0.3, 0.9, inPart.y) * smoothstep(0.25, 0.75, stain);
+      color = mix(color * (1.0 + (stain - 0.5) * 1.6 * age.x), vec3(0.26, 0.235, 0.2), dusty);
+      roughness = clamp(roughness + (stain - 0.5) * 0.7 * age.x + dusty * 0.5, 0.05, 1.0);
+      metalness *= 1.0 - dusty;
+    }
+    if (isRough) {
+      vec3 steep = laidOver(relief.x - 1.0, vPart * relief.y, share, dx * relief.y, dy * relief.y).xyz * relief.z * smoothstep(0.06, 0.03, pixel * relief.y);
+      inPart = normalize(inPart - steep + inPart * dot(steep, inPart));
+      normal = normalize(vec4(inPart, 0.0) * home);
+    }
+  }
+  #ifdef PAINTED
+    if (glow.w > 0.5 && glow.w < photosShown + 0.5) {
+      vec4 photo = texture(photos, vec3(vSpot, glow.w - 1.0));
+      color = mix(color, photo.rgb, photo.a);
+      // The photo already shows how the metal looks.
+      metalness = mix(metalness, min(metalness, ${PHOTO_METAL}), photo.a);
+    }
   #endif
-  reflectedLight.indirectSpecular = reflectedLight.indirectSpecular * dome.y * gleam + material.specularColorBlended * lamp * 0.5;
-  #ifdef USE_CLEARCOAT
-    clearcoatSpecularIndirect *= dome.y;
+  int zones = int(relief.w) >> 1;
+  for (int i = 0; zones > 0 && i < ${ZONES}; i++, zones >>= 1) {
+    vec4 room = zoneRooms[i]; // metres above the road, and forwards from the middle between the wheels
+    if ((zones & 1) == 1 && vPart.y > room.x && vPart.y < room.y && vPart.z > room.z && vPart.z < room.w && abs(vPart.x) >= zoneSides[i]) color = zoneColors[i];
+  }
+
+  // The other side of a sheet looks where less light comes from.
+  if (side < 0.0) open *= 0.5;
+  float straight = clamp(dot(normal, toEye), 0.02, 1.0);
+  vec3 mirrored = reflect(-toEye, normal);
+  float torch = lamp.x * straight + lamp.y * straight * (1.0 - open) * (1.0 - open);
+  float light = open * lightFrom(normalize(from + (normal - normalize(vWay) * side))) + torch;
+  vec3 base = mix(vec3(0.04), color, metalness);
+  vec2 share = mirrors(roughness, straight);
+  float gleam = shine.z > 0.0 ? 1.0 : 1.0 + 1.1 * metalness * smoothstep(0.15, 0.4, roughness);
+  vec3 shining = (base * share.x + share.y) * mirroredFrom(mirrored, roughness) * inSight(from, open, mirrored, roughness) * gleam + base * torch * 0.5;
+  vec3 matt = color * (1.0 - metalness) * light + glow.rgb;
+  if (shine.z > 0.0) {
+    // The clear coat follows the surface, not its flakes or grains.
+    vec3 above = normalize(vWay) * side;
+    float flat_ = clamp(dot(above, toEye), 0.02, 1.0);
+    vec3 off = reflect(-toEye, above);
+    float covered = shine.z * (0.04 + 0.96 * pow(1.0 - flat_, 5.0));
+    vec2 coat = mirrors(shine.w, flat_);
+    shining = shining * (1.0 - covered) + shine.z * (0.04 * coat.x + coat.y) * (mirroredFrom(off, shine.w) * inSight(from, open, off, shine.w) + torch * 0.3);
+    matt *= 1.0 - covered;
+  }
+  #ifndef CLEAR
+    float used = (int(relief.w) & 1) == 1 ? 1.0 + ${USED_TO_THE_DARK} * (1.0 - open) : 1.0;
+    matt *= used;
+    shining *= used;
   #endif
   #ifdef CLEAR
-    // What glass mirrors is as bright as on anything else.
-    reflectedLight.indirectSpecular /= max(diffuseColor.a, 0.05);
+    gl_FragColor = vec4(matt * colored.a + shining, colored.a);
+  #else
+    gl_FragColor = vec4(matt + shining, 1.0);
   #endif
-}`],
-];
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;

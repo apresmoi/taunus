@@ -3,6 +3,7 @@
 /** Everything there can be to show of a car: each time the file without which it isn't there, in the car's public folder. */
 export const CONTENTS = {
   models: 'models/models.json',
+  plans: 'models/apart.json',
   guide: 'guide/guide.json',
   circuits: 'circuits/circuits.json',
   alignment: 'alignment/alignment.json',
@@ -33,5 +34,11 @@ export interface Car {
   engine: string;
   trim: string;
   gears: number;
+  /** Whether it is the car that this website was made for. The others of the family only have their looks. */
+  mine?: boolean;
+  /** The car that another one shares its engine and so on with. */
+  base?: string;
+  /** How it left the factory: the ids of its version and of its paint in family.json. */
+  factory?: { version: string; colour: string };
   has: Record<Content, boolean>;
 }

@@ -8,17 +8,16 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from places import PUBLISHED
-MODELS = PUBLISHED / 'models'
+from places import PUBLISHED, model_of
 
 
 def surfaces():
     """Yield one metadata row and its world-space triangles at a time. Node names may repeat across groups."""
-    info = json.loads((MODELS / 'models.json').read_text())
+    info = json.loads((PUBLISHED / 'models/models.json').read_text())
     parts = {(p['group'], p['node']): p for p in info['parts']}
     for group in info['groups']:
         name = group['id']
-        data = (MODELS / (name + '.glb')).read_bytes()
+        data = model_of(name).read_bytes()
         size = struct.unpack_from('<I', data, 12)[0]
         doc = json.loads(data[20:20 + size])
 

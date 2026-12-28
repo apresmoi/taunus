@@ -1,6 +1,6 @@
 import { CAR, expect, openCar, test } from './site';
 
-const PAGES = ['Engine', 'Inside', 'Books', 'Tune'];
+const PAGES = ['Engine', 'Inside', 'Books', 'Tune', 'Models'];
 
 test('every page that this copy of the website has opens', async ({ page }) => {
   await openCar(page);
@@ -30,7 +30,7 @@ test.describe('on a phone', () => {
     await pages.getByRole('link', { name: 'Car' }).click();
     await pages.getByRole('link', { name: 'Tune' }).click();
     await expect(page).toHaveURL(new RegExp(`${CAR}/tune`));
-    for (const path of ['', '/plans', '/diagnose', '/compare', '/tune']) {
+    for (const path of ['', '/plans', '/diagnose', '/compare', '/tune', '/models']) {
       await page.goto(CAR + path);
       await page.waitForTimeout(1500);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

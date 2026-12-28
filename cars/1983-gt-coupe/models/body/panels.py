@@ -58,9 +58,9 @@ def door_front_line():
 
 def door_pillar_line():
     """On up the windscreen pillar and round the corner to the top of the door."""
-    y = steps(.880, 1.205, .008)
+    y = steps(.880, getattr(M, "PILLAR_ROUND_START", 1.205), .008)
     up = np.stack([door_pillar(y), y], 1)
-    corner = rounded([up[-1], (float(door_pillar(1.2465)), 1.2475), (.10, float(door_top(.10)))], [0, .035, 0], 8)
+    corner = rounded([up[-1], (float(door_pillar(getattr(M, "PILLAR_ROUND_Y", (1.2465, 1.2475))[0])), getattr(M, "PILLAR_ROUND_Y", (1.2465, 1.2475))[1]), (.10, float(door_top(.10)))], [0, .035, 0], 8)
     return side(np.vstack([up[:-1], corner[:-1] if len(corner) else corner]))
 
 
@@ -140,7 +140,7 @@ def cowl_edge():
 
 
 def boot_side_line():
-    z = steps(-1.795, -2.13, .012)
+    z = steps(M.BOOT_FRONT_Z[-1][1], getattr(M, "BOOT_SIDE_END", -2.13), .012)
     return top(np.stack([S.boot_side(z), z], 1))
 
 
@@ -176,7 +176,7 @@ def level_line(a, b, axis, count=20):
 
 
 NOSE_AXIS, TAIL_AXIS = (.66, 1.80), (.72, -2.06)
-REAR_CORNER = top([(.572, -1.270)])[0]
+REAR_CORNER = top([getattr(M, "REAR_GLASS_CORNER", (.572, -1.270))])[0]
 DRIP_END = side([(-1.135, 1.1550)])[0]
 PILLAR_FOOT = side([(float(door_pillar(.950)), .950)])[0]
 
@@ -207,10 +207,11 @@ SCREEN_FOOT = SCREEN_BELOW[0]
 def rear_glass_line():
     """Rear window opening from the roof centre to the boot corner: (above the corner, below it)."""
     q = smooth_path(M.REAR_GLASS, 120)
-    i = np.abs(q[:, 1] + 1.270).argmin()
-    i = max(i, np.abs(q[:, 0] - .572).argmin())
+    corner = getattr(M, "REAR_GLASS_CORNER", (.572, -1.270))
+    i = np.abs(q[:, 1] - corner[1]).argmin()
+    i = max(i, np.abs(q[:, 0] - corner[0]).argmin())
     a, b = q[:i], q[i + 1:]
-    return top(np.vstack([a, [(.572, -1.270)]])), top(np.vstack([[(.572, -1.270)], b]))
+    return top(np.vstack([a, [corner]])), top(np.vstack([[corner], b]))
 
 
 # --- feature lines the triangles follow ------------------------------------------------------------------------
@@ -292,7 +293,7 @@ def rear_fender(right):
     line = S.rear_arch(right)
     front, back = arch_angle(line, low, False), 166
     gap = door_rear_line(low)
-    z = steps(-.545, -1.289 + float(line(front)) * np.cos(np.radians(front)), .02)
+    z = steps(getattr(M, "REAR_SILL_END", -.545), -1.289 + float(line(front)) * np.cos(np.radians(front)), .02)
     sill = side(np.stack([z, np.full_like(z, low)], 1))
     wheel = arch(line, -1.289, front, back)
     sill, wheel = round_foot(sill, wheel, .022)
@@ -317,8 +318,12 @@ def rear_fender(right):
     y = steps(.9165, 1.247, .012)
     frontq = side(np.stack([quarter_front(y), y], 1))
     top_strip = curve_on_shell(frontq[-1], gap[0], 6)
+    quarter = [(rear, HOLE), (lowq, HOLE), (frontq, HOLE), (top_strip, WELD)]
+    if hasattr(M, "REAR_DOOR_TOP"):
+        weld = curve_on_shell(REAR_CORNER, gap[0], 24)
+        quarter = []
     loops = [[*split(gap), (sill, OPEN), (wheel, OPEN), (lower, OPEN), (seam, WELD), (under, HOLE), (rise, HOLE), (over, HOLE), (up, SHUT),
-              (lead, SHUT), (boot, SHUT), (strip, HOLE), (glass, HOLE), (weld, WELD), (rear, HOLE), (lowq, HOLE), (frontq, HOLE), (top_strip, WELD)]]
+              (lead, SHUT), (boot, SHUT), (strip, HOLE), (glass, HOLE), (weld, WELD), *quarter]]
     lines = STEP + shoulder_lines(-2.12, -.52, above=(), ledge=(.002, .010, .020, .032, .046, .062))
     part = Part()
     if right:
@@ -756,11 +761,12 @@ def boot_frame():
     n = S.normal(edge)
     part.loft(PAINT, rows + [edge - n * .002, edge - n * .016], False, False, 50)
     # Pair of sockets under the rear shelf, over the swept paths of the two curved hinge arms.
+    y0, yfloor, y1, z0, z1 = getattr(M, "BOOT_SOCKET", (.869, .872, .979, -1.840, -1.750))
     for sign in (1, -1):
         x = sign * M.BOOT_SHOE_X
         for edge in (x - .016, x + .016):
-            part.block(INNER, (edge - .002, .869, -1.840), (edge + .002, .979, -1.750), .001, steps=1)
-        part.block(INNER, (x - .018, .869, -1.840), (x + .018, .872, -1.750), .001, steps=1)
+            part.block(INNER, (edge - .002, y0, z0), (edge + .002, y1, z1), .001, steps=1)
+        part.block(INNER, (x - .018, y0, z0), (x + .018, yfloor, z1), .001, steps=1)
     last = seat(part, INNER, boot_chart(), boot_outline(), [(-.004, .004), (-.004, .042), (.026, .042), (.030, .038), (.034, .038), (.034, .066)], .05)
     return seal(part, last + S.normal(last) * .030, .006)
 
@@ -799,8 +805,12 @@ def roof():
     qtop = side(smooth_path(M.QUARTER_TOP, 60))
     strip = curve_on_shell(along[-1], qtop[0], 6)
     weld = curve_on_shell(DRIP_END, REAR_CORNER, 24)
+    quarter = [(strip, WELD), (qtop, HOLE)]
+    if hasattr(M, "REAR_DOOR_TOP"):
+        weld = curve_on_shell(along[-1], REAR_CORNER, 24)
+        quarter = []
     above, _ = rear_glass_line()
-    half = [(SCREEN_ABOVE, HOLE), (base, WELD), (np.vstack([[PILLAR_FOOT], pillar]), SHUT), (along, SHUT), (strip, WELD), (qtop, HOLE), (weld, WELD), (above[::-1], HOLE)]
+    half = [(SCREEN_ABOVE, HOLE), (base, WELD), (np.vstack([[PILLAR_FOOT], pillar]), SHUT), (along, SHUT), *quarter, (weld, WELD), (above[::-1], HOLE)]
     part = Part()
     panel(part, PAINT, chart, [closed(half)], step=.036, back=.020, back_material=INNER)
     return part
@@ -892,11 +902,12 @@ def rear_panel():
     before = low[low[:, 0] < tear[0, 0]]
     after = low[low[:, 0] > tear[-1, 0]]
     line = S.from_back(tear[:, 0], tear[:, 1])
-    outline[:1] = [(np.vstack([before, line[0]]), OPEN), (line, Edge(0, .00055, .006, 0)), (np.vstack([line[-1], after]), OPEN)]
+    if M.SKIRT_SETBACK:
+        outline[:1] = [(np.vstack([before, line[0]]), OPEN), (line, Edge(0, .00055, .006, 0)), (np.vstack([line[-1], after]), OPEN)]
 
     # The break has lost its folded return. Only the thin edge of the sheet remains.
     def depth(p):
-        return .014 - .011 * S.torn_skirt(p[:, 0], p[:, 1])
+        return .014 - (.011 if M.SKIRT_SETBACK else 0) * S.torn_skirt(p[:, 0], p[:, 1])
 
     panel(part, PAINT, back_chart(), [outline], step=.04, back=depth, back_material=INNER)
     return part

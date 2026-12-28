@@ -1,71 +1,45 @@
 // The whole car as separate parts, which can be lit up, looked through and moved apart. The models
 // are described in cars/<id>/models/FORMAT.md and put together by tools/models.py.
 
-import {
-  Box3,
-  type BufferAttribute,
-  type BufferGeometry,
-  Color,
-  DataTexture,
-  EdgesGeometry,
-  type Intersection,
-  LineSegments,
-  LoadingManager,
-  type Material,
-  MathUtils,
-  Matrix4,
-  Mesh,
-  MeshStandardMaterial,
-  NeutralToneMapping,
-  Object3D,
-  PerspectiveCamera,
-  Plane,
-  Quaternion,
-  Raycaster,
-  Scene,
-  Sphere,
-  SRGBColorSpace,
-  Texture,
-  TextureLoader,
-  Vector2,
-  Vector3,
-  WebGLRenderer,
-} from 'three';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, NeutralToneMapping, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
 import { beltRunner, place } from './motion.mjs';
 import type { Change, Piece as Crooked } from '../../data/alignment';
 import { loadJson } from '../../data/json';
 import { easeInOut } from '../camera/flying';
-import { Dome } from '../look/dome';
 import { finishOf } from '../look/finishes';
 import { Floor } from '../look/floor';
-import { Still } from '../look/still';
-import { Surfaces } from '../look/surface';
+import { evenly, Lamps } from '../look/lamps';
+import { Light } from '../look/light';
+import { Reliefs } from '../look/relief';
+import { type Look, lookOf, PLAIN } from '../look/surface';
 import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
 import { type Connection, Connections } from './connections';
+import { Crowd } from './crowd';
 import { Drive, type DriveFile, type Gear } from './drive';
-import { FirstLook } from './first-look';
-import { InView } from './in-view';
-import { type Markers, makeMarkers } from './markers';
+import { inView } from './in-view';
+import { EDGES, makeFords, MARKERS, STROKES, VEILS } from './markers';
 import { type Hinge, type Opening, OPENINGS, type Path } from './openings';
+import { type Paint, Paintwork, type Zone } from './paintwork';
+import { Photos } from './photos';
+import { FAR, MID, Pack, type NodeEntry, type Shape } from './pack';
+import { Rays } from './rays';
+import { Sharpness } from './sharpness';
 import type { System } from './systems';
 
 const { clamp, degToRad } = MathUtils;
 
 const BACKGROUND = 0x9aa0a6; // light enough for a black car
-const SETTLED = 120; // milliseconds without a movement, after which the shadows are taken anew
-const NO_PAINT = new DataTexture(new Uint8Array(4), 1, 1); // clear, until the photos are there
-NO_PAINT.needsUpdate = true;
 const SWING = 0.7; // seconds for something to open, or to come off
 const GLIDE = 1; // seconds for the parts to go where they are laid out
 const FAR_ENOUGH = [0.15, 0.3]; // metres that a part, or an assembly, moves at least when it comes off
+const LINES = 300; // of the small picture that tells which parts are in view
+const PHONE = window.matchMedia('(pointer: coarse)').matches;
 
 interface Models {
   /** `paint` is the picture of what photos show of a group's surfaces. */
-  groups: { id: string; title: string; file: string; bytes: number; paint?: string }[];
+  groups: { id: string; title: string; paint?: string }[];
   parts: PartEntry[];
   /** How the engine runs: that entry of cars/<id>/models/engine/engine.json. */
   motion?: { nodes: Record<string, { move: string; cylinder?: number }>; fires_at: Record<number, number> };
@@ -73,6 +47,16 @@ interface Models {
   drive?: DriveFile;
   /** What Ford fitted where this car has something else. `change` is what was changed, as in alignment.ts. */
   fords?: { file: string; parts: FordPart[] };
+  /** Another car that it shares parts with, and patterns for group/part that tell which of them. */
+  base?: { car: string; fits: string[]; not: string[] };
+  /** Painted bands and panels that some versions of it have. */
+  stripes?: Zone[];
+}
+
+/** From which of many directions each part of the shut car can be seen, as bits in base 16, from tools/sight.py. */
+interface Sight {
+  ways: number;
+  parts: Record<string, string>;
 }
 
 /** Something that Ford fitted, and what its size and place rest on. */
@@ -98,8 +82,16 @@ interface PartEntry {
   /** What colour it has in the photos, or each of its materials if it has several. */
   color?: string;
   colors?: Record<string, string>;
+  /** Whether the photos are not shown on it. */
+  plain?: boolean;
+  /** For its materials, or for all of them under a star, another finish or colour, from cars/<id>/paint/looks.json. */
+  looks?: Record<string, { finish?: string; color?: string; indoors?: boolean }>;
   /** Shown only with its group on its own. Another group has the part in full. */
   standIn?: boolean;
+  /** Which versions of the car have it, if not all of them do. */
+  versions?: string[];
+  /** Metres to move something thin off what it lies on, or the two would show through each other. */
+  lift?: [number, number, number];
 }
 
 export interface CarPart extends PartEntry {
@@ -146,9 +138,25 @@ interface Move {
   goal: number;
 }
 
+/** What is of one part and one material: the smallest thing that is drawn. */
+interface Patch {
+  /** Its number in the crowd. */
+  number: number;
+  shape: Shape;
+  material: string;
+  own: Look;
+  /** Some move within their part, such as the glass of a window: that hinge is in the part's frame. */
+  swinging?: Swinging;
+  /** Where it is in the resting car, and where it is now. */
+  rest: Matrix4;
+  home: Matrix4;
+}
+
 interface Piece {
   part: CarPart;
   object: Object3D;
+  /** What the model file says about it. */
+  entry: NodeEntry;
   home: Vector3;
   /** Its rotation in place. */
   facing: Quaternion;
@@ -166,11 +174,11 @@ interface Piece {
   back: Matrix4;
   /** The room that it takes there. */
   room: Box3;
-  /**
-   * `rest` is where a mesh is in the car at rest, `first` what it looked like when the car was new, if that
-   * was different. Some move within their part, such as the glass of a window: that hinge is in the part's frame.
-   */
-  meshes: { mesh: Mesh; own: Material; first: Material | null; rest: Matrix4; edges?: LineSegments; swinging?: Swinging }[];
+  patches: Patch[];
+  /** The same with those of everything that hangs on it. */
+  family: Patch[];
+  /** Whether it is to be seen, as far as that is up to itself. */
+  shown: boolean;
 }
 
 const CLUTTER = 0.12; // radius in metres; mechanical parts below it are too small to be a hint
@@ -194,20 +202,27 @@ export class CarScene {
   readonly openings: Opening[] = [];
 
   private readonly renderer: WebGLRenderer;
-  private readonly loading = new LoadingManager();
-  private disposed = false;
   private readonly scene = new Scene();
+  /** The frames of all parts. Only their places count: the crowd draws them. */
+  private readonly car = new Object3D();
   private readonly raycaster = new Raycaster();
   private readonly pieces = new Map<CarPart, Piece>();
+  private readonly patches: Patch[] = [];
+  private readonly partOf = new Map<Patch, CarPart>();
+  private pack!: Pack;
+  private crowd!: Crowd;
+  private rays!: Rays;
   private body: BodyLook = 'solid';
   private focus: Group | null = null;
   private onlyLit = false;
-  private asNew = false;
+  private readonly paintwork = new Paintwork();
+  private stripes: Zone[] = [];
+  /** Which version of the car is shown, if there are several. */
+  private version: string | null = null;
   private lit: CarPart[] = [];
   private suspects: CarPart[] = [];
   /** The colours of the systems that are lit up. */
-  private tints = new Map<CarPart, Material>();
-  private readonly dyes = new Map<System, Material>();
+  private tints = new Map<CarPart, Look>();
   /** Where the parts are while the car is laid out: how far from their places in it, or null for what is hidden. */
   private places: Places | null = null;
   /** How far they are on their way there. */
@@ -221,8 +236,6 @@ export class CarScene {
   private looseHidden = false;
   /** Where each assembly goes when it comes off. */
   private readonly ways = new Map<Assembly, Vector3>();
-  private readonly sights = new InView<CarPart>();
-  private readonly paints: { picture: { value: Texture }; url: string }[] = [];
   private motion: Models['motion'];
   private drive: Drive | null = null;
   /** Runs the timing belt, whose mesh bends as it goes round. */
@@ -234,129 +247,231 @@ export class CarScene {
   private displaced = new Map<Crooked, Matrix4>();
   /** What Ford built, over what is there now. `along` goes wherever that piece goes. */
   private readonly over = new Object3D();
+  private readonly fordsLook = makeFords();
   private doubles: { mesh: Mesh; rest: Matrix4; piece?: Crooked; along: boolean }[] = [];
   private fords: { url: string; parts: FordPart[]; model?: Object3D } | null = null;
   /** Degrees the crankshaft has turned, while the engine runs. */
   private angle: number | null = null;
-  private readonly dome: Dome;
-  private readonly surfaces: Surfaces;
-  private readonly markers: Markers;
-  private readonly firstLook: FirstLook;
-  private readonly floor: Floor;
-  private readonly still: Still;
-  /** When something last moved or changed its look, while the shadows don't show that yet. */
-  private changed: number | null = null;
+  private readonly lamps: Lamps;
+  private readonly reliefs: Reliefs;
+  private daylight!: Light;
+  private floor!: Floor;
+  private readonly eye = { value: new Vector3() };
+  private readonly photos: Photos;
+  private readonly sharpness = new Sharpness();
+  /** Whether something has moved or changed its look since the light was last worked out. */
+  private changed = true;
+  /** What is loaded or on its way, by the level of detail. */
+  private readonly loads = new Map<number, Promise<void>>();
+  /** The last of them. They come one after the other. */
+  private loading = Promise.resolve();
+  /** Ends whatever is still loading. */
+  private readonly lifetime = new AbortController();
 
   constructor(canvas: HTMLCanvasElement) {
-    // Sharp screens hide the steps in the edges while something moves.
-    this.renderer = new WebGLRenderer({ canvas, antialias: window.devicePixelRatio < 2 });
-    this.raycaster.firstHitOnly = true;
+    this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.toneMapping = NeutralToneMapping;
     this.scene.background = new Color(BACKGROUND);
-    this.dome = new Dome(this.renderer, this.scene);
-    this.surfaces = new Surfaces(this.dome);
-    this.markers = makeMarkers(this.surfaces);
-    this.firstLook = new FirstLook(this.surfaces);
-    this.floor = new Floor(this.renderer, this.dome);
-    this.still = new Still(this.renderer);
-    this.scene.add(this.camera, this.over, this.connections.group, this.floor.mesh);
+    this.scene.matrixWorldAutoUpdate = false;
+    this.lamps = new Lamps(this.renderer);
+    this.reliefs = new Reliefs(this.renderer);
+    this.photos = new Photos(this.renderer);
+    this.scene.add(this.camera, this.over, this.connections.group);
   }
 
-  /** `list` names the parts and the files with their models, which are all in `folder`. `onProgress` gets a share from 0 to 1. */
-  async load(folder: string, list: string, onProgress: (share: number) => void, signal: AbortSignal) {
-    const { groups, parts, motion, drive, fords } = await loadJson<Models>(`${folder}${list}`);
-    signal.throwIfAborted();
-    this.motion = motion;
-    if (drive) this.drive = new Drive(drive);
-    if (fords) this.fords = { url: `${folder}${fords.file}`, parts: fords.parts };
-    const total = groups.reduce((sum, { bytes }) => sum + bytes, 0);
-    const loaded = new Map<string, number>();
-    [this.layout] = await Promise.all([
-      Apart.load(`${folder}models/apart.json`),
-      ...groups.map(async ({ id, title, file, paint }) => {
-        const group: Group = { id, title, parts: [] };
-        this.groups.push(group);
-        const gltf = await new GLTFLoader(this.loading).setMeshoptDecoder(MeshoptDecoder).loadAsync(`${folder}${file}`, (event) => {
-          loaded.set(id, event.loaded);
-          onProgress(Math.min([...loaded.values()].reduce((a, b) => a + b, 0) / total, 1));
-        });
-        gltf.scene.updateMatrixWorld(true);
-        const entries = parts.filter((entry) => entry.group === id);
-        const names = new Set(entries.map(({ node }) => node));
-        const picture = { value: NO_PAINT };
-        if (paint) this.paints.push({ picture, url: `${folder}${paint}` });
-        for (const entry of entries) {
-          const object = gltf.scene.getObjectByName(entry.node);
-          if (object) this.addPiece(group, entry, object, names, picture);
-        }
-        this.scene.add(gltf.scene);
-      }),
+  /**
+   * `folder` has the files of the car, and `list` is the one among them that names its parts. The files with their
+   * shapes are beside that. `onProgress` gets a share from 0 to 1. The car can be drawn after this, and gets finer
+   * while more is loading: `onFiner` is called then.
+   */
+  async load(folder: string, list: string, onProgress: (share: number) => void, onFiner: () => void, signal: AbortSignal) {
+    const beside = `${folder}${list.slice(0, list.lastIndexOf('/') + 1)}`;
+    const own = await loadJson<Models>(`${folder}${list}`);
+    const { base } = own;
+    // What it shares with another car comes from there.
+    const theirs = `${folder}../${base?.car}/models/`;
+    const [fits, not] = [base?.fits, base?.not].map((patterns = []) => patterns.map((pattern) => new RegExp(pattern)));
+    const shared = ({ group, name }: NodeEntry) => fits.some((some) => some.test(`${group}/${name}`)) && !not.some((some) => some.test(`${group}/${name}`));
+    const [pack, layout, other, sight] = await Promise.all([
+      Pack.open([{ folder: beside }, ...(base ? [{ folder: theirs, keep: shared }] : [])]),
+      own.fords ? Apart.load(`${folder}models/apart.json`) : Apart.none(),
+      base ? loadJson<Models>(`${theirs}models.json`) : null,
+      loadJson<Sight>(`${beside}sight.json`),
     ]);
     signal.throwIfAborted();
-    this.byKey = new Map([...this.pieces.values()].map((piece) => [keyOf(piece.part), piece]));
+    const { motion, drive } = other ?? own;
+    Object.assign(this, { motion, pack, layout, stripes: own.stripes ?? [] });
+    if (drive) this.drive = new Drive(drive);
+    if (own.fords) this.fords = { url: `${folder}${own.fords.file}`, parts: own.fords.parts };
+    this.photoFiles = own.groups.flatMap(({ paint }) => (paint ? [`${folder}${paint}`] : []));
+    this.crowd = new Crowd(() => this.daylight, {
+      shapes: pack.pieces.map(({ shape }) => shape),
+      painted: pack.painted,
+      errors: pack.errors,
+      shadeError: pack.shadeError,
+      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, eye: this.eye },
+    });
+    this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, PHONE ? 1 : 2);
+    this.floor = new Floor(this.daylight);
+    this.scene.add(this.floor.mesh);
+    const ownGroups = new Set(own.groups.map(({ id }) => id));
+    const lent = (other?.parts ?? []).filter((part) => shared({ group: part.group, name: part.node }));
+    this.addParts([...own.groups, ...(other?.groups ?? []).filter(({ id }) => !ownGroups.has(id))], [...own.parts, ...lent]);
+    this.crowd.setSight(Array.from({ length: sight.ways }, (_, i) => evenly(i, sight.ways)), this.patches.map((patch) => {
+      const part = this.partOf.get(patch);
+      const seen = part && sight.parts[keyOf(part)];
+      return seen === undefined ? null : numbersIn(seen);
+    }));
     this.findOpenings();
     this.findAssemblies();
-    const belt = [...this.pieces.values()].find(({ part }) => motion?.nodes[part.node]?.move === 'belt');
-    if (belt) this.runBelt = this.prepareBelt(belt.meshes[0].mesh.geometry);
+    this.onFiner = onFiner;
+    await this.loadLevel(FAR, (loaded) => onProgress(loaded / pack.sizeOf(FAR)));
+    signal.throwIfAborted();
+    this.arrange();
     this.dress();
   }
 
-  private prepareBelt({ attributes }: BufferGeometry): (angle: number) => void {
-    const [position, normal] = [attributes.position, attributes.normal] as BufferAttribute[];
-    const run = beltRunner({ motion: this.motion }, position.array.slice(), normal.array.slice());
+  private onFiner: () => void = () => {};
+  private photoFiles: string[] = [];
+
+  /** Loads the car at one more level of detail, once. */
+  private loadLevel(level: number, onProgress?: (loaded: number) => void): Promise<void> {
+    let load = this.loads.get(level);
+    if (!load) {
+      load = this.loading.then(() => this.fetchLevel(level, onProgress));
+      this.loads.set(level, load);
+      this.loading = load.catch(ignore);
+    }
+    return load;
+  }
+
+  private async fetchLevel(level: number, onProgress?: (loaded: number) => void) {
+    const { signal } = this.lifetime;
+    const { triangles, shade } = await this.pack.load(level, signal, onProgress);
+    signal.throwIfAborted();
+    this.scene.add(...this.crowd.add(level, triangles, shade));
+    // That is exact enough for clicks.
+    if (level === FAR) this.rays = new Rays(triangles, (number) => this.patches[number].shape, (number) => this.patches[number].home);
+    this.changed = true;
+    this.onFiner();
+  }
+
+  /** Makes a frame for each node, and puts together what the list says about its part with how that looks. */
+  private addParts(groups: Models['groups'], entries: PartEntry[]) {
+    const { nodes, pieces } = this.pack;
+    const objects = nodes.map(({ at = [0, 0, 0], turn = [0, 0, 0, 1], size = [1, 1, 1] }) => {
+      const object = new Object3D();
+      object.position.set(...at);
+      object.quaternion.set(...turn);
+      object.scale.set(...size);
+      return object;
+    });
+    nodes.forEach(({ parent }, i) => (parent === undefined ? this.car : objects[parent]).add(objects[i]));
+    const described = new Map(entries.map((entry) => [keyOf(entry), entry]));
+    nodes.forEach(({ group, name }, i) => objects[i].position.add(new Vector3(...(described.get(keyOf({ group, node: name }))?.lift ?? [0, 0, 0]))));
+    this.car.updateMatrixWorld(true);
+
+    const made = new Map<number, Piece>();
+    for (const { id, title } of groups) this.groups.push({ id, title, parts: [] });
+    nodes.forEach((entry, i) => {
+      const about = described.get(keyOf({ group: entry.group, node: entry.name }));
+      const object = objects[i];
+      if (!about) return;
+      const part: CarPart = { ...about, ball: new Sphere() };
+      const piece: Piece = {
+        part,
+        object,
+        entry,
+        home: object.position.clone(),
+        facing: object.quaternion.clone(),
+        away: atLeast(new Vector3(...(about.explode ?? [0, 0, 0])), FAR_ENOUGH[0]),
+        laid: { shift: new Vector3(), scale: 1, grown: new Vector3() },
+        before: { shift: new Vector3(), scale: 1, grown: new Vector3() },
+        back: object.matrixWorld.clone().invert(),
+        room: new Box3(),
+        patches: [],
+        family: [],
+        shown: true,
+      };
+      made.set(i, piece);
+      this.pieces.set(part, piece);
+      this.groups.find(({ id }) => id === entry.group)!.parts.push(part);
+    });
+    const painted = new Map(groups.filter(({ paint }) => paint).map(({ id }, layer) => [id, layer]));
+    pieces.forEach(({ node, shape, material: { name, color, opacity } }, number) => {
+      // Some parts hang on others, such as the mirror on the door. They are pieces of their own.
+      let owner: number | undefined = node;
+      while (owner !== undefined && !made.has(owner)) owner = nodes[owner].parent;
+      const about = owner === undefined ? undefined : made.get(owner)!.part;
+      const special = { ...about?.looks?.['*'], ...about?.looks?.[name] };
+      const { matrixWorld } = objects[node];
+      const patch: Patch = {
+        number,
+        shape,
+        material: name,
+        own: lookOf(
+          { ...finishOf(special.finish ?? name), ...(special.color && { color: special.color }) },
+          { color: new Color(...color), opacity },
+          { color: special.color ? undefined : (about?.colors?.[name] ?? about?.color), layer: about?.plain ? undefined : painted.get(nodes[node].group) },
+          special.indoors,
+        ),
+        rest: matrixWorld.clone(),
+        home: matrixWorld.clone(),
+      };
+      this.patches.push(patch);
+      this.crowd.setRest(number, new Vector3().setFromMatrixPosition(matrixWorld));
+      if (owner === undefined) return;
+      const piece = made.get(owner)!;
+      piece.patches.push(patch);
+      this.partOf.set(patch, piece.part);
+      for (let above: number | undefined = owner; above !== undefined; above = nodes[above].parent) made.get(above)?.family.push(patch);
+    });
+    for (const piece of made.values()) {
+      piece.room = this.boxOf(piece.family);
+      piece.part.ball = piece.room.getBoundingSphere(new Sphere());
+      piece.holder = [...made.values()].find(({ object }) => object === piece.object.parent);
+    }
+    this.byKey = new Map([...this.pieces.values()].map((piece) => [keyOf(piece.part), piece]));
+    const belt = [...this.pieces.values()].find(({ part }) => this.motion?.nodes[part.node]?.move === 'belt');
+    if (belt) this.runBelt = this.prepareBelt(belt.patches[0]);
+  }
+
+  /** The room that patches take now. */
+  private boxOf(patches: Patch[]): Box3 {
+    const box = new Box3();
+    for (const { shape: { middle, half }, home } of patches) {
+      const { elements: m } = home;
+      const center = new Vector3(...middle).applyMatrix4(home);
+      const reach = new Vector3(...[0, 1, 2].map((row) => Math.abs(m[row]) * half[0] + Math.abs(m[row + 4]) * half[1] + Math.abs(m[row + 8]) * half[2]));
+      box.union(new Box3(center.clone().sub(reach), center.add(reach)));
+    }
+    return box;
+  }
+
+  private prepareBelt({ number }: Patch): (angle: number) => void {
+    const running = new Map<number, (angle: number) => void>();
     return (angle) => {
-      run(angle, position.array as Float32Array, normal.array as Float32Array);
-      position.needsUpdate = normal.needsUpdate = true;
+      for (const level of [0, 1, 2]) {
+        if (!running.has(level) && this.crowd.trianglesOf(level)) {
+          running.set(level, this.crowd.bend(level, number, (places, ways) => beltRunner({ motion: this.motion }, places, ways)));
+        }
+        running.get(level)?.(angle);
+      }
     };
+  }
+
+  /** Draws anew what only the graphics card had, after it has forgotten everything. */
+  restore() {
+    this.lamps.draw();
+    this.reliefs.draw();
+    this.photos.uniforms.photosShown.value = 0;
+    this.loadPhotos().catch(ignore);
+    this.changed = true;
   }
 
   /** Loads what the photos show of the surfaces, one group after the other. */
-  async loadPaint(onLoaded: () => void) {
-    for (const { picture, url } of this.paints) {
-      const paint = await new TextureLoader(this.loading).loadAsync(url);
-      if (this.disposed) return;
-      paint.flipY = false; // as the models count
-      paint.colorSpace = SRGBColorSpace;
-      paint.anisotropy = 8;
-      picture.value = paint;
-      this.still.restart();
-      onLoaded();
-    }
-  }
-
-  /** `names` are the nodes of all parts of the group. */
-  private addPiece(group: Group, entry: PartEntry, object: Object3D, names: Set<string>, picture: { value: Texture }) {
-    const part: CarPart = { ...entry, ball: ballAround(object) };
-    const meshes: Piece['meshes'] = [];
-    const collect = (child: Object3D) => {
-      // Some parts hang on others, such as the mirror on the door. They are pieces of their own.
-      if (child !== object && names.has(child.name)) return;
-      const mesh = child as Mesh;
-      if (mesh.isMesh) {
-        const geometry = mesh.geometry as BufferGeometry;
-        geometry.boundsTree ??= new MeshBVH(geometry);
-        mesh.raycast = acceleratedRaycast;
-        const material = mesh.material as MeshStandardMaterial;
-        const color = entry.colors?.[material.name] ?? entry.color;
-        this.sights.add(mesh, part);
-        meshes.push({ mesh, own: this.surfaces.make(material, finishOf(material.name), geometry.hasAttribute('uv') || color ? { picture, color } : undefined), first: this.firstLook.of(entry.node, material.name), rest: mesh.matrixWorld.clone() });
-      }
-      child.children.forEach(collect);
-    };
-    collect(object);
-    this.pieces.set(part, {
-      part,
-      object,
-      home: object.position.clone(),
-      facing: object.quaternion.clone(),
-      away: atLeast(new Vector3(...(entry.explode ?? [0, 0, 0])), FAR_ENOUGH[0]),
-      laid: { shift: new Vector3(), scale: 1, grown: new Vector3() },
-      before: { shift: new Vector3(), scale: 1, grown: new Vector3() },
-      back: object.matrixWorld.clone().invert(),
-      room: new Box3().setFromObject(object),
-      meshes,
-    });
-    group.parts.push(part);
+  async loadPhotos() {
+    await this.photos.load(this.photoFiles, this.lifetime.signal, this.onFiner);
   }
 
   /** Finds what moves when something is opened. */
@@ -364,7 +479,7 @@ export class CarScene {
     const pieces = [...this.pieces.values()];
     // The hinge of a part in the model file, and what it opens with, such as the hood's rod with the hood
     const filed = new Map(pieces.flatMap((piece) => {
-      const { hinge, with: other } = piece.object.userData as { hinge?: { point: number[]; axis: number[]; open: number }; with?: string };
+      const { hinge, with: other } = piece.entry;
       if (!hinge) return [];
       const line = `${hinge.point} ${hinge.axis}`;
       return [[piece, { line, other, hinge: { point: new Vector3(...hinge.point), axis: new Vector3(...hinge.axis).normalize(), open: degToRad(hinge.open) } }]] as const;
@@ -380,14 +495,14 @@ export class CarScene {
       for (const { nodes, material, hinge } of moves) {
         for (const piece of pieces.filter(({ part }) => nodes.test(part.node))) {
           found = true;
-          const pieces = piece.meshes.filter(({ own }) => !material || material.test(own.name));
-          if (pieces.length === piece.meshes.length) {
+          const moving = piece.patches.filter((patch) => !material || material.test(patch.material));
+          if (moving.length === piece.patches.length) {
             piece.swinging = { opening: id, hinge };
             continue;
           }
           const inPart = piece.object.matrixWorld.clone().invert();
           const own = { point: hinge.point.clone().applyMatrix4(inPart), axis: hinge.axis.clone().transformDirection(inPart), open: hinge.open };
-          for (const mesh of pieces) mesh.swinging = { opening: id, hinge: own };
+          for (const patch of moving) patch.swinging = { opening: id, hinge: own };
         }
       }
       if (found) this.openings.push({ id, name, es });
@@ -396,10 +511,8 @@ export class CarScene {
 
   private findAssemblies() {
     const pieces = [...this.pieces.values()];
-    const holders = new Map(pieces.map((piece) => [piece.object, piece]));
     for (const piece of pieces) {
-      const { part, object, swinging } = piece;
-      piece.holder = holders.get(object.parent!);
+      const { part, swinging } = piece;
       piece.assembly = ASSEMBLIES.find(
         ({ nodes, group, opensLike }) => (nodes.test(part.node) && (!group || group === part.group)) || (opensLike && swinging?.opening === opensLike),
       );
@@ -416,11 +529,9 @@ export class CarScene {
 
   /** Stops what is still loading, and gives the graphics card its memory back. The scene is of no use after that. */
   dispose() {
-    this.disposed = true;
-    this.loading.abort();
+    this.lifetime.abort();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
-    NO_PAINT.dispose(); // which every scene shares
-    this.renderer.dispose();
+    for (const thing of [this.crowd, this.daylight, this.lamps, this.reliefs, this.photos, this.renderer]) thing?.dispose();
     this.renderer.forceContextLoss();
   }
 
@@ -444,10 +555,10 @@ export class CarScene {
     this.dress();
   }
 
-  /** Shows the bodywork in the colours that it had at first. */
-  setAsNew(asNew: boolean) {
-    this.asNew = asNew;
-    for (const { meshes } of this.pieces.values()) for (const { mesh, first, rest } of meshes) if (first) this.firstLook.prepare(mesh, rest);
+  /** Shows the car as one of its versions, in a paint that Ford sold. Null is the paint that it has. */
+  setPaint(paint: Paint | null, version: string | null) {
+    this.version = version;
+    this.paintwork.set(paint, this.stripes.filter(({ versions }) => version && versions.includes(version)));
     this.dress();
   }
 
@@ -464,52 +575,60 @@ export class CarScene {
     const parts = systems.map((system) => ({ system, parts: [...this.pieces.keys()].filter(({ node }) => system.nodes.test(node)) }));
     // What is in several counts for the smallest, which says the most about it.
     parts.sort((one, other) => other.parts.length - one.parts.length);
-    this.tints = new Map(parts.flatMap(({ system, parts }) => parts.map((part) => [part, this.dyeOf(system)] as const)));
+    this.tints = new Map(parts.flatMap(({ system: { color }, parts }) => parts.map((part) => [part, dyed(color)] as const)));
     this.dress();
   }
 
-  private dyeOf(system: System): Material {
-    if (!this.dyes.has(system)) {
-      const color = new Color(system.color);
-      this.dyes.set(system, this.surfaces.light(new MeshStandardMaterial({ color, roughness: 0.6, emissive: color.clone().multiplyScalar(0.22) })));
-    }
-    return this.dyes.get(system)!;
-  }
-
   private dress() {
-    const { lit, suspect, suspectAside, powered, glass, hint, edges, faintEdges, hintEdges } = this.markers;
     const hinting = new Set([...LANDMARKS, ...[...this.lit, ...this.suspects].map(({ group }) => group)]);
-    for (const { part, object, meshes, assembly } of this.pieces.values()) {
-      const suspected = this.lit.length ? suspectAside : suspect;
+    const looks = new Map<Piece, { special: Look | null; veil: keyof typeof VEILS | null }>();
+    for (const piece of this.pieces.values()) {
+      const { part, assembly } = piece;
+      const suspected = this.lit.length ? MARKERS.suspectAside : MARKERS.suspect;
       const carries = this.angle !== null && this.drive?.carries(part.node);
-      const special = this.lit.includes(part) ? lit : this.suspects.includes(part) ? suspected : this.tints.get(part) ?? (carries ? powered : null);
+      const special = this.lit.includes(part) ? MARKERS.lit : this.suspects.includes(part) ? suspected : this.tints.get(part) ?? (carries ? MARKERS.powered : null);
       const bodywork = part.group === 'body';
       const foreign = this.focus !== null && this.focus.id !== part.group;
       const aside = foreign || (this.onlyLit && (this.focus !== null || !bodywork));
       // While the engine runs, what moves is seen through the parts that stand still.
       const still = this.angle !== null && !bodywork && !this.moves(part);
-      const clear = aside ? hint : still || (bodywork && this.body === 'glass') ? glass : null;
-      const seeThrough = !special && clear !== null;
+      const veil = aside ? 'hint' : still || (bodywork && this.body === 'glass') ? 'glass' : null;
       // Around a group on its own the bodywork is enough of a hint.
       const clutter = aside && !bodywork && (foreign || !hinting.has(part.group) || part.ball.radius < CLUTTER);
       const doubled = part.standIn && this.focus?.id !== part.group;
       const laidAside = this.looseHidden && (this.looseness(part) === 1 || this.looseness(assembly) === 1);
-      const absent = this.places !== null && this.places(part) === null;
-      object.visible = !doubled && !laidAside && !absent && (Boolean(special) || !((bodywork && this.body === 'off') || clutter));
-      for (const piece of meshes) {
-        piece.mesh.material = special ?? clear ?? ((this.asNew && piece.first) || piece.own);
-        if (seeThrough && !piece.edges) {
-          piece.edges = new LineSegments(new EdgesGeometry(piece.mesh.geometry, 28), edges);
-          piece.mesh.add(piece.edges);
-        }
-        if (!piece.edges) continue;
-        const dense = this.onlyLit && piece.edges.geometry.getAttribute('position').count > DENSE;
-        piece.edges.visible = seeThrough && !dense;
-        piece.edges.material = clear === hint ? hintEdges : this.onlyLit ? faintEdges : edges;
+      const absent = (this.places !== null && this.places(part) === null) || (part.versions !== undefined && !part.versions.includes(this.version ?? part.versions[0]));
+      piece.shown = !doubled && !laidAside && !absent && (special !== null || !((bodywork && this.body === 'off') || clutter));
+      looks.set(piece, { special, veil });
+    }
+    let edged = false;
+    for (const [piece, { special, veil }] of looks) {
+      const seen = isSeen(piece);
+      for (const { number, shape, own, material } of piece.patches) {
+        const look = special ?? this.paintwork.lookOf(piece.part.node, material) ?? own;
+        if (!seen) this.crowd.dress(number, 'off', own);
+        else if (veil && !special) {
+          const dense = this.onlyLit && shape.edges[1] > DENSE;
+          this.crowd.dress(number, 'veil', { ...own, opacity: VEILS[veil] }, dense ? 0 : EDGES[veil === 'hint' ? 'hint' : this.onlyLit ? 'faint' : 'plain']);
+          edged = true;
+        } else this.crowd.dress(number, look.opacity < 1 ? 'clear' : 'solid', look);
       }
     }
-    this.floor.mesh.visible = !this.focus && this.onFloor && !this.staleShadow;
-    this.changed = performance.now();
+    if (edged && !this.edged) {
+      this.edged = true;
+      this.loadEdges().catch(ignore);
+    }
+    this.changed = true;
+  }
+
+  private edged = false;
+
+  /** The edges of see-through things are only loaded once there are any. They hang on the middle level. */
+  private async loadEdges() {
+    await this.loadLevel(MID);
+    const { firstPlace } = this.crowd.trianglesOf(MID)!;
+    this.scene.add(this.crowd.addEdges(await this.pack.loadEdges(this.lifetime.signal, firstPlace)));
+    this.onFiner();
   }
 
   // Straight or crooked
@@ -540,7 +659,7 @@ export class CarScene {
   /** Loads what Ford fitted where this car has something else, the first time that it is wanted. */
   async loadFords() {
     if (!this.fords || this.fords.model) return;
-    const { scene } = await new GLTFLoader(this.loading).setMeshoptDecoder(MeshoptDecoder).loadAsync(this.fords.url);
+    const { scene } = await new GLTFLoader().loadAsync(this.fords.url);
     scene.updateMatrixWorld(true);
     this.fords.model = scene;
   }
@@ -566,15 +685,15 @@ export class CarScene {
     this.over.clear();
     this.doubles = [];
     const add = (geometry: BufferGeometry, rest: Matrix4, along: boolean, piece?: Crooked) => {
-      const mesh = new Mesh(geometry, this.markers.fords);
+      const mesh = new Mesh(geometry, this.fordsLook);
       mesh.matrixAutoUpdate = false;
       this.over.add(mesh);
       this.doubles.push({ mesh, rest, piece, along });
     };
     for (const piece of pieces) {
-      for (const { part, meshes } of this.pieces.values()) {
+      for (const { part, patches } of this.pieces.values()) {
         if (piece.still ? !piece.nodes.includes(part.node) : this.crooked.get(part) !== piece) continue;
-        for (const { mesh, rest } of meshes) add(mesh.geometry, rest, false, piece);
+        for (const { number, rest } of patches) add(this.rays.geometryOf(number), rest, false, piece);
       }
     }
     for (const change of changes) {
@@ -618,17 +737,14 @@ export class CarScene {
     for (const piece of this.pieces.values()) {
       const place = places?.(piece.part);
       // What was not to be seen before appears in its place.
-      piece.before = place && !piece.object.visible ? laidOut(piece, place) : piece.laid;
+      piece.before = place && !piece.shown ? laidOut(piece, place) : piece.laid;
     }
     this.arrived = atOnce ? 1 : 0;
-    this.staleShadow = true;
     this.dress();
     this.arrange();
   }
 
   private onFloor = true;
-  /** Whether the shadow on the floor is still that of what lay there before. */
-  private staleShadow = false;
 
   /** Opens something, or shuts it. */
   setOpen(id: string, open: boolean) {
@@ -643,8 +759,8 @@ export class CarScene {
 
   /** What opens or shuts together with a part. */
   openingOf(part: CarPart): Opening | null {
-    const { swinging, meshes } = this.pieces.get(part)!;
-    const id = swinging?.opening ?? meshes.find((mesh) => mesh.swinging)?.swinging!.opening;
+    const { swinging, patches } = this.pieces.get(part)!;
+    const id = swinging?.opening ?? patches.find((patch) => patch.swinging)?.swinging!.opening;
     return this.openings.find((opening) => opening.id === id) ?? null;
   }
 
@@ -737,10 +853,10 @@ export class CarScene {
   private colorPistons(angle: number) {
     if (this.focus && this.focus.id !== 'engine') return;
     const { nodes, fires_at } = this.motion!;
-    for (const { part, meshes } of this.pieces.values()) {
+    for (const { part, patches } of this.pieces.values()) {
       if (part.id !== 'piston' || this.lit.includes(part)) continue;
       const stroke = Math.floor((((angle - fires_at[nodes[part.node].cylinder!]) % 720) + 720) % 720 / 180);
-      for (const { mesh } of meshes) mesh.material = this.markers.strokes[stroke];
+      for (const { number } of patches) this.crowd.dress(number, 'solid', STROKES[stroke].look);
     }
   }
 
@@ -770,7 +886,7 @@ export class CarScene {
     const links = this.places || this.loose.size ? this.layout.links : [];
     this.connections.show(links.flatMap(({ parts, at }): Connection[] => {
       const [one, other] = parts.map((key) => this.byKey.get(key));
-      if (!one?.object.visible || !other?.object.visible) return [];
+      if (!one || !other || !isSeen(one) || !isSeen(other)) return [];
       const chosen = [...this.lit, this.pointed].some((part) => part === one.part || part === other.part);
       if (!chosen && !this.loose.size) return [];
       return [{ from: this.carried(one, at), to: this.carried(other, at), kind: chosen ? 'chosen' : 'part' }];
@@ -817,7 +933,7 @@ export class CarScene {
     for (const group of this.groups) {
       for (const part of group.parts) {
         const piece = this.pieces.get(part)!;
-        const { object, home, facing, away, laid, swinging, assembly, holder, meshes } = piece;
+        const { object, home, facing, away, laid, swinging, assembly, holder } = piece;
         object.position.copy(home);
         object.quaternion.copy(facing);
         object.scale.setScalar(1);
@@ -835,11 +951,6 @@ export class CarScene {
           object.quaternion.copy(turn).multiply(facing);
           object.position.sub(swinging.hinge.point).applyQuaternion(turn).add(swinging.hinge.point);
         }
-        for (const { mesh, swinging } of meshes) {
-          if (!swinging) continue;
-          mesh.quaternion.copy(this.turned(swinging));
-          mesh.position.copy(swinging.hinge.point).applyQuaternion(mesh.quaternion).negate().add(swinging.hinge.point);
-        }
         const crooked = this.displaced.get(this.crooked.get(part)!);
         if (crooked) {
           object.position.applyMatrix4(crooked);
@@ -856,77 +967,90 @@ export class CarScene {
         if (assembly && this.loose.has(assembly)) object.position.addScaledVector(this.ways.get(assembly)!, this.looseness(assembly));
       }
     }
-    this.scene.updateMatrixWorld();
+    this.car.updateMatrixWorld();
+    for (const { object, patches } of this.pieces.values()) {
+      for (const { number, home, swinging: own } of patches) {
+        home.copy(object.matrixWorld);
+        if (own) {
+          turn.copy(this.turned(own));
+          home.multiply(new Matrix4().compose(own.hinge.point.clone().applyQuaternion(turn).negate().add(own.hinge.point), turn, ONE));
+        }
+        this.crowd.place(number, home);
+      }
+    }
     this.connect();
     // The running engine keeps the shadows that it had when it started.
-    if (this.angle === null) this.changed = performance.now();
+    if (this.angle === null) this.changed = true;
   }
 
   /** Where a part is now, which depends on how far the car is taken apart. */
   ballOf(part: CarPart): Sphere {
-    return ballAround(this.pieces.get(part)!.object);
+    return this.boxOf(this.pieces.get(part)!.family).getBoundingSphere(new Sphere());
   }
 
   // Seeing and pointing
 
+  private size = { width: 1, height: 1 };
+  private share = 0;
+
   resize(width: number, height: number) {
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.setSize(width, height, false);
+    this.size = { width, height };
+    this.share = 0;
+  }
+
+  /** Draws this share of the pixels across that a sharp picture has. */
+  private setShare(share: number) {
+    if (share === this.share) return;
+    this.share = share;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2) * share);
+    this.renderer.setSize(this.size.width, this.size.height, false);
   }
 
   /**
-   * Draws the car. `moved` says whether anything has changed since the last time, `seen` is a ball around
-   * what is in view. Returns whether to go on although nothing changes, because the picture is still
-   * getting better.
+   * Draws the car. `moved` says whether anything has changed since the last time, which was so many seconds ago. Returns
+   * whether to go on although nothing changes, because the light has not settled yet.
    */
-  render(moved: boolean, seen: Sphere): boolean {
-    if (this.changed !== null && performance.now() - this.changed > SETTLED) {
-      this.changed = null;
-      this.dome.renew(...this.shown());
+  render(moved: boolean, seconds: number): boolean {
+    const { daylight, renderer, camera } = this;
+    if (this.changed && daylight.isDone) {
+      this.changed = false;
+      daylight.begin(this.roomShown().getBoundingSphere(new Sphere()), this.crowd.casters());
     }
-    if (!moved && this.changed === null) this.dome.lookAt(seen);
-    const lit = this.dome.update();
-    if (moved || lit) {
-      const { elements } = this.camera.matrixWorld; // its third column points back at the viewer
-      this.dome.follow(Math.atan2(elements[8], elements[10]), Math.asin(clamp(elements[9], -1, 1)));
-      this.floor.update();
-      this.still.sketch(this.scene, this.camera);
-      return true;
-    }
-    if (this.changed !== null) return true;
-    if (this.staleShadow) {
-      this.staleShadow = false;
+    const lit = daylight.work(seconds);
+    const sharp = moved ? this.sharpness.moving() : 1;
+    if (moved || lit || sharp !== this.share) {
+      this.setShare(sharp);
+      const { elements } = camera.matrixWorld; // its third column points back at the viewer
+      this.lamps.follow(Math.atan2(elements[8], elements[10]), Math.asin(clamp(elements[9], -1, 1)));
+      this.eye.value.setFromMatrixPosition(camera.matrixWorld);
       this.floor.mesh.visible = !this.focus && this.onFloor;
-      this.still.restart();
+      this.crowd.isShut = this.isShut;
+      this.crowd.choose(camera, renderer.domElement.height);
+      this.scene.updateMatrixWorld();
+      renderer.render(this.scene, camera);
+      const { wanted } = this.crowd;
+      if (wanted !== null) this.loadLevel(this.crowd.trianglesOf(MID) ? wanted : MID).catch(ignore);
     }
-    return this.still.draw(this.scene, this.camera, (turn) => {
-      this.dome.uniforms.domeTurn.value = turn;
-      if (!turn) return;
-      this.dome.wander(turn);
-      this.floor.update();
-    });
+    return moved || this.changed || !daylight.isDone;
   }
 
-  /** What throws shadows now, and a ball around it. */
-  private shown(): [Sphere, Mesh[]] {
-    const box = new Box3();
-    const meshes: Mesh[] = [];
-    for (const { object, meshes: own } of this.pieces.values()) {
-      if (!object.visible) continue;
-      for (const { mesh } of own) {
-        if ((mesh.material as Material).transparent) continue;
-        meshes.push(mesh);
-        box.expandByObject(mesh);
-      }
-    }
-    return [box.getBoundingSphere(new Sphere()), meshes];
+  /** Whether the car stands there as a whole, with nothing open or see-through. */
+  private get isShut(): boolean {
+    return this.body === 'solid' && !this.focus && !this.onlyLit && !this.places && this.arrived === 1 && !this.open.size && !this.loose.size && this.angle === null && this.crookedness <= 1;
+  }
+
+  /** The room that everything takes which throws shadows. */
+  private roomShown(): Box3 {
+    return this.boxOf(this.patches.filter(({ number }) => this.crowd.passOf(number) === 'solid'));
   }
 
   /** Which parts can be seen now, how much of the picture each takes, and a spot of each that nothing hides. */
   inView(): { part: CarPart; share: number; spot: Vector3 }[] {
-    return this.sights.look(this.renderer, this.scene, this.camera).flatMap(({ part, mesh, share, at }) => {
+    const [width, height] = [Math.round((LINES * this.size.width) / this.size.height), LINES];
+    const numbers = this.crowd.numbersIn(this.renderer, this.camera, width, height);
+    return inView(numbers, width, height, (number) => this.partOf.get(this.patches[number])!).flatMap(({ part, number, share, at }) => {
       this.raycaster.setFromCamera(new Vector2(...at), this.camera);
-      const [hit] = this.raycaster.intersectObject(mesh, false);
+      const hit = this.rays.first(this.raycaster.ray, [number]);
       return hit ? [{ part, share, spot: hit.point }] : [];
     });
   }
@@ -934,52 +1058,55 @@ export class CarScene {
   /** Whether anything hides a part from someone at this place. */
   isInSight(part: CarPart, eye: Vector3): boolean {
     const { center, radius } = this.ballOf(part);
-    this.raycaster.set(eye, center.clone().sub(eye).normalize());
-    const seen = this.firstSeen();
+    const seen = this.firstSeen(new Ray(eye, center.clone().sub(eye).normalize()));
     return !seen || seen.part === part || seen.point.distanceTo(eye) > center.distanceTo(eye) - radius;
   }
 
   /** The spot on the floor under a window position. Null above the horizon. */
   floorAt(x: number, y: number): Vector3 | null {
-    this.aim(x, y);
-    return this.raycaster.ray.intersectPlane(FLOOR, new Vector3());
+    return this.rayAt(x, y).intersectPlane(FLOOR, new Vector3());
   }
 
   /** What is seen at a window position. Looks through glass. */
   pick(x: number, y: number): Seen | null {
-    this.aim(x, y);
-    return this.firstSeen();
+    return this.firstSeen(this.rayAt(x, y));
   }
 
-  private aim(x: number, y: number) {
-    const { clientWidth, clientHeight } = this.renderer.domElement;
-    this.raycaster.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.camera);
+  private rayAt(x: number, y: number): Ray {
+    const { width, height } = this.size;
+    this.raycaster.setFromCamera(new Vector2((x / width) * 2 - 1, 1 - (y / height) * 2), this.camera);
+    return this.raycaster.ray;
   }
 
   pickAlong(origin: Vector3, direction: Vector3): Vector3 | null {
-    this.raycaster.set(origin, direction);
-    return this.firstSeen()?.point ?? null;
+    return this.firstSeen(new Ray(origin, direction))?.point ?? null;
   }
 
-  private firstSeen(): Seen | null {
-    const { glass, hint } = this.markers;
-    let closest: { hit: Intersection; part: CarPart } | null = null;
-    for (const { part, object, meshes } of this.pieces.values()) {
-      if (!object.visible) continue;
-      for (const { mesh } of meshes) {
-        if (mesh.material === glass || mesh.material === hint) continue;
-        const [hit] = this.raycaster.intersectObject(mesh, false);
-        if (hit && (!closest || hit.distance < closest.hit.distance)) closest = { hit, part };
-      }
-    }
-    return closest && { point: closest.hit.point, facing: outOf(closest.hit, this.raycaster.ray.direction), part: closest.part };
+  private firstSeen(ray: Ray): Seen | null {
+    const shown = this.patches.filter(({ number }) => ['solid', 'clear'].includes(this.crowd.passOf(number)));
+    const hit = this.rays.first(ray, shown.map(({ number }) => number));
+    return hit && { point: hit.point, facing: hit.facing, part: this.partOf.get(this.patches[hit.piece])! };
   }
 }
 
-/** The way out of a surface, on the side that it is seen from. */
-function outOf({ face, object }: Intersection, sight: Vector3): Vector3 {
-  const out = face!.normal.clone().transformDirection(object.matrixWorld);
-  return out.dot(sight) > 0 ? out.negate() : out;
+const ONE = new Vector3(1, 1, 1);
+const ignore = () => {}; // the page has been left, or a finer look at the car could not be loaded
+
+/** Whether neither the part itself nor anything that it hangs on is hidden. */
+function isSeen({ shown, holder }: Piece): boolean {
+  return shown && (!holder || isSeen(holder));
+}
+
+/** Which bits of a number in base 16 are set. */
+function numbersIn(bits: string): Set<number> {
+  const digits = [...bits].reverse().map((digit) => parseInt(digit, 16));
+  return new Set(digits.flatMap((digit, i) => [0, 1, 2, 3].filter((bit) => digit & (1 << bit)).map((bit) => i * 4 + bit)));
+}
+
+/** Lit up in the colour of a system. */
+function dyed(hue: number): Look {
+  const color = new Color(hue);
+  return { ...PLAIN, color, roughness: 0.6, glow: color.clone().multiplyScalar(0.22) };
 }
 
 function laidOut({ home }: Piece, { shift, scale = 1, about = home }: Place): Laid {

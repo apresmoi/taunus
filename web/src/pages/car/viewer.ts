@@ -28,3 +28,12 @@ export function useGo(): (path: string, options?: NavigateOptions) => void {
 export function planPath(plan: Plan | null, unit: Unit | null): string {
   return ['plans', plan?.id, unit?.id].filter(Boolean).join('/');
 }
+
+/** An address with another part chosen in it, or none. Everything else that it says stays. */
+export function withPart(address: URLSearchParams, part: string | null): URLSearchParams {
+  const next = new URLSearchParams(address);
+  next.delete('kind');
+  next.delete('part');
+  if (part) next.set('part', part);
+  return next;
+}

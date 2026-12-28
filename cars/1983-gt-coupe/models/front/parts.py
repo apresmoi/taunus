@@ -142,6 +142,8 @@ PARTS = {
     # --- steering
     "steering-wheel": part("Steering wheel", "Volante de dirección", ["steering.steering_wheel"], "black plastic", "scan",
         "Fitted in three photos: 374 mm across, column leaning 24 degrees", [0, .22, -.42], 1, ref(P175, 4, 14), "one"),
+    "steering-wheel-emblem": part("Horn button emblem", "Óvalo del pulsador de bocina", ["steering.horn_oval"], "aluminium", "estimated",
+        "Oval and lettering estimated against the horn button in 162333", [0, .22, -.42], 1, ref(P175, 4, 14), "one"),
     "steering-column-tube": part("Steering column tube", "Tubo de columna de dirección", ["steering.column_tube"], "pressed steel, painted", "drawing",
         "Line of the column from the steering wheel; lengths after the drawing", [0, .30, -.18], 3, ref(P177, 1, 3, 13, 14, 5), "one"),
     "steering-column-shaft": part("Steering column shaft", "Eje de columna de dirección", ["steering.column_shaft"], "steel", "drawing",

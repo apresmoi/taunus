@@ -9,7 +9,7 @@ from console import floor_y
 from part import Part
 from shapes import (Frame, Mesh, area, box, curve, cylinder, ease, flat_distance, grown, hexagon, hull, join, merge, outline, plate, rect, rod, round_corners, skin, smooth, soft_max, sweep, tube, turned, unit, vec)
 
-STITCH, GAP = 7.5, 3.5                                          # a stitch of the red thread and the space to the next one
+STITCH, GAP = 6.0, 2.4                                          # a stitch of the red thread and the space to the next one
 
 
 # --- Quilting ----------------------------------------------------------------------------------------------------------------
@@ -57,7 +57,7 @@ def threads(size, low, high, inside, surface):
     p, n = surface(ends.reshape(-1, 2)[:, 0], ends.reshape(-1, 2)[:, 1])
     p, n = p.reshape(-1, 2, 3) + .9 * n.reshape(-1, 2, 3), n.reshape(-1, 2, 3)
     along = unit(p[:, 1] - p[:, 0])
-    across = unit(np.cross(n.mean(1), along)) * 1.15
+    across = unit(np.cross(n.mean(1), along)) * .7
     corners = np.stack([p[:, 0] - across, p[:, 1] - across, p[:, 1] + across, p[:, 0] + across], 1)
     index = np.arange(len(corners))[:, None] * 4
     faces = np.vstack([index + [0, 1, 2], index + [0, 2, 3]])
@@ -126,7 +126,7 @@ def backrest_field(p):
 
 
 def backrest():
-    return skin(backrest_field, (-272, 440, -440), (272, 975, -95), 4., 5600)
+    return skin(backrest_field, (-272, 440, -440), (272, 975, -95), 3., 24000)
 
 
 def backrest_thread():
@@ -189,7 +189,7 @@ def cushion_field(p, tunnel=False):
 
 
 def cushion(s):
-    made = skin(lambda p: cushion_field(p, True), (-312, 380, -204), (312, 552, 296), 4., 5200)
+    made = skin(lambda p: cushion_field(p, True), (-312, 380, -204), (312, 552, 296), 3., 24000)
     return made if s > 0 else made.mirrored()
 
 
@@ -221,7 +221,7 @@ def headrest_field(p):
 
 
 def headrest():
-    return skin(headrest_field, (-147, 902, -440), (147, 1170, -262), 3., 3000)
+    return skin(headrest_field, (-147, 902, -440), (147, 1170, -262), 2.5, 9000)
 
 
 def headrest_with_posts():
@@ -344,7 +344,7 @@ def bench_back_field(p):
 
 
 def bench_back():
-    return skin(bench_back_field, (-672, 424, -1220), (646, 1032, -890), 5., 9800)
+    return skin(bench_back_field, (-672, 424, -1220), (646, 1032, -890), 3.5, 36000)
 
 
 def bench_back_thread():
@@ -411,7 +411,7 @@ def bench_seat_field(p):
 
 
 def bench_seat():
-    return skin(bench_seat_field, (-672, 284, -972), (646, 640, -470), 5., 9000)
+    return skin(bench_seat_field, (-672, 284, -972), (646, 640, -470), 3.5, 32000)
 
 
 def bench_seat_thread():

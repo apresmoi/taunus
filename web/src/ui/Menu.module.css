@@ -81,12 +81,9 @@
     position: static;
   }
 
-  .button {
-    padding-inline: 8px;
-  }
-
+  /* There is no room for the signs. */
   .button::after {
-    margin-left: 5px;
+    content: none;
   }
 
   .choices {

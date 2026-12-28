@@ -1,0 +1,12 @@
+{
+  "id": "1975-gt-coupe",
+  "name": "Taunus GT coupé",
+  "maker": "Ford",
+  "model": 4,
+  "year": 1975,
+  "engine": "2.3",
+  "trim": "GT",
+  "gearbox": "manual",
+  "gears": 4,
+  "base": "1983-gt-coupe"
+}

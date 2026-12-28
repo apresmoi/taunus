@@ -5,6 +5,9 @@ its neighbour; and up what hangs from the roof. Then the seats and the bench go 
 one above the other: panel, switches and instruments on top, then ashtray, cooler, and the console in the middle.
 """
 WAYS = {
+    **{f"floor-mat-rear-{side}": ((0, .18, 0), 14) for side in ("left", "right")},
+    **{f"{part}-{side}": ((0, .18, 0), 14) for part in ("floor-mat-front", "mat-panel", "mat-script") for side in ("left", "right")},
+    **{f"{part}-bridge": ((0, .18, 0), 14) for part in ("floor-mat", "mat-panel", "mat-script")},
     # Dashboard
     "dashboard": ((0, 0, -.10), 15), "crash-pad": ((0, .42, -.12), 11), "dash-panel": ((0, .10, -.62), 8),
     "air-vent-left": ((.10, .10, -.72), 7), "air-vent-right": ((-.10, .10, -.72), 7), "vent-panel": ((-.10, .10, -.58), 8), "glovebox-lid": ((-.04, .06, -.52), 9), "glovebox": ((-.04, .06, -.40), 12),
@@ -50,6 +53,13 @@ BOTH = {
 }
 BOTH["front-seat-backrest-stitching"], BOTH["front-seat-cushion-stitching"] = BOTH["front-seat-backrest"], BOTH["front-seat-cushion"]
 WAYS["rear-seat-backrest-stitching"], WAYS["rear-seat-cushion-stitching"] = WAYS["rear-seat-backrest"], WAYS["rear-seat-cushion"]
+
+
+WAYS["gear-lever-boot-stitching"] = WAYS["gear-lever-boot"]
+WAYS["console-socket-contacts"] = WAYS["console-socket"]
+WAYS["hazard-switch-sign"] = WAYS["hazard-switch"]
+WAYS["heated-window-switch-sign"] = WAYS["heated-window-switch"]
+WAYS["cigar-lighter-centre"] = WAYS["cigar-lighter"]
 
 
 def way_of(key):

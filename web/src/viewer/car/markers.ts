@@ -1,10 +1,14 @@
 // How parts look that are not shown as they are: lit up, under suspicion, see-through, or as Ford had them.
 
-import { LineBasicMaterial, MeshBasicMaterial, MeshStandardMaterial } from 'three';
-import type { Surfaces } from '../look/surface';
+import { Color, DoubleSide, ShaderMaterial } from 'three';
+import { type Look, PLAIN } from '../look/surface';
 
 const ORANGE = 0xff7f45; // --accent in base.css
 const BLUE = 0x3d8fd1; // --fords there
+
+function marker(color: number, glow: number, roughness: number, opacity = 1): Look {
+  return { ...PLAIN, color: new Color(color), glow: new Color(glow), roughness, opacity };
+}
 
 /** What the pistons of the running engine are coloured by, in order from when their cylinder fires. */
 export const STROKES = [
@@ -12,35 +16,45 @@ export const STROKES = [
   { name: 'Exhaust', color: 0x5f646b },
   { name: 'Intake', color: 0x3d8fd1 },
   { name: 'Compression', color: 0xf0b93a },
-];
+].map((stroke) => ({ ...stroke, look: marker(stroke.color, 0, 0.8) }));
 
-export type Markers = ReturnType<typeof makeMarkers>;
-
-/** One set for each scene, because a material belongs to the renderer that has used it. */
-export function makeMarkers(surfaces: Surfaces) {
-  const lit = new MeshStandardMaterial({ color: ORANGE, roughness: 0.8, emissive: 0x7a2c0c });
-  const suspect = new MeshStandardMaterial({ color: 0xd08a66, roughness: 0.85, emissive: 0x4a2010, transparent: true, opacity: 0.6, depthWrite: false });
+export const MARKERS = {
+  lit: marker(ORANGE, 0x7a2c0c, 0.8),
+  suspect: marker(0xd08a66, 0x4a2010, 0.85, 0.6),
   /** Beside the one that is being checked, which the others must not hide. */
-  const suspectAside = new MeshStandardMaterial({ color: 0xd08a66, roughness: 0.85, emissive: 0x4a2010, transparent: true, opacity: 0.22, depthWrite: false });
+  suspectAside: marker(0xd08a66, 0x4a2010, 0.85, 0.22),
   /** Carries the engine's power in the chosen gear. */
-  const powered = new MeshStandardMaterial({ color: 0xc98a6b, roughness: 0.85, emissive: 0x33170b });
-  /** As Ford built it: where something out of line should be, or what was there instead of something else. */
-  const fords = new MeshStandardMaterial({ color: BLUE, roughness: 0.85, emissive: 0x123a5c, transparent: true, opacity: 0.45, depthWrite: false });
-  const strokes = STROKES.map(({ color }) => new MeshStandardMaterial({ color, roughness: 0.8 }));
-  for (const material of [lit, suspect, suspectAside, powered, fords, ...strokes]) surfaces.light(material);
-  return {
-    lit,
-    suspect,
-    suspectAside,
-    powered,
-    fords,
-    strokes,
-    glass: new MeshBasicMaterial({ color: 0x1c1d1f, transparent: true, opacity: 0.07, depthWrite: false }),
-    edges: new LineBasicMaterial({ color: 0x1c1d1f, transparent: true, opacity: 0.3 }),
-    /** Around what is lit up inside it, the bodywork takes a step back. */
-    faintEdges: new LineBasicMaterial({ color: 0x1c1d1f, transparent: true, opacity: 0.13 }),
-    /** Around something that is shown on its own, the rest of the car is only a hint. */
-    hint: new MeshBasicMaterial({ color: 0x1c1d1f, transparent: true, opacity: 0.02, depthWrite: false }),
-    hintEdges: new LineBasicMaterial({ color: 0x1c1d1f, transparent: true, opacity: 0.09 }),
-  };
+  powered: marker(0xc98a6b, 0x33170b, 0.85),
+};
+
+/** How much of a see-through thing is left. Around something on its own, the rest of the car is only a hint. */
+export const VEILS = { glass: 0.07, hint: 0.02 };
+
+/** And of its edges. Around what is lit up inside it, the bodywork takes a step back. */
+export const EDGES = { plain: 0.3, faint: 0.13, hint: 0.09 };
+
+/** As Ford built it: where something out of line should be, or what was there instead of something else. */
+export function makeFords(): ShaderMaterial {
+  return new ShaderMaterial({
+    uniforms: { color: { value: new Color(BLUE) } },
+    transparent: true,
+    depthWrite: false,
+    side: DoubleSide,
+    forceSinglePass: true,
+    vertexShader: /* glsl */ `
+      varying vec3 vWay, vToEye;
+      void main() {
+        vec4 at = modelViewMatrix * vec4(position, 1.0);
+        vWay = normalMatrix * normal;
+        vToEye = -at.xyz;
+        gl_Position = projectionMatrix * at;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 color;
+      varying vec3 vWay, vToEye;
+      void main() {
+        gl_FragColor = vec4(color * (0.45 + 0.75 * abs(dot(normalize(vWay), normalize(vToEye)))), 0.5);
+        #include <colorspace_fragment>
+      }`,
+  });
 }

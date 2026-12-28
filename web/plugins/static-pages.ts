@@ -38,7 +38,7 @@ function within(web: string, { id, has }: Car): string[] {
   const read = (file: string) => JSON.parse(readFileSync(join(web, 'public/cars', id, file), 'utf8'));
   const under = (address: string, listed: Listed) => listed.map((thing) => `${address}/${thing.id}`);
   const addresses: string[] = [];
-  if (has.models) {
+  if (has.plans) {
     const { plans, units }: { plans: Listed; units: { id: string; plan: string }[] } = read('models/apart.json');
     addresses.push(...under('plans', plans), ...units.map((unit) => `plans/${unit.plan}/${unit.id}`));
   }

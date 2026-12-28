@@ -89,6 +89,19 @@
   }
 }
 
+@media (max-width: 700px) {
+  .bar {
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+  }
+
+  .bar > button,
+  .bar > div > button {
+    padding-inline: 7px;
+  }
+}
+
 @media (hover: hover) {
   .bar > button:not([aria-pressed='true']):hover {
     color: #fff;

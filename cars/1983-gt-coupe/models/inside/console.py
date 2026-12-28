@@ -5,7 +5,10 @@ import measurements as M
 from part import Part
 from room import CONSOLE
 from shapes import (Frame, Mesh, as_solid, box, curve, cylinder, disc, ease, grown, join, loft, merge, outline, plate, rect, resample, round_corners,
-                    screw, shrunk, skin, smooth, soft_max, turned, unit, vec)
+                    screw, shrunk, skin, smooth, soft_max, tube, turned, unit, vec)
+
+
+USB_FOOT = (-39, 478)     # estimated centre behind the broken charger in 162322
 
 
 def face_shape():
@@ -42,9 +45,9 @@ def front():
     r = M.CONSOLE_GAUGES[2]
     for spot in M.CONSOLE_GAUGES[:2]:
         u, v = CONSOLE.uv(*spot)
-        plates.append(turned([(r - 2.4, -36), (r, -36), (r + 1.6, -2), (r - .2, -2)], 40).translate((u, v, 0)))
+        plates.append(turned([(r - 2.4, -36), (r, -36), (r + 1.6, -2), (r + 1.6, -.6), (r + .8, .2), (r - .3, .2), (r - 1, -.8)], 40).translate((u, v, 0)))
     control = outline(CONSOLE.outline(M.CONSOLE_CONTROL)[::-1], 3)
-    usb = disc(M.CONSOLE_USB[2], CONSOLE.uv(-22, 473), 32)
+    usb = disc(M.CONSOLE_USB[2], CONSOLE.uv(*USB_FOOT), 32)
     plates += [plate(recess - grown(recess, -2.4), -11.6, -1.6), plate(grown(recess, -1) - control - usb, -11.6, -9.4)]
     return CONSOLE.put(join(*plates))
 
@@ -60,15 +63,24 @@ def gauge(spot):
     return CONSOLE.put(join(can, needle, *marks, bracket).translate((u, v, 0)))
 
 
-def socket():
+def socket(contacts=False):
     """The 12 volt socket with the broken USB charger in it: its front is gone and the contacts stand open."""
-    u, v = CONSOLE.uv(-22, 473)
+    u, v = CONSOLE.uv(*USB_FOOT)
     r = M.CONSOLE_USB[2]
     case = join(cylinder(r - 2, -36, -9, 28), cylinder(r - .6, -11, -8.6, 28))
-    tilt = Frame((u, v, -9), z=(.10, .26, .95), x=(1, 0, 0))
+    # Set the face at the measured centre, with the concealed foot slightly lower (estimated).
+    x, y, _ = M.CONSOLE_USB
+    target = CONSOLE.local((x, y, CONSOLE((u, v, 11))[2]))
+    tilt = Frame((u, v, -9), z=target - [u, v, -9], x=(1, 0, 0))
     adapter = join(cylinder(r - 3, -30, 6, 28, 1), turned([(r - 4.6, 5), (r, 5), (r + 1.6, 9), (r + 1.6, 20), (r - .6, 21), (r - .6, 9), (r - 4.6, 8)], 28))
-    works = [box(-9, 9, -8, 6, 6, 13, 1), box(-7, 5, 2, 5, 12, 17), cylinder(2.6, 12, 18, 12).translate((-6, -4, 0)), cylinder(2.6, 12, 17, 12).translate((3, -5, 0)), box(6, 10, -9, 2, 9, 16)]
-    return CONSOLE.put(merge(case, tilt.put(merge(adapter, *works))))
+    # The broken end exposes a round board, two USB receptacles and the centre post (162322, estimated).
+    board = cylinder(r - 1.2, 12, 14, 32)
+    ports = [plate(rect(x - 3, x + 3, -6.5, 6.5, .6) - rect(x - 2.3, x + 2.3, -5.8, 5.8), 14, 23) for x in (-9, 9)]
+    post = turned([(0, 14), (4, 14), (4, 16), (2, 16), (2, 21), (3, 21), (3, 22), (0, 22)], 16).translate((0, -6, 0))
+    if contacts:
+        return CONSOLE.put(tilt.put(join(*ports, post).rotate((0, 0, -24))))
+    tongues = [box(x - .6, x + .6, -5, 5, 13, 22) for x in (-10, 8)]
+    return CONSOLE.put(merge(case, tilt.put(join(adapter, board, *tongues).rotate((0, 0, -24)))))
 
 
 # --- Boots and covers --------------------------------------------------------------------------------------------------------------
@@ -77,23 +89,36 @@ def gear_boot():
     base = np.array(round_corners(M.BOOT_BASE, 16, 5), float)
     base = resample(np.vstack([base, base[:1]]), 9.)[:-1]
     cx, cy, cz, r = M.BOOT_COLLAR
+    # The upper welt sits below the knob, leaving a short length of exposed stick in 162322.
+    cy, cz = cy - 4, cz + 1
     y0 = 469.
     away = base - [cx, cz]
     angle = np.arctan2(away[:, 1], away[:, 0])
     size = np.linalg.norm(away, axis=1)
     way = away / size[:, None]
+    # The four leather panels gather towards the stick. The folds change direction
+    # above the sunken waist, then roll back under the collar (162302, 162322, estimated).
     rows = []
-    for t in np.linspace(0, 1, 17):
-        s = np.interp(t, [0, .06, .16, .3, .45, .6, .78, .9, 1], [.97, 1.0, .985, .84, .58, .38, .245, .19, .165])
-        y = y0 + np.interp(t, [0, .06, .16, .3, .45, .6, .78, .9, 1], [-3, 6, 20, 32, 43, 58, 78, 92, cy - y0])
-        bell = np.sin(np.pi * np.clip(t, 0, 1)) ** .8
-        fold = 1 + bell * (.055 * np.sin(4 * angle + 3.4 * t + .6) + .035 * np.sin(7 * angle - 5 * t))
-        radius = size * s * fold * (1 - t ** 2) + r * t ** 2
-        sag = bell * 5 * np.sin(3 * angle + 1.2)
-        rows.append(np.c_[cx + way[:, 0] * radius, np.full(len(base), y) + sag, cz + way[:, 1] * radius])
-    collar = turned([(r - 4, -1), (r + 1, -1), (r + 2, 4), (r + 1, 10), (r - 4, 10)], 24)
-    rim = [np.c_[base[:, 0], np.full(len(base), y0 - 3 - 3 * k), base[:, 1]] for k in (1,)]
-    return merge(loft([*rim, *rows]), Frame((cx, cy - 3, cz), z=(0, .96, -.28)).put(collar), crease=60)
+    for t in np.linspace(0, 1, 37):
+        bell = np.sin(np.pi * t)
+        width = np.interp(t, [0, .09, .18, .31, .43, .55, .70, .79, .86, .94, 1],
+                          [1, .99, .94, .72, .38, .28, .32, .23, .06, .01, 0])
+        fold = .22 * np.sin(4 * angle + 5 * t) + .14 * np.sin(5 * angle - 6 * t)
+        tuck = np.cos(12 * t + 2 * np.sin(2 * angle) + .8)
+        radius = r + (size - r) * width + bell * (29 * fold + 8 * tuck)
+        radius -= 7 * np.exp(-((t - .54) / .16) ** 2) * np.maximum(0, -np.sin(angle))
+        y = y0 - 6 + (cy - y0 + 6) * t + bell * (10 * np.sin(3 * angle + 2 * t) + 4 * np.sin(5 * angle))
+        rows.append(np.c_[cx + way[:, 0] * radius, y, cz + way[:, 1] * radius + 16 * bell])
+    collar = turned([(r - 4, -1), (r + 1, -1), (r + 2, 2), (r + 1, 5), (r - 4, 5)], 32)
+    neck = Frame((cx, cy - 3, cz), z=(0, .96, -.28))
+    seams = []
+    for a in (-np.pi / 2, np.pi / 2):
+        i = np.argmax(np.cos(angle - a))
+        seams.append(tube(np.array(rows)[:, i], .65, 6, bend=2))
+    a = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+    seams.append(neck.put(tube(np.c_[16.6 * np.cos(a), 16.6 * np.sin(a), np.full(len(a), 3.)], .68, 6, closed=True)))
+    return merge(loft(rows), neck.put(collar), crease=70), merge(*seams)
+
 
 
 def soft_ring(corners, cut, steps=4):
@@ -195,7 +220,10 @@ def parts():
     yield Part("oil-pressure-gauge", "Oil pressure gauge", "Manómetro de presión de aceite", gauge(a), "black plastic", "scan", "hole measured, 3 mm. That it is the left one of the two is a guess: neither dial can be read in the photos", [(59, "47"), (59, "50")])
     yield Part("voltmeter", "Voltmeter", "Voltímetro", gauge(b), "black plastic", "scan", "hole measured, 3 mm. That it is the right one of the two is a guess: neither dial can be read in the photos", [(59, "49"), (59, "50")], id="charge-lamp")
     yield Part("console-socket", "12 V socket with a broken USB charger", "Toma de 12 V con cargador USB roto", socket(), "black plastic", "scan", see + "6 mm; not an original part")
-    yield Part("gear-lever-boot", "Gear lever boot", "Guardapolvo de palanca de cambios", gear_boot(), "black leather", "scan", see + "8 mm; its folds are only alike", [(191, "4b")], crease=60)
+    yield Part("console-socket-contacts", "Exposed USB charger contacts", "Contactos expuestos del cargador USB", socket(True), "steel", "estimated", "two open ports and post in 162322")
+    leather, thread = gear_boot()
+    yield Part("gear-lever-boot-stitching", "Gear lever boot stitching", "Costura del guardapolvo de la palanca", thread, "red thread", "estimated", "collar and rear seam in 162322; front seam inferred")
+    yield Part("gear-lever-boot", "Gear lever boot", "Guardapolvo de palanca de cambios", leather, "black leather", "scan", see + "8 mm; its folds are only alike", [(191, "4b")], crease=60)
     yield Part("handbrake-cover", "Handbrake cover", "Cubierta de palanca de freno de mano", handbrake_cover(), "black plastic", "scan", "passenger's side, top and sleeve measured in three to five photos, 3 to 6 mm")
     yield Part("parcel-tray", "Front parcel tray", "Portapaquetes delantero", tray(), "black plastic", "scan", "front edge measured in five photos, 5 mm; its depth is estimated", [(111, "11")])
     yield Part("carpet", "Carpet", "Alfombra de buclé", carpet(), "black carpet", "scan", "height measured in the front footwells, 5 mm; elsewhere it lies on the floor of ../structure", [(107, "3")], crease=60)

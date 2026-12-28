@@ -1672,6 +1672,30 @@
    ],
    "step": 1
   },
+  "steering-wheel-emblem": {
+   "name": "Horn button emblem",
+   "es": "Óvalo del pulsador de bocina",
+   "id": "steering-wheel-emblem",
+   "catalogue": [
+    {
+     "page": 175,
+     "fig": "4"
+    },
+    {
+     "page": 175,
+     "fig": "14"
+    }
+   ],
+   "material": "aluminium",
+   "exact": "estimated",
+   "source": "Oval and lettering estimated against the horn button in 162333",
+   "explode": [
+    0.0,
+    0.22,
+    -0.42
+   ],
+   "step": 1
+  },
   "steering-column-tube": {
    "name": "Steering column tube",
    "es": "Tubo de columna de dirección",

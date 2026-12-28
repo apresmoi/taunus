@@ -1,0 +1,4072 @@
+{
+ "predecessors_note": "Earlier German Ford Taunus models (different platforms, not TC): G93A/G73A 'Buckeltaunus' (1939-1942, 1948-1952); 12M/15M G13/G4B/G13RL 'Weltkugel-/Seitenstreifentaunus' (1952-1962); 12M P4 FWD V4 (1962-1966); 12M/15M P6 FWD V4 (1966-1970); and upper-midsize 17M P2 'Barocktaunus' (1957-1960), 17M P3 'Badewanne' (1960-1964), 17M/20M P5 (1964-1967), 17M/20M P7a (1967-1968), 17M/20M/26M P7b (1968-1971).",
+ "versions": [
+  {
+   "id": "de-1970-standard-saloon-2",
+   "name": "Taunus (Standard / N) 2-door",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-2",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 LC (1294 cc, 55 PS / 40 kW, code JA)",
+    "1.3 OHC I4 HC (1294 cc, 59 PS / 43 kW, code JC, opt./export)",
+    "1.6 OHC I4 HC (1593 cc, 72 PS / 53 kW, code LC, opt.)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Ford Type A on 1.3 / Type B on 1.6)",
+    "3-speed automatic (Borg-Warner BW35, opt. on 1.6 only)"
+   ],
+   "outside": {
+    "grille": "Horizontal silver/chrome-slatted aluminium grille with prominent central 'Knudsen nose' bulge and round central Cologne-crest emblem",
+    "headlamps": "2 single round Bilux headlamps recessed in outer grille bezels",
+    "indicators": "Tall vertical amber lenses outboard of headlamps at front wing corners",
+    "bumpers": "Plain chrome steel bumpers without rubber strips or overriders; rear bumper dipped in center for licence plate",
+    "tail_lamps": "Horizontal rectangular multi-chamber units (amber turn upper, red brake/tail lower, reversing light) on flat body-coloured rear panel",
+    "badges": "Spaced chrome block letters 'F O R D' on front bonnet lip; crowned red-shield engine-size emblem ('1300'/'1600') on front fenders behind wheel arch; cursive 'Taunus' script and spaced 'F O R D' letters across rear boot lid; no trim-level badge",
+    "side_stripes": "None; no chrome wheel-arch mouldings; plain black rubber windscreen/rear-window gaskets",
+    "sill_colour": "Body colour (black stone-chip underseal only on underside pinch flange)",
+    "wheels": "4.5Jx13 pressed steel wheels with small conical 'Chinese-hat' chrome hubcaps; 5.60-13 or 165 SR 13 tyres",
+    "vinyl_roof": "Not standard (optional black vinyl on 2/4-door saloons in some markets)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Original 1970-73 steeply sloping 'Mustang-inspired' dashboard with deeply recessed gauges (speedometer center, fuel left, water temp right; no clock or tachometer); heater sliders center; open parcel shelf/non-locking glovebox",
+    "trim": "Sparse utilitarian finish; rubber floor mats instead of carpet; window winders mounted unusually high on door cards above low door-release levers",
+    "seats": "Plain vinyl/skai front seats (folding backrests on 2-door) without headrests (headrests optional)",
+    "colours": [
+     "Black",
+     "Dark Grey",
+     "Tan / Brown"
+    ]
+   },
+   "colours": [
+    "B (Weiss/Diamantweiss)",
+    "D (Hellgrau)",
+    "J (Hellrot)",
+    "K/T (Maisgelb/Daytonagelb)",
+    "G (Dunkelblau/Marinablau)",
+    "U (Monzablau)",
+    "N (Sebringrot)",
+    "M (Le Mans Grün)",
+    "3 (Silber met.)",
+    "S (Gold met.)",
+    "5 (Hellgrün met.)",
+    "6 (Dunkelgrün met.)",
+    "9 (Mittelblau met.)",
+    "1 (Hellblau met.)",
+    "2 (Perlgrau)",
+    "7 (Kupferbraun met.)"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/1970_int_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-standard-saloon-4",
+   "name": "Taunus (Standard / N) 4-door",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-4",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 LC (1294 cc, 55 PS, JA)",
+    "1.3 OHC I4 HC (1294 cc, 59 PS, JC)",
+    "1.6 OHC I4 HC (1593 cc, 72 PS, LC)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Silver/chrome horizontal-slat aluminium Knudsen-nose grille with central round crest",
+    "headlamps": "2 single round Bilux headlamps",
+    "indicators": "Vertical amber front corner lamps outboard of headlamps",
+    "bumpers": "Plain chrome bumpers without rubber inserts; dipped rear bumper for plate",
+    "tail_lamps": "Horizontal rectangular tail lamps on body-coloured tail panel",
+    "badges": "Bonnet 'F O R D', front fender displacement shield, boot lid cursive 'Taunus' + wide 'F O R D' letters",
+    "side_stripes": "None",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel wheels with small conical chrome hubcaps",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard, speedometer + fuel + temp, no clock/tachometer",
+    "trim": "Rubber floor mats, basic door cards, 2-spoke steering wheel",
+    "seats": "Plain vinyl front and rear seats",
+    "colours": [
+     "Black",
+     "Dark Grey",
+     "Tan / Brown"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-standard-estate",
+   "name": "Taunus Turnier (Standard / N)",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "estate",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 LC (1294 cc, 55 PS, JA)",
+    "1.3 OHC I4 HC (1294 cc, 59 PS, JC)",
+    "1.6 OHC I4 HC (1593 cc, 72 PS, LC)"
+   ],
+   "gearboxes": [
+    "4-speed manual (shorter final drive 4.44:1 on 1.3, 4.11:1 on 1.6)",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Silver/chrome horizontal-slat Knudsen grille with central crest",
+    "headlamps": "2 single round Bilux headlamps",
+    "indicators": "Vertical amber front corner lamps",
+    "bumpers": "Plain chrome bumpers; straight full-width rear bumper (not dipped like saloon) to clear low tailgate threshold",
+    "tail_lamps": "Estate-specific vertical rear lamp pods flanking the top-hinged tailgate",
+    "badges": "Bonnet 'F O R D', fender displacement shield, tailgate 'Taunus' + 'F O R D'",
+    "side_stripes": "None",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 or reinforced 5.5Jx13 steel wheels with small conical hubcaps; 6.45 S-13 6PR or 165/175 SR 13 tyres",
+    "vinyl_roof": "Not offered on estate",
+    "sunroof": "Rarely/not standard",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard, basic gauge set",
+    "trim": "Rubber floor covering, wipe-clean cargo bay, fold-flat rear bench",
+    "seats": "Vinyl seats, folding rear backrest for flat load floor",
+    "colours": [
+     "Black",
+     "Tan / Brown"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm",
+    "http://taunus.xl.free.fr/1970_chiffres_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-l-saloon-2",
+   "name": "Taunus L 2-door",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-2",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 LC (55 PS) / HC (59 PS)",
+    "1.6 OHC I4 HC (72 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Silver/chrome horizontal-slat aluminium Knudsen-nose grille with central crest",
+    "headlamps": "2 single round Bilux headlamps (confirmed visually in reference 01)",
+    "indicators": "Vertical amber corner lenses outboard of headlamps",
+    "bumpers": "Chrome bumpers with full-width black rubber impact strips",
+    "tail_lamps": "Horizontal rectangular tail lamps on body-coloured rear panel",
+    "badges": "Bonnet 'F O R D', fender displacement shield, boot lid 'Taunus L' + spaced 'F O R D' letters",
+    "side_stripes": "Thin chrome side trim strip along body crease on some years; black window rubbers",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel wheels with larger styled chrome hubcaps featuring grey-painted center and blue Ford circle",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard, speedometer + fuel + temp, glovebox lid (non-locking)",
+    "trim": "Carpeting (upgraded over Standard's rubber mats), better door armrests, upgraded plastic headliner",
+    "seats": "Cloth/vinyl combination or vinyl seats (reclining front backrests)",
+    "colours": [
+     "Black",
+     "Dark Red",
+     "Tan",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/1970_int_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-l-saloon-4",
+   "name": "Taunus L 4-door",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-4",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 (55/59 PS)",
+    "1.6 OHC I4 (72 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Silver/chrome horizontal-slat aluminium Knudsen grille with central crest",
+    "headlamps": "2 single round Bilux headlamps",
+    "indicators": "Vertical amber front corner lamps",
+    "bumpers": "Chrome bumpers with black rubber impact strips",
+    "tail_lamps": "Horizontal rectangular tail lamps on body-coloured rear panel",
+    "badges": "Bonnet 'F O R D', fender displacement shield, boot lid 'Taunus L' + wide 'F O R D' letters",
+    "side_stripes": "Optional thin moulding; no chrome wheel-arch trim",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel wheels with styled grey/chrome hubcaps bearing blue Ford emblem",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard, 3 basic dials (fuel, speedo, temp)",
+    "trim": "Carpeted floor, armrests, cigar lighter, glovebox",
+    "seats": "Vinyl or cloth/vinyl reclining front seats",
+    "colours": [
+     "Black",
+     "Dark Red",
+     "Tan",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-l-estate",
+   "name": "Taunus L Turnier",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "estate",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 (55/59 PS)",
+    "1.6 OHC I4 (72 PS)",
+    "2.0 V6 (90 PS, opt. in some markets)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6/2.0)"
+   ],
+   "outside": {
+    "grille": "Silver/chrome horizontal-slat Knudsen grille with central crest",
+    "headlamps": "2 single round Bilux headlamps",
+    "indicators": "Vertical amber front corner lamps",
+    "bumpers": "Chrome bumpers with black rubber strips; straight rear bumper",
+    "tail_lamps": "Vertical estate tail lamps flanking tailgate",
+    "badges": "Bonnet 'F O R D', fender displacement shield, tailgate 'Taunus L' + 'F O R D'",
+    "side_stripes": "Minimal",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 or 5.5Jx13 steel wheels with L hubcaps",
+    "vinyl_roof": "None",
+    "sunroof": "Optional",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard, basic dials",
+    "trim": "Carpeted front cabin, vinyl load floor, fold-flat rear bench",
+    "seats": "Vinyl or cloth/vinyl seats",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-l-coupe",
+   "name": "Taunus L Coupé",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "coupe",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 (55/59 PS)",
+    "1.6 OHC I4 (72 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Silver/chrome horizontal-slat Knudsen grille with central crest",
+    "headlamps": "2 single round Bilux headlamps",
+    "indicators": "Vertical amber front corner lamps",
+    "bumpers": "Chrome bumpers with black rubber impact strips",
+    "tail_lamps": "Horizontal rectangular tail lamps on body-coloured rear panel (short fastback boot lid)",
+    "badges": "Bonnet 'F O R D', fender displacement shield, boot lid 'Taunus L' + 'F O R D'",
+    "side_stripes": "None",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel wheels with L hubcaps",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard, 3 basic dials",
+    "trim": "Carpeted cabin, coupe-specific shorter door cards",
+    "seats": "Folding front bucket seats, cloth/vinyl",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "https://commons.wikimedia.org/wiki/File:1971_Ford_Taunus_Coup%C3%A9_1600_L_(10962834974).jpg"
+   ]
+  },
+  {
+   "id": "de-1970-xl-saloon-2",
+   "name": "Taunus XL 2-door",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-2",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 (55/59 PS)",
+    "1.6 OHC I4 (72 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Bright aluminium horizontal-slat Knudsen-nose grille with central Cologne crest",
+    "headlamps": "2 large rectangular H4 halogen headlamps",
+    "indicators": "Vertical amber front corner lamps (clear/white in Italy)",
+    "bumpers": "Chrome bumpers with full-width black rubber strip; vertical chrome bumper overriders optional/market-dependent",
+    "tail_lamps": "Horizontal rectangular tail lamps framed by chrome surround and full-width brushed/ribbed aluminium rear panel embossed with black 'FORD' letters",
+    "badges": "Bonnet 'F O R D', front fender displacement crest, rear alu panel embossed 'FORD' + 'Taunus XL' right",
+    "side_stripes": "Bright chrome trim around wheel arches, windscreen, rear window, roof drip rails, and chrome exhaust tip",
+    "sill_colour": "Body colour with chrome sill strip",
+    "wheels": "4.5Jx13 steel wheels with full XL hubcaps + decorative trim ring revealing body-coloured slots",
+    "vinyl_roof": "Optional (black)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard with simulated woodgrain fascia applique; electric clock in right dial pod (fuel + temp moved left), lockable glovebox (2-key valet system)",
+    "trim": "Perforated upgraded headliner, simulated wood inserts on door cards, full loop carpeting",
+    "seats": "Cloth upholstery (standard on XL), height-adjustable reclining front seats",
+    "colours": [
+     "Black",
+     "Dark Red",
+     "Tan",
+     "Blue",
+     "Brown"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/1970_int_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-xl-saloon-4",
+   "name": "Taunus XL 4-door",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-4",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 (55/59 PS)",
+    "1.6 OHC I4 (72 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Bright aluminium horizontal-slat Knudsen grille with central round crest",
+    "headlamps": "2 large rectangular H4 headlamps",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome with black rubber strips (optional overriders)",
+    "tail_lamps": "Horizontal rectangular tail lamps linked by full-width brushed aluminium panel with embossed 'FORD'",
+    "badges": "Bonnet 'F O R D', fender displacement crest, rear 'Taunus XL' + alu bar 'FORD'",
+    "side_stripes": "Chrome wheel-arch trims, chrome window surrounds, chrome drip rail",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel wheels with full XL hubcaps & trim rings",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard with faux-wood fascia, electric clock, lockable glovebox",
+    "trim": "Perforated headliner, faux-wood door accents, full carpet",
+    "seats": "Cloth upholstery, reclining height-adjustable front seats",
+    "colours": [
+     "Black",
+     "Dark Red",
+     "Tan",
+     "Blue",
+     "Brown"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/1970_int_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-xl-estate",
+   "name": "Taunus XL Turnier",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "estate",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 (55/59 PS)",
+    "1.6 OHC I4 (72 PS)",
+    "2.0 V6 (90 PS, opt.)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6/2.0)"
+   ],
+   "outside": {
+    "grille": "Bright aluminium Knudsen grille with central round crest",
+    "headlamps": "2 rectangular H4 headlamps",
+    "indicators": "Vertical amber front corner lamps",
+    "bumpers": "Chrome with black rubber strips; straight rear bumper",
+    "tail_lamps": "Vertical estate tail lamps with chrome trim",
+    "badges": "Bonnet 'F O R D', fender displacement crest, tailgate 'Taunus XL' + 'FORD'",
+    "side_stripes": "Chrome wheel-arch trim and chrome window surrounds",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 or 5.5Jx13 steel wheels with XL hubcaps & trim rings",
+    "vinyl_roof": "None",
+    "sunroof": "Optional",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard with faux-wood trim and electric clock",
+    "trim": "Perforated headliner, carpeting, fold-flat rear bench",
+    "seats": "Cloth upholstery",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-xl-coupe",
+   "name": "Taunus XL Coupé",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "coupe",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.3 OHC I4 (55/59 PS)",
+    "1.6 OHC I4 (72 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (BW35, opt. 1.6)"
+   ],
+   "outside": {
+    "grille": "Bright aluminium Knudsen grille with central crest",
+    "headlamps": "2 rectangular H4 headlamps",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome with black rubber strips",
+    "tail_lamps": "Horizontal rectangular tail lamps with full-width brushed aluminium 'FORD' rear trim panel",
+    "badges": "Bonnet 'F O R D', fender displacement crest, rear 'Taunus XL'",
+    "side_stripes": "Chrome wheel-arch trims, chrome window surrounds",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel wheels with XL full wheel trim",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard with faux-wood fascia and electric clock",
+    "trim": "Perforated headliner, carpet, lockable glovebox",
+    "seats": "Cloth front seats, folding backrests",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/1970_int_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-gt-coupe",
+   "name": "Taunus GT Coupé (also 2-door & 4-door saloon)",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "coupe",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.6 GT OHC I4 HC (1593 cc, 88 PS / 65 kW, Weber twin-choke carb & tubular manifold, code LE)",
+    "2.0 Cologne V6 HC (1999 cc, 90 PS / 66 kW, code NY)",
+    "2.3 Cologne V6 HC (2294 cc, 108 PS / 79 kW, code YY, from late 1971)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Ford Type B)",
+    "3-speed automatic (Borg-Warner BW35, opt.)"
+   ],
+   "outside": {
+    "grille": "Matte-black painted horizontal-slat Knudsen grille with thin chrome perimeter surround and central rectangular 'GT' badge",
+    "headlamps": "4 lamps total: 2 outer rectangular H4 main headlamps + 2 inner round halogen auxiliary driving lamps integrated in grille (confirmed visually in ref 06; NOTE: NOT quad round like UK Cortina Mk3)",
+    "indicators": "Vertical amber front corner lamps",
+    "bumpers": "Chrome bumpers with black rubber strips (optional overriders)",
+    "tail_lamps": "Horizontal rectangular tail lamps; rear panel between tail lamps painted matte black (no aluminium bar like XL/GXL) with spaced 'F O R D' letters",
+    "badges": "Bonnet 'F O R D', grille 'GT', front fender displacement shield ('1600'/'2000'/'2300'), boot lid 'Taunus GT'",
+    "side_stripes": "No chrome wheel-arch trims; optional sporty side stripes in some markets",
+    "sill_colour": "Body colour (or matte black protective lower lip)",
+    "wheels": "5.5Jx13 sports steel wheels (Rostyle 4-spoke/8-spoke sports steel, or optional RS/Ford 4-spoke alloys) with wider 175 SR 13 or 185/70 HR 13 tyres",
+    "vinyl_roof": "Optional (not standard on GT)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None factory standard (aftermarket/RS front chin spoilers sometimes fitted)"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard in sport black finish (no wood); 3 main pods = clock (left), speedometer with trip odometer (center), tachometer (right); extended center console with storage tray and 4 angled auxiliary gauges (fuel, water temp, oil pressure, ammeter/voltmeter)",
+    "trim": "Foam-rimmed 3-spoke leather/sport steering wheel, sport gear knob, full carpet",
+    "seats": "High-back sporty bucket seats with integrated headrests, cloth or vinyl",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/1970_int_gb.htm",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_GT_Coup%C3%A9_Orange.jpg"
+   ]
+  },
+  {
+   "id": "de-1970-gt-saloon-2",
+   "name": "Taunus GT 2-door saloon",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-2",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.6 GT OHC (88 PS, LE)",
+    "2.0 V6 (90 PS, NY)",
+    "2.3 V6 (108 PS, YY, from late 1971)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Type B)",
+    "3-speed automatic (BW35, opt.)"
+   ],
+   "outside": {
+    "grille": "Black horizontal-slat Knudsen grille with chrome perimeter & 'GT' badge",
+    "headlamps": "2 outer rectangular H4 headlamps + 2 inner round halogen driving lamps",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome with black rubber strips",
+    "tail_lamps": "Horizontal rectangular tail lamps flanking matte-black painted rear panel with 'F O R D' letters",
+    "badges": "Bonnet 'F O R D', grille 'GT', fender displacement shield, boot lid 'Taunus GT'",
+    "side_stripes": "No chrome wheel arches",
+    "sill_colour": "Body colour",
+    "wheels": "5.5Jx13 sports steel wheels, 175 SR 13 / 185/70 HR 13 tyres",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sport dashboard: clock + speedo + tachometer in main binnacle, 4 auxiliary gauges in center console",
+    "trim": "Sport steering wheel, center console, carpet",
+    "seats": "High-back sport bucket seats with built-in headrests",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-gt-saloon-4",
+   "name": "Taunus GT 4-door saloon",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-4",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.6 GT OHC (88 PS, LE)",
+    "2.0 V6 (90 PS, NY)",
+    "2.3 V6 (108 PS, YY, from late 1971)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Type B)",
+    "3-speed automatic (BW35, opt.)"
+   ],
+   "outside": {
+    "grille": "Black horizontal-slat Knudsen grille with chrome perimeter & 'GT' badge",
+    "headlamps": "2 outer rectangular H4 headlamps + 2 inner round halogen driving lamps",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome with black rubber strips",
+    "tail_lamps": "Horizontal rectangular tail lamps flanking matte-black painted rear panel",
+    "badges": "Bonnet 'F O R D', grille 'GT', fender displacement shield, boot lid 'Taunus GT'",
+    "side_stripes": "No chrome wheel arches",
+    "sill_colour": "Body colour",
+    "wheels": "5.5Jx13 sports steel wheels, 175 SR 13 tyres",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sport dashboard with tachometer + 4 center-console gauges",
+    "trim": "Sport steering wheel, center console, carpet",
+    "seats": "High-back sport bucket seats with built-in headrests",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1970-gxl-coupe",
+   "name": "Taunus GXL Coupé (1970-73)",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "coupe",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.6 GT OHC (88 PS, LE)",
+    "2.0 V6 (90 PS, NY)",
+    "2.3 V6 (108 PS, YY, from late 1971)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Type B)",
+    "3-speed automatic (BW35, opt.)"
+   ],
+   "outside": {
+    "grille": "Black horizontal-slat Knudsen grille with bright chrome surround and central 'GXL' badge",
+    "headlamps": "4 lamps total: 2 outer rectangular H4 headlamps + 2 inner round halogen auxiliary driving lamps (confirmed in refs 02 & 15)",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome bumpers with black rubber strips and vertical chrome/rubber overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps linked by full-width ribbed brushed-aluminium/black rear panel with embossed 'FORD' + chrome surround",
+    "badges": "Bonnet 'F O R D', grille 'GXL', fender displacement shield, C-pillar gold/chrome crown emblem on vinyl roof, boot lid 'Taunus GXL'",
+    "side_stripes": "Full-length chrome/black bodyside rub strip running from front indicator to tail lamp; chrome wheel-arch trims, chrome window surrounds, chrome drip rail",
+    "sill_colour": "Body colour with chrome sill strip",
+    "wheels": "5.5Jx13 styled sports steel wheels (Rostyle 4-spoke early / 8-spoke from late 1971) with 175 SR 13 or 185/70 HR 13 tyres",
+    "vinyl_roof": "Standard full black vinyl roof (brown/tobacco optional later)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Combines XL + GT: 1970-73 sloping dashboard with faux-wood fascia, tachometer + speedometer + clock in binnacle, 4 auxiliary gauges in center console",
+    "trim": "Deep-pile carpet, dual-tone horn, sport steering wheel, faux-wood door accents",
+    "seats": "Plush cloth reclining front seats with headrests",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "http://taunus.xl.free.fr/1970_int_gb.htm",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus-GXL_Frontview.JPG"
+   ]
+  },
+  {
+   "id": "de-1970-gxl-saloon-2",
+   "name": "Taunus GXL 2-door saloon (1970-73)",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-2",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.6 GT OHC (88 PS, LE)",
+    "2.0 V6 (90 PS, NY)",
+    "2.3 V6 (108 PS, YY, from late 1971)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Type B)",
+    "3-speed automatic (BW35, opt.)"
+   ],
+   "outside": {
+    "grille": "Black horizontal-slat Knudsen grille with chrome surround & 'GXL' badge",
+    "headlamps": "2 outer rectangular H4 headlamps + 2 inner round halogen driving lamps (confirmed in ref 15)",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome with rubber strip & overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps linked by full-width brushed-aluminium/black rear panel with 'FORD' (confirmed in ref 05)",
+    "badges": "Bonnet 'F O R D', grille 'GXL', fender displacement shield, C-pillar crown badge, boot lid 'Taunus GXL'",
+    "side_stripes": "Full-length bodyside rub strip, chrome wheel-arch trims, chrome window surrounds",
+    "sill_colour": "Body colour",
+    "wheels": "5.5Jx13 Rostyle / 8-spoke sports steel wheels",
+    "vinyl_roof": "Standard black vinyl roof",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard with faux-wood fascia, tachometer + 4 center-console gauges",
+    "trim": "Deep carpet, sport steering wheel, faux-wood door cappings",
+    "seats": "Plush cloth seats with headrests",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/taunus_%20mainoksia/taunus2000gxl.jpg"
+   ]
+  },
+  {
+   "id": "de-1970-gxl-saloon-4",
+   "name": "Taunus GXL 4-door saloon (1970-73)",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-4",
+   "from": 1970,
+   "to": 1973,
+   "engines": [
+    "1.6 GT OHC (88 PS, LE)",
+    "2.0 V6 (90 PS, NY)",
+    "2.3 V6 (108 PS, YY, from late 1971)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Type B)",
+    "3-speed automatic (BW35, opt.)"
+   ],
+   "outside": {
+    "grille": "Black horizontal-slat Knudsen grille with chrome surround & 'GXL' badge",
+    "headlamps": "2 outer rectangular H4 headlamps + 2 inner round halogen driving lamps",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome with black rubber strips & overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps linked by full-width brushed-aluminium rear panel",
+    "badges": "Bonnet 'F O R D', grille 'GXL', fender displacement shield, C-pillar crown badge, boot lid 'Taunus GXL'",
+    "side_stripes": "Full-length bodyside rub strip, chrome wheel arches, chrome window surrounds",
+    "sill_colour": "Body colour",
+    "wheels": "5.5Jx13 Rostyle / 8-spoke sports steel wheels",
+    "vinyl_roof": "Standard black vinyl roof",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "1970-73 sloping dashboard with faux-wood fascia, tachometer + 4 center-console gauges",
+    "trim": "Deep carpet, sport steering wheel, faux-wood door accents",
+    "seats": "Plush cloth seats",
+    "colours": [
+     "Black",
+     "Tan",
+     "Dark Red",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "J",
+    "K",
+    "T",
+    "G",
+    "U",
+    "N",
+    "M",
+    "3",
+    "S",
+    "5",
+    "6",
+    "9",
+    "1",
+    "2",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_ext_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1974-facelift-n-l-xl-gxl-saloon-4",
+   "name": "Taunus TC '74 / '75 Facelift (N, L, XL, GXL) 4-door saloon",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-4",
+   "from": 1973,
+   "to": 1975,
+   "engines": [
+    "1.3 OHC I4 LC (55 PS, JA) / HC (59 PS, JC)",
+    "1.6 OHC I4 LC (68 PS, LA, from 1974) / HC (72 PS, LC) / GT (88 PS, LE)",
+    "2.0 V6 (90 PS, NY, now available on XL as well as GXL)",
+    "2.3 V6 (108 PS, YY, GXL)"
+   ],
+   "gearboxes": [
+    "4-speed manual (revised 2nd/3rd ratios on 1.6 from Sept 1973)",
+    "3-speed automatic (Borg-Warner BW35 / transitioning to Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "ALL trims switch from aluminium to dark-grey/black plastic slatted Knudsen grille (confirmed in ref 03). 1973-74: Standard & L lose central grille crest (retain bonnet 'F O R D'); Jan 1975: ALL models lose bonnet 'F O R D' and central crest, gaining a small 'Ford' script badge on driver's side of grille",
+    "headlamps": "ALL trims standardize on 2 rectangular H4 headlamps; GT trim dropped (Sept 1973) and GXL loses inner round auxiliary headlamps inside grille (confirmed on taunus.xl.free.fr/tc1_74_gb.htm and ref 03; note: English Wiki erroneously claims a second pair of lights was added in 1973 — contradicted by German Wiki & taunus.xl.free.fr)",
+    "indicators": "Vertical amber corner lenses outboard of headlamps",
+    "bumpers": "Chrome bumpers (rubber strips on L/XL/GXL)",
+    "tail_lamps": "Horizontal rectangular tail lamps; from Jan 1975 full-width aluminium rear bar dropped on XL/GXL, small 'Ford' badge moved to top-left of boot lid, 'TAUNUS' switches from cursive script to plain block capitals",
+    "badges": "1974: bonnet 'F O R D' + fender displacement shield; Jan 1975: grille-side 'Ford', numeric fender displacement badge ('1.3', '1.6', '2.0', '2.3'), block-letter boot lid 'TAUNUS'",
+    "side_stripes": "GXL receives wider black rubber bodyside rub-strip protection; from Jan 1975 N and L receive matte-black window surrounds instead of chrome; all 1975 models get larger Granada-style door mirror",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel (N/L/XL) or 5.5Jx13 8-spoke sports steel wheels (GXL, opt. XL)",
+    "vinyl_roof": "Standard on GXL (black or brown), optional on L/XL",
+    "sunroof": "Optional steel sliding sunroof (seen on ref 03)",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "COMPLETELY NEW Sept 1973 angular, sober, functional dashboard (carried over into TC2!); hooded rectangular binnacle, improved ergonomics, conventional door handle/winder placement; XL gains tachometer; GXL receives REAL wood veneer on dashboard and upper door cappings",
+    "trim": "2-spoke steering wheel retained from early TC1; upgraded seats with improved support; standard front & rear anti-roll bars underneath",
+    "seats": "Redesigned 1974 seats (vinyl on N, cloth/vinyl on L, cloth on XL, plush cloth/velour on GXL)",
+    "colours": [
+     "Black",
+     "Tan / Beige",
+     "Brown",
+     "Blue",
+     "Dark Red"
+    ]
+   },
+   "colours": [
+    "B (Diamantweiss)",
+    "T (Daytonagelb)",
+    "G (Marinablau/Königsblau)",
+    "N (Sebringrot)",
+    "M (Modenagrün)",
+    "C (Saharabeige)",
+    "E (Olympicblau)",
+    "D (Spanischrot)",
+    "L (Signalorange)",
+    "P (Signalgrün)",
+    "5 (Onyxgrün/Mediterrangrün met.)",
+    "3 (Aerosilber met.)",
+    "U (Polarsilber met.)",
+    "1 (Miamiblau met.)",
+    "7 (Kupferbraun met.)",
+    "4 (Flammorange met.)",
+    "Q (Arizonagold met.)",
+    "S (Montanabraun met.)"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/tc1_74_gb.htm",
+    "http://taunus.xl.free.fr/tc1_75_gb.htm",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_TC74_Automatic_Front.jpg"
+   ]
+  },
+  {
+   "id": "de-1974-facelift-n-l-xl-gxl-saloon-2",
+   "name": "Taunus TC '74 / '75 Facelift (N, L, XL, GXL) 2-door saloon",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "saloon-2",
+   "from": 1973,
+   "to": 1975,
+   "engines": [
+    "1.3 OHC (55/59 PS)",
+    "1.6 OHC (68/72/88 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (108 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Dark-grey/black plastic slatted Knudsen grille; Jan 1975 'Ford' badge on left side of grille",
+    "headlamps": "2 rectangular H4 headlamps across all trims",
+    "indicators": "Vertical amber front corner lamps",
+    "bumpers": "Chrome bumpers (black rubber insert on L/XL/GXL)",
+    "tail_lamps": "Horizontal rectangular tail lamps (alu rear bar dropped Jan 1975)",
+    "badges": "1974 bonnet 'F O R D' + crest; 1975 grille 'Ford' + numeric fender badges + block-letter 'TAUNUS'",
+    "side_stripes": "Black bodyside protection strip on GXL; matte-black window trim on 1975 N/L",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel or 5.5Jx13 8-spoke sports steel wheels",
+    "vinyl_roof": "Standard on GXL, optional on L/XL",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "New Sept 1973 angular functional dashboard; real wood veneer on GXL; tachometer on XL & GXL",
+    "trim": "2-spoke wheel, revised door trims, upgraded carpets",
+    "seats": "Redesigned 1974 folding front seats",
+    "colours": [
+     "Black",
+     "Tan / Beige",
+     "Brown",
+     "Blue",
+     "Dark Red"
+    ]
+   },
+   "colours": [
+    "B",
+    "T",
+    "G",
+    "N",
+    "M",
+    "C",
+    "E",
+    "D",
+    "L",
+    "P",
+    "5",
+    "3",
+    "U",
+    "1",
+    "7",
+    "4",
+    "Q",
+    "S"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/tc1_74_gb.htm",
+    "http://taunus.xl.free.fr/tc1_75_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1974-facelift-l-xl-gxl-coupe",
+   "name": "Taunus TC '74 / '75 Facelift (L, XL, GXL) Coupé",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "coupe",
+   "from": 1973,
+   "to": 1975,
+   "engines": [
+    "1.3 OHC (55/59 PS)",
+    "1.6 OHC (68/72/88 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (108 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Dark-grey/black plastic Knudsen grille; 1975 'Ford' badge on grille side",
+    "headlamps": "2 rectangular H4 headlamps (no inner round lamps on 1974-75 GXL; GT discontinued)",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome with rubber strips",
+    "tail_lamps": "Horizontal rectangular tail lamps (1975 drops full-width alu rear bar)",
+    "badges": "1974 bonnet 'F O R D' + crest; 1975 grille 'Ford' + numeric fender badges + block 'TAUNUS'",
+    "side_stripes": "Black bodyside rub strip on GXL; chrome or black window trim",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 steel or 5.5Jx13 8-spoke sports steel wheels",
+    "vinyl_roof": "Standard on GXL, optional on L/XL",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "New Sept 1973 functional dashboard; real wood veneer on GXL",
+    "trim": "Coupe-specific door cards, upgraded carpets",
+    "seats": "Redesigned 1974 folding front seats",
+    "colours": [
+     "Black",
+     "Tan / Beige",
+     "Brown",
+     "Blue",
+     "Dark Red"
+    ]
+   },
+   "colours": [
+    "B",
+    "T",
+    "G",
+    "N",
+    "M",
+    "C",
+    "E",
+    "D",
+    "L",
+    "P",
+    "5",
+    "3",
+    "U",
+    "1",
+    "7",
+    "4",
+    "Q",
+    "S"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/tc1_74_gb.htm",
+    "http://taunus.xl.free.fr/tc1_75_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1974-facelift-estate",
+   "name": "Taunus TC '74 / '75 Turnier / 'Freizeit-Taunus' (N, L, XL, and 1975 GXL)",
+   "market": "Germany / Europe",
+   "generation": "TC1",
+   "body": "estate",
+   "from": 1973,
+   "to": 1975,
+   "engines": [
+    "1.3 OHC (55/59 PS)",
+    "1.6 OHC (68/72/88 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (108 PS, 1975 GXL)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Dark-grey/black plastic Knudsen grille; 1975 'Ford' badge on grille side",
+    "headlamps": "2 rectangular H4 headlamps across all trims",
+    "indicators": "Vertical amber corner lamps",
+    "bumpers": "Chrome bumpers; straight rear bumper",
+    "tail_lamps": "Vertical estate tail lamps flanking tailgate",
+    "badges": "1975 renamed 'Freizeit-Taunus' in Germany; GXL estate added for 1975; numeric fender badges & block 'TAUNUS'",
+    "side_stripes": "Black bodyside protection strip on GXL; matte-black window trim on 1975 N/L",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 or 5.5Jx13 steel / sports steel wheels",
+    "vinyl_roof": "None",
+    "sunroof": "Optional",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "New Sept 1973 functional dashboard; real wood on 1975 GXL estate",
+    "trim": "Fold-flat rear seat, upgraded trim on XL/GXL",
+    "seats": "Redesigned 1974 seats",
+    "colours": [
+     "Black",
+     "Tan / Beige",
+     "Brown",
+     "Blue"
+    ]
+   },
+   "colours": [
+    "B",
+    "T",
+    "G",
+    "N",
+    "M",
+    "C",
+    "E",
+    "D",
+    "L",
+    "P",
+    "5",
+    "3",
+    "U",
+    "1",
+    "2",
+    "7",
+    "4",
+    "Q",
+    "S"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/tc1_75_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-n-l-saloon-2",
+   "name": "Taunus TC2 (TC '76) Standard / L 2-door",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-2",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.3 OHC I4 LC (1294 cc, 55 PS / 40 kW, JA) / HC (59 PS, JC export)",
+    "1.6 OHC I4 LC (1593 cc, 68 PS / 50 kW, LA) / HC (72 PS / 53 kW, LC)",
+    "2.0 OHC I4 HC (1993 cc, 98 PS / 72 kW, NE, opt. on L)",
+    "2.0 Cologne V6 HC (1999 cc, 90 PS / 66 kW, NY, opt. on L)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Ford Type A on 1.3 / Type B or C on 1.6-2.0)",
+    "3-speed automatic (Ford C3 Bordeaux, opt. on 1.6+)"
+   ],
+   "outside": {
+    "grille": "Flat fine-mesh / fine-slat black plastic grille framed by thin chrome trim; central blue Ford oval badge returned (no Knudsen nose; flat bonnet)",
+    "headlamps": "2 rectangular headlamps (visually confirmed on TC2 1.3 L and 1.6 L in refs 08, 09, 10; note conflicting web claims of round headlamps on base/N — see unclear)",
+    "indicators": "Narrow vertical amber lenses directly beside headlamps (flush with front face, NOT wrapping around wing corner)",
+    "bumpers": "Slim chrome steel bumpers with black rubber impact strips (plain chrome on base N)",
+    "tail_lamps": "Wider, flatter horizontal rectangular tail lamps flush in smooth rear panel",
+    "badges": "Blue Ford oval in grille center; chrome/black 'TAUNUS' + engine size + 'L' on boot lid; numeric engine badge on front fender (or none on base)",
+    "side_stripes": "Thin black pinstripe/moulding on lower flank on L (confirmed in ref 09); none on N",
+    "sill_colour": "Body colour (dark underseal on lower edge)",
+    "wheels": "4.5Jx13 or 5.5Jx13 plain silver steel wheels with small black/chrome center caps (seen in ref 09); 165 SR 13 tyres",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Carried over directly from Sept 1973 TC1 facelift (angular functional fascia, black plastic trim on N/L, radio in center dash above heater controls); NEW steering wheels for TC2",
+    "trim": "Rubber mats on N, full carpet on L; laminated windscreen, electric washers, heated rear window become standard/widely fitted",
+    "seats": "Vinyl (code A) or cloth/vinyl (code 1) seats; folding backrests on 2-door",
+    "colours": [
+     "Night Black (A)",
+     "Mountain Grey (C)",
+     "Tuareg Blue (E)",
+     "Earth Brown (J)",
+     "Safari Brown/Tan (W)"
+    ]
+   },
+   "colours": [
+    "B (Diamantweiss)",
+    "C (Saharabeige)",
+    "D (Spanischrot)",
+    "L (Signalorange)",
+    "M (Modenagrün)",
+    "P (Signalgrün)",
+    "T (Daytonagelb)",
+    "Q (Arizonagold met.)",
+    "S (Montanabraun met.)",
+    "U (Polarsilber met.)",
+    "1 (Miamiblau met.)",
+    "5 (Mediterrangrün met.)",
+    "A (Schwarz)",
+    "R (Veneziarot, 1977+)",
+    "9 (Signalgelb, 1977+)",
+    "V/U (Stratosilber met., 1977+)",
+    "F8 (Oystergold met., 1977+)",
+    "6 (Apollogrün met., 1978+)",
+    "E (Geminiblau met., 1977+)",
+    "XSC1087 (Jupiterrot met., 1977+)"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/tc2_3_sierra_gb.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_14.jpg",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_1.3_L_aka_Ford_Taunus_TC2_2_door.jpg"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-n-l-saloon-4",
+   "name": "Taunus TC2 (TC '76) Standard / L 4-door",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-4",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.3 OHC (55/59 PS)",
+    "1.6 OHC (68/72 PS)",
+    "2.0 OHC (98 PS)",
+    "2.0 V6 (90 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Black fine-slat plastic grille with thin chrome surround and central blue Ford oval",
+    "headlamps": "2 rectangular headlamps (confirmed visually on 1.6 L in ref 08)",
+    "indicators": "Narrow vertical amber lenses directly outboard of headlamps",
+    "bumpers": "Chrome steel bumpers with black rubber strips (plain on N)",
+    "tail_lamps": "Horizontal rectangular tail lamps",
+    "badges": "Grille blue Ford oval; boot lid 'TAUNUS' + engine + 'L'",
+    "side_stripes": "Black rub strip or thin pinstripe on L; bare on N",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 / 5.5Jx13 steel wheels with small center caps",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Carried over from TC1 '74 facelift with new TC2 steering wheel",
+    "trim": "Rubber mats (N) or carpet (L), cloth/vinyl or vinyl trim",
+    "seats": "Vinyl or cloth/vinyl seats",
+    "colours": [
+     "Night Black (A)",
+     "Mountain Grey (C)",
+     "Tuareg Blue (E)",
+     "Earth Brown (J)",
+     "Safari Brown/Tan (W)"
+    ]
+   },
+   "colours": [
+    "B",
+    "C",
+    "D",
+    "L",
+    "M",
+    "P",
+    "T",
+    "Q",
+    "S",
+    "U",
+    "1",
+    "5",
+    "A",
+    "R",
+    "9",
+    "V",
+    "6",
+    "E"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_TC2_1.6L_(front).jpg"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-n-l-gl-estate",
+   "name": "Taunus TC2 (TC '76) Turnier (Standard / L / GL)",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "estate",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.3 OHC (55/59 PS)",
+    "1.6 OHC (68/72 PS)",
+    "2.0 OHC (98 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (108 PS, GL)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Black fine-slat grille with chrome surround & blue Ford oval",
+    "headlamps": "2 rectangular H4 headlamps (confirmed visually on 1978 1.6 L Turnier in ref 10)",
+    "indicators": "Narrow vertical amber corner lamps beside headlamps",
+    "bumpers": "Chrome with rubber strips; straight rear bumper",
+    "tail_lamps": "Estate vertical rear lamps carried over from 1970 TC1 estate rear pressings",
+    "badges": "Grille Ford oval; tailgate 'TAUNUS' + trim/engine",
+    "side_stripes": "Chrome/black side trim on GL; minimal on N/L",
+    "sill_colour": "Body colour",
+    "wheels": "4.5Jx13 / 5.5Jx13 steel wheels (8-spoke sports steel on GL)",
+    "vinyl_roof": "None",
+    "sunroof": "Optional",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "TC1 '74 carryover dashboard + new TC2 steering wheel; faux-wood on GL",
+    "trim": "Fold-flat rear seat; carpet front, vinyl cargo area; GL adds cloth upholstery & extra sound deadening",
+    "seats": "Vinyl or cloth/vinyl (L/GL)",
+    "colours": [
+     "Night Black (A)",
+     "Mountain Grey (C)",
+     "Tuareg Blue (E)",
+     "Earth Brown (J)",
+     "Safari Brown/Tan (W)"
+    ]
+   },
+   "colours": [
+    "B",
+    "C",
+    "D",
+    "L",
+    "M",
+    "P",
+    "T",
+    "Q",
+    "S",
+    "U",
+    "1",
+    "5",
+    "A",
+    "R",
+    "9",
+    "V",
+    "6",
+    "E"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://commons.wikimedia.org/wiki/File:1978_Ford_Taunus_Turnier_1600_L_(15699341095).jpg"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-gl-saloon-2",
+   "name": "Taunus TC2 (TC '76) GL (2-door & 4-door; 2-door record)",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-2",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.3 OHC (55 PS)",
+    "1.6 OHC (68/72 PS)",
+    "2.0 OHC (98 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (108 PS, opt. power steering from Aug 1977)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Black horizontal-slat grille with bright chrome surround and central blue Ford oval",
+    "headlamps": "2 rectangular H4 headlamps",
+    "indicators": "Narrow vertical amber lamps beside headlamps",
+    "bumpers": "Chrome bumpers with thick rubber impact strips and overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps with chrome trim",
+    "badges": "Grille Ford oval; front fender engine badge; boot lid 'TAUNUS' + 'GL'",
+    "side_stripes": "Chrome/black bodyside rub strip, chrome window surrounds, chrome wheel-arch trims",
+    "sill_colour": "Body colour with bright sill trim",
+    "wheels": "5.5Jx13 8-spoke sports steel wheels (standard on GL per Ford Cortina/Taunus specs)",
+    "vinyl_roof": "Optional (black or brown)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "TC1 '74 carryover dashboard with woodgrain/brushed trim, clock, lockable illuminated glovebox, new TC2 steering wheel",
+    "trim": "Full carpet, upgraded door cards with map pockets, enhanced sound deadening",
+    "seats": "Woven cloth upholstery (code 1 cloth/vinyl), reclining seats with headrests",
+    "colours": [
+     "Night Black (A)",
+     "Mountain Grey (C)",
+     "Tuareg Blue (E)",
+     "Earth Brown (J)",
+     "Safari Brown/Tan (W)"
+    ]
+   },
+   "colours": [
+    "B",
+    "C",
+    "D",
+    "L",
+    "M",
+    "P",
+    "T",
+    "Q",
+    "S",
+    "U",
+    "1",
+    "5",
+    "A",
+    "R",
+    "9",
+    "V",
+    "6",
+    "E"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "http://taunus.xl.free.fr/tc2_3_sierra_gb.htm"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-gl-saloon-4",
+   "name": "Taunus TC2 (TC '76) GL 4-door",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-4",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.3 OHC (55 PS)",
+    "1.6 OHC (68/72 PS)",
+    "2.0 OHC (98 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (108 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Black horizontal-slat grille with chrome surround & blue Ford oval",
+    "headlamps": "2 rectangular H4 headlamps",
+    "indicators": "Narrow vertical amber lamps beside headlamps",
+    "bumpers": "Chrome bumpers with rubber strips & overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps",
+    "badges": "Grille Ford oval; boot lid 'TAUNUS' + 'GL'",
+    "side_stripes": "Bodyside chrome/rubber rub strip, chrome window surrounds, wheel-arch trim",
+    "sill_colour": "Body colour",
+    "wheels": "5.5Jx13 8-spoke sports steel wheels",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "TC1 '74 carryover dashboard + new TC2 steering wheel, clock, woodgrain accents",
+    "trim": "Full carpet, upgraded door panels, improved insulation",
+    "seats": "Woven cloth/vinyl upholstery with headrests",
+    "colours": [
+     "Night Black (A)",
+     "Mountain Grey (C)",
+     "Tuareg Blue (E)",
+     "Earth Brown (J)",
+     "Safari Brown/Tan (W)"
+    ]
+   },
+   "colours": [
+    "B",
+    "C",
+    "D",
+    "L",
+    "M",
+    "P",
+    "T",
+    "Q",
+    "S",
+    "U",
+    "1",
+    "5",
+    "A",
+    "R",
+    "9",
+    "V",
+    "6",
+    "E"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-s-saloon-2",
+   "name": "Taunus TC2 (TC '76) S (Sport) 2-door & 4-door (2-door record)",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-2",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.6 OHC (72 PS, some export markets e.g. NL '1600 S')",
+    "2.0 OHC I4 HC (1993 cc, 98 PS / 72 kW, NE — standard S engine in Germany)",
+    "2.3 Cologne V6 HC (2294 cc, 108 PS / 79 kW, YY, opt.)"
+   ],
+   "gearboxes": [
+    "4-speed manual (Type B)",
+    "3-speed automatic (Ford C3, opt.)"
+   ],
+   "outside": {
+    "grille": "Matte-black grille (de-chromed surround) with central blue Ford oval and twin round halogen auxiliary driving lamps mounted in front of grille/bumper",
+    "headlamps": "2 rectangular H4 headlamps + 2 round auxiliary halogen driving lamps",
+    "indicators": "Narrow vertical amber corner lamps",
+    "bumpers": "Chrome bumpers with black rubber impact strips and overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps",
+    "badges": "Grille Ford oval; boot lid 'TAUNUS' + 'S' badge; engine displacement on front wings",
+    "side_stripes": "Sporty black/contrasting side stripe decal along body line; matte-black window trim instead of chrome",
+    "sill_colour": "Matte/satin black lower sills (sport blackout) or body colour depending on market/year",
+    "wheels": "5.5Jx13 8-spoke sports steel wheels (or optional 4-spoke/cloverleaf Ford alloys) with 185/70 SR 13 tyres; stiffer springs, gas dampers, heavier anti-roll bars",
+    "vinyl_roof": "Not standard (rarely fitted)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "Optional RS/dealer front chin spoiler (not standard)"
+   },
+   "inside": {
+    "dashboard": "TC1 '74 carryover dashboard in black sport trim (no wood); full instrumentation with tachometer, oil pressure & voltmeter, center console",
+    "trim": "4-spoke padded sport steering wheel, sport gear knob, full carpet",
+    "seats": "Contoured sport front seats with headrests (cloth/plaid)",
+    "colours": [
+     "Night Black (A)",
+     "Tan/Brown",
+     "Grey"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "L",
+    "T",
+    "9",
+    "P",
+    "R",
+    "U",
+    "V",
+    "1",
+    "A"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_1600_S_(1977)_13-PM-40.JPG"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-s-saloon-4",
+   "name": "Taunus TC2 (TC '76) S (Sport) 4-door",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-4",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.6 OHC (72 PS, export)",
+    "2.0 OHC (98 PS, NE)",
+    "2.3 V6 (108 PS, YY)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt.)"
+   ],
+   "outside": {
+    "grille": "Matte-black grille with blue Ford oval + twin round auxiliary driving lamps",
+    "headlamps": "2 rectangular H4 headlamps + 2 round auxiliary halogen lamps",
+    "indicators": "Narrow vertical amber corner lamps",
+    "bumpers": "Chrome with rubber strips & overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps",
+    "badges": "Grille Ford oval; boot lid 'TAUNUS S'",
+    "side_stripes": "Sporty side pinstripe/stripe; matte-black window trim",
+    "sill_colour": "Matte/satin black lower sill accent",
+    "wheels": "5.5Jx13 8-spoke sports steel wheels (or optional alloys), 185/70 SR 13 tyres",
+    "vinyl_roof": "Not standard",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "Optional aftermarket/RS chin spoiler"
+   },
+   "inside": {
+    "dashboard": "Black sport dashboard with tachometer and auxiliary gauges",
+    "trim": "4-spoke sport steering wheel, center console, full carpet",
+    "seats": "Sport cloth front seats with headrests",
+    "colours": [
+     "Night Black (A)",
+     "Tan/Brown",
+     "Grey"
+    ]
+   },
+   "colours": [
+    "B",
+    "D",
+    "L",
+    "T",
+    "9",
+    "P",
+    "R",
+    "U",
+    "V",
+    "1",
+    "A"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-ghia-saloon-4",
+   "name": "Taunus TC2 (TC '76) Ghia (4-door & 2-door; 4-door primary)",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-4",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.6 OHC (72 PS, LC, from 1977)",
+    "2.0 OHC (98 PS, NE)",
+    "2.0 V6 (90 PS, NY)",
+    "2.3 V6 (108 PS, YY; power steering opt. from Aug 1977)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt.)"
+   ],
+   "outside": {
+    "grille": "Distinctive bright-trimmed chrome-slatted/chrome-framed Ghia grille with central blue Ford oval; headlamp washers fitted on continental Ghia specs",
+    "headlamps": "2 rectangular H4 headlamps (headlamp washers on top specs)",
+    "indicators": "Narrow vertical amber corner lamps",
+    "bumpers": "Heavy chrome bumpers with thick wrap-around rubber impact strips and overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps with chrome surround",
+    "badges": "Grille Ford oval; Ghia crest emblem on C-pillars and/or front fenders; boot lid 'TAUNUS' + 'Ghia'",
+    "side_stripes": "Thick chrome/black bodyside rub strip; full brightwork on wheel arches, sills, and all window frames",
+    "sill_colour": "Body colour with wide bright stainless/chrome sill trim",
+    "wheels": "5.5Jx13 8-spoke sports steel wheels with Ghia hub trims, or optional 4-hole / multi-spoke Ford alloy wheels",
+    "vinyl_roof": "Standard full vinyl roof (black code A or brown/tobacco code K) on most European markets",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "TC1 '74 carryover dashboard upgraded with REAL wood veneer inserts on fascia and upper door cappings; tachometer, quartz clock, intermittent wipers, illuminated lockable glovebox, center console",
+    "trim": "Thick cut-pile carpet, tinted glass, leather/plush 4-spoke steering wheel, extra sound insulation, rear reading lights",
+    "seats": "Plush Ghia velour/cloth (code 4) high-comfort seats with adjustable headrests and rear center armrest",
+    "colours": [
+     "Night Black (A)",
+     "Mountain Grey (C)",
+     "Tuareg Blue (E)",
+     "Earth Brown (J)",
+     "Safari Brown/Tan (W)"
+    ]
+   },
+   "colours": [
+    "B",
+    "C",
+    "Q",
+    "S",
+    "U",
+    "1",
+    "5",
+    "A",
+    "R",
+    "V",
+    "F8",
+    "6",
+    "E",
+    "XSC1087"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "http://taunus.xl.free.fr/tc2_3_sierra_gb.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "id": "de-1976-tc2-ghia-saloon-2",
+   "name": "Taunus TC2 (TC '76) Ghia 2-door",
+   "market": "Germany / Europe",
+   "generation": "TC2",
+   "body": "saloon-2",
+   "from": 1976,
+   "to": 1979,
+   "engines": [
+    "1.6 OHC (72 PS, 1977+)",
+    "2.0 OHC (98 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (108 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt.)"
+   ],
+   "outside": {
+    "grille": "Chrome-framed Ghia grille with blue Ford oval; headlamp washers",
+    "headlamps": "2 rectangular H4 headlamps",
+    "indicators": "Narrow vertical amber corner lamps",
+    "bumpers": "Chrome with thick rubber strips & overriders",
+    "tail_lamps": "Horizontal rectangular tail lamps",
+    "badges": "Grille Ford oval; C-pillar Ghia crest; boot lid 'TAUNUS Ghia'",
+    "side_stripes": "Full chrome/black rub strip, bright wheel-arch and window trims",
+    "sill_colour": "Body colour with bright sill trim",
+    "wheels": "5.5Jx13 8-spoke sports steel or optional Ford alloy wheels",
+    "vinyl_roof": "Standard full black or brown vinyl roof",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "TC1 '74 carryover dashboard with REAL wood veneer, tachometer, clock, center console",
+    "trim": "Real wood door cappings, plush cut-pile carpet, tinted glass",
+    "seats": "Plush Ghia velour folding front seats",
+    "colours": [
+     "Night Black (A)",
+     "Mountain Grey (C)",
+     "Tuareg Blue (E)",
+     "Earth Brown (J)",
+     "Safari Brown/Tan (W)"
+    ]
+   },
+   "colours": [
+    "B",
+    "C",
+    "Q",
+    "S",
+    "U",
+    "1",
+    "5",
+    "A",
+    "R",
+    "V",
+    "F8",
+    "6",
+    "E",
+    "XSC1087"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_Ghia_2dr.jpg"
+   ]
+  },
+  {
+   "id": "de-1979-tc3-n-l-ls-saloon-2",
+   "name": "Taunus TC3 (Taunus '80) Standard / L / LS 2-door",
+   "market": "Germany / Europe",
+   "generation": "TC3",
+   "body": "saloon-2",
+   "from": 1979,
+   "to": 1982,
+   "engines": [
+    "1.3 OHC I4 (1294 cc, 55 PS JA / 59 PS JC, Ford VV economy carburettor)",
+    "1.6 OHC I4 (1593 cc, 70 PS LA / 73 PS LC/LF, VV carburettor)",
+    "2.0 OHC I4 (1993 cc, 101 PS / 75 kW, NE)",
+    "2.0 V6 (1999 cc, 90 PS, NY)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "Coarse 3-slat matte-black plastic 'Aeroflow' grille (no chrome frame) with central blue Ford oval (confirmed in ref 11)",
+    "headlamps": "2 larger flush rectangular H4 headlamps (twin round auxiliary driving lamps added when 'S-Paket' / LS ordered)",
+    "indicators": "Large wrap-around amber corner turn indicators extending onto front fenders (key TC3 identifier, ref 11)",
+    "bumpers": "Matte-black steel/plastic bumpers (Standard/base) or chrome-center bumpers with wide matte-black plastic wrap-around end caps extending toward wheel arches; new lower front valance with twin cooling slots under bumper",
+    "tail_lamps": "Substantially larger ribbed 'sawtooth' wrap-around tail lamp clusters (amber top, red bottom, white reverse inboard, 2x5W tail bulbs, confirmed in ref 13)",
+    "badges": "Grille Ford oval; boot lid 'TAUNUS' + displacement ('1.6') on left, blue Ford oval on right (ref 13); 'LS' / 'S' badge when S-package fitted",
+    "side_stripes": "Black plastic side rub strip on L/LS; matte-black plastic door mirrors moved into front window corner triangle; slimmer C-pillar with twin vertical black air-extractor slots (ref 13)",
+    "sill_colour": "Matte black lower sill stone-chip finish (visible in ref 13)",
+    "wheels": "5Jx13 / 5.5Jx13 styled silver steel wheels with small black center caps (ref 11/13); LS/S-package adds 5.5Jx13 sports wheels & 185/70 SR 13 tyres, stiffer suspension & gas front shocks",
+    "vinyl_roof": "Not standard (rare option)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None standard"
+   },
+   "inside": {
+    "dashboard": "Revised TC3 dashboard: basic shape retained from TC2, BUT new central fresh-air vents placed where radio used to sit, moving the radio down into a new extended lower center console; updated column stalks and switches",
+    "trim": "Basic vinyl/cloth on Standard/L; S-package (LS) adds tachometer, 4-spoke sport steering wheel, sport gear knob",
+    "seats": "Improved ergonomic cloth (code 1) or vinyl (code A) seats; optional Recaro fishnet sport seats with late S-package",
+    "colours": [
+     "Dark Chocolate (P)",
+     "Brown / Tan (B)",
+     "Red / Burgundy (H)",
+     "Blue (F)"
+    ]
+   },
+   "colours": [
+    "B (Diamantweiss)",
+    "R (Veneziarot)",
+    "X (Mitternachtsblau)",
+    "G (Mittelbeige)",
+    "P (Cordobabeige)",
+    "N (Hochlandgrün)",
+    "L (Korsikablau)",
+    "U (Stratosilber/Platinsilber met.)",
+    "5 (Cosmosblau met.)",
+    "F (Solargold met.)",
+    "4 (Novagrün/Kristallgrün met.)",
+    "S (Siennabraun met.)",
+    "7 (Sumachrot/Jupiterrot met.)",
+    "9 (Signalgelb)",
+    "O (Signalrot)",
+    "XSC1396 (Terracotta)",
+    "XSC1463 (Tibetgold met.)",
+    "XSC1459 (Forstgrün met.)",
+    "XSC1592 (Kardinalrot)",
+    "XSC1691 (Kaspischblau met.)",
+    "XSC1305 (Graphitgrau met.)"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_16.jpg",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_front_20080722.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_rear_20080722.jpg"
+   ]
+  },
+  {
+   "id": "de-1979-tc3-n-l-ls-saloon-4",
+   "name": "Taunus TC3 (Taunus '80) Standard / L / LS 4-door",
+   "market": "Germany / Europe",
+   "generation": "TC3",
+   "body": "saloon-4",
+   "from": 1979,
+   "to": 1982,
+   "engines": [
+    "1.3 OHC (55/59 PS)",
+    "1.6 OHC (70/73 PS)",
+    "2.0 OHC (101 PS)",
+    "2.0 V6 (90 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "3-slat matte-black 'Aeroflow' grille with blue Ford oval",
+    "headlamps": "2 rectangular H4 headlamps (+2 round driving lamps on LS)",
+    "indicators": "Large wrap-around amber corner indicators",
+    "bumpers": "Matte-black (Standard) or chrome with wide wrap-around black plastic corner caps; slotted lower front valance",
+    "tail_lamps": "Large ribbed 'sawtooth' wrap-around rear clusters",
+    "badges": "Grille Ford oval; boot lid 'TAUNUS' + engine + trim left, Ford oval right",
+    "side_stripes": "Black rub strip on L/LS; raised roofline & taller side windows; black corner-mounted door mirrors; twin-slot C-pillar vents",
+    "sill_colour": "Matte black lower sill",
+    "wheels": "5Jx13 / 5.5Jx13 steel wheels (sports wheels + 185/70 SR 13 on LS)",
+    "vinyl_roof": "Optional",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Revised TC3 dashboard with center air vents above extended radio console",
+    "trim": "Cloth or vinyl; LS adds tachometer, 4-spoke sport wheel, firmer S suspension",
+    "seats": "Ergonomic cloth or vinyl seats",
+    "colours": [
+     "Dark Chocolate (P)",
+     "Brown / Tan (B)",
+     "Red / Burgundy (H)",
+     "Blue (F)"
+    ]
+   },
+   "colours": [
+    "B",
+    "R",
+    "X",
+    "G",
+    "P",
+    "N",
+    "L",
+    "U",
+    "5",
+    "F",
+    "4",
+    "S",
+    "7",
+    "9",
+    "O"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg"
+   ]
+  },
+  {
+   "id": "de-1979-tc3-gl-gls-saloon-4",
+   "name": "Taunus TC3 (Taunus '80) GL / GLS (4-door & 2-door; 4-door primary)",
+   "market": "Germany / Europe",
+   "generation": "TC3",
+   "body": "saloon-4",
+   "from": 1979,
+   "to": 1982,
+   "engines": [
+    "1.6 OHC (70/73 PS)",
+    "2.0 OHC (101 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (114 PS / 84 kW, electronic ignition)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt.)"
+   ],
+   "outside": {
+    "grille": "Matte-black 3-slat Aeroflow grille with blue Ford oval (+ twin round auxiliary driving lamps on GLS)",
+    "headlamps": "2 rectangular H4 headlamps (+2 round halogen lamps on GLS)",
+    "indicators": "Large wrap-around amber corner indicators",
+    "bumpers": "Chrome center with wide wrap-around black plastic corner caps & overriders (on GLS)",
+    "tail_lamps": "Large ribbed 'sawtooth' wrap-around rear clusters",
+    "badges": "Grille Ford oval; boot lid 'TAUNUS' + displacement + 'GL'/'GLS' left, Ford oval right",
+    "side_stripes": "Black/chrome bodyside rub strip, chrome window surrounds, black corner-mounted mirrors",
+    "sill_colour": "Matte black lower sill",
+    "wheels": "5.5Jx13 8-spoke sports steel wheels (185/70 SR 13 on GLS)",
+    "vinyl_roof": "Optional (black A or tobacco K)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Revised TC3 dashboard with center vents and lower radio console; woodgrain/accent panel; clock & tachometer (GLS)",
+    "trim": "Full carpeting, better door cards, illuminated glovebox; GLS adds S-package stiffer suspension, gas shocks, 4-spoke sport wheel",
+    "seats": "Upgraded woven cloth seats with headrests (optional Recaro sport seats on GLS)",
+    "colours": [
+     "Dark Chocolate (P)",
+     "Brown / Tan (B)",
+     "Red / Burgundy (H)",
+     "Blue (F)"
+    ]
+   },
+   "colours": [
+    "B",
+    "R",
+    "X",
+    "G",
+    "P",
+    "N",
+    "L",
+    "U",
+    "5",
+    "F",
+    "4",
+    "S",
+    "7",
+    "9",
+    "O"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://commons.wikimedia.org/wiki/File:1981_Ford_Taunus_GLS_(3896649327).jpg"
+   ]
+  },
+  {
+   "id": "de-1979-tc3-ghia-ghias-saloon-4",
+   "name": "Taunus TC3 (Taunus '80) Ghia / Ghia S (4-door & 2-door; 4-door primary)",
+   "market": "Germany / Europe",
+   "generation": "TC3",
+   "body": "saloon-4",
+   "from": 1979,
+   "to": 1982,
+   "engines": [
+    "1.6 OHC (73 PS)",
+    "2.0 OHC (101 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (114 PS / 84 kW)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt.)"
+   ],
+   "outside": {
+    "grille": "Black 3-slat Aeroflow grille with blue Ford oval; Ghia S adds twin round chrome-backed halogen driving lamps on bumper brackets (confirmed visually in ref 12)",
+    "headlamps": "2 rectangular H4 headlamps (headlamp washers on top specs) + 2 round auxiliary driving lamps on Ghia S",
+    "indicators": "Large wrap-around amber corner indicators",
+    "bumpers": "Chrome center section with wide wrap-around black plastic corner caps and rubber overriders (ref 12)",
+    "tail_lamps": "Large ribbed 'sawtooth' wrap-around rear clusters",
+    "badges": "Grille Ford oval; Ghia crest on front fenders; boot lid 'TAUNUS' + 'Ghia'/'Ghia S' left, Ford oval right",
+    "side_stripes": "Wide ribbed lower-body cladding/moulding with black upper rub strip; bright chrome window surrounds & drip rails (ref 12)",
+    "sill_colour": "Matte black lower sill beneath wide body-coloured ribbed Ghia lower cladding (confirmed in ref 12)",
+    "wheels": "5.5Jx13 4-hole 'cloverleaf / pepper-pot' Ford alloy wheels (confirmed visually in ref 12) or 8-spoke sports steel wheels; 185/70 SR 13 tyres",
+    "vinyl_roof": "Optional/standard depending on year and market (black A or tobacco K; ref 12 shows painted roof)",
+    "sunroof": "Optional steel sliding sunroof",
+    "spoiler": "None standard"
+   },
+   "inside": {
+    "dashboard": "Revised TC3 dashboard with center air vents, extended radio console, wood veneer fascia & upper door cappings, tachometer, quartz clock",
+    "trim": "Thick cut-pile carpet, tinted glass, intermittent wipers, rear reading lights, Ghia S adds stiffer S-package suspension & 4-spoke sport wheel",
+    "seats": "Plush pleated Ghia velour seats with headrests & rear center armrest (optional Recaro seats on Ghia S)",
+    "colours": [
+     "Dark Chocolate (P)",
+     "Brown / Tan (B)",
+     "Red / Burgundy (H)",
+     "Blue (F)"
+    ]
+   },
+   "colours": [
+    "B",
+    "R",
+    "X",
+    "G",
+    "P",
+    "N",
+    "L",
+    "U",
+    "5",
+    "F",
+    "4",
+    "S",
+    "7"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_Ghia_S_Viert%C3%BCrer_(1979-1982).png"
+   ]
+  },
+  {
+   "id": "de-1979-tc3-estate",
+   "name": "Taunus TC3 (Taunus '80) Turnier (N, L/LS, GL/GLS, Ghia)",
+   "market": "Germany / Europe",
+   "generation": "TC3",
+   "body": "estate",
+   "from": 1979,
+   "to": 1982,
+   "engines": [
+    "1.3 OHC (55/59 PS)",
+    "1.6 OHC (70/73 PS)",
+    "2.0 OHC (101 PS)",
+    "2.0 V6 (90 PS)",
+    "2.3 V6 (114 PS)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "TC3 3-slat matte-black Aeroflow grille with blue Ford oval",
+    "headlamps": "2 rectangular H4 headlamps (+2 round driving lamps with S-package)",
+    "indicators": "Large wrap-around amber front corner indicators",
+    "bumpers": "TC3 wrap-around plastic-end-cap bumpers; straight estate rear bumper",
+    "tail_lamps": "RETAINS vertical TC1/TC2 estate rear lamp pods (does NOT get saloon sawtooth clusters); combines TC3 front nose with carried-over 1970/TC2 estate rear bodyshell and lower roofline!",
+    "badges": "Grille Ford oval; tailgate 'TAUNUS' + engine + trim + Ford oval",
+    "side_stripes": "Black rub strip (L/GL) or Ghia trim; corner-mounted black mirrors",
+    "sill_colour": "Matte black lower sill",
+    "wheels": "5Jx13 / 5.5Jx13 steel, 8-spoke sports steel, or Ghia alloys",
+    "vinyl_roof": "None",
+    "sunroof": "Optional",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Revised TC3 dashboard with center air vents and lower radio console",
+    "trim": "Fold-flat rear bench; trim matches N/L/GL/Ghia saloon levels",
+    "seats": "Vinyl, cloth, or Ghia velour",
+    "colours": [
+     "Dark Chocolate (P)",
+     "Brown / Tan (B)",
+     "Red / Burgundy (H)",
+     "Blue (F)"
+    ]
+   },
+   "colours": [
+    "B",
+    "R",
+    "X",
+    "G",
+    "P",
+    "N",
+    "L",
+    "U",
+    "5",
+    "F",
+    "4",
+    "S",
+    "7",
+    "9",
+    "O"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://commons.wikimedia.org/wiki/File:1980_Ford_Taunus_Turnier_2.0_Ghia_(15089964384).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_Turnier_(48167779266).jpg"
+   ]
+  },
+  {
+   "id": "de-1980-tc3-specials-saloon-4",
+   "name": "Taunus TC3 Special Editions: Festival (1980), Favorit (1981), Brillant (1982), Bravo (export)",
+   "market": "Germany / Europe",
+   "generation": "TC3",
+   "body": "saloon-4",
+   "from": 1980,
+   "to": 1982,
+   "engines": [
+    "1.3 OHC (59 PS)",
+    "1.6 OHC (70/73 PS)",
+    "2.0 OHC (101 PS, opt.)"
+   ],
+   "gearboxes": [
+    "4-speed manual",
+    "3-speed automatic (Ford C3, opt. 1.6+)"
+   ],
+   "outside": {
+    "grille": "TC3 3-slat matte-black Aeroflow grille with blue Ford oval",
+    "headlamps": "2 rectangular H4 headlamps",
+    "indicators": "Wrap-around amber corner indicators",
+    "bumpers": "Matte-black bumpers with plastic wrap-around corners",
+    "tail_lamps": "Large TC3 ribbed 'sawtooth' clusters (saloon) / estate lamps (Turnier also offered)",
+    "badges": "Standard TC3 badges plus edition decals ('Festival', 'Favorit', 'Brillant', 'Bravo')",
+    "side_stripes": "SIGNATURE FEATURE: contrasting painted/adhesive twin side stripes along flanks — Festival (beige/silver with white/contrasting stripes), Favorit (light green metallic with green stripes), Brillant (silver metallic with red-black multi-colour stripes)",
+    "sill_colour": "Matte black lower sill",
+    "wheels": "5Jx13 / 5.5Jx13 sports steel wheels or styled wheel covers",
+    "vinyl_roof": "Not standard",
+    "sunroof": "Discounted bundle option (e.g. Brillant offered metallic paint + manual steel sunroof package)",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "TC3 dashboard with upgraded L/GL-level trim at promotional base pricing",
+    "trim": "Special coordinated interior fabrics (brown/beige in Festival, light grey/green in Favorit, dark/black in Brillant, tartan/check in Bravo)",
+    "seats": "Special-edition cloth seats with headrests",
+    "colours": [
+     "Brown/Beige",
+     "Light Grey/Green",
+     "Black/Charcoal"
+    ]
+   },
+   "colours": [
+    "P/G (Beige)",
+    "U (Stratosilber met.)",
+    "4 (Kristallgrün/Hellgrün met.)",
+    "B (Diamantweiss)"
+   ],
+   "sure": "medium",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://www.caramini-online.de",
+    "https://www.alt-ford-freunde.de"
+   ]
+  },
+  {
+   "id": "tr-1985-otosan-gl-saloon-4",
+   "name": "Ford Otosan Taunus 1.6 L / 1.6 GL (Phase 1)",
+   "market": "Turkey",
+   "generation": "Otosan",
+   "body": "saloon-4",
+   "from": 1985,
+   "to": 1989,
+   "engines": [
+    "1.6 OHC Pinto I4 (1593 cc, ~70-72 PS / 113 Nm, carburetted)"
+   ],
+   "gearboxes": [
+    "4-speed manual (early 1.6 L/GL)",
+    "5-speed manual (Type 9, later/higher trims)"
+   ],
+   "outside": {
+    "grille": "TC3-derived matte-black horizontal slatted grille with central blue Ford oval (produced on tooling transferred from Ford Argentina in 1984)",
+    "headlamps": "2 rectangular headlamps (TC3 style)",
+    "indicators": "Wrap-around amber front corner indicators (TC3 style)",
+    "bumpers": "Black/grey plastic-capped or chrome-trimmed wrap-around TC3 bumpers",
+    "tail_lamps": "Large TC3 ribbed horizontal wrap-around rear clusters",
+    "badges": "Grille blue Ford oval; rear 'FORD', 'TAUNUS', '1.6 GL' (or 'OTOSAN' plate)",
+    "side_stripes": "Black bodyside rub strips",
+    "sill_colour": "Matte black lower sill",
+    "wheels": "13-inch steel wheels with simple hubcaps / full plastic wheel covers; 165/80 R13 tyres",
+    "vinyl_roof": "Not standard",
+    "sunroof": "Not standard",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Classic angular German/Argentine TC3 dashboard (with woodgrain trim inserts on GL)",
+    "trim": "Durable cloth/vinyl door cards, standard heating/ventilation, manual windows",
+    "seats": "Broad family cloth/vinyl bench-like comfort seats with headrests",
+    "colours": [
+     "Black",
+     "Brown",
+     "Beige",
+     "Grey"
+    ]
+   },
+   "colours": [
+    "White",
+    "Navy Blue",
+    "Beige",
+    "Brown",
+    "Dark Green",
+    "Silver",
+    "Red"
+   ],
+   "sure": "medium",
+   "sources": [
+    "https://tr.wikipedia.org/wiki/Ford_Taunus",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_1.6_GL_OTOSAN.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford_Otosan_Taunus_1.6_GL_rear.jpg"
+   ]
+  },
+  {
+   "id": "tr-1988-otosan-gls-saloon-4",
+   "name": "Ford Otosan Taunus 2.0 GLS",
+   "market": "Turkey",
+   "generation": "Otosan",
+   "body": "saloon-4",
+   "from": 1988,
+   "to": 1990,
+   "engines": [
+    "2.0 OHC Pinto I4 (1993 cc, ~100-105 PS, carburetted — note: DE Wikipedia erroneously mentions 2.0 V6 for Turkey, contradicted by Turkish sources confirming I4 OHC)"
+   ],
+   "gearboxes": [
+    "5-speed manual (Type 9 / MT75)",
+    "Automatic optional on some 2.0 models (sources disagree — see unclear)"
+   ],
+   "outside": {
+    "grille": "TC3/Otosan slatted grille with blue Ford oval",
+    "headlamps": "2 rectangular headlamps",
+    "indicators": "Wrap-around corner indicators",
+    "bumpers": "Wrap-around plastic/chrome bumpers",
+    "tail_lamps": "TC3 ribbed rear clusters",
+    "badges": "Grille Ford oval; rear 'TAUNUS 2.0 GLS'",
+    "side_stripes": "Side rub strips with accent trim",
+    "sill_colour": "Matte black lower sill",
+    "wheels": "13-inch steel with deluxe wheel covers or optional alloys",
+    "vinyl_roof": "None",
+    "sunroof": "None",
+    "spoiler": "None"
+   },
+   "inside": {
+    "dashboard": "Classic angular TC3 dashboard with wood trim accents, tachometer",
+    "trim": "Power steering, electric front windows, optional air conditioning, upgraded cloth/velour trim",
+    "seats": "Plush cloth comfort seats",
+    "colours": [
+     "Grey",
+     "Brown",
+     "Beige",
+     "Black"
+    ]
+   },
+   "colours": [
+    "White",
+    "Midnight Blue",
+    "Metallic Grey",
+    "Beige",
+    "Brown",
+    "Red"
+   ],
+   "sure": "medium",
+   "sources": [
+    "https://tr.wikipedia.org/wiki/Ford_Taunus",
+    "https://commons.wikimedia.org/wiki/File:Ford-Otosan_Taunus_2.0_GLS.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford-Otosan_Taunus_2.0_GLS_rear.jpg"
+   ]
+  },
+  {
+   "id": "tr-1990-otosan-gt-saloon-4",
+   "name": "Ford Otosan Taunus 1.6 GT (Facelift)",
+   "market": "Turkey",
+   "generation": "Otosan",
+   "body": "saloon-4",
+   "from": 1990,
+   "to": 1993,
+   "engines": [
+    "1.6 OHC Pinto I4 (1593 cc, 92 PS @ 5500 rpm / 127 Nm, twin-choke carburetted)"
+   ],
+   "gearboxes": [
+    "5-speed manual"
+   ],
+   "outside": {
+    "grille": "Locally redesigned Turkish-engineered sleeker nose (Sierra/Scorpio-inspired): compact 2-slot horizontal body-coloured grille panel with central blue Ford oval",
+    "headlamps": "Flush wide rectangular glass twin-reflector headlamps",
+    "indicators": "Clear/white wrap-around corner indicators with amber bulbs",
+    "bumpers": "Deep flush wrap-around plastic bumpers (black/grey or body-coloured depending on spec) extending length to ~4430 mm",
+    "tail_lamps": "Updated wider modernised tail lamp clusters (Scorpio/Orion-inspired look)",
+    "badges": "Grille Ford oval; front fender small badge; rear 'TAUNUS 1.6 GT'",
+    "side_stripes": "Wide lower-door bodyside moulding with twin black pinstripes; blackened window frames and B/C pillars",
+    "sill_colour": "Matte black lower sill",
+    "wheels": "13-inch steel with modern aerodynamic wheel covers or optional alloys; 165/80 R13 or 185/70 R13 tyres",
+    "vinyl_roof": "None",
+    "sunroof": "None",
+    "spoiler": "Optional rear boot-lid spoiler"
+   },
+   "inside": {
+    "dashboard": "ALL-NEW Turkish-designed rounded, driver-angled cockpit ('BMW göğüs' / Sierra-style wraparound dash) with central vents, digital/analog clock, sporty gauges",
+    "trim": "Modernised door cards, 5-speed console, upgraded steering wheel",
+    "seats": "Sportier cloth contoured front seats",
+    "colours": [
+     "Grey",
+     "Charcoal / Black"
+    ]
+   },
+   "colours": [
+    "White",
+    "Bright Red",
+    "Metallic Silver/Grey",
+    "Smoked Grey (Füme)",
+    "Midnight Blue"
+   ],
+   "sure": "medium",
+   "sources": [
+    "https://tr.wikipedia.org/wiki/Ford_Taunus",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://arabateknikbilgi.com"
+   ]
+  },
+  {
+   "id": "tr-1990-otosan-gts-saloon-4",
+   "name": "Ford Otosan Taunus 2.0 GTS (Facelift Flagship)",
+   "market": "Turkey",
+   "generation": "Otosan",
+   "body": "saloon-4",
+   "from": 1990,
+   "to": 1994,
+   "engines": [
+    "2.0 OHC Pinto I4 (1993 cc, 116 PS @ 5500 rpm / 172 Nm, carburetted)"
+   ],
+   "gearboxes": [
+    "5-speed manual (Ford MT75 / Type 9)",
+    "4-speed automatic (Ford A4LD, reported by arabateknikbilgi.com; contested by other TR sources saying manual-only — see unclear)"
+   ],
+   "outside": {
+    "grille": "Body-coloured 2-slot aerodynamic grille panel with central blue Ford oval (confirmed visually in ref 14)",
+    "headlamps": "Wide flush twin-reflector rectangular glass headlamps (ref 14)",
+    "indicators": "Clear/white wrap-around corner indicators (ref 14)",
+    "bumpers": "Deep flush BODY-COLOURED wrap-around plastic bumpers with twin horizontal black accent stripes (confirmed visually in ref 14)",
+    "tail_lamps": "Updated wide smoked/modernised rear lamp clusters",
+    "badges": "Grille Ford oval; small front-wing emblem; rear 'TAUNUS 2.0 GTS'",
+    "side_stripes": "Body-coloured wide lower side rub-strip mouldings with twin black pinstripes; body-coloured aero door mirrors; blackened window frames and B/C pillars (ref 14)",
+    "sill_colour": "Matte black lower sill (ref 14)",
+    "wheels": "13-inch 4-spoke swirl/turbine lightweight alloy wheels (Fiesta Mk3/XR-style, confirmed in ref 14) with 185/70 R13 tyres",
+    "vinyl_roof": "None",
+    "sunroof": "None",
+    "spoiler": "Standard body-coloured raised rear boot-lid wing spoiler (confirmed visually in ref 14)"
+   },
+   "inside": {
+    "dashboard": "Turkish-designed driver-angled 'BMW/Sierra-style' rounded dashboard with full sport gauges, central vents, integrated stereo cassette",
+    "trim": "Power steering, electric front windows, central locking, optional air conditioning, sport steering wheel",
+    "seats": "Contoured sport cloth/velour front seats with headrests",
+    "colours": [
+     "Grey",
+     "Charcoal / Black"
+    ]
+   },
+   "colours": [
+    "White",
+    "Bright Red",
+    "Metallic Silver/Grey",
+    "Smoked Grey (Füme)",
+    "Midnight Blue"
+   ],
+   "sure": "high",
+   "sources": [
+    "https://tr.wikipedia.org/wiki/Ford_Taunus",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_GTS_turkey_front.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ford_Taunus_GTS_turkey_rear.jpg"
+   ]
+  }
+ ],
+ "colours": [
+  {
+   "code": "B",
+   "name": "Weiss (Ermine White)",
+   "en": "White / Ermine White",
+   "kind": "solid",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#EBEAE4",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/B-1969.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "B (XSC 691 / 691A)",
+   "name": "Diamantweiß",
+   "en": "Diamond White",
+   "kind": "solid",
+   "from": 1973,
+   "to": 1982,
+   "versions": [
+    "TC1",
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#F2F2F2",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/B-1973.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.uniquecarsandparts.com/colour_codes_ford_europe_A-L.htm"
+   ]
+  },
+  {
+   "code": "D",
+   "name": "Hellgrau",
+   "en": "Light Grey",
+   "kind": "solid",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#9FA3B6",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/D-1971.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "J",
+   "name": "Hellrot",
+   "en": "Acropolis Red / Sunset Red",
+   "kind": "solid",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#C0322F",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/J-1971.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "K / T",
+   "name": "Maisgelb",
+   "en": "Maize Yellow",
+   "kind": "solid",
+   "from": 1970,
+   "to": 1972,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#E1932F",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/K-1971.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "G",
+   "name": "Dunkelblau",
+   "en": "Dark Blue",
+   "kind": "solid",
+   "from": 1970,
+   "to": 1972,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#324C84",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/G-1969.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "3",
+   "name": "Silbermetallic",
+   "en": "Silver Fox Metallic",
+   "kind": "metallic",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#B7B7B7",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/3-1969.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "S",
+   "name": "Goldmetallic",
+   "en": "Tawny Brown / Gold Metallic",
+   "kind": "metallic",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#AF7F0A",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/S-1971.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "5",
+   "name": "Hellgrünmetallic",
+   "en": "Fern Green Metallic",
+   "kind": "metallic",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#64984E",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/5-1969.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "6",
+   "name": "Dunkelgrünmetallic",
+   "en": "Evergreen Metallic",
+   "kind": "metallic",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#234645",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/6-1971.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "9",
+   "name": "Mittelblaumetallic",
+   "en": "Pacific Blue Metallic",
+   "kind": "metallic",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#7F91E7",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/9-1971.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "1",
+   "name": "Hellblaumetallic",
+   "en": "Sapphire Blue Metallic",
+   "kind": "metallic",
+   "from": 1970,
+   "to": 1973,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#A8B1DD",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/1-1971.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "T",
+   "name": "Daytonagelb",
+   "en": "Daytona Yellow",
+   "kind": "solid",
+   "from": 1972,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#E3D82F",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/T-1972.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "G",
+   "name": "Marinablau",
+   "en": "Marina Blue / Dark Blue",
+   "kind": "solid",
+   "from": 1972,
+   "to": 1975,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#2E5095",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/G-1972.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "2",
+   "name": "Perlgrau",
+   "en": "Pearl Grey / Gun Metallic",
+   "kind": "metallic",
+   "from": 1972,
+   "to": 1974,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#6D7185",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/2-1972.jpg",
+   "sure": "medium",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "U",
+   "name": "Monzablau",
+   "en": "Monza Blue / Electric Blue",
+   "kind": "solid",
+   "from": 1973,
+   "to": 1974,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#0492DC",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/U-1973.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "N",
+   "name": "Sebringrot",
+   "en": "Sebring Red",
+   "kind": "solid",
+   "from": 1973,
+   "to": 1975,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#9F1815",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/N-1973.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "7",
+   "name": "Kupferbraun metallic",
+   "en": "Copper Brown Metallic",
+   "kind": "metallic",
+   "from": 1973,
+   "to": 1975,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#A1460A",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/7-1973.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "M",
+   "name": "Le Mans Grün",
+   "en": "Le Mans Green / Lime",
+   "kind": "solid",
+   "from": 1972,
+   "to": 1974,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#97C95B",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/M-1972.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "5",
+   "name": "Onyxgrün metallic",
+   "en": "Onyx Green Metallic",
+   "kind": "metallic",
+   "from": 1973,
+   "to": 1975,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#2F5A45",
+   "hex_from": "estimate from name (taunus.xl.free.fr swatch 5-1973.jpg returned 404)",
+   "sure": "medium",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "3",
+   "name": "Aerosilber metallic",
+   "en": "Aero Silver / Stardust Silver Metallic",
+   "kind": "metallic",
+   "from": 1974,
+   "to": 1975,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#C0C4C8",
+   "hex_from": "estimate from name (taunus.xl.free.fr swatch 3-1974.jpg returned 404)",
+   "sure": "medium",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "M (XSC 0885)",
+   "name": "Modenagrün",
+   "en": "Modena Green / Bitter Green",
+   "kind": "solid",
+   "from": 1974,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#6E8E3A",
+   "hex_from": "estimate from name and period photos (taunus.xl.free.fr swatch M-1974.jpg 404)",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "1",
+   "name": "Miamiblau metallic",
+   "en": "Miami Blue / Uranium Blue Metallic",
+   "kind": "metallic",
+   "from": 1974,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#3B7AA8",
+   "hex_from": "estimate from name and period photos (taunus.xl.free.fr swatch 1-1974.jpg 404)",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "C",
+   "name": "Saharabeige",
+   "en": "Sahara Beige / Cream Beige",
+   "kind": "solid",
+   "from": 1974,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#D8C69E",
+   "hex_from": "estimate from name and period photos (taunus.xl.free.fr swatch C-1974.jpg 404)",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "E",
+   "name": "Olympicblau",
+   "en": "Olympic Blue / Light Blue",
+   "kind": "solid",
+   "from": 1974,
+   "to": 1976,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#5E9ED6",
+   "hex_from": "estimate from name (taunus.xl.free.fr swatch E-1974.jpg 404)",
+   "sure": "medium",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "4",
+   "name": "Flammorange metallic",
+   "en": "Flame Orange Metallic",
+   "kind": "metallic",
+   "from": 1974,
+   "to": 1976,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#D85C1E",
+   "hex_from": "estimate from name/photos (note: taunus.xl.free.fr 4-1975.jpg reused K-1971.jpg #E1932F)",
+   "sure": "medium",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "Q",
+   "name": "Arizonagold metallic",
+   "en": "Arizona Gold Metallic",
+   "kind": "metallic",
+   "from": 1975,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#B89342",
+   "hex_from": "estimate from name and period photos",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "G",
+   "name": "Königsblau metallic",
+   "en": "Royal Blue Metallic",
+   "kind": "metallic",
+   "from": 1975,
+   "to": 1976,
+   "versions": [
+    "TC1"
+   ],
+   "hex": "#1E3D7A",
+   "hex_from": "estimate from name",
+   "sure": "medium",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm"
+   ]
+  },
+  {
+   "code": "S",
+   "name": "Montanabraun metallic",
+   "en": "Roman Bronze / Montana Brown Metallic",
+   "kind": "metallic",
+   "from": 1975,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#5E3F29",
+   "hex_from": "estimate from name and period photos",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "L (XSC 1006 / 1064 / 1253)",
+   "name": "Signalorange",
+   "en": "Signal Orange / Signal Amber",
+   "kind": "solid",
+   "from": 1975,
+   "to": 1979,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#D94E1A",
+   "hex_from": "paint maker / archive page (vernicispray / paintcolourchart)",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "5",
+   "name": "Mediterrangrün metallic",
+   "en": "Green Jade / Mediterranean Green Metallic",
+   "kind": "metallic",
+   "from": 1975,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#608068",
+   "hex_from": "sampled from colour card scan on taunus.xl.free.fr/couleurs/5-1975.jpg",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "D",
+   "name": "Spanischrot",
+   "en": "Spanish Red / Carnival Red",
+   "kind": "solid",
+   "from": 1975,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#C0322F",
+   "hex_from": "sampled from taunus.xl.free.fr/couleurs/D-1975.jpg (note: identical RGB to J-1971.jpg on that site)",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "P",
+   "name": "Signalgrün",
+   "en": "Signal Green / Summer Girl Green",
+   "kind": "solid",
+   "from": 1975,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#3FA34D",
+   "hex_from": "estimate from name and period photos",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "U (XSC 0946)",
+   "name": "Polarsilber metallic",
+   "en": "Polar Silver / Astra Silver Metallic",
+   "kind": "metallic",
+   "from": 1975,
+   "to": 1978,
+   "versions": [
+    "TC1",
+    "TC2"
+   ],
+   "hex": "#BFC4C8",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "http://taunus.xl.free.fr/couleurs.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "A",
+   "name": "Schwarz",
+   "en": "Black (SVD special paint)",
+   "kind": "solid",
+   "from": 1976,
+   "to": 1982,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#181818",
+   "hex_from": "estimate from name (standard gloss black)",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_15.jpg"
+   ]
+  },
+  {
+   "code": "9 (XSC 1034)",
+   "name": "Signalgelb",
+   "en": "Signal Yellow",
+   "kind": "solid",
+   "from": 1976,
+   "to": 1981,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#FFDE18",
+   "hex_from": "sampled from colour swatch on uniquecarsandparts.com/images/colour_code/ford_europe/signal_yellow.jpg",
+   "sure": "high",
+   "sources": [
+    "https://www.uniquecarsandparts.com/colour_swatch_ford_europe.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg"
+   ]
+  },
+  {
+   "code": "U / V (XSC 1056C)",
+   "name": "Stratosilber / Platinsilber metallic",
+   "en": "Strato Silver Metallic",
+   "kind": "metallic",
+   "from": 1976,
+   "to": 1982,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#A6ABB0",
+   "hex_from": "paint maker / archive page (vernicispray / paintcolourchart)",
+   "sure": "high",
+   "sources": [
+    "https://www.uniquecarsandparts.com/colour_codes_ford_europe_M-Z.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg"
+   ]
+  },
+  {
+   "code": "R (XSC 1136 / 1136A)",
+   "name": "Veneziarot",
+   "en": "Venetian Red",
+   "kind": "solid",
+   "from": 1977,
+   "to": 1981,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#8B1E22",
+   "hex_from": "paint maker / archive page (vernicispray / paintcolourchart)",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "X (XSC 1246)",
+   "name": "Mitternachtsblau",
+   "en": "Midnight Blue",
+   "kind": "solid",
+   "from": 1977,
+   "to": 1982,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#1B2A4A",
+   "hex_from": "estimate from name and period photos",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "E",
+   "name": "Geminiblau metallic",
+   "en": "Gemini Blue Metallic",
+   "kind": "metallic",
+   "from": 1977,
+   "to": 1979,
+   "versions": [
+    "TC2"
+   ],
+   "hex": "#4E78A0",
+   "hex_from": "estimate from name",
+   "sure": "medium",
+   "sources": [
+    "https://www.uniquecarsandparts.com/colour_codes_ford_europe_A-L.htm"
+   ]
+  },
+  {
+   "code": "6 (XSC 1153)",
+   "name": "Apollogrün metallic",
+   "en": "Apollo Green Metallic",
+   "kind": "metallic",
+   "from": 1978,
+   "to": 1980,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#3B6B4F",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.uniquecarsandparts.com/colour_codes_ford_europe_A-L.htm",
+    "https://www.farben-schuster.de"
+   ]
+  },
+  {
+   "code": "7 (XSC 1087)",
+   "name": "Jupiterrot / Sumachrot metallic",
+   "en": "Jupiter Red / Sumac Red Metallic",
+   "kind": "metallic",
+   "from": 1976,
+   "to": 1981,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#7D2428",
+   "hex_from": "estimate from name and period photos",
+   "sure": "high",
+   "sources": [
+    "https://www.uniquecarsandparts.com/colour_codes_ford_europe_A-L.htm",
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg"
+   ]
+  },
+  {
+   "code": "XSC 1203 (F8)",
+   "name": "Oystergold / Inkagold metallic",
+   "en": "Oyster Gold / Inca Gold Metallic",
+   "kind": "metallic",
+   "from": 1977,
+   "to": 1979,
+   "versions": [
+    "TC2"
+   ],
+   "hex": "#B5A27B",
+   "hex_from": "estimate from name and period photos",
+   "sure": "medium",
+   "sources": [
+    "https://www.enfostuff.com",
+    "https://www.hecktrieb.de"
+   ]
+  },
+  {
+   "code": "XSC 1002",
+   "name": "Nevadabeige",
+   "en": "Nevada Beige",
+   "kind": "solid",
+   "from": 1976,
+   "to": 1979,
+   "versions": [
+    "TC2"
+   ],
+   "hex": "#C8B794",
+   "hex_from": "estimate from name",
+   "sure": "medium",
+   "sources": [
+    "https://www.hecktrieb.de",
+    "https://www.taunusfinland.com"
+   ]
+  },
+  {
+   "code": "XSC 1057",
+   "name": "Neptunblau / Saturnblau metallic",
+   "en": "Neptune Blue / Saturn Blue Metallic",
+   "kind": "metallic",
+   "from": 1976,
+   "to": 1979,
+   "versions": [
+    "TC2"
+   ],
+   "hex": "#2B5B84",
+   "hex_from": "estimate from name",
+   "sure": "medium",
+   "sources": [
+    "https://www.taunusfinland.com",
+    "https://www.farben-schuster.de"
+   ]
+  },
+  {
+   "code": "G (XSC 1295)",
+   "name": "Mittelbeige / Toskanabeige",
+   "en": "Medium Beige / Tuscan Beige",
+   "kind": "solid",
+   "from": 1979,
+   "to": 1981,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#CBB994",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "P (XSC 1390)",
+   "name": "Cordobabeige",
+   "en": "Cordoba Beige",
+   "kind": "solid",
+   "from": 1979,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#C4B59D",
+   "hex_from": "paint maker / archive page (paintcolourchart)",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "N (XSC 1430)",
+   "name": "Hochlandgrün",
+   "en": "Highland Green",
+   "kind": "solid",
+   "from": 1979,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#2C4D3B",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "L",
+   "name": "Korsikablau",
+   "en": "Corsican Blue",
+   "kind": "solid",
+   "from": 1979,
+   "to": 1981,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#336094",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg"
+   ]
+  },
+  {
+   "code": "O",
+   "name": "Signalrot",
+   "en": "Signal Red",
+   "kind": "solid",
+   "from": 1979,
+   "to": 1981,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#D42A24",
+   "hex_from": "estimate from name and period photos",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg"
+   ]
+  },
+  {
+   "code": "5 (XSC 1272 / 1272C)",
+   "name": "Cosmosblau metallic",
+   "en": "Cosmos Blue Metallic",
+   "kind": "metallic",
+   "from": 1979,
+   "to": 1982,
+   "versions": [
+    "TC2",
+    "TC3"
+   ],
+   "hex": "#3B5373",
+   "hex_from": "paint maker / archive page (vernicispray / paintcolourchart)",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "F (XSC 1366)",
+   "name": "Solargold metallic",
+   "en": "Solar Gold Metallic",
+   "kind": "metallic",
+   "from": 1979,
+   "to": 1981,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#C3A14E",
+   "hex_from": "paint maker / archive page (paintcolourchart)",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "4 (XSC 1362 / 1462)",
+   "name": "Novagrün / Kristallgrün metallic",
+   "en": "Nova Green / Crystal Green Metallic",
+   "kind": "metallic",
+   "from": 1979,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#89A88E",
+   "hex_from": "estimate from name and period Favorit photos",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "S (XSC 1595)",
+   "name": "Siennabraun / Sandbraun metallic",
+   "en": "Sienna Brown / Sand Brown Metallic",
+   "kind": "metallic",
+   "from": 1979,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#7D5438",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.taunusfinland.com/tiedostot/ford/tyyppikilpi/tyyppikilpi_17.jpg",
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "XSC 1396",
+   "name": "Terracotta",
+   "en": "Terracotta",
+   "kind": "solid",
+   "from": 1980,
+   "to": 1981,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#A84A2C",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.paintcolourchart.com",
+    "https://www.hecktrieb.de"
+   ]
+  },
+  {
+   "code": "XSC 1463",
+   "name": "Tibetgold metallic",
+   "en": "Tibetan Gold Metallic",
+   "kind": "metallic",
+   "from": 1981,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#B59A62",
+   "hex_from": "estimate from name and period TC3 Ghia photos (cf. ref 12)",
+   "sure": "high",
+   "sources": [
+    "https://www.paintcolourchart.com",
+    "https://www.hecktrieb.de"
+   ]
+  },
+  {
+   "code": "XSC 1459",
+   "name": "Forstgrün metallic",
+   "en": "Forest Green Metallic",
+   "kind": "metallic",
+   "from": 1981,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#284B37",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.paintcolourchart.com"
+   ]
+  },
+  {
+   "code": "XSC 1592",
+   "name": "Kardinalrot",
+   "en": "Cardinal Red",
+   "kind": "solid",
+   "from": 1981,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#9E1B22",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.hecktrieb.de"
+   ]
+  },
+  {
+   "code": "XSC 1691 (code 3)",
+   "name": "Kaspischblau metallic",
+   "en": "Caspian Blue Metallic",
+   "kind": "metallic",
+   "from": 1982,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#2E547A",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.hecktrieb.de",
+    "https://www.buysellcortina.co.uk"
+   ]
+  },
+  {
+   "code": "XSC 1305 (code 92)",
+   "name": "Graphitgrau metallic",
+   "en": "Graphite Grey Metallic",
+   "kind": "metallic",
+   "from": 1981,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#4E5256",
+   "hex_from": "estimate from name",
+   "sure": "high",
+   "sources": [
+    "https://www.paintcolourchart.com",
+    "https://www.buysellcortina.co.uk"
+   ]
+  },
+  {
+   "code": "XSC 1690B",
+   "name": "Gletscherblau metallic",
+   "en": "Glacier Blue Metallic",
+   "kind": "metallic",
+   "from": 1982,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#8AAEC7",
+   "hex_from": "estimate from name",
+   "sure": "medium",
+   "sources": [
+    "https://www.uniquecarsandparts.com/colour_codes_ford_europe_A-L.htm"
+   ]
+  },
+  {
+   "code": "XSC 1491 (AQ)",
+   "name": "Taubengrau",
+   "en": "Dove Grey",
+   "kind": "solid",
+   "from": 1981,
+   "to": 1982,
+   "versions": [
+    "TC3"
+   ],
+   "hex": "#9C9E9F",
+   "hex_from": "estimate from name",
+   "sure": "medium",
+   "sources": [
+    "https://www.paintcolourchart.com"
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "generation": "TC1",
+   "body": "saloon-4",
+   "length": "4267 mm (DE Wiki/Oswald) / 4280 mm (taunus.xl.free.fr)",
+   "width": "1701 mm",
+   "height": "1370 mm",
+   "wheelbase": "2578 mm",
+   "track_front": "1422 mm",
+   "track_rear": "1422 mm",
+   "weight": "975-1140 kg (975 kg 1.3, 990 kg 1.6, 1020 kg 1.6 GT, 1080 kg 2.0 V6; DE Wiki 1005-1140 kg)",
+   "notes": "Baseline TC1 shape with 'Knudsen nose' bonnet/grille, slight waist crease (far subtler than UK Cortina Mk3 coke-bottle), curved upper rear door frames. Front overhang 718 mm, rear overhang 984 mm. Shares bonnet, front wings, front panel, windscreen, and front doors with TC1 Turnier; shares bonnet/wings/windscreen with TC1 2-door saloon.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_chiffres_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm"
+   ]
+  },
+  {
+   "generation": "TC1",
+   "body": "saloon-2",
+   "length": "4267-4280 mm",
+   "width": "1701 mm",
+   "height": "1370 mm",
+   "wheelbase": "2578 mm",
+   "track_front": "1422 mm",
+   "track_rear": "1422 mm",
+   "weight": "950-1080 kg (950 kg 1.3, 965 kg 1.6, 995 kg 1.6 GT, 1055 kg 2.0 V6)",
+   "notes": "Same roof height, windscreen, bonnet, front wings, boot lid, and rear panel as TC1 4-door saloon. Unique longer front doors (longer than 4-door, taller than Coupe) and trapezoid fixed/pop-out rear quarter windows + unique rear quarter panels.",
+   "sources": [
+    "http://taunus.xl.free.fr/1970_chiffres_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm"
+   ]
+  },
+  {
+   "generation": "TC1",
+   "body": "coupe",
+   "length": "4267-4280 mm (some web specs cite 4318 mm with overriders)",
+   "width": "1708 mm (taunus.xl.free.fr)",
+   "height": "1341 mm (-29 mm lower than saloon!)",
+   "wheelbase": "2578 mm",
+   "track_front": "1422 mm",
+   "track_rear": "1422 mm",
+   "weight": "965-1100 kg (965 kg 1.3, 980 kg 1.6, 1010 kg 1.6 GT, 1070 kg 2.0 V6)",
+   "notes": "TC1-exclusive European fastback body (dropped in Europe after Dec 1975). Shares bonnet, front wings, and underbody with TC1 saloon, BUT flattened sloping fastback roofline (-29 mm) makes ALL glazing (more raked windscreen, side glass, rear window), doors (same length as 2-door saloon but LOWER height!), rear fenders, and short rear boot lid UNIQUE to the Coupe.",
+   "sources": [
+    "http://taunus.xl.free.fr/1970_chiffres_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm"
+   ]
+  },
+  {
+   "generation": "TC1",
+   "body": "estate",
+   "length": "4369 mm (DE Wiki/Oswald) / 4383 mm (taunus.xl.free.fr)",
+   "width": "1701 mm",
+   "height": "1393 mm (+23 mm taller than saloon)",
+   "wheelbase": "2578 mm",
+   "track_front": "1422 mm",
+   "track_rear": "1422 mm",
+   "weight": "1040-1160 kg (1040 kg 1.3, 1055 kg 1.6, 1130 kg 2.0 V6)",
+   "notes": "Front end up to B-pillar (bonnet, front wings, windscreen, front doors) shared with TC1 4-door saloon. Rear doors are UNIQUE (square/angled upper rear corner instead of saloon's curved roof drop). Rear overhang 1087 mm (+103 mm vs saloon). Crucially, these 1970 TC1 estate rear quarter pressings and tailgate architecture were later reused on BOTH TC2 and TC3 estates!",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "http://taunus.xl.free.fr/1970_chiffres_gb.htm",
+    "http://taunus.xl.free.fr/carros_gb.htm"
+   ]
+  },
+  {
+   "generation": "TC2",
+   "body": "saloon-4",
+   "length": "4340-4380 mm (DE/EN Wiki; varies by bumper/overriders)",
+   "width": "1700-1710 mm",
+   "height": "1362-1363 mm",
+   "wheelbase": "2579 mm",
+   "track_front": "1422 mm",
+   "track_rear": "1422 mm",
+   "weight": "1020-1150 kg (DE Wiki range 1020-1195 kg across TC2/TC3 incl. Turnier)",
+   "notes": "Complete outer reskin of TC1 onto unchanged floorpan/wheelbase/running gear; identical externally to UK Cortina Mk4. Flat bonnet (Knudsen nose deleted), crisper folded-paper flanks, lowered boot lid, +15% larger glass area (+40% deeper/wider rear window), new A-pillar/windscreen & all outer body panels (NOT interchangeable with TC1). Shares bonnet, front wings, windscreen, and front doors with TC2 Turnier.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina"
+   ]
+  },
+  {
+   "generation": "TC2",
+   "body": "saloon-2",
+   "length": "4340-4380 mm",
+   "width": "1700-1710 mm",
+   "height": "1362-1363 mm",
+   "wheelbase": "2579 mm",
+   "track_front": "1422 mm",
+   "track_rear": "1422 mm",
+   "weight": "970-1120 kg",
+   "notes": "Same roofline, bonnet, front wings, windscreen, and rear end as TC2 4-door saloon; unique longer 2-door front doors and fixed rear side windows. Replaced the discontinued fastback coupe in Europe.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina"
+   ]
+  },
+  {
+   "generation": "TC2",
+   "body": "estate",
+   "length": "4440-4480 mm (DE Wiki) / ~4383-4440 mm (other sources)",
+   "width": "1700-1710 mm",
+   "height": "1363-1393 mm (sources disagree: 1363 mm cited for saloon vs ~1385-1393 mm for estate)",
+   "wheelbase": "2579 mm",
+   "track_front": "1422 mm",
+   "track_rear": "1422 mm",
+   "weight": "1030-1195 kg",
+   "notes": "Combines new TC2 front panels (bonnet, wings, doors, windscreen) with rear body pressings carried over from the 1970 TC1 estate (confirmed by EN Wikipedia Ford Cortina Mk IV).",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina"
+   ]
+  },
+  {
+   "generation": "TC3",
+   "body": "saloon-4",
+   "length": "4340-4380 mm (DE Wiki; up to ~4404-4434 mm with overriders/export bumpers)",
+   "width": "1706-1712 mm",
+   "height": "1363-1380 mm (higher flatter roofline than TC2; factory spec often still quoted as 1363 mm in tables while press notes taller cabin)",
+   "wheelbase": "2579-2580 mm",
+   "track_front": "1422 mm (DE Wiki) / 1445 mm (ultimatespecs/motomobil/alt-ford-freunde)",
+   "track_rear": "1422 mm (DE Wiki) / 1425 mm (alt-ford-freunde/drive.place)",
+   "weight": "985-1150 kg (DE Wiki 1020-1195 kg across TC2/TC3)",
+   "notes": "Major above-the-waist re-engineering of TC2 (identical externally to UK Cortina Mk5/'80): flattened HIGHER roofline, slightly lowered beltline / TALLER glasshouse, slimmer C-pillars with twin vertical vents, TALLER windscreen (NOT interchangeable with TC2!), TALLER upper door window frames (lower door skin matches TC2), revised front wings for wrap-around indicators, slatted Aeroflow grille, modified bonnet front edge, wrap-around plastic-capped bumpers, larger sawtooth tail lamps.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://www.hecktrieb.de",
+    "https://www.buysellcortina.co.uk"
+   ]
+  },
+  {
+   "generation": "TC3",
+   "body": "saloon-2",
+   "length": "4340-4380 mm",
+   "width": "1706-1712 mm",
+   "height": "1363-1380 mm (raised flatter TC3 saloon roof)",
+   "wheelbase": "2579-2580 mm",
+   "track_front": "1422-1445 mm",
+   "track_rear": "1422-1425 mm",
+   "weight": "985-1120 kg",
+   "notes": "Shares TC3 raised roofline, taller windscreen, front panels, and rear end with TC3 4-door saloon; unique longer 2-door doors (taller upper frames than TC2 2-door).",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC"
+   ]
+  },
+  {
+   "generation": "TC3",
+   "body": "estate",
+   "length": "4380-4480 mm (DE Wiki 4440-4480 mm; other specs ~4383-4440 mm)",
+   "width": "1706-1712 mm",
+   "height": "1370-1393 mm",
+   "wheelbase": "2579-2580 mm",
+   "track_front": "1422-1445 mm",
+   "track_rear": "1422-1425 mm",
+   "weight": "1030-1195 kg",
+   "notes": "CRITICAL 3D MODELING ANOMALY: Unlike TC3 saloons, the TC3 Turnier estate did NOT receive the raised TC3 roofline or taller glasshouse! It retained the lower TC2/1970 estate bodyshell, roofline, rear glass, and vertical tail lamps, mated to the TC3 front wings, Aeroflow grille, bonnet, and wrap-around bumpers.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://en.wikipedia.org/wiki/Ford_Cortina",
+    "https://www.buysellcortina.co.uk"
+   ]
+  },
+  {
+   "generation": "Otosan",
+   "body": "saloon-4",
+   "length": "4370 mm (1985-89 GL/GLS) / 4430 mm (1990-94 GT/GTS facelift with deeper bumpers)",
+   "width": "1700-1706 mm body (1875 mm cited incl. mirrors by arabateknikbilgi.com; Turkish Wikipedia erroneously quotes 200 cm)",
+   "height": "1363-1380 mm",
+   "wheelbase": "2580 mm",
+   "track_front": "1445 mm",
+   "track_rear": "1425 mm",
+   "weight": "1050-1150 kg (1050 kg 1.6 GL, 1060 kg 1.6 GT, 1100 kg 2.0 GTS manual, 1150 kg auto)",
+   "notes": "Built in Istanbul from 1985/86 using TC3 saloon tooling transferred from Ford Argentina (1984). Early 1985-89 GL/GLS matches TC3 4-door saloon shell; 1990-93/94 GT/GTS retains core TC3 greenhouse/chassis but gets Turkish-redesigned flush aerodynamic nose (2-slot body-colour grille, flush rectangular headlamps, clear wrap-around indicators), deeper flush body-coloured bumpers (+60 mm length), modernised rear lamp panel, and rear wing spoiler on GTS.",
+   "sources": [
+    "https://tr.wikipedia.org/wiki/Ford_Taunus",
+    "https://en.wikipedia.org/wiki/Ford_Taunus_TC",
+    "https://arabateknikbilgi.com",
+    "https://www.otokokpit.com"
+   ]
+  }
+ ],
+ "pictures": [
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:1973_Ford_Taunus_L_(Helsinki,_Finland).jpg",
+   "shows": "TC1 1973 L 4-door front three-quarter view: base/L round headlamps, silver-slat Knudsen grille with central crest, bonnet 'F O R D' letters, vertical amber indicators, L hubcaps"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus-GXL_Frontview.JPG",
+   "shows": "TC1 1970-73 GXL Coupé front three-quarter view: rectangular outer H4 headlamps + inner round halogen driving lamps, black slatted grille with 'GXL' badge, vinyl roof, chrome bumper overriders"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_TC74_Automatic_Front.jpg",
+   "shows": "TC1 '74 facelift (Sept 1973-Dec 1974) 4-door front view: dark plastic slatted Knudsen grille (no central crest), rectangular H4 headlamps, Sebring Red paint, black vinyl roof with steel sliding sunroof"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:FORD_TAUNUS_1,3_XL_Tudor,_prod._09-'74,_imm._03-'76_(3).jpg",
+   "shows": "TC1 XL 4-door saloon (note: Commons filename mislabels as Tudor) front-side view: rectangular headlamps in chrome-slat XL grille, XL full hubcaps with body-coloured slots, chrome wheel-arch trim, copper/brown paint"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_GXL_(Knudsentaunus)_02.jpg",
+   "shows": "TC1 2-door saloon GXL rear three-quarter/side profile: long 2-door doors, trapezoid rear side window, black vinyl roof with C-pillar crown badge, full-width brushed aluminium 'FORD' rear bar, Rostyle/sports steel wheels"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_GT_Coup%C3%A9_Orange.jpg",
+   "shows": "TC1 1973 GT fastback Coupé side/front three-quarter view: sloping fastback roofline (-29 mm), unique lower doors & rear quarter window, GT black grille with 'GT' badge and rectangular+round quad lamps, orange paint"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_TC_Turnier_(1970-1975)_Classic-Gala_2021_1X7A0196.jpg",
+   "shows": "TC1 Turnier 5-door estate near-side profile: long estate roofline, angled estate rear door window frame, extended rear overhang, rectangular XL/GXL headlamps, black side rub strip, 8-spoke sports steel wheels"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_TC2_1.6L_(front).jpg",
+   "shows": "TC2 1.6 L 4-door saloon front three-quarter view: flat bonnet (no Knudsen nose), fine-slat black grille with central blue Ford oval, rectangular headlamps with slim non-wrap amber indicators"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_1.3_L_aka_Ford_Taunus_TC2_2_door.jpg",
+   "shows": "TC2 1.3 L 2-door saloon side/front three-quarter view: crisp folded-paper flanks, long 2-door doors, TC2 rectangular headlamps + slim indicators, Diamond White paint, plain silver steel wheels"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:1978_Ford_Taunus_Turnier_1600_L_(15699341095).jpg",
+   "shows": "TC2 1978 1600 L Turnier estate front three-quarter/side view: TC2 flat-bonnet nose with rectangular headlamps & Ford oval mated to carried-over 1970 estate rear bodyshell"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_front_20080722.jpg",
+   "shows": "TC3 (Taunus '80) 2-door saloon front/side view: 3-slat Aeroflow black plastic grille, large wrap-around amber corner indicators, wrap-around black-capped bumper, raised TC3 saloon roofline, corner-mounted black door mirror"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_Ghia_S_Viert%C3%BCrer_(1979-1982).png",
+   "shows": "TC3 Ghia S 4-door saloon side/front three-quarter view: twin round auxiliary driving lamps on brackets, 4-hole cloverleaf alloy wheels, wide ribbed lower Ghia cladding over black sill, raised roofline & tall side windows"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_rear_20080722.jpg",
+   "shows": "TC3 1.6 2-door saloon rear/side view: large ribbed 'sawtooth' wrap-around tail lamps, 'TAUNUS' + '1.6' badges left & Ford oval right, wrap-around plastic bumper ends, slim C-pillar with twin vertical vents"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_GTS_turkey_front.jpg",
+   "shows": "Turkish Ford Otosan Taunus 2.0 GTS (1990-94 facelift) front/side view: Turkish-designed 2-slot body-coloured grille, flush wide rectangular headlamps, clear corner indicators, body-coloured bumpers with twin black stripes, 4-spoke swirl alloys, rear wing spoiler"
+  },
+  {
+   "url": "https://www.taunusfinland.com/tiedostot/ford/taunus_%20mainoksia/taunus2000gxl.jpg",
+   "shows": "Period Tekniikan Maailma road test / brochure-style spread of 1971 TC1 2000 GXL 2-door saloon in Maize/Daytona Yellow with black vinyl roof, rectangular+round quad lamps, and Rostyle sports steel wheels"
+  },
+  {
+   "url": "http://taunus.xl.free.fr/carros_gb.htm",
+   "shows": "Factory line-drawing profile comparisons of all 4 TC1 bodies (4-door saloon, 2-door saloon, 5-door Turnier estate, 2-door fastback Coupé) plus rear fender and door panel breakdowns"
+  },
+  {
+   "url": "http://taunus.xl.free.fr/1970_ext_gb.htm",
+   "shows": "Official 1970 Ford Taunus TC1 factory brochure illustrations comparing front, rear, and wheel designs for Standard, L, XL, GT, and GXL"
+  },
+  {
+   "url": "http://taunus.xl.free.fr/1970_int_gb.htm",
+   "shows": "Factory interior & dashboard line-drawing diagrams with numbered callouts for TC1 Standard/L, XL, GT, and GXL instrument panels"
+  },
+  {
+   "url": "https://www.taunusfinland.com/tiedostot/ford/rakenteelliset_erot/Tarkeimmat_rakenteelliset_erot_Taunus_70-75.jpg",
+   "shows": "Official Oy Ford Ab (Finland) technical sheet with straight side-profile line drawing of TC1 4-door saloon and full engine/gearbox/brake/wheel spec table (1971-75)"
+  },
+  {
+   "url": "https://www.taunusfinland.com/tiedostot/ford/rakenteelliset_erot/Tarkeimmat_rakenteelliset_erot_Taunus_76-82.jpg",
+   "shows": "Official Oy Ford Ab technical sheet with front-three-quarter line drawing of TC2 saloon and full engine/gearbox/axle/brake/wheel spec table (1976-82)"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_Coupe_2.0_1972_yellow_hl.jpg",
+   "shows": "TC1 1972 Coupé rear three-quarter view showing fastback C-pillar, short boot lid, horizontal tail lamps, and rear overhang"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_TC2_1.6L_(rear).jpg",
+   "shows": "TC2 1.6 L 4-door straight rear three-quarter view showing lower boot lid, larger rear glass, and compact horizontal TC2 tail lamps"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_Turnier_(48167779266).jpg",
+   "shows": "TC3 Turnier 5-door estate side/front view showing TC3 Aeroflow nose combined with lower carried-over TC2 estate roofline"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_1.6_GL_OTOSAN.jpg",
+   "shows": "Turkish Ford Otosan Taunus 1.6 GL (Phase 1, 1985-89) front/side view showing early TC3-based Turkish saloon before the 1990 facelift"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Ford_Taunus_GTS_turkey_rear.jpg",
+   "shows": "Turkish Ford Otosan Taunus 2.0 GTS (1990-94 facelift) rear view showing modernised rear lamp panel, deep body-coloured bumper, and raised boot-lid spoiler"
+  }
+ ],
+ "unclear": [
+  "TC2 Standard/L headlamps: Several German/European secondary web summaries claim TC2 Standard/N (and even L) had round headlamps while GL/S/Ghia had rectangular ones. However, photographic evidence of European TC2 1.3 L and 1.6 L saloons and estates (refs 08, 09, 10) consistently shows rectangular headlamps, and German Wikipedia states ALL Taunus models already switched to rectangular headlamps from September 1973 (TC1 '74). Needs verification against an original 1976 German TC2 'Standard/N' brochure to confirm whether base N ever used round lamps.",
+  "TC1 1973 facelift auxiliary lamps: English Wikipedia claims the Sept 1973 facelift added a second pair of front lights to the grille, whereas German Wikipedia, taunus.xl.free.fr/tc1_74_gb.htm, and period photos confirm the exact opposite: GT was dropped in Sept 1973 and GXL actually LOST the inner round auxiliary lamps with the 1974 dark-plastic grille.",
+  "TC1/TC2/TC3 exact lengths & tracks: Sources differ slightly depending on bumpers/overriders and market specs — TC1 saloon is 4267 mm (DE Wiki/Werner Oswald) vs 4280 mm (taunus.xl.free.fr); TC1 Turnier is 4369 mm vs 4383 mm; TC2/TC3 saloon is 4340-4380 mm and Turnier 4383-4480 mm. Front/rear track is listed as 1422/1422 mm for all 1976-82 in DE Wikipedia, whereas several TC3 technical sources (alt-ford-freunde, drive.place, motomobil) report 1445 mm front / 1425 mm rear on TC3.",
+  "TC3 height vs TC2 height: Virtually all narrative sources agree TC3 saloons got a flattened, slightly higher roofline and taller windscreen/side windows (not interchangeable with TC2), yet many spec tables still copy TC2's 1362-1363 mm overall height alongside 1380 mm figures; exact millimetre roof-height increase from factory drawings was not found.",
+  "TC2/TC3 Ghia Turnier availability in Germany: German Wikipedia says TC2 Turnier was NOT offered as S or Ghia, whereas TC3 Ghia Turnier cars exist in Europe (e.g., 1980 2.0 Ghia Turnier photographed on Wikimedia Commons). Exact market-by-market introduction year of Ghia Turnier needs confirmation from 1979-80 German price lists.",
+  "Otosan Turkey contradictions: (1) Launch year is reported as 1984 (EN Wiki), 1985 (preparation/launch), or 1986 (TR Wiki), and end as 1993 (production) or 1994 (sales/end); (2) DE Wikipedia erroneously claims Otosan built the 2.0 V6 near Izmir, whereas Turkish sources confirm assembly was in Istanbul (Acıbadem/Hasanpaşa, with engines/components in İnönü) using 1.6 and 2.0 OHC I4 Pinto engines only; (3) Some sources claim Otosan offered an estate (SW) and a 4-speed A4LD automatic on 2.0 GTS, while other Turkish sources state Otosan built only 4-door saloons (plus the P100 pickup, 1991-97) with manual gearboxes only; (4) Turkish Wikipedia misquotes width as 200 cm (actual body width is ~1706 mm, ~1875 mm with mirrors).",
+  "Exact Ford Europe paint plate codes vs XSC codes (1976-82): Ford reused single-character plate codes across years (e.g., 'G' was Dark Blue in 1970, Marina Blue in 1972, Royal Blue in 1975, Medium Beige in 1979; 'S' was Gold met. in 1971, Roman Bronze in 1976, Sienna Brown in 1979). Several TC2/TC3 colours lack publicly scanned factory paint chips online, so their sRGB hex values are marked as estimates or sourced from paint-maker databases rather than direct colour-card scans.",
+  "True orthogonal 4-view factory CAD/blueprint line drawings (side+front+rear+top with dimension lines) for TC1/TC2/TC3 are mostly behind commercial paywalls (getoutlines.com, findblueprints.com); freely accessible factory drawings are single-view profiles (taunus.xl.free.fr, taunusfinland.com)."
+ ]
+}

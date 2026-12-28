@@ -96,10 +96,10 @@ def quaternion(turn):
     return [*(v / angle * math.sin(angle / 2)).tolist(), math.cos(angle / 2)]
 
 
-def main():
+def main(target=None, build=None, metadata=None, budget=BUDGET):
     started = time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    nodes, table = car.build(), parts.table()
+    nodes, table = (build or car.build)(), (metadata or parts.table)()
     if set(nodes) != set(table):
         raise SystemExit(f"parts.py and car.py disagree: {sorted(set(nodes) ^ set(table))}")
 
@@ -119,16 +119,17 @@ def main():
     for name, node in nodes.items():
         if node.parent:
             objects[name].parent = objects[node.parent]
-    if total > BUDGET:
-        raise SystemExit(f"{total} triangles, more than {BUDGET}")
+    if total > budget:
+        raise SystemExit(f"{total} triangles, more than {budget}")
 
-    target = here / "taunus-coupe.glb"
+    target = target or here / "taunus-coupe.glb"
     bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB", export_yup=True, export_extras=True, export_animations=False,
                               export_texcoords=False, export_apply=False)
     placement = {"scale": 1 / M.UNIT, "quaternion": quaternion(M.PLACE_TURN), "position": list(M.PLACE_SHIFT),
                  "note": "level = scale * rotate(quaternion x,y,z,w; metres) + position"}
-    (here / "placement.json").write_text(json.dumps(placement, indent=2) + "\n")
-    (here / "body.json").write_text(json.dumps({"parts": table}, indent=2, ensure_ascii=False) + "\n")
+    if target.parent == here:
+        (here / "placement.json").write_text(json.dumps(placement, indent=2) + "\n")
+    (target.parent / "body.json").write_text(json.dumps({"parts": table}, indent=2, ensure_ascii=False) + "\n")
 
     body = np.vstack([car.placed(n, nodes).points() for name, n in nodes.items() if "mirror" not in name])
     size = np.ptp(body, axis=0)
@@ -137,4 +138,5 @@ def main():
         print(f"{what} {value:.3f} m, published {M.PUBLISHED[what]:.2f} m")
 
 
-main()
+if __name__ == "__main__":
+    main()

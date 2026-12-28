@@ -2,7 +2,7 @@
 import numpy as np
 
 import measurements as M
-from doors import band
+from doors import padding
 from part import Part
 from shapes import (Frame, Mesh, area, box, curve, cylinder, ease, grown, hull, join, loft, merge, outline, plate, rect, round_corners, screw, skin, smooth, soft_max,
                     sweep, tube, turned, unit, vec)
@@ -26,7 +26,15 @@ def side_trim(side):
     s, a = M.SIDE_SPEAKER, M.SIDE_ASHTRAY
     flat = shape - rect(a[0] + 4, a[1] - 4, a[2] + 4, a[3] - 4, 6)
     keep = grown(shape, -4) - rect(s[0] - 2, s[1] + 2, s[2] - 2, s[3] + 2, 6)
-    body = [plate(flat, -3, 0, 1), plate(grown(band(*M.SIDE_BAND), -.8) ^ keep, -.5, 2.6, 2)]
+    keep = keep - rect(a[0] - 2, a[1] + 2, a[2] - 2, a[3] + 2, 8)
+    # The lower rolls continue the door pleats behind the belt pocket (162435, 162455, estimated).
+    pads = [padding(*M.SIDE_BAND, 7),
+            padding([(-513, 813), (-916, 842)], [(-513, 790), (-916, 790)], 8),
+            padding([(-514, 757), (-918, 758)], [(-523, 692), (-918, 692)], 9),
+            padding([(-523, 690), (-918, 690)], [(-526, 675), (-918, 675)], 5),
+            padding([(-526, 673), (-918, 673)], [(-540, 500), (-918, 502)], 8)]
+    mask = plate(keep, -2, 12)
+    body = [plate(flat, -3, 0, 1), *(pad ^ mask for pad in pads)]
     cover = plate(rect(*s, 9), 0, 14, 5) - plate(rect(s[0] + 4, s[1] - 4, s[2] + 4, s[3] - 4, 6), -1, 9)
     cover = cover - join(*[box(s[0] + 12, s[1] - 12, y, y + 2.6, 8, 20) for y in np.arange(s[2] + 14, s[3] - 14, 5.8)])
     frame = plate(rect(*a, 11) - rect(a[0] + 5, a[1] - 5, a[2] + 5, a[3] - 5, 7), -1, 5, 2)
@@ -217,7 +225,7 @@ def parts():
         lr, es, eo = ("left", "izquierda", "izquierdo") if s > 0 else ("right", "derecha", "derecho")
         own = (lambda m: merge(m, crease=60)) if s > 0 else (lambda m: merge(m, crease=60).mirrored())
         only = " on the driver's side, 3 to 5 mm" if s > 0 else " on the driver's side, 3 to 5 mm, and mirrored. In the photos this side lies 13 mm further out and 8 mm higher; the rest agrees within 5 to 12 mm"
-        yield Part(f"rear-side-trim-{lr}", f"Rear side trim, {lr}, with armrest, speaker and ashtray", f"Tapizado de panel trasero {eo}, con apoyabrazo, parlante y cenicero", own(merge(side_trim(lr), side_armrest())), "black vinyl", "scan", "measured" + only, [(82, "37"), (63, "36")], id="rear-side-trim")
+        yield Part(f"rear-side-trim-{lr}", f"Rear side trim, {lr}, with armrest, speaker and ashtray", f"Tapizado de panel trasero {eo}, con apoyabrazo, parlante y cenicero", own(merge(side_trim(lr), side_armrest())), "black vinyl", "scan", "measured; padding depth and lower seams estimated from 162435 and 162455" + only, [(82, "37"), (63, "36")], id="rear-side-trim")
         yield Part(f"rear-side-rail-{lr}", f"Wooden rail beside the rear bench, {lr}", f"Baguette de madera lateral trasera {es}", own(side_rail()), "varnished wood", "scan", "measured, 4 mm" + only.replace(", 3 to 5 mm", "") + ". Solid wood, not an original part", id="rear-side-rail")
         yield Part(f"seat-belt-reel-cover-{lr}", f"Cover of the belt reel, {lr}", f"Cubierta del retractor de cinturón {es}", own(reel_cover() if s > 0 else swung(reel_cover())), "black plastic", "scan", "measured, 5 mm" + (" on the driver's side" if s > 0 else " on the driver's side. This one hangs down by 27 degrees: its slot measured in three photos, 4 mm"), [(113, "22")], id="seat-belt-reel-cover")
         yield Part(f"seat-belt-reel-{lr}", f"Belt reel, {lr}", f"Mecanismo retráctil de cinturón {eo}", own(reel() if s > 0 else swung(reel())), "zinc-plated steel", "drawing", "hidden behind its cover; shape from the drawing", [(113, "20")], id="seat-belt-reel")

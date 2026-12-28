@@ -37,12 +37,40 @@ def steering_wheel():
             spokes.append(oval([at(side * (w / 2 - 14), y, back + 12), at(side * (w / 2 + 26), y * 1.0 + 26 * np.tan(angle), back + 4), at(side * r * np.cos(angle), r * np.sin(angle), 2)],
                                [19, 18, 24], [8.5, 7.5, 9], UP, 8))
     hub = turned(at(0, 0, back), COLUMN, [(10, 0), (10, 34), (44, 26), (62, 25), (62, 0)])
-    badge = turned(at(0, 0, back), COLUMN, [(-3, 0), (-3, M.WHEEL_EMBLEM - 2), (-1, M.WHEEL_EMBLEM), (4, M.WHEEL_EMBLEM), (4, 0)])
-    body = join(join(rim, face, *spokes, hub, k=12), badge)
-    groove = turned(at(0, 0, back), COLUMN, [(-4, M.WHEEL_EMBLEM), (-4, M.WHEEL_EMBLEM + 2.4), (2, M.WHEEL_EMBLEM + 2.4), (2, M.WHEEL_EMBLEM)])
-    body = cut(body, groove, drum(at(0, 0, back + 34), at(0, 0, back + 80), 11.4), drum(at(0, 0, back + 13), at(0, 0, back + 56.5), 15))
+    # Cut the entire socket before meshing. Its narrow clearance would disappear on the distance grid.
+    centre = at(0, 0, back)
+    radius = M.HORN_RADIUS
+    socket = turned(centre, COLUMN, [(-12, 0), (-12, radius + 4), (0, radius + 3), (2, radius + 2), (8, radius + 2), (8, 0)])
+    body = join(rim, face, *spokes, hub, k=12)
+    body = cut(body, socket, drum(at(0, 0, back + 34), at(0, 0, back + 80), 11.4), drum(at(0, 0, back + 13), at(0, 0, back + 56.5), 15))
     box = np.array([at(a * 190, b * 190, c) for a in (1, -1) for b in (1, -1) for c in (-16, 92)])
-    return surface(body, box.min(0) - 4, box.max(0) + 4, 2.4, 5600)
+    wheel = surface(body, box.min(0) - 4, box.max(0) + 4, 2., 6200)
+    # Lip and depth estimated from the shadow around the button in 162333.
+    button = lathe(centre, COLUMN, [(-3, 0), (-3, radius - 3), (-2.5, radius - 1), (-1, radius), (7, radius), (7, 0)])
+    return wheel + cad(button, angle=.24)
+
+
+def horn_oval():
+    """The bright edge and script on the horn button. Stroke drawing as on the badges in body/fittings.py."""
+    w, h = M.HORN_OVAL
+    centre = WHEEL + COLUMN * (M.WHEEL_PAD[2] - 3)
+    plane = cq.Plane(origin=tuple(centre), xDir=tuple(-ACROSS), normal=tuple(-COLUMN))
+    edge = cq.Workplane(plane).ellipse(w / 2, h / 2).extrude(.65)
+    hole = cq.Workplane(plane).ellipse(w / 2 - 1.1, h / 2 - 1.1).extrude(1.)
+    badge = cad(edge.cut(hole), angle=.24)
+    strokes = [
+        [(25, 32, .5), (17, 24, 1.6), (12, 25, 3.6), (15, 33, 3.4), (23, 38, 2.4), (37, 38, 3.2), (56, 36, 4.8), (70, 40, 1.)],
+        [(39, 37, 1.), (32, 30, 3.), (25, 18, 4.7), (16, 5, 5.), (7, 2, 3.), (4, 8, 3.4), (10, 16, .6)],
+        [(20, 19, 1.), (31, 22, 1.8), (41, 25, 1.), (42, 29, 1.), (39, 26, 1.3), (41, 21, .5)],
+        [(45, 20, 1.), (39, 19, 2.), (31, 9, 4.4), (32, 3, 4.), (38, 3, 2.), (46, 13, 2.), (46, 19, 1.8), (49, 14, 1.2), (54, 17, .8)],
+        [(51, 15, 1.), (56, 19, 3.), (56, 14, 3.), (49, 2, 4.5), (59, 15, 2.), (66, 20, 3.), (65, 15, 3.), (67, 11, 2.), (74, 16, .9)],
+        [(86, 16, 1.2), (82, 20, 2.), (74, 16, 3.8), (68, 7, 4.4), (70, 2, 3.), (78, 6, 1.5), (84, 15, 1.)],
+        [(98, 32, 4.6), (89, 21, 4.), (80, 6, 4.1), (82, 2, 2.7), (91, 10, 1.)],
+    ]
+    for stroke in strokes:
+        path = np.array([centre - ACROSS * ((x - 50) * .21) + UP * ((y - 20) * .19) - COLUMN * .4 for x, y, _ in stroke])
+        badge += sweep(path, np.maximum(.15, np.array(stroke)[:, 2] * .105), 6)
+    return badge
 
 
 def on_column(t):

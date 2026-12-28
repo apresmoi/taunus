@@ -2,24 +2,25 @@
 
 Usage: python tools/models.py [--without group,group] [models-folder] [target-folder]
 
-Collects the groups described in cars/<id>/models/FORMAT.md into models/ of the car's files for the website: the
-.glb files, and models.json with what is known about the parts. On the owner's computer private/models/
-gets a list of its own, which stays out of the public repository: it also has the parts in models/own,
-and the groups on which tools/paint has laid the owner's photos, with their pictures. Reports parts without
-a node, nodes without a description and groups that are not there yet.
+Collects the groups described in cars/<id>/models/FORMAT.md into models/ of the car's files for the website:
+models.json with what is known about the parts, and their shapes as web/pack.mjs packs them. How single parts look
+that their material's name does not tell is in cars/<id>/paint/looks.json. On the owner's computer private/models/ gets
+a copy of its own, which stays out of the public repository: it also has the parts in models/own, and the owner's
+photos on the groups that tools/paint has laid them on. tools/sight.py adds from where each part can be seen, which
+takes half a minute. Reports parts without a node, nodes without a description and groups that are not there yet.
 """
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import struct
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-from places import HERE, MODELS, PUBLISHED
-
-sys.path.insert(0, str(MODELS / "body"))
-from measurements import HUB_Y, WHEELBASE  # noqa: E402
+from places import ABOUT, HERE, MODELS, PAINT, PUBLISHED, ROOT
 
 parser = argparse.ArgumentParser(description="Put the 3D models of the car's parts on the website.")
 parser.add_argument("--without", default="", help="groups to leave out, such as unfinished ones: front,systems")
@@ -40,6 +41,8 @@ GROUPS = {
 }
 OWN = "own"  # the group of parts that only the owner should know about
 PRIVATE = "private/models"  # where these go, and what has the owner's photos on it
+LOOKS = json.loads((PAINT / "looks.json").read_text()) if (PAINT / "looks.json").exists() else {"plain": [], "looks": {}}
+PLAIN = re.compile("|".join(f"(?:{part})" for part in LOOKS["plain"]) or "$^")  # parts on which the photos are not shown
 # Simple versions of what another group has in full: they are for looking at their own group alone.
 STAND_INS = {"engine": ("accessories", ["crankshaft-pulley", "pulley-bolt", "distributor", "oil-filter"]), "body": ("structure", ["boot-well"])}
 
@@ -57,20 +60,24 @@ def read_glb(path):
     return scene, sum(triangles[node["mesh"]] for node in scene["nodes"] if "mesh" in node)
 
 
-def painted(group, model):
-    """What tools/paint has made of a group, if it did so with this very model."""
+def painted(group, model, parts):
+    """What tools/paint has made of a group, and whether its photos can be shown: they lie on this very model."""
     description = source / "painted" / f"{group}.json"
     if not description.exists():
-        return None
+        return None, False
     paint = json.loads(description.read_text())
-    if paint["source"] != hashlib.sha256(model.read_bytes()).hexdigest():
+    if all(PLAIN.fullmatch(f"{group}/{name}") for name in parts):
+        return paint, False
+    same = paint["source"] == hashlib.sha256(model.read_bytes()).hexdigest()
+    if not same:
         print(f"{group}: changed since the photos were painted on it, so it stays plain until tools/paint has run again")
-        return None
-    return paint
+    return paint, same
 
 
 def with_wheels(motions):
     """How everything behind the engine turns, and the road wheels with it: the front ones roll along."""
+    sys.path.insert(0, str(source / "body"))
+    from measurements import HUB_Y, WHEELBASE
     motions["axes"]["front-wheels"] = {"point": [0, HUB_Y, WHEELBASE / 2], "direction": motions["axes"]["rear-axle"]["direction"]}
     for end, axis in (("front", "front-wheels"), ("rear", "rear-axle")):
         for side in ("left", "right"):
@@ -79,23 +86,50 @@ def with_wheels(motions):
     return motions
 
 
+def looks_of(group, name, part, paint):
+    """How a part looks: the colours that it has in the photos, unless looks.json knows better, and its finishes."""
+    seen = {key: paint["parts"][name][key] for key in ("color", "colors") if paint and paint["parts"].get(name, {}).get(key)}
+    if PLAIN.fullmatch(f"{group}/{name}"):
+        seen["plain"] = True
+    looks = {}
+    for pattern, look in [*LOOKS["looks"].items(), *((pattern, {"indoors": True}) for pattern in LOOKS.get("indoors", []))]:
+        parts, _, material = pattern.partition(": ")
+        if re.fullmatch(parts, f"{group}/{name}"):
+            looks[material or "*"] = {**looks.get(material or "*", {}), **look}
+    return {**seen, **({"looks": looks} if looks else {})}
+
+
+def stripes_of(groups):
+    """The painted bands that some versions of the car have, from its body or from what was measured on pictures of them."""
+    own = PAINT / "stripes.json"
+    return json.loads(own.read_text())["stripes"] if own.exists() else groups["body"][2].get("stripes") if "body" in groups else None
+
+
+def texture(group):
+    """What the photos show of a group, as its texture. That takes a few seconds, so it is only made when that is new."""
+    picture, packed = source / "painted" / f"{group}.webp", source / "painted" / f"{group}.bc7"
+    if not packed.exists() or packed.stat().st_mtime < picture.stat().st_mtime:
+        from texture import compress
+        compress(picture, packed)
+    return packed
+
+
 def publish(folder, groups):
-    """Writes the list of these groups and parts, and copies the models that are not on the website yet."""
-    (target / folder).mkdir(parents=True, exist_ok=True)
+    """Writes the list of these groups and parts, and packs their shapes."""
+    shutil.rmtree(target / folder, ignore_errors=True)
+    (target / folder).mkdir(parents=True)
     found = {"groups": [], "parts": []}
+    models = []
     for group, (title, model, described) in groups.items():
-        entry, colours = {"id": group, "title": title, "file": f"models/{group}.glb"}, {}
-        paint = painted(group, model) if folder == PRIVATE else None
-        if paint:
+        entry = {"id": group, "title": title}
+        paint, shown = painted(group, model, described["parts"]) if folder == PRIVATE else (None, False)
+        if shown:
             model = source / "painted" / f"{group}.glb"
-            entry["paint"] = f"{PRIVATE}/{group}.webp"
-            shutil.copy(model.with_suffix(".webp"), target / entry["paint"])
-            colours = {name: {key: part[key] for key in ("color", "colors") if part.get(key)} for name, part in paint["parts"].items()}
-        if paint or group == OWN:
-            entry["file"] = f"{PRIVATE}/{group}.glb"
-        shutil.copy(model, target / entry["file"])
-        found["groups"].append({**entry, "bytes": model.stat().st_size})
-        found["parts"] += [{"node": name, "group": group, **part, **colours.get(name, {})} for name, part in described["parts"].items()]
+            entry["paint"] = f"{folder}/{group}.bc7"
+            shutil.copy(texture(group), target / entry["paint"])
+        found["groups"].append(entry)
+        models.append({"id": group, "model": str(model)})
+        found["parts"] += [{"node": name, "group": group, **part, **looks_of(group, name, part, paint)} for name, part in described["parts"].items()]
         if group == "engine":
             found["motion"] = described.get("motion")  # how it runs, for web/src/viewer/car/motion.mjs
         if group == "drivetrain":
@@ -104,11 +138,18 @@ def publish(folder, groups):
         other, nodes = STAND_INS.get(part["group"], ("", []))
         if part["node"] in nodes and other in groups:
             part["standIn"] = True
+    if (fits := source.parent / "fits.json").exists():  # which parts it has in common with another car
+        found["base"] = {"car": json.loads(ABOUT.read_text())["base"], **json.loads(fits.read_text())}
+    if stripes := stripes_of(groups):
+        found["stripes"] = stripes
     if (fords := source / "ford/ford.json").exists():  # what Ford fitted where this car has something else
-        shutil.copy(fords.with_suffix(".glb"), target / "models/ford.glb")
         parts = json.loads(fords.read_text())["parts"]
         found["fords"] = {"file": "models/ford.glb", "parts": [{"node": node, **{key: part[key] for key in ("name", "change", "exact", "source")}} for node, part in parts.items()]}
     (target / folder / "models.json").write_text(json.dumps(found, ensure_ascii=False))
+    with tempfile.NamedTemporaryFile("w", suffix=".json") as listed:
+        json.dump({"groups": models}, listed)
+        listed.flush()
+        subprocess.run(["node", ROOT / "web/pack.mjs", listed.name, target / folder], check=True)
     return found
 
 
@@ -117,7 +158,8 @@ for group, title in {**GROUPS, OWN: "Alarm"}.items():
     models = sorted((source / group).glob("*.glb"))
     description = source / group / f"{group}.json"
     if not models or not description.exists() or group in unfinished:
-        print(f"{group}: not there yet")
+        if not (HERE / "fits.json").exists():  # or it comes from another car
+            print(f"{group}: not there yet")
         continue
     scene, triangles = read_glb(models[0])
     names = {node.get("name") for node in scene["nodes"]}
@@ -131,11 +173,19 @@ for group, title in {**GROUPS, OWN: "Alarm"}.items():
     groups[group] = title, models[0], described
     print(f"{group}: {len(described['parts'])} parts, {triangles} triangles, {models[0].stat().st_size / 1e6:.1f} MB")
 
+plans = target / "models/apart.json"  # from tools/apart.py, which runs after this
+kept = plans.read_text() if plans.exists() else None
 found = publish("models", {group: described for group, described in groups.items() if group != OWN})
+if kept:
+    plans.write_text(kept)
+if (source / "ford/ford.glb").exists():
+    shutil.copy(source / "ford/ford.glb", target / "models/ford.glb")
 if OWN in groups or (source / "painted").exists():
-    shutil.rmtree(target / PRIVATE, ignore_errors=True)
     found = publish(PRIVATE, groups)
 
+subprocess.run([sys.executable, ROOT / "tools/sight.py"], check=True)  # from where each part can be seen
+if not (HERE / "guide").exists():
+    sys.exit()
 # What the guide cannot light up, by the rule of isSame in web/src/viewer/car/diagnosis.ts
 known = {part["id"] for part in found["parts"]}
 drawn = {(place["page"], place["fig"]) for part in found["parts"] for place in part.get("catalogue") or []}

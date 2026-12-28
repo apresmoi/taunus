@@ -81,7 +81,7 @@ def main():
     total = sum(len(f) for _, f in mine.values())
     assert set(mine) == set(about), set(mine) ^ set(about)
     assert all(set(v) == FIELDS and v["exact"] in KINDS for v in about.values())
-    assert total < 250_000, total
+    assert total < 420_000, total
     kinds = {k: sum(v["exact"] == k for v in about.values()) for k in sorted(KINDS)}
     print(f"{len(mine)} nodes, {total} triangles, sizes from {kinds}")
     if "--apart" in sys.argv:

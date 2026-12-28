@@ -1,9 +1,29 @@
 // What the materials named in the model files look like for real.
 
-import type { Finish } from './surface';
+import type { Relief } from './relief';
+
+/** What a surface is made of, as far as one can see it. */
+export interface Finish {
+  /** 0 is a mirror, 1 is matt. */
+  roughness: number;
+  metalness?: number;
+  opacity?: number;
+  /** The plain colour, if it isn't the one in the model file. */
+  color?: number | string;
+  /** A clear, hard layer on top, as on car paint: how much of it, and how matt. */
+  coat?: [number, number];
+  /** Fine relief: which, how wide one picture of it is, and how deep. Both in metres. */
+  relief?: [Relief, number, number];
+  /** How much its colour and its shine differ from spot to spot. */
+  wear?: number;
+  /** How much dust lies on what faces up. */
+  dust?: number;
+  /** Light shining through it, as in lamps, as a share of its colour. */
+  glow?: number;
+}
 
 const CAST = ['grains', 0.09, 0.00012] as const;
-const LEATHER = ['cells', 0.075, 0.00016] as const;
+const LEATHER = ['cells', 0.075, 0.00006] as const;
 
 // The first name that fits counts. Colours are given where the plain model has a grey for a metal.
 const FINISHES: [RegExp, Finish][] = [
@@ -46,15 +66,26 @@ const FINISHES: [RegExp, Finish][] = [
   [/bearing steel|gear steel|hardened steel/, { color: 0xc3c2be, roughness: 0.27, metalness: 1 }],
   [/steel|metal/, { color: 0xb0afab, roughness: 0.4, metalness: 0.95, wear: 0.4 }],
 
+  // Cabin
+  [/^mat rubber$/, { roughness: 0.5, relief: ['grains', 0.08, 0.00007], wear: 0.15, dust: 0.04 }],
+  [/^cabin veneer$/, { roughness: 0.42, coat: [1, 0.12], relief: ['fibres', 0.17, 0.000014], wear: 0.5 }],
+  [/^seat leather$/, { roughness: 0.38, coat: [1, 0.3], relief: [...LEATHER], wear: 0.1 }],
+  [/^trim vinyl$/, { roughness: 0.42, coat: [0.6, 0.34], relief: [...LEATHER], wear: 0.1 }],
+  [/^cabin plastic$/, { roughness: 0.48, relief: ['grains', 0.06, 0.00004], wear: 0.08, dust: 0.02 }],
+  [/^gloss plastic$/, { roughness: 0.3, coat: [0.8, 0.12] }],
+  [/^wheel grip$/, { roughness: 0.42, relief: ['cells', 0.06, 0.00004], wear: 0.1 }],
+  [/^lens without glare$/, { color: 0x000000, roughness: 0.07, metalness: 0.85, opacity: 0.02 }], // so bent that it mirrors nothing bright
+
   // The rest
   [/leather/, { color: 0x1a1a1b, roughness: 0.42, relief: [...LEATHER], wear: 0.2 }],
   [/vinyl/, { roughness: 0.5, relief: [...LEATHER], wear: 0.2 }],
-  [/carpet|cloth|webbing/, { roughness: 1, relief: ['grains', 0.12, 0.0006], wear: 0.3 }],
+  [/carpet/, { roughness: 1, relief: ['grains', 0.12, 0.0005], wear: 0.2 }],
+  [/cloth|webbing/, { roughness: 0.85, relief: ['grains', 0.05, 0.00006], wear: 0.1 }],
   [/thread/, { color: 0x7d1d22, roughness: 0.8 }],
-  [/wood/, { roughness: 0.5, coat: [1, 0.12], relief: ['fibres', 0.2, 0.00002], wear: 0.9 }],
+  [/wood/, { color: 0x8a4320, roughness: 0.5, coat: [0.8, 0.14], relief: ['fibres', 0.25, 0.00002], wear: 0.55 }],
   [/silicone/, { roughness: 0.42 }],
   [/rubber|hose/, { roughness: 0.68, relief: ['grains', 0.08, 0.00005], wear: 0.45, dust: 0.12 }],
-  [/clear plastic/, { roughness: 0.12 }],
+  [/clear plastic/, { roughness: 0.07, opacity: 0.035 }],
   [/wire|cable|sleeve/, { roughness: 0.42, wear: 0.2 }],
   [/plastic|tube|battery case/, { roughness: 0.5, relief: ['grains', 0.06, 0.00004], wear: 0.25, dust: 0.08 }],
   [/paper|cork|gasket|board|print/, { roughness: 0.95, wear: 0.4 }],

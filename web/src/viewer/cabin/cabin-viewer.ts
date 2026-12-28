@@ -8,6 +8,10 @@ import { fitPhoto, loadViewpoints, photoSpace, poseInFrame, type PhotoView, type
 import type { Covers } from '../covers';
 import { Roam } from './roam';
 
+const SHARP = { moving: 1, still: 1.5 }; // pixels of the picture for one of the page's
+const REACH = Math.sqrt(6); // how far from its middle a splat is drawn. What lies farther out can hardly be seen
+const AGAIN = 3; // pictures after the last movement, for splats that were put in order too late for it
+
 interface CabinFiles {
   model: string;
   cameras: string;
@@ -36,6 +40,9 @@ export class CabinViewer {
   private photoArea: Rect = { x: 0, y: 0, width: 1, height: 1 };
   private current = 0;
   private redraw = true;
+  /** How many more pictures the order of the splats may ask for. Every picture puts them in order anew, so it would never end. */
+  private again = AGAIN;
+  private sharp = SHARP.still;
   private frame = 0;
   private time = 0;
 
@@ -85,7 +92,13 @@ export class CabinViewer {
     }
     this.cabin = cabin;
     cabin.quaternion.fromArray(rotation);
-    this.splats = new SparkRenderer({ renderer: this.renderer, onDirty: () => { this.redraw = true; } });
+    this.splats = new SparkRenderer({
+      renderer: this.renderer,
+      maxStdDev: REACH,
+      onDirty: () => {
+        if (this.again-- > 0) this.redraw = true;
+      },
+    });
     this.scene.add(this.splats, cabin);
 
     const nothing = () => {};
@@ -131,18 +144,29 @@ export class CabinViewer {
     const { clientWidth: width, clientHeight: height } = this.canvas;
     if (!width || !height) return;
     this.photoArea = photoSpace(this.photoCovers, width, height);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    this.renderer.setSize(width, height, false);
+    this.setSharp(this.sharp);
     this.roam.resize(width, height, this.covers.freeOf(width, height));
     const { photo, viewpoints } = this.state.getState();
     if (photo) this.state.setState({ photo: { ...photo, frame: this.fit(viewpoints[photo.index]) } });
     this.redraw = true;
+    this.again = AGAIN;
   };
+
+  private setSharp(sharp: number) {
+    const { clientWidth, clientHeight } = this.canvas;
+    this.sharp = sharp;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, sharp));
+    this.renderer.setSize(clientWidth, clientHeight, false);
+  }
 
   private draw = (time: number) => {
     const seconds = Math.min((time - this.time) / 1000, 0.05);
     this.time = time;
-    if (this.roam.update(seconds) || this.redraw) {
+    const moved = this.roam.update(seconds);
+    if (moved) this.again = AGAIN;
+    const sharp = moved ? SHARP.moving : SHARP.still;
+    if (moved || this.redraw || sharp !== this.sharp) {
+      if (sharp !== this.sharp) this.setSharp(sharp);
       this.redraw = false;
       this.renderer.render(this.scene, this.camera);
     }

@@ -14,7 +14,7 @@ import { Covers } from '../../viewer/covers';
 import { AboutPart } from './AboutPart';
 import styles from './CarPage.module.css';
 import { Finder } from './Finder';
-import { planPath, useGo, useViewer, ViewerContext } from './viewer';
+import { planPath, useGo, useViewer, ViewerContext, withPart } from './viewer';
 
 /** The whole car in 3D, with four things to do with it. */
 export function CarPage() {
@@ -56,7 +56,7 @@ export function CarPage() {
 
 const TABS = [
   { path: '', name: 'Whole car' },
-  { path: 'plans', name: 'Floor plans' },
+  { path: 'plans', name: 'Floor plans', needs: 'plans' },
   { path: 'diagnose', name: 'Diagnose', needs: 'guide' },
   { path: 'compare', name: 'Compare', needs: 'alignment' },
 ] as const;
@@ -70,6 +70,7 @@ function Controls() {
   const go = useGo();
   const [address, setAddress] = useSearchParams();
   const [, , here = ''] = useLocation().pathname.split('/');
+  const tabs = TABS.filter((entry) => !('needs' in entry) || car.has[entry.needs]);
   const { path: tab } = [...TABS, MICROPHONES].find(({ path }) => path === here) ?? TABS[0];
 
   // Before the effects of what is on the tab, which show their own things on the car
@@ -81,8 +82,7 @@ function Controls() {
         const compared = tab === 'compare' && part && viewer.comparison?.about(part);
         if (compared) return go(`compare/${compared.id}`);
         // It was clicked, so the camera stays where it is.
-        if (part) setAddress({ part: keyOf(part) }, { replace: true, state: { stay: true } });
-        else if (address.size) setAddress({}, { replace: true, state: { stay: true } });
+        if (part || address.has('part') || address.has('kind')) setAddress((now) => withPart(now, part && keyOf(part)), { replace: true, state: { stay: true } });
       },
       onPlan: (plan, unit) => go(planPath(plan, unit)),
       onCompared: (id) => go(`compare/${id}`),
@@ -92,11 +92,9 @@ function Controls() {
   return (
     <>
       <TopBar>
-        <Tabs
-          label="What to do with the car"
-          className={styles.tabs}
-          tabs={TABS.filter((entry) => !('needs' in entry) || car.has[entry.needs]).map(({ path, name }) => ({ to: `/${car.id}/${path}`, name, exact: path === '' }))}
-        />
+        {tabs.length > 1 && (
+          <Tabs label="What to do with the car" className={styles.tabs} tabs={tabs.map(({ path, name }) => ({ to: `/${car.id}/${path}`, name, exact: path === '' }))} />
+        )}
         <Finder onPlans={tab === 'plans'} />
         <button
           type="button"

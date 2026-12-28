@@ -60,6 +60,11 @@ export class Apart {
     this.units = new Map(layout.units.map((unit) => [unit.id, unit]));
   }
 
+  /** For a car that has no plans. */
+  static none(): Apart {
+    return new Apart({ plans: [], units: [], parts: {}, links: [], outline: [], lines: [] });
+  }
+
   static async load(url: string): Promise<Apart> {
     return new Apart(await loadJson(url));
   }

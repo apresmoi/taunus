@@ -1,0 +1,11 @@
+{
+  "about": "The painted bands of the versions that Ford sold with this body, for showing the car as it left the factory. Metres above the road, and along the car from its middle, forwards. `colour` is a colour as in CSS, or `stripe`: the colour that docs/family/family.json gives for each paint. SP5: measured in the side view of Ford's brochure. SP of 1981-83: its height is estimated from a small side view.",
+  "stripes": [
+    {"versions": ["sp5"], "place": "around", "height": [0, 0.5], "along": [-1.6, 1.6], "colour": "#0d0d0f"},
+    {"versions": ["sp5"], "place": "around", "height": [0, 0.566], "along": [1.6, 2.4], "colour": "#0d0d0f"},
+    {"versions": ["sp5"], "place": "around", "height": [0, 0.59], "along": [-2.4, -1.6], "colour": "#0d0d0f"},
+    {"versions": ["sp5"], "place": "side", "height": [0.576, 0.6], "along": [-0.94, 0.96], "colour": "stripe"},
+    {"versions": ["sp5"], "place": "side", "height": [0.525, 0.56], "along": [-0.9, 0.92], "colour": "stripe"},
+    {"versions": ["sp"], "place": "side", "height": [0.52, 0.585], "along": [-0.94, 0.96], "colour": "stripe"}
+  ]
+}

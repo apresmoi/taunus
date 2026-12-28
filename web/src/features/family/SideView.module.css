@@ -1,0 +1,37 @@
+.car {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.car path {
+  fill-rule: evenodd;
+}
+
+.glass {
+  fill: #3b4147;
+}
+
+.tyre {
+  fill: #232427;
+}
+
+.metal {
+  fill: #cfd2d5;
+}
+
+.orange {
+  fill: #df6f1d;
+}
+
+.red {
+  fill: #a3232a;
+}
+
+.clear {
+  fill: #eef1f3;
+}
+
+.dark {
+  fill: #2d2f33;
+}

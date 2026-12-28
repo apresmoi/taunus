@@ -18,3 +18,8 @@ ABOUT = HERE / "car.json"  # what this car is: its year, engine, trim and so on
 PUBLISHED = ROOT / "web/public/cars" / CAR  # what the website shows of this car
 PRIVATE = PUBLISHED / "private"  # what only its owner's copy of the website shows. Git ignores it
 BOOKS = ROOT / "web/public/books"  # the pages of the scanned books. Git ignores them too
+
+
+def model_of(group):
+    """The .glb file with a group of the car's parts."""
+    return next((MODELS / group).glob("*.glb"))

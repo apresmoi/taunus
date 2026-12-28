@@ -64,7 +64,7 @@ export class Comparison {
   end() {
     this.goal = 1;
     this.shown = null;
-    this.scene.setAsNew(false);
+    this.viewer.showAs(null);
     this.scene.setFords([], []);
     this.rulers.show([], 1);
     this.light([], '');
@@ -109,7 +109,7 @@ export class Comparison {
     const { lines, readings, single } = this.shown;
     const changes = this.changesOf(this.shown);
     const asNew = single && changes.some((change) => change.asNew);
-    scene.setAsNew(asNew);
+    viewer.showAs(asNew ? viewer.asNew : null);
     scene.setOnlyLit(!asNew);
     viewer.setGlass(!asNew);
 

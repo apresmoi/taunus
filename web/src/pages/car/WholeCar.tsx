@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { Choice, Menu, Switch } from '../../ui/Menu';
 import { SYSTEMS } from '../../viewer/car/systems';
 import { VIEWS } from '../../viewer/car/views';
+import { Colours, ShownAs } from './Colours';
 import { Dock, Hint, Note } from './Dock';
 import { Running } from './Running';
 import { useCarState, useViewer } from './viewer';
@@ -10,7 +11,7 @@ import styles from './WholeCar.module.css';
 /** The car as it stands, to open, look through, light up and take parts off. */
 export function WholeCar() {
   const viewer = useViewer();
-  const { glass, open, systems, named, off, running } = useCarState((state) => state);
+  const { glass, open, systems, named, off, running, sold } = useCarState((state) => state);
   const { openings } = viewer.scene;
   const all = openings.map(({ id }) => id);
   const everySystem = SYSTEMS.map(({ id }) => id);
@@ -24,12 +25,15 @@ export function WholeCar() {
             <Lit />
           ) : (
             !running &&
-            !off.length && (
+            !off.length &&
+            (sold ? (
+              <ShownAs />
+            ) : (
               <Hint
                 mouse="Drag to turn, scroll to zoom, Shift-drag to move. Click a part to see what it is."
                 touch="Drag to turn, pinch to zoom, two fingers to move. Tap a part to see what it is."
               />
-            )
+            ))
           )}
         </>
       }
@@ -65,6 +69,7 @@ export function WholeCar() {
           </Choice>
         ))}
       </Menu>
+      <Colours />
       <button type="button" aria-pressed={named} onClick={() => viewer.nameEverything(!named)}>
         Names
       </button>

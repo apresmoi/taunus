@@ -1,0 +1,96 @@
+// Every Taunus of the family that the owner's car belongs to, as tools/family.py prepared it.
+
+import type { Car } from '../cars/types';
+import { loadJson } from './json';
+
+export interface Version {
+  id: string;
+  /** The group that it is listed in. */
+  group: string;
+  name: string;
+  /** Where it was sold, if that isn't Argentina. */
+  market?: string;
+  years: string;
+  engine: string;
+  /** What to know it by. */
+  signs: string;
+  /** Its 3D body, and which version of that. Without it nobody has modelled it yet. */
+  car?: string;
+  version?: string;
+  /** Whether that is the body of a sister, so that lamps, badges or trim differ a little. */
+  like?: true;
+  /** The paints that it came in, by their ids, and which to show first. */
+  colours: string[];
+  first: string | null;
+  /** The colour of its stripes on each paint. */
+  stripes?: Record<string, string>;
+}
+
+export interface Colour {
+  /** On the plate of the car, if that is known. */
+  code: string | null;
+  name: string;
+  en: string;
+  /** As in CSS, and that of a second paint on the same car. */
+  hex: string;
+  second?: string;
+  kind: 'solid' | 'metallic';
+  from: number;
+  to: number;
+  /** Whether the tone is only estimated from its name. */
+  guessed?: true;
+}
+
+/** The side of a car as outlines: areas of glass, tyres and so on, and stripes by their colours. */
+export interface Drawing {
+  size: [wide: number, high: number];
+  areas: Record<string, string>;
+}
+
+export interface Family {
+  groups: { id: string; title: string; text: string }[];
+  versions: Version[];
+  colours: Record<string, Colour>;
+  /** By the car and its version, as "1975-gt-coupe/gt". */
+  drawings: Record<string, Drawing>;
+}
+
+let loading: Promise<Family> | null = null;
+
+/** The same for every car. */
+export function loadFamily(): Promise<Family> {
+  loading ??= loadJson<Family>(`${import.meta.env.BASE_URL}family.json`);
+  loading.catch(() => (loading = null));
+  return loading;
+}
+
+/** A version in one of its paints. */
+export interface Sold {
+  version: Version;
+  /** The id of the paint. */
+  colour: string;
+}
+
+/** What the address of a car asks for, or else how it is shown first. Null for a real car as it stands there. */
+export function soldAs({ versions }: Family, { id, mine }: Car, asked: URLSearchParams): Sold | null {
+  const own = versions.filter(({ car }) => car === id);
+  const version = own.find((one) => one.id === asked.get('as')) ?? (mine ? null : own[0]);
+  if (!version) return null;
+  const colour = version.colours.find((one) => one === asked.get('colour')) ?? version.first ?? version.colours[0];
+  return { version, colour };
+}
+
+/** The address of a version in 3D, in one of its paints. */
+export function addressOf({ version, colour }: Sold): string {
+  return `/${version.car}?as=${version.id}&colour=${colour}`;
+}
+
+/** "Gris Albatros (7A)" */
+export function nameOf({ name, code }: Colour): string {
+  return code ? `${name} (${code.replace(' (', ', ').replace(')', '')})` : name;
+}
+
+/** "Albatross grey, metallic" */
+export function meaningOf({ en, kind, guessed }: Colour): string {
+  return [en, kind === 'metallic' && !/metallic/i.test(en) && 'metallic', guessed && 'tone estimated'].filter(Boolean).join(', ');
+}
