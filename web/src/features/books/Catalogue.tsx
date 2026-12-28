@@ -1,4 +1,4 @@
-import { figure, LOCALE, t } from '../../lang';
+import { beside, figure, LOCALE, t } from '../../lang';
 import { useMemo, useState } from 'react';
 import type { Ware } from '../../data/shop';
 import { type Book, firstPage, type Part } from './book';
@@ -48,7 +48,7 @@ export function Catalogue({ book, shop, place, onMove }: CatalogueProps) {
 
   const heading = open ? section?.name ?? t('Page {page}', { page: figure(page) }) : t('Ford’s parts catalogue');
   let subheading = t('For the Taunus made in Argentina, 1974 to 1983');
-  if (open) subheading = !section ? t('The numbers on this page have not been read.') : section.parts.length ? `${section.code} · ${section.spanish}` : '';
+  if (open) subheading = !section ? t('The numbers on this page have not been read.') : section.parts.length ? [section.code, beside(section.other)].filter(Boolean).join(' · ') : '';
   return (
     <Reader
       className={styles.catalogue}

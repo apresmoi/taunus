@@ -1,6 +1,7 @@
 import { shortDay } from '../../ui/words';
 import { t } from '../../lang';
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLocation } from 'react-router';
 import { useCover } from '../../ui/covers';
 import { type Noise, placeInWords } from '../../viewer/bay/noises';
 import styles from './EnginePage.module.css';
@@ -18,18 +19,20 @@ export function NoiseCard({ noise, audio, error, open, onToggle, onCause }: Nois
   const card = useRef<HTMLElement>(null);
   const recording = useRef<HTMLAudioElement>(null);
   const cover = useCover(undefined, card);
+  const { state } = useLocation(); // whoever comes from a recording wants to hear it
   useLayoutEffect(() => {
     if (card.current) card.current.scrollTop = 0;
   }, [noise]);
   useEffect(() => {
     const element = recording.current!;
     if (audio) element.src = audio;
+    if (audio && state?.play) element.play().catch(() => {}); // unless the browser waits for a click
     return () => {
       element.pause();
       element.removeAttribute('src');
       element.load();
     };
-  }, [audio]);
+  }, [audio, state]);
 
   return (
     <section ref={cover} className={styles.noise} aria-label={t('About this noise')}>

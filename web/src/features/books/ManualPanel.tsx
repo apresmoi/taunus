@@ -42,7 +42,7 @@ export function ManualPanel({ manual, page, chosen, onMove, onMark }: ManualPane
             <tr key={index} className={chosen === value ? styles.chosen : undefined}>
               <th scope="row">
                 {name}
-                {applies && !applies.includes(' and ') && <small>{t('For the {applies}', { applies })}</small>}
+                {applies && !/ (and|y) /.test(applies) && <small>{t('For the {applies}', { applies })}</small>}
                 <Remarks value={value} repeated={repeated} />
               </th>
               <td>

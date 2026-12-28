@@ -43,6 +43,9 @@ for name in ("engine", "chassis", "body"):
         part_of_guide = json.loads(file.read_text())
         guide["parts"] += part_of_guide["parts"]
         guide["problems"] += part_of_guide["problems"]
+if (HERE / "guide/removal.json").exists():  # what has to come off first
+    removals = {entry.pop("id"): entry for entry in json.loads((HERE / "guide/removal.json").read_text())["parts"]}
+    guide["parts"] = [{**part, **({"removal": removals[part["id"]]} if part["id"] in removals else {})} for part in guide["parts"]]
 
 scan = PRIVATE / "scan/parts.json"
 marked = {entry["name"]: entry["label"] for entry in json.loads(scan.read_text())} if scan.exists() else {}

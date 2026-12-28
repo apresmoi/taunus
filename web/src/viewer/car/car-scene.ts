@@ -13,6 +13,7 @@ import { Floor } from '../look/floor';
 import { evenly, Lamps } from '../look/lamps';
 import { Light } from '../look/light';
 import { Reliefs } from '../look/relief';
+import { type Arches, KINDS, Skin } from '../look/skin';
 import { type Look, lookOf, PLAIN } from '../look/surface';
 import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
@@ -64,6 +65,8 @@ interface Sight {
 export interface FordPart {
   node: string;
   name: string;
+  /** In the other language. */
+  other: string;
   change: string;
   exact: string;
   source: string;
@@ -105,6 +108,14 @@ export interface Group {
   id: string;
   title: string;
   parts: CarPart[];
+}
+
+/** How somebody's own car has aged, from 0 to 1, and whether its seats and door panels have covers of their own. */
+export interface Owned {
+  tired: number;
+  dust: number;
+  seats: boolean;
+  doors: boolean;
 }
 
 /** How to show the bodywork: as it is, see-through, or not at all. */
@@ -184,6 +195,9 @@ interface Piece {
 }
 
 const CLUTTER = 0.12; // radius in metres; mechanical parts below it are too small to be a hint
+/** What can have another cover on somebody's own car. */
+const SEATS = /^(front|rear)-(seat-(cushion|backrest)|headrest)(-left|-right)?$/;
+const PANELS = /^(door-trim|door-armrest|rear-side-trim)-/;
 const LANDMARKS = ['engine', 'drivetrain']; // groups that always show where in the car something is
 const NOWHERE: Place = { shift: new Vector3() };
 const FLOOR = new Plane(new Vector3(0, 1, 0));
@@ -218,6 +232,9 @@ export class CarScene {
   private focus: Group | null = null;
   private onlyLit = false;
   private readonly paintwork = new Paintwork();
+  /** What lies over the paint of somebody's own car. */
+  readonly skin = new Skin();
+  private owned: Owned | null = null;
   private stripes: Zone[] = [];
   /** Which version of the car is shown, if there are several. */
   private version: string | null = null;
@@ -311,7 +328,7 @@ export class CarScene {
       painted: pack.painted,
       errors: pack.errors,
       shadeError: pack.shadeError,
-      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, eye: this.eye },
+      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, eye: this.eye },
     });
     this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
@@ -533,7 +550,7 @@ export class CarScene {
   dispose() {
     this.lifetime.abort();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
-    for (const thing of [this.crowd, this.daylight, this.lamps, this.reliefs, this.photos, this.renderer]) thing?.dispose();
+    for (const thing of [this.crowd, this.daylight, this.lamps, this.reliefs, this.photos, this.skin, this.renderer]) thing?.dispose();
     this.renderer.forceContextLoss();
   }
 
@@ -563,6 +580,29 @@ export class CarScene {
     this.version = version;
     this.paintwork.set(paint, this.stripes.filter(({ versions }) => version && versions.includes(version)));
     this.dress();
+  }
+
+  /** Shows what lies over the paint of somebody's own car, and what they have on the seats and the doors. Null is a car as new. */
+  setOwned(owned: Owned | null) {
+    this.owned = owned;
+    this.crowd.setOwned(owned !== null);
+    this.skin.uniforms.tired.value = owned?.tired ?? 0;
+    this.dress();
+  }
+
+  /** The middles of the wheels on the driver's side. */
+  get arches(): Arches {
+    const [front, rear] = ['front', 'rear'].map((end) => this.ballOf(this.partsNamed([`tyre-${end}-left`])[0]).center);
+    return { front, rear };
+  }
+
+  /** How something looks on somebody's own car. */
+  private worn(look: Look, node: string, material: string): Look {
+    const { owned } = this;
+    if (!owned) return look;
+    if (material === 'paint') return { ...look, kind: KINDS.bodywork, dust: 0.75 * owned.dust, wear: Math.max(look.wear, 0.35 * owned.tired) };
+    const kind = owned.seats && SEATS.test(node) && material === 'black leather' ? KINDS.seats : owned.doors && PANELS.test(node) && material === 'black vinyl' ? KINDS.doors : null;
+    return kind === null ? look : { ...look, kind, roughness: 0.86, coat: [0, 0], metalness: 0 };
   }
 
   /** Lights up parts, wherever they are hidden. */
@@ -608,7 +648,7 @@ export class CarScene {
     for (const [piece, { special, veil }] of looks) {
       const seen = isSeen(piece);
       for (const { number, shape, own, material } of piece.patches) {
-        const look = special ?? this.paintwork.lookOf(piece.part.node, material) ?? own;
+        const look = special ?? this.worn(this.paintwork.lookOf(piece.part.node, material) ?? own, piece.part.node, material);
         if (!seen) this.crowd.dress(number, 'off', own);
         else if (veil && !special) {
           const dense = this.onlyLit && shape.edges[1] > DENSE;
@@ -1007,6 +1047,11 @@ export class CarScene {
   private size = { width: 1, height: 1 };
   private share = 0;
 
+  /** Of the window that it is drawn in, in pixels. */
+  get screen(): { width: number; height: number } {
+    return this.size;
+  }
+
   resize(width: number, height: number) {
     this.size = { width, height };
     this.share = 0;
@@ -1084,6 +1129,17 @@ export class CarScene {
   /** What is seen at a window position. Looks through glass. */
   pick(x: number, y: number): Seen | null {
     return this.firstSeen(this.rayAt(x, y));
+  }
+
+  /** The spot on painted bodywork at a window position, in the car as it stands when everything is shut. */
+  paintAt(x: number, y: number): { at: Vector3; facing: Vector3 } | null {
+    const shown = this.patches.filter(({ number }) => this.crowd.passOf(number) === 'solid');
+    const hit = this.rays.first(this.rayAt(x, y), shown.map(({ number }) => number));
+    if (!hit) return null;
+    const { material, rest, home } = this.patches[hit.piece];
+    if (material !== 'paint') return null;
+    const back = new Matrix4().copy(home).invert().premultiply(rest);
+    return { at: hit.point.applyMatrix4(back), facing: hit.facing.transformDirection(back) };
   }
 
   private rayAt(x: number, y: number): Ray {

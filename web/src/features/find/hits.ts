@@ -8,6 +8,7 @@ import { loadGuide } from '../../data/guide';
 import { loadTexts } from '../../data/json';
 import { loadMine } from '../../data/mine';
 import { loadParts } from '../../data/parts';
+import { loadTuning } from '../../data/tuning';
 import { beside, english, t } from '../../lang';
 import { ASSEMBLIES } from '../../viewer/car/assemblies';
 import { VIEWS } from '../../viewer/car/views';
@@ -20,6 +21,7 @@ const KINDS = {
   mine: t('Your car'),
   answer: t('Quick answers'),
   symptom: t('What is wrong'),
+  job: t('Tune-up'),
   part: t('Parts'),
   unit: t('Taken apart'),
   view: t('Look at'),
@@ -66,11 +68,12 @@ function hit({ other, also = [], more = beside(other), ...found }: Found): Hit {
 
 /** What there is to find, for one car. */
 export const loadHits = perCar(async (car): Promise<Hit[]> => {
-  const [answers, guide, parts, family, mine, books] = await Promise.all([
+  const [answers, guide, parts, family, tuning, mine, books] = await Promise.all([
     loadAnswers(car.has.answers),
     loadGuide(car),
     loadParts(car),
     loadFamily(),
+    car.has.tuning ? loadTuning(car) : null,
     aboutMine(car),
     inBooks(car),
   ]);
@@ -87,6 +90,7 @@ export const loadHits = perCar(async (car): Promise<Hit[]> => {
     ...mine,
     ...answers.specs.map((answer) => hit({ kind: 'answer', name: answer.name, other: answer.other, note: figureOf(answer), to: `${at}/data/${answer.id}`, also: answer.also, often: answer.often })),
     ...guide.problems.map(({ id, name, other, area, also = [] }) => hit({ kind: 'symptom', name, other, note: area, to: `${at}/diagnose/${id}`, also })),
+    ...(tuning?.program.stages ?? []).flatMap((stage) => stage.steps.map((step) => hit({ kind: 'job', name: step.title, note: stage.title, to: `${at}/tune/${step.id}`, also: [stage.title, step.why] }))),
     ...wholes.map(({ name, other, main }) => hit({ kind: 'part', name, other, note: t('as a whole'), to: `${at}/?whole=${main}`, apart: apartOf.get(main) })),
     ...named.map(({ id, name, other }) => hit({ kind: 'part', name, other, to: `${at}/?part=${id}`, apart: apartOf.get(id) })),
     ...parts.kinds
@@ -165,9 +169,11 @@ function scoreOf({ kind, own, also, often }: Hit, wanted: string[]): number {
     const words = name.filter((word) => !FILLERS.has(word));
     return words.length ? wanted.filter((word) => match(words, word) > 0).length / Math.max(words.length, wanted.length) : 0;
   });
-  return (sum(fits) / wanted.length + 0.5 * Math.max(...about) + WEIGHTS[kind] + (often ? OFTEN : 0)) * share ** 2;
+  const isJust = own.some((name) => name.length === wanted.length && share === 1 && about.includes(1)); // it is called that and nothing else
+  return (sum(fits) / wanted.length + 0.5 * Math.max(...about) + WEIGHTS[kind] + (often ? OFTEN : 0) + (isJust ? JUST : 0)) * share ** 2;
 }
 
 /** What people are after more often than the rest. */
-const WEIGHTS: Record<Kind, number> = { mine: 0.06, answer: 0.15, symptom: 0.1, part: 0.12, unit: 0, view: 0.25, model: 0, book: -0.3 };
+const WEIGHTS: Record<Kind, number> = { mine: 0.06, answer: 0.15, symptom: 0.1, job: 0.05, part: 0.12, unit: 0, view: 0.25, model: 0, book: -0.3 };
 const OFTEN = 0.25;
+const JUST = 0.3;

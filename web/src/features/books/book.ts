@@ -1,8 +1,8 @@
 // The parts catalogue as tools/book.py prepared it: sections of drawings with the parts on them.
 
-import { FILES } from '../../lang';
+import { FILES, LANG, type Named } from '../../lang';
 import { fileOf, perCar } from '../../cars/car';
-import { loadJson } from '../../data/json';
+import { loadTexts } from '../../data/json';
 import type { Callout, Picture } from './drawing';
 
 /** Whether a part number is for this car. */
@@ -33,7 +33,8 @@ export interface Part {
   /** The numbers to look for on the drawing. */
   numbers: string[];
   name: string;
-  spanish: string;
+  /** In the other language. */
+  other: string;
   /** What fits this car comes first. */
   lines: Line[];
 }
@@ -42,7 +43,8 @@ export interface Part {
 export interface Section {
   code: string;
   name: string;
-  spanish: string;
+  /** In the other language. */
+  other: string;
   drawings: number[];
   lists: number[];
   parts: Part[];
@@ -67,7 +69,7 @@ interface PartEntry {
 interface BookFile {
   car: Car;
   chapters: Record<string, string>;
-  sections: (Omit<Section, 'parts'> & { parts: PartEntry[] })[];
+  sections: (Pick<Section, 'code' | 'drawings' | 'lists'> & { name: string; spanish: string; parts: PartEntry[] })[];
   callouts: Record<string, [label: string, x: number, y: number, leadsTo?: number][]>;
   sizes: Record<string, [width: number, height: number]>;
   areas: Record<string, Picture['area']>;
@@ -86,7 +88,7 @@ export class Book {
   constructor(private readonly file: BookFile) {
     this.car = file.car;
     this.sections = file.sections.map((entry) => {
-      const section: Section = { ...entry, parts: [] };
+      const section: Section = { ...entry, ...namesOf(entry), parts: [] };
       section.parts = entry.parts.map((part) => this.readPart(part, section));
       return section;
     });
@@ -149,11 +151,15 @@ export class Book {
       section,
       figure: entry.figure,
       numbers: entry.numbers ?? (entry.figure ? [entry.figure] : []),
-      name: entry.name,
-      spanish: entry.spanish,
+      ...namesOf(entry),
       lines,
     };
   }
+}
+
+/** The book has the Spanish names itself. */
+function namesOf({ name, spanish }: { name: string; spanish: string }): Named {
+  return LANG === 'es' && spanish ? { name: spanish, other: name } : { name, other: spanish };
 }
 
 /** Where a part is in the catalogue, in the way that the rest of the website says it. */
@@ -170,4 +176,4 @@ export function firstPage({ drawings, lists }: Section): number {
   return drawings[0] ?? lists[0];
 }
 
-export const loadCatalogue = perCar(async (car) => new Book(await loadJson(fileOf(car, 'private/books/parts.json'))));
+export const loadCatalogue = perCar(async (car) => new Book(await loadTexts(fileOf(car, 'private/books/parts.json'))));

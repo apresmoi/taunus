@@ -30,12 +30,13 @@ export function planPath(plan: Plan | null, unit: Unit | null): string {
   return ['plans', plan?.id, unit?.id].filter(Boolean).join('/');
 }
 
-/** An address with another part chosen in it, or none. Everything else that it says stays. */
-export function withPart(address: URLSearchParams, part: string | null): URLSearchParams {
+/** An address with another part chosen in it, a whole assembly by its main part, or nothing. Everything else that it says stays. */
+export function withPart(address: URLSearchParams, part: string | null, whole?: string): URLSearchParams {
   const next = new URLSearchParams(address);
   next.delete('kind');
   next.delete('whole');
   next.delete('part');
   if (part) next.set('part', part);
+  if (whole) next.set('whole', whole);
   return next;
 }

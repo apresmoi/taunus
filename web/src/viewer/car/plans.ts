@@ -25,6 +25,7 @@ const HEADROOM = { units: 0.09, parts: 0.055 }; // for the names over them, as a
 const NAMED = 0.5; // how far a plan is apart before there is room for names
 const LINE = new Color(0xffffff);
 const POINTED = new Color(0xff7f45);
+const BESIDE = 6; // pixels by which a click may miss an assembly
 
 export class Plans {
   private open = false;
@@ -118,8 +119,20 @@ export class Plans {
     }
     const part = this.scene.pick(x, y)?.part ?? null;
     if (this.unit) return onPart(part);
-    const unit = part && this.unitOf(part);
+    const unit = (part && this.unitOf(part)) ?? this.unitNear(x, y);
     if (unit) onPlan(this.plan, unit);
+  }
+
+  /** The assembly in whose room a window position is, the smallest if there are several: nobody aims at a bolt. */
+  private unitNear(x: number, y: number): Unit | null {
+    const { width, height } = this.scene.screen;
+    const rooms = this.standing().flatMap(({ unit, box }) => {
+      const corners = cornersOf(box).map((corner) => corner.project(this.scene.camera));
+      const [across, up] = [corners.map((one) => ((one.x + 1) / 2) * width), corners.map((one) => ((1 - one.y) / 2) * height)];
+      const [left, right, top, bottom] = [Math.min(...across), Math.max(...across), Math.min(...up), Math.max(...up)];
+      return x > left - BESIDE && x < right + BESIDE && y > top - BESIDE && y < bottom + BESIDE ? [{ unit, size: (right - left) * (bottom - top) }] : [];
+    });
+    return rooms.sort((one, other) => one.size - other.size)[0]?.unit ?? null;
   }
 
   /** The mouse is over this place. */
@@ -225,9 +238,7 @@ export class Plans {
     const boxes = this.standing().map(({ box }) => box);
     const all = boxes.reduce((sum, box) => sum.union(box), new Box3());
     const headroom = (all.max.y - all.min.y) * (this.unit ? HEADROOM.parts : HEADROOM.units);
-    return boxes.flatMap(({ min, max }) =>
-      [min.x, max.x].flatMap((x) => [min.y, max.y + headroom].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z)))),
-    );
+    return boxes.flatMap((box) => cornersOf(box, headroom));
   }
 
   /** The room that everything with a name takes. */
@@ -261,4 +272,9 @@ export class Plans {
     const corner = this.tall ? new Vector3(CAR.side, 0, CAR.front + 0.1) : new Vector3(-CAR.side - 0.1, 0, CAR.front);
     this.names.show(this.scene.layout.plans.map((plan, index) => ({ name: plan.name, spot: this.middleOf(index).add(corner), kind: 'plan', onChoose: () => this.viewer.requests.onPlan(plan, null) })));
   }
+}
+
+/** The corners of a box with some more room above it. */
+function cornersOf({ min, max }: Box3, above = 0): Vector3[] {
+  return [min.x, max.x].flatMap((x) => [min.y, max.y + above].flatMap((y) => [min.z, max.z].map((z) => new Vector3(x, y, z))));
 }

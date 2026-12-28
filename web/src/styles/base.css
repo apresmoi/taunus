@@ -24,6 +24,7 @@
   --left: max(var(--gap), env(safe-area-inset-left));
   --right: max(var(--gap), env(safe-area-inset-right));
   color-scheme: dark;
+  accent-color: var(--accent);
   font: 13px/1.35 system-ui, sans-serif;
   color: var(--text);
 }

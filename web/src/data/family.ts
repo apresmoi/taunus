@@ -3,6 +3,7 @@
 import type { Car } from '../cars/types';
 import { FILES, LANG, t } from '../lang';
 import { loadTexts } from './json';
+import { loadOwn, MINE, type OwnTaunus, paintOf, useOwn } from './own-taunus';
 
 export interface Version {
   id: string;
@@ -61,7 +62,15 @@ let loading: Promise<Family> | null = null;
 
 /** The same for every car. */
 export function loadFamily(): Promise<Family> {
-  loading ??= loadTexts<Family>(`${FILES}family.json`);
+  loading ??= Promise.all([loadTexts<Family>(`${FILES}family.json`), loadOwn()]).then(([family, own]) => {
+    // The visitor's own paint is among the others, so that everything that names a paint can name it.
+    const add = (mine: OwnTaunus | null) => {
+      if (mine) family.colours[MINE] = paintOf(mine, family);
+    };
+    add(own);
+    useOwn.subscribe((state) => add(state.own));
+    return family;
+  });
   loading.catch(() => (loading = null));
   return loading;
 }
@@ -74,10 +83,11 @@ export interface Sold {
 }
 
 /** What the address of a car asks for, or else how it is shown first. Null for the one that greets people, in its own black. */
-export function soldAs({ versions }: Family, { id, first }: Car, asked: URLSearchParams): Sold | null {
+export function soldAs({ versions, colours }: Family, { id, first }: Car, asked: URLSearchParams): Sold | null {
   const own = versions.filter(({ car }) => car === id);
   const version = own.find((one) => one.id === asked.get('as')) ?? (first ? null : own[0]);
   if (!version) return null;
+  if (asked.get('colour') === MINE && colours[MINE]) return { version, colour: MINE };
   const colour = version.colours.find((one) => one === asked.get('colour')) ?? version.first ?? version.colours[0];
   return { version, colour };
 }

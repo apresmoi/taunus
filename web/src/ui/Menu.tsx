@@ -60,10 +60,19 @@ export function Choice({ onChoose, children }: { onChoose: () => void; children:
   );
 }
 
-/** Something to switch on or off, with a remark and a sign in a colour of its own. The menu stays open. */
+/** Something to switch on or off, with a remark and a sign in a colour of its own. The menu closes after it, because it lies over what changes. */
 export function Switch({ on, onSwitch, note, color, children }: { on: boolean; onSwitch: (on: boolean) => void; note?: string; color?: string; children: ReactNode }) {
+  const close = useCloseMenu();
   return (
-    <button type="button" aria-pressed={on} style={color ? ({ '--sign': color } as CSSProperties) : undefined} onClick={() => onSwitch(!on)}>
+    <button
+      type="button"
+      aria-pressed={on}
+      style={color ? ({ '--sign': color } as CSSProperties) : undefined}
+      onClick={() => {
+        close();
+        onSwitch(!on);
+      }}
+    >
       {children}
       {note && <span>{note}</span>}
     </button>

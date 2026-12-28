@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { useCar } from '../../cars/car';
 import { beside, t } from '../../lang';
 import { Choice, Menu, Switch } from '../../ui/Menu';
@@ -44,7 +44,9 @@ export function WholeCar() {
                 car={`${car.maker} ${car.name}, ${car.year}`}
                 mouse={t('Drag to turn, scroll to zoom, Shift-drag to move. Click a part to see what it is.')}
                 touch={t('Drag to turn, pinch to zoom, two fingers to move. Tap a part to see what it is.')}
-              />
+              >
+                {!car.has.mine && <Link to="models">{t('Is yours another one? Choose it')}</Link>}
+              </Hint>
             ))
           )}
         </>

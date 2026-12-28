@@ -27,7 +27,7 @@ export class RunningEngine {
     const { scene, state } = this.viewer;
     if (running === state.getState().running) return;
     this.angle = running ? 0 : null;
-    state.setState({ running, gear: null, bare: false });
+    state.setState({ running, gear: null, bare: running });
     scene.setGear('N');
     scene.setAngle(this.angle);
     this.show(running ? 'engine' : null);

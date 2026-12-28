@@ -11,8 +11,10 @@ const TEXT = /(?<![\w.$])t\(\s*(?:'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`(
 
 export type Lang = 'es' | 'en';
 
+const fileOf = (web: string) => join(web, '../lang/es/app.json');
+
 export function readWords(web: string): Record<string, string> {
-  const file = join(web, '../lang/es/app.json');
+  const file = fileOf(web);
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 }
 
@@ -35,7 +37,12 @@ export function words(lang: Lang): Plugin {
       [web, building, known] = [root, command === 'build', readWords(root)];
     },
     resolveId: (id) => (id === MODULE ? `\0${MODULE}` : undefined),
-    load: (id) => (id === `\0${MODULE}` ? `export const LANG = '${lang}'; export const WORDS = ${JSON.stringify(lang === 'es' ? known : {})};` : undefined),
+    load(id) {
+      if (id !== `\0${MODULE}`) return;
+      this.addWatchFile(fileOf(web));
+      known = readWords(web);
+      return `export const LANG = '${lang}'; export const WORDS = ${JSON.stringify(lang === 'es' ? known : {})};`;
+    },
     transform(code, id) {
       if (!id.startsWith(join(web, 'src')) || id.startsWith(join(web, 'src/lang')) || !/\.tsx?$/.test(id)) return;
       for (const text of textsIn(code)) if (!(text in known)) missing.set(text, relative(web, id));

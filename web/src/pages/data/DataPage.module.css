@@ -61,13 +61,18 @@
   color: var(--quiet);
 }
 
-.list header p {
+.about {
   max-width: 62ch;
-  margin-top: 8px;
+  margin-top: 28px;
+  color: var(--quiet);
 }
 
 .list > section {
   padding-top: 34px;
+}
+
+.list > header + section {
+  padding-top: 18px;
 }
 
 /* As high as each needs to be, in columns */

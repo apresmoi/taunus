@@ -30,7 +30,7 @@ const SECTIONS = [
 
 const loadTunePage = perCar(async (car) => {
   const [tuning, guide, mine] = await Promise.all([loadTuning(car), loadGuide(car), loadMine(car)]);
-  openTuningLog(tuning.steps, tuning.catalogue.tools);
+  openTuningLog(tuning.steps, tuning.catalogue.tools, car.has.mine);
   return { tuning, guide, mine };
 });
 
@@ -80,7 +80,7 @@ function TuneWorkspace() {
   const [saved, setSaved] = useState<{ stepId: string; beforeKey: string; token: number } | null>(null);
 
   const id = rawSection ?? '';
-  const showList = id === 'steps' && narrow;
+  const showList = narrow && (id === 'steps' || id === '');
   const activeSection =
     id === 'tools-owned' || id === 'mixture' || id === 'log' ? id : id === 'calculator' ? 'mixture' : 'steps';
   const isPendingSave = saved !== null && location.key === saved.beforeKey;

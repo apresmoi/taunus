@@ -25,6 +25,7 @@ test('a visitor’s own Taunus greets them the next time', async ({ page }) => {
   await page.getByRole('heading', { name: 'Every Taunus of the family' }).waitFor();
   test.skip(!(await own.count()), 'On the owner’s computer that is known.');
   await own.nth(8).click();
+  await page.waitForTimeout(500); // until it is kept
   await page.goto('./');
   await expect(page).toHaveURL(/1981-ghia-saloon\?as=ar-1981-l-saloon-4/);
 });

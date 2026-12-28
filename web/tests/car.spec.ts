@@ -4,6 +4,7 @@ test('the whole car opens, lights up its systems and comes apart', async ({ page
   await openCar(page);
   await page.getByRole('button', { name: 'Open', exact: true }).click();
   await page.getByRole('button', { name: /^Hood/ }).click();
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
   await expect(page.getByRole('button', { name: /^Hood/ })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
 
@@ -38,13 +39,24 @@ test('the engine runs, with and without the car, and shows what each gear turns'
   await openCar(page);
   await page.getByRole('button', { name: 'Run the engine' }).click();
   await expect(page.getByText('Compression')).toBeVisible();
-  await page.getByRole('button', { name: 'Without the car' }).click();
-  await expect(page.getByRole('button', { name: 'Without the car' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'With the car around it' }).click();
+  await expect(page.getByRole('button', { name: 'With the car around it' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Compression')).toBeVisible();
   await page.getByRole('button', { name: '3', exact: true }).click();
   await expect(page.getByText(/The engine turns 1\.\d+ times/)).toBeVisible();
   await page.getByRole('button', { name: 'Stop' }).click();
   await expect(page.getByText(/The engine turns/)).toBeHidden();
+});
+
+test('a part says what has to come off first, and takes it off', async ({ page }) => {
+  await openCar(page, '?part=water-pump');
+  const card = page.getByRole('region', { name: 'About this part' });
+  await card.getByText('What comes off first').click();
+  await expect(card.getByRole('listitem').first()).toHaveText('Fan');
+  await card.getByRole('button', { name: 'Take it off in 3D, step by step' }).click();
+  await expect(page.getByText('Water pump is off, 4 in all.')).toBeVisible();
+  await page.getByRole('button', { name: 'Put all back' }).click();
+  await expect(page.getByText('Water pump is off, 4 in all.')).toBeHidden();
 });
 
 test('an address leads to a place in the car', async ({ page }) => {

@@ -115,6 +115,7 @@
   .side[data-size='full'] {
     top: calc(var(--head) + 8px);
     height: auto;
+    background: var(--ink);
   }
 
   .card {

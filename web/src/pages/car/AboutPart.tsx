@@ -5,6 +5,7 @@ import { loadGuide } from '../../data/guide';
 import { PartCard } from '../../features/parts/PartCard';
 import { t } from '../../lang';
 import { keyOf } from '../../viewer/car/apart';
+import { isNarrow } from '../../ui/narrow';
 import { chosenIn } from './chosen';
 import { planPath, useCarState, useGo, useViewer, withPart } from './viewer';
 
@@ -30,7 +31,25 @@ export function AboutPart({ onPlans }: { onPlans: boolean }) {
   const { part, info } = chosen;
   const unit = part && viewer.plans.unitOf(part);
   const apart = unit ? [{ name: t('See it taken apart'), run: () => go(`${planPath(viewer.plans.planOf(unit), unit)}?part=${keyOf(part)}`) }] : [];
-  const actions = !part ? [] : onPlans ? [{ name: t('Show it in the car'), run: () => go(`?part=${keyOf(part)}`) }] : [...viewer.workbench.actionsFor(part), ...apart];
+  const close = () => setAddress((now) => withPart(now, null), { replace: true });
+  // On a phone the card would hide what comes off, and how to put it back.
+  const onCar = (part ? viewer.workbench.actionsFor(part) : []).map(({ name, run }) => ({
+    name,
+    run: () => {
+      run();
+      if (isNarrow()) close();
+    },
+  }));
+  const actions = !part ? [] : onPlans ? [{ name: t('Show it in the car'), run: () => go(`?part=${keyOf(part)}`) }] : [...onCar, ...apart];
+  const removal = guide.parts.find(({ id }) => id === info.id)?.removal;
+  const inTheWay = viewer.workbench.named(removal?.off ?? []);
+  const first = part && removal && {
+    parts: inTheWay.map((one) => ({ name: one.name, run: () => setAddress((now) => 'main' in one ? withPart(now, null, one.main) : withPart(now, keyOf(one)), { replace: true }) })),
+    run: () => {
+      viewer.takeOff([...inTheWay, viewer.scene.nextOff(part)]);
+      if (isNarrow()) close();
+    },
+  };
   const connected = !part ? [] : viewer.scene.connectedTo(part).slice(0, CONNECTED).map((other) => ({
     name: other.name,
     run: () => {
@@ -39,5 +58,5 @@ export function AboutPart({ onPlans }: { onPlans: boolean }) {
       else setAddress((now) => withPart(now, keyOf(other)), { replace: true });
     },
   }));
-  return <PartCard part={info} guide={guide} actions={actions} connected={connected} onProblem={({ id }) => go(`diagnose/${id}`)} onClose={() => setAddress((now) => withPart(now, null), { replace: true })} over={!onPlans} />;
+  return <PartCard part={info} guide={guide} actions={actions} connected={connected} first={onPlans ? undefined : first} onProblem={({ id }) => go(`diagnose/${id}`)} onClose={close} over={!onPlans} />;
 }

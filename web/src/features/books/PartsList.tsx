@@ -1,4 +1,4 @@
-import { figure, t } from '../../lang';
+import { beside, figure, t } from '../../lang';
 import { Fragment, useLayoutEffect, useRef } from 'react';
 import { type Ware, waresFor } from '../../data/shop';
 import { classes } from '../../ui/classes';
@@ -80,7 +80,7 @@ function Details({ part, book, shop, onMove }: Pick<PartsListProps, 'book' | 'sh
   const lines = (entries: Line[]) => <ul className={styles.lines}>{entries.map((line, index) => <Version key={index} line={line} onMove={onMove} />)}</ul>;
   return (
     <div className={styles.details}>
-      <p className={styles.spanish}>{part.spanish}</p>
+      {beside(part.other) && <p className={styles.other}>{beside(part.other)}</p>}
       {part.figure && !book.drawingOf(part) && part.section.drawings.length > 0 && <p className="quiet">{t('Not shown on the drawing.')}</p>}
       {fitting.length ? (
         <>

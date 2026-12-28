@@ -51,11 +51,11 @@ export function localised<T extends Named>(things: Both<T>[]): T[] {
   return speak(things) as T[];
 }
 
-/** Data with names in both languages, however deep they are in it, with those of the website. */
+/** Data with names in both languages, however deep they are in it, with those of the website. Other texts may have their Spanish beside them, too: `source_es`. */
 export function speak(data: unknown): unknown {
   if (Array.isArray(data)) return data.map(speak);
   if (!data || typeof data !== 'object' || Object.getPrototypeOf(data) !== Object.prototype) return data;
-  const { es, ...thing } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, speak(value)]));
+  const { es, ...thing } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, speak(LANG === 'es' ? (data as Record<string, unknown>)[`${key}_es`] ?? value : value)]));
   if (typeof es !== 'string') return thing;
   return { ...thing, name: LANG === 'es' ? es.charAt(0).toUpperCase() + es.slice(1) : thing.name, other: LANG === 'es' ? thing.name : es };
 }

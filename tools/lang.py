@@ -33,7 +33,7 @@ BOOK = """book.title book.subtitle book.about book.search book.missing.[].[0] ch
 SETS = {
     "guide": (PUBLISHED / "guide/guide.json", {
         "parts.[]": "Part of the car: {name} = {es}", "problems.[]": "Problem: {name} = {es}", "problems.[].checks.[]": "Check of the part “{part}”: {name}",
-    }, """note parts.[].does parts.[].where parts.[].values.[].what parts.[].values.[].value problems.[].stop problems.[].first
+    }, """note parts.[].does parts.[].where parts.[].removal.before.[] parts.[].removal.then parts.[].values.[].what parts.[].values.[].value problems.[].stop problems.[].first
         problems.[].checks.[].name problems.[].checks.[].do.[] problems.[].checks.[].good problems.[].checks.[].bad problems.[].checks.[].fix
         problems.[].checks.[].care"""),
     "circuits": (PUBLISHED / "circuits/circuits.json", {
@@ -75,7 +75,7 @@ SETS = {
     "owners-manual": (PRIVATE / "books/owner.json", {"pages.*": "Page {key} of the owner's manual"}, BOOK),
     "catalogue": (PRIVATE / "books/parts.json", {}, "chapters.* texts.[]"),
 }
-OWN = ("mine", "alignment", "noise", "microphones", "workshop-manual", "owners-manual", "catalogue", "own-names")
+OWN = ("mine", "alignment", "noise", "microphones", "workshop-manual", "owners-manual", "catalogue", "own-names", "fords", "pictures")
 NAMES = ("names", "own-names")  # the second for what is only on the owner's car
 APP = "app"
 SAID = re.compile(r"(?<![\w.$])t\(\s*(?:'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\$]|\\.)*)`)")  # as in web/plugins/words.ts
@@ -168,12 +168,27 @@ def named(data, known):
     return better(data)
 
 
+def fords(data, known):
+    """The parts that Ford fitted where the owner's car has something else, with the Spanish beside the English."""
+    if "fords" in data:
+        data["fords"]["parts"] = [{**part, "es": known[part["name"]], "source_es": known[part["source"]]} for part in data["fords"]["parts"]]
+    return data
+
+
+def draw():
+    """The drawings of what the recordings show, once more with Spanish words."""
+    known = read(memory("pictures"))
+    for file in (PRIVATE / "guide/findings").glob("*.svg"):
+        if ".es" not in file.suffixes:
+            file.with_suffix(".es.svg").write_text(re.sub(r"(<text[^>]*>)([^<]*)", lambda found: found[1] + (known.get(found[2]) or found[2].replace(".", ",")), file.read_text()))
+
+
 def publish():
     names, known = spanish(*NAMES), spanish()
     for file in [*NAMED, *(file for file, *_ in SETS.values())]:
         if file.exists():
             old = read(file)
-            if (new := named(old, names)) != old:
+            if (new := fords(named(old, names), read(memory("fords")))) != old:
                 write(file, new, separators=(",", ":"))
     for name, (file, _, texts) in SETS.items():
         if not file.exists():
@@ -189,6 +204,7 @@ def publish():
 
         write(file.with_suffix(".es.json"), walk(read(file), meet), separators=(",", ":"))
         print(f"{name}: " + (f"{len(missing)} texts have no Spanish yet" if missing else "all in Spanish"))
+    draw()
     if missing := {text for _, _, text in texts_of(APP)} - read(memory(APP)).keys():
         print(f"{APP}: {len(missing)} texts have no Spanish yet")
 

@@ -2761,7 +2761,7 @@
      "detail": "To regulator S"
     }
    ],
-   "say": "Check terminal markings before connecting.",
+   "say": "These are Ford's colours for 1974 to 1980. No diagram of the later cars was found, so on a car from 1981 on follow each wire before you connect it.",
    "part": "alternator"
   },
   {
@@ -2792,7 +2792,8 @@
      "detail": "To coil during cranking"
     }
    ],
-   "part": "starter-motor"
+   "part": "starter-motor",
+   "say": "These are Ford's colours for 1974 to 1980. No diagram of the later cars was found, so on a car from 1981 on follow each wire before you connect it."
   },
   {
    "id": "coil-wires",
@@ -2829,7 +2830,8 @@
      "detail": "To distributor"
     }
    ],
-   "part": "ignition-coil"
+   "part": "ignition-coil",
+   "say": "These are Ford's colours for 1974 to 1980. No diagram of the later cars was found, so on a car from 1981 on follow each wire before you connect it."
   },
   {
    "id": "light-wires",
@@ -2868,7 +2870,7 @@
      "detail": "To body"
     }
    ],
-   "say": "Colours follow the circuit key for figure 257 referenced on manual page 273.",
+   "say": "These are Ford's colours for 1974 to 1980. No diagram of the later cars was found, so on a car from 1981 on follow each wire before you connect it.",
    "part": "headlamps"
   },
   {

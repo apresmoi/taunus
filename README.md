@@ -21,9 +21,9 @@ Then it is at http://localhost:4180.
 | **Diagnose** | from what you notice to the cause, one check after the other |
 | **Data** | the figures that one looks up again and again: torques, gaps, belts, fuses, wire colours |
 | **Tune-up** | engine and carburettor checks with the tools you have. Your readings stay in your browser |
-| **Models** | every Taunus of the family with its colours. Those with a 3D body open in the colour that you pick |
+| **Models** | every Taunus of the family with its colours. Those with a 3D body open in the colour that you pick. **Yours, as it is** makes one look like your own: the colour and the seats out of your photos, burnt paint, rust and patches with a brush. It all stays in your browser |
 
-The field at the top finds all of it, in English or Spanish. The card of every part has Ford's number, figures, faults, and words to search for it on MercadoLibre and Google. Every view has an address of its own, such as `/1983-gt-coupe/plans/engine/pistons`, and the same one behind `/en` in English.
+The field at the top finds all of it, in English or Spanish. The card of every part has Ford's number, figures, what has to come off first, faults, and words to search for it on MercadoLibre and Google. Every view has an address of its own, such as `/1983-gt-coupe/plans/engine/pistons`, and the same one behind `/en` in English.
 
 The black GT SP5 that greets you is modelled after a real car, with Ford's own parts wherever that one has something else. The other three bodies come from Ford's dimensioned drawings and photos.
 
@@ -48,7 +48,7 @@ What is known about one particular car stays out of all this. It has a folder of
 | --- | --- |
 | `car.json` | what it is: year, engine, trim. Also for choosing the right part numbers |
 | `models/` | true-size models of its parts, built by scripts |
-| `guide/` | the diagnosis: problems, checks, parts |
+| `guide/` | the diagnosis: problems, checks, parts, and what has to come off before each (`removal.json`) |
 | `circuits/` | the electrical circuits |
 | `tuning/` | engine checks, mixture, tools and prices |
 | `search/` | words for looking up each part on the web, and the sizes of hoses, belts and cables |

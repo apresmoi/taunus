@@ -1,5 +1,6 @@
 // The addresses of the website. Each is about one car, such as /1983-gt-coupe/plans/engine/cylinder-head.
 
+import { Suspense } from 'react';
 import { createBrowserRouter } from 'react-router';
 import { AboutCar } from './AboutCar';
 import { Cars } from './Cars';
@@ -11,7 +12,14 @@ const car = () => import('../pages/car');
 
 export const router = createBrowserRouter(
   [
-    { path: '/', element: <Cars /> },
+    {
+      path: '/',
+      element: (
+        <Suspense>
+          <Cars />
+        </Suspense>
+      ),
+    },
     {
       path: '/:car',
       element: <AboutCar />,
@@ -25,6 +33,7 @@ export const router = createBrowserRouter(
             { path: 'plans/:plan?/:unit?', lazy: async () => ({ Component: (await car()).FloorPlans }) },
             { path: 'diagnose/seen/:finding', lazy: async () => ({ Component: (await car()).Diagnose }) },
             { path: 'diagnose/:problem?', lazy: async () => ({ Component: (await car()).Diagnose }) },
+            { path: 'yours', lazy: async () => ({ Component: (await car()).Yours }) },
             { path: 'compare/:thing?', lazy: async () => ({ Component: (await car()).Compare }) },
             { path: 'microphones/:place?', lazy: async () => ({ Component: (await car()).Microphones }) },
           ],

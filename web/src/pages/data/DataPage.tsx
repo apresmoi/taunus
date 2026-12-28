@@ -42,7 +42,6 @@ function Quick() {
         <section ref={list} className={styles.list}>
           <header>
             <h1>{t('Quick answers')}</h1>
-            <p>{about}</p>
           </header>
           {parts.map(({ id, name, other, answers }) => (
             <section key={id} id={`group-${id}`} aria-label={name}>
@@ -56,6 +55,7 @@ function Quick() {
               </div>
             </section>
           ))}
+          <p className={styles.about}>{about}</p>
         </section>
       </main>
     </>

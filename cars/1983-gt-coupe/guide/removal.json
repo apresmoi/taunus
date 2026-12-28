@@ -1,0 +1,1487 @@
+{
+ "parts": [
+  {
+   "id": "battery",
+   "before": [],
+   "off": [],
+   "then": "Switch everything off. Disconnect negative first, then positive, undo the hold-down and lift the battery upright. Reconnect negative last.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "starter-motor",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Label and disconnect the solenoid leads. Support the starter, free the loom clip from the top bolt and undo the mounting bolts at the bell housing.",
+   "source": [
+    "manual 43",
+    "general"
+   ]
+  },
+  {
+   "id": "alternator",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [
+    "fan-belt"
+   ],
+   "then": "Slacken the adjuster and pivot to slip the belt off the alternator alone. Label and disconnect the wires, support the housing and withdraw both bolts.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "alternator-belt",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "If fitted, slacken and slip off the outer belts first, power steering before A/C."
+   ],
+   "off": [],
+   "then": "Loosen the alternator pivot and adjusting strap. Swing the alternator in, slip the belt off the three pulleys and feed it past the fan one blade at a time.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "ignition-coil",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [],
+   "then": "Mark the wires by terminal and pull the centre lead by its boot. Disconnect the small terminals and loosen the strap to slide the coil out.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "distributor",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [],
+   "then": "Release the cap fasteners and lift the cap with the leads in place. Pull the rotor straight up without disturbing the distributor clamp.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "ignition-module",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [
+    "distributor-cap",
+    "distributor-rotor"
+   ],
+   "then": "With electronic ignition, if fitted, trace the pickup wires before unplugging them. Undo the module screws and release the cable grommet. Earlier units may have points instead.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "vacuum-advance",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [
+    "distributor-cap",
+    "distributor-rotor"
+   ],
+   "then": "Pull the hose off the vacuum unit. Free the rod from the moving plate, save its clip and undo the housing screws.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "spark-plugs",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [],
+   "then": "Label the leads and pull each boot clear. Clean around each plug and unscrew it with a plug socket. Start the threads by hand on refitting.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "air-filter",
+   "before": [],
+   "off": [
+    "air-filter-wing-nuts",
+    "air-filter-lid"
+   ],
+   "then": "Lift the element straight out. To remove the housing too, disconnect the breather and air duct and release the base fasteners. Cover the carburettor mouth.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "carburettor",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container."
+   ],
+   "off": [
+    "air-filter-housing"
+   ],
+   "then": "Disconnect the fuel and vacuum lines and throttle linkage. Release the choke cable or, with automatic choke if fitted, drain below the housing and disconnect both coolant hoses. Undo the base nuts and lift straight up. Fit a new base gasket.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "automatic-choke",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [
+    "air-filter-housing"
+   ],
+   "then": "On the coolant-heated choke, if fitted, mark the housing position and detach both hoses. Undo the retaining screws and disengage the spring from the lever. The manual choke uses a cable.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "accelerator-pump",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container."
+   ],
+   "off": [
+    "air-filter-housing"
+   ],
+   "then": "On a diaphragm pump, free the operating link. Hold the cover against spring pressure while backing out its screws. Lift out the spring and diaphragm, noting their order.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "float-valve",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container."
+   ],
+   "off": [
+    "air-filter-housing"
+   ],
+   "then": "Disconnect the feed and undo the six lid screws on the manual’s Solex or Galileo. Free the Solex choke rod or Galileo return spring as you lift the lid. Lift out the float and remove the needle and seat. Check the linkage on later automatic chokes and renew the lid gasket.",
+   "source": [
+    "manual 146",
+    "manual 147",
+    "general"
+   ]
+  },
+  {
+   "id": "throttle-cable",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [
+    "air-filter-housing"
+   ],
+   "then": "Note the adjuster position, slacken the cable and unhook the end at the carburettor. Free the outer casing, disconnect the pedal end and pass the cable through the bulkhead.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "inlet-manifold",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container.",
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [
+    "air-filter-housing",
+    "carburettor-body"
+   ],
+   "then": "Detach the PCV, vacuum and coolant hoses. Undo eight bolts and lift the manifold away from the head. Use a new gasket.",
+   "source": [
+    "manual 49",
+    "general"
+   ]
+  },
+  {
+   "id": "crankcase-breather",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [],
+   "then": "Free the large hose at the separator and the upper one at the inlet manifold. Take both hoses out together and undo the two clamps on the PCV valve. The separator is a press fit in the block.",
+   "source": [
+    "manual 45",
+    "general"
+   ]
+  },
+  {
+   "id": "fuel-pump",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container."
+   ],
+   "off": [],
+   "then": "Mark and plug the inlet and outlet. Ease the mounting bolts out evenly against the lever spring and draw the arm out of the block. Fit a new gasket.",
+   "source": [
+    "manual 115",
+    "general"
+   ]
+  },
+  {
+   "id": "fuel-filter",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container."
+   ],
+   "off": [],
+   "then": "Mark the flow towards the pump and identify the return if fitted. Release the clamps and plug the hoses as you slip them off.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "fuel-tank",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container.",
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Drain the tank safely and support it on a broad cradle. Disconnect the sender, fuel lines, vent and filler neck. Undo both straps and lower the tank slowly.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "fuel-sender",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Work cold in a ventilated area away from sparks or flames and catch the petrol in an approved container.",
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Drain below the sender opening and unplug the wires. Disconnect any lines on the flange and release the locking ring with a non-sparking tool. Angle the float out and renew the seal.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "water-pump",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [
+    "fan",
+    "fan-belt",
+    "water-pump-pulley"
+   ],
+   "then": "Disconnect the lower radiator hose and the heater return hose. Note which of the three bolts is longer before unbolting the pump and lifting it away. Fit a new gasket.",
+   "source": [
+    "manual 121",
+    "general"
+   ]
+  },
+  {
+   "id": "radiator",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [],
+   "then": "Unbolt the shroud and rest it over the fan. Disconnect both large hoses and the overflow hose. Support the radiator, undo its mountings and lift it clear of the fan and the A/C condenser if fitted.",
+   "source": [
+    "manual 44",
+    "general"
+   ]
+  },
+  {
+   "id": "fan-shroud",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [
+    "fan"
+   ],
+   "then": "Undo the bolts around the radiator frame and lift the shroud out. For engine mount work just unbolt it and leave it loose around the fan.",
+   "source": [
+    "manual 44",
+    "general"
+   ]
+  },
+  {
+   "id": "thermostat",
+   "before": [
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [
+    "thermostat-housing"
+   ],
+   "then": "Detach the upper hose at the outlet elbow before unbolting it. Note which way the thermostat faces and lift it out of its seat. Renew the housing gasket.",
+   "source": [
+    "manual 51",
+    "general"
+   ]
+  },
+  {
+   "id": "core-plugs",
+   "before": [
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [],
+   "then": "Access depends on the plug, with the rear one potentially requiring gearbox and flywheel removal. Drill a 12 mm hole in the plug only and draw it out with a slide hammer. Seal the new plug and drive it just past the chamfer, flange out.",
+   "source": [
+    "manual 64",
+    "general"
+   ]
+  },
+  {
+   "id": "engine-mounts",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Unbolt the shroud from the radiator and support the engine from above. Remove the top and bottom nuts on each rubber mount. Lift the engine only enough to slide the mounts free.",
+   "source": [
+    "manual 44",
+    "general"
+   ]
+  },
+  {
+   "id": "timing-cover",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [],
+   "then": "Undo the four cover bolts and save the rubber spacers. Ease the cover forward and lift it out. If clearance is tight, the fan and pump pulley may need to come off.",
+   "source": [
+    "manual 41",
+    "manual 51",
+    "general"
+   ]
+  },
+  {
+   "id": "timing-belt",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Set No. 1 at compression TDC and keep the crankshaft and camshaft still once the belt is off."
+   ],
+   "off": [
+    "timing-cover"
+   ],
+   "then": "Check the cam and distributor marks. Remove the tensioner plate bolt and back the pivot off one turn. Hold the spring back with the tensioner lever and lock the pivot before sliding the belt straight off. Check whether the crank pulley obstructs the lower guide.",
+   "source": [
+    "manual 40",
+    "manual 41",
+    "manual 49",
+    "manual 51",
+    "general"
+   ]
+  },
+  {
+   "id": "crankshaft-pulley",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "If fitted, slacken and slip off the outer belts first, power steering before A/C."
+   ],
+   "off": [
+    "fan-belt"
+   ],
+   "then": "Hold the crankshaft with a suitable locking tool and undo the centre bolt and washer. Draw the pulley off by its hub and watch for the key.",
+   "source": [
+    "manual 54",
+    "general"
+   ]
+  },
+  {
+   "id": "front-oil-seals",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Set No. 1 at compression TDC and keep the crankshaft and camshaft still once the belt is off."
+   ],
+   "off": [
+    "timing-cover",
+    "timing-belt"
+   ],
+   "then": "Pull only the sprocket in front of the leaking seal. For the crankshaft, first free the accessory belts and pulley and save the key. Use a seal puller and press the new seal in square.",
+   "source": [
+    "manual 49",
+    "manual 52",
+    "manual 54",
+    "general"
+   ]
+  },
+  {
+   "id": "valve-cover",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [
+    "oil-filler-cap",
+    "spark-plug-lead-1",
+    "spark-plug-lead-2",
+    "spark-plug-lead-3",
+    "spark-plug-lead-4"
+   ],
+   "then": "Free the breather hose and undo eight bolts. Lift the cover without prying on the sealing face and renew the gasket.",
+   "source": [
+    "manual 45",
+    "general"
+   ]
+  },
+  {
+   "id": "lash-adjusters",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [
+    "oil-filler-cap",
+    "spark-plug-lead-1",
+    "spark-plug-lead-2",
+    "spark-plug-lead-3",
+    "spark-plug-lead-4",
+    "valve-cover"
+   ],
+   "then": "For each adjuster turn the engine clockwise until its cam lobe points up. Use the valve spring lever to unload and slip out the follower. Lift the adjuster from its bore and keep each pair together.",
+   "source": [
+    "manual 45",
+    "manual 46",
+    "general"
+   ]
+  },
+  {
+   "id": "valve-stem-seals",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [
+    "oil-filler-cap",
+    "spark-plug-lead-1",
+    "spark-plug-lead-2",
+    "spark-plug-lead-3",
+    "spark-plug-lead-4",
+    "valve-cover"
+   ],
+   "then": "Remove the corresponding follower and plug and secure the piston at compression TDC. Hold the valves closed with at least 70 psi through a plug adapter. Compress the spring with the lever, remove the keepers, retainer and spring and lift off the seal. Keep the valve supported until the new seal and keepers are in place.",
+   "source": [
+    "manual 45",
+    "manual 46",
+    "manual 48",
+    "manual 49",
+    "general"
+   ]
+  },
+  {
+   "id": "head-gasket",
+   "before": [
+    "Disconnect the negative battery clamp and cap the fuel line away from sparks or flames.",
+    "Drain the coolant with the engine cold.",
+    "Set No. 1 at compression TDC and keep the crankshaft and camshaft still once the belt is off."
+   ],
+   "off": [
+    "air-filter-housing",
+    "oil-filler-cap",
+    "spark-plug-lead-1",
+    "spark-plug-lead-2",
+    "spark-plug-lead-3",
+    "spark-plug-lead-4",
+    "valve-cover",
+    "exhaust-manifold",
+    "carburettor-body",
+    "intake-manifold",
+    "timing-cover",
+    "thermostat-housing",
+    "thermostat",
+    "timing-belt",
+    "head-bolts",
+    "cylinder-head"
+   ],
+   "then": "The carburettor can stay on the inlet manifold as it comes away. Undo the ten head bolts progressively in reverse tightening order and lift the head with help. Peel off the gasket and fit a new 2.3 gasket with “FRENTE ARRIBA” up at the front.",
+   "source": [
+    "manual 45",
+    "manual 49",
+    "manual 51",
+    "manual 52",
+    "manual 114",
+    "general"
+   ]
+  },
+  {
+   "id": "valves",
+   "before": [
+    "Disconnect the negative battery clamp and cap the fuel line away from sparks or flames.",
+    "Drain the coolant with the engine cold.",
+    "Set No. 1 at compression TDC and keep the crankshaft and camshaft still once the belt is off."
+   ],
+   "off": [
+    "air-filter-housing",
+    "oil-filler-cap",
+    "spark-plug-lead-1",
+    "spark-plug-lead-2",
+    "spark-plug-lead-3",
+    "spark-plug-lead-4",
+    "valve-cover",
+    "exhaust-manifold",
+    "carburettor-body",
+    "intake-manifold",
+    "timing-cover",
+    "thermostat-housing",
+    "thermostat",
+    "timing-belt",
+    "head-bolts",
+    "cylinder-head"
+   ],
+   "then": "Secure the head on a stand and remove the followers. Compress each spring, lift out the keepers and slowly release the tool. Remove the retainer, spring and seal and slide the valve out towards the chamber. Keep sets in order and use new stem seals and a new head gasket.",
+   "source": [
+    "manual 45",
+    "manual 46",
+    "manual 49",
+    "manual 51",
+    "manual 52",
+    "manual 95",
+    "manual 118",
+    "general"
+   ]
+  },
+  {
+   "id": "camshaft",
+   "before": [
+    "Disconnect the negative battery clamp and cap the fuel line away from sparks or flames.",
+    "Drain the coolant with the engine cold.",
+    "Set No. 1 at compression TDC and keep the crankshaft and camshaft still once the belt is off."
+   ],
+   "off": [
+    "air-filter-housing",
+    "oil-filler-cap",
+    "spark-plug-lead-1",
+    "spark-plug-lead-2",
+    "spark-plug-lead-3",
+    "spark-plug-lead-4",
+    "valve-cover",
+    "exhaust-manifold",
+    "carburettor-body",
+    "intake-manifold",
+    "timing-cover",
+    "thermostat-housing",
+    "thermostat",
+    "timing-belt",
+    "head-bolts",
+    "cylinder-head"
+   ],
+   "then": "On the bench unload and remove the followers, then pull the cam sprocket and front seal. Undo the two rear thrust plate bolts and remove the plate. Slide the camshaft forward without scoring the bearings. Renew the seal and head gasket.",
+   "source": [
+    "manual 45",
+    "manual 46",
+    "manual 49",
+    "manual 51",
+    "manual 52",
+    "manual 54",
+    "manual 96",
+    "manual 117",
+    "general"
+   ]
+  },
+  {
+   "id": "oil-sump",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Drain the engine oil."
+   ],
+   "off": [
+    "starter-motor"
+   ],
+   "then": "Remove the splash shield and undo the sump flange bolts. Lower the pan clear of the pickup. If the crossmember limits travel, support the engine from above before lifting it slightly. Renew both side gaskets and both end seals.",
+   "source": [
+    "manual 61",
+    "manual 62",
+    "general"
+   ]
+  },
+  {
+   "id": "oil-pump",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Drain the engine oil."
+   ],
+   "off": [
+    "starter-motor",
+    "oil-pan"
+   ],
+   "then": "Remove the two pump bolts and the pickup nut on the third main bearing cap. Lower the pump with the pickup, watching the drive shaft. Prime the pump and renew the sump seals and gaskets.",
+   "source": [
+    "manual 61",
+    "manual 62",
+    "manual 64",
+    "manual 95",
+    "general"
+   ]
+  },
+  {
+   "id": "oil-filter",
+   "before": [
+    "Let the engine cool completely."
+   ],
+   "off": [],
+   "then": "Set a tray underneath and loosen the filter with a filter wrench. Unscrew it and make sure the old seal comes away. Oil the new seal and tighten by hand.",
+   "source": [
+    "manual 64",
+    "manual 115",
+    "general"
+   ]
+  },
+  {
+   "id": "exhaust-headers",
+   "before": [
+    "Let the engine cool completely.",
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Support the front pipe and separate the joint below the manifold. Undo the manifold fasteners at the cylinder head and withdraw the manifold. SP headers, if fitted, may need extra room below for the collector. Renew the exhaust gaskets.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "exhaust-system",
+   "before": [
+    "Let the engine cool completely.",
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Support each silencer before releasing its hangers. Undo the clamps or flanges at the section joints and work from the tail pipe forward. Renew disturbed sealing rings.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "gear-lever",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot"
+   ],
+   "then": "Select neutral and take the knob off before lifting the boot. On the five-speed, if fitted, undo the three flange screws and lift the lever out. On the manual’s four-speed, remove the reversing switch, bend back the tabs and unscrew the plastic nut.",
+   "source": [
+    "manual 153",
+    "general"
+   ]
+  },
+  {
+   "id": "clutch-cable",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Back off the adjuster until the cable hangs loose and unhook it from the fork. Release the pedal end and the bulkhead fitting. Pull the cable through, noting its route.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "gearbox-mount",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Support the gearbox on a jack with a wooden pad. Undo four crossmember bolts and the central mount bolt. Lower the crossmember and remove the two bolts holding the rubber mount to its bracket.",
+   "source": [
+    "manual 44",
+    "general"
+   ]
+  },
+  {
+   "id": "propeller-shaft",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Mark the flanges, support both halves and undo the four bolts at the axle. Remove the two centre support bolts and save the shims by side. Free the front coupling if fitted, slide the yoke rearwards and plug the gearbox tail.",
+   "source": [
+    "manual 183",
+    "general"
+   ]
+  },
+  {
+   "id": "flexible-coupling",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Support the front shaft and mark both flanges. On the six-bolt coupling, if fitted, record which way each bolt faces before undoing them. Ease the shaft back and lift the rubber disc out.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "centre-bearing",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [
+    "propshaft-rear",
+    "propshaft-front"
+   ],
+   "then": "Mark the shaft halves before separating them. On the manual’s constant-velocity joint undo six flange bolts, then remove the centre bolt, spring washer and U-shaped spacer. Pull the flange, rubber support and housing clear and use a bearing puller. Check the joint type on later shafts.",
+   "source": [
+    "manual 183",
+    "manual 186",
+    "general"
+   ]
+  },
+  {
+   "id": "gearbox-rear-seal",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [
+    "propshaft-rear",
+    "propshaft-front"
+   ],
+   "then": "Catch oil from the extension and pull the seal without scratching the bore. Oil the new lip and drive the seal in square. Check the oil level afterwards.",
+   "source": [
+    "manual 183",
+    "general"
+   ]
+  },
+  {
+   "id": "gearbox",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount"
+   ],
+   "then": "On the four-speed remove the reversing switch too. The five-speed lever, if fitted, has three screws. Undo the bell housing bolts, lowering the supported unit slightly for access. Slide straight back until the input shaft clears the clutch.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "general"
+   ]
+  },
+  {
+   "id": "release-bearing",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount",
+    "gearbox-case",
+    "bell-housing"
+   ],
+   "then": "Free the bearing clips from the fork and slide the bearing along the guide sleeve. Check the clip arrangement on the five-speed if fitted.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "general"
+   ]
+  },
+  {
+   "id": "release-fork",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount",
+    "gearbox-case",
+    "bell-housing",
+    "clutch-release-bearing"
+   ],
+   "then": "Release the spring clip at the pivot and angle the fork out through the bell housing opening. Check how the clip seats on the five-speed if fitted.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "general"
+   ]
+  },
+  {
+   "id": "gearbox-front-seal",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount",
+    "gearbox-case",
+    "bell-housing",
+    "clutch-release-bearing"
+   ],
+   "then": "Drain the gearbox and unbolt the input bearing retainer. Pull the seal from the retainer and press in a new one. Check the retainer design on the five-speed if fitted.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "manual 158",
+    "manual 159",
+    "general"
+   ]
+  },
+  {
+   "id": "pressure-plate",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount",
+    "gearbox-case",
+    "bell-housing"
+   ],
+   "then": "Support the disc with a centring tool. Release the six bolts a little at a time in a criss-cross pattern to unload the spring. Lift the cover and pressure plate off together.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "manual 59",
+    "general"
+   ]
+  },
+  {
+   "id": "clutch-disc",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount",
+    "gearbox-case",
+    "bell-housing",
+    "clutch-pressure-plate"
+   ],
+   "then": "Keep the disc centred while easing the six pressure plate bolts out evenly. Lift the disc off the flywheel and note which side faces the gearbox. Keep both faces free of oil.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "manual 59",
+    "manual 123",
+    "general"
+   ]
+  },
+  {
+   "id": "pilot-bearing",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount",
+    "gearbox-case",
+    "bell-housing",
+    "clutch-pressure-plate",
+    "clutch-disc"
+   ],
+   "then": "Use a blind bearing puller in the crankshaft bore. On the bearing shown in the manual the yellow end of the replacement faces the gearbox.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "manual 59",
+    "manual 123",
+    "general"
+   ]
+  },
+  {
+   "id": "flywheel",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Chock the wheels and support the car on stands.",
+    "Support the engine separately and strap the gearbox to a transmission jack before releasing the clutch cable, wiring and speedometer drive."
+   ],
+   "off": [
+    "gear-knob",
+    "gear-lever-boot",
+    "gear-lever",
+    "propshaft-rear",
+    "propshaft-front",
+    "clutch-fork-boot",
+    "starter-motor",
+    "gearbox-crossmember",
+    "gearbox-mount",
+    "gearbox-case",
+    "bell-housing",
+    "clutch-pressure-plate",
+    "clutch-disc"
+   ],
+   "then": "Lock the ring gear with a flywheel tool. Support the weight, undo the six crankshaft bolts and draw the flywheel straight off the flange.",
+   "source": [
+    "manual 44",
+    "manual 153",
+    "manual 154",
+    "manual 183",
+    "manual 59",
+    "general"
+   ]
+  },
+  {
+   "id": "axle-cover",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Place a drain pan under the differential and make sure the filler plug opens first. Loosen the ten bolts, leaving the top ones loose until the oil drains. Remove the cover and renew the gasket.",
+   "source": [
+    "manual 209",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-pedal",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [],
+   "then": "Remove the lower dash cover and control the return spring as you unhook it. Remove the split pin, pushrod pin and bushes. Release the shaft circlip and slide the shaft just far enough to free the washer and pedal. Fit a new split pin.",
+   "source": [
+    "manual 337",
+    "general"
+   ]
+  },
+  {
+   "id": "master-cylinder",
+   "before": [
+    "Catch the brake fluid, protect the paint and plug open lines.",
+    "After assembly, bleed the brakes and check for leaks and a firm pedal before moving the car."
+   ],
+   "off": [],
+   "then": "Disconnect the two outlet unions. Remove the nuts and spring washers at the servo and pull the master cylinder forward. Empty the reservoirs into a suitable container.",
+   "source": [
+    "manual 344",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-fluid-reservoir",
+   "before": [
+    "Catch the brake fluid, protect the paint and plug open lines.",
+    "After assembly, bleed the brakes and check for leaks and a firm pedal before moving the car."
+   ],
+   "off": [
+    "brake-master-cylinder"
+   ],
+   "then": "On the bench drain the reservoirs and take the caps off. Undo the screw and plate inside the bottom of each reservoir. Lift the reservoirs off and renew the rubber rings.",
+   "source": [
+    "manual 344",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-booster",
+   "before": [
+    "Disconnect the negative battery clamp and pump the pedal with the engine off to exhaust the vacuum.",
+    "Catch the brake fluid, protect the paint and plug open lines.",
+    "After assembly, bleed the brakes and check for leaks and a firm pedal before moving the car."
+   ],
+   "off": [
+    "brake-master-cylinder"
+   ],
+   "then": "Remove the split pin and pushrod pin at the pedal and detach the vacuum hose. Undo the four bulkhead nuts and lift out the servo with its bracket. Renew the split pin.",
+   "source": [
+    "manual 344",
+    "manual 346",
+    "manual 347",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-hoses",
+   "before": [
+    "Chock the wheels and support the car on stands.",
+    "Catch the brake fluid, protect the paint and plug open lines.",
+    "After assembly, bleed the brakes and check for leaks and a firm pedal before moving the car."
+   ],
+   "off": [],
+   "then": "Use two spanners to keep the hose from twisting as you disconnect both unions. At the front pull the bracket clip. At the rear undo the nuts and washers at the floor and axle brackets.",
+   "source": [
+    "manual 356",
+    "manual 358",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-pads",
+   "before": [
+    "Chock the wheels and support the car on stands.",
+    "Keep brake dust damp and leave the pedal alone while the brake is apart."
+   ],
+   "off": [
+    "wheel-front-left"
+   ],
+   "then": "Remove the clips and pins, then the anti-rattle springs. Change one pad at a time, easing the pistons back evenly and watching the fluid level. Replace pads on both wheels and pump the pedal firm before moving.",
+   "source": [
+    "manual 337",
+    "manual 339",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-calipers",
+   "before": [
+    "Chock the wheels and support the car on stands.",
+    "Catch the brake fluid, protect the paint and plug open lines.",
+    "After assembly, bleed the brakes and check for leaks and a firm pedal before moving the car."
+   ],
+   "off": [
+    "wheel-front-left"
+   ],
+   "then": "For full removal disconnect the pipe at the back. Flatten the locking tabs and undo both mounting bolts. For hub work alone hang the caliper from a hook with the pipe connected.",
+   "source": [
+    "manual 339",
+    "manual 341",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-discs",
+   "before": [
+    "Chock the wheels and support the car on stands.",
+    "Keep brake dust damp and leave the pedal alone while the brake is apart."
+   ],
+   "off": [
+    "wheel-front-left",
+    "front-brake-caliper-left",
+    "front-hub-nut-left",
+    "front-hub-left"
+   ],
+   "then": "Hang the caliper clear with the line connected and catch the outer bearing as the hub slides off. Unbolt the disc from the back of the hub on the bench. Renew the split pin and set bearing play on assembly.",
+   "source": [
+    "manual 339",
+    "manual 341",
+    "general"
+   ]
+  },
+  {
+   "id": "front-wheel-bearings",
+   "before": [
+    "Chock the wheels and support the car on stands.",
+    "Keep brake dust damp and leave the pedal alone while the brake is apart.",
+    "Work on the left side shown here or mirror the steps on the right."
+   ],
+   "off": [
+    "wheel-front-left",
+    "front-brake-caliper-left",
+    "front-hub-nut-left",
+    "front-hub-left"
+   ],
+   "then": "Support the caliper without straining the hose. Catch the outer bearing and remove the inner grease seal to lift out the inner bearing. Replace worn bearings with their cups, renew the seal and split pin and set the play.",
+   "source": [
+    "manual 339",
+    "manual 341",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-drums",
+   "before": [
+    "Chock the front wheels, support the rear on stands and release the handbrake.",
+    "Keep brake dust damp and leave the pedal alone while the brake is apart.",
+    "Work on the left side shown here or mirror the steps on the right."
+   ],
+   "off": [
+    "wheel-rear-left"
+   ],
+   "then": "Release any retaining clips on the studs and draw the drum straight off. If a wear ridge catches the shoes, back off the adjuster where access allows.",
+   "source": [
+    "manual 358",
+    "general"
+   ]
+  },
+  {
+   "id": "rear-brake-shoes",
+   "before": [
+    "Chock the front wheels, support the rear on stands and release the handbrake.",
+    "Keep brake dust damp and leave the pedal alone while the brake is apart."
+   ],
+   "off": [
+    "wheel-rear-left",
+    "rear-brake-drum-left"
+   ],
+   "then": "Restrain the wheel cylinder pistons with the proper clamp. Unhook the return and adjuster springs and handbrake cable. Turn the hold-down caps and lift the shoes out with the adjuster. Replace linings on both sides.",
+   "source": [
+    "manual 358",
+    "manual 360",
+    "general"
+   ]
+  },
+  {
+   "id": "brake-adjusters",
+   "before": [
+    "Chock the front wheels, support the rear on stands and release the handbrake.",
+    "Keep brake dust damp and leave the pedal alone while the brake is apart.",
+    "Work on the left side shown here or mirror the steps on the right."
+   ],
+   "off": [
+    "wheel-rear-left",
+    "rear-brake-drum-left"
+   ],
+   "then": "Clamp the wheel cylinder pistons and photograph the springs before unhooking them. Release the shoe retainers and separate the adjuster from the shoes. From 1981 look for a toothed pawl or a replacement cylinder with its own adjuster.",
+   "source": [
+    "manual 358",
+    "manual 360",
+    "general"
+   ]
+  },
+  {
+   "id": "wheel-cylinders",
+   "before": [
+    "Chock the front wheels, support the rear on stands and release the handbrake.",
+    "Catch the brake fluid, protect the paint and plug open lines.",
+    "After assembly, bleed the brakes and check for leaks and a firm pedal before moving the car."
+   ],
+   "off": [
+    "wheel-rear-left",
+    "rear-brake-drum-left",
+    "rear-brake-springs-left",
+    "rear-brake-shoe-front-left",
+    "rear-brake-shoe-rear-left"
+   ],
+   "then": "Disconnect the two pipes on the left cylinder or the single pipe on the right. Remove the mounting bolts and spring washers and lift the cylinder off the backing plate. Keep fluid off the linings.",
+   "source": [
+    "manual 358",
+    "manual 360",
+    "general"
+   ]
+  },
+  {
+   "id": "handbrake-cable",
+   "before": [
+    "Chock the front wheels, support the rear on stands and release the handbrake.",
+    "Keep brake dust damp and leave the pedal alone while the brake is apart."
+   ],
+   "off": [
+    "wheel-rear-left",
+    "rear-brake-drum-left",
+    "wheel-rear-right",
+    "rear-brake-drum-right"
+   ],
+   "then": "Disconnect the clevis under the lever and release the right adjuster locknut and left clip. Free the floor guides and unhook both ends from the shoe levers. Feed the ends through the backing plates and release the left axle link clip. Renew the split pin and adjust the cable.",
+   "source": [
+    "manual 361",
+    "manual 362",
+    "general"
+   ]
+  },
+  {
+   "id": "steering-wheel",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [],
+   "then": "Straighten the wheels and undo the two Phillips screws behind the centre pad. Lift the pad, disconnect the horn lead and mark the splines. Remove the centre nut and use a steering wheel puller if the wheel sticks.",
+   "source": [
+    "manual 329",
+    "general"
+   ]
+  },
+  {
+   "id": "steering-rack",
+   "before": [
+    "Chock the wheels and support the car on stands."
+   ],
+   "off": [],
+   "then": "Centre the steering, mark the joint and release the shaft clamps. Disconnect and plug the hydraulic lines on power steering if fitted. Remove both split pins, loosen the nuts and separate the tie rod ends with a puller. On the manual rack release the locking plates and four bracket bolts and slide it out to the left, then use new split pins and check alignment on refitting.",
+   "source": [
+    "manual 314",
+    "general"
+   ]
+  },
+  {
+   "id": "rack-gaiters",
+   "before": [
+    "Chock the wheels and support the car on stands.",
+    "Work on the left side shown here or mirror the steps on the right."
+   ],
+   "off": [
+    "wheel-front-left",
+    "steering-tie-rod-end-left"
+   ],
+   "then": "Mark the locknut position before unscrewing the end and nut. Release both clamps and slide the gaiter over the rod, catching any oil. Check toe after assembly.",
+   "source": [
+    "manual 314",
+    "general"
+   ]
+  },
+  {
+   "id": "power-steering-belt",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [],
+   "then": "If power steering is fitted, loosen the pump pivot and adjuster and swing the pump inwards. Slip the outer belt off the pump and crank pulleys and ease it past the fan.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "power-steering-pump",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [
+    "steering-belt"
+   ],
+   "then": "On cars with power steering, drain the reservoir and catch the fluid as you disconnect the pressure and return hoses. Plug both ports, support the pump and remove its adjusting and pivot bolts. Bleed the system after refitting.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "compressor-belt",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [],
+   "then": "Slip the outer power steering belt off first if fitted. On cars with A/C, slacken the idler lock and back off its adjuster. Lift the belt off the idler, compressor and crankshaft and feed it past the fan.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "idler-pulley",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [
+    "ac-belt"
+   ],
+   "then": "On the A/C drive, if fitted, unload the adjuster before undoing the centre fastener. Slide the pulley off its spindle and keep the washers and spacers in order.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "pump-bracket",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [],
+   "then": "If fitted, slacken the steering and A/C belts and free the pump and idler from the bracket. Support the pump without pulling on its hoses. Undo the engine-side bolts and keep track of the spacers.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "ac-compressor",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Have an A/C workshop recover the refrigerant before opening any connection."
+   ],
+   "off": [
+    "ac-belt"
+   ],
+   "then": "On the A/C unit, if fitted, unplug the clutch and pressure switch. Disconnect and cap the suction and discharge hoses. Support the compressor as you remove the bracket bolts. Renew the joint seals.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "ac-clutch",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Let the engine cool completely."
+   ],
+   "off": [
+    "ac-belt"
+   ],
+   "then": "Unplug the A/C clutch if fitted and hold the plate with the proper tool. Remove its centre fastener and pull the plate, saving the gap shims. Release the retaining rings to withdraw the pulley and coil. Keep hoses connected even if the compressor needs moving aside.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "ac-condenser",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Have an A/C workshop recover the refrigerant before opening any connection."
+   ],
+   "off": [
+    "grille"
+   ],
+   "then": "If A/C is fitted, unplug the auxiliary fan and move its frame aside if it blocks access. Hold each union with a second spanner, disconnect both lines and cap them. Unbolt the condenser from its supports and lift it clear of the radiator. Renew the joint seals.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "ac-receiver-drier",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Have an A/C workshop recover the refrigerant before opening any connection."
+   ],
+   "off": [],
+   "then": "Mark the inlet and outlet of the A/C drier if fitted. Hold the fittings while undoing the two lines and cap them immediately. Release the bracket clamp and slide the can out. Keep the new drier sealed until connection and renew both seals.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "ac-evaporator",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Have an A/C workshop recover the refrigerant before opening any connection."
+   ],
+   "off": [],
+   "then": "On the under-dash A/C unit, if fitted, disconnect the fan, controls and drain tube. Release and cap the two refrigerant lines in the footwell. Support the case while undoing its brackets and lower it as a unit. Renew the line seals.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "heater-fan",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [],
+   "then": "Unplug the motor at the bulkhead on the passenger’s side. Undo the round mounting plate fasteners and withdraw the motor and wheel together. Keep the wheel clear of the case.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "heater-box",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [],
+   "then": "Label and disconnect both coolant hoses, the blower wiring and control cables. Free the air ducts and undo the bulkhead fasteners. Lift the box away and replace any damaged sealing strips.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "heater-core",
+   "before": [
+    "Disconnect the negative battery clamp.",
+    "Drain the coolant with the engine cold."
+   ],
+   "off": [],
+   "then": "Disconnect both heater hoses at the bulkhead and catch the remaining coolant. Undo the core cover and slide the core out by its frame. If the pipes lack clearance, the heater box may have to come out first.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "wiper-motor",
+   "before": [
+    "Park the wipers and disconnect the negative battery clamp."
+   ],
+   "off": [
+    "wiper-motor-cover"
+   ],
+   "then": "Unplug the motor and mark the crank position. Detach the link and undo the motor bracket fasteners.",
+   "source": [
+    "general"
+   ]
+  },
+  {
+   "id": "instruments",
+   "before": [
+    "Disconnect the negative battery clamp."
+   ],
+   "off": [],
+   "then": "Release the trim around the cluster and undo the housing screws. Ease it forward just enough to release the speedometer cable and wiring plugs from behind. Lift the cluster clear without pulling on the printed circuit.",
+   "source": [
+    "general"
+   ]
+  }
+ ]
+}

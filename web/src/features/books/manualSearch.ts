@@ -97,7 +97,7 @@ export class ManualSearch {
 
     const typed = meaningful(wordsOf(query));
     if (!typed.length) return found;
-    const readings = [typed, inEnglish(typed)].filter((words) => words !== null);
+    const readings = [typed, inEnglish(typed), inSpanish(typed)].filter((words) => words !== null);
     found.passages = this.passages([typed, inSpanish(typed)].filter((words) => words !== null));
     // Everything that was asked has to be there. If nothing has all of it, one word may be missing.
     for (const missing of typed.length > 1 ? [0, 1] : [0]) {
@@ -116,7 +116,7 @@ export class ManualSearch {
   }
 
   private knows(word: string): boolean {
-    const names = [word, ...(inEnglish([word]) ?? [])];
+    const names = [word, ...(inEnglish([word]) ?? []), ...(inSpanish([word]) ?? [])];
     const entries: Entry<unknown>[] = [...this.values, ...this.procedures, ...this.faults, ...this.pages];
     return entries.some(({ own, parts }) => names.some((name) => match(own, name) >= 0.8 || match(parts, name) >= 0.8)) || this.passages([[word]]).length > 0;
   }

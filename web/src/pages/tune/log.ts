@@ -38,8 +38,9 @@ const STORAGE_KEY = 'taunus.tuning.1';
 const TEMPORARY_WARNING = t('Storage unavailable. Save a file under Readings before leaving.');
 const VALID_RESULTS: readonly string[] = ['To do', 'Good', 'Needs work', 'Skipped'];
 
-function defaultBook(): Book {
-  return { version: 1, owned: ['basic', 'vacuum-gauge', 'multimeter'], drafts: {}, history: [] };
+/** Hand tools are taken for granted. The owner has some more. */
+function defaultBook(isOwner = false): Book {
+  return { version: 1, owned: isOwner ? ['basic', 'vacuum-gauge', 'multimeter'] : ['basic'], drafts: {}, history: [] };
 }
 
 export const useTuningLog = create<TuningLog>()((set, get) => ({
@@ -81,17 +82,17 @@ export const useTuningLog = create<TuningLog>()((set, get) => ({
 let loadedSteps: Step[] | null = null;
 
 /** Reads and validates stored readings once for a car's tuning steps before the page renders. */
-export function openTuningLog(steps: Step[], tools: Tool[]): void {
+export function openTuningLog(steps: Step[], tools: Tool[], isOwner: boolean): void {
   if (loadedSteps === steps) return;
   loadedSteps = steps;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const book = raw ? parseBook(raw, steps, tools) : defaultBook();
+    const book = raw ? parseBook(raw, steps, tools) : defaultBook(isOwner);
     useTuningLog.setState({ book, writable: true, warning: '' });
     persist();
   } catch {
     useTuningLog.setState({
-      book: defaultBook(),
+      book: defaultBook(isOwner),
       writable: false,
       warning: t('Could not open stored readings. {warning}', { warning: TEMPORARY_WARNING }),
     });

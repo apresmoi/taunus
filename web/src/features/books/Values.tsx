@@ -39,7 +39,10 @@ export function ValuesHeading({ values }: { values: Value[] }) {
 
 export function OtherValues({ values, open, children }: { values: Value[]; open?: boolean; children: ReactNode }) {
   if (!values.length) return null;
-  const kinds = [...new Set(values.map(({ applies }) => applies.endsWith(' only') ? t('{size} engine', { size: applies.slice(0, -5) }) : applies))];
+  const kinds = [...new Set(values.map(({ applies }) => {
+    const size = applies.match(/^(?:solo )?(\d\S*)(?: only)?$/)?.[1]; // "2.0 only"
+    return size ? t('{size} engine', { size }) : applies;
+  }))];
   return (
     <details open={open}>
       <summary className={reader.summary}>{t('Not for this car: {count} for the {kinds}', { count: figure(values.length), kinds: kinds.join(` ${t('and the')} `) })}</summary>

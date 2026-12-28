@@ -4,7 +4,7 @@ import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { useCar } from '../../cars/car';
 import { addressOf, type Family, loadFamily, meaningOf, nameOf, type Version } from '../../data/family';
-import { ownTaunus, setOwnTaunus } from '../../data/own-taunus';
+import { addressOfOwn, keep, newOwn, type OwnTaunus, useOwn } from '../../data/own-taunus';
 import { SideView } from '../../features/family/SideView';
 import { Swatches } from '../../features/family/Swatches';
 import { t } from '../../lang';
@@ -13,12 +13,8 @@ import styles from './ModelsPage.module.css';
 /** Every Taunus of the family, with the colours that it came in. */
 export function ModelsPage() {
   const family = use(loadFamily());
-  const [own, setOwn] = useState(ownTaunus);
+  const own = useOwn((state) => state.own);
   useTitle(t('Models'));
-  const choose = (address: string | null) => {
-    setOwnTaunus(address);
-    setOwn(address);
-  };
   return (
     <>
       <TopBar />
@@ -47,7 +43,7 @@ export function ModelsPage() {
                 <p className="quiet">{text}</p>
                 <div className={styles.cards}>
                   {versions.map((version) => (
-                    <Card key={version.id} family={family} version={version} own={own} onOwn={choose} />
+                    <Card key={version.id} family={family} version={version} own={own} />
                   ))}
                 </div>
               </section>
@@ -63,15 +59,17 @@ export function ModelsPage() {
   );
 }
 
-/** `own` is the address of the visitor's own Taunus, if one was chosen. */
-function Card({ family, version, own, onOwn }: { family: Family; version: Version; own: string | null; onOwn: (address: string | null) => void }) {
+/** `own` is the visitor's own Taunus, if one was chosen. */
+function Card({ family, version, own }: { family: Family; version: Version; own: OwnTaunus | null }) {
   const { factory } = useCar();
-  const isOwn = own?.includes(`as=${version.id}&`) ?? false;
-  const [colour, setColour] = useState((isOwn && new URLSearchParams(own!.split('?')[1]).get('colour')) || version.first);
+  const isOwn = own?.version === version.id;
+  const [colour, setColour] = useState((isOwn && typeof own.paint === 'string' && own.paint) || version.first);
   const paint = colour && family.colours[colour];
+  // Another version keeps what was painted on it.
+  const makeOwn = (paint: string) => keep({ ...(own ?? newOwn('', '', '')), car: version.car!, version: version.id, paint });
   const choose = (next: string) => {
     setColour(next);
-    if (isOwn) onOwn(addressOf({ version, colour: next }));
+    if (isOwn) makeOwn(next);
   };
   return (
     <article className={styles.card}>
@@ -97,12 +95,13 @@ function Card({ family, version, own, onOwn }: { family: Family; version: Versio
         <p className={styles.open}>
           <Link to={addressOf({ version, colour })}>{t('See it in 3D')}</Link>
           {!factory && (
-            <button type="button" aria-pressed={isOwn} onClick={() => onOwn(isOwn ? null : addressOf({ version, colour }))}>
+            <button type="button" aria-pressed={isOwn} onClick={() => (isOwn ? keep(null) : makeOwn(colour))}>
               {isOwn ? t('Not mine after all') : t('This is my Taunus')}
             </button>
           )}
         </p>
       )}
+      {isOwn && <Link to={addressOfOwn(own, 'yours')}>{t('Make it look like yours: paint, rust, seats')}</Link>}
       {version.like && <p className="quiet">{t('Shown with the Argentine body. Lamps, badges and trim differ a little.')}</p>}
     </article>
   );

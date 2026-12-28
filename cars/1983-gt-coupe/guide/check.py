@@ -25,7 +25,8 @@ def fields(entry, allowed, needed, where):
 
 files = sorted(here.glob("*.json"))
 guides = {f.name: json.loads(f.read_text()) for f in files}
-parts, problems = {}, {}
+removals = guides.pop("removal.json")["parts"]
+parts, problems, models = {}, {}, {}
 for name, guide in guides.items():
     for part in guide["parts"]:
         where = f"{name} part {part.get('id')}"
@@ -33,6 +34,7 @@ for name, guide in guides.items():
         if part["id"] in parts:
             complain(where, f"also in {parts[part['id']]}")
         parts[part["id"]] = name
+        models[part["id"]] = set(part.get("model", [])) | {part["id"]}
         for value in part.get("values", []):
             if not SOURCE.match(value.get("source", "")):
                 complain(where, f"value without a proper source: {value}")
@@ -41,6 +43,30 @@ for name, guide in guides.items():
                 complain(where, f"no catalogue page {page['page']}")
         if ("spot" in part) and ("photo" not in part):
             complain(where, "a spot without a photo")
+model_file = here.parents[2] / "web/public/cars" / here.parent.name / "models/models.json"
+nodes = {part["node"] for part in json.loads(model_file.read_text())["parts"]}
+seen = set()
+for entry in removals:
+    part = entry.get("id")
+    where = f"removal.json part {part}"
+    fields(entry, {"id", "before", "off", "then", "source"}, {"id", "then", "source"}, where)
+    if part not in parts:
+        complain(where, "unknown part")
+    if part in seen:
+        complain(where, "duplicate removal")
+    seen.add(part)
+    for key in ("before", "off", "source"):
+        if not isinstance(entry.get(key), list):
+            complain(where, f"{key} must be a list")
+    for node in entry.get("off") or []:
+        if node not in nodes:
+            complain(where, f"unknown node {node}")
+        if node in models.get(part, set()):
+            complain(where, f"part in its own off list: {node}")
+    for source in entry.get("source") or []:
+        if not re.fullmatch(r"manual \d+|general", source):
+            complain(where, f"odd source {source!r}")
+
 used = set()
 for name, guide in guides.items():
     for problem in guide["problems"]:
@@ -63,6 +89,6 @@ for name, guide in guides.items():
                     complain(there, f"odd source {source!r}")
 for part in sorted(parts.keys() - used):
     print(f"note: no check uses {part}")
-print(f"{len(parts)} parts, {len(problems)} problems, {len(faults)} faults")
+print(f"{len(parts)} parts, {len(problems)} problems, {len(removals)} removals, {len(faults)} faults")
 print("\n".join(faults))
 sys.exit(bool(faults))

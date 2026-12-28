@@ -75,6 +75,14 @@
   pointer-events: none;
 }
 
+.hint a {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  text-underline-offset: 2px;
+  pointer-events: auto;
+}
+
 .touch {
   display: none;
 }

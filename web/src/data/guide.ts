@@ -20,6 +20,18 @@ export interface GuidePart {
   values?: { what: string; value: string; source: string }[];
   catalogue?: { page: number; fig: string }[];
   manual?: number[];
+  removal?: Removal;
+}
+
+/** How a part comes off the car. */
+export interface Removal {
+  /** What to do before, that isn't taking a part off. */
+  before: string[];
+  /** The nodes of the 3D models that have to come off first, in that order. */
+  off: string[];
+  /** How the part itself comes off. */
+  then: string;
+  source: string[];
 }
 
 export interface Check {

@@ -2,7 +2,7 @@ import { type ReactNode, use, useState } from 'react';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
 import { answersAbout, loadAnswers } from '../../data/answers';
-import type { Guide, GuidePart, Problem } from '../../data/guide';
+import type { Guide, GuidePart, Problem, Removal } from '../../data/guide';
 import { loadMine } from '../../data/mine';
 import { loadSearchWords, type SearchEntry, wordsFor } from '../../data/search';
 import { loadShop, waresFor } from '../../data/shop';
@@ -39,6 +39,8 @@ interface PartCardProps {
   actions?: Action[];
   /** Leads to the parts that it is connected with. */
   connected?: Action[];
+  /** Leads to those that have to come off before it, and takes all of them off on the model. */
+  first?: { parts: Action[]; run: () => void };
   onProblem: (problem: Problem) => void;
   onClose: () => void;
   /** Whether it lies over a panel on a narrow window. */
@@ -46,7 +48,7 @@ interface PartCardProps {
 }
 
 /** What is known about a part, on a card beside the model: first what one looks up, and at the end where to buy it. */
-export function PartCard({ part, guide, actions = [], connected = [], onProblem, onClose, over }: PartCardProps) {
+export function PartCard({ part, guide, actions = [], connected = [], first, onProblem, onClose, over }: PartCardProps) {
   const car = useCar();
   const wares = waresFor(use(loadShop(car)), part);
   const words = wordsFor(use(loadSearchWords(car)), part);
@@ -58,18 +60,30 @@ export function PartCard({ part, guide, actions = [], connected = [], onProblem,
       <h2>{part.name}</h2>
       {beside(part.other) && <p className="quiet">{beside(part.other)}</p>}
       <Figures key={`${part.group}:${part.node ?? part.id}`} part={part} words={words} />
-      {actions.length > 0 && (
-        <p className={styles.actions}>
-          {actions.map(({ name, run }) => (
-            <button key={name} type="button" onClick={run}>
-              {name}
-            </button>
-          ))}
-        </p>
-      )}
+      <p className={styles.actions}>
+        {actions.map(({ name, run }) => (
+          <button key={name} type="button" onClick={run}>
+            {name}
+          </button>
+        ))}
+        <CopyButton text={location.href} className={styles.link}>{t('Copy link')}</CopyButton>
+      </p>
       <Remarks of={[...(notes.parts[part.id] ?? []), ...((words.key && notes.search[words.key]) || [])]} />
+      <details className={styles.fold}>
+        <summary>{t('Buy it')}</summary>
+        <SearchWords key={`${part.group}:${part.node ?? part.id}`} entry={words} />
+        {wares.length > 0 && (
+          <>
+            <h4>{t('In the shops')}</h4>
+            {wares.map((ware) => (
+              <WareView key={ware.url + ware.code} ware={ware} remarks={notes.shop[ware.code]} />
+            ))}
+          </>
+        )}
+      </details>
       {part.does && <p>{part.does}</p>}
       {part.where && <p>{part.where}</p>}
+      {part.removal && <TakingOff removal={part.removal} first={first} />}
       {problems.length > 0 && (
         <>
           <h4>{t('What it can cause')}</h4>
@@ -101,20 +115,38 @@ export function PartCard({ part, guide, actions = [], connected = [], onProblem,
           <Rows actions={connected} />
         </>
       )}
-      <details className={styles.buy}>
-        <summary>{t('Buy it')}</summary>
-        <SearchWords key={`${part.group}:${part.node ?? part.id}`} entry={words} />
-        {wares.length > 0 && (
-          <>
-            <h4>{t('In the shops')}</h4>
-            {wares.map((ware) => (
-              <WareView key={ware.url + ware.code} ware={ware} remarks={notes.shop[ware.code]} />
-            ))}
-          </>
-        )}
-      </details>
       {part.size && <p className={styles.size}>{part.size}</p>}
     </Card>
+  );
+}
+
+/** What has to come off first, and how the part itself does. */
+function TakingOff({ removal: { before, then, source }, first }: { removal: Removal; first: PartCardProps['first'] }) {
+  return (
+    <details className={styles.fold}>
+      <summary>{t('What comes off first')}</summary>
+      {before.map((text) => (
+        <p key={text}>{text}</p>
+      ))}
+      {first && first.parts.length > 0 && (
+        <ol className={styles.first}>
+          {first.parts.map(({ name, run }) => (
+            <li key={name}>
+              <Row onClick={run}>{name}</Row>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p>{then}</p>
+      {first && (
+        <p className={styles.actions}>
+          <button type="button" onClick={first.run}>
+            {t('Take it off in 3D, step by step')}
+          </button>
+        </p>
+      )}
+      <p className="quiet">{t('From {sources}', { sources: <Sources of={source} /> })}</p>
+    </details>
   );
 }
 
@@ -132,7 +164,7 @@ function Figures({ part, words: { numbers = [], size } }: { part: PartInfo; word
     ...SIZES.flatMap(([key, name]): [string, ReactNode][] => (size?.[key] ? [[name, inWords(size[key])]] : [])),
     ...answers.map(({ id, name, lines, doubt }): [string, ReactNode, ReactNode] => {
       const all = <Link to={`/${car.id}/data/${id}`}>{doubt ? t('Read this first') : t('More about it')}</Link>;
-      if (lines.length > FEW) return [name, <Link key={id} to={`/${car.id}/data/${id}`}>{t('{n} figures', { n: lines.length })}</Link>, null];
+      if (lines.length > FEW) return [name, <Link key={id} to={`/${car.id}/data/${id}`}>{t('See all {n}', { n: lines.length })}</Link>, null];
       return [name, lines.map((line) => <span key={line.what + line.for}>{line.value}{line.for && <small>{line.for}</small>}</span>), (doubt || lines.some(({ detail }) => detail)) && all];
     }),
     ...(part.values ?? []).map(({ what, value, source }): [string, ReactNode, ReactNode] => [what, value, <Sources key={what} of={[source]} />]),
@@ -153,7 +185,7 @@ function Figures({ part, words: { numbers = [], size } }: { part: PartInfo; word
       </dl>
       {!all && rows.length > SHOWN && (
         <button type="button" className={styles.more} onClick={() => setAll(true)}>
-          {t('{n} more figures', { n: rows.length - SHOWN })}
+          {rows.length - SHOWN === 1 ? t('1 more figure') : t('{n} more figures', { n: rows.length - SHOWN })}
         </button>
       )}
     </>

@@ -22,8 +22,8 @@ export function Running() {
             {one}
           </button>
         ))}
-        <button type="button" aria-pressed={bare} onClick={() => engine.setBare(!bare)}>
-          {t('Without the car')}
+        <button type="button" aria-pressed={!bare} onClick={() => engine.setBare(!bare)}>
+          {t('With the car around it')}
         </button>
         <button type="button" onClick={() => engine.run(false)}>
           {t('Stop')}

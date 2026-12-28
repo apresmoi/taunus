@@ -26,10 +26,10 @@ export class PartsSearch {
     shop: Ware[],
   ) {
     this.entries = book.sections.flatMap((section) => {
-      const around = wordsOf(`${section.name} ${section.spanish}`);
+      const around = wordsOf(`${section.name} ${section.other}`);
       return section.parts.map((part) => ({
         part,
-        own: wordsOf(`${part.name} ${part.spanish}`),
+        own: wordsOf(`${part.name} ${part.other}`),
         around: [...around, ...wordsOf([...new Set(part.lines.map(({ detail }) => detail))].join(' '))],
         numbers: [...part.lines.flatMap(({ number, detail }) => [number, ...(detail.match(/[\dA-Z]+-[\dA-Z-]+/g) ?? [])]), ...waresFor(shop, { catalogue: placesOf(part) }).map(({ code }) => code)].map(bare),
       }));
@@ -86,7 +86,7 @@ export class PartsSearch {
     for (const missing of wanted.length > 1 ? [0, 1] : [0]) {
       const parts = ranked(scored.filter(({ each }) => each.filter((value) => !value).length <= missing && Math.max(...each) > 4));
       const sections = this.book.sections.filter((section) => {
-        const words = wordsOf(`${section.name} ${section.spanish}`);
+        const words = wordsOf(`${section.name} ${section.other}`);
         return wanted.filter((word) => match(words, word) >= 0.7).length >= wanted.length - missing;
       });
       if (parts.length || sections.length) return { sections, parts };

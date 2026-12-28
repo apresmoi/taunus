@@ -8,6 +8,7 @@ import type { Car } from '../../cars/types';
 import { type Alignment, loadAlignment } from '../../data/alignment';
 import { type Family, loadFamily, type Sold } from '../../data/family';
 import { Failing } from '../../data/failing';
+import { MINE, type OwnTaunus, useOwn } from '../../data/own-taunus';
 import { modelsOf } from '../../data/parts';
 import { beside, t } from '../../lang';
 import { listen } from '../camera/input';
@@ -20,12 +21,14 @@ import { type Mark, Marks } from '../names/marks';
 import { Pointed } from '../names/pointed';
 import { Tags } from '../names/tags';
 import type { Plan, Unit } from './apart';
+import type { Assembly } from './assemblies';
 import { type CarPart, CarScene, type Group } from './car-scene';
 import { Comparison } from './comparison';
 import { Diagnosis, HIDDEN_PART } from './diagnosis';
 import type { Gear } from './drive';
 import { shortName } from './kinds';
 import { Microphones } from './microphones';
+import { OwnCar } from './own-car';
 import { Plans } from './plans';
 import { RunningEngine } from './running-engine';
 import { SYSTEMS } from './systems';
@@ -96,6 +99,7 @@ export class CarViewer {
   readonly microphones: Microphones;
   readonly workbench: Workbench;
   readonly engine: RunningEngine;
+  readonly own: OwnCar;
 
   private readonly tags: Tags;
   private readonly labels: Labels<CarPart>;
@@ -144,11 +148,13 @@ export class CarViewer {
     this.microphones = new Microphones(this, layer());
     this.workbench = new Workbench(this);
     this.engine = new RunningEngine(this);
+    this.own = new OwnCar(scene, () => this.redraw());
     this.pointed = new Pointed(canvas, layer(), signal, (x, y) => {
       const part = scene.pick(x, y)?.part ?? null;
       if (this.plans.isOpen && scene.point(part)) this.redraw();
       return part ? [part.name, beside(part.other) ?? ''] : null;
     });
+    this.own.listen(canvas, signal); // before the camera
     this.listen(signal);
     this.resize();
     // The pictures are large, so the car does not wait for them.
@@ -244,13 +250,14 @@ export class CarViewer {
   }
 
   /** Puts the car together as it stands in the yard, seen from where one sees it first. A tab of the page begins with this. */
-  start(tab: 'car' | 'plans' | 'diagnose' | 'compare' | 'microphones') {
+  start(tab: 'car' | 'plans' | 'diagnose' | 'yours' | 'compare' | 'microphones') {
     this.wholeCar = tab === 'car';
     this.nameEverything(this.state.getState().named);
     this.diagnosis.end();
     this.comparison?.end();
     this.plans.end();
     this.microphones.end();
+    this.own.take(null);
     this.tidyUp();
     this.camera.reset();
   }
@@ -298,8 +305,23 @@ export class CarViewer {
     const before = this.state.getState().sold;
     if (sold?.version === before?.version && sold?.colour === before?.colour) return;
     this.state.setState({ sold });
+    this.repaint();
+    const isMine = sold?.colour === MINE;
+    if (isMine || before?.colour === MINE) this.own.show(isMine ? useOwn.getState().own : null);
+  }
+
+  /** Shows the visitor's own car after something about it has changed. */
+  showOwn(own: OwnTaunus) {
+    this.repaint();
+    this.own.show(own);
+  }
+
+  private repaint() {
+    const { sold } = this.state.getState();
     const paint = sold && this.family.colours[sold.colour];
-    this.scene.setPaint(paint && { ...paint, metallic: paint.kind === 'metallic', stripe: sold.version.stripes?.[sold.colour] }, sold?.version.version ?? null);
+    const { own } = useOwn.getState();
+    const ofFord = sold?.colour === MINE && typeof own?.paint === 'string' ? own.paint : sold?.colour;
+    this.scene.setPaint(paint && { ...paint, metallic: paint.kind === 'metallic', stripe: sold.version.stripes?.[ofFord!] }, sold?.version.version ?? null);
     this.redraw();
   }
 
@@ -332,6 +354,15 @@ export class CarViewer {
     if (!parts.length) return this.camera.showBall(spot, HIDDEN_PART);
     this.camera.showBall(...this.ballAround(parts));
     this.lookInside('part', !parts.some((part) => this.scene.isInSight(part, this.camera.eye)));
+  }
+
+  /** Takes things off the car, one after the other, and lights them up. The last is what one is after. */
+  takeOff(what: (CarPart | Assembly)[]) {
+    const each = what.map((one) => ('main' in one ? this.scene.whole(one.main)!.parts : [one]));
+    this.lookInside('part', true);
+    this.marks.set('chosen', what.map(({ name }, i) => this.markOf(each[i], name)));
+    this.camera.showBall(...this.ballAround(each.flat()), 0.6);
+    this.workbench.clear(what);
   }
 
   /** Shows one group of the models alone, with the car around it as a hint unless it is to be `bare`, or the whole car again. */

@@ -28,6 +28,7 @@ export function StepIndex({ program, steps, book, current, asideRef }: StepIndex
           {t('Engine tune')}
           <small>{t('{done} / {all} good', { done: figure(done), all: figure(steps.length) })}</small>
         </h2>
+        <p className="quiet">{t('For the 2.3 SP with the two-barrel Solex. For another engine compare the figures under Data.')}</p>
         <progress className={styles.progress} max={steps.length} value={done} aria-label={t('Steps marked good')} />
         <Link to={`/${car.id}/tune/tools-owned`}>{`${countReadySteps(book, steps)} ›`}</Link>
         {next && next !== current && (

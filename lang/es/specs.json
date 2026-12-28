@@ -289,7 +289,6 @@
  "S": "S",
  "White with black stripe (B-N)": "Blanco con raya negra (B-N)",
  "To regulator S": "A S del regulador",
- "Check terminal markings before connecting.": "Revisá las marcas de los terminales antes de conectar.",
  "Start signal": "Señal de arranque",
  "From ignition switch": "Desde el interruptor de encendido",
  "To coil during cranking": "A la bobina al dar arranque",
@@ -309,7 +308,6 @@
  "Earth": "Masa",
  "Brown (M)": "Marrón (M)",
  "To body": "A la carrocería",
- "Colours follow the circuit key for figure 257 referenced on manual page 273.": "Colores según la leyenda del esquema de la figura 257, citada en la página 273 del manual.",
  "A / B / G": "A / B / G",
  "Blue / white / grey": "Azul / blanco / gris",
  "M / N / O": "M / N / O",
@@ -404,5 +402,6 @@
  "Rotate": "Rotación",
  "Every 6000 km": "Cada 6000 km",
  "Check front toe": "Control de convergencia delantera",
- "Every 12,000 km": "Cada 12.000 km"
+ "Every 12,000 km": "Cada 12.000 km",
+ "These are Ford's colours for 1974 to 1980. No diagram of the later cars was found, so on a car from 1981 on follow each wire before you connect it.": "Son los colores de Ford de 1974 a 1980. No apareció ningún diagrama de los autos posteriores, así que en uno de 1981 en adelante seguí cada cable antes de conectarlo."
 }

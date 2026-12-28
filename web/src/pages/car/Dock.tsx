@@ -36,7 +36,7 @@ export function Reset({ onReset }: { onReset: () => void }) {
 }
 
 /** Which car this is, and how to move about with a mouse and with fingers, until one does. */
-export function Hint({ car, mouse, touch }: { car: string; mouse: string; touch: string }) {
+export function Hint({ car, mouse, touch, children }: { car: string; mouse: string; touch: string; children?: ReactNode }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     if (done) return;
@@ -52,6 +52,7 @@ export function Hint({ car, mouse, touch }: { car: string; mouse: string; touch:
         <strong className={styles.car}>{car}</strong>
         <span className={styles.mouse}>{mouse}</span>
         <span className={styles.touch}>{touch}</span>
+        {children}
       </p>
     </Note>
   );

@@ -69,3 +69,13 @@ One JSON file per system of the car: `engine.json`, `chassis.json`, `body.json`.
 Plain English, short sentences, one idea in each. Name things the same way everywhere. No filler, no "it is important to". When two causes look alike, say how to tell them apart. When something is different between versions, say so.
 
 `python3 cars/1983-gt-coupe/guide/check.py` finds missing fields, unknown parts, duplicate ids and figures without a source.
+
+## What comes off first: `removal.json`
+
+For the parts that are taken off as a job of their own. The website shows it on the card of the part and takes the parts off in 3D, in this order.
+
+- `id`: the part, as in the files above.
+- `before`: what to do first that isn't taking a part off, in short sentences. Safety belongs here.
+- `off`: the nodes of the 3D models that have to come off to get at the part, in their order. The main node of an assembly (`web/src/viewer/car/assemblies.ts`) stands for all of it. Empty if nothing is in the way.
+- `then`: how the part itself comes off: what holds it, what hangs on it, what has to be new when it goes back. Torques are in `docs/specs.json`.
+- `source`: as above. The workshop manual describes the cars until 1980, so later equipment is marked "if fitted".

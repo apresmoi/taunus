@@ -1,4 +1,4 @@
-import { figure, t } from '../../lang';
+import { beside, figure, t } from '../../lang';
 import { useMemo } from 'react';
 import type { Ware } from '../../data/shop';
 import { classes } from '../../ui/classes';
@@ -70,7 +70,7 @@ export function CatalogueContents({ book, shop, section, chosen, onMove }: Catal
                 >
                   <b>{part.name}</b>
                   <span className={classes(styles.number, styles[fits])}>{fits === 'no' ? t('not for this car') : number}</span>
-                  <small>{`${part.spanish} · ${part.section.name}${part.figure && `, ${part.figure.replace('-', '–')}`}`}</small>
+                  <small>{[beside(part.other), [part.section.name, part.figure.replace('-', '–')].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</small>
                 </button>
               );
             })}

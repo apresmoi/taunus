@@ -18,6 +18,7 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 | `src/cars` | which cars there are, what there is to show of each, and as which version and in which paint each is shown |
 | `src/pages` | one folder for each page: `car` (3D car, Parts, Diagnose), `data`, `tune`, `models`, and on the owner's computer `books`, `mine`, `engine`, `inside` |
 | `src/features` | what more than one page uses: the search (`find`), the diagnosis, the card of a part, the books on a sheet, photos, and remarks about the owner's car (`mine`) |
+| `src/features/yours`, `src/data/own-taunus.ts` | a visitor's own Taunus, from photos that never leave the browser. `src/viewer/look/skin.ts` lays rust and patches over the paint |
 | `src/lang` | the two languages: `t('…')`, names, figures |
 | `src/ui` | plain pieces without any knowledge of cars: menus, panels, rows, buttons |
 | `src/data` | the files of a car: their types, and how they are loaded |

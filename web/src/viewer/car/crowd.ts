@@ -128,6 +128,7 @@ export class Crowd {
   private sight: { ways: Vector3[]; seen: (Set<number> | null)[] } | null = null;
   /** Whether that counts now. */
   isShut = false;
+  private isOwned = false;
   /** Where the middles of the pieces are, and how far they reach. */
   private readonly balls: Float32Array;
   private readonly levels: (Level | undefined)[] = [];
@@ -199,13 +200,27 @@ export class Crowd {
     const light = this.light();
     const lit = { ...uniforms, ...this.rows, ...light.add(places, values.length / width), blend: light.blend };
     const run = (material: ShaderMaterial, renderOrder: number) => new Stretches(Object.assign(new Mesh(sharing(geometry), material), { renderOrder }), firstCorner);
-    const runs: Level['runs'] = [run(makeSurface(lit, { painted }), 0), run(makeSurface(lit, { painted, clear: true }), 1), run(this.veil, 2)];
+    const owned = this.isOwned;
+    const runs: Level['runs'] = [run(makeSurface(lit, { painted, owned }), 0), run(makeSurface(lit, { painted, owned, clear: true }), 1), run(this.veil, 2)];
     this.levels[level] = { triangles, geometry, number: this.levels.filter(Boolean).length, runs };
     if (level === FAR) {
       const all = sharing(places).setIndex(new BufferAttribute(shade.corners, 1));
       this.casting = new Stretches(new Mesh(all, this.veil), shade.first);
     }
     return runs.map(({ object }) => object);
+  }
+
+  /** Whether to read what lies over the paint of somebody's own car. Others don't pay for it. */
+  setOwned(owned: boolean) {
+    if (owned === this.isOwned) return;
+    this.isOwned = owned;
+    for (const level of this.levels) {
+      for (const { object: { material } } of level?.runs.slice(0, 2) ?? []) {
+        if (owned) material.defines.OWNED = '';
+        else delete material.defines.OWNED;
+        material.needsUpdate = true;
+      }
+    }
   }
 
   /** Takes in the edges, whose ends are corners of the middle level. */

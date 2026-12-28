@@ -34,7 +34,15 @@ const pagesIn = (t: Say): PageEntry[] => [
     ],
   },
   { path: 'tune', name: t('Tune-up'), needs: 'tuning' },
-  { path: 'models', name: t('Models'), needs: 'models' },
+  {
+    path: 'models',
+    name: t('Models'),
+    needs: 'models',
+    parts: [
+      { path: 'models', name: t('All of them'), needs: 'models' },
+      { path: 'yours', name: t('Yours, as it is'), needs: 'models' },
+    ],
+  },
   {
     path: 'mine',
     name: t('My car'),

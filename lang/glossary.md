@@ -41,7 +41,7 @@ A good Argentine mechanic, at the bench, to someone who owns a Taunus and has ne
 | timing belt, tensioner, pulley, sprocket, drive belt, idler | correa de distribución, tensor, polea, engranaje, correa, polea tensora |
 | carburettor, jet, float, float bowl, throttle, throttle plate, choke, accelerator pump, power valve | carburador, surtidor (chicler), flotante, cuba, acelerador, mariposa, cebador, bomba de pique, válvula de potencia |
 | idle, fast idle, rich, lean, mixture screw | ralentí, ralentí acelerado, rica, pobre, tornillo de mezcla |
-| inlet manifold, exhaust manifold, headers, exhaust pipe, silencer, tail pipe | múltiple de admisión, múltiple de escape, headers, caño de escape, silenciador, cola de escape |
+| inlet manifold, exhaust manifold, headers, exhaust pipe, silencer, tail pipe | múltiple de admisión, múltiple de escape, múltiple de escape (aftermarket ones: múltiple de caños), caño de escape, silenciador, cola de escape |
 | ignition, key at II, coil, distributor, cap, rotor, contact points, condenser, spark plug, plug lead | encendido, llave en II, bobina, distribuidor, tapa, rotor, platinos, condensador, bujía, cable de bujía |
 | timing, advance, vacuum advance, vacuum unit, timing light | puesta a punto, avance, avance por vacío, pulmón de vacío, lámpara estroboscópica |
 | spark, to fire, to misfire, to stall, to hesitate, to backfire, to ping, to knock | chispa, encender, ratear, pararse, dudar or tironear, contraexplotar, pistonear, golpear |

@@ -3,7 +3,7 @@
 
 import { figure, FILES, t } from '../../lang';
 import { fileOf, perCar } from '../../cars/car';
-import { loadJson } from '../../data/json';
+import { loadTexts } from '../../data/json';
 import type { Area, Picture } from './drawing';
 
 /** Something that is different on this car. */
@@ -243,7 +243,7 @@ export class Manual {
 }
 
 function loadManual(name: Manual['name']) {
-  return perCar(async (car) => new Manual(await loadJson(fileOf(car, `private/books/${name}.json`)), name));
+  return perCar(async (car) => new Manual(await loadTexts(fileOf(car, `private/books/${name}.json`)), name));
 }
 
 export const manuals = { workshop: loadManual('workshop'), owner: loadManual('owner') };

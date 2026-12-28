@@ -25,7 +25,7 @@ export function Recording({ id, named = false }: { id?: string; named?: boolean 
       {named && <b>{noise.name}</b>}
       {/* oxlint-disable-next-line jsx-a11y/media-has-caption -- The engine recording has no speech. */}
       <audio controls preload="none" src={fileOf(car, `private/noise/${noise.audio}`)} aria-label={t('Recording: {name}', { name: noise.name })} />
-      <Link to={`/${car.id}/engine/noises/${noise.id}`}>{t('Show where it comes from')}</Link>
+      <Link to={`/${car.id}/engine/noises/${noise.id}`} state={{ play: true }}>{t('Show where it comes from')}</Link>
     </div>
   );
 }

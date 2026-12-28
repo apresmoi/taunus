@@ -10,6 +10,8 @@ export interface Action {
   run: () => void;
 }
 
+const PACE = 700; // ms from one part that comes off to the next
+
 export class Workbench {
   /** The last thing that was taken off is at the end. */
   private readonly off: (CarPart | Assembly)[] = [];
@@ -30,6 +32,21 @@ export class Workbench {
       actions.push({ name: open ? t('Shut: {name}', { name: opening.name }) : t('Open: {name}', { name: opening.name }), run: () => this.viewer.setOpen(opening.id, !open) });
     }
     return actions;
+  }
+
+  /** What has these main nodes, as it comes off the car. What this car doesn't have is left out. */
+  named(nodes: string[]): (CarPart | Assembly)[] {
+    const { scene } = this.viewer;
+    return nodes.flatMap((node): (CarPart | Assembly)[] => {
+      const whole = scene.whole(node);
+      return whole ? [whole.assembly] : scene.partsNamed([node]).slice(0, 1);
+    });
+  }
+
+  /** Takes these off, one after the other. */
+  clear(what: (CarPart | Assembly)[]) {
+    const left = what.filter((one) => !this.viewer.scene.isLoose(one));
+    left.forEach((one, i) => setTimeout(() => this.setLoose(one, true), i * PACE));
   }
 
   /** The last thing, or all of them. */

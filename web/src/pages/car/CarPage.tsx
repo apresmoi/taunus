@@ -55,7 +55,7 @@ export function CarPage() {
   );
 }
 
-const TABS = ['', 'plans', 'diagnose', 'compare', 'microphones'] as const;
+const TABS = ['', 'plans', 'diagnose', 'yours', 'compare', 'microphones'] as const;
 
 /** These show the owner's own car, whatever it is shown as elsewhere. */
 const AS_IT_IS = ['compare', 'microphones'];
