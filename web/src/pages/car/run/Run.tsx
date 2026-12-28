@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { useEffect, useEffectEvent, useState } from 'react';
+import { useLocation, useParams } from 'react-router';
 import { useStore } from 'zustand';
 import { t } from '../../../lang';
 import { Choice, Menu } from '../../../ui/Menu';
@@ -35,12 +35,19 @@ export function Run() {
   const { life, faults, hasSound, place } = useStore(running.state);
   const isOnRoad = view.id === 'road';
   const system = SYSTEMS.find(({ id }) => id === view.id);
-  const [panels, setPanels] = useState<('faults' | 'readings')[]>([]);
+  // Whoever comes from the diagnosis has already chosen what is wrong with it.
+  const { state: arrival } = useLocation();
+  const [panels, setPanels] = useState<('faults' | 'readings')[]>(arrival?.start && !isNarrow() ? ['faults'] : []);
   const [again, setAgain] = useState(0);
   const wrong = Object.keys(faults).length;
   /** On a narrow window there is only room for one of them. */
   const toggle = (panel: 'faults' | 'readings') => setPanels((open) => (open.includes(panel) ? open.filter((other) => other !== panel) : [...(isNarrow() ? [] : open), panel]));
 
+  const start = useEffectEvent(() => {
+    // The browser lets it be heard only as long as the click is fresh.
+    if (arrival?.start && navigator.userActivation?.isActive) running.startUp();
+  });
+  useEffect(() => start(), []);
   useEffect(() => view.show(viewer) ?? undefined, [viewer, view, again]);
   useEffect(() => () => viewer.scene.openUp(null), [viewer]);
   const look = (id: string) => go(['run', id].filter(Boolean).join('/'), { replace: true });

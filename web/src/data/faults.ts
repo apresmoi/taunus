@@ -351,6 +351,17 @@ export function faultsOf({ hasPoints }: { hasPoints: boolean }): FaultKind[] {
   return KINDS.filter(({ on }) => on !== 'points' || hasPoints);
 }
 
+/** Those that lead to a problem of the guide. */
+export function faultsFor(problem: string, car: { hasPoints: boolean }): FaultKind[] {
+  return faultsOf(car).filter((kind) => kind.problem === problem);
+}
+
+/** Where one sees best what it does, among the views of the running car (pages/car/run/views.ts). */
+export function viewOf({ area }: FaultKind): string {
+  const views = { [AREAS.ignition]: 'ignition', [AREAS.mixture]: 'mixture', [AREAS.exhaust]: 'exhaust', [AREAS.heat]: 'water', [AREAS.current]: 'current', [AREAS.running]: 'road' };
+  return views[area] ?? 'engine';
+}
+
 /** What was chosen, as the car takes it. */
 export function faultsFrom(chosen: FaultsChosen): Faults {
   const faults: Faults = {};

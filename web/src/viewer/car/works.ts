@@ -207,7 +207,7 @@ const MOVERS: Mover[] = [
 ];
 
 /** What is bolted to the engine or the gearbox, and rocks with them in their rubber mounts. */
-const ON_ENGINE: Record<string, RegExp> = {
+export const ON_ENGINE: Record<string, RegExp> = {
   engine: /./,
   accessories: /^(?!battery|fuse|headlamp-relay|horn|voltage-regulator|ac-(condenser|receiver|sight|liquid|suction|discharge)|ignition-coil|ignition-module|oil-pressure-gauge|temperature-gauge|coil-lead|throttle-cable|breaker-coil-wire|breather-filter)/,
   drivetrain: /^(clutch-(?!cable)|engine-rear-plate|bell-housing|gearbox-(?!mount|crossmember)|input-|main-|gear-|synchro-|baulk-|fifth-|layshaft|reverse-|selector-|speedometer-gear|propshaft-coupling)/,
@@ -255,6 +255,7 @@ export const LAMPS: Lamp[] = [
   { parts: /^inside\/charge-lamp$/, material: /./, color: 0xff2210, strength: 1.4, burns: (sight) => sight.get('chargeLamp') },
   { parts: /^inside\/oil-pressure-lamp$/, material: /./, color: 0xff2210, strength: 1.4, burns: (sight) => isOn(sight) * sight.get('oilLamp') },
   { parts: /^inside\/brake-warning-lamp$/, material: /./, color: 0xff2210, strength: 1.4, burns: (sight) => isOn(sight) * Number(sight.get('handbrake') > 0.1) },
+  { parts: /^inside\/high-beam-lamp$/, material: /./, color: 0x2a5cff, strength: 1.6, burns: (sight) => sight.get('mainBeam') },
   { parts: /^body\/headlamp-(left|right)$/, material: /^(clear|glass)$/, color: 0xfff1d0, strength: 2.2, burns: (sight) => sight.get('lamps') },
   { parts: /^body\/tail-lamp-(left|right)$/, material: /^red$/, color: 0xff1508, strength: 1.2, burns: (sight) => Math.max(isOn(sight) * Number(sight.get('brakePedal') > 0.03), 0.3 * sight.get('lamps')) },
 ];

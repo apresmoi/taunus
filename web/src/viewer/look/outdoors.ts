@@ -84,8 +84,15 @@ float sunAt(vec3 place, vec3 facing) {
   vec4 open = step(from.z - 0.0012, vec4(texelFetch(ownShade, at, 0).r, texelFetch(ownShade, at + ivec2(1, 0), 0).r, texelFetch(ownShade, at + ivec2(0, 1), 0).r, texelFetch(ownShade, at + ivec2(1, 1), 0).r));
   float sun = mix(mix(open.x, open.y, share.x), mix(open.z, open.w, share.x), share.y);
   if (sun > 0.0 && hasTrees) {
-    vec3 past = (toTreeShade * vec4(place, 1.0)).xyz;
-    sun *= texture(treeShade, past - vec3(0.0, 0.0, 0.0008));
+    vec3 past = (toTreeShade * vec4(place, 1.0)).xyz - vec3(0.0, 0.0, 0.0008);
+    // The sun is no point: behind leaves ten metres away an edge is as wide as a hand.
+    vec2 step_ = 1.1 / vec2(textureSize(treeShade, 0));
+    float through = 0.0;
+    for (int i = 0; i < 8; i++) {
+      float turn = float(i) * 2.39996, far = sqrt((float(i) + 0.5) / 8.0) * 1.7;
+      through += texture(treeShade, past + vec3(vec2(cos(turn), sin(turn)) * far * step_, 0.0));
+    }
+    sun *= through / 8.0;
   }
   return sun;
 }

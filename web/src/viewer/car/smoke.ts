@@ -1,7 +1,11 @@
+// What comes out of the car and hangs in the air or lies on the ground: exhaust, steam, smoke of tyres, and after a crash
+// coolant and oil.
+
 import { Group, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
-import { halfTrack, wheelbase } from '../../sim/cars';
+import type { Ground } from '../../sim/car';
 import { FIRST, STATIONS, type Sight } from '../../sim/sight';
 import { turbulence } from './fire/volume';
+import type { CarScene } from './car-scene';
 import type { Show } from './running';
 
 // Tail and final bend from fitted/engine/exhausts.json. Cap and filter mouth from systems and accessories
@@ -9,12 +13,12 @@ import type { Show } from './running';
 const tail = new Vector3(.51, .346, -2.223);
 const filter = new Vector3(.45, .76, 1.51);
 const cap = new Vector3(.0865, .797, 1.737);
-const tyres = Array.from({ length: 4 }, (_, i) => new Vector3(i % 2 ? -halfTrack : halfTrack, .025, (i < 2 ? .5 : -.5) * wheelbase));
 const white = [.94, .97, 1], blue = [.32, .48, .71], soot = [.025, .023, .022], rubber = [.63, .65, .68];
 const tailEnd = FIRST.tail + STATIONS.tail - 2; // The last station itself is outside air.
 const limit = (value: number) => Math.min(1, Math.max(0, value));
 
 interface Options {
+  scene: CarScene;
   phone?: boolean;
   /** Estimated fractions of a fully visible plume, until the corresponding mass flows are available. */
   oilBurnt?: number;
@@ -30,7 +34,10 @@ export class Smoke implements Show {
   private readonly count: number;
   private readonly texture = turbulence(true);
 
-  constructor(private readonly options: Options = {}) {
+  private readonly spills = new Spills();
+  private readonly radiator = cap.clone();
+
+  constructor(private readonly options: Options) {
     this.count = options.phone ? 10 : 24;
     const plane = new PlaneGeometry(2, 2);
     this.geometry.setIndex(plane.index);
@@ -78,7 +85,7 @@ export class Smoke implements Show {
     });
     const mist = new Mesh(this.geometry, this.material);
     mist.frustumCulled = false;
-    this.group.add(mist);
+    this.group.add(mist, this.spills.mesh);
     this.group.visible = false;
   }
 
@@ -125,15 +132,115 @@ export class Smoke implements Show {
     plume(filter, flash + spit, rubber, 2, .57, .5);
     plume(filter, flash, white, 19, 1, .018, true);
     plume(cap, limit(sight.get('steam') * 1000) * limit((sight.get('water') - 389) / 2), white, 0, .82, .77);
-    for (let i = 0; i < tyres.length; i++) plume(tyres[i], limit(sight.get('tyreSlip', i) * 1.7), rubber, 0, .44, .7);
+    const { scene } = this.options;
+    const coolant = sight.get('coolantLeak');
+    if (coolant > 0) {
+      this.radiator.z = cap.z - scene.frontSet * .75;
+      plume(this.radiator, limit(coolant * 12) * limit((sight.get('water') - 323) / 46), white, 0, 1.24, 1.5);
+    }
+    this.spills.follow(scene, time, coolant, sight.get('oilLeak'), this.radiator.z);
     this.geometry.instanceCount = used;
-    this.group.visible = used > 0;
+    this.group.visible = used > 0 || this.spills.mesh.visible;
     this.centres.needsUpdate = this.colours.needsUpdate = true;
   }
 
   dispose() {
+    this.spills.dispose();
     this.texture.dispose();
     this.geometry.dispose();
     this.material.dispose();
+  }
+}
+
+/** The trail of a radiator or a sump that leaks: each drop stays where it fell. How fast they spread and how wet they look is estimated. */
+class Spills {
+  private readonly places = new InstancedBufferAttribute(new Float32Array(256 * 4), 4);
+  /** The slope of the ground across and along, whether it is oil, and how much of it stays on the surface. */
+  private readonly slope = new InstancedBufferAttribute(new Float32Array(256 * 4), 4);
+  private readonly ground: Ground = { height: 0, nx: 0, ny: 1, nz: 0, surface: 'asphalt' };
+  private readonly last = [-1, -1];
+  private readonly spot = new Vector3();
+  private time = 0;
+  private next = 0;
+  readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
+
+  constructor() {
+    const plane = new PlaneGeometry(2, 2);
+    const geometry = new InstancedBufferGeometry();
+    geometry.setIndex(plane.index);
+    geometry.setAttribute('position', plane.attributes.position);
+    geometry.setAttribute('drop', this.places);
+    geometry.setAttribute('slope', this.slope);
+    geometry.instanceCount = 0;
+    this.mesh = new Mesh(geometry, new ShaderMaterial({
+      transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1,
+      vertexShader: `
+        attribute vec4 drop;
+        attribute vec4 slope;
+        varying vec2 local;
+        varying float oil, stays, chance;
+        void main() {
+          oil = slope.z;
+          stays = slope.w;
+          chance = float(gl_InstanceID) * 2.399;
+          local = position.xy;
+          vec2 run = local * vec2(.83,-1.) * drop.w;
+          vec3 point = drop.xyz + vec3(run.x,.007-dot(run,slope.xy),run.y);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(point,1.);
+        }`,
+      fragmentShader: `
+        varying vec2 local;
+        varying float oil, stays, chance;
+        void main() {
+          // No two of them have the same outline.
+          float turn = atan(local.y, local.x);
+          float edge = .74 + .13*sin(2.*turn + chance) + .08*sin(3.*turn - chance*1.7) + .035*sin(7.*turn + chance*3.1);
+          float inside = 1. - smoothstep(edge - .16, edge, length(local));
+          if (inside <= 0.) discard;
+          vec3 wet = mix(vec3(.02,.05,.03),vec3(.014,.011,.008),oil);
+          gl_FragColor = vec4(wet,.62*inside*stays);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    }));
+    this.mesh.frustumCulled = this.mesh.matrixAutoUpdate = this.mesh.visible = false;
+  }
+
+  follow(scene: CarScene, time: number, coolant: number, oil: number, radiator: number) {
+    const { mesh, places, slope, ground, spot } = this;
+    if (!scene.damaged) {
+      mesh.visible = false;
+      mesh.geometry.instanceCount = this.next = 0;
+      this.last.fill(-1);
+      this.time = time;
+      return;
+    }
+    const seconds = Math.min(.1, Math.max(0, time - this.time));
+    this.time = time;
+    for (let i = 0; i < 2; i++) {
+      if ((i ? oil : coolant) <= 0 || !seconds) continue;
+      spot.set(i ? 0 : cap.x, 0, i ? 1.3 : radiator).applyMatrix4(scene.standing);
+      let index = this.last[i];
+      if (index < 0 || Math.hypot(places.getX(index) - spot.x, places.getZ(index) - spot.z) > .11) {
+        index = this.next++ % places.count;
+        if (this.last[1 - i] === index) this.last[1 - i] = -1;
+        this.last[i] = index;
+        if (scene.road) scene.road(spot.x, spot.z, ground);
+        places.setXYZW(index, spot.x, scene.road ? ground.height : 0, spot.z, .035);
+        // Earth and grass drink most of it.
+        slope.setXYZW(index, ground.nx / ground.ny, ground.nz / ground.ny, i, ground.surface === 'gravel' ? .3 : 1);
+        mesh.geometry.instanceCount = Math.min(this.next, places.count);
+      }
+      places.setW(index, Math.min(.82, Math.sqrt(places.getW(index) ** 2 + seconds * (i ? .016 : .047))));
+      places.needsUpdate = slope.needsUpdate = true;
+    }
+    mesh.visible = this.next > 0;
+    mesh.matrix.copy(scene.standing).invert();
+    mesh.matrixWorldNeedsUpdate = true;
+  }
+
+  dispose() {
+    this.mesh.geometry.dispose();
+    this.mesh.material.dispose();
   }
 }

@@ -10,6 +10,7 @@ import { Recording } from '../../features/mine/Recording';
 import { t } from '../../lang';
 import styles from './Diagnose.module.css';
 import { Dock } from './Dock';
+import { HearIt } from './HearIt';
 import { useGo, useViewer } from './viewer';
 
 /** Leads from what one notices to the cause, and shows the suspects on the car. */
@@ -50,7 +51,14 @@ export function Diagnose() {
             </>
           )
         }
-        background={problem && <Circuits circuits={circuits} notes={mine.notes.circuits} problem={problem} guide={guide} />}
+        background={
+          problem && (
+            <>
+              <HearIt problem={problem} />
+              <Circuits circuits={circuits} notes={mine.notes.circuits} problem={problem} guide={guide} />
+            </>
+          )
+        }
       />
       <Dock beside />
     </>

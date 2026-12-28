@@ -108,6 +108,9 @@ function go(road: number | null) {
   if (!machine) return;
   const { car } = machine;
   car.repair();
+  post({ about: 'scenery', blow: null });
+  car.onBreak = ({ station, left }, vx, vz) =>
+    post({ about: 'scenery', blow: { station, left, vx, vz, time: machine!.time } });
   machine.change({ ...chosen });
   car.road = road === null ? level : route;
   const { x, z, heading } = road === null ? { x: 0, z: 0, heading: 0 } : at(road, lane);
@@ -161,6 +164,11 @@ function work(frames: number): Float32Array<ArrayBuffer> {
       look(machine!, row);
       PEAKS.forEach((at, k) => (row[at] = Math.max(row[at], strongest[k])));
       strongest.fill(0);
+      const { car } = machine!;
+      if (car.dentsChanged) {
+        post({ about: 'dents', frame, dents: car.dents });
+        car.dentsChanged = false;
+      }
       post({ about: 'look', frame, row }, [row.buffer]);
     }
   }

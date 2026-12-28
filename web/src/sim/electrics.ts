@@ -8,7 +8,6 @@ const FIELD_INDUCTANCE = 0.18; // H, estimated
 const SATURATION = 125; // A, estimated starter field saturation
 
 export interface Switches extends Controls {
-  horn?: boolean;
   radio?: boolean;
 }
 

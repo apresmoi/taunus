@@ -89,6 +89,11 @@ export function WholeCar() {
           {t('Run the engine')}
         </button>
       )}
+      {viewer.scene.canRun && (
+        <button type="button" onClick={() => go('run/road')}>
+          {t('Drive it')}
+        </button>
+      )}
       <Reset
         onReset={() => {
           go('', { replace: true });

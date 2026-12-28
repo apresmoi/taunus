@@ -29,6 +29,7 @@ import {
   type WebGLRenderer,
   WebGLRenderTarget,
 } from 'three';
+import { MAX_DENTS, type Dent } from '../../sim/shell';
 import { CORNERS, fold, unfold } from '../look/corners';
 import type { Casters, Light } from '../look/light';
 import { type Extra, type Look, makeSurface, NUMBERS, numbersOf, PLAIN } from '../look/surface';
@@ -145,8 +146,9 @@ export class Crowd {
 
   constructor(private readonly light: () => Light, private readonly options: CrowdOptions) {
     this.many = options.shapes.length;
-    // And four rows more for the tyres
-    this.homes = new DataTexture(new Float32Array((this.many + 4) * 16), 4, this.many + 4, RGBAFormat, FloatType);
+    // Four rows for the tyres, then one per impact and a count at the end.
+    const rows = this.many + 4 + MAX_DENTS + 1;
+    this.homes = new DataTexture(new Float32Array(rows * 16), 4, rows, RGBAFormat, FloatType);
     this.looks = new DataTexture(new Uint16Array(this.many * NUMBERS * 4), NUMBERS, this.many, RGBAFormat, HalfFloatType);
     this.rows = { homes: { value: this.homes }, looks: { value: this.looks } };
     this.passes = new Uint8Array(this.many);
@@ -246,6 +248,23 @@ export class Crowd {
   has(level: number): boolean {
     const there = this.levels[level];
     return there !== undefined && this.light().isLit(there.number);
+  }
+
+  setDents(dents: Dent[], front: number) {
+    const rows = this.homes.image.data as Float32Array;
+    rows[rows.length - 16] = dents.length;
+    // Estimated travel after the radiator has reached the fan and the mounts give.
+    rows[rows.length - 15] = Math.max(0, front - .24) * .94;
+    dents.forEach(({ x, y, z, nx, ny, nz, depth, reach, sharp, ground }, i) => {
+      rows.set([x, y, z, depth, nx, ny, nz, reach, Number(sharp), Number(ground)], rows.length - 16 * (2 + i));
+    });
+    this.homes.needsUpdate = true;
+    this.setExtra('DAMAGED', dents.length > 0);
+  }
+
+  // Negative fractions leave the tyre row numbers free. As on a tyre the matrix gives the step.
+  setDamage(piece: number, kind: number) {
+    this.homes.image.data![piece * 16 + 15] = kind ? -kind / 8 : this.shapeOf(piece).step;
   }
 
   /** Says how the tyre of a wheel stands on the road, in 16 numbers that the shaders read. Null is a round one again. */

@@ -1,10 +1,13 @@
 // A running car for the page: it starts the thread that runs it and the loudspeaker, passes on what the driver does, and
 // tells what is to be seen at the very moment at which something is heard.
 
+import type { Dent } from '../sim/shell';
 import { blend, Sight, WIDTH } from '../sim/sight';
 import type { Controls, Faults } from '../sim/types';
 import type { Wishes } from './driver';
-import { type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RATE, type Start } from './orders';
+import { type Muffle, NOTHING_BETWEEN } from './muffles';
+import { type Blow, type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RATE, type Start } from './orders';
+import { Countryside } from './place';
 // oxlint-disable-next-line import/default
 import speakerModule from './speaker.worklet.ts?worker&url';
 
@@ -21,13 +24,6 @@ const KEEPS_UP = { slowly: 0.5, atOnce: 0.09 };
 /** The ear goes from a whisper to an aeroplane, a small loudspeaker does not: loud becomes less loud. Decibels, seconds. */
 const SQUEEZE = { threshold: -34, knee: 22, ratio: 3.2, attack: 0.004, release: 0.35 };
 
-/** What lies between a place on the car and whoever listens: how much gets through, and up to which pitch. */
-export interface Muffle {
-  gain: number;
-  upTo: number;
-}
-export const NOTHING_BETWEEN: Muffle = { gain: 1, upTo: 20000 };
-
 export interface Film {
   rows: Float32Array;
   why: Extract<News, { about: 'film' }>['why'];
@@ -36,7 +32,12 @@ export interface Film {
 export class RunningCar {
   /** Which share of the time this computer needs to keep up. */
   load = 0;
+  /** Something beside the road has given way, or for null all of it stands again. */
+  onScenery: (blow: Blow | null) => void = () => {};
   onFilm: (film: Film) => void = () => {};
+  /** What a crash has bent, as far as one sees it already. */
+  dents: Dent[] = [];
+  private readonly impacts: Extract<News, { about: 'dents' }>[] = [];
   /** What comes out of the thread, the oldest first. */
   private readonly looks: { frame: number; row: Float32Array }[] = [];
   private readonly row = new Float32Array(WIDTH);
@@ -86,7 +87,9 @@ export class RunningCar {
     if (news.about === 'look') {
       this.looks.push(news);
       if (this.looks.length > MOST) this.looks.splice(0, this.looks.length - MOST);
-    } else if (news.about === 'film') this.onFilm(news);
+    } else if (news.about === 'dents') this.impacts.push(news);
+    else if (news.about === 'film') this.onFilm(news);
+    else if (news.about === 'scenery') this.onScenery(news.blow);
     else this.load = news.load;
   }
 
@@ -134,6 +137,11 @@ export class RunningCar {
     this.ears?.setVolume(volume);
   }
 
+  /** Where on the road the car is, for what else one hears there. Null is the workshop. */
+  surroundings(station: number | null, left = 0, speed = 0, cabin = false) {
+    this.ears?.place.hear(station, left, speed, cabin);
+  }
+
   /** Where the ears are in the car, and which way they face. */
   listenFrom(at: Triple, forwards: Triple, up: Triple) {
     this.ears?.listenFrom(at, forwards, up);
@@ -152,6 +160,7 @@ export class RunningCar {
   now(time: number): Sight | null {
     const { looks } = this;
     const frame = this.keepUp(time);
+    while (this.impacts.length && this.impacts[0].frame <= frame) this.dents = this.impacts.shift()!.dents;
     while (looks.length > 1 && looks[1].frame <= frame) looks.shift();
     const [one, two] = looks;
     if (one && one.frame <= frame) {
@@ -207,6 +216,8 @@ async function openLoudspeaker(): Promise<{ context: AudioContext; node: AudioWo
 
 /** Brings the voices from their places on the car to the two ears. */
 class Ears {
+  /** What one hears of the place. */
+  readonly place: Countryside;
   private readonly volume: GainNode;
   /** The time that the sound needs to somebody beside the road. While that gets shorter, all is heard higher. */
   private readonly underWay: DelayNode;
@@ -222,6 +233,7 @@ class Ears {
     this.underWay = new DelayNode(context, { maxDelayTime: FARTHEST / SOUND, delayTime: 0 });
     this.hush = new GainNode(context, { gain: 1 });
     scale.connect(this.underWay).connect(this.hush).connect(squeeze).connect(this.volume).connect(context.destination);
+    this.place = new Countryside(context, this.hush, squeeze);
     this.ways = Object.fromEntries(PLACE_NAMES.map((place, i) => {
       const [positionX, positionY, positionZ] = PLACES[place].at;
       const filter = new BiquadFilterNode(context, { type: 'lowpass', frequency: NOTHING_BETWEEN.upTo, Q: 0.5 });

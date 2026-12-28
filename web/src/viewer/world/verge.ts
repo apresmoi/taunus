@@ -38,6 +38,9 @@ export function verge(phone: boolean, shade: CanvasRenderingContext2D, material:
   group.add(mesh);
   const matrix = new Matrix4(),
     scale = new Vector3();
+  // Quarter-metre patches in the verge. Reapply the remembered wheel paths as the tuft pool travels.
+  const pressed = new Set<number>();
+  const cell = (station: number, left: number) => Math.round(station * 4) * 128 + Math.round(left * 4);
   let previous = Infinity;
   function update(station: number) {
     const middle = Math.floor(station / 5) * 5;
@@ -54,9 +57,10 @@ export function verge(phone: boolean, shade: CanvasRenderingContext2D, material:
             left = side * (4.97 + seed() ** 0.8 * 3.8);
           const point = position(distance, left);
           const height = (0.5 + seed() ** 2 * 1.28) * Math.min(1, (Math.abs(left) - 4.9) * 1.4);
+          const flat = pressed.has(cell(distance, left));
           matrix
             .makeRotationY(seed() * 6.28)
-            .scale(scale.set(1, height, 1))
+            .scale(scale.set(1, flat ? .14 * height : height, flat ? 1.74 : 1))
             .setPosition(point.x, profile(distance, left) - 0.024, point.z);
           mesh.setMatrixAt(mesh.count++, matrix);
         }
@@ -66,6 +70,13 @@ export function verge(phone: boolean, shade: CanvasRenderingContext2D, material:
   return {
     group,
     update,
+    press(station: number, left: number) {
+      if (Math.abs(left) < 9) pressed.add(cell(station, left));
+    },
+    reset() {
+      pressed.clear();
+      previous = Infinity;
+    },
     dispose() {
       mesh.dispose();
       geometry.dispose();

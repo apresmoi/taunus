@@ -4,6 +4,7 @@
 import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, NeutralToneMapping, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, Vector4, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Road } from '../../sim/car';
+import type { Dent } from '../../sim/shell';
 import { halfTrack, wheelbase } from '../../sim/cars';
 import type { Sight as Moment } from '../../sim/sight';
 import { beltRunner } from './motion.mjs';
@@ -41,7 +42,7 @@ import { Rays } from './rays';
 import { Sharpness } from './sharpness';
 import type { System } from './systems';
 import { flex, jointOf } from './joints';
-import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, WHEELS, Works } from './works';
+import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, ON_ENGINE, WHEELS, Works } from './works';
 import type { World } from '../world/world';
 
 const { clamp, degToRad } = MathUtils;
@@ -608,6 +609,49 @@ export class CarScene {
             bend.last = value;
           }
         });
+      }
+    }
+  }
+
+  /** What a crash has bent. */
+  private dents: Dent[] = [];
+
+  /** Metres that the front has been pushed back for good. */
+  get frontSet() {
+    return this.dents.reduce((depth, dent) => dent.nz < -.9 ? Math.max(depth, dent.depth) : depth, 0);
+  }
+
+  get damaged() {
+    return this.dents.length > 0;
+  }
+
+  /** Bends the sheets, and breaks what is brittle. The shaders do it: `crushed` in look/corners.ts, and look/surface.ts for scratches and cracks. */
+  setDents(dents: Dent[]) {
+    if (this.dents === dents || (!dents.length && !this.dents.length)) return;
+    this.dents = dents;
+    this.crowd.setDents(dents, this.frontSet);
+    this.changed = true;
+    for (const { part: { group, like }, patches } of this.pieces.values()) {
+      const mounted = ON_ENGINE[group]?.test(like);
+      if (!mounted && (group === 'drivetrain' || /^(tyre-|wheel-|front-(hub|brake|wheel|knuckle)|.*shaft)/.test(like))) continue;
+      for (const patch of patches) {
+        const { number, material } = patch;
+        const name = this.pack.nodes[this.pack.pieces[number].node].name;
+        let kind = mounted ? 7 : like === 'hood' ? 2 : 1;
+        const window = material === 'glass' && name.includes('window');
+        const lamp = /^(headlamp|tail-lamp|fog-lamp|indicator)-/.test(name);
+        if (material === 'glass' && name.startsWith('windscreen')) kind = 3;
+        if (window || lamp || like === 'grille') {
+          const { middle, half } = roomOf(patch);
+          // Estimated failure of a lens or tempered pane when the surround distorts.
+          for (const dent of dents) {
+            const gap = Math.hypot(...[dent.x, dent.y, dent.z].map((at, i) => Math.max(0, Math.abs(at - middle.getComponent(i)) - half[i])));
+            if (dent.depth > (window ? 0.085 : 0.045) && (gap < dent.reach * 0.65 + dent.depth || (window && dent.depth > 0.52))) {
+              kind = window ? 4 : like === 'grille' ? 6 : 5;
+            }
+          }
+        }
+        this.crowd.setDamage(number, dents.length ? kind : 0);
       }
     }
   }

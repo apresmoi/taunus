@@ -19,6 +19,7 @@ const controls: Switches = {
   heatedWindow: false,
   heaterFan: 0,
   wipers: false,
+  horn: false,
   compressor: false,
 };
 const folder = process.argv[2];

@@ -22,8 +22,85 @@ const skin = [
 function clamp(value: number, extent: number) {
   return Math.max(-extent, Math.min(extent, value));
 }
+/** Where a blow has bent the sheets for good: metres in the parked model, with a normal of length one into the car. */
+export interface Dent {
+  x: number;
+  y: number;
+  z: number;
+  nx: number;
+  ny: number;
+  nz: number;
+  depth: number;
+  /** Metres from its middle to where the sheet is straight again. */
+  reach: number;
+  /** Whether that was a post and not a wall. */
+  sharp: boolean;
+  /** Or the ground. */
+  ground: boolean;
+}
+
+export const MAX_DENTS = 12;
+
+/** How far two of them lie apart. Even at a corner those on the same face belong together. */
+function separation(one: Dent, two: Dent) {
+  const away = (one.x - two.x) ** 2 + (one.y - two.y) ** 2 + (one.z - two.z) ** 2;
+  return away + 1 - (one.nx * two.nx + one.ny * two.ny + one.nz * two.nz);
+}
+
 export class Shell extends Rigid {
+  readonly dents: Dent[] = [];
+  /** Whether the page has to hear of them again. */
+  dentsChanged = false;
+  sumpSplit = false;
+  /** Metres from the origin of the models up and back to the centre of gravity. */
+  private heightAboveRoad = 0;
+  private ahead = 0;
+
+  // Estimated local yield, spread and permanent set. Keep the deepest imprint during unloading.
+  private dent(x: number, y: number, z: number, nx: number, ny: number, nz: number, depth: number, item?: Obstacle) {
+    if (depth < 0.003) return;
+    const sharp = !!item && Math.max(item.width, item.depth) < 0.65;
+    const reach = sharp ? 0.38 + depth : item ? 1.15 + depth : 0.38 + 1.6 * depth;
+    const hit = { x, y, z, nx, ny, nz, depth, reach, sharp, ground: !item };
+    let nearest: Dent | undefined;
+    let distance = Infinity;
+    for (const mark of this.dents) {
+      const apart = separation(mark, hit);
+      if (apart < distance) {
+        nearest = mark;
+        distance = apart;
+      }
+    }
+    if (nearest && distance < 0.09) {
+      if (nearest.depth >= depth) return;
+      nearest.depth = depth;
+      nearest.reach = Math.max(nearest.reach, reach);
+    } else {
+      this.dents.push(hit);
+      if (this.dents.length > MAX_DENTS) {
+        // Combine the nearest pair, retaining the deeper centre. A later blow on
+        // the opposite face must not deepen an unrelated old dent.
+        let keep = hit;
+        let lose = nearest!;
+        for (const one of this.dents) {
+          for (const two of this.dents) {
+            if (one === two || separation(one, two) >= distance) continue;
+            distance = separation(one, two);
+            keep = one;
+            lose = two;
+          }
+        }
+        if (lose.depth > keep.depth) [keep, lose] = [lose, keep];
+        keep.reach = Math.max(keep.reach, lose.reach);
+        this.dents.splice(this.dents.indexOf(lose), 1);
+      }
+    }
+    this.dentsChanged = true;
+  }
+
   readonly crushed = { front: 0, rear: 0, left: 0, right: 0 };
+  /** Called when something beside the road gives way, with the speed in the world of what hit it. */
+  onBreak?: (item: Obstacle, vx: number, vz: number) => void;
   readonly broken = new Set<Obstacle>();
   touching = false;
   crashed = false;
@@ -52,6 +129,8 @@ export class Shell extends Rigid {
   }
 
   protected contacts(road: Road, height: number, back: number, faults: Faults, dt: number, bump: number) {
+    this.heightAboveRoad = height;
+    this.ahead = back;
     this.touching = false;
     this.impact = bump;
     this.scrape = 0;
@@ -111,6 +190,8 @@ export class Shell extends Rigid {
         else this.hit(x, y, z, sign * this.zx, sign * this.zy, sign * this.zz, end, dt, item);
       }
     }
+    // Estimated time to drain through a torn pan.
+    if (this.sumpSplit) faults.oilLevel = Math.max(0, (faults.oilLevel ?? 1) - dt / 32);
     // Estimated radiator setback and drain time after rupture.
     if (this.crushed.front > 0.23) {
       faults.coolant = Math.max(0, (faults.coolant ?? 1) - dt / 18);
@@ -129,6 +210,7 @@ export class Shell extends Rigid {
     // Estimated steel on earth. CRASH3 loading envelope for obstacles, stiff elastic unloading
     // from permanent set, with a soft initial bumper stroke.
     let force = Math.max(0, depth * 450000 + closing * 13500);
+    let set = 0;
     if (item) {
       const face = Math.abs(nx * this.zx + ny * this.zy + nz * this.zz) > 0.5 ? (z > 0 ? 'front' : 'rear') : x > 0 ? 'left' : 'right';
       const limit = 65000 + depth * (face === 'front' ? 1100000 : 850000);
@@ -136,14 +218,25 @@ export class Shell extends Rigid {
       if (closing > 0 && 450 * closing * closing > item.energy) {
         force = Math.min(item.energy / (dt * closing), 880000);
         this.broken.add(item);
+        set = Math.min(0.08, item.energy / 120000);
+        this.onBreak?.(item, vx, vz);
       } else if (force === limit) {
-        this.crushed[face] = Math.max(
-          this.crushed[face],
-          Math.min(face === 'front' || face === 'rear' ? 0.85 : 0.43, depth - limit / 26000000),
-        );
+        set = Math.min(face === 'front' || face === 'rear' ? 0.85 : 0.43, depth - limit / 26000000);
+        this.crushed[face] = Math.max(this.crushed[face], set);
       }
     }
     if (force <= 0) return;
+    const leftward = nx * this.xx + ny * this.xy + nz * this.xz;
+    const upward = nx * this.yx + ny * this.yy + nz * this.yz;
+    const ahead = nx * this.zx + ny * this.zy + nz * this.zz;
+    // The upright box gives a point inside the shell. Project it back to the undamaged skin.
+    const inset = item ? depth : 0;
+    if (!item) {
+      set = Math.min(0.32, depth * 0.7 + (force - 35000) / 950000);
+      if (x === 0 && z > 0 && set > 0.025) this.sumpSplit = true;
+    }
+    this.dent(x - leftward * inset, y + this.heightAboveRoad - upward * inset, z + this.ahead - ahead * inset,
+      leftward, upward, ahead, set, item);
     this.touching = true;
     if (force > 35000) this.crashed = true;
     const sx = vx + nx * closing,

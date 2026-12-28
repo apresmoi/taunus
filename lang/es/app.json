@@ -807,5 +807,15 @@
  "camera": "cámara",
  "gas": "acelerador",
  "handbrake": "freno de mano",
- "steer": "doblar"
+ "steer": "doblar",
+ "They change by themselves": "Cambian solas",
+ "or Q and E": "o Q y E",
+ "Low beam": "Luz baja",
+ "High beam": "Luz alta",
+ "Wipers": "Limpiaparabrisas",
+ "Horn": "Bocina",
+ "Drive it": "Manejarlo",
+ "Lights, horn": "Luces y bocina",
+ "Hear it on the running car": "Escuchalo en el auto en marcha",
+ "The same engine, with one thing wrong. Does yours sound like that?": "El mismo motor, con una sola falla. ¿El tuyo suena así?"
 }

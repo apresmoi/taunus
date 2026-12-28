@@ -1,5 +1,6 @@
 // What the page, the thread that runs the car and the loudspeaker say to each other.
 
+import type { Dent } from '../sim/shell';
 import type { Controls, Faults, Voice } from '../sim/types';
 import type { Wishes } from './driver';
 
@@ -11,7 +12,9 @@ export const PLACES = {
   front: { voices: ['belt'], at: [0, 0.62, 1.68] },
   gearbox: { voices: ['gearbox'], at: [0, 0.4, 0.55] },
   axle: { voices: ['axle', 'brakes'], at: [0, 0.32, -1.28] },
-  road: { voices: ['tyres', 'wind', 'body'], at: [0, 0.2, 0] },
+  road: { voices: ['tyres', 'body'], at: [0, 0.2, 0] },
+  grille: { voices: ['horn'], at: [0, 0.49, 1.85] },
+  air: { voices: ['wind'], at: [0, 1.15, 0.6] },
 } as const satisfies Record<string, { voices: readonly Voice[]; at: readonly [number, number, number] }>;
 export type Place = keyof typeof PLACES;
 export const PLACE_NAMES = Object.keys(PLACES) as Place[];
@@ -49,10 +52,23 @@ export type Order =
   | { to: 'rest'; rests: boolean }
   | { to: 'stop' };
 
+/** What the car has broken beside the road, how fast it went in the world, and when. */
+export interface Blow {
+  station: number;
+  left: number;
+  vx: number;
+  vz: number;
+  time: number;
+}
+
 /** From the car's thread to the page. */
 export type News =
+  /** Something beside the road has given way. Null: all of it stands again. */
+  | { about: 'scenery'; blow: Blow | null }
   /** What is to be seen when the loudspeaker has come to this frame. */
   | { about: 'look'; frame: number; row: Float32Array<ArrayBuffer> }
+  /** What a crash has bent by then, all of it. */
+  | { about: 'dents'; frame: number; dents: Dent[] }
   | { about: 'film'; rows: Float32Array<ArrayBuffer>; why: 'asked' | 'backfire' | 'afterfire' }
   /** Which share of the time it needs to keep up. Above 1 it can't. */
   | { about: 'load'; load: number };

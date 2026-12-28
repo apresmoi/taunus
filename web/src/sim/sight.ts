@@ -34,14 +34,14 @@ const FIELDS = {
   barrelAir: 2, barrelPetrol: 2, barrelMain: 2, barrelIdle: 2, barrelSquirt: 2, barrelPlate: 2, chokePlate: 1, spit: 1,
   bowl: 1, film: 1, tank: 1, pump: 1, pumpFlow: 1, linePressure: 1, returned: 1,
   pointsClosed: 1, primaryCurrent: 1, secondaryVoltage: 1, terminal: 1, rotor: 1,
-  voltage: 1, batteryCurrent: 1, charge: 1, starterCurrent: 1, starterEngaged: 1, alternatorCurrent: 1, alternatorSpeed: 1, chargeLamp: 1, lamps: 1,
+  voltage: 1, batteryCurrent: 1, charge: 1, starterCurrent: 1, starterEngaged: 1, alternatorCurrent: 1, alternatorSpeed: 1, chargeLamp: 1, lamps: 1, mainBeam: 1,
   water: 1, head: 1, waterNeedle: 1, thermostat: 1, steam: 1, oilPressure: 1, oilTemperature: 1, oilLamp: 1,
   beltSwing: 1, beltJumps: 1,
   key: 1, wiper: 1, rocking: 1, acceleratorPedal: 1, clutchPedal: 1, brakePedal: 1, handbrake: 1, inputAngle: 1, outputAngle: 1,
-  x: 1, y: 1, z: 1, yaw: 1, roll: 1, pitch: 1, roadSpeed: 1, lateral: 1, rack: 1, steeringMoment: 1, crashed: 1, gear: 1, clutchMoment: 1, clutchHeat: 1, shaftSpeed: 1,
+  x: 1, y: 1, z: 1, yaw: 1, roll: 1, pitch: 1, roadSpeed: 1, lateral: 1, rack: 1, steeringMoment: 1, crashed: 1, coolantLeak: 1, oilLeak: 1, gear: 1, clutchMoment: 1, clutchHeat: 1, shaftSpeed: 1,
   // At all places along the pipes: Pa, K, shares of petrol and of burnt gas, how far a flame has come, and m/s
   gasPressure: stations, gasTemperature: stations, gasFuel: stations, gasBurnt: stations, gasFlame: stations, gasSpeed: stations,
-  wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreLateral: 4, tyreSlip: 4, brakeHeat: 4,
+  wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, loose: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreLateral: 4, tyreSlip: 4, brakeHeat: 4,
 } as const;
 export type Field = keyof typeof FIELDS;
 
@@ -74,7 +74,7 @@ const ROUND: [at: number, turn: number, both: boolean][] = [
   ...every('wheelAngle').map((at): [number, number, boolean] => [at, 2 * Math.PI, true]),
 ];
 /** What has nothing between one number and the next. */
-const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key', 'crashed'] as const).flatMap(every);
+const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key', 'crashed', 'loose'] as const).flatMap(every);
 const KICKED_BACK = 0.97; // of a turn forwards is a little backwards
 
 /** Writes into `out` what is to be seen between two moments, by so much of the way from the first to the second. */
@@ -174,6 +174,7 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('alternatorSpeed', electrics.alternatorSpeed);
   set('chargeLamp', electrics.chargeLamp);
   set('lamps', electrics.brightness);
+  set('mainBeam', Number(machine.controls.headlamps === 'main') * electrics.brightness);
   set('water', cooling.water);
   set('head', cooling.head);
   set('waterNeedle', cooling.needle);
@@ -208,6 +209,8 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('lateral', car.lateral);
   set('rack', car.rack);
   set('steeringMoment', car.steeringMoment);
+  set('coolantLeak', car.crushed.front > 0.23 ? (machine.faults.coolant ?? 1) : 0);
+  set('oilLeak', car.sumpSplit ? (machine.faults.oilLevel ?? 1) : 0);
   set('crashed', Number(car.crashed || car.yy < 0));
   set('gear', car.drive.gear);
   set('clutchMoment', car.drive.clutch);
@@ -227,6 +230,7 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
     set('wheelSpeed', wheel.speed, i);
     set('wheelLift', wheel.lift, i);
     set('wheelTravel', wheel.compression, i);
+    set('loose', Number(wheel.ground.surface === 'gravel'), i);
     set('wheelLoad', wheel.load, i);
     set('wheelSteer', wheel.steer, i);
     set('tyreDeflection', wheel.deflection, i);

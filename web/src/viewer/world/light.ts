@@ -60,6 +60,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     sun: { value: sunlight },
     eye: { value: new Vector3() },
     time: { value: 0 },
+    wake: { value: new Vector3() },
     atlas: { value: atlas },
     shade: { value: shadow },
   };
@@ -104,19 +105,29 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     side: DoubleSide,
     alphaToCoverage: true,
     vertexShader: `
-    uniform float time; uniform vec3 eye;
+    uniform float time; uniform vec3 eye,wake;
+    varying float fade;
     attribute vec3 tint;
     attribute vec3 detail;
     varying vec2 coords;
     varying vec3 place,paint,info;
     void main(){
       place=position;
+      fade=0.;
       #ifdef USE_INSTANCING
+      fade=instanceMatrix[0].w;
       place=(instanceMatrix*vec4(position,1.)).xyz;
       #endif
       if(detail.z==8.){
         place.x+=position.y*position.y*.31*sin(place.z*2.+time*2.);
         place.y-=position.y*smoothstep(24.,35.,distance(place,eye));
+      }
+      if(detail.z==2.||detail.z==8.){
+        vec2 away=place.xz-wake.xy;
+        float bend=(1.-smoothstep(1.,4.9,length(away)))*min(1.,wake.z*.055);
+        float tip=detail.z==8.?position.y:max(0.,.25-uv.y);
+        place.xz+=away*.28*tip*bend;
+        place.y-=tip*.69*bend;
       }
       if(detail.z==3.) place.x+=.045*sin(place.z*1.7+time*1.65+place.y);
       if(detail.z==2.) place.x+=.061*(.25-uv.y)*sin(position.z*1.7+time*2.1);
@@ -127,6 +138,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
       common +
       `
     varying vec3 paint,info;
+    varying float fade;
     varying vec2 coords;
     uniform sampler2D atlas,shade,portraits,aggregate;
     uniform bool withCar;
@@ -173,12 +185,16 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     void main(){
       vec3 ray=normalize(place-eye);
       float depth=distance(place,eye);
+      if(fade!=0.){
+        float threshold=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+        if(threshold>fade) discard;
+      }
       float station=info.x,left=info.y,side=abs(left);
       float baked=1.;vec3 color=paint;float coverage=1.;
       if(info.z>6.5&&info.z<7.5){
         vec4 tree=texture2D(portraits,coords);
         if(tree.a<.12)discard;
-        gl_FragColor=vec4(mix(tree.rgb/max(.2,tree.a),air(ray),1.-exp(-depth*.00135)),smoothstep(.12,.65,tree.a));
+        gl_FragColor=vec4(mix(tree.rgb/max(.32,tree.a),air(ray),1.-exp(-depth*.00089)),smoothstep(.12,.52,tree.a));
         return;
       }
       if(info.z>7.5&&info.z<8.5){
@@ -195,10 +211,10 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
         color*=leaf.rgb*.95;
         #else
         float light=depth<39.?mix(visibility(place),1.,smoothstep(28.,39.,depth)):1.;
-        color*=leaf.rgb*(.72+.37*noiseAt(place.xz*.32)+.33*pow(max(0.,dot(ray,sun)),3.));
+        color*=leaf.rgb*(.65+.33*noiseAt(place.xz*.32)+.19*pow(max(0.,dot(ray,sun)),3.));
         #endif
         color*=mix(vec3(.59,.625,.69),vec3(1.08,1.025,.94),light);
-        gl_FragColor=vec4(mix(color,air(ray),1.-exp(-depth*.00135)),smoothstep(.14,.68,leaf.a));
+        gl_FragColor=vec4(mix(color,air(ray),1.-exp(-depth*.00089)),smoothstep(.14,.61,leaf.a));
         return;
       }
       vec2 ground=place.xz+place.y*vec2(.61,.87);
@@ -242,6 +258,12 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
           float fault=left+2.31+.27*(noiseAt(road*.31)-.5)+.066*(mottling-.5);
           float tar=line(fault,.013)*smoothstep(.51,.68,noiseAt(road*.061));
           color-=.18*tar;
+          float drip=noiseAt(road*vec2(4.,1.53))+.26*mottling;
+          float oil=smoothstep(.78,.96,drip)*(1.-smoothstep(.08,.44,abs(side-1.825)));
+          color-=vec3(.059,.065,.069)*oil;
+          float chip=smoothstep(.21,.39,abs(fines));
+          color+=.19*sign(fines)*chip*(1.-smoothstep(2.,9.,depth));
+          color-=.052*smoothstep(3.34,3.68,side)*smoothstep(.19,.34,abs(grit.g));
           float edgeCrack=abs(noiseAt(road*5.7)+.12*grit.g-.48);
           color-=.13*line(edgeCrack,.028)*smoothstep(2.99,3.62,side)*(1.-smoothstep(4.,14.,depth));
           if(station>1930.&&station<3020.)color-=.046*(1.-smoothstep(.03,.25,tracks))*smoothstep(.39,.76,noiseAt(road*.033));
@@ -284,11 +306,11 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
         color*=.67+.48*smoothstep(.39,.44,bark)+.23*smoothstep(.71,.74,bark);
         if(info.z<5.5 && place.y<1.29+.08*mottling)color=vec3(.84,.82,.74)+.13*(bark-.5);
       }else if(info.z>3.5){
-        vec2 rock=vec2(place.x+place.z,place.y*3.+place.x*.38);
+        vec2 rock=vec2(station+.32*left,place.y*2.7+.18*station+.41*noiseAt(ground*.2));
         float strata=noiseAt(rock*1.7)+.36*noiseAt(rock*5.);
-        float bedding=fract(rock.y*.67+.19*broad+.062*mottling);
+        float bedding=fract(rock.y*.51+.36*broad+.14*mottling);
         float fissure=abs(noiseAt(rock*vec2(1.3,.19))-.5);
-        color*=.61+.41*strata+.34*grit.r-.33*smoothstep(.82,.98,bedding)-.29*(1.-smoothstep(.0,.039,fissure));
+        color*=.61+.41*strata+.34*grit.r-.25*smoothstep(.73,.98,bedding)-.29*(1.-smoothstep(.0,.039,fissure));
       }else if(info.z>1.5){
         vec4 leaf=texture2D(atlas,coords);
         coverage=smoothstep(.14,.68,leaf.a);
@@ -296,8 +318,18 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
         color*=.7+.4*mottling;
         color*=leaf.rgb;
       }else{
+        if(info.z>1.1){
+          float scratch=noiseAt(vec2(station*.85,place.y*163.));
+          color-=vec3(.22,.26,.28)*smoothstep(.73,.86,scratch)*smoothstep(.57,.82,mottling);
+          color+=.055*(noiseAt(place.xy*91.)-.5);
+        }
         if(info.z<1.1){
           color*=.76+.24*smoothstep(-.2,1.,place.y);
+          if(station>3549.&&station<3601.){
+            float stain=noiseAt(vec2(station*5.,place.y*.78))+.29*mottling;
+            color*=.77+.23*smoothstep(.08,.83,place.y-.28*stain);
+            color-=vec3(.11,.107,.085)*smoothstep(.72,1.,stain);
+          }
           if(station>=4000.&&station<=4300.){
             float stain=noiseAt(vec2(station*4.,place.y*1.2));
             color*=.81+.19*smoothstep(.16,1.26,place.y-.51*stain);

@@ -4,8 +4,9 @@
 import { MathUtils, type Object3D, Vector3 } from 'three';
 import { createStore } from 'zustand/vanilla';
 import type { Film } from '../../running/running-car';
-import { type Muffle, NOTHING_BETWEEN, RunningCar } from '../../running/running-car';
+import { RunningCar } from '../../running/running-car';
 import { NO_WISHES, type Wishes } from '../../running/driver';
+import { type Muffle, NOTHING_BETWEEN, SHUT_IN } from '../../running/muffles';
 import type { Place } from '../../running/orders';
 import { blend, Film as Pictures, KEYS, Sight, WIDTH } from '../../sim/sight';
 import { fileOf } from '../../cars/car';
@@ -44,7 +45,7 @@ export interface RunningState {
   /** Whether this browser lets it be heard. */
   hasSound: boolean;
   volume: number;
-  controls: Pick<Controls, 'key' | 'choke' | 'handbrake' | 'headlamps'> & Partial<Pick<Controls, 'wipers'>>;
+  controls: Pick<Controls, 'key' | 'choke' | 'handbrake' | 'headlamps' | 'wipers' | 'horn'>;
   /** What the person does with pedals, wheel and lever. A driver who knows the car does the rest. */
   wishes: Wishes;
   /** The revolutions at which the pedal is held, if it is. */
@@ -61,7 +62,7 @@ export interface RunningState {
   crashed: boolean;
 }
 
-const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null, place: 'workshop', loading: null, seat: 'behind', crashed: false };
+const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off', wipers: false, horn: false }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null, place: 'workshop', loading: null, seat: 'behind', crashed: false };
 
 /** Something that is drawn over the running car, such as the gas in its cylinders. */
 export interface Show {
@@ -97,7 +98,8 @@ export class Running {
   private isOutside = false;
   /** What there is to be seen of a car on the road that nobody has started yet. */
   private parked: Sight | null = null;
-  private last: Sight | null = null;
+  /** What was seen last. */
+  last: Sight | null = null;
   private readonly shows = new Set<Show>();
   private endSmoke = () => {};
 
@@ -191,7 +193,7 @@ export class Running {
   /** And what comes out of the car. */
   private async showSmoke() {
     const { Smoke } = await import('./smoke');
-    if (this.car) this.endSmoke = this.show(new Smoke({ phone: PHONE }), 'ground');
+    if (this.car) this.endSmoke = this.show(new Smoke({ phone: PHONE, scene: this.viewer.scene }), 'ground');
   }
 
   // Out on the road
@@ -243,6 +245,7 @@ export class Running {
   lookInside() {
     if (!this.isOutside) return;
     this.isOutside = false;
+    this.car?.surroundings(null);
     this.viewer.scene.goOut(null);
     this.viewer.scene.rig.matrix.identity();
     this.foldVisor();
@@ -294,6 +297,10 @@ export class Running {
     const car = await RunningCar.start({ version, start: 'warm', faults: faultsFrom(faults) });
     if (this.state.getState().life !== 'waking') return car.stop();
     this.car = car;
+    car.onScenery = (blow) => {
+      if (!blow) this.ride?.traces.reset();
+      this.ride?.world.damage.receive(blow);
+    };
     car.onFilm = (film) => this.develop(film);
     car.setVolume(volume);
     this.state.setState({ life: 'awake', hasSound: car.hasSound });
@@ -371,6 +378,8 @@ export class Running {
   /** Lays the engine to rest, and gives its thread back. */
   stop() {
     document.removeEventListener('visibilitychange', this.hide);
+    this.ride?.traces.reset();
+    this.ride?.world.damage.receive(null);
     this.endSmoke();
     this.car?.stop();
     this.car = null;
@@ -385,6 +394,7 @@ export class Running {
     scene.goOut(null);
     scene.road = null;
     scene.rig.matrix.identity();
+    scene.setDents([]);
     scene.follow(null);
     this.viewer.redraw();
   }
@@ -409,13 +419,19 @@ export class Running {
     const { car } = this;
     const sight = car?.now(time);
     if (!car || !sight) return this.waitOutside(seconds);
+    this.viewer.scene.setDents(car.dents);
     const key = KEYS[sight.get('key')];
     if (key !== this.key) this.state.setState(({ controls }) => ({ controls: { ...controls, key: (this.key = key) } }));
     const crashed = sight.get('crashed') > 0;
     if (crashed !== this.state.getState().crashed) this.state.setState({ crashed });
     this.hear(seconds);
+    if (this.isOutside && this.ride) {
+      const { metres, left } = this.ride.location(sight);
+      car.surroundings(metres, left, sight.get('roadSpeed'), this.ride.seat === 'wheel');
+    }
     const moves = sight.get('speed') > 0 || sight.get('starterEngaged') > 0 || Math.abs(sight.get('roadSpeed')) > 0.01;
-    this.still = moves ? 0 : this.still + seconds;
+    const leaking = sight.get('coolantLeak') > 0 || sight.get('oilLeak') > 0;
+    this.still = moves || leaking ? 0 : this.still + seconds;
     if (this.still > REST_AFTER[key]) car.rest(true);
     this.sinceFilm += seconds;
     if (moves && (this.wantsStrip || this.filmed.size) && this.sinceFilm > BETWEEN_FILMS) {
@@ -497,16 +513,7 @@ export class Running {
 /** Millimetres of the cylinders. */
 const boreOf = (sold: Sold | null) => (sold?.version.engine.startsWith('2.0') ? 89.3 : 96);
 
-/** What the sheets and linings of a car of that time let through, estimated from tests of such cars: 20 to 25 dB less than outside, and hardly any high notes. */
-const SHUT_IN: Record<Place, Muffle> = {
-  tail: { gain: 0.3, upTo: 260 },
-  intake: { gain: 0.3, upTo: 480 },
-  engine: { gain: 0.24, upTo: 620 },
-  front: { gain: 0.16, upTo: 600 },
-  gearbox: { gain: 0.5, upTo: 1100 },
-  axle: { gain: 0.42, upTo: 800 },
-  road: { gain: 0.5, upTo: 700 },
-};
+const USED_TO_QUIET = 1.5; // times louder it seems in there after a while
 const UNDER_THE_HOOD: Muffle = { gain: 0.5, upTo: 2600 };
 
 /** What lies between each place and an ear, by what stands open. */
@@ -517,7 +524,8 @@ function muffles(ear: Vector3, open: string[]): Record<Place, Muffle> {
   const out = Object.fromEntries((Object.keys(SHUT_IN) as Place[]).map((place) => {
     const underHood = ['intake', 'engine', 'front'].includes(place);
     if (!inside) return [place, underHood && !hood ? UNDER_THE_HOOD : NOTHING_BETWEEN];
-    const { gain, upTo } = SHUT_IN[place];
+    const { upTo } = SHUT_IN[place];
+    const gain = SHUT_IN[place].gain * USED_TO_QUIET;
     const leak = clamp(ways * 0.35, 0, 0.8);
     return [place, { gain: gain + (0.8 - gain) * leak, upTo: upTo * (1 + 9 * leak) }];
   }));

@@ -84,3 +84,11 @@ test('one drives it with the keys, lets it drive by itself, and looks into it me
   await page.getByRole('button', { name: 'Back to the workshop' }).click();
   await expect(page.getByText('It is out on the road, and drives by itself.')).toBeHidden();
 });
+
+test('a problem of the guide can be heard on the running car', async ({ page }) => {
+  await openCar(page, '/diagnose/rough-idle');
+  await page.getByRole('button', { name: 'Air leak at the intake manifold' }).click();
+  await expect(page).toHaveURL(new RegExp(`${CAR}/run/mixture`));
+  await expect(page.getByRole('button', { name: 'Faults: 1' })).toBeVisible();
+  await expect.poll(() => revs(page)).toBeGreaterThan(300);
+});

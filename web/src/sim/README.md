@@ -20,14 +20,17 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `ignition.ts`, `electrics.ts` | coil, breaker, distributor, leads, plugs, battery, starter, alternator, regulator, everything that wants current |
 | `carburettor.ts`, `petrol.ts` | four carburettor configurations, tank, pump, filter, bowl, and the petrol on the walls of the manifold |
 | `belt.ts`, `oil.ts`, `cooling.ts`, `noises.ts` | timing belt, oil and lash adjusters, water and thermostat, what is struck, and how it rings |
-| `drivetrain.ts`, `tyre.ts`, `car.ts`, `rigid.ts`, `shell.ts` | clutch, gears, shafts, differential, tyres with their air, the body on its springs, brakes, wind, road |
+| `drivetrain.ts`, `tyre.ts`, `car.ts` | clutch, gears, shafts, differential, tyres with their air, springs, dampers, brakes and steering |
+| `rigid.ts`, `shell.ts` | the body as a mass that turns freely in space, and what its sheets do when they meet the ground or an obstacle |
+| `horns.ts` | the two horns behind the grille |
+| `rolling.ts` | the sound of rubber on the road, of a sliding or flat tyre, of stones, and of the air around the body |
 | `bench/` | scripts that run it without a browser and print what it does: `node run.mjs src/sim/bench/<name>.ts` in `web/` |
 
 ## Running a car
 
 Create a `Machine` with a version from `cars.ts`. It starts stationary, warm and switched off. Pass a temperature in kelvins as `start` for a cold start. The driver in `../running/driver.ts` can manage the key, choke, pedals and gears. Call its `step(machine.dt)` before each machine step. The worker in `../running/car.worker.ts` sends sound and instrument readings to the page.
 
-One step writes one sample of all twelve voices, in Pa at one metre. At 48 kHz the electrics advance every eight samples and the oil and cooling every 240. The body advances at 800 Hz. The crank, valves, spark and gas advance every sample. Reuse the buffers from `makeVoices` and keep allocations out of the sample loop. The whole car has a budget of 0.35 seconds per simulated second on the development Mac, including about 0.2 seconds for the engine.
+One step writes one sample of all thirteen voices, in Pa at one metre. At 48 kHz the electrics advance every eight samples and the oil and cooling every 240. The body advances at 800 Hz. The crank, valves, spark and gas advance every sample. Reuse the buffers from `makeVoices` and keep allocations out of the sample loop. The whole car has a budget of 0.35 seconds per simulated second on the development Mac, including about 0.2 seconds for the engine.
 
 `machine.change({ deadPlug: [true] })` disconnects the first plug. Each call replaces the entire fault list. Pass `{}` to repair the car. The shared object keeps its identity so that existing parts see the change. A repair leaves accumulated state such as heat and unburnt petrol in place.
 
@@ -59,6 +62,7 @@ Run `node run.mjs src/sim/bench/<name>.ts`. Optional arguments are in the file h
 | Does the car start, idle and recover from faults? | `starting` isolates the choke. `cold`, `idle-stop`, `machine`, `change` and `half-rate` use the complete car. |
 | Does a part agree with its reference? | `flow`, `belt`, `carburettor`, `petrol`, `ignition`, `electrics`, `oil`, `cooling` and `tyre`. |
 | Does the car follow the road? | `driver` uses the full machine. `road` checks the surface and lap. `driving`, `driving-faults` and `driving-speed` isolate the chassis. |
+| How loud is it at the wheel? | `inside` gives dB(A) at steady speeds, and what of it comes from where. |
 | What reaches the ear? | `listen` measures the engine alone. `noises` compares its spectrum with that of a recorded engine, where `mine/noise/idle-bands.json` has one, at 128 Pa full scale. `record` writes individual voices at 20 Pa full scale. All share `wave.ts`. Give them an output folder outside the project. |
 
 ## Engine readings
@@ -99,6 +103,20 @@ Each cell gives the old flat model, the spatial model and the Corsa reference, i
 | 48 kHz idle / 35% throttle, seconds per second | 0.325 / 0.347 | 0.319 / 0.305 |
 
 Run `driver.ts ar-1983-gt-sp5-coupe 425` to cross the start again. Both runs crossed the seam and passed the starting point at station 20 m. Timing varies with other work on the Mac, including a run at 0.357 / 0.363 s. The warmed chassis alone used about 0.47 microseconds per sample.
+
+## Loudness at the wheel
+
+`inside.ts` drives the SP5 at steady speeds and adds up what gets through the sheets (`running/muffles.ts`), in dB(A).
+
+| Speed | At the wheel | Loudest |
+| --- | --- | --- |
+| idling | 53 | intake 51 |
+| 50 km/h in third | 62 | road 57 |
+| 80 km/h in fourth | 67 | road and air 62 each |
+| 100 km/h in fifth | 71 | air 67, road 65, exhaust 63 |
+| 120 km/h in fifth | 74 | air 72, road 67 |
+
+The sources are set so that the car passes as loudly as those of its time did, and the losses so that the sum is what road tests of similar cars gave inside. Both are estimates.
 
 ## Handling and impacts
 

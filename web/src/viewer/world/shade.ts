@@ -40,6 +40,7 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
         vec4 point=vec4(position,1.);
         #ifdef USE_INSTANCING
         point=instanceMatrix*point;
+        point.w=1.;
         #endif
         sampleAt=vec3(uv,detail.z);
         gl_Position=projectionMatrix*viewMatrix*point;
@@ -143,6 +144,7 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
     matrix,
     update,
     sunAt,
+    invalidate() { centre.x = Infinity; },
     dispose() {
       caster.dispose();
       target.dispose();

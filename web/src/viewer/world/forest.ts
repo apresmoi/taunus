@@ -1,4 +1,5 @@
 import {
+  Color,
   DoubleSide,
   ShaderMaterial,
   Group,
@@ -51,7 +52,7 @@ export async function forest(
       void main(){
         vec4 leaf=texture2D(atlas,sampleAt.xy);
         if(abs(sampleAt.z-3.)<.1&&leaf.a<.34)discard;
-        gl_FragColor=vec4(painted*(abs(sampleAt.z-3.)<.1?leaf.rgb:vec3(.87)),1.);
+        gl_FragColor=vec4(painted*(abs(sampleAt.z-3.)<.1?leaf.rgb*.81:vec3(.76)),1.);
       }`,
   });
   portraits.scissorTest = true;
@@ -83,12 +84,13 @@ export async function forest(
     if (!i) await renderer.compileAsync(scene, camera);
     const previous = renderer.getRenderTarget();
     const clear = renderer.getClearAlpha();
-    renderer.setClearAlpha(0);
+    const background = renderer.getClearColor(new Color());
+    renderer.setClearColor(0, 0);
     renderer.setRenderTarget(portraits);
     renderer.clear();
 
     renderer.render(scene, camera);
-    renderer.setClearAlpha(clear);
+    renderer.setClearColor(background, clear);
     scene.clear();
     renderer.setRenderTarget(previous);
     const individuals = trees.filter((tree) => tree.variety === i);
@@ -113,12 +115,22 @@ export async function forest(
           z = eye.z - tree.z;
         const distance = Math.hypot(x, z);
         if (distance > (phone ? 460 : 950)) continue;
-        const level = distance < (phone ? 16 : 29) ? 0 : distance < (phone ? 48 : 104) ? 1 : 2;
-        const mesh = levels[level];
+        const near = phone ? 14 : 29, far = phone ? 43 : 104;
+        const distanceToChange = distance < near + 5 ? distance - near : (distance - far) * .44;
+        const level = distance < near + 5 ? 0 : 1;
+        const fade = Math.min(1, Math.max(0, .5 + distanceToChange / 10));
         const width = tree.height / 10;
-        matrix.makeRotationY(level === 2 ? Math.atan2(x, z) : tree.angle);
-        matrix.scale(scale.set(width, width, width)).setPosition(tree.x, tree.y, tree.z);
-        mesh.setMatrixAt(mesh.count++, matrix);
+        for (let i = 0; i < 2; i++) {
+          // The next level comes in before the last one goes, or one would see the sky through both of them.
+          const share = Math.min(1, 2 * (i ? fade : 1 - fade));
+          if (!share) continue;
+          const mesh = levels[level + i];
+          matrix.makeRotationY(level + i === 2 ? Math.atan2(x, z) : tree.angle);
+          matrix.scale(scale.set(width, width, width)).setPosition(tree.x, tree.y, tree.z);
+          // Affine transforms leave the bottom row free. It says how many of its pixels are drawn, and 0 all of them.
+          matrix.elements[3] = share === 1 ? 0 : share;
+          mesh.setMatrixAt(mesh.count++, matrix);
+        }
       }
       for (const mesh of levels) {
         mesh.visible = mesh.count > 0;

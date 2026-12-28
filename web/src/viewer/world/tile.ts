@@ -12,7 +12,18 @@ export function canvas(width: number, height: number) {
   return sheet.getContext('2d')!;
 }
 export class Tile {
+  readonly animals: import('./herd').Animal[] = [];
+  animal(station: number, left: number, index: number) {
+    this.animals.push({ station, left, index });
+  }
   readonly trees: { x: number; y: number; z: number; height: number; variety: number; angle: number }[] = [];
+  readonly parts: { station: number; left: number; span: number; start: number; end: number }[] = [];
+  part(station?: number, left = 0, span = 0) {
+    const start = this.positions.length / 3;
+    const last = this.parts.at(-1);
+    if (last && last.end < 0) last.end = start;
+    if (station !== undefined) this.parts.push({ station, left, span, start, end: -1 });
+  }
   private positions: number[] = [];
   private colors: number[] = [];
   private details: number[] = [];
@@ -180,4 +191,17 @@ export function surface(tile: Tile) {
     last = next;
   }
   fences(tile);
+  // A separate seed keeps the collision layout unchanged. Loose stones and dead leaves sit on the shoulder.
+  const scatter = randomSource(tile.begin + 489);
+  for (let i = 0; i < (tile.phone ? 48 : 166); i++) {
+    const station = tile.begin + scatter() * 100;
+    const leaf = station > 4000 && station < 4300 || scatter() < .14;
+    const left = (i % 2 ? -1 : 1) * (3.61 + scatter() * .63 - (leaf ? scatter() * .87 : 0));
+    const base = relief(station, left) + .009;
+    const length = .018 + scatter() * (leaf ? .11 : .044);
+    const tip = (scatter() - .5) * length;
+    const corner: Point[] = [[station-length,left,base],[station+tip,left-length*.41,base+.011],
+      [station+length,left+tip,base],[station-tip,left+length*.38,base+.005]];
+    tile.face(corner,leaf ? i % 3 ? 0x97753d : 0xb99a52 : i % 3 ? 0x86735e : 0xd1b790);
+  }
 }

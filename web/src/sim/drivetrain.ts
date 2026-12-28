@@ -131,14 +131,14 @@ export class Drivetrain {
     this.pinionAngle += dt * this.pinion;
     this.gearbox =
       Math.min(1, Math.abs(this.input) * 0.05) *
-        0.00017 *
+        0.0007 *
         transmitted *
         (1 + 5 * wear) *
         (Math.sin(this.outputAngle * teeth[wanted + 1]) + 0.35 * Math.sin(18 * this.inputAngle)) +
       0.002 * this.mesh.impact +
-      0.21 * this.grind * Math.sin(23 * (this.inputAngle - ratio * this.outputAngle));
+      0.9 * this.grind * Math.sin(23 * (this.inputAngle - ratio * this.outputAngle));
     this.axle =
-      Math.min(1, Math.abs(this.pinion) * 0.05) * 0.000055 * axle * (1 + 4 * play) * Math.sin(this.spec.pinionTeeth * this.pinionAngle) +
+      Math.min(1, Math.abs(this.pinion) * 0.05) * 0.0003 * axle * (1 + 4 * play) * Math.sin(this.spec.pinionTeeth * this.pinionAngle) +
       0.001 * this.crown.impact;
     return this.clutch;
   }

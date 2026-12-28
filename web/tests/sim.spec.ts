@@ -138,9 +138,14 @@ test('a parapet crushes the nose and ruptures the radiator while a sign snaps', 
   expect(faults.fanBelt).toBe(0);
   expect(Math.abs(car.speed)).toBeLessThan(3);
   expect(sound).toBeGreaterThan(1);
+  expect(car.dents).toContainEqual(expect.objectContaining({ sharp: false, depth: car.crushed.front }));
   const depth = car.crushed.front;
   car.put(0, 20, 0);
   expect(car.crushed.front).toBe(depth);
+  expect(car.dents.length).toBeGreaterThan(0);
+  car.repair();
+  expect(car.dents).toEqual([]);
+  expect(car.crushed.front).toBe(0);
   expect(manoeuvre('post').car.broken.size).toBeGreaterThan(0);
 });
 
@@ -156,6 +161,10 @@ test('an offset strike on the same tree reverses spin when mirrored', () => {
     const faults = {};
     for (let i = 0; i < 0.5 / dt; i++) car.step(dt, 0, controls, faults);
     expect(car.crushed.front).toBeGreaterThan(0.2);
+    const nose = car.dents.find(mark => mark.nz < -0.99)!;
+    expect(nose.sharp).toBe(true);
+    expect(nose.z).toBeGreaterThan(1.95);
+    expect(nose.depth).toBeGreaterThan(0.2);
     return car.yaw;
   }
   expect(Math.abs(strike(0))).toBeLessThan(0.02);
@@ -174,6 +183,8 @@ test('the roof supports the car, the driver cuts ignition and put restores the a
     car.step(dt, 0, controls, faults);
     driver.step(dt);
   }
+  expect(car.dents.some(mark => mark.ground && mark.y > 1.2 && mark.ny < 0)).toBe(true);
+  expect(car.dents.length).toBeLessThanOrEqual(12);
   expect(car.yy).toBeLessThan(-0.99);
   expect(Math.abs(car.rollRate)).toBeLessThan(0.01);
   expect(controls.key).toBe('off');
@@ -216,4 +227,25 @@ test('the nose passes through vertical twice without jumping in heading or roll'
   expect(car.pitch).toBeCloseTo(8, 2);
   expect(car.zy).toBeCloseTo(Math.sin(car.pitch), 5);
   expect(car.zz).toBeCloseTo(Math.cos(car.pitch), 5);
+});
+
+test('a high stone tears the sump and the oil keeps draining until repair', () => {
+  const car = rolling(cars[9], 0);
+  const controls = pedals();
+  const faults = { oilLevel: 1 };
+  car.road = (x, _z, ground) => {
+    ground.height = Math.abs(x - car.x) < 0.1 ? 0.24 : 0;
+    ground.nx = ground.nz = 0;
+    ground.ny = 1;
+  };
+  for (let i = 0; i < 0.05 / dt; i++) car.step(dt, 0, controls, faults);
+  expect(car.sumpSplit).toBe(true);
+  expect(car.dents.filter(mark => mark.y < 0.15)).toHaveLength(1);
+  const remaining = faults.oilLevel;
+  car.road = (_x, _z, ground) => { ground.height = 0; };
+  for (let i = 0; i < 0.05 / dt; i++) car.step(dt, 0, controls, faults);
+  expect(faults.oilLevel).toBeLessThan(remaining);
+  car.repair();
+  expect(car.sumpSplit).toBe(false);
+  expect(car.dents).toEqual([]);
 });

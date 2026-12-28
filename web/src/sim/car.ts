@@ -1,9 +1,14 @@
+// The car on its four wheels: springs, dampers, a live rear axle and brakes between a body that moves freely in space
+// (rigid.ts, shell.ts) and the tyres on the road. Ford's steering and brake dimensions come from the tables used by
+// cars.ts. The body advances at 800 Hz, while the wheels turn with the audio clock.
+
+import { cars, type CarSpec, halfTrack, pressures, wheelbase } from './cars';
+import { Drivetrain } from './drivetrain';
 import { route } from './road';
+import { Rolling } from './rolling';
 import { nearby } from './scenery';
 import { Shell } from './shell';
-import { pressures, cars, halfTrack, wheelbase, type CarSpec } from './cars';
-import { Drivetrain } from './drivetrain';
-import { Tyre, type Surface } from './tyre';
+import { type Surface, Tyre } from './tyre';
 import type { Controls, Faults, Voices } from './types';
 
 const BODY_INTERVAL = 1 / 800; // s, chosen to resolve wheel hop
@@ -83,21 +88,18 @@ export class Car extends Shell {
   vacuum = 55000;
   /** Hydraulic line pressure in Pa. */
   brakePressure = 0;
-  /** Tyre sound pressure in Pa. */
-  tyres = 0;
-  /** Airflow sound pressure in Pa. */
-  wind = 0;
   /** Brake sound pressure in Pa. */
   brakes = 0;
 
   private elapsed = BODY_INTERVAL;
   private seed = 2731;
+  /** m/s against the air. */
   private air = 0;
   private brakeNoise = 0;
   private rackSpeed = 0;
-  private hiss = 0;
-  private rumble = 0;
   private readonly mass: number;
+  private readonly rolling = new Rolling();
+  private readonly onGravel = [false, false, false, false];
   /** Radians that the front wheels can be turned to each side. */
   readonly lock: number;
 
@@ -155,6 +157,9 @@ export class Car extends Shell {
   repair() {
     Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });
     this.broken.clear();
+    this.dentsChanged ||= this.dents.length > 0;
+    this.dents.length = 0;
+    this.sumpSplit = false;
   }
 
   /** Returns resisting Nm to subtract from crank torque. Call once per audio sample. */
@@ -168,9 +173,6 @@ export class Car extends Shell {
     const torque = this.drive.step(dt, crankSpeed, (wheels[2].speed + wheels[3].speed) * 0.5, controls, faults);
     this.seed = (Math.imul(1664525, this.seed) + 1013904223) | 0;
     const random = this.seed / 2147483648;
-    this.hiss += 0.28 * (random - this.hiss);
-    this.rumble += 0.048 * (random - this.rumble);
-    let sound = 0;
     for (let i = 0; i < 4; i++) {
       const wheel = wheels[i];
       // Estimated rotating inertia of wheel, tyre and hub is 1.15 kg m². Static brakes hold up to
@@ -178,22 +180,18 @@ export class Car extends Shell {
       const free = wheel.speed + (dt * ((i >= 2 ? this.drive.wheelTorque : 0) - wheel.forward * wheel.radius)) / WHEEL_INERTIA;
       wheel.speed = Math.sign(free) * Math.max(0, Math.abs(free) - (dt * (wheel.brake + wheel.resistance)) / WHEEL_INERTIA);
       wheel.angle += wheel.speed * dt;
-      wheel.tone += dt * (4800 + 800 * wheel.squeal + 50 * i);
-      const flap = Math.max(0, Math.cos(wheel.angle) - 0.96) * wheel.bulge * wheel.bulge * 10;
-      sound +=
-        wheel.noise * (0.0013 * this.rumble + 0.00012 * Math.sin(57 * wheel.angle) + flap) + 0.15 * wheel.squeal * Math.sin(wheel.tone);
+      this.onGravel[i] = wheel.ground.surface === 'gravel';
     }
-    this.tyres = sound;
-    this.wind = this.air * (this.hiss - this.rumble);
+    this.rolling.step(dt, wheels, this.air, this.onGravel);
     this.brakes = this.brakeNoise * (random + 0.6 * Math.sin(wheels[0].tone * 3));
     const body = this.metal(dt, random);
     if (voices) {
       voices.body[index] = body;
       voices.gearbox[index] = this.drive.gearbox;
       voices.axle[index] = this.drive.axle;
-      voices.tyres[index] = sound;
+      voices.tyres[index] = this.rolling.tyres;
       voices.brakes[index] = this.brakes;
-      voices.wind[index] = this.wind;
+      voices.wind[index] = this.rolling.wind;
     }
     return torque;
   }
@@ -207,7 +205,7 @@ export class Car extends Shell {
     // Dynamic pressure at sea level, with an estimated 2.2 m² side drag area.
     const forward = -0.6125 * spec.dragArea * forwardAirSpeed * Math.abs(forwardAirSpeed);
     const left = -1.35 * lateralAirSpeed * Math.abs(lateralAirSpeed);
-    this.air = 0.00012 * (forwardAirSpeed * forwardAirSpeed + lateralAirSpeed * lateralAirSpeed);
+    this.air = Math.hypot(forwardAirSpeed, lateralAirSpeed);
     let align = 0;
     // Estimated driver hand stiffness and damping referred to the rack.
     this.rackSpeed +=

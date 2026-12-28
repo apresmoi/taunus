@@ -8,6 +8,7 @@ import { along, lane, position, relief, route } from '../../sim/road';
 import { nearby } from '../../sim/scenery';
 import { AT, type Field, Sight, WIDTH } from '../../sim/sight';
 import type { Orbit } from '../camera/orbit';
+import { Traces } from './traces';
 import { World } from '../world/world';
 import type { CarScene } from './car-scene';
 
@@ -42,7 +43,11 @@ export class Ride {
   private spots = 0;
   private readonly neck = { pitch: 0, roll: 0 };
 
-  private constructor(private readonly scene: CarScene, private readonly orbit: Orbit, readonly world: World) {}
+  readonly traces: Traces;
+  private constructor(private readonly scene: CarScene, private readonly orbit: Orbit, readonly world: World) {
+    this.traces = new Traces(world);
+    world.group.add(this.traces.group);
+  }
 
   static async load(scene: CarScene, orbit: Orbit, onProgress: (share: number) => void, signal: AbortSignal): Promise<Ride> {
     const world = scene.prepareWorld(World);
@@ -70,7 +75,11 @@ export class Ride {
 
   /** How far along the road the car is. */
   stationOf(sight: Sight): number {
-    return along(sight.get('x'), sight.get('z')).metres;
+    return this.location(sight).metres;
+  }
+
+  location(sight: Sight) {
+    return along(sight.get('x'), sight.get('z'));
   }
 
   sit(seat: Seat) {
@@ -89,6 +98,9 @@ export class Ride {
   /** Puts the camera where it belongs at this moment, after the scene has moved. */
   follow(sight: Sight, seconds: number) {
     const { scene, seat, wanted, last } = this;
+    this.world.setCar(sight.get('x'), sight.get('z'), sight.get('roadSpeed'));
+    this.traces.follow(sight);
+    this.world.damage.update(sight.get('time'));
     // Somebody has put the car somewhere else.
     if (Math.hypot(sight.get('x') - last.x, sight.get('z') - last.z) > JUMP) this.isNew = true;
     last.set(sight.get('x'), 0, sight.get('z'));
@@ -125,8 +137,10 @@ export class Ride {
     if (this.isNew || (isPast && away > BESIDE.gone) || away > 400) {
       this.isNew = false;
       this.spots++;
-      const left = (this.spots % 2 ? 1 : -1) * BESIDE.left;
       const ahead = here.metres + Math.sign(speed || 1) * (BESIDE.ahead + BESIDE.seconds * Math.abs(speed));
+      // Keep the lens on the road side of the parapet, rail or village trees.
+      const narrow = (ahead > 2020 && ahead < 3010) || (ahead > 3535 && ahead < 3615) || (ahead > 3990 && ahead < 4310);
+      const left = (this.spots % 2 ? 1 : -1) * (narrow ? 3.94 : BESIDE.left);
       const { x, z, metres } = [0, 4, -4, 8, -8, 12, 16].map((step) => position(ahead + step, left)).find(isOpen) ?? position(ahead, left);
       const [low, high] = BESIDE.up;
       spot.set(x, relief(metres, left) + (this.spots % 3 ? high : low), z);
@@ -159,6 +173,7 @@ export class Ride {
 
   dispose() {
     this.scene.rig.matrix.identity();
+    this.traces.dispose();
     this.world.dispose();
   }
 }

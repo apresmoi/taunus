@@ -40,9 +40,10 @@ export async function panorama(
       return mix(textureLod(grain,uv/256.,0.).r,textureLod(grain,(uv+vec2(37.,17.))/256.,0.).r,part.y);
     }
     float vapour(vec3 point){
-      vec3 p=point*vec3(1.38,2.3,1.38);
-      float shape=noise3(p)*.56+noise3(p*2.04)*.26+noise3(p*4.15)*.12+noise3(p*8.4)*.045+noise3(p*17.)*.015;
-      return max(0.,shape-.513-.22*pow(abs(point.y-2.36)*2.6,2.));
+      vec3 p=point*vec3(1.29,1.83,1.29);
+      float shape=noise3(p)*.52+noise3(p*2.04)*.26+noise3(p*4.15)*.13+noise3(p*8.4)*.062+noise3(p*17.)*.028;
+      float cap=max(0.,point.y-2.29);
+      return max(0.,shape-.548-1.24*cap*cap)*smoothstep(2.12,2.18,point.y);
     }
     void main(){
       float altitude=angles.y*1.5707963,azimuth=angles.x*6.2831853;
@@ -57,26 +58,26 @@ export async function panorama(
       vec3 haze=mix(vec3(.82,.85,.86),vec3(1.,.89,.72),pow(max(0.,cosine),4.));
       sky=mix(haze,sky,smoothstep(.0,.32,high));
       vec3 ice=ray*9./(high+.03)*vec3(.75,1.,3.8);
-      sky+=.095*smoothstep(.07,.32,high)*smoothstep(.58,.96,noise3(ice)*.72+.28*noise3(ice*2.5));
+      sky+=.058*smoothstep(.07,.32,high)*smoothstep(.58,.96,noise3(ice)*.72+.28*noise3(ice*2.5));
       float pass=1.;
       vec3 light=vec3(0.);
 
-      float stride=.85/steps/max(.04,high);
-      vec3 point=ray*1.95/max(.04,high);
+      float stride=.65/steps/max(.04,high);
+      vec3 point=ray*2.12/max(.04,high);
       for(int i=0;i<int(steps);i++){
         float density=vapour(point);
         if(density>0.){
           float shadow=vapour(point+sun*.22)+.56*vapour(point+sun*.46);
-          float opacity=1.-exp(-density*stride*31.);
-          vec3 bounce=mix(vec3(.43,.485,.56),vec3(.73,.76,.82),smoothstep(2.,2.7,point.y));
-          vec3 direct=vec3(.52,.475,.39)*exp(-shadow*7.2);
+          float opacity=1.-exp(-density*stride*56.);
+          vec3 bounce=mix(vec3(.395,.46,.55),vec3(.73,.76,.82),smoothstep(2.18,2.57,point.y));
+          vec3 direct=vec3(.52,.475,.39)*exp(-shadow*9.);
           light+=pass*opacity*(bounce+direct);
           pass*=1.-opacity;
           if(pass<.015)break;
         }
         point+=ray*stride;
       }
-      vec3 color=mix(sky,light+sky*pass,smoothstep(.036,.21,high));
+      vec3 color=mix(sky,light+sky*pass,smoothstep(.033,.18,high));
       color+=vec3(1.,.78,.49)*(.09*pow(max(0.,cosine),9.)+.49*pow(max(0.,cosine),290.)+smoothstep(.99991,.99998,cosine));
       gl_FragColor=vec4(color,1.);
     }`,

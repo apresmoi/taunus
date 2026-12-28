@@ -8,8 +8,12 @@ import { canvas, surface, Tile } from './tile';
 import { countryside, foliage } from './plants';
 import { landmarks } from './buildings';
 import { lighting, sunlight } from './light';
+import { herd } from './herd';
+import { Damage } from './damage';
 
 export class World {
+  /** What the car has knocked over. */
+  readonly damage = new Damage(() => this.sunlightMap?.invalidate());
   readonly group = new Group();
   readonly sun = sunlight.clone();
   // Estimated linear irradiance relative to the sun at the end of the afternoon.
@@ -23,14 +27,26 @@ export class World {
   get treeShade() {
     return this.sunlightMap ? { map: this.sunlightMap.depth, matrix: this.sunlightMap.matrix } : null;
   }
+  /** Bends the grass where a wheel has gone. */
+  press(station: number, left: number) {
+    this.blades?.press(station, left);
+  }
+  restoreGrass() {
+    this.blades?.reset();
+  }
+  /** Says where the car is, for the wind that it makes. */
+  setCar(x: number, z: number, speed: number) {
+    this.light?.uniforms.wake.value.set(x, z, Math.abs(speed));
+  }
   sunAt(x: number, z: number) {
     return this.sunlightMap?.sunAt(x, z) ?? 1;
   }
   readonly haze = new Color(0xc5caca);
-  private readonly phone: boolean;
+  readonly phone: boolean;
   private readonly tiles: Mesh[] = [];
   private light?: ReturnType<typeof lighting>;
   private skyMap?: Awaited<ReturnType<typeof panorama>>;
+  private cattle?: ReturnType<typeof herd>;
   private woods?: Awaited<ReturnType<typeof forest>>;
   private readonly renderer: WebGLRenderer;
   constructor(renderer: WebGLRenderer, options: { phone: boolean }) {
@@ -38,6 +54,7 @@ export class World {
     this.phone = options.phone;
   }
   async load(onProgress: (share: number) => void, signal: AbortSignal) {
+    const animals: Tile['animals'] = [];
     const trees: Tile['trees'] = [];
     const scale = this.phone ? 3 : 6;
     const shade = canvas(256 * scale, 800 * scale);
@@ -77,9 +94,11 @@ export class World {
       countryside(tile, grass);
       await pause();
       landmarks(tile);
+      animals.push(...tile.animals);
       trees.push(...tile.trees);
       for (const part of [tile, grass]) {
         const mesh = new Mesh(part.geometry(), light.material);
+        this.damage.register(part, mesh.geometry);
         this.group.add(mesh);
         this.tiles.push(mesh);
       }
@@ -100,12 +119,14 @@ export class World {
       this.dispose();
       return;
     }
-    this.group.add(this.woods.group);
+    this.cattle = herd(animals, this.phone);
+    this.group.add(this.woods.group, this.cattle.group);
     shadow.needsUpdate = true;
     onProgress(1);
   }
   update(eye: Vector3, seconds: number) {
     if (!this.light) return;
+    this.cattle?.update(eye, seconds);
     this.woods?.update(eye);
     this.blades?.update(along(eye.x, eye.z).metres);
     const { uniforms } = this.light;
@@ -140,8 +161,11 @@ export class World {
     this.blades = undefined;
     this.skyMap?.dispose();
     this.skyMap = undefined;
+    this.cattle?.dispose();
+    this.cattle = undefined;
     this.woods?.dispose();
     this.woods = undefined;
+    this.damage.clear();
     this.tiles.length = 0;
     this.group.clear();
     if (!this.light) return;

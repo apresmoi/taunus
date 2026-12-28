@@ -1,0 +1,38 @@
+.hear {
+  margin: 0 4px 12px;
+  padding: 10px 12px 12px;
+  border-radius: 8px;
+  background: #ffffff0f;
+}
+
+.hear h3 {
+  margin: 0 0 2px;
+}
+
+.hear p {
+  margin: 0 0 8px;
+  color: var(--quiet);
+}
+
+.hear div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hear button {
+  height: auto;
+  min-height: calc(var(--control) - 4px);
+  padding: 5px 10px;
+  text-align: left;
+  background: #ffffff1f;
+}
+
+.hear button::before {
+  content: '';
+  display: inline-block;
+  margin-right: 8px;
+  border: solid #0000;
+  border-width: 5px 0 5px 8px;
+  border-left-color: var(--accent);
+}
