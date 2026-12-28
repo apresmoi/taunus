@@ -4,6 +4,7 @@
     "inside/.*",
     "front/steering-(wheel|column).*",
     "systems/.*pedal.*",
+    "systems/heater-(control|distribution-box)",
     "drivetrain/((gear|handbrake)-lever|gear-knob).*",
     "body/(roof|door-frame-.*|driver-door|passenger-door): inner"
   ],
@@ -15,7 +16,7 @@
     "drivetrain/gear-knob.*"
   ],
   "looks": {
-    "inside/.*: black plastic": {"color": "#303031", "finish": "cabin plastic"},
+    "(inside/.*|systems/heater-(control|distribution-box)): black plastic": {"color": "#303031", "finish": "cabin plastic"},
     "inside/.*: black vinyl": {"color": "#28282a", "finish": "trim vinyl"},
     "inside/.*: black board": {"color": "#292729"},
     "inside/.*: dark grey plastic": {"color": "#403f40", "finish": "cabin plastic"},
@@ -32,7 +33,7 @@
     "inside/floor-mat-.*": {"color": "#373637", "finish": "mat rubber"},
     "inside/mat-script-.*": {"color": "#c83a36"},
     "inside/mat-panel-.*: black plastic": {"color": "#171719"},
-    "inside/carpet": {"color": "#1d1d20"},
+    "inside/carpet": {"color": "#1f1f20"},
     "inside/seat-belt-.*: black webbing": {"color": "#2b2a2b"},
     "inside/seat-belt-.*: brown webbing": {"color": "#3b332e"},
     "inside/sun-visor-.*": {"color": "#4a4642"},

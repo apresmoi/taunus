@@ -6,7 +6,7 @@ import { createStore } from 'zustand/vanilla';
 import { fileOf } from '../../cars/car';
 import type { Car } from '../../cars/types';
 import { type Alignment, loadAlignment } from '../../data/alignment';
-import { type Family, loadFamily, type Sold } from '../../data/family';
+import { type Family, loadFamily, type Sold, trimOf } from '../../data/family';
 import { Failing } from '../../data/failing';
 import { MINE, type OwnTaunus, useOwn } from '../../data/own-taunus';
 import { modelsOf } from '../../data/parts';
@@ -80,6 +80,8 @@ export interface CarViewerOptions {
   /** Gets the canvas and the names. */
   host: HTMLElement;
   car: Car;
+  /** Whether it is shown as Ford sold one of its versions, and not as it stands. */
+  asSold: boolean;
   covers: Covers;
   /** Gets a share from 0 to 1. */
   onProgress: (share: number) => void;
@@ -111,7 +113,7 @@ export class CarViewer {
   private due = { picture: true, names: false };
 
   /** Loads the car. Rejects if the signal stops it on the way. */
-  static async load({ host, car, covers, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
+  static async load({ host, car, asSold, covers, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
     const canvas = addCanvas(host, t('3D model of the car'), signal);
     const scene = makeScene(canvas);
     signal.addEventListener('abort', () => scene.dispose());
@@ -119,7 +121,7 @@ export class CarViewer {
     const [alignment, family] = await Promise.all([
       loadAlignment(car),
       loadFamily(),
-      scene.load(fileOf(car, ''), `${modelsOf(car)}/models.json`, car.has.plans, onProgress, () => viewer?.redraw(), signal),
+      scene.load(fileOf(car, ''), `${modelsOf(car)}/models.json`, { hasPlans: car.has.plans, asSold }, onProgress, () => viewer?.redraw(), signal),
     ]);
     signal.throwIfAborted();
     viewer = new CarViewer(scene, canvas, host, covers, alignment, family, car, signal);
@@ -303,7 +305,7 @@ export class CarViewer {
   /** Shows the car as Ford sold one of its versions, in one of the paints. Null shows the one that greets people. */
   showAs(sold: Sold | null) {
     const before = this.state.getState().sold;
-    if (sold?.version === before?.version && sold?.colour === before?.colour) return;
+    if (sold?.version === before?.version && sold?.colour === before?.colour && sold?.trim === before?.trim) return;
     this.state.setState({ sold });
     this.repaint();
     const isMine = sold?.colour === MINE;
@@ -321,7 +323,11 @@ export class CarViewer {
     const paint = sold && this.family.colours[sold.colour];
     const { own } = useOwn.getState();
     const ofFord = sold?.colour === MINE && typeof own?.paint === 'string' ? own.paint : sold?.colour;
-    this.scene.setPaint(paint && { ...paint, metallic: paint.kind === 'metallic', stripe: sold.version.stripes?.[ofFord!] }, sold?.version.version ?? null);
+    this.scene.setVersion(
+      sold?.version.version ?? null,
+      paint && { ...paint, metallic: paint.kind === 'metallic', stripe: sold.version.stripes?.[ofFord!] },
+      sold && trimOf(this.family, { ...sold, colour: ofFord! }),
+    );
     this.redraw();
   }
 

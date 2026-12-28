@@ -1,15 +1,13 @@
 {
-  "fits": [
-    "^(engine|drivetrain|front|accessories)/.+$",
-    "^systems/(?!exhaust-rear|fuel-filler|fuel-cap).+$",
-    "^inside/(dashboard|crash-pad|dash-panel|air-vent-.+|vent-panel|glovebox(-lid)?|instrument-.+|column-cover-.+|ignition-(lock|switch)|demister-duct-.+|front-(seat|headrest)-.+|cowl-side-trim-.+)$",
-    "^structure/(floor-(front|rear-seat|crossmember).+|floor-rear-seat|gearbox-tunnel|gear-lever-cover|seat-rail-plates|handbrake-cable-guides|gearbox-mount-brackets|front-rail-.+|centre-rail-.+|sill-inner-.+|jacking-points-.+|bulkhead|water-channel|cowl-drains|dashboard-crossmember|hinge-pillar-.+|inner-wing-.+|hood-hinge-plates|battery-tray|radiator-support-.+|front-bumper-arms)$",
-    "^wiring/(?:loom-(?:engine-bay-.+|front|lamps-.+|horns|heater-fan|regulator|starter|alternator|battery-plus|washer-pump|senders|coil|dashboard|column|instruments|dash-switches)|earth-(?:engine-strap|battery-body)|plug-bulkhead-[ab])$"
-  ],
-  "not": [
-    "^systems/(exhaust-rear.*|fuel-filler.*|fuel-cap)$",
-    "^inside/(?!dashboard$|crash-pad$|dash-panel$|air-vent-|vent-panel$|glovebox(?:-lid)?$|instrument-|column-cover-|ignition-(?:lock|switch)$|demister-duct-|front-(?:seat|headrest)-|cowl-side-trim-).+$",
-    "^structure/(?!floor-(?:front|rear-seat|crossmember)|gearbox-tunnel$|gear-lever-cover$|seat-rail-plates$|handbrake-cable-guides$|gearbox-mount-brackets$|front-rail-|centre-rail-|sill-inner-|jacking-points-|bulkhead$|water-channel$|cowl-drains$|dashboard-crossmember$|hinge-pillar-|inner-wing-|hood-hinge-plates$|battery-tray$|radiator-support-|front-bumper-arms$).+$",
-    "^wiring/(?!(?:loom-(?:engine-bay-.+|front|lamps-.+|horns|heater-fan|regulator|starter|alternator|battery-plus|washer-pump|senders|coil|dashboard|column|instruments|dash-switches)|earth-(?:engine-strap|battery-body)|plug-bulkhead-[ab])$).+$"
-  ]
+ "fits": [
+  "^(engine|drivetrain|front|accessories)/.+$",
+  "^systems/(?!exhaust-rear|fuel-filler|fuel-cap).+$",
+  "^structure/(floor-(front|rear-seat|crossmember).+|floor-rear-seat|gearbox-tunnel|gear-lever-cover|seat-rail-plates|handbrake-cable-guides|gearbox-mount-brackets|front-rail-.+|centre-rail-.+|sill-inner-.+|jacking-points-.+|bulkhead|water-channel|cowl-drains|dashboard-crossmember|hinge-pillar-.+|inner-wing-.+|hood-hinge-plates|battery-tray|radiator-support-.+|front-bumper-arms)$",
+  "^wiring/(?:loom-(?:engine-bay-.+|front|lamps-.+|horns|heater-fan|regulator|starter|alternator|battery-plus|washer-pump|senders|coil|dashboard|column|instruments|dash-switches)|earth-(?:engine-strap|battery-body)|plug-bulkhead-[ab])$"
+ ],
+ "not": [
+  "^systems/(exhaust-rear.*|fuel-filler.*|fuel-cap)$",
+  "^structure/(?!floor-(?:front|rear-seat|crossmember)|gearbox-tunnel$|gear-lever-cover$|seat-rail-plates$|handbrake-cable-guides$|gearbox-mount-brackets$|front-rail-|centre-rail-|sill-inner-|jacking-points-|bulkhead$|water-channel$|cowl-drains$|dashboard-crossmember$|hinge-pillar-|inner-wing-|hood-hinge-plates$|battery-tray$|radiator-support-|front-bumper-arms$).+$",
+  "^wiring/(?!(?:loom-(?:engine-bay-.+|front|lamps-.+|horns|heater-fan|regulator|starter|alternator|battery-plus|washer-pump|senders|coil|dashboard|column|instruments|dash-switches)|earth-(?:engine-strap|battery-body)|plug-bulkhead-[ab])$).+$"
+ ]
 }

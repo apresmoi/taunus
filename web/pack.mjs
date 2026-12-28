@@ -73,7 +73,8 @@ await writeFile(`${folder}/shapes.json`, JSON.stringify({
 for (const { file, vertices, corners, parts } of levels) console.log(`${file}: ${thousands(corners / 3)} triangles, ${thousands(vertices)} corners, ${megabytes(parts)}`);
 console.log(`shadows: ${thousands(shade.length / 3)} triangles, edges: ${thousands(edges.length / 2)}, ${megabytes([drawn])}`);
 
-async function addGroup({ id, model, omit = [], take }) {
+/** `omit` leaves parts out, `take` takes only some and says what each of them is, and `belong` says which group a part is in, where a file has parts of several. */
+async function addGroup({ id, model, omit = [], take, belong = {} }) {
   const { scene, read } = open(await readFile(model));
   const parents = new Map(scene.nodes.flatMap(({ children = [] }, i) => children.map((child) => [child, i])));
   const known = new Map(); // equal parts share their shape
@@ -89,7 +90,7 @@ async function addGroup({ id, model, omit = [], take }) {
     const node = scene.nodes[i];
     const part = take?.[node.name];
     const { hinge = hinges.get(part?.hinge), with: other } = node.extras ?? {};
-    nodes.push({ name: part?.node ?? node.name, group: part?.group ?? id, ...(parents.has(i) && { parent: indicesByNode.get(parents.get(i)) }), ...placeOf(node), ...(hinge && { hinge }), ...(other && { with: other }) });
+    nodes.push({ name: part?.node ?? node.name, group: part?.group ?? belong[node.name] ?? id, ...(parents.has(i) && { parent: indicesByNode.get(parents.get(i)) }), ...placeOf(node), ...(hinge && { hinge }), ...(other && { with: other }) });
     for (const { attributes, indices, material } of scene.meshes[node.mesh]?.primitives ?? []) {
       // Comparison meshes are blue. Use the car's finishes when fitting them to the car.
       const about = part

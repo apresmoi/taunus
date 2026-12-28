@@ -1,0 +1,1532 @@
+{
+ "parts": {
+  "dash-panel-red": {
+   "group": "inside",
+   "name": "Instrument panel surround",
+   "es": "Marco del tablero",
+   "id": "dash-panel",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "33"
+    }
+   ],
+   "material": "red veneer",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from tablero_Ghia, GHIA-1981-B4-HABANO-CUERO and SP81-6.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    0.047,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "vent-panel-red": {
+   "group": "inside",
+   "name": "Right vent surround",
+   "es": "Moldura de tobera derecha",
+   "id": "vent-panel",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "26"
+    }
+   ],
+   "material": "red veneer",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from tablero_Ghia, GHIA-1981-B4-HABANO-CUERO and SP81-6.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "glovebox-lid-red": {
+   "group": "inside",
+   "name": "Glovebox lid with catch",
+   "es": "Tapa de guantera con cierre",
+   "id": "glovebox-lid",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "9"
+    },
+    {
+     "page": 55,
+     "fig": "16"
+    }
+   ],
+   "material": "red veneer",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from tablero_Ghia, GHIA-1981-B4-HABANO-CUERO and SP81-6.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.064,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "glovebox-badge-sp": {
+   "group": "inside",
+   "name": "SP glovebox badge",
+   "es": "Emblema SP de guantera",
+   "id": "glovebox-badge",
+   "catalogue": [],
+   "material": "bright trim",
+   "exact": "photo",
+   "source": "SP79-5 and SP81-6, scaled against the glovebox lid.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radio-cassette-late": {
+   "group": "inside",
+   "name": "Radio cassette player",
+   "es": "Radiocasete",
+   "id": "radio",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured case opening. Knobs, buttons and scale estimated from interiorGT83-01 and tablero_Ghia.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.004,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "steering-wheel-sp81": {
+   "group": "inside",
+   "name": "Steering wheel of the GT SP, 1981–83",
+   "es": "Volante del GT SP, 1981–83",
+   "id": "steering-wheel",
+   "catalogue": [
+    {
+     "page": 175,
+     "fig": 4
+    },
+    {
+     "page": 175,
+     "fig": 11
+    },
+    {
+     "page": 175,
+     "fig": 12
+    },
+    {
+     "page": 175,
+     "fig": 13
+    }
+   ],
+   "material": "black leather",
+   "exact": "photo",
+   "source": "Rim, spokes and pad from SP81-2 and volanteSP. Depth estimated on the measured column. Ford catalogue pp. 175–176.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    0.062,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "gear-lever-four": {
+   "group": "inside",
+   "name": "Gear lever",
+   "es": "Palanca de cambios",
+   "id": "gear-lever",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "1"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "Measured drivetrain gear-lever, also used here for the four-speed boxes.",
+   "versions": [
+    "gt",
+    "sp"
+   ],
+   "explode": [
+    -0.002,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "gear-knob-round": {
+   "group": "inside",
+   "name": "Gear knob",
+   "es": "Perilla de la palanca de cambios",
+   "id": "gear-knob",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "3"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "interiorGT83-01 and SP81-6. Profile estimated. Reverse left of first is inferred on the black knobs.",
+   "versions": [
+    "gt",
+    "sp"
+   ],
+   "explode": [
+    -0.001,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "gear-lever-boot-vinyl": {
+   "group": "inside",
+   "name": "Vinyl gear lever boot",
+   "es": "Guardapolvo de palanca de cambios",
+   "id": "gear-lever-boot",
+   "catalogue": [
+    {
+     "page": 110,
+     "fig": "H3.10"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "photo",
+   "source": "Gathered vinyl in test-SP80-console and TaunusGT74-3. Inferred for the L.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.001,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "console-tray": {
+   "group": "inside",
+   "name": "Centre console",
+   "es": "Consola",
+   "id": "console",
+   "catalogue": [
+    {
+     "page": 110,
+     "fig": "1"
+    }
+   ],
+   "material": "grained black",
+   "exact": "photo",
+   "source": "Tray in test-SP80-console and SP79-5. Length and plain GT nose estimated from catalogue page 110.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.002,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "console-front-sp": {
+   "group": "inside",
+   "name": "Console front",
+   "es": "Frente de consola",
+   "id": "console-front",
+   "catalogue": [
+    {
+     "page": 110,
+     "fig": "1"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "test-SP80-console. Angle and depth estimated.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.001,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "oil-pressure-gauge-sp": {
+   "group": "inside",
+   "name": "Oil pressure gauge",
+   "es": "Manómetro de presión de aceite",
+   "id": "oil-pressure-gauge",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "47"
+    }
+   ],
+   "material": "bright trim",
+   "exact": "photo",
+   "source": "test-GhiaS82-07 and SP79-5. Measured diameter, order and scales estimated.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    0.007,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "charge-lamp-sp": {
+   "group": "inside",
+   "name": "Voltmeter",
+   "es": "Voltímetro",
+   "id": "charge-lamp",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "49"
+    }
+   ],
+   "material": "bright trim",
+   "exact": "photo",
+   "source": "test-GhiaS82-07 and SP79-5. Measured diameter, order and scales estimated.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.01,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-left-gt": {
+   "group": "inside",
+   "name": "Backrest of the left front seat",
+   "es": "Respaldo de asiento delantero izquierdo",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from cloth-GT-1981-C8-VICUNA and interiorcoupe1.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.068,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-left-gt": {
+   "group": "inside",
+   "name": "Cushion of the left front seat",
+   "es": "Almohadón de asiento delantero izquierdo",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from cloth-GT-1981-C8-VICUNA and interiorcoupe1.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.067,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-left-sp": {
+   "group": "inside",
+   "name": "Backrest of the left front seat",
+   "es": "Respaldo de asiento delantero izquierdo",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from SP81-1 and cloth-GTSP-1981-D9-NOGAL.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    0.068,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-left-sp": {
+   "group": "inside",
+   "name": "Cushion of the left front seat",
+   "es": "Almohadón de asiento delantero izquierdo",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from SP81-1 and cloth-GTSP-1981-D9-NOGAL.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    0.067,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-left-sp5": {
+   "group": "inside",
+   "name": "Backrest of the left front seat",
+   "es": "Respaldo de asiento delantero izquierdo",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from interiorSP5 and cloth-GTSP-1983-D12-GRIS.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    0.068,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-left-sp5": {
+   "group": "inside",
+   "name": "Cushion of the left front seat",
+   "es": "Almohadón de asiento delantero izquierdo",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from interiorSP5 and cloth-GTSP-1983-D12-GRIS.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    0.067,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-headrest-left-hollow": {
+   "group": "inside",
+   "name": "Front headrest, left",
+   "es": "Apoyacabeza delantero izquierdo",
+   "id": "front-headrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "29"
+    },
+    {
+     "page": 113,
+     "fig": "30"
+    }
+   ],
+   "material": "headrest",
+   "exact": "photo",
+   "source": "Opening and thickness estimated from interiorGhia-02 and SP81-1.",
+   "versions": [
+    "gt",
+    "sp"
+   ],
+   "explode": [
+    0.071,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-headrest-left-padded": {
+   "group": "inside",
+   "name": "Front headrest, left",
+   "es": "Apoyacabeza delantero izquierdo",
+   "id": "front-headrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "29"
+    },
+    {
+     "page": 113,
+     "fig": "30"
+    }
+   ],
+   "material": "headrest",
+   "exact": "scan",
+   "source": "Shell, pad and mounts measured on the 1983 car, as seen in interiorSP5.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    0.07,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-right-gt": {
+   "group": "inside",
+   "name": "Backrest of the right front seat",
+   "es": "Respaldo de asiento delantero derecho",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from cloth-GT-1981-C8-VICUNA and interiorcoupe1.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.074,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-right-gt": {
+   "group": "inside",
+   "name": "Cushion of the right front seat",
+   "es": "Almohadón de asiento delantero derecho",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from cloth-GT-1981-C8-VICUNA and interiorcoupe1.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.072,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-right-sp": {
+   "group": "inside",
+   "name": "Backrest of the right front seat",
+   "es": "Respaldo de asiento delantero derecho",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from SP81-1 and cloth-GTSP-1981-D9-NOGAL.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.074,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-right-sp": {
+   "group": "inside",
+   "name": "Cushion of the right front seat",
+   "es": "Almohadón de asiento delantero derecho",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from SP81-1 and cloth-GTSP-1981-D9-NOGAL.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.072,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-right-sp5": {
+   "group": "inside",
+   "name": "Backrest of the right front seat",
+   "es": "Respaldo de asiento delantero derecho",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from interiorSP5 and cloth-GTSP-1983-D12-GRIS.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    -0.074,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-right-sp5": {
+   "group": "inside",
+   "name": "Cushion of the right front seat",
+   "es": "Almohadón de asiento delantero derecho",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from interiorSP5 and cloth-GTSP-1983-D12-GRIS.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    -0.072,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-headrest-right-hollow": {
+   "group": "inside",
+   "name": "Front headrest, right",
+   "es": "Apoyacabeza delantero derecho",
+   "id": "front-headrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "29"
+    },
+    {
+     "page": 113,
+     "fig": "30"
+    }
+   ],
+   "material": "headrest",
+   "exact": "photo",
+   "source": "Opening and thickness estimated from interiorGhia-02 and SP81-1.",
+   "versions": [
+    "gt",
+    "sp"
+   ],
+   "explode": [
+    -0.072,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-headrest-right-padded": {
+   "group": "inside",
+   "name": "Front headrest, right",
+   "es": "Apoyacabeza delantero derecho",
+   "id": "front-headrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "29"
+    },
+    {
+     "page": 113,
+     "fig": "30"
+    }
+   ],
+   "material": "headrest",
+   "exact": "scan",
+   "source": "Shell, pad and mounts measured on the 1983 car, as seen in interiorSP5.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    -0.072,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-seat-cushion-coupe-late": {
+   "group": "inside",
+   "name": "Rear seat cushion",
+   "es": "Almohadón del asiento trasero",
+   "id": "rear-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": 14
+    },
+    {
+     "page": 113,
+     "fig": 17
+    }
+   ],
+   "material": "seat cover",
+   "exact": "estimated",
+   "source": "Measured coupé rear bench adapted to the body, panel outlines estimated from interiorGT81-01 and interiorcoupe1.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.003,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-seat-backrest-coupe-late": {
+   "group": "inside",
+   "name": "Rear seat backrest",
+   "es": "Respaldo del asiento trasero",
+   "id": "rear-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": 14
+    },
+    {
+     "page": 113,
+     "fig": 16
+    }
+   ],
+   "material": "seat cover",
+   "exact": "estimated",
+   "source": "Measured coupé rear bench adapted to the body, panel outlines estimated from interiorGT81-01 and interiorcoupe1.",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.003,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-seat-backrest-sp81": {
+   "group": "inside",
+   "name": "Rear seat backrest",
+   "es": "Respaldo del asiento trasero",
+   "id": "rear-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": 14
+    },
+    {
+     "page": 113,
+     "fig": 16
+    }
+   ],
+   "material": "seat cover",
+   "exact": "estimated",
+   "source": "Measured coupé rear bench adapted to the body, panel outlines estimated from SP81-1 and SP81-3.",
+   "versions": [
+    "sp"
+   ],
+   "explode": [
+    -0.003,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-seat-backrest-sp5": {
+   "group": "inside",
+   "name": "Rear seat backrest",
+   "es": "Respaldo del asiento trasero",
+   "id": "rear-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": 14
+    },
+    {
+     "page": 113,
+     "fig": 16
+    }
+   ],
+   "material": "seat cover",
+   "exact": "estimated",
+   "source": "Measured coupé rear bench adapted to the body, panel outlines estimated from interiorSP5.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    -0.003,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-shelf-coupe": {
+   "group": "inside",
+   "name": "Parcel shelf",
+   "es": "Tapizado portapaquetes",
+   "id": "rear-shelf",
+   "catalogue": [
+    {
+     "page": 92,
+     "fig": 5
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Measured coupé shelf without speakers, saloon sized to the rear window. The catalogue has it in every colour of the upholstery.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-left-gt81": {
+   "group": "inside",
+   "name": "Door trim panel, left",
+   "es": "Panel tapizado de puerta, izquierdo",
+   "id": "door-trim",
+   "catalogue": [],
+   "material": "panel cloth",
+   "exact": "photo",
+   "source": "Measured outline and controls. Facing from interiorGT83-01 and cloth-GT-1981-C4-HABANO-CUERO",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-right-gt81": {
+   "group": "inside",
+   "name": "Door trim panel, right",
+   "es": "Panel tapizado de puerta, derecho",
+   "id": "door-trim",
+   "catalogue": [],
+   "material": "panel cloth",
+   "exact": "photo",
+   "source": "Measured outline and controls. Facing from interiorGT83-01 and cloth-GT-1981-C4-HABANO-CUERO",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-left-gt81": {
+   "group": "inside",
+   "name": "Rear quarter panel trim, left",
+   "es": "Panel tapizado lateral trasero, izquierdo",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "panel cloth",
+   "exact": "photo",
+   "source": "Measured quarter panel. Door lines continued from interiorGT83-01 and cloth-GT-1981-C4-HABANO-CUERO",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-right-gt81": {
+   "group": "inside",
+   "name": "Rear quarter panel trim, right",
+   "es": "Panel tapizado lateral trasero, derecho",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "panel cloth",
+   "exact": "photo",
+   "source": "Measured quarter panel. Door lines continued from interiorGT83-01 and cloth-GT-1981-C4-HABANO-CUERO",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-left-sp81": {
+   "group": "inside",
+   "name": "Door trim panel, left",
+   "es": "Panel tapizado de puerta, izquierdo",
+   "id": "door-trim",
+   "catalogue": [],
+   "material": "panel carpet",
+   "exact": "photo",
+   "source": "Measured outline and controls. Facing from cloth-GTSP-1981-D9-NOGAL and interiorSP5",
+   "versions": [
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-right-sp81": {
+   "group": "inside",
+   "name": "Door trim panel, right",
+   "es": "Panel tapizado de puerta, derecho",
+   "id": "door-trim",
+   "catalogue": [],
+   "material": "panel carpet",
+   "exact": "photo",
+   "source": "Measured outline and controls. Facing from cloth-GTSP-1981-D9-NOGAL and interiorSP5",
+   "versions": [
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-left-sp81": {
+   "group": "inside",
+   "name": "Rear quarter panel trim, left",
+   "es": "Panel tapizado lateral trasero, izquierdo",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "panel carpet",
+   "exact": "photo",
+   "source": "Measured quarter panel. Door lines continued from cloth-GTSP-1981-D9-NOGAL and interiorSP5",
+   "versions": [
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-right-sp81": {
+   "group": "inside",
+   "name": "Rear quarter panel trim, right",
+   "es": "Panel tapizado lateral trasero, derecho",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "panel carpet",
+   "exact": "photo",
+   "source": "Measured quarter panel. Door lines continued from cloth-GTSP-1981-D9-NOGAL and interiorSP5",
+   "versions": [
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-rail-left-veneer": {
+   "group": "inside",
+   "name": "Door window rail, left",
+   "es": "Baguette de puerta, izquierdo",
+   "id": "door-rail",
+   "catalogue": [],
+   "material": "panel cover",
+   "exact": "photo",
+   "source": "Measured window ledge. Finish from D9-NOGAL and catalogue 89 figure 9",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-rail-right-veneer": {
+   "group": "inside",
+   "name": "Door window rail, right",
+   "es": "Baguette de puerta, derecho",
+   "id": "door-rail",
+   "catalogue": [],
+   "material": "panel cover",
+   "exact": "photo",
+   "source": "Measured window ledge. Finish from D9-NOGAL and catalogue 89 figure 9",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-left-rail-veneer": {
+   "group": "inside",
+   "name": "Quarter window rail, left",
+   "es": "Perfil de ventanilla lateral, izquierdo",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "panel cover",
+   "exact": "photo",
+   "source": "Measured window ledge. Finish from D9-NOGAL and catalogue 89 figure 9",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-right-rail-veneer": {
+   "group": "inside",
+   "name": "Quarter window rail, right",
+   "es": "Perfil de ventanilla lateral, derecho",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "panel cover",
+   "exact": "photo",
+   "source": "Measured window ledge. Finish from D9-NOGAL and catalogue 89 figure 9",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-armrest-left-long": {
+   "group": "inside",
+   "name": "Door armrest and pull, left",
+   "es": "Apoyabrazo de puerta, izquierdo",
+   "id": "door-armrest",
+   "catalogue": [],
+   "material": "trim plastic",
+   "exact": "scan",
+   "source": "Measured grip and cushion, also in D9-NOGAL",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-armrest-right-long": {
+   "group": "inside",
+   "name": "Door armrest and pull, right",
+   "es": "Apoyabrazo de puerta, derecho",
+   "id": "door-armrest",
+   "catalogue": [],
+   "material": "trim plastic",
+   "exact": "scan",
+   "source": "Measured grip and cushion, also in D9-NOGAL",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-speaker-left-gt81": {
+   "group": "inside",
+   "name": "Door speaker grille, left",
+   "es": "Frente de parlante de puerta, izquierdo",
+   "id": "door-speaker",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured passenger grille, location from interiorGT83-01",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "door-speaker-right-gt81": {
+   "group": "inside",
+   "name": "Door speaker grille, right",
+   "es": "Frente de parlante de puerta, derecho",
+   "id": "door-speaker",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured passenger grille, location from interiorGT83-01",
+   "versions": [
+    "gt"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "rear-side-trim-left-armrest-long": {
+   "group": "inside",
+   "name": "Rear armrest, left",
+   "es": "Apoyabrazo trasero, izquierdo",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "trim plastic",
+   "exact": "scan",
+   "source": "Measured rear pad and seam",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-right-armrest-long": {
+   "group": "inside",
+   "name": "Rear armrest, right",
+   "es": "Apoyabrazo trasero, derecho",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "trim plastic",
+   "exact": "scan",
+   "source": "Measured rear pad and seam",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-left-ashtray": {
+   "group": "inside",
+   "name": "Rear ashtray, left",
+   "es": "Cenicero trasero, izquierdo",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured surround, lid finish estimated",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-right-ashtray": {
+   "group": "inside",
+   "name": "Rear ashtray, right",
+   "es": "Cenicero trasero, derecho",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured surround, lid finish estimated",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-left-speaker": {
+   "group": "inside",
+   "name": "Rear speaker grille, left",
+   "es": "Frente de parlante trasero, izquierdo",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured rear grille and slot spacing",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-side-trim-right-speaker": {
+   "group": "inside",
+   "name": "Rear speaker grille, right",
+   "es": "Frente de parlante trasero, derecho",
+   "id": "rear-side-trim",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured rear grille and slot spacing",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-front-left": {
+   "group": "inside",
+   "name": "Windscreen pillar cover, left",
+   "es": "Moldura de parante delantero, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "33"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "estimated",
+   "source": "Sized to the windscreen frame, catalogue p39.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-front-right": {
+   "group": "inside",
+   "name": "Windscreen pillar cover, right",
+   "es": "Moldura de parante delantero, derecha",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "33"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "estimated",
+   "source": "Sized to the windscreen frame, catalogue p39.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-upper-coupe-left": {
+   "group": "inside",
+   "name": "Door pillar cover, left",
+   "es": "Tapizado de parante central, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 85,
+     "fig": "36"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "estimated",
+   "source": "Coupé door frame and measured belt guide.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-upper-coupe-right": {
+   "group": "inside",
+   "name": "Door pillar cover, right",
+   "es": "Tapizado de parante central, derecha",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 85,
+     "fig": "36"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "estimated",
+   "source": "Coupé door frame and measured belt guide.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "bulkhead-insulation": {
+   "group": "inside",
+   "name": "Bulkhead insulation",
+   "es": "Aislante de torpedo",
+   "id": "bulkhead-insulation",
+   "catalogue": [],
+   "material": "black board",
+   "exact": "estimated",
+   "source": "Laid over the measured bulkhead. Outline estimated.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "roof-console": {
+   "group": "inside",
+   "name": "Overhead clock console",
+   "es": "Consola de techo con reloj digital",
+   "id": "roof-console",
+   "catalogue": [],
+   "material": "grained black",
+   "exact": "photo",
+   "source": "test-SP5-07 and interiorsp5_2, scaled around the measured lamp.",
+   "versions": [
+    "sp5"
+   ],
+   "explode": [
+    -0.007,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "headliner-1983": {
+   "group": "inside",
+   "name": "Headliner",
+   "es": "Tapizado de techo",
+   "id": "headliner",
+   "catalogue": [
+    {
+     "page": 103,
+     "fig": 7
+    }
+   ],
+   "material": "perforated vinyl",
+   "exact": "estimated",
+   "source": "The inside of the measured roof. White, since the catalogue has one number for each body and no colours; perforated as in test-SP5-07.",
+   "versions": [
+    "gt",
+    "sp",
+    "sp5"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  }
+ }
+}

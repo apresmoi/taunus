@@ -1,13 +1,14 @@
 // Fine relief that surfaces have, and the stains on them, as pictures that can be laid side by side. The graphics card
-// draws them once at the beginning. Red and green: how steep it is across and up. Alpha: stains.
+// draws them once at the beginning. Red and green: how steep it is across and up. Alpha: stains, or for yarn how light
+// each thread is.
 
 import { LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, ShaderMaterial, type Texture, UnsignedByteType, WebGLArrayRenderTarget, type WebGLRenderer } from 'three';
 import { Sheet, WHOLE } from './sheet';
 
 const SIZE = 512;
 
-/** Grains as on castings, cells as on leather, fibres as in wood, and a weave. */
-export const RELIEFS = ['grains', 'cells', 'fibres', 'weave'] as const;
+/** Grains as on castings, cells as on leather, fibres as in wood, a weave, the loops of a carpet, and a cover over padding: grained, and never quite flat. */
+export const RELIEFS = ['grains', 'cells', 'fibres', 'weave', 'loops', 'cover'] as const;
 export type Relief = (typeof RELIEFS)[number];
 
 /** Heights for one width of the picture that its brightest colour stands for. */
@@ -67,8 +68,7 @@ float hills(vec2 at, ivec2 many, int seed) {
 }
 
 /** 0 on the seams between cells of leather, 1 in their middles. */
-float cells(vec2 at) {
-  const int many = 40;
+float cells(vec2 at, int many) {
   vec2 spot = at * float(many);
   ivec2 cell = ivec2(floor(spot));
   float first = 9.0, second = 9.0;
@@ -83,10 +83,30 @@ float cells(vec2 at) {
   return min(1.0, (second - first) * 2.5);
 }
 
+/** Yarn that comes up in loops beside each other: how high, and how light. */
+vec2 loops(vec2 at) {
+  const ivec2 many = ivec2(34, 40);
+  vec2 spot = at * vec2(many);
+  ivec2 cell = ivec2(floor(spot));
+  vec2 highest = vec2(0.0, 0.4);
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      ivec2 other = cell + ivec2(x, y);
+      ivec2 wrapped = (other + many) % many;
+      vec2 away = spot - vec2(other) - vec2(0.5 + 0.7 * (chance(wrapped, 13) - 0.5), 0.5 + 0.7 * (chance(wrapped, 14) - 0.5));
+      float high = (0.7 + 0.3 * chance(wrapped, 15)) * sqrt(max(0.0, 1.0 - dot(away, away) * 2.3));
+      if (high > highest.x) highest = vec2(high, chance(wrapped, 16));
+    }
+  }
+  return highest;
+}
+
 float heightAt(vec2 at) {
   if (kind == 0) return (hills(at, ivec2(256), 1) + 0.8 * hills(at, ivec2(128), 2) + 0.64 * hills(at, ivec2(64), 3)) / 2.44;
-  if (kind == 1) return cells(at);
+  if (kind == 1) return cells(at, 40);
   if (kind == 2) return (hills(at, ivec2(8, 256), 4) + 0.7 * hills(at, ivec2(16, 512), 5) + 0.49 * hills(at, ivec2(4, 64), 6)) / 2.19;
+  if (kind == 4) return loops(at).x;
+  if (kind == 5) return cells(at, 80) + 1.7 * hills(at, ivec2(3), 21) + 0.9 * hills(at, ivec2(8), 22);
   vec2 turn = at * 64.0 * 6.2831853;
   return 0.5 + 0.25 * sin(turn.x) * sin(turn.y) + 0.5 * (hills(at, ivec2(128), 7) - 0.5);
 }
@@ -98,6 +118,13 @@ void main() {
   float stain = 0.0, all = 0.0, share = 1.0;
   if (kind == 2) {
     stain = 0.5 * hills(at, ivec2(3, 34), 30) + 0.3 * hills(at, ivec2(2, 90), 31) + 0.2 * hills(at, ivec2(5, 210), 32); // the grain of wood
+    all = 1.0;
+  } else if (kind == 3) {
+    stain = 0.5 + 0.36 * (hills(at, ivec2(113), 7) - 0.5) + 0.26 * (hills(at, ivec2(150, 40), 33) - 0.5);
+    all = 1.0;
+  } else if (kind == 4) {
+    vec2 loop = loops(at);
+    stain = 0.18 + 0.2 * loop.x + 0.2 * loop.y + 0.2 * hills(at, ivec2(170), 34);
     all = 1.0;
   } else for (int i = 0; i < 5; i++) {
     stain += share * hills(at, ivec2(i == 0 ? 4 : i == 1 ? 9 : i == 2 ? 21 : i == 3 ? 50 : 110), 20 + i);

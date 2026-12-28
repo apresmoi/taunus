@@ -29,6 +29,11 @@
   gap: 12px;
 }
 
+.trim {
+  display: block;
+  color: var(--quiet);
+}
+
 .shown button {
   height: calc(var(--control) - 6px);
   background: #ffffff14;

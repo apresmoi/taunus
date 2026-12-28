@@ -1,7 +1,8 @@
 import { Link, useSearchParams } from 'react-router';
 import { useCar } from '../../cars/car';
-import { meaningOf, nameOf, type Sold, soldAs } from '../../data/family';
+import { askFor, meaningOf, nameOf, type Sold, soldAs, trimOf, trimsOf } from '../../data/family';
 import { Swatches } from '../../features/family/Swatches';
+import { Trims } from '../../features/family/Trims';
 import { t } from '../../lang';
 import { Choice, Menu } from '../../ui/Menu';
 import styles from './Colours.module.css';
@@ -17,10 +18,8 @@ function useSold(): [Sold | null, (sold: Sold | null) => void] {
     setAddress(
       (now) => {
         const next = new URLSearchParams(now);
-        next.delete('as');
-        next.delete('colour');
-        if (sold) next.set('as', sold.version.id);
-        if (sold) next.set('colour', sold.colour);
+        for (const key of ['as', 'colour', 'trim']) next.delete(key);
+        if (sold) Object.entries(askFor(sold)).forEach(([key, value]) => next.set(key, value));
         return next;
       },
       { replace: true, state: { stay: true } },
@@ -50,7 +49,8 @@ export function Colours() {
               <h3>
                 {one.name} <span>{[one.market, one.years].filter(Boolean).join(', ')}</span>
               </h3>
-              <Swatches family={family} version={one} chosen={one.id === version ? colour! : null} onChoose={change} />
+              <Swatches family={family} version={one} chosen={one.id === version ? colour! : null} onChoose={(next) => change({ ...next, trim: one.id === version ? sold!.trim : undefined })} />
+              {one.id === version && <Trims trims={trimsOf(family.trims, one)} chosen={trimOf(family, sold!)} onChoose={(trim) => change({ ...sold!, trim })} />}
             </section>
           ))}
         <Link to="models">{t('All models')}</Link>
@@ -68,6 +68,7 @@ export function ShownAs() {
   if (!sold) return null;
   const { version, colour } = sold;
   const paint = family.colours[colour];
+  const trim = trimOf(family, sold);
   return (
     <Note className={styles.shown}>
       <p>
@@ -76,6 +77,7 @@ export function ShownAs() {
           {version.market && `, ${version.market} ${version.years}`}
         </strong>{' '}
         {nameOf(paint)} <span className="quiet">{meaningOf(paint)}</span>
+        {trim && <span className={styles.trim}>{t('Upholstery: {name} ({code})', { name: trim.name, code: trim.code })}</span>}
       </p>
       {first ? (
         <button type="button" onClick={() => change(null)}>

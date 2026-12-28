@@ -26,6 +26,8 @@ export interface Paint {
 const BLACK = '#0d0d0f';
 const SOLID: Look = { ...PLAIN, roughness: 0.5, coat: [1, 0.07] };
 const METALLIC: Look = { ...PLAIN, roughness: 0.42, metalness: 0.4, coat: [1, 0.06] };
+/** The inside of doors, bonnet and boot, and the sheets around the engine and under the doors: painted along with the rest, but not polished. */
+const INSIDE = /^body\/(?!.*(fender|mirror)).*: inner$|^structure\/(bulkhead|water-channel|hinge-pillar|inner-wing|hood-hinge|battery-tray|radiator-support|front-rail|sill|quarter-inner|rear-beam|floor-boot|spare-wheel-well|parcel-shelf).*: painted steel$/;
 const LAMP: Look = { ...PLAIN, color: new Color(0xdfe3e6), roughness: 0.15 };
 
 export class Paintwork {
@@ -51,9 +53,10 @@ export class Paintwork {
   }
 
   /** What a surface was covered with, or null if that does not depend on the paint. `material` is its name in the model file. */
-  lookOf(node: string, material: string): Look | null {
+  lookOf({ group, node }: { group: string; node: string }, material: string): Look | null {
     if (!this.look) return null;
     if (material === 'yellow') return LAMP; // the driving lamps were clear
+    if (INSIDE.test(`${group}/${node}: ${material}`)) return { ...this.look, roughness: 0.5, coat: [0.5, 0.22] };
     if (material !== 'paint') return null;
     const zones = this.zones.reduce((sum, { place }, i) => sum + (place === node || place === 'side' || place === 'around' ? 2 ** i : 0), 0);
     return { ...this.look, zones };

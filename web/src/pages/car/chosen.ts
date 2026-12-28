@@ -44,9 +44,10 @@ export function chosenIn(address: URLSearchParams, viewer: CarViewer, guide: Gui
     const mark = viewer.diagnosis.marksFor(known)[0] ?? null;
     return { info: known, mark, part: mark?.parts[0] };
   }
-  const part = viewer.scene.parts.find((other) => keyOf(other) === key);
+  const { parts: here, allParts } = viewer.scene;
+  const part = here.find((other) => keyOf(other) === key) ?? allParts.find((other) => keyOf(other) === key);
   if (!part) return null;
-  const { name, parts } = address.has('kind') ? groupEqual(viewer.scene.parts).find((kind) => kind.parts.includes(part))! : { name: part.name, parts: [part] };
+  const { name, parts } = address.has('kind') ? groupEqual(here.includes(part) ? here : allParts).find((kind) => kind.parts.includes(part))! : { name: part.name, parts: [part] };
   return { info: describe({ ...part, name }, guide.parts.find((other) => isSame(other, part))), mark: viewer.markOf(parts, name), part };
 }
 

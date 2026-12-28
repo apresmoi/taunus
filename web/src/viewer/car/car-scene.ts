@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { beltRunner, place } from './motion.mjs';
 import type { Change, Piece as Crooked } from '../../data/alignment';
 import { loadJson, loadNamed } from '../../data/json';
+import type { Trim } from '../../data/family';
 import { type Borrowed, borrows } from '../../data/parts';
 import { easeInOut } from '../camera/flying';
 import { finishOf } from '../look/finishes';
@@ -15,7 +16,7 @@ import { Light } from '../look/light';
 import { Reliefs } from '../look/relief';
 import { lay, type LayingOptions } from '../look/laying';
 import { type Arches, KINDS, type PhotoSkin, Skin } from '../look/skin';
-import { type Look, lookOf, PLAIN } from '../look/surface';
+import { asNew, type Look, lookOf, PLAIN } from '../look/surface';
 import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
 import { type Connection, Connections } from './connections';
@@ -26,6 +27,7 @@ import { EDGES, makeFords, MARKERS, STROKES, VEILS } from './markers';
 import { type Hinge, type Opening, OPENINGS, type Path } from './openings';
 import type { Shot } from './match';
 import { type Paint, Paintwork, type Zone } from './paintwork';
+import { Trimwork } from './trimwork';
 import { Photos } from './photos';
 import { FAR, MID, Pack, type NodeEntry, type Shape } from './pack';
 import { Rays } from './rays';
@@ -39,6 +41,8 @@ const SWING = 0.7; // seconds for something to open, or to come off
 const GLIDE = 1; // seconds for the parts to go where they are laid out
 const FAR_ENOUGH = [0.15, 0.3]; // metres that a part, or an assembly, moves at least when it comes off
 const LINES = 300; // of the small picture that tells which parts are in view
+/** The name of the car as it stands, among the versions of its body that Ford sold. */
+const OWN = 'own';
 const PHONE = window.matchMedia('(pointer: coarse)').matches;
 
 interface Models {
@@ -52,9 +56,22 @@ interface Models {
   /** What Ford fitted where this car has something else. `change` is what was changed, as in alignment.ts. */
   fords?: { file: string; parts: FordPart[] };
   /** Another car that it shares parts with, and patterns for group/part that tell which of them. */
-  base?: Borrowed;
+  base?: Borrowed & { versions: Record<string, string[]>; looks: VersionLook[] };
+  /** The cabins that Ford fitted to the versions of this car, which has its own things in there. They are in a folder of their own. */
+  sold?: { folder: string; looks: VersionLook[] };
   /** Painted bands and panels that some versions of it have. */
   stripes?: Zone[];
+}
+
+/** How some versions have a part that they share with others: `parts` is a pattern for group/part. */
+interface VersionLook {
+  versions: string[];
+  parts: string;
+  material: string;
+  finish?: string;
+  color?: string;
+  /** They have the part without what is of this material. */
+  gone?: true;
 }
 
 /** From which of many directions each part of the shut car can be seen, as bits in base 16, from tools/sight.py. */
@@ -160,6 +177,8 @@ interface Patch {
   shape: Shape;
   material: string;
   own: Look;
+  /** How it looked when it left the factory: neither the photos nor the years tell anything about that. */
+  fresh: Look;
   /** Some move within their part, such as the glass of a window: that hinge is in the part's frame. */
   swinging?: Swinging;
   /** Where it is in the resting car, and where it is now. */
@@ -198,8 +217,10 @@ interface Piece {
 
 const CLUTTER = 0.12; // radius in metres; mechanical parts below it are too small to be a hint
 /** What can have another cover on somebody's own car. */
-const SEATS = /^(front|rear)-(seat-(cushion|backrest)|headrest)(-left|-right)?$/;
-const PANELS = /^(door-trim|door-armrest|rear-side-trim)-/;
+const SEATS = /^(front|rear)-(seat-(cushion|backrest)|headrest)(-|$)/;
+const PANELS = /^((rear-)?door-trim|(rear-)?door-armrest|rear-side-trim)-/;
+/** What hides the cabin as the roof does, though it isn't part of the bodywork. */
+const LINING = 'headliner';
 const LANDMARKS = ['engine', 'drivetrain']; // groups that always show where in the car something is
 const NOWHERE: Place = { shift: new Vector3() };
 const FLOOR = new Plane(new Vector3(0, 1, 0));
@@ -234,12 +255,20 @@ export class CarScene {
   private focus: Group | null = null;
   private onlyLit = false;
   private readonly paintwork = new Paintwork();
+  /** The upholstery of a version, and its veneers. */
+  private readonly trimwork = new Trimwork(PHONE ? 256 : 512);
+  private versionLooks: VersionLook[] = [];
+  /** What the version that is shown has otherwise than the models say, by the number of the piece. */
+  private readonly otherwise = new Map<Patch, Look>();
+  /** And what it doesn't have of its parts. */
+  private readonly without = new Set<Patch>();
   /** What lies over the paint of somebody's own car. */
   readonly skin = new Skin();
   private owned: Owned | null = null;
   private stripes: Zone[] = [];
-  /** Which version of the car is shown, if there are several. */
+  /** Which version of the car is shown, if there are several, and which one's seats it has. */
   private version: string | null = null;
+  private seats: string | null = null;
   private lit: CarPart[] = [];
   private suspects: CarPart[] = [];
   /** The colours of the systems that are lit up. */
@@ -302,26 +331,29 @@ export class CarScene {
 
   /**
    * `folder` has the files of the car, and `list` is the one among them that names its parts. The files with their
-   * shapes are beside that, and so are the parts diagrams if it has any. `onProgress` gets a share from 0 to 1. The car can be drawn after this, and gets finer
-   * while more is loading: `onFiner` is called then.
+   * shapes are beside that, and so are the parts diagrams if it has any. `asSold` also loads the cabins that Ford fitted
+   * to its versions, if they are apart. `onProgress` gets a share from 0 to 1. The car can be drawn after this, and gets
+   * finer while more is loading: `onFiner` is called then.
    */
-  async load(folder: string, list: string, hasPlans: boolean, onProgress: (share: number) => void, onFiner: () => void, signal: AbortSignal) {
+  async load(folder: string, list: string, { hasPlans, asSold }: { hasPlans: boolean; asSold: boolean }, onProgress: (share: number) => void, onFiner: () => void, signal: AbortSignal) {
     const beside = `${folder}${list.slice(0, list.lastIndexOf('/') + 1)}`;
     const own = await loadNamed<Models>(`${folder}${list}`);
     const { base } = own;
+    const sold = asSold ? own.sold : undefined;
     // What it shares with another car comes from there.
     const theirs = `${folder}../${base?.car}/models/`;
     const isLent = base ? borrows(base) : () => false;
     const shared = ({ group, name }: NodeEntry) => isLent(group, name);
-    const [pack, layout, other, sight] = await Promise.all([
-      Pack.open([{ folder: beside }, ...(base ? [{ folder: theirs, keep: shared }] : [])]),
+    const [pack, layout, other, sight, cabins] = await Promise.all([
+      Pack.open([{ folder: beside }, ...(base ? [{ folder: theirs, keep: shared }] : []), ...(sold ? [{ folder: `${folder}${sold.folder}` }] : [])]),
       hasPlans ? Apart.load(`${beside}apart.json`) : Apart.none(),
       base ? loadNamed<Models>(`${theirs}models.json`) : null,
       loadJson<Sight>(`${beside}sight.json`),
+      sold ? loadNamed<Pick<Models, 'parts'>>(`${folder}${sold.folder}models.json`) : null,
     ]);
     signal.throwIfAborted();
     const { motion, drive } = other ?? own;
-    Object.assign(this, { motion, pack, layout, stripes: own.stripes ?? [] });
+    Object.assign(this, { motion, pack, layout, stripes: own.stripes ?? [], versionLooks: (base ?? sold)?.looks ?? [] });
     if (drive) this.drive = new Drive(drive);
     if (own.fords) this.fords = { url: `${folder}${own.fords.file}`, parts: own.fords.parts };
     this.photoFiles = own.groups.flatMap(({ paint }) => (paint ? [`${folder}${paint}`] : []));
@@ -330,14 +362,15 @@ export class CarScene {
       painted: pack.painted,
       errors: pack.errors,
       shadeError: pack.shadeError,
-      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, eye: this.eye },
+      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, eye: this.eye },
     });
     this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
     this.scene.add(this.floor.mesh);
     const ownGroups = new Set(own.groups.map(({ id }) => id));
-    const lent = (other?.parts ?? []).filter(({ group, node }) => isLent(group, node));
-    this.addParts([...own.groups, ...(other?.groups ?? []).filter(({ id }) => !ownGroups.has(id))], [...own.parts, ...lent]);
+    // Not every version has all that the other car lends.
+    const lent = (other?.parts ?? []).filter(({ group, node }) => isLent(group, node)).map((part) => ({ ...part, versions: base!.versions[`${part.group}/${part.node}`] }));
+    this.addParts([...own.groups, ...(other?.groups ?? []).filter(({ id }) => !ownGroups.has(id))], [...own.parts, ...lent, ...(cabins?.parts ?? [])]);
     this.crowd.setSight(Array.from({ length: sight.ways }, (_, i) => evenly(i, sight.ways)), this.patches.map((patch) => {
       const part = this.partOf.get(patch);
       const seen = part && sight.parts[keyOf(part)];
@@ -426,16 +459,14 @@ export class CarScene {
       const about = owner === undefined ? undefined : made.get(owner)!.part;
       const special = { ...about?.looks?.['*'], ...about?.looks?.[name] };
       const { matrixWorld } = objects[node];
+      const finish = { ...finishOf(special.finish ?? name), ...(special.color && { color: special.color }) };
+      const plain = { color: new Color(...color), opacity };
       const patch: Patch = {
         number,
         shape,
         material: name,
-        own: lookOf(
-          { ...finishOf(special.finish ?? name), ...(special.color && { color: special.color }) },
-          { color: new Color(...color), opacity },
-          { color: special.color ? undefined : (about?.colors?.[name] ?? about?.color), layer: about?.plain ? undefined : painted.get(nodes[node].group) },
-          special.indoors,
-        ),
+        own: lookOf(finish, plain, { color: special.color ? undefined : (about?.colors?.[name] ?? about?.color), layer: about?.plain ? undefined : painted.get(nodes[node].group) }, special.indoors),
+        fresh: lookOf(asNew(finish), plain, {}, special.indoors),
         rest: matrixWorld.clone(),
         home: matrixWorld.clone(),
       };
@@ -552,7 +583,7 @@ export class CarScene {
   dispose() {
     this.lifetime.abort();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
-    for (const thing of [this.crowd, this.daylight, this.lamps, this.reliefs, this.photos, this.skin, this.renderer]) thing?.dispose();
+    for (const thing of [this.crowd, this.daylight, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
     this.renderer.forceContextLoss();
   }
 
@@ -577,17 +608,40 @@ export class CarScene {
     this.dress();
   }
 
-  /** Shows the car as one of its versions, in a paint that Ford sold. Null is the paint that it has. */
-  setPaint(paint: Paint | null, version: string | null) {
+  /** Shows the car as one of its versions, in a paint and with an upholstery that Ford sold. Null is what it has itself. */
+  setVersion(version: string | null, paint: Paint | null, trim: Trim | null) {
     this.version = version;
+    this.seats = trim?.seats ?? version;
     this.paintwork.set(paint, this.stripes.filter(({ versions }) => version && versions.includes(version)));
+    this.trimwork.set(trim, new Set(this.patches.filter((patch) => this.isFitted(this.partOf.get(patch))).map(({ material }) => material)));
+    this.crowd.setExtra('CLOTHED', trim !== null);
+    this.otherwise.clear();
+    this.without.clear();
+    const looks = this.versionLooks.filter(({ versions }) => version && versions.includes(version)).map((look) => ({ ...look, parts: new RegExp(`^(?:${look.parts})$`) }));
+    for (const patch of this.patches) {
+      const part = this.partOf.get(patch);
+      if (!part || !version) continue;
+      const { material, fresh } = patch;
+      const { group, node } = part;
+      const room = roomOf(patch);
+      const other = looks.find((look) => look.material === material && look.parts.test(`${group}/${node}`));
+      if (other?.gone) this.without.add(patch);
+      const look = this.trimwork.lookOf(node, material, room) ?? (other && lookOf(asNew({ ...finishOf(other.finish ?? material), ...(other.color && { color: other.color }) }), fresh, {}, fresh.indoors));
+      const cloth = this.trimwork.patternOf(node, material, room);
+      this.otherwise.set(patch, { ...(look ?? fresh), ...(cloth && { cloth }) });
+    }
     this.dress();
+  }
+
+  /** Whether the version that is shown has a part. */
+  isFitted(part?: CarPart): boolean {
+    return !part?.versions || part.versions.includes((SEATS.test(part.node) ? this.seats : this.version) ?? OWN);
   }
 
   /** Shows what lies over the paint of somebody's own car, and what they have on the seats and the doors. Null is a car as new. */
   setOwned(owned: Owned | null) {
     this.owned = owned;
-    this.crowd.setOwned(owned !== null);
+    this.crowd.setExtra('OWNED', owned !== null);
     this.skin.uniforms.tired.value = owned?.tired ?? 0;
     this.dress();
   }
@@ -609,7 +663,7 @@ export class CarScene {
     const { owned } = this;
     if (!owned) return look;
     if (material === 'paint') return { ...look, kind: KINDS.bodywork, dust: 0.75 * owned.dust, wear: Math.max(look.wear, 0.35 * owned.tired) };
-    const kind = owned.seats && SEATS.test(node) && material === 'black leather' ? KINDS.seats : owned.doors && PANELS.test(node) && material === 'black vinyl' ? KINDS.doors : null;
+    const kind = owned.seats && SEATS.test(node) && /^(black leather|seat (cover|cloth))$/.test(material) ? KINDS.seats : owned.doors && PANELS.test(node) && /^(black vinyl|panel (cover|cloth))$/.test(material) ? KINDS.doors : null;
     return kind === null ? look : { ...look, kind, roughness: 0.86, coat: [0, 0], metalness: 0 };
   }
 
@@ -638,7 +692,7 @@ export class CarScene {
       const suspected = this.lit.length ? MARKERS.suspectAside : MARKERS.suspect;
       const carries = this.angle !== null && this.drive?.carries(part.node);
       const special = this.lit.includes(part) ? MARKERS.lit : this.suspects.includes(part) ? suspected : this.tints.get(part) ?? (carries ? MARKERS.powered : null);
-      const bodywork = part.group === 'body';
+      const bodywork = part.group === 'body' || part.id === LINING;
       const foreign = this.focus !== null && this.focus.id !== part.group;
       const aside = foreign || (this.onlyLit && (this.focus !== null || !bodywork));
       // While the engine runs, what moves is seen through the parts that stand still.
@@ -648,16 +702,18 @@ export class CarScene {
       const clutter = aside && !bodywork && (foreign || !hinting.has(part.group) || part.ball.radius < CLUTTER);
       const doubled = part.standIn && this.focus?.id !== part.group;
       const laidAside = this.looseHidden && (this.looseness(part) === 1 || this.looseness(assembly) === 1);
-      const absent = (this.places !== null && this.places(part) === null) || (part.versions !== undefined && !part.versions.includes(this.version ?? part.versions[0]));
+      // The parts diagrams have the car as it stands, whichever version is shown.
+      const absent = this.places !== null ? this.places(part) === null : !this.isFitted(part);
       piece.shown = !doubled && !laidAside && !absent && !(foreign && this.bare) && (special !== null || !((bodywork && this.body === 'off') || clutter));
       looks.set(piece, { special, veil });
     }
     let edged = false;
     for (const [piece, { special, veil }] of looks) {
       const seen = isSeen(piece);
-      for (const { number, shape, own, material } of piece.patches) {
-        const look = special ?? this.worn(this.paintwork.lookOf(piece.part.node, material) ?? own, piece.part.node, material);
-        if (!seen) this.crowd.dress(number, 'off', own);
+      for (const patch of piece.patches) {
+        const { number, shape, own, material } = patch;
+        const look = special ?? this.worn(this.paintwork.lookOf(piece.part, material) ?? this.otherwise.get(patch) ?? own, piece.part.node, material);
+        if (!seen || this.without.has(patch)) this.crowd.dress(number, 'off', own);
         else if (veil && !special) {
           const dense = this.onlyLit && shape.edges[1] > DENSE;
           this.crowd.dress(number, 'veil', { ...own, opacity: VEILS[veil] }, dense ? 0 : EDGES[veil === 'hint' ? 'hint' : this.onlyLit ? 'faint' : 'plain']);
@@ -831,7 +887,7 @@ export class CarScene {
     const pieces = [...this.pieces.values()];
     const assembly = pieces.find(({ part, assembly: its }) => its?.main === main && part.node === main)?.assembly;
     if (!assembly) return null;
-    const parts = pieces.filter((piece) => piece.assembly === assembly).map(({ part }) => part);
+    const parts = pieces.filter((piece) => piece.assembly === assembly && this.isFitted(piece.part)).map(({ part }) => part);
     return { assembly, parts: parts.sort((one, other) => Number(other.node === main) - Number(one.node === main)) };
   }
 
@@ -955,7 +1011,13 @@ export class CarScene {
     }));
   }
 
+  /** What the version that is shown has. */
   get parts(): CarPart[] {
+    return this.allParts.filter((part) => this.isFitted(part));
+  }
+
+  /** The same with what only other versions have. */
+  get allParts(): CarPart[] {
     return [...this.pieces.keys()];
   }
 
@@ -1202,6 +1264,11 @@ export class CarScene {
     const hit = this.rays.first(ray, shown.map(({ number }) => number));
     return hit && { point: hit.point, facing: hit.facing, part: this.partOf.get(this.patches[hit.piece])! };
   }
+}
+
+/** Where a piece is in the resting car, as the shader knows it. */
+function roomOf({ shape: { middle, half }, rest }: Patch): { middle: Vector3; half: Shape['half'] } {
+  return { middle: new Vector3().setFromMatrixPosition(rest).add(new Vector3(...middle)), half };
 }
 
 const ONE = new Vector3(1, 1, 1);

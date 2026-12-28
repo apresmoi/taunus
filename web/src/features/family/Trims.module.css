@@ -1,0 +1,60 @@
+.trims {
+  margin-top: 12px;
+}
+
+.trims h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+.trims p {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trims .piece {
+  display: block;
+  width: 52px;
+  height: 38px;
+  padding: 0;
+  border-radius: 6px;
+  outline: 1px solid #ffffff3d;
+  outline-offset: 0;
+}
+
+.trims .piece::before {
+  content: none;
+}
+
+.trims .piece[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.trims .cloth {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+}
+
+.trims .cloth > span {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 28%;
+  margin: 0;
+  box-shadow: -2px 0 3px #0006;
+}

@@ -44,6 +44,32 @@ export interface Colour {
   guessed?: true;
 }
 
+/** What a surface of the cabin is covered with. */
+export interface TrimLook {
+  cover: 'vinyl' | 'cloth' | 'leather' | 'plastic' | 'rubber' | 'carpet';
+  /** As in CSS. */
+  color: string;
+  /** The pattern or the seams that it has, by the name in viewer/look/weaves.ts, and the colours of that, if it has several. */
+  cloth?: string;
+  inks?: string[];
+}
+
+/** An upholstery that Ford sold. */
+export interface Trim {
+  /** On the plate of the car. */
+  code: string;
+  name: string;
+  /** What that means. */
+  en: string;
+  years: string;
+  /** The codes of the paints that it is shown with, unless another one is chosen. */
+  paints: string[];
+  /** The version of the same body whose seats it has, if they were cut otherwise than its own. */
+  seats?: string;
+  /** By the names that the materials have in the models of the cabins. */
+  looks: Record<string, TrimLook>;
+}
+
 /** The side of a car as outlines: areas of glass, tyres and so on, and stripes by their colours. */
 export interface Drawing {
   size: [wide: number, high: number];
@@ -56,6 +82,8 @@ export interface Family {
   colours: Record<string, Colour>;
   /** By the car and its version, as "1975-gt-coupe/gt". */
   drawings: Record<string, Drawing>;
+  /** The same. */
+  trims: Record<string, Trim[]>;
 }
 
 let loading: Promise<Family> | null = null;
@@ -80,21 +108,40 @@ export interface Sold {
   version: Version;
   /** The id of the paint. */
   colour: string;
+  /** Its upholstery, if another one was chosen than goes with the paint. */
+  trim?: Trim;
+}
+
+/** The upholstery of a version, or the one that goes with its paint. */
+export function trimOf({ trims, colours }: Family, { version, colour, trim }: Sold): Trim | null {
+  const all = trimsOf(trims, version);
+  const code = colours[colour]?.code?.split(/[ (]/)[0];
+  return trim ?? all.find(({ paints }) => code && paints.includes(code)) ?? all[0] ?? null;
+}
+
+export function trimsOf(trims: Family['trims'], { car, version }: Version): Trim[] {
+  return trims[`${car}/${version}`] ?? [];
 }
 
 /** What the address of a car asks for, or else how it is shown first. Null for the one that greets people, in its own black. */
-export function soldAs({ versions, colours }: Family, { id, first }: Car, asked: URLSearchParams): Sold | null {
+export function soldAs({ versions, colours, trims }: Family, { id, first }: Car, asked: URLSearchParams): Sold | null {
   const own = versions.filter(({ car }) => car === id);
   const version = own.find((one) => one.id === asked.get('as')) ?? (first ? null : own[0]);
   if (!version) return null;
-  if (asked.get('colour') === MINE && colours[MINE]) return { version, colour: MINE };
+  const trim = trimsOf(trims, version).find(({ code }) => code === asked.get('trim'));
+  if (asked.get('colour') === MINE && colours[MINE]) return { version, colour: MINE, trim };
   const colour = version.colours.find((one) => one === asked.get('colour')) ?? version.first ?? version.colours[0];
-  return { version, colour };
+  return { version, colour, trim };
 }
 
 /** The address of a version in 3D, in one of its paints. */
-export function addressOf({ version, colour }: Sold): string {
-  return `/${version.car}?as=${version.id}&colour=${colour}`;
+export function addressOf(sold: Sold): string {
+  return `/${sold.version.car}?${new URLSearchParams(askFor(sold))}`;
+}
+
+/** What an address has to say for a version to be shown like that. */
+export function askFor({ version, colour, trim }: Sold): Record<string, string> {
+  return { as: version.id, colour, ...(trim && { trim: trim.code }) };
 }
 
 /** "Gris Albatros (7A)" */

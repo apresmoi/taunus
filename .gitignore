@@ -21,6 +21,7 @@ __pycache__/
 /photos-flat/
 /model/
 /cars/*/models/*/renders/
+/cars/fitted/renders/
 /cars/*/models/*/pictures/
 /cars/*/models/*/checks/
 /cars/*/models/body/masks/

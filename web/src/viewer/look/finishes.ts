@@ -20,6 +20,8 @@ export interface Finish {
   dust?: number;
   /** Light shining through it, as in lamps, as a share of its colour. */
   glow?: number;
+  /** How much its fibres shine where one looks along the surface, as on velour. */
+  fuzz?: number;
 }
 
 const CAST = ['grains', 0.09, 0.00012] as const;
@@ -70,11 +72,24 @@ const FINISHES: [RegExp, Finish][] = [
   [/^mat rubber$/, { roughness: 0.5, relief: ['grains', 0.08, 0.00007], wear: 0.15, dust: 0.04 }],
   [/^cabin veneer$/, { roughness: 0.42, coat: [1, 0.12], relief: ['fibres', 0.17, 0.000014], wear: 0.5 }],
   [/^seat leather$/, { roughness: 0.38, coat: [1, 0.3], relief: [...LEATHER], wear: 0.1 }],
-  [/^trim vinyl$/, { roughness: 0.42, coat: [0.6, 0.34], relief: [...LEATHER], wear: 0.1 }],
+  [/^trim vinyl$/, { roughness: 0.42, coat: [0.6, 0.34], relief: ['cover', 0.2, 0.0001], wear: 0.1 }],
   [/^cabin plastic$/, { roughness: 0.48, relief: ['grains', 0.06, 0.00004], wear: 0.08, dust: 0.02 }],
   [/^gloss plastic$/, { roughness: 0.3, coat: [0.8, 0.12] }],
   [/^wheel grip$/, { roughness: 0.42, relief: ['cells', 0.06, 0.00004], wear: 0.1 }],
   [/^lens without glare$/, { color: 0x000000, roughness: 0.07, metalness: 0.85, opacity: 0.02 }], // so bent that it mirrors nothing bright
+
+  // What Ford fitted to its versions: see trimwork.ts and cars/fitted/looks.json
+  [/^trim cloth$/, { roughness: 0.94, relief: ['weave', 0.06, 0.00016], wear: 0.07, fuzz: 0.5 }],
+  [/^trim leather$/, { roughness: 0.4, coat: [0.7, 0.34], relief: ['cover', 0.2, 0.00016], wear: 0.22 }],
+  [/^loop carpet$/, { roughness: 1, relief: ['loops', 0.12, 0.0007], wear: 0.12, fuzz: 0.35 }],
+  [/^(light|dark|red) veneer$/, { roughness: 0.4, coat: [1, 0.1], relief: ['fibres', 0.17, 0.000014], wear: 0.62 }],
+  [/^bright trim$/, { color: 0xd9dbde, roughness: 0.14, metalness: 1 }],
+  [/^polished aluminium$/, { roughness: 0.24, metalness: 1, wear: 0.1 }],
+  [/^brushed aluminium$/, { roughness: 0.36, metalness: 1, relief: ['fibres', 0.05, 0.000012] }],
+  [/^grained black$/, { roughness: 0.52, relief: ['cells', 0.05, 0.00009], wear: 0.06 }],
+  [/^(slate|silver) plastic$/, { roughness: 0.5, relief: ['grains', 0.05, 0.00005], wear: 0.06 }],
+  [/^blue enamel$/, { roughness: 0.12, coat: [1, 0.05] }],
+  [/^white print$/, { roughness: 0.6 }],
 
   // The rest
   [/leather/, { color: 0x1a1a1b, roughness: 0.42, relief: [...LEATHER], wear: 0.2 }],

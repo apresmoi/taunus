@@ -1,0 +1,127 @@
+{
+ "about": "The upholstery that Ford Argentina sold with each version: its code on the car's plate (the letter is the kind of covers, the number the colour), its name, and the years. `design` says which surfaces have which cover, and with which pattern of web/src/viewer/look/weaves.ts, `palette` in which colours. A pattern of several colours has them in `inks`. tools/trims.py puts both together. `paints` are the codes of the body colours that it suits: with these it is shown first. `seats` is the version whose seats it has, if they were cut otherwise than its own.",
+ "sources": {
+  "codes": "Codes, names and years: https://www.clubtaunus.com.ar/Mecanica/Tapizados.htm, which has them from Ford Argentina, checked against the seat covers, door panels and carpets in Ford's parts catalogue, pp. 66-70, 77-78, 108-109, 114-116.",
+  "patterns": "Cloths and seams: photos of original cars on the same page (C6, C3, C9 of 1974-80, B1, B4, B7, B8, C4, C8, D3, D9, D12 of 1981-84), Ford's brochures at clubtaunus.com.ar, and the tests of Corsa magazine at testdelayer.com.ar (GXL November 1974, GT 1975, L 1977, GT SP 1980, Ghia S 1982, SP5 1983).",
+  "colours": "Tones are read from these photos and rounded by eye. Only named, without a photo: L of all years, GXL, GT in black, blue and green, Ghia and GT of 1983.",
+  "paints": "For 1979-80 from Ford's own table of combinations in the SP brochure. For the other years by the same rule: blue with blue, green with green, tan with the warm colours, black with the rest."
+ },
+ "designs": {
+  "l-early": {"seat cover": "vinyl main", "seat cloth": "vinyl main pleats-wide", "seat piping": "vinyl main", "headrest": "vinyl main", "panel cover": "vinyl main", "panel cloth": "vinyl main", "trim plastic": "plastic main", "floor carpet": "rubber floor floor"},
+  "gxl": {"seat cover": "cloth main", "seat cloth": "cloth main oblongs", "seat piping": "vinyl main", "headrest": "vinyl main", "panel cover": "vinyl main", "panel cloth": "vinyl main", "trim plastic": "plastic main", "floor carpet": "carpet floor"},
+  "gt-early": {"seat cover": "vinyl main", "seat cloth": "cloth middle squares-ribbed", "seat piping": "vinyl main", "headrest": "vinyl main", "panel cover": "vinyl main", "panel cloth": "vinyl main", "trim plastic": "plastic main", "floor carpet": "carpet floor"},
+  "charleston": {"seat cover": "vinyl main", "seat cloth": "cloth white charleston", "seat piping": "vinyl piping", "headrest": "vinyl main", "panel cover": "vinyl main", "panel cloth": "cloth white charleston-door", "trim plastic": "plastic main", "floor carpet": "carpet floor"},
+  "rainbow": {"seat cover": "vinyl main", "seat cloth": "cloth white rainbow", "seat piping": "vinyl piping", "headrest": "vinyl main", "panel cover": "vinyl main", "panel cloth": "cloth white rainbow-door", "trim plastic": "plastic main", "floor carpet": "carpet floor"},
+  "l-late": {"seat cover": "vinyl main", "seat cloth": "cloth main pleats-wide", "seat piping": "vinyl main", "headrest": "vinyl main", "panel cover": "vinyl main", "panel cloth": "vinyl main", "panel carpet": "vinyl main", "trim plastic": "plastic plastic", "floor carpet": "rubber floor floor"},
+  "ghia": {"seat cover": "cloth main", "seat cloth": "cloth main pleats", "seat piping": "cloth main", "headrest": "vinyl plastic", "panel cover": "cloth main", "panel cloth": "cloth main", "panel carpet": "carpet floor", "trim plastic": "plastic plastic", "floor carpet": "carpet floor"},
+  "ghia-padded": {"seat cover": "cloth main", "seat cloth": "cloth main pleats-ribbed", "seat piping": "cloth main", "headrest": "cloth main", "panel cover": "cloth main", "panel cloth": "cloth main", "panel carpet": "carpet floor", "trim plastic": "plastic plastic", "floor carpet": "carpet floor"},
+  "ghia-leather": {"seat cover": "leather main", "seat cloth": "leather main pleats", "seat piping": "leather main", "headrest": "leather main", "panel cover": "leather main", "panel cloth": "leather main", "panel carpet": "carpet floor", "trim plastic": "plastic plastic", "floor carpet": "carpet floor"},
+  "gt-late": {"seat cover": "cloth main", "seat cloth": "cloth main pleats-across", "cushion cloth": "cloth main squares", "seat piping": "cloth main", "headrest": "vinyl plastic", "panel cover": "vinyl main", "panel cloth": "cloth main", "panel carpet": "carpet floor", "trim plastic": "plastic plastic", "floor carpet": "carpet floor"},
+  "gt-leather": {"seat cover": "leather main", "seat cloth": "leather main pleats-narrow", "seat piping": "leather main", "headrest": "leather main", "panel cover": "leather main", "panel cloth": "leather main pleats-door", "panel carpet": "carpet floor", "trim plastic": "plastic plastic", "floor carpet": "carpet floor"},
+  "huntsman": {"seat cover": "vinyl main", "seat cloth": "cloth white houndstooth", "seat piping": "vinyl main", "headrest": "vinyl plastic", "panel cover": "vinyl main", "panel cloth": "vinyl main", "panel carpet": "carpet floor", "trim plastic": "plastic plastic", "floor carpet": "carpet floor"},
+  "sp5": {"seat cover": "vinyl main", "seat cloth": "cloth middle ribs", "seat piping": "vinyl main", "headrest": "vinyl main", "panel cover": "vinyl main", "panel cloth": "vinyl main", "panel carpet": "carpet floor", "trim plastic": "plastic plastic", "floor carpet": "carpet floor"}
+ },
+ "palettes": {
+  "black-early": {"main": "#1c1c1d", "middle": "#2c2c2e", "floor": "#1b1b1d", "plastic": "#1f1f20"},
+  "tan-early": {"main": "#8f5630", "middle": "#b99a6d", "floor": "#6b4226", "plastic": "#7a4727"},
+  "blue-early": {"main": "#28476c", "middle": "#44658c", "floor": "#1f3450", "plastic": "#223c5c"},
+  "green-early": {"main": "#4d5638", "middle": "#79805a", "floor": "#3a4229", "plastic": "#424a30"},
+  "black-floor": {"main": "#1c1c1d", "middle": "#2c2c2e", "floor": "#19191a", "plastic": "#1f1f20"},
+  "tan-l": {"main": "#8f5630", "middle": "#b99a6d", "floor": "#1d1b1a", "plastic": "#7a4727"},
+  "blue-l": {"main": "#28476c", "middle": "#44658c", "floor": "#19191a", "plastic": "#223c5c"},
+  "green-l": {"main": "#4d5638", "middle": "#79805a", "floor": "#19191a", "plastic": "#424a30"},
+  "charleston": {"main": "#161617", "piping": "#161617", "white": "#ffffff", "inks": ["#232324", "#7d8085", "#5b5d61", "#8b7d80"], "floor": "#19191b", "plastic": "#1c1c1d"},
+  "rainbow": {"main": "#a4602b", "piping": "#c2a23c", "white": "#ffffff", "inks": ["#b68d70", "#755640", "#c2a26a", "#cfc4a8"], "floor": "#2a1c14", "plastic": "#8a4f24"},
+  "bahama": {"main": "#23709f", "middle": "#3a86b4", "floor": "#1b4766", "plastic": "#1e2f40"},
+  "bahama-l": {"main": "#23608a", "middle": "#3a86b4", "floor": "#19191a", "plastic": "#1e2f40"},
+  "beige": {"main": "#c9b08a", "middle": "#d6c19e", "floor": "#8a7355", "plastic": "#3a2a20"},
+  "beige-l": {"main": "#bfa681", "middle": "#d6c19e", "floor": "#1d1b1a", "plastic": "#3a2a20"},
+  "black-late": {"main": "#202022", "middle": "#303033", "floor": "#1c1c1e", "plastic": "#1d1d1e"},
+  "burgundy": {"main": "#741f23", "middle": "#873034", "floor": "#46181a", "plastic": "#1f1a1a"},
+  "vicuna": {"main": "#ba986b", "middle": "#c9a77c", "floor": "#6f5033", "plastic": "#4a2e20"},
+  "habano": {"main": "#9a5830", "middle": "#a9673c", "floor": "#5b3a22", "plastic": "#4a2a1a"},
+  "slate": {"main": "#3b4047", "middle": "#4a5058", "floor": "#26292e", "plastic": "#1f2124"},
+  "slate-l": {"main": "#33373d", "middle": "#4a5058", "floor": "#1b1c1e", "plastic": "#1f2124"},
+  "chinchilla": {"main": "#a0988a", "middle": "#b0a899", "floor": "#6c6559", "plastic": "#2a2826"},
+  "chinchilla-l": {"main": "#958d7f", "middle": "#b0a899", "floor": "#1f1e1c", "plastic": "#2a2826"},
+  "indigo": {"main": "#2b3850", "middle": "#3c4a66", "floor": "#1f2838", "plastic": "#1b2027"},
+  "nutria": {"main": "#6e4d39", "middle": "#80604b", "floor": "#432e21", "plastic": "#2c211b"},
+  "competicion": {"main": "#17181a", "white": "#ffffff", "inks": ["#1b1c1e", "#a9aba3"], "floor": "#1b1b1d", "plastic": "#1a1a1b"},
+  "nogal": {"main": "#97653c", "white": "#ffffff", "inks": ["#6f4429", "#c49a6e"], "floor": "#5a3b24", "plastic": "#4a2f20"},
+  "sp5-slate": {"main": "#232427", "middle": "#3f4246", "floor": "#242527", "plastic": "#1e1f21"},
+  "sp5-chinchilla": {"main": "#8b8478", "middle": "#a29a8c", "floor": "#5f594f", "plastic": "#2a2826"}
+ },
+ "versions": {
+  "1974-gxl-saloon/l": [
+   {"code": "A5", "name": "Negro", "en": "Black", "years": "1974–80", "design": "l-early", "palette": "black-floor"},
+   {"code": "A6", "name": "Tostado", "en": "Tan", "years": "1977–80", "design": "l-early", "palette": "tan-l", "paints": ["C", "F", "G", "I", "J", "L", "R", "S", "V"]},
+   {"code": "A1", "name": "Azul", "en": "Blue", "years": "1974–76", "design": "l-early", "palette": "blue-l", "paints": ["O", "Q", "21", "22"]},
+   {"code": "A7", "name": "Verde", "en": "Green", "years": "1974–76", "design": "l-early", "palette": "green-l", "paints": ["D", "E", "N", "61"]}
+  ],
+  "1974-gxl-saloon/gxl": [
+   {"code": "B5", "name": "Negro", "en": "Black", "years": "1974–80", "design": "gxl", "palette": "black-early"},
+   {"code": "B6", "name": "Tostado", "en": "Tan", "years": "1974–80", "design": "gxl", "palette": "tan-early", "paints": ["C", "F", "G", "I", "J", "L", "R", "S", "V"]},
+   {"code": "B1", "name": "Azul", "en": "Blue", "years": "1974–80", "design": "gxl", "palette": "blue-early", "paints": ["O", "Q", "21", "22"]},
+   {"code": "B7", "name": "Verde", "en": "Green", "years": "1974–80", "design": "gxl", "palette": "green-early", "paints": ["D", "E", "N", "61"]}
+  ],
+  "1975-gt-coupe/gt": [
+   {"code": "C5", "name": "Negro", "en": "Black", "years": "1975–80", "design": "gt-early", "palette": "black-early"},
+   {"code": "C6", "name": "Tostado", "en": "Tan", "years": "1975–80", "design": "gt-early", "palette": "tan-early", "paints": ["C", "F", "G", "I", "J", "L", "R", "S", "V"]},
+   {"code": "C1", "name": "Azul", "en": "Blue", "years": "1975–80", "design": "gt-early", "palette": "blue-early", "paints": ["O", "Q", "21", "22"]},
+   {"code": "C7", "name": "Verde", "en": "Green", "years": "1975–80", "design": "gt-early", "palette": "green-early", "paints": ["D", "E", "N", "61"]}
+  ],
+  "1975-gt-coupe/gt-sp": [
+   {"code": "C3", "name": "Gris Charleston", "en": "Charleston grey", "years": "1979–80", "design": "charleston", "palette": "charleston"},
+   {"code": "C9", "name": "Rainbow", "en": "Rainbow", "years": "1979–80", "design": "rainbow", "palette": "rainbow", "paints": ["71", "73"]}
+  ],
+  "1981-ghia-saloon/l": [
+   {"code": "A5", "name": "Negro", "en": "Black", "years": "1981–83", "design": "l-late", "palette": "black-late"},
+   {"code": "A2", "name": "Beige", "en": "Beige", "years": "1981–83", "design": "l-late", "palette": "beige-l", "paints": ["J", "S", "P", "3A", "8A", "8B", "V", "5A", "5B"]},
+   {"code": "A1", "name": "Azul Bahama", "en": "Bahama blue", "years": "1981–83", "design": "l-late", "palette": "bahama-l", "paints": ["G", "I"]},
+   {"code": "A12", "name": "Gris Pizarra", "en": "Slate grey", "years": "1983–84", "design": "l-late", "palette": "slate-l"},
+   {"code": "A13", "name": "Chinchilla", "en": "Chinchilla", "years": "1983–84", "design": "l-late", "palette": "chinchilla-l"}
+  ],
+  "1981-ghia-saloon/ghia": [
+   {"code": "B8", "name": "Vicuña", "en": "Vicuña", "years": "1981–83", "design": "ghia", "palette": "vicuna"},
+   {"code": "B1", "name": "Azul Bahama", "en": "Bahama blue", "years": "1981–83", "design": "ghia", "palette": "bahama", "paints": ["G", "I"]},
+   {"code": "B2", "name": "Beige", "en": "Beige", "years": "1981–83", "design": "ghia", "palette": "beige"},
+   {"code": "B5", "name": "Negro", "en": "Black", "years": "1981–83", "design": "ghia", "palette": "black-late", "paints": ["A", "H", "60", "7A", "7B", "7C"]},
+   {"code": "B7", "name": "Borgoña", "en": "Burgundy", "years": "1981–83", "design": "ghia", "palette": "burgundy"},
+   {"code": "B4", "name": "Habano, cuero", "en": "Tobacco, leather", "years": "1981–84", "design": "ghia-leather", "palette": "habano"},
+   {"code": "B12", "name": "Gris Pizarra", "en": "Slate grey", "years": "1983–84", "design": "ghia", "palette": "slate"},
+   {"code": "B13", "name": "Chinchilla", "en": "Chinchilla", "years": "1983–84", "design": "ghia", "palette": "chinchilla"},
+   {"code": "B14", "name": "Azul Índigo", "en": "Indigo blue", "years": "1983–84", "design": "ghia", "palette": "indigo"},
+   {"code": "B15", "name": "Nutria", "en": "Otter brown", "years": "1983–84", "design": "ghia", "palette": "nutria"}
+  ],
+  "1981-ghia-saloon/ghia-s": [
+   {"code": "B1", "name": "Azul Bahama", "en": "Bahama blue", "years": "1982–83", "design": "ghia-padded", "palette": "bahama"},
+   {"code": "B2", "name": "Beige", "en": "Beige", "years": "1982–83", "design": "ghia-padded", "palette": "beige", "paints": ["J", "S", "P", "3A", "8A", "8B", "V", "5A", "5B"]},
+   {"code": "B5", "name": "Negro", "en": "Black", "years": "1982–83", "design": "ghia-padded", "palette": "black-late", "paints": ["A", "H", "60", "7A", "7B", "7C"]},
+   {"code": "B4", "name": "Habano, cuero", "en": "Tobacco, leather", "years": "1982–84", "design": "ghia-leather", "palette": "habano"},
+   {"code": "B12", "name": "Gris Pizarra", "en": "Slate grey", "years": "1983–84", "design": "ghia-padded", "palette": "slate"},
+   {"code": "B13", "name": "Chinchilla", "en": "Chinchilla", "years": "1983–84", "design": "ghia-padded", "palette": "chinchilla"},
+   {"code": "B14", "name": "Azul Índigo", "en": "Indigo blue", "years": "1983–84", "design": "ghia-padded", "palette": "indigo"},
+   {"code": "B15", "name": "Nutria", "en": "Otter brown", "years": "1983–84", "design": "ghia-padded", "palette": "nutria"}
+  ],
+  "1983-gt-coupe/gt": [
+   {"code": "C2", "name": "Beige", "en": "Beige", "years": "1981–83", "design": "gt-late", "palette": "beige"},
+   {"code": "C8", "name": "Vicuña", "en": "Vicuña", "years": "1981–83", "design": "gt-late", "palette": "vicuna"},
+   {"code": "C5", "name": "Negro", "en": "Black", "years": "1981–83", "design": "gt-late", "palette": "black-late", "paints": ["A", "H", "60", "7A", "7B", "7C"]},
+   {"code": "C1", "name": "Azul Bahama", "en": "Bahama blue", "years": "1981–83", "design": "gt-late", "palette": "bahama", "paints": ["G", "I"]},
+   {"code": "C7", "name": "Borgoña", "en": "Burgundy", "years": "1981–83", "design": "gt-late", "palette": "burgundy"},
+   {"code": "C4", "name": "Habano, cuero", "en": "Tobacco, leather", "years": "1981–83", "design": "gt-leather", "palette": "habano", "seats": "sp"},
+   {"code": "C12", "name": "Gris Pizarra", "en": "Slate grey", "years": "1983", "design": "gt-late", "palette": "slate"},
+   {"code": "C13", "name": "Chinchilla", "en": "Chinchilla", "years": "1983", "design": "gt-late", "palette": "chinchilla"},
+   {"code": "C14", "name": "Azul Índigo", "en": "Indigo blue", "years": "1983", "design": "gt-late", "palette": "indigo"},
+   {"code": "C15", "name": "Nutria", "en": "Otter brown", "years": "1983", "design": "gt-late", "palette": "nutria"}
+  ],
+  "1983-gt-coupe/sp": [
+   {"code": "D3", "name": "Gris Competición", "en": "Competition grey", "years": "1981–82", "design": "huntsman", "palette": "competicion"},
+   {"code": "D9", "name": "Nogal", "en": "Walnut", "years": "1981–82", "design": "huntsman", "palette": "nogal", "paints": ["P"]}
+  ],
+  "1983-gt-coupe/sp5": [
+   {"code": "D12", "name": "Gris Pizarra", "en": "Slate grey", "years": "1983", "design": "sp5", "palette": "sp5-slate"},
+   {"code": "D13", "name": "Chinchilla", "en": "Chinchilla", "years": "1983", "design": "sp5", "palette": "sp5-chinchilla"}
+  ]
+ }
+}

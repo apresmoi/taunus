@@ -11,10 +11,21 @@ import { planPath, useCarState, useGo, useViewer, withPart } from './viewer';
 
 const CONNECTED = 6; // neighbours of a part to name on its card
 
+interface AboutPartProps {
+  onPlans: boolean;
+}
+
 /** Lights up the part that the address names, and says what is known about it. */
-export function AboutPart({ onPlans }: { onPlans: boolean }) {
+export function AboutPart(props: AboutPartProps) {
+  // Another version may have another part of that name.
+  const version = useCarState(({ sold }) => sold?.version.id);
+  return <About key={version} {...props} />;
+}
+
+function About({ onPlans }: AboutPartProps) {
   const viewer = useViewer();
-  const guide = use(loadGuide(useCar()));
+  const car = useCar();
+  const guide = use(loadGuide(car));
   const go = useGo();
   const { pathname, state } = useLocation();
   const [address, setAddress] = useSearchParams();
@@ -26,6 +37,19 @@ export function AboutPart({ onPlans }: { onPlans: boolean }) {
     if (chosen?.mark && !onPlans && !state?.stay) viewer.reveal(chosen.mark);
   });
   useEffect(() => show(), [chosen, pathname]);
+
+  // What another version has is shown on that one.
+  const elsewhere = !onPlans && chosen?.part && !viewer.scene.isFitted(chosen.part) ? chosen.part.versions : undefined;
+  useEffect(() => {
+    if (!elsewhere) return;
+    const version = viewer.family.versions.find((one) => one.car === car.id && elsewhere.includes(one.version!));
+    setAddress((now) => {
+      const next = new URLSearchParams(now);
+      for (const key of ['as', 'colour', 'trim']) next.delete(key);
+      if (version) next.set('as', version.id);
+      return next;
+    }, { replace: true });
+  }, [elsewhere, viewer, car, setAddress]);
 
   if (!chosen) return null;
   const { part, info } = chosen;

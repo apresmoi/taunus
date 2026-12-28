@@ -81,7 +81,7 @@ APP = "app"
 SAID = re.compile(r"(?<![\w.$])t\(\s*(?:'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\$]|\\.)*)`)")  # as in web/plugins/words.ts
 # Files that have names but no other texts
 NAMED = [folder / f"models/{name}.json" for folder in (PUBLISHED, PRIVATE) for name in ("models", "apart")]
-NAMED += [file for file in sorted(SITE.glob("cars/*/models/models.json")) if file not in NAMED]
+NAMED += [file for file in sorted([*SITE.glob("cars/*/models/models.json"), *SITE.glob("cars/*/models/sold/models.json")]) if file not in NAMED]
 
 KEPT = re.compile(r"https?://\S+|\{\w+\}|\b(?=[A-Z0-9/-]*\d)(?=[A-Z0-9/-]*[A-Z])[A-Z0-9]+(?:[-/][A-Z0-9]+)+\b")  # addresses, {words}, Ford's numbers
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")

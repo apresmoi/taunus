@@ -41,12 +41,13 @@ def parts_of(folder):
     if base:
         fits, no = [[re.compile(pattern) for pattern in base[key]] for key in ("fits", "not")]
         other = ROOT / "cars" / base["car"] / "models"
-        own = {group["id"] for group in listed["groups"]}
+        lent = {}
         for part in json.loads((ROOT / "web/public/cars" / base["car"] / "models/models.json").read_text())["parts"]:
             name = f"{part['group']}/{part['node']}"
-            if part["group"] not in own and not part.get("standIn") and any(p.search(name) for p in fits) and not any(p.search(name) for p in no):
-                kept[part["group"], part["node"]] = part
-        sources.append(meshes_of(other, {key for key in kept if key[0] not in own}))
+            if (part["group"], part["node"]) not in kept and not part.get("standIn") and any(p.search(name) for p in fits) and not any(p.search(name) for p in no):
+                lent[part["group"], part["node"]] = {"versions": base["versions"].get(name)}
+        sources.append(meshes_of(other, set(lent)))
+        kept |= lent
     for source in sources:
         for (group, part), mesh, place in source:
             if CLEAR.search(mesh.visual.material.name) and "mirror" not in mesh.visual.material.name:

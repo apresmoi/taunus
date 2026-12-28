@@ -2,6 +2,7 @@
 // piece looks is in a picture with a row of numbers for each, so that all of them can be drawn at once.
 
 import { AddEquation, Color, CustomBlending, DoubleSide, type IUniform, NoBlending, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector2 } from 'three';
+import { CLOTHS, type Covered, numbersOf as numbersOfCloth } from './cloths';
 import { CORNERS } from './corners';
 import type { Finish } from './finishes';
 import { LAMPS } from './lamps';
@@ -10,10 +11,11 @@ import { KINDS, SKIN } from './skin';
 
 const PHOTO_METAL = 0.25; // how much of a metal is left to the material, where a photo already shows how it looks
 const USED_TO_THE_DARK = '0.55'; // times brighter that the cabin gets in its darkest corners
+const AMONG_THEMSELVES = '0.16'; // light that the seats and the linings of a cabin throw at each other, where no other gets
 const NO_LIGHT_YET = 0.55; // how much of the light reaches something of which that is not known
 
-/** The numbers for a piece: five times four. */
-export const NUMBERS = 5;
+/** The numbers for a piece: six times four. */
+export const NUMBERS = 6;
 /** How many areas of the bodywork can have a colour of their own. */
 export const ZONES = 8;
 
@@ -38,9 +40,13 @@ export interface Look {
   dust: number;
   /** What it is on somebody's own car: bodywork with rust on it, a seat or a door with another cover. */
   kind: (typeof KINDS)[keyof typeof KINDS];
+  /** The cloth that it is covered with, if that has a pattern or seams, or the veneer. */
+  cloth: Covered | null;
+  /** How much its fibres shine where one looks along the surface. */
+  fuzz: number;
 }
 
-export const PLAIN: Look = { color: new Color(1, 1, 1), opacity: 1, roughness: 0.8, metalness: 0, coat: [0, 0], glow: new Color(0, 0, 0), photo: null, relief: null, zones: 0, indoors: false, wear: 0, dust: 0, kind: KINDS.usual };
+export const PLAIN: Look = { color: new Color(1, 1, 1), opacity: 1, roughness: 0.8, metalness: 0, coat: [0, 0], glow: new Color(0, 0, 0), photo: null, relief: null, zones: 0, indoors: false, wear: 0, dust: 0, kind: KINDS.usual, cloth: null, fuzz: 0 };
 
 /** What the owner's photos show of a part: its usual colour, and in which of the pictures it is. */
 interface Photographed {
@@ -48,9 +54,14 @@ interface Photographed {
   layer?: number;
 }
 
+/** A finish without the marks that time leaves. */
+export function asNew(finish: Finish): Finish {
+  return { ...finish, wear: 0.35 * (finish.wear ?? 0), dust: 0 };
+}
+
 /** What something looks like that has this finish. `own` is how the plain model has it. */
 export function lookOf(finish: Finish, own: { color: Color; opacity: number }, { color: seen, layer }: Photographed = {}, indoors = false): Look {
-  const { roughness, metalness = 0, coat = [0, 0], relief, wear = 0, dust = 0, glow = 0 } = finish;
+  const { roughness, metalness = 0, coat = [0, 0], relief, wear = 0, dust = 0, glow = 0, fuzz = 0 } = finish;
   const color = new Color(seen ?? finish.color ?? withoutTint(own.color));
   return {
     color,
@@ -66,13 +77,15 @@ export function lookOf(finish: Finish, own: { color: Color; opacity: number }, {
     wear,
     dust,
     kind: KINDS.usual,
+    cloth: null,
+    fuzz,
   };
 }
 
 /** The numbers of a look, in the order in which the shader reads them. `pass` is where it is drawn, 0 for nowhere. */
-export function numbersOf({ color, opacity, roughness, metalness, coat, glow, photo, relief, zones, indoors, wear, dust, kind: use }: Look, pass: number, edge: number): number[] {
+export function numbersOf({ color, opacity, roughness, metalness, coat, glow, photo, relief, zones, indoors, wear, dust, kind: use, cloth, fuzz }: Look, pass: number, edge: number): number[] {
   const [kind, perMetre, steepness] = relief ?? [-1, 0, 0];
-  return [color.r, color.g, color.b, opacity, roughness, metalness, ...coat, glow.r, glow.g, glow.b, photo === null ? 0 : photo + 1, kind + 1, perMetre, steepness, Number(indoors) + 2 * zones + 512 * use, wear, dust, pass, edge];
+  return [color.r, color.g, color.b, opacity, roughness, metalness, ...coat, glow.r, glow.g, glow.b, photo === null ? 0 : photo + 1, kind + 1, perMetre, steepness, Number(indoors) + 2 * zones + 512 * use, wear, dust, pass, edge, ...numbersOfCloth(cloth), fuzz];
 }
 
 /** Black rubber and plastic have no colour of their own. The plain models give them a tinge of blue. */
@@ -87,15 +100,16 @@ export interface SurfaceOptions {
   clear?: boolean;
   /** Whether there are pictures from the owner's photos. */
   painted?: boolean;
-  /** Whether it is somebody's own car, with rust and other covers: see skin.ts. */
-  owned?: boolean;
 }
 
+/** What only some cars have, and the others need not pay for: what lies over the paint of somebody's own (skin.ts), and cloths with a pattern (cloths.ts). */
+export type Extra = 'OWNED' | 'CLOTHED';
+
 /** `before` and `after` are the light on the corners of the level that it is for. */
-export function makeSurface(uniforms: Record<string, IUniform>, { clear = false, painted = false, owned = false }: SurfaceOptions = {}): ShaderMaterial {
+export function makeSurface(uniforms: Record<string, IUniform>, { clear = false, painted = false }: SurfaceOptions = {}): ShaderMaterial {
   return new ShaderMaterial({
     uniforms: { ...uniforms, lamp: { value: new Vector2(0.22, 0.8) } },
-    defines: { ...(clear && { CLEAR: '' }), ...(painted && { PAINTED: '' }), ...(owned && { OWNED: '' }) },
+    defines: { ...(clear && { CLEAR: '' }), ...(painted && { PAINTED: '' }) },
     side: DoubleSide,
     forceSinglePass: true,
     transparent: clear,
@@ -152,6 +166,9 @@ uniform vec3 zoneColors[${ZONES}];
 uniform float zoneSides[${ZONES}];
 #ifdef OWNED
   ${SKIN}
+#endif
+#ifdef CLOTHED
+  ${CLOTHS}
 #endif
 uniform vec2 lamp; // light from the viewer, so that nothing is quite black: everywhere, and more where no other gets
 flat varying int vPiece;
@@ -214,7 +231,8 @@ void main() {
 
   vec3 dx = dFdx(vPart), dy = dFdy(vPart);
   float pixel = max(length(dx), length(dy)); // metres
-  bool isRough = relief.x > 0.0 && pixel * relief.y < 0.06;
+  bool isYarn = relief.x == ${RELIEFS.indexOf('weave') + 1}.0 || relief.x == ${RELIEFS.indexOf('loops') + 1}.0;
+  bool isRough = relief.x > 0.0 && pixel * relief.y < (isYarn ? 0.4 : 0.06);
   bool isWorn = age.x + age.y > 0.0;
   if (isRough || isWorn) {
     mat3x4 home = mat3x4(texelFetch(homes, ivec2(0, vPiece), 0), texelFetch(homes, ivec2(1, vPiece), 0), texelFetch(homes, ivec2(2, vPiece), 0));
@@ -232,7 +250,10 @@ void main() {
       metalness *= 1.0 - dusty;
     }
     if (isRough) {
-      vec3 steep = laidOver(relief.x - 1.0, vPart * relief.y, share, dx * relief.y, dy * relief.y).xyz * relief.z * smoothstep(0.06, 0.03, pixel * relief.y);
+      vec4 rough = laidOver(relief.x - 1.0, vPart * relief.y, share, dx * relief.y, dy * relief.y);
+      if (isYarn) color *= 0.4 + 1.2 * rough.w; // no thread is as light as the next
+      float finest = isYarn ? 0.007 : 0.06; // of a picture to a pixel. Beyond that threads would only flicker
+      vec3 steep = rough.xyz * relief.z * smoothstep(finest, finest * 0.5, pixel * relief.y);
       inPart = normalize(inPart - steep + inPart * dot(steep, inPart));
       normal = normalize(vec4(inPart, 0.0) * home);
     }
@@ -300,17 +321,34 @@ void main() {
     }
   #endif
 
+  #ifdef CLOTHED
+    vec4 covering = texelFetch(looks, ivec2(5, vPiece), 0);
+    // A cover out of a visitor's photo has its own seams.
+    if (covering.x > 0.5 && bits < 1024) {
+      mat3x4 home = mat3x4(texelFetch(homes, ivec2(0, vPiece), 0), texelFetch(homes, ivec2(1, vPiece), 0), texelFetch(homes, ivec2(2, vPiece), 0));
+      vec3 facing = normalize(home[0].xyz * normal.x + home[1].xyz * normal.y + home[2].xyz * normal.z);
+      cover(covering, vPart, dx, dy, facing, color, open);
+      normal = normalize(vec4(facing, 0.0) * home);
+    }
+  #endif
+
   // The other side of a sheet looks where less light comes from.
   if (side < 0.0) open *= 0.5;
   float straight = clamp(dot(normal, toEye), 0.02, 1.0);
   vec3 mirrored = reflect(-toEye, normal);
-  float torch = lamp.x * straight + lamp.y * straight * (1.0 - open) * (1.0 - open);
-  float light = open * lightFrom(normalize(from + (normal - normalize(vWay) * side))) + torch;
+  // That follows the shape more than its grain, or everything in the dark would look like sand.
+  float ahead = mix(clamp(dot(normalize(vWay) * side, toEye), 0.02, 1.0), straight, 0.35);
+  float torch = lamp.x * ahead + lamp.y * ahead * (1.0 - open) * (1.0 - open);
+  bool isIndoors = (bits & 1) == 1;
+  float light = open * lightFrom(normalize(from + (normal - normalize(vWay) * side))) + torch + (isIndoors ? ${AMONG_THEMSELVES} * (1.0 - open) : 0.0);
   vec3 base = mix(vec3(0.04), color, metalness);
   vec2 share = mirrors(roughness, straight);
   float gleam = shine.z > 0.0 ? 1.0 : 1.0 + 1.1 * metalness * smoothstep(0.15, 0.4, roughness);
   vec3 shining = (base * share.x + share.y) * mirroredFrom(mirrored, roughness) * inSight(from, open, mirrored, roughness) * gleam + base * torch * 0.5;
   vec3 matt = color * (1.0 - metalness) * light + glow.rgb;
+  #ifdef CLOTHED
+    matt += (color + 0.02) * covering.w * 1.6 * pow(1.0 - straight, 3.0) * light;
+  #endif
   if (shine.z > 0.0) {
     // The clear coat follows the surface, not its flakes or grains.
     vec3 above = normalize(vWay) * side;
@@ -322,7 +360,7 @@ void main() {
     matt *= 1.0 - covered;
   }
   #ifndef CLEAR
-    float used = (bits & 1) == 1 ? 1.0 + ${USED_TO_THE_DARK} * (1.0 - open) : 1.0;
+    float used = isIndoors ? 1.0 + ${USED_TO_THE_DARK} * (1.0 - open) : 1.0;
     matt *= used;
     shining *= used;
   #endif

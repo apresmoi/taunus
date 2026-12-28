@@ -1,0 +1,31 @@
+{
+ "about": "How the materials of cars/fitted look on the website, where the plain colour of kit.py is too light for that: `finish` is a name that web/src/viewer/look/finishes.ts knows, `color` as in CSS. Patterns are for the part's name, with `: ` before the material. What takes the colours of the upholstery is not here but in docs/family/trims.json.",
+ "looks": {
+  ".*: painted steel tube": {"finish": "painted steel tube", "color": "#cecccd"},
+  ".*: brass": {"finish": "brass", "color": "#c9a65c"},
+  ".*: cast iron": {"finish": "cast iron", "color": "#62564c"},
+  ".*: light veneer": {"color": "#a06a3c"},
+  ".*: dark veneer": {"color": "#55341f"},
+  ".*: red veneer": {"color": "#74301b"},
+  ".*(door|side).*: red veneer": {"color": "#5a2015"},
+  ".*: perforated vinyl": {"finish": "trim vinyl", "color": "#cdc8ba"},
+  ".*: white vinyl": {"finish": "trim vinyl", "color": "#cdc8ba"},
+  ".*: grained black": {"color": "#1a1a1b"},
+  ".*: black plastic": {"finish": "cabin plastic", "color": "#262627"},
+  ".*: black vinyl": {"finish": "trim vinyl", "color": "#222223"},
+  ".*: black leather": {"finish": "wheel grip", "color": "#1f1f20"},
+  ".*: black rubber": {"finish": "mat rubber", "color": "#1c1c1d"},
+  ".*: black webbing": {"color": "#1f1f21"},
+  ".*: black board": {"color": "#232323"},
+  ".*: dark grey plastic": {"finish": "cabin plastic", "color": "#3a3b3d"},
+  ".*: slate plastic": {"color": "#59616c"},
+  ".*: silver plastic": {"color": "#a7a9ab"},
+  ".*: black painted steel": {"color": "#232324"},
+  ".*: polished aluminium": {"color": "#cfd1d3"},
+  ".*: brushed aluminium": {"color": "#a9abae"},
+  ".*: white print": {"finish": "white print", "color": "#d9d8d0"},
+  ".*: red print": {"finish": "white print", "color": "#b5281f"},
+  ".*: yellow print": {"finish": "white print", "color": "#d8a02a"},
+  ".*: blue enamel": {"color": "#16336f"}
+ }
+}

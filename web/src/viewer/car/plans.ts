@@ -181,7 +181,7 @@ export class Plans {
   }
 
   private partsOf(unit: Unit): CarPart[] {
-    return this.scene.parts.filter((part) => this.unitOf(part) === unit);
+    return this.scene.allParts.filter((part) => this.unitOf(part) === unit);
   }
 
   // The sheet

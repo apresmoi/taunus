@@ -3,8 +3,8 @@
 Usage: python tools/family.py
 
 Reads docs/family/family.json and the facts beside it, and the bodies in cars/<id>/models/body. Writes
-web/public/family.json: the versions with their colours, and for each that has a 3D body a drawing of its side, cut
-out of that body as flat areas: paint, glass, lamps and so on.
+web/public/family.json: the versions with their colours, and for each that has a 3D body its upholsteries, and a drawing
+of its side, cut out of that body as flat areas: paint, glass, lamps and so on.
 """
 import json
 import re
@@ -15,6 +15,7 @@ import numpy as np
 import trimesh
 
 from places import DOCS, ROOT
+from trims import trims
 
 FAMILY = DOCS / "family"
 PIXEL = 0.004  # metres
@@ -141,7 +142,7 @@ def main():
             drawings[key] = drawing(version["car"], version["version"])
     used = {key for version in family["versions"] for key in version["colours"]}
     kept = {key: {k: v for k, v in paint.items() if k not in ("versions", "market")} for key, paint in paints.items() if key in used}
-    result = {"groups": family["groups"], "versions": family["versions"], "colours": kept, "drawings": drawings}
+    result = {"groups": family["groups"], "versions": family["versions"], "colours": kept, "drawings": drawings, "trims": trims()}
     target = ROOT / "web/public/family.json"
     target.write_text(json.dumps(result, ensure_ascii=False) + "\n")
     print(f"{len(result['versions'])} versions, {len(kept)} colours, {len(drawings)} drawings, {target.stat().st_size / 1000:.0f} kB")

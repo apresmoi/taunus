@@ -80,3 +80,23 @@ test('the name at the top left changes the model, and the page stays', async ({ 
   await page.getByRole('link', { name: /^(GT SP5, black|My car)/ }).click();
   await expect(page).toHaveURL(new RegExp(`${CAR}/diagnose$`));
 });
+
+test('each version has the cabin that Ford fitted, in the upholsteries that it came in', async ({ page }) => {
+  await page.goto('1975-gt-coupe?as=ar-1975-gt-coupe&colour=ar-L-1974');
+  await expect(page.getByText('Upholstery: Tostado (C6)')).toBeVisible({ timeout: 60_000 }); // which goes with that paint
+  await page.getByRole('button', { name: 'Colours' }).click();
+  await page.getByRole('group', { name: 'Upholstery' }).getByRole('button', { name: /^Azul \(C1\)/ }).click();
+  await expect(page).toHaveURL(/trim=C1/);
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('Upholstery: Azul (C1)')).toBeVisible();
+  // A part that only another version has leads to that one.
+  await page.goto('1975-gt-coupe?as=ar-1975-gt-coupe&part=inside:steering-wheel-sp79');
+  await expect(page).toHaveURL(/as=ar-1979-gt-sp-coupe/, { timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: /^Steering wheel/ })).toBeVisible();
+});
+
+test('the car that greets people keeps its own cabin', async ({ page }) => {
+  await openCar(page, '?part=inside:front-seat-backrest-left');
+  await expect(page.getByRole('heading', { name: /^Backrest of the driver/ })).toBeVisible();
+  await expect(page).not.toHaveURL(/as=/);
+});

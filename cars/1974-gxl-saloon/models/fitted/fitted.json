@@ -1,0 +1,2391 @@
+{
+ "parts": {
+  "dash-panel-l74": {
+   "group": "inside",
+   "name": "Instrument panel surround",
+   "es": "Marco del tablero",
+   "id": "dash-panel",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "33"
+    }
+   ],
+   "material": "grained black",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from TaunusL74-Tablero and test-L77-vent.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.047,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "vent-panel-l74": {
+   "group": "inside",
+   "name": "Right vent surround",
+   "es": "Moldura de tobera derecha",
+   "id": "vent-panel",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "26"
+    }
+   ],
+   "material": "grained black",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from TaunusL74-Tablero and test-L77-vent.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "glovebox-lid-l74": {
+   "group": "inside",
+   "name": "Glovebox lid with catch",
+   "es": "Tapa de guantera con cierre",
+   "id": "glovebox-lid",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "9"
+    },
+    {
+     "page": 55,
+     "fig": "15"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from TaunusL74-Tablero and test-L77-vent.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.064,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "dash-panel-light": {
+   "group": "inside",
+   "name": "Instrument panel surround",
+   "es": "Marco del tablero",
+   "id": "dash-panel",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "33"
+    }
+   ],
+   "material": "light veneer",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from TaunusGXL74-Tablero and TaunusGT75-Tablero.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.047,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "vent-panel-light": {
+   "group": "inside",
+   "name": "Right vent surround",
+   "es": "Moldura de tobera derecha",
+   "id": "vent-panel",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "26"
+    }
+   ],
+   "material": "light veneer",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from TaunusGXL74-Tablero and TaunusGT75-Tablero.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "glovebox-lid-light": {
+   "group": "inside",
+   "name": "Glovebox lid with catch",
+   "es": "Tapa de guantera con cierre",
+   "id": "glovebox-lid",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "9"
+    },
+    {
+     "page": 55,
+     "fig": "15"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured 1983 outlines and openings. Finish and trim estimated from TaunusGXL74-Tablero and TaunusGT75-Tablero.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.064,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "instrument-housing-l74": {
+   "group": "inside",
+   "name": "Instrument housing",
+   "es": "Carcasa del tablero",
+   "id": "instrument-housing",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "2"
+    },
+    {
+     "page": 59,
+     "fig": "6"
+    }
+   ],
+   "material": "grained black",
+   "exact": "photo",
+   "source": "Measured window, dial and warning lamp positions. Relief and colours estimated from TaunusL74-Tablero.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.061,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "instrument-needles-l74": {
+   "group": "inside",
+   "name": "Instrument needles",
+   "es": "Agujas del tablero",
+   "id": "instrument-needles",
+   "catalogue": [],
+   "material": "red print",
+   "exact": "photo",
+   "source": "Measured window, dial and warning lamp positions. Relief and colours estimated from TaunusL74-Tablero.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.064,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "instrument-medallion-l": {
+   "group": "inside",
+   "name": "Instrument panel medallion",
+   "es": "Escudo del tablero",
+   "id": "instrument-housing",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Centre relief estimated from TaunusL74-Tablero and tablero_L.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.06,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "fuel-gauge-l": {
+   "group": "inside",
+   "name": "Combined fuel and temperature gauge",
+   "es": "Indicador de combustible y temperatura",
+   "id": "fuel-gauge",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "8"
+    },
+    {
+     "page": 59,
+     "fig": "10"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "comb_L, scaled to the measured right dial.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.04,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "instrument-scales-l": {
+   "group": "inside",
+   "name": "Speedometer scale",
+   "es": "Escala del velocímetro",
+   "id": "instrument-scales",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "16"
+    }
+   ],
+   "material": "white print",
+   "exact": "photo",
+   "source": "veloc_L and measured speedometer.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.078,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "instrument-symbols-l": {
+   "group": "inside",
+   "name": "Counter figures and lamp symbols",
+   "es": "Cifras del odómetro y símbolos de testigos",
+   "id": "instrument-scales",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "14"
+    }
+   ],
+   "material": "white print",
+   "exact": "photo",
+   "source": "Measured lamp and odometer windows, illustrative reading.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.066,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "radio-early": {
+   "group": "inside",
+   "name": "Radio",
+   "es": "Radio",
+   "id": "radio",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured case opening. Knobs, buttons and scale estimated from TaunusGT75-Tablero.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.004,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "hazard-switch-l74": {
+   "group": "inside",
+   "name": "Hazard light switch",
+   "es": "Tecla de balizas",
+   "id": "hazard-switch",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "38"
+    }
+   ],
+   "material": "red plastic",
+   "exact": "photo",
+   "source": "Measured rocker with finish from TaunusL74-Tablero and TaunusGT75-Tablero.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.025,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "hazard-switch-early": {
+   "group": "inside",
+   "name": "Hazard light switch",
+   "es": "Tecla de balizas",
+   "id": "hazard-switch",
+   "catalogue": [
+    {
+     "page": 59,
+     "fig": "38"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured rocker with finish from TaunusL74-Tablero and TaunusGT75-Tablero.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.025,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "switch-blank-early": {
+   "group": "inside",
+   "name": "Switch blank",
+   "es": "Tapa ciega de tecla",
+   "id": "switch-blank",
+   "catalogue": [],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Measured second switch opening, blank as in TaunusGT75-Tablero.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.019,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "ashtray-early": {
+   "group": "inside",
+   "name": "Dashboard ashtray",
+   "es": "Cenicero del tablero",
+   "id": "ashtray",
+   "catalogue": [
+    {
+     "page": 55,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "TaunusGXL74-Tablero, fitted to the measured steel bends.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.005,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "steering-wheel-l": {
+   "group": "inside",
+   "name": "Steering wheel of the L, 1974–80",
+   "es": "Volante del L, 1974–80",
+   "id": "steering-wheel",
+   "catalogue": [
+    {
+     "page": 175,
+     "fig": 4
+    },
+    {
+     "page": 175,
+     "fig": 7
+    },
+    {
+     "page": 175,
+     "fig": 9
+    },
+    {
+     "page": 175,
+     "fig": 10
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Rim, spokes and pad from TaunusL74-Tablero and test-L77-dash. Depth estimated on the measured column. Ford catalogue pp. 175–176.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.062,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "steering-wheel-gxl": {
+   "group": "inside",
+   "name": "Steering wheel of the GXL, 1974–80",
+   "es": "Volante del GXL, 1974–80",
+   "id": "steering-wheel",
+   "catalogue": [
+    {
+     "page": 175,
+     "fig": 4
+    },
+    {
+     "page": 175,
+     "fig": 7
+    },
+    {
+     "page": 175,
+     "fig": 9
+    },
+    {
+     "page": 175,
+     "fig": 10
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "Rim, spokes and pad from TaunusGXL74-Tablero and test-GXL74-dash. Depth estimated on the measured column. Ford catalogue pp. 175–176.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.062,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "gear-lever-four": {
+   "group": "inside",
+   "name": "Gear lever",
+   "es": "Palanca de cambios",
+   "id": "gear-lever",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "1"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "scan",
+   "source": "Measured drivetrain gear-lever, also used here for the four-speed boxes.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.002,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "gear-knob-pear": {
+   "group": "inside",
+   "name": "Gear knob",
+   "es": "Perilla de la palanca de cambios",
+   "id": "gear-knob",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "3"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "photo",
+   "source": "test-L77-tunnel and TaunusGT74-3. Profile estimated. Reverse left of first is inferred on the black knobs.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.001,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "gear-lever-boot-bellows": {
+   "group": "inside",
+   "name": "Rubber gear lever boot",
+   "es": "Fuelle de palanca de cambios",
+   "id": "gear-lever-boot",
+   "catalogue": [
+    {
+     "page": 191,
+     "fig": "4"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "photo",
+   "source": "Four folds in test-L77-tunnel and test-GXL74-dash.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "handbrake-cover-early": {
+   "group": "inside",
+   "name": "Handbrake cover",
+   "es": "Cubierta de palanca de freno de mano",
+   "id": "handbrake-cover",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "photo",
+   "source": "test-L77-tunnel, fitted to the measured lever.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.004,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-left-low": {
+   "group": "inside",
+   "name": "Backrest of the left front seat",
+   "es": "Respaldo de asiento delantero izquierdo",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from test-GXL74-seats and test-L77-seat.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.068,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-left-low": {
+   "group": "inside",
+   "name": "Cushion of the left front seat",
+   "es": "Almohadón de asiento delantero izquierdo",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from test-GXL74-seats and test-L77-seat.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.067,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-backrest-right-low": {
+   "group": "inside",
+   "name": "Backrest of the right front seat",
+   "es": "Respaldo de asiento delantero derecho",
+   "id": "front-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from test-GXL74-seats and test-L77-seat.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.074,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "front-seat-cushion-right-low": {
+   "group": "inside",
+   "name": "Cushion of the right front seat",
+   "es": "Almohadón de asiento delantero derecho",
+   "id": "front-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": "14"
+    },
+    {
+     "page": 113,
+     "fig": "15"
+    }
+   ],
+   "material": "seat cover",
+   "exact": "photo",
+   "source": "Measured 1983 frame. Cover outline and padding estimated from test-GXL74-seats and test-L77-seat.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.072,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-seat-cushion-saloon-early": {
+   "group": "inside",
+   "name": "Rear seat cushion",
+   "es": "Almohadón del asiento trasero",
+   "id": "rear-seat-cushion",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": 14
+    },
+    {
+     "page": 113,
+     "fig": 17
+    }
+   ],
+   "material": "seat cover",
+   "exact": "estimated",
+   "source": "Measured coupé rear bench adapted to the body, panel outlines estimated from test-GXL74-seats.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-seat-backrest-saloon-early": {
+   "group": "inside",
+   "name": "Rear seat backrest",
+   "es": "Respaldo del asiento trasero",
+   "id": "rear-seat-backrest",
+   "catalogue": [
+    {
+     "page": 113,
+     "fig": 14
+    },
+    {
+     "page": 113,
+     "fig": 16
+    }
+   ],
+   "material": "seat cover",
+   "exact": "estimated",
+   "source": "Measured coupé rear bench adapted to the body, panel outlines estimated from test-GXL74-seats.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-shelf-saloon": {
+   "group": "inside",
+   "name": "Parcel shelf",
+   "es": "Tapizado portapaquetes",
+   "id": "rear-shelf",
+   "catalogue": [
+    {
+     "page": 92,
+     "fig": 5
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Measured coupé shelf without speakers, saloon sized to the rear window. The catalogue has it in every colour of the upholstery.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-left-l74": {
+   "group": "inside",
+   "name": "Door trim, front left",
+   "es": "Panel tapizado de puerta delantera izquierda",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "43"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from catalogue p63 fig 43 and p75",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-right-l74": {
+   "group": "inside",
+   "name": "Door trim, front right",
+   "es": "Panel tapizado de puerta delantera derecha",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "43"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from catalogue p63 fig 43 and p75",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-left-gxl": {
+   "group": "inside",
+   "name": "Door trim, front left",
+   "es": "Panel tapizado de puerta delantera izquierda",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "43"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from test-GXL74-seats",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-trim-right-gxl": {
+   "group": "inside",
+   "name": "Door trim, front right",
+   "es": "Panel tapizado de puerta delantera derecha",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "43"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from test-GXL74-seats",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-seal-left-74": {
+   "group": "inside",
+   "name": "Door seal, front left",
+   "es": "Burlete de puerta delantera izquierda",
+   "id": "door-seals",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "40"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Saloon opening, section estimated from the measured coupé",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-seal-right-74": {
+   "group": "inside",
+   "name": "Door seal, front right",
+   "es": "Burlete de puerta delantera derecha",
+   "id": "door-seals",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "40"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Saloon opening, section estimated from the measured coupé",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-inside-handle-left-74": {
+   "group": "inside",
+   "name": "Inside handle, front left",
+   "es": "Manija interior de puerta delantera izquierda",
+   "id": "door-inside-handle",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "21"
+    },
+    {
+     "page": 71,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured cup, rim from test-GXL74-dash and interiorghia",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-inside-handle-right-74": {
+   "group": "inside",
+   "name": "Inside handle, front right",
+   "es": "Manija interior de puerta delantera derecha",
+   "id": "door-inside-handle",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "21"
+    },
+    {
+     "page": 71,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured cup, rim from test-GXL74-dash and interiorghia",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-armrest-left-plain": {
+   "group": "inside",
+   "name": "Armrest, front left",
+   "es": "Apoyabrazo de puerta delantera izquierda",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-armrest-right-plain": {
+   "group": "inside",
+   "name": "Armrest, front right",
+   "es": "Apoyabrazo de puerta delantera derecha",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-armrest-left-small": {
+   "group": "inside",
+   "name": "Armrest, front left",
+   "es": "Apoyabrazo de puerta delantera izquierda",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-armrest-right-small": {
+   "group": "inside",
+   "name": "Armrest, front right",
+   "es": "Apoyabrazo de puerta delantera derecha",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "window-crank-left": {
+   "group": "inside",
+   "name": "Window crank, front left",
+   "es": "Manija levantavidrio de puerta delantera izquierda",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "window-crank-right": {
+   "group": "inside",
+   "name": "Window crank, front right",
+   "es": "Manija levantavidrio de puerta delantera derecha",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "window-crank-knob-left": {
+   "group": "inside",
+   "name": "Window crank knob, front left",
+   "es": "Perilla de manija levantavidrio de puerta delantera izquierda",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "window-crank-knob-right": {
+   "group": "inside",
+   "name": "Window crank knob, front right",
+   "es": "Perilla de manija levantavidrio de puerta delantera derecha",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "door-lock-button-left": {
+   "group": "inside",
+   "name": "Lock button, front left",
+   "es": "Seguro de puerta delantera izquierda",
+   "id": "door-latch",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "19"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured button, position from test-GXL74-door",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "door-lock-button-right": {
+   "group": "inside",
+   "name": "Lock button, front right",
+   "es": "Seguro de puerta delantera derecha",
+   "id": "door-latch",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "19"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured button, position from test-GXL74-door",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-trim-left-l74": {
+   "group": "inside",
+   "name": "Door trim, rear left",
+   "es": "Panel tapizado de puerta trasera izquierda",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 75,
+     "fig": "21"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from catalogue p63 fig 43 and p75",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-trim-right-l74": {
+   "group": "inside",
+   "name": "Door trim, rear right",
+   "es": "Panel tapizado de puerta trasera derecha",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 75,
+     "fig": "21"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from catalogue p63 fig 43 and p75",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-trim-left-gxl": {
+   "group": "inside",
+   "name": "Door trim, rear left",
+   "es": "Panel tapizado de puerta trasera izquierda",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 75,
+     "fig": "21"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from test-GXL74-seats",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-trim-right-gxl": {
+   "group": "inside",
+   "name": "Door trim, rear right",
+   "es": "Panel tapizado de puerta trasera derecha",
+   "id": "door-trim",
+   "catalogue": [
+    {
+     "page": 75,
+     "fig": "21"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Outline from the saloon door, welds estimated from test-GXL74-seats",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-seal-left-74": {
+   "group": "inside",
+   "name": "Door seal, rear left",
+   "es": "Burlete de puerta trasera izquierda",
+   "id": "door-seals",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "40"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Saloon opening, section estimated from the measured coupé",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-seal-right-74": {
+   "group": "inside",
+   "name": "Door seal, rear right",
+   "es": "Burlete de puerta trasera derecha",
+   "id": "door-seals",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "40"
+    }
+   ],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Saloon opening, section estimated from the measured coupé",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-inside-handle-left-74": {
+   "group": "inside",
+   "name": "Inside handle, rear left",
+   "es": "Manija interior de puerta trasera izquierda",
+   "id": "door-inside-handle",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "21"
+    },
+    {
+     "page": 71,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured cup, rim from test-GXL74-dash and interiorghia",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-inside-handle-right-74": {
+   "group": "inside",
+   "name": "Inside handle, rear right",
+   "es": "Manija interior de puerta trasera derecha",
+   "id": "door-inside-handle",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "21"
+    },
+    {
+     "page": 71,
+     "fig": "22"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured cup, rim from test-GXL74-dash and interiorghia",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-armrest-left-plain": {
+   "group": "inside",
+   "name": "Armrest, rear left",
+   "es": "Apoyabrazo de puerta trasera izquierda",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-armrest-right-plain": {
+   "group": "inside",
+   "name": "Armrest, rear right",
+   "es": "Apoyabrazo de puerta trasera derecha",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-armrest-left-small": {
+   "group": "inside",
+   "name": "Armrest, rear left",
+   "es": "Apoyabrazo de puerta trasera izquierda",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-armrest-right-small": {
+   "group": "inside",
+   "name": "Armrest, rear right",
+   "es": "Apoyabrazo de puerta trasera derecha",
+   "id": "door-armrest",
+   "catalogue": [
+    {
+     "page": 63,
+     "fig": "36"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured long grip or short bar estimated from test-GXL74-seats and interiorL-01",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-window-crank-left": {
+   "group": "inside",
+   "name": "Window crank, rear left",
+   "es": "Manija levantavidrio de puerta trasera izquierda",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-window-crank-right": {
+   "group": "inside",
+   "name": "Window crank, rear right",
+   "es": "Manija levantavidrio de puerta trasera derecha",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "chromed metal",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-window-crank-knob-left": {
+   "group": "inside",
+   "name": "Window crank knob, rear left",
+   "es": "Perilla de manija levantavidrio de puerta trasera izquierda",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-window-crank-knob-right": {
+   "group": "inside",
+   "name": "Window crank knob, rear right",
+   "es": "Perilla de manija levantavidrio de puerta trasera derecha",
+   "id": "window-winder",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "4"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured crank, location from test-GXL74-seats",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-lock-button-left": {
+   "group": "inside",
+   "name": "Lock button, rear left",
+   "es": "Seguro de puerta trasera izquierda",
+   "id": "door-latch",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "19"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured button, position from test-GXL74-door",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-lock-button-right": {
+   "group": "inside",
+   "name": "Lock button, rear right",
+   "es": "Seguro de puerta trasera derecha",
+   "id": "door-latch",
+   "catalogue": [
+    {
+     "page": 71,
+     "fig": "19"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured button, position from test-GXL74-door",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-ashtray-left": {
+   "group": "inside",
+   "name": "Ashtray, rear left",
+   "es": "Cenicero de puerta trasera izquierda",
+   "id": "door-ashtray",
+   "catalogue": [
+    {
+     "page": 75,
+     "fig": "22"
+    },
+    {
+     "page": 75,
+     "fig": "23"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue p75, position estimated",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "rear-door-ashtray-right": {
+   "group": "inside",
+   "name": "Ashtray, rear right",
+   "es": "Cenicero de puerta trasera derecha",
+   "id": "door-ashtray",
+   "catalogue": [
+    {
+     "page": 75,
+     "fig": "22"
+    },
+    {
+     "page": 75,
+     "fig": "23"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue p75, position estimated",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-front-left": {
+   "group": "inside",
+   "name": "Windscreen pillar cover, left",
+   "es": "Moldura de parante delantero, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "33"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "estimated",
+   "source": "Sized to the windscreen frame, catalogue p39.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-front-right": {
+   "group": "inside",
+   "name": "Windscreen pillar cover, right",
+   "es": "Moldura de parante delantero, derecha",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 39,
+     "fig": "33"
+    }
+   ],
+   "material": "black vinyl",
+   "exact": "estimated",
+   "source": "Sized to the windscreen frame, catalogue p39.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-lower-left": {
+   "group": "inside",
+   "name": "Lower centre pillar cover, left",
+   "es": "Tapizado inferior de parante central, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 85,
+     "fig": "35"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-lower-right": {
+   "group": "inside",
+   "name": "Lower centre pillar cover, right",
+   "es": "Tapizado inferior de parante central, derecha",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 85,
+     "fig": "35"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-upper-left": {
+   "group": "inside",
+   "name": "Upper centre pillar cover, left",
+   "es": "Tapizado superior de parante central, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 85,
+     "fig": "36"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-upper-right": {
+   "group": "inside",
+   "name": "Upper centre pillar cover, right",
+   "es": "Tapizado superior de parante central, derecha",
+   "id": "pillar-trim",
+   "catalogue": [
+    {
+     "page": 85,
+     "fig": "36"
+    }
+   ],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-rear-left": {
+   "group": "inside",
+   "name": "Rear pillar cover, left",
+   "es": "Tapizado de parante trasero, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [],
+   "material": "white vinyl",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-rear-right": {
+   "group": "inside",
+   "name": "Rear pillar cover, right",
+   "es": "Tapizado de parante trasero, derecha",
+   "id": "pillar-trim",
+   "catalogue": [],
+   "material": "white vinyl",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-roof-rail-left": {
+   "group": "inside",
+   "name": "Roof side trim, left",
+   "es": "Tapizado lateral de techo, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [],
+   "material": "white vinyl",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-roof-rail-right": {
+   "group": "inside",
+   "name": "Roof side trim, right",
+   "es": "Tapizado lateral de techo, derecha",
+   "id": "pillar-trim",
+   "catalogue": [],
+   "material": "white vinyl",
+   "exact": "estimated",
+   "source": "Saloon door openings and rear glass, depth estimated from catalogue pp81–82.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-centre-left": {
+   "group": "inside",
+   "name": "Centre pillar foot, left",
+   "es": "Zócalo de parante central, izquierda",
+   "id": "sill-plate",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Width between the two threshold strips, depth estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-centre-right": {
+   "group": "inside",
+   "name": "Centre pillar foot, right",
+   "es": "Zócalo de parante central, derecha",
+   "id": "sill-plate",
+   "catalogue": [],
+   "material": "black rubber",
+   "exact": "estimated",
+   "source": "Width between the two threshold strips, depth estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-front-left": {
+   "group": "inside",
+   "name": "Front sill plate, left",
+   "es": "Zócalo delantero, izquierda",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-front-right": {
+   "group": "inside",
+   "name": "Front sill plate, right",
+   "es": "Zócalo delantero, derecha",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-rear-left": {
+   "group": "inside",
+   "name": "Rear sill plate, left",
+   "es": "Zócalo trasero, izquierda",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-rear-right": {
+   "group": "inside",
+   "name": "Rear sill plate, right",
+   "es": "Zócalo trasero, derecha",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "l"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-front-gxl-left": {
+   "group": "inside",
+   "name": "Front sill plate, left",
+   "es": "Zócalo delantero, izquierda",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-front-gxl-right": {
+   "group": "inside",
+   "name": "Front sill plate, right",
+   "es": "Zócalo delantero, derecha",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-rear-gxl-left": {
+   "group": "inside",
+   "name": "Rear sill plate, left",
+   "es": "Zócalo trasero, izquierda",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "sill-plate-rear-gxl-right": {
+   "group": "inside",
+   "name": "Rear sill plate, right",
+   "es": "Zócalo trasero, derecha",
+   "id": "sill-plate",
+   "catalogue": [
+    {
+     "page": 22,
+     "fig": "16"
+    }
+   ],
+   "material": "trim plastic",
+   "exact": "estimated",
+   "source": "Measured ribbed sill section cut to the saloon doors.",
+   "versions": [
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "bulkhead-insulation": {
+   "group": "inside",
+   "name": "Bulkhead insulation",
+   "es": "Aislante de torpedo",
+   "id": "bulkhead-insulation",
+   "catalogue": [],
+   "material": "black board",
+   "exact": "estimated",
+   "source": "Laid over the measured bulkhead. Outline estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.0,
+    0.35,
+    -0.15
+   ],
+   "step": 4
+  },
+  "pillar-trim-wheel-left": {
+   "group": "inside",
+   "name": "Rear wheel arch trim, left",
+   "es": "Tapizado de pasarruedas trasero, izquierda",
+   "id": "pillar-trim",
+   "catalogue": [],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Rear door contour and bench cut-out. Return estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "pillar-trim-wheel-right": {
+   "group": "inside",
+   "name": "Rear wheel arch trim, right",
+   "es": "Tapizado de pasarruedas trasero, derecha",
+   "id": "pillar-trim",
+   "catalogue": [],
+   "material": "panel cover",
+   "exact": "estimated",
+   "source": "Rear door contour and bench cut-out. Return estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "carpet-rear-saloon": {
+   "group": "inside",
+   "name": "Rear carpet extension",
+   "es": "Prolongación de alfombra trasera",
+   "id": "carpet",
+   "catalogue": [],
+   "material": "floor carpet",
+   "exact": "estimated",
+   "source": "Measured carpet edge and underside of bench.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "seat-belt-front-left-lap": {
+   "group": "inside",
+   "name": "Front lap belt, left",
+   "es": "Cinturón abdominal delantero izquierdo",
+   "id": "seat-belt",
+   "catalogue": [],
+   "material": "black webbing",
+   "exact": "photo",
+   "source": "SP79-14, test-GT75-seats2 and test-SP80-cabin. Drape estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.071,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "seat-belt-front-right-lap": {
+   "group": "inside",
+   "name": "Front lap belt, right",
+   "es": "Cinturón abdominal delantero derecho",
+   "id": "seat-belt",
+   "catalogue": [],
+   "material": "black webbing",
+   "exact": "photo",
+   "source": "SP79-14, test-GT75-seats2 and test-SP80-cabin. Drape estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.071,
+    0.2,
+    0.0
+   ],
+   "step": 4
+  },
+  "coat-hook-left": {
+   "group": "inside",
+   "name": "Coat hook, left",
+   "es": "Perchero de techo, izquierda",
+   "id": "coat-hook",
+   "catalogue": [
+    {
+     "page": 102,
+     "fig": "11"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue pp102–103, position estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "coat-hook-right": {
+   "group": "inside",
+   "name": "Coat hook, right",
+   "es": "Perchero de techo, derecha",
+   "id": "coat-hook",
+   "catalogue": [
+    {
+     "page": 102,
+     "fig": "11"
+    }
+   ],
+   "material": "black plastic",
+   "exact": "estimated",
+   "source": "Catalogue pp102–103, position estimated.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.25,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  },
+  "headliner-1974": {
+   "group": "inside",
+   "name": "Headliner",
+   "es": "Tapizado de techo",
+   "id": "headliner",
+   "catalogue": [
+    {
+     "page": 103,
+     "fig": 7
+    }
+   ],
+   "material": "perforated vinyl",
+   "exact": "estimated",
+   "source": "The inside of the measured roof. White, since the catalogue has one number for each body and no colours; perforated as in test-SP5-07.",
+   "versions": [
+    "l",
+    "gxl"
+   ],
+   "explode": [
+    -0.0,
+    0.35,
+    0.0
+   ],
+   "step": 4
+  }
+ }
+}

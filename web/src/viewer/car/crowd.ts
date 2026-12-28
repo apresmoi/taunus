@@ -31,7 +31,7 @@ import {
 } from 'three';
 import { CORNERS, fold, unfold } from '../look/corners';
 import type { Casters, Light } from '../look/light';
-import { type Look, makeSurface, NUMBERS, numbersOf, PLAIN } from '../look/surface';
+import { type Extra, type Look, makeSurface, NUMBERS, numbersOf, PLAIN } from '../look/surface';
 import { type Corners, FAR, MID, type Shape, type Triangles } from './pack';
 
 /** Where a piece is drawn: not at all, solid, as clear as glass, or only as a veil. */
@@ -129,7 +129,7 @@ export class Crowd {
   private sight: { ways: Vector3[]; seen: (Set<number> | null)[] } | null = null;
   /** Whether that counts now. */
   isShut = false;
-  private isOwned = false;
+  private readonly extras = new Set<Extra>();
   /** Where the middles of the pieces are, and how far they reach. */
   private readonly balls: Float32Array;
   private readonly levels: (Level | undefined)[] = [];
@@ -175,7 +175,7 @@ export class Crowd {
         void main() {
           vPiece = int(piece);
           vColor = texelFetch(looks, ivec2(0, vPiece), 0);
-          vEdge = texelFetch(looks, ivec2(${NUMBERS - 1}, vPiece), 0).w;
+          vEdge = texelFetch(looks, ivec2(4, vPiece), 0).w;
           gl_Position = projectionMatrix * viewMatrix * vec4(placeIn(homeOf(vPiece), position), 1.0);
         }`,
       fragmentShader: `${passed}\nvoid main() {\n  gl_FragColor = ${color};\n  ${options.transparent ? '#include <colorspace_fragment>' : ''}\n}`,
@@ -201,9 +201,9 @@ export class Crowd {
     const light = this.light();
     const lit = { ...uniforms, ...this.rows, ...light.add(places, values.length / width), blend: light.blend };
     const run = (material: ShaderMaterial, renderOrder: number) => new Stretches(Object.assign(new Mesh(sharing(geometry), material), { renderOrder }), firstCorner);
-    const owned = this.isOwned;
-    const runs: Level['runs'] = [run(makeSurface(lit, { painted, owned }), 0), run(makeSurface(lit, { painted, owned, clear: true }), 1), run(this.veil, 2)];
+    const runs: Level['runs'] = [run(makeSurface(lit, { painted }), 0), run(makeSurface(lit, { painted, clear: true }), 1), run(this.veil, 2)];
     this.levels[level] = { triangles, geometry, number: this.levels.filter(Boolean).length, runs };
+    this.extras.forEach((extra) => this.define(extra, true, this.levels[level]!));
     if (level === FAR) {
       const all = sharing(places).setIndex(new BufferAttribute(shade.corners, 1));
       this.casting = new Stretches(new Mesh(all, this.veil), shade.first);
@@ -211,16 +211,19 @@ export class Crowd {
     return runs.map(({ object }) => object);
   }
 
-  /** Whether to read what lies over the paint of somebody's own car. Others don't pay for it. */
-  setOwned(owned: boolean) {
-    if (owned === this.isOwned) return;
-    this.isOwned = owned;
-    for (const level of this.levels) {
-      for (const { object: { material } } of level?.runs.slice(0, 2) ?? []) {
-        if (owned) material.defines.OWNED = '';
-        else delete material.defines.OWNED;
-        material.needsUpdate = true;
-      }
+  /** Whether to read what only some cars have. */
+  setExtra(extra: Extra, on: boolean) {
+    if (on === this.extras.has(extra)) return;
+    if (on) this.extras.add(extra);
+    else this.extras.delete(extra);
+    for (const level of this.levels) if (level) this.define(extra, on, level);
+  }
+
+  private define(extra: Extra, on: boolean, { runs }: Level) {
+    for (const { object: { material } } of runs.slice(0, 2)) {
+      if (on) material.defines[extra] = '';
+      else delete material.defines[extra];
+      material.needsUpdate = true;
     }
   }
 

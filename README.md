@@ -1,10 +1,10 @@
 # Taunus
 
-The Ford Taunus in 3D, to find out what is wrong with one and to take it apart without getting dirty: every part, symptoms and what to check, wiring, figures from Ford's books, a tune-up step by step, and every version that Ford Argentina sold from 1974 to 1984 in its colours.
+The Ford Taunus in 3D, to find out what is wrong with one and to take it apart without getting dirty: every part, symptoms and what to check, wiring, figures from Ford's books, a tune-up step by step, and every version that Ford Argentina sold from 1974 to 1984 with its own cabin, in its colours and upholsteries.
 
 It is at https://apresmoi.github.io/taunus/ in Argentine Spanish and at https://apresmoi.github.io/taunus/en/ in English. GitHub builds that from this repository whenever `main` changes (`.github/workflows/pages.yml`).
 
-*En castellano: el Ford Taunus en 3D, para encontrar qué le pasa y desarmarlo sin ensuciarse. Cada pieza, síntomas y qué revisar, el circuito eléctrico, los datos de los libros de Ford, la puesta a punto paso a paso y todas las versiones que vendió Ford Argentina de 1974 a 1984, en sus colores.*
+*En castellano: el Ford Taunus en 3D, para encontrar qué le pasa y desarmarlo sin ensuciarse. Cada pieza, síntomas y qué revisar, el circuito eléctrico, los datos de los libros de Ford, la puesta a punto paso a paso y todas las versiones que vendió Ford Argentina de 1974 a 1984, cada una con su interior, en sus colores y tapizados.*
 
 ## Open it on your computer
 
@@ -16,7 +16,7 @@ Then it is at http://localhost:4180.
 
 | Page | What it does |
 | --- | --- |
-| **3D car** | turn it, open it, look through it, light up a system such as the brakes, run the engine, take parts off, see it in any paint that Ford sold |
+| **3D car** | turn it, open it, look through it, light up a system such as the brakes, run the engine, take parts off, see it as any version that Ford sold, in its paints and upholsteries. The name at the top left changes the model |
 | **Parts** | the car taken apart one level at a time: twelve systems, their assemblies, and the parts of these |
 | **Diagnose** | from what you notice to the cause, one check after the other |
 | **Data** | the figures that one looks up again and again: torques, gaps, belts, fuses, wire colours |
@@ -39,10 +39,10 @@ What is known about one particular car stays out of all this. It has a folder of
 | `web/` | the website, a React app around 3D scenes. `web/README.md` says how it is arranged and how to change it |
 | `lang/` | the Spanish of every text, and in `glossary.md` how to write it. The sources are in English |
 | `tools/` | the scripts that make what the website shows. They work on the car that `CAR` names, and `tools/places.py` tells them where things are |
-| `docs/family/` | every version of the Taunus from 1970 to 1994 and its paints, with sources |
+| `docs/family/` | every version of the Taunus from 1970 to 1994, its paints, and in `trims.json` its upholstery by Ford's codes, with sources |
 | `docs/specs.json` | the figures on the page Data, each with the page of the book that it comes from |
 
-`cars/1983-gt-coupe/` has a whole car. Where there is a `FORMAT.md`, start with that. The others (`1974-gxl-saloon`, `1975-gt-coupe`, `1981-ghia-saloon`) only have a body of their own in `models/body`, and `fits.json`, which says what they take from the first one.
+`cars/1983-gt-coupe/` has a whole car. Where there is a `FORMAT.md`, start with that. The others (`1974-gxl-saloon`, `1975-gt-coupe`, `1981-ghia-saloon`) only have a body of their own in `models/body`, and `fits.json`, which says what they take from the first one. `cars/fitted/` is no car: it has what Ford fitted to each of the ten Argentine versions where the first car has something else, such as dashboards, seats and door panels, and `FORMAT.md` in there says how that is built.
 
 | In the car's folder | What |
 | --- | --- |
@@ -67,8 +67,9 @@ The website shows copies. After changing a source, run its script, then `python3
 | `search/` | `python3 cars/1983-gt-coupe/search/check.py`, then `python3 tools/search.py` |
 | `shop/` | `python tools/shop.py` |
 | a model in `models/`, or `paint/` | the model's own build script, then `python tools/models.py`, which packs the shapes for the website and finds out from where each part can be seen, `python tools/apart.py` and `python3 tools/search.py`. `models/fit.py` finds parts of different groups that run into each other. For another car put `CAR=1975-gt-coupe` in front |
+| anything in `cars/fitted/` | `python cars/fitted/build.py`, which writes `models/fitted/` of all four bodies, then `python tools/models.py` for each of them |
 | `docs/specs.json` | `python3 tools/specs.py` (includes the data check) |
-| `docs/family`, or the body of any car | `python tools/family.py` |
+| `docs/family`, or the body of any car | `python tools/family.py`. `python3 tools/trims.py` checks the upholstery |
 
 The scripts need Python 3.12 with the packages in `tools/requirements.txt`. Whatever needs much memory goes through `tools/heavy`, which runs one such job at a time.
 

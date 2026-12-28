@@ -6,7 +6,8 @@ Collects the groups described in cars/<id>/models/FORMAT.md into models/ of the 
 models.json with what is known about the parts, and their shapes as web/pack.mjs packs them. How single parts look
 that their material's name does not tell is in cars/<id>/paint/looks.json. On the owner's computer private/models/ gets
 the original groups, the comparison shapes, the parts in mine/own and the owner's photos. The public car uses
-ford/as-built.json where available. tools/sight.py checks visibility separately for each car. Reports parts without
+ford/as-built.json where available. What Ford's versions have inside instead of the measured car's own things comes from
+cars/fitted: into models/sold/ for that car, and among the groups of the others. tools/fitted.py says who has what. tools/sight.py checks visibility separately for each car. Reports parts without
 a node, nodes without a description and groups that are not there yet.
 """
 import argparse
@@ -22,7 +23,8 @@ import tempfile
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-from places import ABOUT, HERE, MINE, MODELS, PAINT, PUBLISHED, ROOT
+import fitted
+from places import ABOUT, CAR, HERE, MINE, MODELS, PAINT, PUBLISHED, ROOT
 
 parser = argparse.ArgumentParser(description="Put the 3D models of the car's parts on the website.")
 parser.add_argument("--without", default="", help="groups to leave out, such as unfinished ones: front,systems")
@@ -43,6 +45,7 @@ GROUPS = {
 }
 OWN = "own"  # the group of parts that only the owner should know about
 PRIVATE = "private/models"  # where these go, and what has the owner's photos on it
+FITTED = source / "fitted/fitted.glb"  # what Ford fitted to the versions of this body, from cars/fitted/build.py
 LOOKS = json.loads((PAINT / "looks.json").read_text()) if (PAINT / "looks.json").exists() else {"plain": [], "looks": {}}
 PLAIN = re.compile("|".join(f"(?:{part})" for part in LOOKS["plain"]) or "$^")  # parts on which the photos are not shown
 # Simple versions of what another group has in full: they are for looking at their own group alone.
@@ -60,6 +63,12 @@ def read_glb(path):
         for mesh in scene.get("meshes", [])
     ]
     return scene, sum(triangles[node["mesh"]] for node in scene["nodes"] if "mesh" in node)
+
+
+def materials_of(model):
+    """The materials of each part in a .glb file."""
+    scene, _ = read_glb(model)
+    return {node["name"]: {scene["materials"][piece["material"]]["name"] for piece in scene["meshes"][node["mesh"]]["primitives"]} for node in scene["nodes"] if "mesh" in node}
 
 
 def painted(group, model, parts):
@@ -174,7 +183,23 @@ def publish(folder, groups):
         if part["node"] in nodes and other in groups:
             part["standIn"] = True
     if (fits := source.parent / "fits.json").exists():  # which parts it has in common with another car
-        found["base"] = {"car": json.loads(ABOUT.read_text())["base"], **json.loads(fits.read_text())}
+        shared, base = json.loads(fits.read_text()), json.loads(ABOUT.read_text())["base"]
+        lent, kept, some = fitted.lent_to(CAR, measured_parts(base))
+        found["base"] = {"car": base, "fits": [*shared["fits"], lent], "not": [*shared["not"], kept], "versions": some, "looks": fitted.looks_by_version(CAR)}
+        if FITTED.exists():
+            entry, parts = fitted_parts()
+            models.append(entry)
+            found["parts"] += parts
+            here = {group["id"] for group in found["groups"]}
+            found["groups"] += [{"id": group, "title": title} for group, title in GROUPS.items() if group in {part["group"] for part in parts} - here]
+    elif CAR == fitted.MEASURED and FITTED.exists():
+        # Ford's versions share only some of what this car has.
+        for part in found["parts"]:
+            name = f"{part['group']}/{part['node']}"
+            versions = fitted.having(name, CAR)
+            if fitted.decided(name) and len(versions) < len(fitted.VERSIONS[CAR]):
+                part["versions"] = [fitted.OWN, *versions]
+        found["sold"] = {"folder": "models/sold/", "looks": fitted.looks_by_version(CAR)}
     if stripes := stripes_of(groups):
         found["stripes"] = stripes
     if folder == PRIVATE and (fords := source / "ford/ford.json").exists():  # what Ford fitted where this car has something else
@@ -189,6 +214,33 @@ def publish(folder, groups):
         listed.flush()
         subprocess.run(["node", ROOT / "web/pack.mjs", listed.name, target / folder], check=True)
     return found
+
+
+def measured_parts(base):
+    """The names of all parts of the car that this one shares things with, as group/node."""
+    listed = ROOT / "web/public/cars" / base / "models/models.json"
+    return [f"{part['group']}/{part['node']}" for part in json.loads(listed.read_text())["parts"]]
+
+
+def fitted_parts():
+    """What Ford fitted to the versions of this body: the file for web/pack.mjs, and the parts for the list."""
+    described, materials = json.loads(FITTED.with_suffix(".json").read_text())["parts"], materials_of(FITTED)
+    parts = [{"node": name, **part, "looks": fitted.looks_of(part["group"], name, materials[name])} for name, part in described.items()]
+    return {"id": "inside", "model": str(FITTED), "belong": {name: part["group"] for name, part in described.items()}}, parts
+
+
+def publish_sold():
+    """What Ford fitted to the versions of the measured car's body. The website only loads it for them."""
+    folder = target / "models/sold"
+    folder.mkdir(parents=True, exist_ok=True)
+    entry, parts = fitted_parts()
+    for part in parts:
+        part.pop("source", None)
+    (folder / "models.json").write_text(json.dumps({"parts": parts}, ensure_ascii=False))
+    with tempfile.NamedTemporaryFile("w", suffix=".json") as listed:
+        json.dump({"groups": [entry]}, listed)
+        listed.flush()
+        subprocess.run(["node", ROOT / "web/pack.mjs", listed.name, folder], check=True)
 
 
 groups = {}
@@ -215,6 +267,8 @@ for group, title in {**GROUPS, OWN: "Alarm"}.items():
 found = publish("models", {group: described for group, described in groups.items() if group != OWN})
 if OWN in groups or (source / "painted").exists():
     publish(PRIVATE, groups)
+if CAR == fitted.MEASURED and FITTED.exists():
+    publish_sold()
 
 subprocess.run([sys.executable, ROOT / "tools/sight.py"], check=True)  # from where each part can be seen
 if not (HERE / "guide").exists():

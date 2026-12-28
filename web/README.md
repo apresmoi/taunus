@@ -22,12 +22,12 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 | `src/lang` | the two languages: `t('…')`, names, figures |
 | `src/ui` | plain pieces without any knowledge of cars: menus, panels, rows, buttons |
 | `src/data` | the files of a car: their types, and how they are loaded |
-| `src/viewer` | the 3D scenes and cameras. Nothing in here knows React. `car/crowd.ts` draws the car, `look` has its light and surfaces |
+| `src/viewer` | the 3D scenes and cameras. Nothing in here knows React. `car/crowd.ts` draws the car, `look` has its light and surfaces. `look/weaves.ts` draws the cloths and veneers of Ford's cabins from formulas, and `car/trimwork.ts` puts them on seats, doors and dashboards |
 | `plugins` | tell the build which cars there are, give it the Spanish of the texts, and every page its own file in each language |
 | `tests` | what `npm test` does |
 | `pack.mjs` | packs a car's models for the website. `tools/models.py` runs it |
 | `public/cars/<car>` | the data of a car, written by the scripts in `tools`. `private` in it stays out of Git |
-| `public/family.json` | every version of the Taunus with its paints, from `tools/family.py` |
+| `public/family.json` | every version of the Taunus with its paints and upholsteries, from `tools/family.py` |
 | `public/specs.json` | the figures on the page Data, from `tools/specs.py` |
 | `public/books` | the scanned books, which are the same for every car. They stay out of Git too |
 
@@ -58,7 +58,7 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 A sister of the first car, which only has a body of its own:
 
 1. Make `cars/<id>/car.json` like that of `cars/1975-gt-coupe`. The folder name is the address on the website, and `base` the car that it shares the rest with.
-2. Put its body in `cars/<id>/models/body`, as `cars/1983-gt-coupe/models/FORMAT.md` says. Parts that only some versions have get `versions`, and painted bands go under `stripes`. `fits.json` says with patterns which parts of the other car fit into it.
+2. Put its body in `cars/<id>/models/body`, as `cars/1983-gt-coupe/models/FORMAT.md` says. Parts that only some versions have get `versions`, and painted bands go under `stripes`. `fits.json` says with patterns which parts of the other car fit into it. What the versions have of their own, such as the cabin, comes from `cars/fitted`.
 3. Name the car in `docs/family/family.json` for the versions that it can show.
 4. From the project folder run `CAR=<id> python tools/models.py`, then `python tools/family.py`. Build again in `web`.
 

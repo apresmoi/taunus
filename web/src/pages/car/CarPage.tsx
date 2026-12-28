@@ -26,9 +26,17 @@ export function CarPage() {
   const [viewer, setViewer] = useState<CarViewer | null>(null);
   const [progress, setProgress] = useState(0);
   const [failure, setFailure] = useState<string | null>(null);
+  // The cabins that Ford fitted to this body are only loaded once somebody wants to see one of its versions.
+  const [address] = useSearchParams();
+  const wanted = !car.first || address.has('as');
+  const [asSold, setAsSold] = useState(wanted);
+  if (wanted && !asSold) setAsSold(true);
   useEffect(() => {
     const stop = new AbortController();
-    CarViewer.load({ host: host.current!, car, covers, onProgress: setProgress, signal: stop.signal }).then(setViewer, (error) => {
+    CarViewer.load({ host: host.current!, car, asSold, covers, onProgress: setProgress, signal: stop.signal }).then((loaded) => {
+      setViewer(loaded);
+      if (import.meta.env.DEV) Object.assign(window, { viewer: loaded }); // to try things out
+    }, (error) => {
       if (stop.signal.aborted) return;
       console.error(error);
       setFailure(error instanceof Failing ? error.message : t('The car could not be loaded.'));
@@ -37,7 +45,7 @@ export function CarPage() {
       stop.abort();
       setViewer(null);
     };
-  }, [car, covers]);
+  }, [car, asSold, covers]);
 
   return (
     <div className={styles.page}>
@@ -72,12 +80,12 @@ function Controls() {
   useLayoutEffect(() => viewer.start(tab || 'car'), [viewer, tab]);
 
   const sold = AS_IT_IS.includes(tab) ? null : soldAs(viewer.family, car, address);
-  const [version, colour] = [sold?.version, sold?.colour];
+  const [version, colour, trim] = [sold?.version, sold?.colour, sold?.trim];
   useLayoutEffect(() => {
-    const now = version && colour ? { version, colour } : null;
+    const now = version && colour ? { version, colour, trim } : null;
     viewer.showAs(now);
     if (!AS_IT_IS.includes(tab)) setShown(car.id, now);
-  }, [viewer, car, tab, version, colour]);
+  }, [viewer, car, tab, version, colour, trim]);
 
   useEffect(() => {
     viewer.answer({
