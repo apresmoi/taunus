@@ -1,3 +1,4 @@
+import { figure, t } from '../../lang';
 import { useState } from 'react';
 import type { BookViewProps } from './BookView';
 import type { Area } from './drawing';
@@ -43,10 +44,10 @@ export function ManualView({ manual, place, onMove }: ManualViewProps) {
       className={styles.manual}
       contents={<ManualContents manual={manual} page={open || undefined} chosen={chosen} onChoose={choose} />}
       open={Boolean(open)}
-      back="Contents"
+      back={t('Contents')}
       onBack={() => move(null)}
       heading={open ? page.sections.map(({ name }) => name).join(', ') : manual.book.title}
-      subheading={open ? `${page.sections.at(-1)!.chapter} · page ${page.number}` : manual.book.subtitle}
+      subheading={open ? t('{chapter} · page {page}', { chapter: page.sections.at(-1)!.chapter, page: figure(page.number) }) : manual.book.subtitle}
       picture={manual.picture(page)}
       description={`${manual.book.title}, ${nameOf(page)}`}
       illustration={illustration ? illustration.area : undefined}
@@ -54,9 +55,9 @@ export function ManualView({ manual, place, onMove }: ManualViewProps) {
       onStep={step}
       buttons={
         <>
-          <button type="button" aria-label="Previous page" disabled={!previous} onClick={() => step(-1)}>‹</button>
+          <button type="button" aria-label={t('Previous page')} disabled={!previous} onClick={() => step(-1)}>‹</button>
           <span>{nameOf(page)}</span>
-          <button type="button" aria-label="Next page" disabled={!next} onClick={() => step(1)}>›</button>
+          <button type="button" aria-label={t('Next page')} disabled={!next} onClick={() => step(1)}>›</button>
         </>
       }
     >
@@ -70,14 +71,14 @@ function About({ manual: { book } }: { manual: Manual }) {
   return (
     <div className={reader.about}>
       <p>{book.about}</p>
-      <p>The scan is what counts. Choose a value, and a frame shows where the page prints it.</p>
+      <p>{t('The scan is what counts. Choose a value, and a frame shows where the page prints it.')}</p>
       <ul className={reader.key}>
-        <li><b>{printed}</b> is what the book prints.</li>
-        <li><Converted text={converted} /> is converted.</li>
-        <li className={reader.doubtful}><b>Not certain. </b>Something can’t be read, or the book prints it wrongly.</li>
-        <li className={reader.depends}><b>On this car. </b>Something is different from what the book describes.</li>
+        <li>{t('{value} is what the book prints.', { value: <b>{printed}</b> })}</li>
+        <li>{t('{value} is converted.', { value: <Converted text={converted} /> })}</li>
+        <li className={reader.doubtful}><b>{t('Not certain.')} </b>{t('Something can’t be read, or the book prints it wrongly.')}</li>
+        <li className={reader.depends}><b>{t('On this car.')} </b>{t('Something is different from what the book describes.')}</li>
       </ul>
-      <h3>What this car has and the book doesn’t know</h3>
+      <h3>{t('What this car has and the book doesn’t know')}</h3>
       <ul className={styles.unknown}>
         {book.missing.map(([text, catalogue]) => <li key={text}>{text}{catalogue && <> <CatalogueLink address={catalogue} /></>}</li>)}
       </ul>

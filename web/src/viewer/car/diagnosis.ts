@@ -5,6 +5,7 @@ import { MathUtils, Sphere, Vector3 } from 'three';
 import { nodesOf, type Step } from '../../data/circuits';
 import type { GuidePart } from '../../data/guide';
 import type { Finding } from '../../data/mine';
+import { t } from '../../lang';
 import type { Side } from '../camera/orbit';
 import type { Mark } from '../names/marks';
 import type { CarPart } from './car-scene';
@@ -60,7 +61,7 @@ export class Diagnosis {
   showStep(step: Step, part?: GuidePart) {
     const { viewer } = this;
     const parts = viewer.scene.partsNamed(nodesOf(step));
-    const marks = part ? this.marksFor(part) : parts.length ? [viewer.markOf(parts, step.name ?? 'The wire runs here')] : [];
+    const marks = part ? this.marksFor(part) : parts.length ? [viewer.markOf(parts, step.name ?? t('The wire runs here'))] : [];
     viewer.marks.set('step', marks);
     const [mark] = marks;
     if (!mark) return;

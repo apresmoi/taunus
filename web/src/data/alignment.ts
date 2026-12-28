@@ -2,7 +2,7 @@
 // cars/<id>/alignment: what is out of line, and what was changed.
 
 import { fileOf, perCar } from '../cars/car';
-import { loadJson } from './json';
+import { loadTexts } from './json';
 
 type Triple = [number, number, number];
 
@@ -101,4 +101,4 @@ export interface Alignment {
 }
 
 /** Null when nothing has been measured yet. */
-export const loadAlignment = perCar(async (car) => (car.has.alignment ? loadJson<Alignment>(fileOf(car, 'private/alignment/alignment.json')) : null));
+export const loadAlignment = perCar(async (car) => (car.has.alignment ? loadTexts<Alignment>(fileOf(car, 'private/alignment/alignment.json')) : null));

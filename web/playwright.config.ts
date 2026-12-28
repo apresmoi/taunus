@@ -10,7 +10,7 @@ export default defineConfig({
   expect: { timeout: 20_000 }, // while the car is being painted, a busy computer answers slowly
   workers: 1, // each has a 3D scene
   use: {
-    baseURL: address,
+    baseURL: new URL('en/', address).href, // languages.spec.ts goes to the Spanish pages as well
     channel: 'chrome',
     viewport: { width: 1280, height: 800 },
     launchOptions: { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] },

@@ -1,7 +1,7 @@
 // What shops in Argentina sell for this car, as tools/shop.py prepared it.
 
 import { fileOf, perCar } from '../cars/car';
-import { loadJson } from './json';
+import { loadTexts } from './json';
 
 export interface Ware {
   code: string;
@@ -12,7 +12,7 @@ export interface Ware {
   fits: 'certain' | 'likely' | 'ask';
   /** What speaks for it, and what to compare before buying. */
   why: string;
-  sizes: Record<string, string>;
+  sizes: { what: string; size: string }[];
   shop: string;
   url: string;
   /** The day its page was read, as 2026-12-24. */
@@ -24,7 +24,7 @@ export interface Ware {
   places: string[];
 }
 
-export const loadShop = perCar(async (car) => (car.has.shop ? loadJson<Ware[]>(fileOf(car, 'shop/shop.json')) : []));
+export const loadShop = perCar(async (car) => (car.has.shop ? loadTexts<Ware[]>(fileOf(car, 'shop/shop.json')) : []));
 
 /** Everything that replaces a part, the surest first. It is known by its id in the guide or by its places in Ford's catalogue. */
 export function waresFor(wares: Ware[], { id = '', catalogue = [] }: { id?: string; catalogue?: { page: number; fig: string }[] }): Ware[] {

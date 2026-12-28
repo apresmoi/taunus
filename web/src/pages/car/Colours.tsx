@@ -1,7 +1,8 @@
 import { Link, useSearchParams } from 'react-router';
 import { useCar } from '../../cars/car';
-import { nameOf, type Sold, soldAs } from '../../data/family';
+import { meaningOf, nameOf, type Sold, soldAs } from '../../data/family';
 import { Swatches } from '../../features/family/Swatches';
+import { t } from '../../lang';
 import { Choice, Menu } from '../../ui/Menu';
 import styles from './Colours.module.css';
 import { Note } from './Dock';
@@ -34,12 +35,12 @@ export function Colours() {
   const [sold, change] = useSold();
   const [version, colour] = [sold?.version.id, sold?.colour];
   return (
-    <Menu name="Colours" lit={Boolean(first && sold)}>
+    <Menu name={t('Colours')} lit={Boolean(first && sold)}>
       <div className={styles.versions}>
-        {first && <Choice onChoose={() => change(null)}>{has.mine ? 'Your car as it is, black with a red pearl' : 'Black with a red pearl'}</Choice>}
+        {first && <Choice onChoose={() => change(null)}>{has.mine ? t('Your car as it is, black with a red pearl') : t('Black with a red pearl')}</Choice>}
         {factory && (
           <Choice onChoose={() => change({ version: family.versions.find((one) => one.id === factory.version)!, colour: factory.colour })}>
-            Your car as it left the factory, {nameOf(family.colours[factory.colour])}
+            {t('Your car as it left the factory, {colour}', { colour: nameOf(family.colours[factory.colour]) })}
           </Choice>
         )}
         {family.versions
@@ -52,7 +53,7 @@ export function Colours() {
               <Swatches family={family} version={one} chosen={one.id === version ? colour! : null} onChoose={change} />
             </section>
           ))}
-        <Link to="models">All models</Link>
+        <Link to="models">{t('All models')}</Link>
       </div>
     </Menu>
   );
@@ -74,14 +75,14 @@ export function ShownAs() {
           {version.market ? version.name : `${version.name}, ${version.years}`}
           {version.market && `, ${version.market} ${version.years}`}
         </strong>{' '}
-        {nameOf(paint)}, <span className="quiet">{paint.en}</span>
+        {nameOf(paint)} <span className="quiet">{meaningOf(paint)}</span>
       </p>
       {first ? (
         <button type="button" onClick={() => change(null)}>
-          {has.mine ? 'Back to yours' : 'Back to black'}
+          {has.mine ? t('Back to yours') : t('Back to black')}
         </button>
       ) : (
-        <Link to="models">All models</Link>
+        <Link to="models">{t('All models')}</Link>
       )}
     </Note>
   );

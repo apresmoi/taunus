@@ -1,3 +1,4 @@
+import { figure, t } from '../../lang';
 import { Fragment, useLayoutEffect, useRef } from 'react';
 import { type Ware, waresFor } from '../../data/shop';
 import { classes } from '../../ui/classes';
@@ -38,7 +39,7 @@ export function PartsList({ book, shop, section, chosen, follow, onChoose, onMov
           const fits = fitOf(part);
           const open = chosen.includes(part);
           const numbers = [...new Set(part.lines.filter((line) => line.fits === fits && line.number).map(({ number }) => number))];
-          const best = fits === 'no' ? 'not for this car' : numbers.length > 1 ? `${numbers[0]} +${numbers.length - 1}` : numbers[0];
+          const best = fits === 'no' ? t('not for this car') : numbers.length > 1 ? `${numbers[0]} +${figure(numbers.length - 1)}` : numbers[0];
           return (
             <li key={index} className={styles[fits]}>
               <button
@@ -61,12 +62,12 @@ export function PartsList({ book, shop, section, chosen, follow, onChoose, onMov
       </ol>
       {section.lists.length > 0 && (
         <p className={classes('quiet', styles.printed)}>
-          The printed list: {section.lists.map((page, index) => (
+          {t('The printed list: {pages}', { pages: section.lists.map((page, index) => (
             <Fragment key={page}>
               {index > 0 && ', '}
-              <PageLink book="parts" place={{ page }} onMove={onMove}>page {page}</PageLink>
+              <PageLink book="parts" place={{ page }} onMove={onMove}>{t('page {page}', { page: figure(page) })}</PageLink>
             </Fragment>
-          ))}
+          )) })}
         </p>
       )}
     </div>
@@ -80,16 +81,16 @@ function Details({ part, book, shop, onMove }: Pick<PartsListProps, 'book' | 'sh
   return (
     <div className={styles.details}>
       <p className={styles.spanish}>{part.spanish}</p>
-      {part.figure && !book.drawingOf(part) && part.section.drawings.length > 0 && <p className="quiet">Not shown on the drawing.</p>}
+      {part.figure && !book.drawingOf(part) && part.section.drawings.length > 0 && <p className="quiet">{t('Not shown on the drawing.')}</p>}
       {fitting.length ? (
         <>
           {lines(fitting)}
           {waresFor(shop, { catalogue: placesOf(part) }).map((ware) => <WareView key={`${ware.shop}/${ware.code}`} ware={ware} />)}
         </>
-      ) : <p className="quiet">{others.length === 1 ? 'Not for this car.' : `None of its ${others.length} versions is for this car.`}</p>}
+      ) : <p className="quiet">{others.length === 1 ? t('Not for this car.') : t('None of its {n} versions is for this car.', { n: figure(others.length) })}</p>}
       {others.length > 0 && (
         <details open={!fitting.length}>
-          <summary className={reader.summary}>{others.length === 1 ? '1 other version' : `${others.length} other versions`}</summary>
+          <summary className={reader.summary}>{others.length === 1 ? t('1 other version') : t('{n} other versions', { n: figure(others.length) })}</summary>
           {lines(others)}
         </details>
       )}
@@ -98,18 +99,18 @@ function Details({ part, book, shop, onMove }: Pick<PartsListProps, 'book' | 'sh
 }
 
 function Version({ line, onMove }: { line: Line; onMove: (place: Place) => void }) {
-  const supply = { '': '', 'not supplied': 'Ford did not sell it separately', 'firm order': 'only on firm order' }[line.supply];
-  const quantity = /^\d+(?:–\d+)?$/.test(line.quantity) ? `${line.quantity} per car` : line.quantity;
+  const supply = { '': '', 'not supplied': t('Ford did not sell it separately'), 'firm order': t('only on firm order') }[line.supply];
+  const quantity = /^\d+(?:–\d+)?$/.test(line.quantity) ? t('{quantity} per car', { quantity: line.quantity }) : line.quantity;
   return (
     <li className={styles[line.fits]}>
       {line.detail && <p>{line.detail}</p>}
       {line.number && <span className={styles.number}>{line.number}</span>}
       {line.number && !line.number.includes('?') && <CopyButton text={line.number} />}
-      <p className={styles.facts}>{line.fits === 'yes' && <b>Fits. </b>}{[line.years, quantity, supply].filter(Boolean).join(' · ')}</p>
-      {line.reason && <p className={styles.reason}>{line.fits === 'depends' && <b>Depends. </b>}{line.reason}</p>}
+      <p className={styles.facts}>{line.fits === 'yes' && <b>{t('Fits.')} </b>}{[line.years, quantity, supply].filter(Boolean).join(' · ')}</p>
+      {line.reason && <p className={styles.reason}>{line.fits === 'depends' && <b>{t('Depends.')} </b>}{line.reason}</p>}
       {line.doubt && (
         <p className={reader.doubt}>
-          <b>Not certain. </b>{line.doubt}. <PageLink book="parts" place={{ page: line.page }} onMove={onMove}>See page {line.page}</PageLink>
+          <b>{t('Not certain.')} </b>{line.doubt}. <PageLink book="parts" place={{ page: line.page }} onMove={onMove}>{t('See page {page}', { page: figure(line.page) })}</PageLink>
         </p>
       )}
     </li>

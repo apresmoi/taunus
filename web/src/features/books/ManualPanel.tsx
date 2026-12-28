@@ -1,3 +1,4 @@
+import { figure, t } from '../../lang';
 import { Fragment, useLayoutEffect, useRef } from 'react';
 import { CatalogueLink } from './CatalogueLink';
 import type { Area } from './drawing';
@@ -41,12 +42,12 @@ export function ManualPanel({ manual, page, chosen, onMove, onMark }: ManualPane
             <tr key={index} className={chosen === value ? styles.chosen : undefined}>
               <th scope="row">
                 {name}
-                {applies && !applies.includes(' and ') && <small>For the {applies}</small>}
+                {applies && !applies.includes(' and ') && <small>{t('For the {applies}', { applies })}</small>}
                 <Remarks value={value} repeated={repeated} />
               </th>
               <td>
                 {places.length ? (
-                  <button type="button" className={styles.show} title="Show it on the page" onClick={() => onMark([...places])}>
+                  <button type="button" className={styles.show} title={t('Show it on the page')} onClick={() => onMark([...places])}>
                     <Amount value={value} />
                   </button>
                 ) : <Amount value={value} />}
@@ -64,7 +65,7 @@ export function ManualPanel({ manual, page, chosen, onMove, onMark }: ManualPane
     <div className={styles.panel} ref={panel}>
       {page.notes.map(({ text, catalogue }) => (
         <p key={text} className={styles.own}>
-          <b>On this car. </b>{text}. {catalogue && <CatalogueLink address={catalogue} />}
+          <b>{t('On this car.')} </b>{text}. {catalogue && <CatalogueLink address={catalogue} />}
         </p>
       ))}
       {page.summary && <p className={styles.summary}>{page.summary}</p>}
@@ -73,35 +74,35 @@ export function ManualPanel({ manual, page, chosen, onMove, onMark }: ManualPane
       {page.procedures.map((procedure, index) => (
         <section key={index} className={chosen === procedure ? styles.chosen : undefined}>
           <h3>{procedure.name}</h3>
-          {procedure.before && link(procedure.before, `‹ Begins on page ${procedure.before}`)}
+          {procedure.before && link(procedure.before, t('‹ Begins on page {page}', { page: figure(procedure.before) }))}
           <ol>
             {procedure.steps.map((step, index) => <li key={index}><Step text={step} manual={manual} page={page} onMove={onMove} /></li>)}
           </ol>
-          {procedure.after && link(procedure.after, `Continues on page ${procedure.after} ›`)}
+          {procedure.after && link(procedure.after, t('Continues on page {page} ›', { page: figure(procedure.after) }))}
         </section>
       ))}
       {page.faults.length > 0 && (
         <>
-          <h3>What you may notice</h3>
+          <h3>{t('What you may notice')}</h3>
           <ul className={styles.faults}>
             {page.faults.map((fault, index) => (
               <li key={index} className={chosen === fault ? styles.chosen : undefined}>
                 <b>{fault.notice}</b>
-                <p><span className="quiet">Cause: </span>{fault.cause}</p>
-                {fault.remedy && <p><span className="quiet">Remedy: </span>{fault.remedy}</p>}
+                <p>{t('{label} {cause}', { label: <span className="quiet">{t('Cause:')}</span>, cause: fault.cause })}</p>
+                {fault.remedy && <p>{t('{label} {remedy}', { label: <span className="quiet">{t('Remedy:')}</span>, remedy: fault.remedy })}</p>}
               </li>
             ))}
           </ul>
         </>
       )}
-      {page.illustrations.length > 0 && <h3>Pictures</h3>}
+      {page.illustrations.length > 0 && <h3>{t('Pictures')}</h3>}
       {page.illustrations.map(({ number, shows }, index) => (
         <button key={index} type="button" className={styles.illustration} onClick={() => onMove({ page: page.number, figure: number })}>
-          <b>{number ? `Fig. ${number}` : 'Picture'}</b>
+          <b>{number ? t('Fig. {number}', { number }) : t('Picture')}</b>
           <span>{shows}</span>
         </button>
       ))}
-      {page.doubts.length > 0 && <h3>Not certain</h3>}
+      {page.doubts.length > 0 && <h3>{t('Not certain')}</h3>}
       {page.doubts.map((doubt, index) => <p className={reader.doubt} key={index}>{doubt}.</p>)}
     </div>
   );

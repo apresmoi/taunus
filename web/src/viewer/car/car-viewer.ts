@@ -9,6 +9,7 @@ import { type Alignment, loadAlignment } from '../../data/alignment';
 import { type Family, loadFamily, type Sold } from '../../data/family';
 import { Failing } from '../../data/failing';
 import { modelsOf } from '../../data/parts';
+import { beside, t } from '../../lang';
 import { listen } from '../camera/input';
 import { Orbit, type Side } from '../camera/orbit';
 import { addCanvas } from '../canvas';
@@ -107,7 +108,7 @@ export class CarViewer {
 
   /** Loads the car. Rejects if the signal stops it on the way. */
   static async load({ host, car, covers, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
-    const canvas = addCanvas(host, '3D model of the car', signal);
+    const canvas = addCanvas(host, t('3D model of the car'), signal);
     const scene = makeScene(canvas);
     signal.addEventListener('abort', () => scene.dispose());
     let viewer: CarViewer | null = null;
@@ -146,7 +147,7 @@ export class CarViewer {
     this.pointed = new Pointed(canvas, layer(), signal, (x, y) => {
       const part = scene.pick(x, y)?.part ?? null;
       if (this.plans.isOpen && scene.point(part)) this.redraw();
-      return part ? [part.name, part.es] : null;
+      return part ? [part.name, beside(part.other) ?? ''] : null;
     });
     this.listen(signal);
     this.resize();
@@ -366,6 +367,6 @@ function makeScene(canvas: HTMLCanvasElement): CarScene {
   try {
     return new CarScene(canvas);
   } catch (error) {
-    throw new Failing('This browser could not start 3D graphics (WebGL).', { cause: error });
+    throw new Failing(t('This browser could not start 3D graphics (WebGL).'), { cause: error });
   }
 }

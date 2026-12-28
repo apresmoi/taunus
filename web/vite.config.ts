@@ -2,10 +2,16 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { cars } from './plugins/cars.ts';
 import { staticPages } from './plugins/static-pages.ts';
+import { words } from './plugins/words.ts';
 
-// Another base, such as /taunus/ on GitHub Pages, is given on the command line: npm run build -- --base=/taunus/
-export default defineConfig({
-  plugins: [react(), cars(), staticPages()],
-  // three.js alone is larger than Vite's default warning limit.
-  build: { chunkSizeWarningLimit: 900 },
+// The website is built once for each language: Argentine Spanish, and with --mode en English into the folder en beside it.
+// BASE is where it will stand, such as /taunus/ on GitHub Pages.
+export default defineConfig(({ mode }) => {
+  const lang = mode === 'en' ? 'en' : 'es';
+  return {
+    base: process.env.BASE ?? '/',
+    plugins: [react(), words(lang), cars(lang), staticPages(lang)],
+    // three.js alone is larger than Vite's default warning limit.
+    build: { chunkSizeWarningLimit: 900 },
+  };
 });

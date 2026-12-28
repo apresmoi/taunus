@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { Suspense, use, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { useStore } from 'zustand';
@@ -20,14 +21,14 @@ import styles from './EnginePage.module.css';
 import { ModelList } from './ModelList';
 import { NoiseCard } from './NoiseCard';
 
-const LOOKS: { value: Look; name: string }[] = [{ value: 'color', name: 'Colour' }, { value: 'surface', name: 'Surface' }];
+const LOOKS: { value: Look; name: string }[] = [{ value: 'color', name: t('Colour') }, { value: 'surface', name: t('Surface') }];
 const TABS = [
-  { value: 'noises', name: 'Noises' },
-  { value: 'parts', name: 'Parts' },
+  { value: 'noises', name: t('Noises') },
+  { value: 'parts', name: t('Parts') },
 ] as const;
 const HINT = {
-  mouse: 'Drag to turn, scroll to zoom, Shift-drag to move, double-click to centre. Click a part to see its name.',
-  touch: 'Drag to turn, pinch to zoom, two fingers to move, double-tap to centre. Tap a part to see its name.',
+  mouse: t('Drag to turn, scroll to zoom, Shift-drag to move, double-click to centre. Click a part to see its name.'),
+  touch: t('Drag to turn, pinch to zoom, two fingers to move, double-tap to centre. Tap a part to see its name.'),
 };
 
 /** A photographic scan of the owner's engine bay, with where its noises come from. */
@@ -41,11 +42,12 @@ export function EnginePage() {
 
 function Engine() {
   const car = useCar();
-  useTitle('Engine bay');
+  useTitle(t('Engine bay'));
   const guide = use(loadGuide(car));
   const layer = useRef<HTMLDivElement>(null);
-  const { host, viewer, covers, photoCovers, failure, used } = usePhotoViewer('3D model of the engine bay', (canvas, model, photos) =>
+  const { host, viewer, covers, photoCovers, failure, used } = usePhotoViewer(t('3D model of the engine bay'), (canvas, model, photos) =>
     new BayViewer(canvas, layer.current!, model, photos, {
+      guide,
       scan: fileOf(car, 'private/scan/'),
       noises: car.has.noises ? fileOf(car, 'private/noise/') : undefined,
     }),
@@ -74,7 +76,7 @@ function Controls({ viewer, photoCovers, guide, used }: { viewer: BayViewer; pho
   const tab = section === 'parts' || !noises.length ? 'parts' : 'noises';
   const noise = tab === 'noises' ? (noises.find(({ id }) => id === item) ?? noises[0]) : undefined;
   const problem = noise && guide.problems.find(({ id }) => id === noise.id);
-  const part = guide.parts.find(({ name }) => name === chosen?.name);
+  const part = chosen?.guidePart;
   const [noiseDetails, setNoiseDetails] = useState(true);
   const go = (next: string) => navigate(`/${car.id}/${next}`);
   const openNoise = (id: string) => go(`engine/noises/${id}`);
@@ -87,9 +89,9 @@ function Controls({ viewer, photoCovers, guide, used }: { viewer: BayViewer; pho
       <PhotoDock viewpoints={viewpoints} photo={photo} photoCovers={photoCovers} onPhoto={(index) => viewer.visit(index)} onClose={() => viewer.closePhoto()} hint={HINT} hintOn={!used} hintOnNarrow={false} shade />
       <CoversContext value={photoCovers}>
         <TopBar edge="top">
-          <Segments label="Show on the model" options={TABS.filter(({ value }) => value === 'parts' || noises.length)} value={tab} onChange={(next) => go(`engine/${next}`)} />
-          <Segments label="Show the model in" options={LOOKS} value={look} onChange={(next) => viewer.setLook(next)} />
-          <button className={styles.reset} type="button" aria-label="Reset view" onClick={() => viewer.reset()}>
+          <Segments label={t('Show on the model')} options={TABS.filter(({ value }) => value === 'parts' || noises.length)} value={tab} onChange={(next) => go(`engine/${next}`)} />
+          <Segments label={t('Show the model in')} options={LOOKS} value={look} onChange={(next) => viewer.setLook(next)} />
+          <button className={styles.reset} type="button" aria-label={t('Reset view')} onClick={() => viewer.reset()}>
             ↺
           </button>
         </TopBar>
@@ -101,7 +103,7 @@ function Controls({ viewer, photoCovers, guide, used }: { viewer: BayViewer; pho
           <ModelList label="Noises" entries={noises} chosen={noise} onChoose={({ id }) => openNoise(id)}>
             {car.has.microphones && (
               <button type="button" className={styles.more} onClick={() => go('microphones')}>
-                Where the microphones were ›
+                {t('Where the microphones were ›')}
               </button>
             )}
           </ModelList>

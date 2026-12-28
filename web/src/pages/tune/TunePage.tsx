@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { use, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Lost } from '../../app/Lost';
@@ -21,10 +22,10 @@ import { Worksheet } from './Worksheet';
 const NARROW_WORKSHOP = '(max-width: 850px)';
 
 const SECTIONS = [
-  { id: 'steps', label: 'Steps' },
-  { id: 'tools-owned', label: 'What I have' },
-  { id: 'mixture', label: 'Mixture' },
-  { id: 'log', label: 'Readings' },
+  { id: 'steps', label: t('Steps') },
+  { id: 'tools-owned', label: t('What I have') },
+  { id: 'mixture', label: t('Mixture') },
+  { id: 'log', label: t('Readings') },
 ] as const;
 
 const loadTunePage = perCar(async (car) => {
@@ -93,7 +94,7 @@ function TuneWorkspace() {
         steps[0]
       : undefined;
 
-  useTitle('Tune-up');
+  useTitle(t('Tune-up'));
 
   useEffect(() => {
     let printing = false;
@@ -157,7 +158,7 @@ function TuneWorkspace() {
   return (
     <div className={classes(styles.page, showList && styles.showList)}>
       <TopBar>
-        <nav className={classes(tabs.tabs, styles.sections)} aria-label="Engine tuning">
+        <nav className={classes(tabs.tabs, styles.sections)} aria-label={t('Engine tuning')}>
           {SECTIONS.map((item) => (
             <Link
               key={item.id}
@@ -169,7 +170,7 @@ function TuneWorkspace() {
           ))}
         </nav>
         <button type="button" className={styles.print} onClick={() => window.print()}>
-          Print steps
+          {t('Print steps')}
         </button>
       </TopBar>
 

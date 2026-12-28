@@ -21,6 +21,10 @@
 
 .groups button {
   flex: none;
+  height: auto;
+  min-height: 28px;
+  padding-block: 5px;
+  line-height: 1.3;
   text-align: left;
   color: var(--quiet);
 }

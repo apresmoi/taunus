@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
@@ -27,26 +28,26 @@ export function LogView({ steps, tools, book, onRestore }: LogViewProps) {
     if (!selected) return;
     try {
       onRestore(await selected.text(), steps, tools);
-      setStatus('File loaded.');
+      setStatus(t('File loaded.'));
     } catch {
-      setStatus('Could not load this file. Choose a Taunus readings file.');
+      setStatus(t('Could not load this file. Choose a Taunus readings file.'));
     }
     event.target.value = '';
   };
 
   return (
     <section className={styles.narrow}>
-      <h1>Readings</h1>
-      <p className={styles.lead}>Saved in this browser. Loading a file adds readings and uses its tool list.</p>
+      <h1>{t('Readings')}</h1>
+      <p className={styles.lead}>{t('Saved in this browser. Loading a file adds readings and uses its tool list.')}</p>
       <div className={styles.actions}>
         <button type="button" onClick={() => downloadBook(book)}>
-          Save file
+          {t('Save file')}
         </button>
         <button type="button" onClick={() => fileInputRef.current?.click()}>
-          Load file
+          {t('Load file')}
         </button>
         <button type="button" onClick={() => window.print()}>
-          Print steps
+          {t('Print steps')}
         </button>
       </div>
       <p role="status">{status}</p>
@@ -59,7 +60,7 @@ export function LogView({ steps, tools, book, onRestore }: LogViewProps) {
       />
 
       {all.length === 0 ? (
-        <p className="quiet">No checks recorded yet.</p>
+        <p className="quiet">{t('No checks recorded yet.')}</p>
       ) : (
         all.map((attempt, index) => {
           const step = steps.find((candidate) => candidate.id === attempt.step)!;

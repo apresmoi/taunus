@@ -1,14 +1,14 @@
 // Everything on the website that has a name, and how to find it with a few words in English or Spanish.
 
-import { perCar } from '../../cars/car';
+import { fileOf, perCar } from '../../cars/car';
 import type { Car } from '../../cars/types';
 import { type Answer, loadAnswers } from '../../data/answers';
 import { addressOf as addressOfSold, loadFamily } from '../../data/family';
 import { loadGuide } from '../../data/guide';
-import { loadJson } from '../../data/json';
+import { loadTexts } from '../../data/json';
 import { loadMine } from '../../data/mine';
 import { loadParts } from '../../data/parts';
-import { fileOf } from '../../cars/car';
+import { beside, english, t } from '../../lang';
 import { ASSEMBLIES } from '../../viewer/car/assemblies';
 import { VIEWS } from '../../viewer/car/views';
 import { manuals } from '../books/manual';
@@ -17,14 +17,14 @@ import { FILLERS, match, sum, wordsOf } from '../books/words';
 
 /** The kinds of things, in the order in which equally good ones are listed. */
 const KINDS = {
-  mine: 'Your car',
-  answer: 'Quick answers',
-  symptom: 'What is wrong',
-  part: 'Parts',
-  unit: 'Taken apart',
-  view: 'Look at',
-  model: 'Models',
-  book: 'In the books',
+  mine: t('Your car'),
+  answer: t('Quick answers'),
+  symptom: t('What is wrong'),
+  part: t('Parts'),
+  unit: t('Taken apart'),
+  view: t('Look at'),
+  model: t('Models'),
+  book: t('In the books'),
 } as const;
 
 export type Kind = keyof typeof KINDS;
@@ -32,7 +32,7 @@ export type Kind = keyof typeof KINDS;
 export interface Hit {
   kind: Kind;
   name: string;
-  /** Its Spanish name, or something else that tells it apart. */
+  /** Its name in the other language where that helps, or something else that tells it apart. */
   more?: string;
   /** At the end of its line: the figure that was asked for, or where it is. */
   note?: string;
@@ -55,11 +55,13 @@ export interface Group {
 
 const LONGEST = 34; // letters of a figure that is shown beside its name
 const ENOUGH = 0.6; // of the words that were typed
+const IF_FITTED = / \((if fitted|si tiene)\)$/;
 
-type Named = Omit<Hit, 'own' | 'also'> & { also?: string[] };
+/** `other` is its name in the other language, by which it can be found as well. */
+type Found = Omit<Hit, 'own' | 'also'> & { other?: string; also?: string[] };
 
-function hit({ also = [], ...named }: Named): Hit {
-  return { ...named, own: [named.name, named.more ?? ''].map(wordsOf), also: wordsOf(also.join(' ')) };
+function hit({ other, also = [], more = beside(other), ...found }: Found): Hit {
+  return { ...found, more, own: [found.name, other ?? more ?? ''].map(wordsOf), also: wordsOf(also.join(' ')) };
 }
 
 /** What there is to find, for one car. */
@@ -74,30 +76,30 @@ export const loadHits = perCar(async (car): Promise<Hit[]> => {
   ]);
   const at = `/${car.id}`;
   // What the guide and the assemblies have as a whole comes before the pieces that it consists of.
-  const named = guide.parts.map((part) => ({ ...part, name: part.name.replace(' (if fitted)', '') }));
-  const known = new Set(named.map(({ name }) => name.toLowerCase()));
+  const named = guide.parts.map((part) => ({ ...part, name: part.name.replace(IF_FITTED, ''), other: part.other.replace(IF_FITTED, '') }));
+  const known = new Set(named.map((part) => english(part).toLowerCase()));
   const plans = `/${parts.laidOut}/plans`;
   const apartOf = new Map(parts.kinds.flatMap(({ id, key, unit }) => (unit ? [[id, `${plans}/${unit.plan}/${unit.id}?kind=${key}`]] : [])));
   const nodes = new Set(parts.kinds.map(({ key }) => key.split(':')[1]));
-  const wholes = ASSEMBLIES.filter(({ name, main }) => nodes.has(main) && !known.has(name.toLowerCase()));
-  for (const { name } of wholes) known.add(name.toLowerCase());
+  const wholes = ASSEMBLIES.filter((whole) => nodes.has(whole.main) && !known.has(english(whole).toLowerCase()));
+  for (const whole of wholes) known.add(english(whole).toLowerCase());
   return [
     ...mine,
-    ...answers.specs.map((answer) => hit({ kind: 'answer', name: answer.name, more: answer.es, note: figureOf(answer), to: `${at}/data/${answer.id}`, also: answer.also, often: answer.often })),
-    ...guide.problems.map(({ id, name, es, area, also = [] }) => hit({ kind: 'symptom', name, more: es, note: area, to: `${at}/diagnose/${id}`, also })),
-    ...wholes.map(({ name, es, main }) => hit({ kind: 'part', name, more: es, note: 'as a whole', to: `${at}/?whole=${main}`, apart: apartOf.get(main) })),
-    ...named.map(({ id, name, es }) => hit({ kind: 'part', name, more: es, to: `${at}/?part=${id}`, apart: apartOf.get(id) })),
+    ...answers.specs.map((answer) => hit({ kind: 'answer', name: answer.name, other: answer.other, note: figureOf(answer), to: `${at}/data/${answer.id}`, also: answer.also, often: answer.often })),
+    ...guide.problems.map(({ id, name, other, area, also = [] }) => hit({ kind: 'symptom', name, other, note: area, to: `${at}/diagnose/${id}`, also })),
+    ...wholes.map(({ name, other, main }) => hit({ kind: 'part', name, other, note: t('as a whole'), to: `${at}/?whole=${main}`, apart: apartOf.get(main) })),
+    ...named.map(({ id, name, other }) => hit({ kind: 'part', name, other, to: `${at}/?part=${id}`, apart: apartOf.get(id) })),
     ...parts.kinds
-      .filter(({ name }) => !known.has(name.toLowerCase()))
-      .map(({ key, name, es, unit }) =>
-        hit({ kind: 'part', name, more: es, note: unit?.name, to: `${at}/?kind=${key}`, apart: unit && `${plans}/${unit.plan}/${unit.id}?kind=${key}` }),
+      .filter((kind) => !known.has(english(kind).toLowerCase()))
+      .map(({ key, name, other, unit }) =>
+        hit({ kind: 'part', name, other, note: unit?.name, to: `${at}/?kind=${key}`, apart: unit && `${plans}/${unit.plan}/${unit.id}?kind=${key}` }),
       ),
-    ...parts.units.map(({ id, name, plan }) => hit({ kind: 'unit', name, to: `${plans}/${plan}/${id}` })),
-    ...VIEWS.filter(({ at: part }) => part).map(({ id, name, es }) => hit({ kind: 'view', name, more: es, to: `${at}/?look=${id}` })),
+    ...parts.units.map(({ id, name, other, plan }) => hit({ kind: 'unit', name, other, to: `${plans}/${plan}/${id}` })),
+    ...VIEWS.filter(({ at: part }) => part).map(({ id, name, other }) => hit({ kind: 'view', name, other, to: `${at}/?look=${id}` })),
     ...family.versions
       .filter(({ car: shown }) => shown)
       .map((version) =>
-        hit({ kind: 'model', name: version.name, more: [version.market, version.years].filter(Boolean).join(', '), note: version.engine.split(',')[0], to: addressOfSold({ version, colour: version.first! }), also: [version.engine, 'taunus', version.group.replace('-', ' ')] }),
+        hit({ kind: 'model', name: version.name, more: [version.market, version.years].filter(Boolean).join(', '), note: version.engine.split(',')[0], to: addressOfSold({ version, colour: version.first! }), also: [version.engine, 'taunus', version.group.replace('-', ' '), version.group.startsWith('saloon') ? 'sedan cuatro puertas' : 'dos puertas'] }),
       ),
     ...books,
   ];
@@ -106,7 +108,7 @@ export const loadHits = perCar(async (car): Promise<Hit[]> => {
 /** Its figure, if that is short, or how many there are. */
 function figureOf({ lines }: Answer): string {
   const [{ value }] = lines;
-  return lines.length < 3 && value.length <= LONGEST ? value : `${lines.length} figures`;
+  return lines.length < 3 && value.length <= LONGEST ? value : t('{n} figures', { n: lines.length });
 }
 
 /** What the owner's photos, recordings and measurements showed. */
@@ -114,14 +116,14 @@ async function aboutMine(car: Car): Promise<Hit[]> {
   const at = `/${car.id}`;
   const [{ findings }, noises, alignment] = await Promise.all([
     loadMine(car),
-    car.has.noises ? loadJson<{ noises: { id: string; name: string }[] }>(fileOf(car, 'private/noise/noise.json')) : { noises: [] },
-    car.has.alignment ? loadJson<{ lines: { id: string; title: string; far: string }[]; changes: { id: string; name: string }[] }>(fileOf(car, 'private/alignment/alignment.json')) : { lines: [], changes: [] },
+    car.has.noises ? loadTexts<{ noises: { id: string; name: string }[] }>(fileOf(car, 'private/noise/noise.json')) : { noises: [] },
+    car.has.alignment ? loadTexts<{ lines: { id: string; title: string; far: string }[]; changes: { id: string; name: string }[] }>(fileOf(car, 'private/alignment/alignment.json')) : { lines: [], changes: [] },
   ]);
   return [
-    ...findings.map(({ id, title, from }) => hit({ kind: 'mine', name: title, note: from ? 'heard' : 'seen', to: `${at}/diagnose/seen/${id}` })),
-    ...noises.noises.map(({ id, name }) => hit({ kind: 'mine', name, note: 'recording', to: `${at}/engine/noises/${id}`, also: ['noise ruido sound listen'] })),
+    ...findings.map(({ id, title, from }) => hit({ kind: 'mine', name: title, note: from ? t('heard') : t('seen'), to: `${at}/diagnose/seen/${id}` })),
+    ...noises.noises.map(({ id, name }) => hit({ kind: 'mine', name, note: t('recording'), to: `${at}/engine/noises/${id}`, also: ['noise ruido sound listen'] })),
     ...alignment.lines.map(({ id, title, far }) => hit({ kind: 'mine', name: title, note: far, to: `${at}/compare/${id}`, also: ['crooked out of line torcido'] })),
-    ...alignment.changes.map(({ id, name }) => hit({ kind: 'mine', name, note: 'changed', to: `${at}/compare/${id}` })),
+    ...alignment.changes.map(({ id, name }) => hit({ kind: 'mine', name, note: t('changed'), to: `${at}/compare/${id}` })),
   ];
 }
 
@@ -130,7 +132,7 @@ async function inBooks(car: Car): Promise<Hit[]> {
   const names = (['workshop', 'owner'] as const).filter((name) => car.has[name === 'workshop' ? 'workshopManual' : 'ownersManual']);
   const books = await Promise.all(names.map((name) => manuals[name](car)));
   return books.flatMap((manual) => {
-    const place = (page: number) => ({ note: `${manual.name === 'owner' ? "Owner's" : 'Workshop'}, p. ${page}`, to: addressOfPage(car, manual.name, { page }) });
+    const place = (page: number) => ({ note: manual.name === 'owner' ? t("Owner's, p. {page}", { page }) : t('Workshop, p. {page}', { page }), to: addressOfPage(car, manual.name, { page }) });
     return [
       ...manual.pages.flatMap(({ number, procedures }) => procedures.filter(({ before }) => !before).map(({ name }) => hit({ kind: 'book', name, ...place(number) }))),
       ...manual.chapters.flatMap(({ sections }) => sections.map(({ name, page }) => hit({ kind: 'book', name, ...place(page) }))),

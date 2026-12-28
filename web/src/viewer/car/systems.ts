@@ -1,15 +1,15 @@
 // The systems of the car, to light up everything that belongs to one of them. A part can be in several.
 
-export interface System {
+import { localised, type Named } from '../../lang';
+
+export interface System extends Named {
   id: string;
-  name: string;
-  es: string;
   color: number;
   /** Its parts, by the names of their nodes. */
   nodes: RegExp;
 }
 
-export const SYSTEMS: System[] = [
+export const SYSTEMS: System[] = localised<System>([
   {
     id: 'fuel',
     name: 'Fuel',
@@ -144,4 +144,4 @@ export const SYSTEMS: System[] = [
     color: 0x9ad0c2,
     nodes: /^(wiper-|washer-|light-wiper-stalks$|loom-washer-pump$)/,
   },
-];
+]);

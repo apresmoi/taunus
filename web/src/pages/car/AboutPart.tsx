@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router';
 import { useCar } from '../../cars/car';
 import { loadGuide } from '../../data/guide';
 import { PartCard } from '../../features/parts/PartCard';
+import { t } from '../../lang';
 import { keyOf } from '../../viewer/car/apart';
 import { chosenIn } from './chosen';
 import { planPath, useCarState, useGo, useViewer, withPart } from './viewer';
@@ -28,8 +29,8 @@ export function AboutPart({ onPlans }: { onPlans: boolean }) {
   if (!chosen) return null;
   const { part, info } = chosen;
   const unit = part && viewer.plans.unitOf(part);
-  const apart = unit ? [{ name: 'See it taken apart', run: () => go(`${planPath(viewer.plans.planOf(unit), unit)}?part=${keyOf(part)}`) }] : [];
-  const actions = !part ? [] : onPlans ? [{ name: 'Show it in the car', run: () => go(`?part=${keyOf(part)}`) }] : [...viewer.workbench.actionsFor(part), ...apart];
+  const apart = unit ? [{ name: t('See it taken apart'), run: () => go(`${planPath(viewer.plans.planOf(unit), unit)}?part=${keyOf(part)}`) }] : [];
+  const actions = !part ? [] : onPlans ? [{ name: t('Show it in the car'), run: () => go(`?part=${keyOf(part)}`) }] : [...viewer.workbench.actionsFor(part), ...apart];
   const connected = !part ? [] : viewer.scene.connectedTo(part).slice(0, CONNECTED).map((other) => ({
     name: other.name,
     run: () => {

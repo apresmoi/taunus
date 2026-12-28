@@ -1,6 +1,7 @@
 // The tuning log: owned tools, drafts and recorded checks. Kept in this browser only,
 // in the exact storage key and format of the earlier page.
 
+import { figure, t } from '../../lang';
 import { create } from 'zustand';
 import type { Outcome, Step, Tool } from '../../data/tuning';
 import { type Attempt, type Result, slotsOf, unitsOf } from './readings';
@@ -23,8 +24,18 @@ interface TuningLog {
   restore: (raw: string, steps: Step[], tools: Tool[]) => void;
 }
 
+export function stateLabel(state: StepState): string {
+  return {
+    Good: t('Good'),
+    'Needs work': t('Needs work'),
+    Skipped: t('Skipped'),
+    'To do': t('To do'),
+    'Can’t yet': t('Can’t yet'),
+  }[state];
+}
+
 const STORAGE_KEY = 'taunus.tuning.1';
-const TEMPORARY_WARNING = 'Storage unavailable. Save a file under Readings before leaving.';
+const TEMPORARY_WARNING = t('Storage unavailable. Save a file under Readings before leaving.');
 const VALID_RESULTS: readonly string[] = ['To do', 'Good', 'Needs work', 'Skipped'];
 
 function defaultBook(): Book {
@@ -82,7 +93,7 @@ export function openTuningLog(steps: Step[], tools: Tool[]): void {
     useTuningLog.setState({
       book: defaultBook(),
       writable: false,
-      warning: `Could not open stored readings. ${TEMPORARY_WARNING}`,
+      warning: t('Could not open stored readings. {warning}', { warning: TEMPORARY_WARNING }),
     });
   }
 }
@@ -117,7 +128,7 @@ function isValidAttempt(value: unknown, steps: Step[]): value is Attempt {
   return step.readings.every((reading) => {
     const field = fields[reading.id];
     if (!isRecord(field)) return false;
-    if (typeof field.unit !== 'string' || !Object.hasOwn(unitsOf(reading), field.unit)) return false;
+    if (typeof field.unit !== 'string' || !Object.hasOwn(unitsOf(step, reading), field.unit)) return false;
     if (!Array.isArray(field.values)) return false;
     if (
       field.original !== undefined &&
@@ -229,7 +240,9 @@ export function nextStep(book: Book, steps: Step[]): Step | undefined {
 
 export function countReadySteps(book: Book, steps: Step[]): string {
   const ready = steps.filter((step) => !missingTools(book, step).length).length;
-  return `Tools for ${ready} of ${steps.length} steps`;
+  return steps.length === 1
+    ? t('Tools for {ready} of 1 step', { ready: figure(ready) })
+    : t('Tools for {ready} of {all} steps', { ready: figure(ready), all: figure(steps.length) });
 }
 
 export function suggestNextTool(book: Book, steps: Step[], tools: Tool[]): { tool: Tool; steps: Step[] } | undefined {

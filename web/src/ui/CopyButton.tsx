@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { t } from '../lang';
 import { classes } from './classes';
 import styles from './CopyButton.module.css';
 
 /** Copies a text, such as a part number, and says so for a moment. */
-export function CopyButton({ text, children = 'Copy', className }: { text: string; children?: string; className?: string }) {
+export function CopyButton({ text, children = t('Copy'), className }: { text: string; children?: string; className?: string }) {
   const [state, setState] = useState<'copied' | 'failed' | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -16,10 +17,10 @@ export function CopyButton({ text, children = 'Copy', className }: { text: strin
       ref={button}
       type="button"
       className={classes(styles.copy, state === 'copied' && styles.done, className)}
-      aria-label={`Copy ${text}`}
+      aria-label={t('Copy {text}', { text })}
       onClick={async () => setState((await copy(text, button.current!)) ? 'copied' : 'failed')}
     >
-      {state === 'copied' ? 'Copied' : state === 'failed' ? 'Select it' : children}
+      {state === 'copied' ? t('Copied') : state === 'failed' ? t('Select it') : children}
     </button>
   );
 }

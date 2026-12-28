@@ -1,5 +1,7 @@
 // The noises that were located from the recordings, drawn as heat on the engine.
 
+import { loadTexts } from '../../data/json';
+import { figure, t } from '../../lang';
 import { BufferAttribute, type BufferGeometry, Color, Mesh, ShaderMaterial } from 'three';
 
 /** A microphone where it was while it recorded, or the source of a noise, on the scan. */
@@ -76,9 +78,7 @@ export class Noises {
   }
 
   static async load(folder: string, geometry: BufferGeometry, signal: AbortSignal): Promise<Noises> {
-    const response = await fetch(`${folder}noise.json`, { signal });
-    if (!response.ok) throw new Error(`${folder}noise.json: ${response.status}`);
-    const { noises }: { noises: Noise[] } = await response.json();
+    const { noises } = await loadTexts<{ noises: Noise[] }>(`${folder}noise.json`);
     signal.throwIfAborted();
     return new Noises(noises, folder, geometry, signal);
   }
@@ -131,9 +131,10 @@ export class Noises {
 export function placeInWords({ position }: Noise): string {
   if (position?.words) return position.words;
   const side = position?.leftRight;
-  if (!side) return 'Too low a sound to locate.';
+  if (!side) return t('Too low a sound to locate.');
   const { cmFromMiddle, uncertaintyCm } = side;
-  const range = `, give or take ${Math.round(uncertaintyCm)} cm`;
-  const towards = cmFromMiddle < 0 ? 'the battery side' : 'the brake booster side';
-  return `${Math.abs(cmFromMiddle)} cm from the middle, towards ${towards}${range}. How far front to back is not known yet.`;
+  const towards = cmFromMiddle < 0 ? t('the battery side') : t('the brake booster side');
+  return t('{distance} cm from the middle, towards {towards}, give or take {range} cm. How far front to back is not known yet.', {
+    distance: figure(Math.abs(cmFromMiddle)), towards, range: figure(uncertaintyCm),
+  });
 }

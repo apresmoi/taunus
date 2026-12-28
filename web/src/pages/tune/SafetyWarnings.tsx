@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
 import type { Step } from '../../data/tuning';
@@ -22,14 +23,15 @@ export function SafetyWarnings({ book, steps, step }: SafetyWarningsProps) {
     <div className={styles.warnings}>
       {stops.map(({ other, outcome }) => (
         <p key={other.id} className={styles.caution}>
-          {'Stop · '}
-          <Link to={`/${car.id}/tune/${other.id}`}>{other.title}</Link>
-          {`. ${outcome.next}`}
+          {t('Stop · {step}. {next}', {
+            step: <Link to={`/${car.id}/tune/${other.id}`}>{other.title}</Link>,
+            next: outcome.next,
+          })}
         </p>
       ))}
       {pending.length > 0 && (
         <div className={styles.before}>
-          Check first
+          {t('Check first')}
           {pending.map((other) => (
             <Link key={other.id} to={`/${car.id}/tune/${other.id}`}>
               {`${other.title} ›`}

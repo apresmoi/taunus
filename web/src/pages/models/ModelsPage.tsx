@@ -7,13 +7,14 @@ import { addressOf, type Family, loadFamily, meaningOf, nameOf, type Version } f
 import { ownTaunus, setOwnTaunus } from '../../data/own-taunus';
 import { SideView } from '../../features/family/SideView';
 import { Swatches } from '../../features/family/Swatches';
+import { t } from '../../lang';
 import styles from './ModelsPage.module.css';
 
 /** Every Taunus of the family, with the colours that it came in. */
 export function ModelsPage() {
   const family = use(loadFamily());
   const [own, setOwn] = useState(ownTaunus);
-  useTitle('Models');
+  useTitle(t('Models'));
   const choose = (address: string | null) => {
     setOwnTaunus(address);
     setOwn(address);
@@ -24,12 +25,9 @@ export function ModelsPage() {
       <main className={styles.page}>
         <div className={styles.list}>
           <header>
-            <h1>Every Taunus of the family</h1>
-            <p>
-              Ford Argentina built 197,031 of them from 1974 to 1984, in four shapes. All four are here in 3D, in the colours that Ford sold. Pick a colour, then
-              open the car.
-            </p>
-            <nav className={styles.shapes} aria-label="Shapes">
+            <h1>{t('Every Taunus of the family')}</h1>
+            <p>{t('Ford Argentina built 197,031 of them from 1974 to 1984, in four shapes. All four are here in 3D, in the colours that Ford sold. Pick a colour, then open the car.')}</p>
+            <nav className={styles.shapes} aria-label={t('Shapes')}>
               {family.groups.map(({ id, title }) => {
                 const first = family.versions.find((version) => version.group === id && version.car);
                 return (
@@ -56,8 +54,8 @@ export function ModelsPage() {
             );
           })}
           <footer className="quiet">
-            Codes, names and tones come from the paint lists of Club Taunus Argentina and of taunus.xl.free.fr, and from Ford's parts catalogue. A tone on a screen is not a paint
-            formula. The black coupé is modelled from a real car. The other bodies come from Ford's dimensioned side views and photos, so most of their outlines are right to about 2 to 5 cm.
+            {t("Codes, names and tones come from the paint lists of Club Taunus Argentina and of taunus.xl.free.fr, and from Ford's parts catalogue. A tone on a screen is not a paint formula.")}{' '}
+            {t("The black coupé is modelled from a real car. The other bodies come from Ford's dimensioned side views and photos, so most of their outlines are right to about 2 to 5 cm.")}
           </footer>
         </div>
       </main>
@@ -78,14 +76,14 @@ function Card({ family, version, own, onOwn }: { family: Family; version: Versio
   return (
     <article className={styles.card}>
       {version.car && colour && (
-        <Link className={styles.view} to={addressOf({ version, colour })} aria-label={`${version.name}, ${version.years}, in 3D`}>
+        <Link className={styles.view} to={addressOf({ version, colour })} aria-label={t('{version}, {years}, in 3D', { version: version.name, years: version.years })}>
           <SideView family={family} version={version} colour={colour} />
         </Link>
       )}
       <h3>
         {version.name} <span>{version.years}</span>
         {version.market && <span>{version.market}</span>}
-        {(isOwn || factory?.version === version.id) && <strong>Yours</strong>}
+        {(isOwn || factory?.version === version.id) && <strong>{t('Yours')}</strong>}
       </h3>
       <p>{version.engine}</p>
       <p className="quiet">{version.signs}</p>
@@ -97,15 +95,15 @@ function Card({ family, version, own, onOwn }: { family: Family; version: Versio
       )}
       {version.car && colour && (
         <p className={styles.open}>
-          <Link to={addressOf({ version, colour })}>See it in 3D</Link>
+          <Link to={addressOf({ version, colour })}>{t('See it in 3D')}</Link>
           {!factory && (
             <button type="button" aria-pressed={isOwn} onClick={() => onOwn(isOwn ? null : addressOf({ version, colour }))}>
-              {isOwn ? 'Not mine after all' : 'This is my Taunus'}
+              {isOwn ? t('Not mine after all') : t('This is my Taunus')}
             </button>
           )}
         </p>
       )}
-      {version.like && <p className="quiet">Shown with the Argentine body. Lamps, badges and trim differ a little.</p>}
+      {version.like && <p className="quiet">{t('Shown with the Argentine body. Lamps, badges and trim differ a little.')}</p>}
     </article>
   );
 }

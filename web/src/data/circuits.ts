@@ -2,7 +2,7 @@
 // describes it. Shown with the problems that they explain.
 
 import { fileOf, perCar } from '../cars/car';
-import { loadJson } from './json';
+import { loadTexts } from './json';
 
 /** Something that the current passes: a part, a wire, or the car's metal. */
 export interface Step {
@@ -29,7 +29,8 @@ export interface Step {
 export interface Circuit {
   id: string;
   name: string;
-  es: string;
+  /** In the other language. */
+  other: string;
   /** The problems of the guide that it explains. */
   problems: string[];
   live: string;
@@ -40,7 +41,7 @@ export interface Circuit {
   sources: string[];
 }
 
-export const loadCircuits = perCar(async (car) => (car.has.circuits ? (await loadJson<{ circuits: Circuit[] }>(fileOf(car, 'circuits/circuits.json'))).circuits : []));
+export const loadCircuits = perCar(async (car) => (car.has.circuits ? (await loadTexts<{ circuits: Circuit[] }>(fileOf(car, 'circuits/circuits.json'))).circuits : []));
 
 /** The nodes of the 3D models that a step names itself. */
 export function nodesOf({ node, loom = [], nodes = [] }: Step): string[] {

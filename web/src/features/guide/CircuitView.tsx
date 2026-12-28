@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { type Circuit, nodesOf, type Step } from '../../data/circuits';
 import type { Guide } from '../../data/guide';
 import type { Notes } from '../../data/mine';
+import { t } from '../../lang';
 import { Row } from '../../ui/Row';
 import { Sources } from '../books/Sources';
 import { Remarks } from '../mine/Remarks';
@@ -9,17 +10,17 @@ import styles from './CircuitView.module.css';
 
 /** The letters that Ford's drawings use for the colours of wires, and what they look like. */
 const COLOURS: Record<string, [name: string, colour: string]> = {
-  A: ['blue', '#3f7fd6'],
-  B: ['white', '#f2f2ee'],
-  G: ['grey', '#8f959b'],
-  K: ['pink', '#ef9fb4'],
-  M: ['brown', '#8a5a33'],
-  N: ['black', '#111214'],
-  O: ['orange', '#ef8a2b'],
-  P: ['violet', '#8b5fbf'],
-  R: ['red', '#d63a32'],
-  V: ['green', '#3f9d57'],
-  Y: ['yellow', '#f0cf3c'],
+  A: [t('blue'), '#3f7fd6'],
+  B: [t('white'), '#f2f2ee'],
+  G: [t('grey'), '#8f959b'],
+  K: [t('pink'), '#ef9fb4'],
+  M: [t('brown'), '#8a5a33'],
+  N: [t('black'), '#111214'],
+  O: [t('orange'), '#ef8a2b'],
+  P: [t('violet'), '#8b5fbf'],
+  R: [t('red'), '#d63a32'],
+  V: [t('green'), '#3f9d57'],
+  Y: [t('yellow'), '#f0cf3c'],
 };
 
 const FUSES = 'fuse-box';
@@ -38,10 +39,10 @@ export function CircuitView({ circuit, notes, guide, onStep }: CircuitViewProps)
   return (
     <details className={styles.circuit}>
       <summary>
-        <b>Its circuit</b> <span className="quiet">{circuit.name}</span>
+        <b>{t('Its circuit')}</b> <span className="quiet">{circuit.name}</span>
       </summary>
       <p>
-        <b>Measure here first. </b>
+        <b>{t('Measure here first.')} </b>
         {circuit.measure}
       </p>
       {circuit.ways.map(({ name, steps }, way) => (
@@ -50,7 +51,7 @@ export function CircuitView({ circuit, notes, guide, onStep }: CircuitViewProps)
       {circuit.notes && <p className="quiet">{circuit.notes}</p>}
       <Remarks of={notes?.notes} />
       <p className={styles.sources}>
-        From <Sources of={circuit.sources} />
+        {t('From {sources}', { sources: <Sources of={circuit.sources} /> })}
       </p>
     </details>
   );
@@ -75,7 +76,7 @@ function Way({ name, steps, remarksOn, guide, onStep }: { name: string; steps: S
       <h4>{name}</h4>
       {before > 0 && (
         <details className={styles.before}>
-          <summary className="quiet">From the battery to {steps[fuse].at ?? 'the fuse box'}</summary>
+          <summary className="quiet">{t('From the battery to {place}', { place: steps[fuse].at ?? t('the fuse box') })}</summary>
           {list(0, before)}
         </details>
       )}
@@ -88,7 +89,7 @@ function StepView({ step, remarks, guide, onStep }: { step: Step; remarks?: stri
   if (step.earth !== undefined) {
     return (
       <p className={styles.earth}>
-        <b>Earth. </b>
+        <b>{t('Earth.')} </b>
         {step.earth}
       </p>
     );
@@ -104,7 +105,7 @@ function StepView({ step, remarks, guide, onStep }: { step: Step; remarks?: stri
         <button type="button" className={styles.wire} onClick={() => onStep(step)} disabled={!places}>
           <i style={looksOf(step.wire)} />
           <span>{inWords(step)}</span>
-          {step.sure === 'likely' && <small>likely</small>}
+          {step.sure === 'likely' && <small>{t('likely')}</small>}
         </button>
       )}
       {step.note && <p className={styles.aside}>{step.note}</p>}
@@ -119,13 +120,13 @@ function StepView({ step, remarks, guide, onStep }: { step: Step; remarks?: stri
 
 function inWords({ wire, book }: Step): string {
   if (wire) return coloursOf(wire);
-  return book ? `colour not known, ${coloursOf(book)} on Ford's older cars` : 'colour not known';
+  return book ? t("colour not known, {colours} on Ford's older cars", { colours: coloursOf(book) }) : t('colour not known');
 }
 
 /** "N-R" as black with red. */
 function coloursOf(wire: string): string {
   const [base, ...stripes] = wire.split('-').map((letter) => COLOURS[letter][0]);
-  return stripes.length ? `${base} with ${stripes.join(' and ')}` : base;
+  return stripes.length ? t('{base} with {stripes}', { base, stripes: stripes.join(t(' and ')) }) : base;
 }
 
 /** A piece of the wire itself. */

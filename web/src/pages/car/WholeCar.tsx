@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 import { useCar } from '../../cars/car';
+import { beside, t } from '../../lang';
 import { Choice, Menu, Switch } from '../../ui/Menu';
 import { SYSTEMS } from '../../viewer/car/systems';
 import { VIEWS } from '../../viewer/car/views';
@@ -41,15 +42,15 @@ export function WholeCar() {
             ) : (
               <Hint
                 car={`${car.maker} ${car.name}, ${car.year}`}
-                mouse="Drag to turn, scroll to zoom, Shift-drag to move. Click a part to see what it is."
-                touch="Drag to turn, pinch to zoom, two fingers to move. Tap a part to see what it is."
+                mouse={t('Drag to turn, scroll to zoom, Shift-drag to move. Click a part to see what it is.')}
+                touch={t('Drag to turn, pinch to zoom, two fingers to move. Tap a part to see what it is.')}
               />
             ))
           )}
         </>
       }
     >
-      <Menu name="Look at">
+      <Menu name={t('Look at')}>
         {VIEWS.map((view) => (
           <Choice key={view.id} onChoose={() => viewer.lookFrom(view)}>
             {view.name}
@@ -57,35 +58,35 @@ export function WholeCar() {
         ))}
       </Menu>
       <button type="button" aria-pressed={glass} onClick={() => viewer.setGlass(!glass)}>
-        See through
+        {t('See through')}
       </button>
-      <Menu name="Open" lit={open.length > 0}>
+      <Menu name={t('Open')} lit={open.length > 0}>
         <Switch on={open.length === all.length} onSwitch={(on) => all.forEach((id) => viewer.setOpen(id, on))}>
-          Everything
+          {t('Everything')}
         </Switch>
-        {openings.map(({ id, name, es }) => (
-          <Switch key={id} on={open.includes(id)} onSwitch={(on) => viewer.setOpen(id, on)} note={es}>
+        {openings.map(({ id, name, other }) => (
+          <Switch key={id} on={open.includes(id)} onSwitch={(on) => viewer.setOpen(id, on)} note={beside(other)}>
             {name}
           </Switch>
         ))}
       </Menu>
-      <Menu name="Systems" lit={systems.length > 0}>
+      <Menu name={t('Systems')} lit={systems.length > 0}>
         <Switch on={systems.length === everySystem.length} onSwitch={(on) => viewer.setSystems(on ? everySystem : [])}>
-          All of them
+          {t('All of them')}
         </Switch>
-        {SYSTEMS.map(({ id, name, es, color }) => (
-          <Switch key={id} on={systems.includes(id)} onSwitch={(on) => viewer.setSystems(toggled(systems, id, on))} note={es} color={inCss(color)}>
+        {SYSTEMS.map(({ id, name, other, color }) => (
+          <Switch key={id} on={systems.includes(id)} onSwitch={(on) => viewer.setSystems(toggled(systems, id, on))} note={beside(other)} color={inCss(color)}>
             {name}
           </Switch>
         ))}
       </Menu>
       <Colours />
       <button type="button" aria-pressed={named} onClick={() => viewer.nameEverything(!named)}>
-        Names
+        {t('Names')}
       </button>
       {viewer.engine.canRun && (
         <button type="button" aria-pressed={running} onClick={() => viewer.engine.run(!running)}>
-          Run the engine
+          {t('Run the engine')}
         </button>
       )}
       <Reset
@@ -104,9 +105,9 @@ function Lit() {
   const viewer = useViewer();
   const systems = useCarState((state) => state.systems);
   return (
-    <div className={styles.lit} aria-label="Systems that are lit up">
+    <div className={styles.lit} aria-label={t('Systems that are lit up')}>
       {SYSTEMS.filter(({ id }) => systems.includes(id)).map(({ id, name, color }) => (
-        <button key={id} type="button" title="Take it away" style={{ '--sign': inCss(color) } as CSSProperties} onClick={() => viewer.setSystems(systems.filter((other) => other !== id))}>
+        <button key={id} type="button" title={t('Take it away')} style={{ '--sign': inCss(color) } as CSSProperties} onClick={() => viewer.setSystems(systems.filter((other) => other !== id))}>
           {name}
         </button>
       ))}
@@ -121,18 +122,18 @@ function TakenOff() {
   return (
     <Note className={styles.off}>
       <p role="status">
-        {off.at(-1)} is off{off.length > 1 && `, ${off.length} in all`}.
+        {off.length > 1 ? t('{name} is off, {n} in all.', { name: off.at(-1)!, n: off.length }) : t('{name} is off.', { name: off[0] })}
       </p>
       <button type="button" onClick={() => workbench.putBack(false)}>
-        Put it back
+        {t('Put it back')}
       </button>
       {off.length > 1 && (
         <button type="button" onClick={() => workbench.putBack(true)}>
-          Put all back
+          {t('Put all back')}
         </button>
       )}
       <button type="button" aria-pressed={aside} onClick={() => workbench.setAside(!aside)}>
-        Hide them
+        {t('Hide them')}
       </button>
     </Note>
   );

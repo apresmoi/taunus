@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { useStore } from 'zustand';
@@ -14,8 +15,8 @@ import type { Covers } from '../../viewer/covers';
 import styles from './InsidePage.module.css';
 
 const HINT = {
-  mouse: 'Drag to look around, scroll to move closer. Step from photo to photo, or pick one.',
-  touch: 'Drag to look around, pinch to move closer. Step from photo to photo.',
+  mouse: t('Drag to look around, scroll to move closer. Step from photo to photo, or pick one.'),
+  touch: t('Drag to look around, pinch to move closer. Step from photo to photo.'),
 };
 
 export function InsidePage() {
@@ -25,8 +26,8 @@ export function InsidePage() {
 
 function Inside() {
   const car = useCar();
-  useTitle('Cabin');
-  const { host, viewer, covers, photoCovers, failure, used } = usePhotoViewer('3D scene of the cabin', (canvas, model, photos) =>
+  useTitle(t('Cabin'));
+  const { host, viewer, covers, photoCovers, failure, used } = usePhotoViewer(t('3D scene of the cabin'), (canvas, model, photos) =>
     new CabinViewer(canvas, model, photos, {
       model: fileOf(car, 'private/cabin/cabin.spz'),
       cameras: fileOf(car, 'private/cabin/cameras.json'),
@@ -62,10 +63,10 @@ function InsideView({ viewer, photoCovers, used }: { viewer: CabinViewer; photoC
       <CoversContext value={photoCovers}>
         <TopBar edge="top">
           <div className={styles.steps}>
-            <button type="button" onClick={() => viewer.step(-1)}>‹ Photo before</button>
-            <button type="button" onClick={() => viewer.step(1)}>Next photo ›</button>
+            <button type="button" onClick={() => viewer.step(-1)}>{t('‹ Photo before')}</button>
+            <button type="button" onClick={() => viewer.step(1)}>{t('Next photo ›')}</button>
           </div>
-          <Link className={styles.model} to={`/${car.id}?look=dashboard`}>The dashboard in 3D</Link>
+          <Link className={styles.model} to={`/${car.id}?look=dashboard`}>{t('The dashboard in 3D')}</Link>
         </TopBar>
       </CoversContext>
     </>

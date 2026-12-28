@@ -1,6 +1,7 @@
 .finder {
   position: relative;
-  flex: 0 1 300px;
+  flex: 1 1 110px;
+  max-width: 300px;
   margin-left: auto;
 }
 
@@ -94,6 +95,7 @@
 @media (max-width: 700px) {
   .finder {
     flex: 1 0 100%;
+    max-width: none;
   }
 
   .open .field {

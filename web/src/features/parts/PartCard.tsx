@@ -6,6 +6,7 @@ import type { Guide, GuidePart, Problem } from '../../data/guide';
 import { loadMine } from '../../data/mine';
 import { loadSearchWords, type SearchEntry, wordsFor } from '../../data/search';
 import { loadShop, waresFor } from '../../data/shop';
+import { beside, t } from '../../lang';
 import { CopyButton } from '../../ui/CopyButton';
 import { Card } from '../../ui/Panel';
 import { Row } from '../../ui/Row';
@@ -13,11 +14,11 @@ import { BookLink } from '../books/BookLink';
 import { Sources } from '../books/Sources';
 import { Remarks } from '../mine/Remarks';
 import styles from './PartCard.module.css';
-import { SearchWords } from './SearchWords';
+import { inWords, SearchWords } from './SearchWords';
 import { WareView } from './WareView';
 
 /** What the guide knows about a part, or as much of it as there is. */
-export type PartInfo = Pick<GuidePart, 'id' | 'name' | 'es'> &
+export type PartInfo = Pick<GuidePart, 'id' | 'name' | 'other'> &
   Partial<GuidePart> & {
     /** Its node in the 3D models, and the group that this is in. */
     node?: string;
@@ -53,9 +54,9 @@ export function PartCard({ part, guide, actions = [], connected = [], onProblem,
   const problems = guide.problemsWith(part);
   const { catalogue = [], manual = [] } = part;
   return (
-    <Card label="About this part" onClose={onClose} over={over}>
+    <Card label={t('About this part')} onClose={onClose} over={over}>
       <h2>{part.name}</h2>
-      <p className="quiet">{part.es}</p>
+      {beside(part.other) && <p className="quiet">{beside(part.other)}</p>}
       <Figures key={`${part.group}:${part.node ?? part.id}`} part={part} words={words} />
       {actions.length > 0 && (
         <p className={styles.actions}>
@@ -71,24 +72,24 @@ export function PartCard({ part, guide, actions = [], connected = [], onProblem,
       {part.where && <p>{part.where}</p>}
       {problems.length > 0 && (
         <>
-          <h4>What it can cause</h4>
+          <h4>{t('What it can cause')}</h4>
           <Rows actions={problems.map((problem) => ({ name: problem.name, run: () => onProblem(problem) }))} />
         </>
       )}
       {catalogue.length + manual.length > 0 && (
         <>
-          <h4>In Ford's books</h4>
+          <h4>{t("In Ford's books")}</h4>
           {catalogue.map(({ page, fig }) => (
             <p key={`${page}/${fig}`}>
               <BookLink book="parts" page={page} figure={fig}>
-                Drawing: parts catalogue, page {page}, number {fig}
+                {t('Drawing: parts catalogue, page {page}, number {fig}', { page, fig })}
               </BookLink>
             </p>
           ))}
           {manual.map((page) => (
             <p key={page}>
               <BookLink book="workshop" page={page}>
-                How to: workshop manual, page {page}
+                {t('How to: workshop manual, page {page}', { page })}
               </BookLink>
             </p>
           ))}
@@ -96,16 +97,16 @@ export function PartCard({ part, guide, actions = [], connected = [], onProblem,
       )}
       {connected.length > 0 && (
         <>
-          <h4>Connected with</h4>
+          <h4>{t('Connected with')}</h4>
           <Rows actions={connected} />
         </>
       )}
       <details className={styles.buy}>
-        <summary>Buy it</summary>
+        <summary>{t('Buy it')}</summary>
         <SearchWords key={`${part.group}:${part.node ?? part.id}`} entry={words} />
         {wares.length > 0 && (
           <>
-            <h4>In the shops</h4>
+            <h4>{t('In the shops')}</h4>
             {wares.map((ware) => (
               <WareView key={ware.url + ware.code} ware={ware} remarks={notes.shop[ware.code]} />
             ))}
@@ -119,9 +120,7 @@ export function PartCard({ part, guide, actions = [], connected = [], onProblem,
 
 const SHOWN = 5; // figures at first
 const FEW = 2; // lines of an answer that fit on the card
-const SIZES = [['inside', 'Inside'], ['outside', 'Outside'], ['length', 'Length']] as const;
-/** What stands before a size, by how surely it is known. */
-const SURE = { measured: '', book: '', usual: 'usually ', guess: 'about ' };
+const SIZES = [['inside', t('Inside')], ['outside', t('Outside')], ['length', t('Length')]] as const;
 
 /** The figures that one looks a part up for: Ford's number, sizes, torques and settings. */
 function Figures({ part, words: { numbers = [], size } }: { part: PartInfo; words: SearchEntry }) {
@@ -129,11 +128,11 @@ function Figures({ part, words: { numbers = [], size } }: { part: PartInfo; word
   const [all, setAll] = useState(false);
   const answers = answersAbout(use(loadAnswers(car.has.answers)), part);
   const rows: [name: string, value: ReactNode, detail?: ReactNode][] = [
-    ...numbers.slice(0, 2).map(({ number }): [string, ReactNode] => ['Ford number', <>{number} <CopyButton text={number} className={styles.copy} /></>]),
-    ...SIZES.flatMap(([key, name]): [string, ReactNode][] => (size?.[key] ? [[name, `${SURE[size[key].sure]}${size[key].mm} mm`]] : [])),
+    ...numbers.slice(0, 2).map(({ number }): [string, ReactNode] => [t('Ford number'), <>{number} <CopyButton text={number} className={styles.copy} /></>]),
+    ...SIZES.flatMap(([key, name]): [string, ReactNode][] => (size?.[key] ? [[name, inWords(size[key])]] : [])),
     ...answers.map(({ id, name, lines, doubt }): [string, ReactNode, ReactNode] => {
-      const all = <Link to={`/${car.id}/data/${id}`}>{doubt ? 'Read this first' : 'More about it'}</Link>;
-      if (lines.length > FEW) return [name, <Link key={id} to={`/${car.id}/data/${id}`}>{lines.length} figures</Link>, null];
+      const all = <Link to={`/${car.id}/data/${id}`}>{doubt ? t('Read this first') : t('More about it')}</Link>;
+      if (lines.length > FEW) return [name, <Link key={id} to={`/${car.id}/data/${id}`}>{t('{n} figures', { n: lines.length })}</Link>, null];
       return [name, lines.map((line) => <span key={line.what + line.for}>{line.value}{line.for && <small>{line.for}</small>}</span>), (doubt || lines.some(({ detail }) => detail)) && all];
     }),
     ...(part.values ?? []).map(({ what, value, source }): [string, ReactNode, ReactNode] => [what, value, <Sources key={what} of={[source]} />]),
@@ -154,7 +153,7 @@ function Figures({ part, words: { numbers = [], size } }: { part: PartInfo; word
       </dl>
       {!all && rows.length > SHOWN && (
         <button type="button" className={styles.more} onClick={() => setAll(true)}>
-          {rows.length - SHOWN} more figures
+          {t('{n} more figures', { n: rows.length - SHOWN })}
         </button>
       )}
     </>

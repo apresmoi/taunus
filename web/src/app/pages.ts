@@ -1,6 +1,7 @@
-// The pages that the website has about a car.
+// The pages that the website has about a car. The build reads this too, for the files of all addresses, so it is given
+// its words: `say` is t() of src/lang, or what that says in a language.
 
-import type { Car, Content } from '../cars/types';
+import type { Car, Content } from '../cars/types.ts';
 
 export interface PageEntry {
   /** After the car in the address. */
@@ -14,33 +15,35 @@ export interface PageEntry {
   at?: string;
 }
 
+type Say = (text: string) => string;
+
 /** The most used ones come first: on a narrow window the others wait behind "More". */
-const PAGES: PageEntry[] = [
-  { path: '', name: '3D car', needs: 'models' },
-  { path: 'plans', name: 'Parts', needs: 'plans' },
-  { path: 'diagnose', name: 'Diagnose', needs: 'guide' },
+const pagesIn = (t: Say): PageEntry[] => [
+  { path: '', name: t('3D car'), needs: 'models' },
+  { path: 'plans', name: t('Parts|the page'), needs: 'plans' },
+  { path: 'diagnose', name: t('Diagnose'), needs: 'guide' },
   {
     path: 'data',
-    name: 'Data',
+    name: t('Data'),
     needs: 'answers',
     parts: [
-      { path: 'data', name: 'Quick answers', needs: 'answers' },
-      { path: 'books/parts', name: 'Parts catalogue', needs: 'partsBook' },
-      { path: 'books/workshop', name: 'Workshop manual', needs: 'workshopManual' },
-      { path: 'books/owner', name: "Owner's manual", needs: 'ownersManual' },
+      { path: 'data', name: t('Quick answers'), needs: 'answers' },
+      { path: 'books/parts', name: t('Parts catalogue'), needs: 'partsBook' },
+      { path: 'books/workshop', name: t('Workshop manual'), needs: 'workshopManual' },
+      { path: 'books/owner', name: t("Owner's manual"), needs: 'ownersManual' },
     ],
   },
-  { path: 'tune', name: 'Tune-up', needs: 'tuning' },
-  { path: 'models', name: 'Models', needs: 'models' },
+  { path: 'tune', name: t('Tune-up'), needs: 'tuning' },
+  { path: 'models', name: t('Models'), needs: 'models' },
   {
     path: 'mine',
-    name: 'My car',
+    name: t('My car'),
     needs: 'mine',
     parts: [
-      { path: 'mine', name: 'Overview', needs: 'mine' },
-      { path: 'compare', name: 'Against Ford', needs: 'alignment' },
-      { path: 'engine', name: 'Engine bay and noises', needs: 'scan' },
-      { path: 'inside', name: 'Cabin', needs: 'cabin' },
+      { path: 'mine', name: t('Overview'), needs: 'mine' },
+      { path: 'compare', name: t('Against Ford'), needs: 'alignment' },
+      { path: 'engine', name: t('Engine bay and noises'), needs: 'scan' },
+      { path: 'inside', name: t('Cabin'), needs: 'cabin' },
     ],
   },
 ];
@@ -48,8 +51,8 @@ const PAGES: PageEntry[] = [
 /** Not in any list, because it is only of use after a new recording. The page with the noises leads there. */
 const HIDDEN: Record<string, string> = { microphones: 'mine' };
 
-export function pagesOf({ has, base }: Pick<Car, 'has' | 'base'>): PageEntry[] {
-  return PAGES.flatMap((page): PageEntry[] => {
+export function pagesOf({ has, base }: Pick<Car, 'has' | 'base'>, say: Say): PageEntry[] {
+  return pagesIn(say).flatMap((page): PageEntry[] => {
     if (has[page.needs]) return [{ ...page, parts: page.parts?.filter(({ needs }) => has[needs]) }];
     // The parts are the same as those of the car that it shares them with, and only laid out for that one.
     return page.needs === 'plans' && base ? [{ ...page, at: base }] : [];
@@ -62,6 +65,12 @@ export function pageAt(pages: PageEntry[], path: string): PageEntry | undefined 
   const isAt = (page: PageEntry) => page.path.split('/')[0] === first;
   return pages.find((page) => (first in HIDDEN ? page.path === HIDDEN[first] : isAt(page) || page.parts?.some(isAt)));
 }
+
+/** What the website says about itself to search engines, and to those without scripts. */
+export const wordsOutside = (t: Say) => ({
+  about: t('The Ford Taunus made in Argentina in 3D: every part with its number, what can be wrong and how to find it, the wiring, the tune-up, and the figures from Ford’s books.'),
+  needsScripts: t('This website needs JavaScript to show the car.'),
+});
 
 /** Where the pages of the earlier website are now, which had one file for each. */
 export const MOVED: Record<string, string> = {

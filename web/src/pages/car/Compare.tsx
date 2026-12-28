@@ -5,6 +5,7 @@ import { type Alignment, type Change, type Line, loadAlignment, type Reading } f
 import { BookLink } from '../../features/books/BookLink';
 import { Sources } from '../../features/books/Sources';
 import { Picture } from '../../features/photos/Picture';
+import { t } from '../../lang';
 import { Fold, useFolds } from '../../ui/Fold';
 import { Back, SidePanel } from '../../ui/Panel';
 import { Row } from '../../ui/Row';
@@ -15,20 +16,20 @@ import { useGo, useViewer } from './viewer';
 
 /** How much of what is out of line to show: none of it, as it is, or more to make it visible. */
 const AMOUNTS = [
-  { value: 0, name: 'As it should be' },
-  { value: 1, name: 'As it is' },
+  { value: 0, name: t('As it should be') },
+  { value: 1, name: t('As it is') },
   { value: 5, name: '× 5' },
   { value: 10, name: '× 10' },
 ];
 const START = 5;
-const VERDICTS = { fine: 'fine', watch: 'watch it', 'put right': 'put it right' };
+const VERDICTS = { fine: t('fine'), watch: t('watch it'), 'put right': t('put it right') };
 
 // The groups of the list
-const OUT = 'Out of line';
-const OTHER = 'Not as Ford fitted it';
-const LOOKS_CHANGED = "Ford's own, though it looks changed";
-const FINE = 'In line';
-const UNKNOWN = "The photos can't tell";
+const OUT = t('Out of line');
+const OTHER = t('Not as Ford fitted it');
+const LOOKS_CHANGED = t("Ford's own, though it looks changed");
+const FINE = t('In line');
+const UNKNOWN = t("The photos can't tell");
 
 /** Lays the car over what Ford built: what is out of line, and what was changed. */
 export function Compare() {
@@ -58,11 +59,11 @@ function Comparing({ alignment }: { alignment: Alignment }) {
     else comparison!.show({ lines: out ? lines : [], changes: other ? changes : [], readings: fine ? straight : [], single: false });
   }, [comparison, lines, changes, straight, line, change, reading, out, other, fine]);
 
-  const amounts = <Segments label="How much of the difference to show" className={styles.amounts} options={AMOUNTS} value={amount} onChange={setAmount} />;
+  const amounts = <Segments label={t('How much of the difference to show')} className={styles.amounts} options={AMOUNTS} value={amount} onChange={setAmount} />;
   return (
     <>
-      <SidePanel label="Comparison with Ford's car" place={thing}>
-        {thing && <Back onClick={() => go('compare')}>The whole car</Back>}
+      <SidePanel label={t("Comparison with Ford's car")} place={thing}>
+        {thing && <Back onClick={() => go('compare')}>{t('The whole car')}</Back>}
         {line && (
           <>
             <h2>{line.title}</h2>
@@ -71,16 +72,16 @@ function Comparing({ alignment }: { alignment: Alignment }) {
             {line.readings.map((one) => (
               <ReadingView key={one.what} reading={one} />
             ))}
-            <h4>What it means</h4>
+            <h4>{t('What it means')}</h4>
             <p>{line.means}</p>
-            <h4>How to make sure</h4>
+            <h4>{t('How to make sure')}</h4>
             <p>{line.check}</p>
           </>
         )}
         {change && <ChangeView change={change} />}
         {reading && (
           <>
-            <h2>In line</h2>
+            <h2>{FINE}</h2>
             {amounts}
             <Legend />
             <ReadingView reading={reading} />
@@ -88,7 +89,7 @@ function Comparing({ alignment }: { alignment: Alignment }) {
         )}
         {!thing && (
           <>
-            <h2>Your car over Ford's</h2>
+            <h2>{t("Your car over Ford's")}</h2>
             {amounts}
             <Legend />
             <Everything alignment={alignment} folds={folds} onOpen={(id) => go(`compare/${id}`)} />
@@ -160,17 +161,17 @@ function ReadingView({ reading: { what, now, should, source, measured, known } }
       <p>{what}</p>
       <p>
         <b>{now}</b>
-        <span className="quiet">{should ? ` · should be ${should}` : ' · Ford gives no figure'}</span>
+        <span className="quiet">{should ? t(' · should be {size}', { size: should }) : t(' · Ford gives no figure')}</span>
       </p>
       <details className="quiet">
-        <summary>How do we know?</summary>
+        <summary>{t('How do we know?')}</summary>
         <p>
-          <b>Yours. </b>
+          <b>{t('Yours.')} </b>
           {measured}
         </p>
         <p>
-          <b>Ford's. </b>
-          {known} From <Sources of={source} />.
+          <b>{t("Ford's.")} </b>
+          {known} {t('From {sources}.', { sources: <Sources of={source} /> })}
         </p>
       </details>
     </div>
@@ -184,23 +185,23 @@ function ChangeView({ change }: { change: Change }) {
   return (
     <>
       <h2>{change.name}</h2>
-      {change.sure === 'likely' && <p className="quiet">Likely, but the photos alone do not prove it.</p>}
+      {change.sure === 'likely' && <p className="quiet">{t('Likely, but the photos alone do not prove it.')}</p>}
       {fords.length > 0 && <Legend />}
-      <h4>On your car</h4>
+      <h4>{t('On your car')}</h4>
       {change.picture && <Picture file={`private/alignment/${change.picture}`} />}
       <p>{change.now}</p>
-      <h4>What Ford fitted</h4>
+      <h4>{t('What Ford fitted')}</h4>
       {change.reference && <Picture file={`private/alignment/${change.reference}`} />}
       <p>{change.ford}</p>
-      {change.reference && car.has.photos && <p className="quiet">The picture shows an unrestored GT SP of 1983.</p>}
-      {change.asNew && <p className="quiet">The car is shown here as it left the factory.</p>}
+      {change.reference && car.has.photos && <p className="quiet">{t('The picture shows an unrestored GT SP of 1983.')}</p>}
+      {change.asNew && <p className="quiet">{t('The car is shown here as it left the factory.')}</p>}
       {fords.length > 0 && (
         <details className={styles.sure}>
-          <summary>How sure is the blue part?</summary>
+          <summary>{t('How sure is the blue part?')}</summary>
           {fords.map(({ node, name, exact, source }) => (
             <p key={node}>
               <b>{name}. </b>
-              {exact === 'estimated' && 'Partly estimated: '}
+              {exact === 'estimated' && t('Partly estimated:')}{' '}
               {source}
             </p>
           ))}
@@ -209,11 +210,11 @@ function ChangeView({ change }: { change: Change }) {
       {change.catalogue.map(({ page, fig }) => (
         <p key={`${page}/${fig}`}>
           <BookLink book="parts" page={page} figure={fig}>
-            Ford's parts book, page {page}, number {fig}
+            {t("Ford's parts book, page {page}, number {fig}", { page, fig })}
           </BookLink>
         </p>
       ))}
-      <h4>What it means</h4>
+      <h4>{t('What it means')}</h4>
       <p>{change.effect}</p>
     </>
   );
@@ -222,9 +223,9 @@ function ChangeView({ change }: { change: Change }) {
 function Legend() {
   return (
     <p className={styles.legend}>
-      <span>your car</span>
-      <span className={styles.should}>as Ford built it</span>
-      <span className={styles.fine}>in line</span>
+      <span>{t('your car')}</span>
+      <span className={styles.should}>{t('as Ford built it')}</span>
+      <span className={styles.fine}>{t('in line')}</span>
     </p>
   );
 }

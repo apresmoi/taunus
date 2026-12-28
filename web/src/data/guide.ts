@@ -2,14 +2,15 @@
 // parts. The files are described in cars/<id>/guide/FORMAT.md and put together by tools/guide.py.
 
 import { fileOf, perCar } from '../cars/car';
+import { t } from '../lang';
 import { plain, wordsOf } from '../ui/words';
-import { loadJson } from './json';
+import { loadTexts } from './json';
 
 export interface GuidePart {
   id: string;
   name: string;
-  /** What Argentine shops call it. */
-  es: string;
+  /** In the other language. */
+  other: string;
   does: string;
   where: string;
   /** What its 3D models are called, if not by its own id. */
@@ -37,8 +38,10 @@ export interface Check {
 export interface Problem {
   id: string;
   area: string;
+  /** Whether it helps to see what turns in each gear. */
+  turns: boolean;
   name: string;
-  es: string;
+  other: string;
   /** Other words that people search for. */
   also?: string[];
   /** Why the car must not be driven, if so. */
@@ -47,13 +50,39 @@ export interface Problem {
   checks: Check[];
 }
 
+const AREAS: Record<string, string> = {
+  Starting: t('Starting'),
+  Running: t('Running'),
+  Noises: t('Noises'),
+  'Smoke and smell': t('Smoke and smell'),
+  'Temperature and oil': t('Temperature and oil'),
+  'Battery and charging': t('Battery and charging'),
+  'Clutch and gearbox': t('Clutch and gearbox'),
+  'Drive to the rear wheels': t('Drive to the rear wheels'),
+  Brakes: t('Brakes'),
+  Steering: t('Steering'),
+  'Suspension and wheels': t('Suspension and wheels'),
+  'Lights and instruments': t('Lights and instruments'),
+  'Wipers and glass': t('Wipers and glass'),
+  'Heating and air conditioning': t('Heating and air conditioning'),
+  'Doors, locks and leaks': t('Doors, locks and leaks'),
+};
+const TURNING = ['Clutch and gearbox', 'Drive to the rear wheels'];
+
+/** As it is in the file, where an area is one of those above. */
+interface Written {
+  note: string;
+  parts: GuidePart[];
+  problems: Omit<Problem, 'turns'>[];
+}
+
 export class Guide {
   private readonly byId: Map<string, GuidePart>;
 
-  constructor({ note, parts, problems }: Pick<Guide, 'note' | 'parts' | 'problems'>) {
+  constructor({ note, parts, problems }: Written) {
     this.note = note;
     this.parts = parts;
-    this.problems = problems;
+    this.problems = problems.map((problem) => ({ ...problem, area: AREAS[problem.area] ?? problem.area, turns: TURNING.includes(problem.area) }));
     this.byId = new Map(parts.map((part) => [part.id, part]));
   }
 
@@ -73,8 +102,8 @@ export class Guide {
   /** The problems that have all of these words in their name, in either language, or in a nickname. */
   search(words: string): Problem[] {
     const wanted = wordsOf(words);
-    return this.problems.filter(({ area, name, es, also = [] }) => {
-      const text = plain([area, name, es, ...also].join(' '));
+    return this.problems.filter(({ area, name, other, also = [] }) => {
+      const text = plain([area, name, other, ...also].join(' '));
       return wanted.every((word) => text.includes(word));
     });
   }
@@ -82,4 +111,4 @@ export class Guide {
 
 const NOTHING = { note: '', parts: [], problems: [] };
 
-export const loadGuide = perCar(async (car) => new Guide(car.has.guide ? await loadJson(fileOf(car, 'guide/guide.json')) : NOTHING));
+export const loadGuide = perCar(async (car) => new Guide(car.has.guide ? await loadTexts(fileOf(car, 'guide/guide.json')) : NOTHING));

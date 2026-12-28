@@ -7,12 +7,11 @@ import { loadMine, type Notes } from '../../data/mine';
 import { CircuitView } from '../../features/guide/CircuitView';
 import { GuidePanel } from '../../features/guide/GuidePanel';
 import { Recording } from '../../features/mine/Recording';
+import { t } from '../../lang';
 import styles from './Diagnose.module.css';
 import { Dock } from './Dock';
 import { Running } from './Running';
 import { useCarState, useGo, useViewer } from './viewer';
-
-const TURNING = ['Clutch and gearbox', 'Drive to the rear wheels']; // areas in which it helps to see what turns
 
 /** Leads from what one notices to the cause, and shows the suspects on the car. */
 export function Diagnose() {
@@ -61,7 +60,7 @@ export function Diagnose() {
           problem && (
             <>
               <Recording id={problem.id} />
-              {viewer.engine.canRun && TURNING.includes(problem.area) && <WatchGears />}
+              {viewer.engine.canRun && problem.turns && <WatchGears />}
             </>
           )
         }
@@ -84,7 +83,7 @@ function WatchGears() {
         engine.change('1');
       }}
     >
-      Watch what turns in each gear
+      {t('Watch what turns in each gear')}
     </button>
   );
 }

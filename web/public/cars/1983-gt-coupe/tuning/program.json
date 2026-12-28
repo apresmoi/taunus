@@ -2705,7 +2705,7 @@
         {
           "id": "vacuum-idle",
           "title": "Adjust warm idle using the vacuum gauge",
-          "why": "You can make this first adjustment with the vacuómetro before buying a wideband.",
+          "why": "You can make this first adjustment with the vacuum gauge before you buy a wideband sensor.",
           "engineState": "warm-idle",
           "tools": [
             "basic",

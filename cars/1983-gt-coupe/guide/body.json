@@ -3507,7 +3507,7 @@
           "part": "ac-pressure-switch",
           "do": [
             "Ignition off.",
-            "Pull them off and measure the ohms across the switch.",
+            "Pull the wires off the pressure switch on the A/C compressor and measure the ohms across the switch.",
             "Do the same at the low-pressure switch, on the pipe at the evaporator under the dashboard."
           ],
           "good": "Close to zero at both. Insulate the connectors and push them on, then look at the cold switch and at the wire.",

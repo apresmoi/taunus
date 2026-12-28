@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { useEffect, useRef } from 'react';
 
 // Needle angles in degrees from vertical. These show motion, not a calibrated reading.
@@ -47,7 +48,7 @@ export function VacuumNeedle({ pattern }: { pattern: string }) {
         ))}
       </g>
       <text x="50" y="73" textAnchor="middle" fill="#b1b4b8" fontSize="12">
-        VAC
+        {t('VAC')}
       </text>
       <path
         ref={hand}

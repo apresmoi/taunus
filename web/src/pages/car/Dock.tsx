@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react';
+import { t } from '../../lang';
 import { classes } from '../../ui/classes';
 import { useCover } from '../../ui/covers';
 import styles from './Dock.module.css';
@@ -28,7 +29,7 @@ export function Note({ className, children }: { className?: string; children: Re
 /** Shows the whole car again, as it was at first. */
 export function Reset({ onReset }: { onReset: () => void }) {
   return (
-    <button type="button" className={styles.reset} aria-label="Reset view" title="Reset view" onClick={onReset}>
+    <button type="button" className={styles.reset} aria-label={t('Reset view')} title={t('Reset view')} onClick={onReset}>
       ↺
     </button>
   );

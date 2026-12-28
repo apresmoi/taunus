@@ -1,3 +1,4 @@
+import { figure, t } from '../../lang';
 import { type RefObject, useState } from 'react';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
@@ -6,7 +7,7 @@ import { Sources } from '../../features/books/Sources';
 import { estimateJetChange, formatLambdaTarget } from './mixture';
 import styles from './MixtureView.module.css';
 
-const COLUMN_LABELS = ['Speed', 'Load', 'Circuit', 'Aim for λ'];
+const COLUMN_LABELS = [t('Speed'), t('Load'), t('Circuit'), t('Aim for λ')];
 
 interface MixtureViewProps {
   mixture: Mixture;
@@ -20,15 +21,15 @@ export function MixtureView({ mixture, calculatorRef }: MixtureViewProps) {
   return (
     <section className={styles.mixture}>
       <h1>{mixture.title}</h1>
-      <p className={styles.lead}>Starting ranges only. Open a target for the checks. Full throttle only on a dyno.</p>
+      <p className={styles.lead}>{t('Starting ranges only. Open a target for the checks. Full throttle only on a dyno.')}</p>
       <div className={styles.related}>
-        <Link to={`/${car.id}/tune/road-test`}>Log a test</Link>
-        <Link to={`/${car.id}/tune/jets-and-power`}>Check the jets</Link>
+        <Link to={`/${car.id}/tune/road-test`}>{t('Log a test')}</Link>
+        <Link to={`/${car.id}/tune/jets-and-power`}>{t('Check the jets')}</Link>
         <Link
           to={`/${car.id}/tune/calculator`}
           onClick={() => calculatorRef.current?.scrollIntoView()}
         >
-          Jet calculator ↓
+          {t('Jet calculator ↓')}
         </Link>
       </div>
 
@@ -66,7 +67,7 @@ export function MixtureView({ mixture, calculatorRef }: MixtureViewProps) {
       </table>
 
       <details>
-        <summary>This Solex, the original jets and the fuel</summary>
+        <summary>{t('This Solex, the original jets and the fuel')}</summary>
         {mixture.notes.map((note) => (
           <p key={note.text}>
             {note.text}
@@ -96,9 +97,9 @@ function JetCalculator({
   const output = touched ? estimateJetChange(oldDiameter, measured, target) : '';
 
   const fields = [
-    { label: 'Old diameter (mm)', placeholder: '1.375', value: oldDiameter, onChange: setOldDiameter },
-    { label: 'Measured λ', placeholder: '1.05', value: measured, onChange: setMeasured },
-    { label: 'Target λ', placeholder: '0.98', value: target, onChange: setTarget },
+    { label: t('Old diameter (mm)'), placeholder: figure(1.375, 3), value: oldDiameter, onChange: setOldDiameter },
+    { label: t('Measured λ'), placeholder: figure(1.05, 2), value: measured, onChange: setMeasured },
+    { label: t('Target λ'), placeholder: figure(0.98, 2), value: target, onChange: setTarget },
   ];
 
   return (
@@ -124,7 +125,7 @@ function JetCalculator({
       <output className={styles.output}>{output}</output>
       <p>{jet.instructions[3]}</p>
       <details>
-        <summary>Formula and example</summary>
+        <summary>{t('Formula and example')}</summary>
         {[1, 2, 4].map((index) => (
           <p key={index}>{jet.instructions[index]}</p>
         ))}

@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { createContext, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import styles from './BookSheet.module.css';
 import { type BookName, BOOKS, type Place } from './places';
@@ -28,10 +29,10 @@ export function BookSheet({ children }: { children: ReactNode }) {
             if (event.target === sheet.current) sheet.current!.close(); // beside the book
           }}
         >
-          <Suspense fallback={<p className={styles.loading}>Loading the book…</p>}>
+          <Suspense fallback={<p className={styles.loading}>{t('Loading the book…')}</p>}>
             <BookView key={shown.book} book={shown.book} place={shown.place} onMove={(place) => setShown({ ...shown, place })} />
           </Suspense>
-          <button type="button" className={styles.close} aria-label="Close the book" onClick={() => sheet.current!.close()}>
+          <button type="button" className={styles.close} aria-label={t('Close the book')} onClick={() => sheet.current!.close()}>
             ×
           </button>
         </dialog>

@@ -1,3 +1,4 @@
+import { figure, t } from '../../lang';
 import { type ReactNode, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { fileOf, useCar } from '../../cars/car';
 import { CoversContext, useCover } from '../../ui/covers';
@@ -74,19 +75,19 @@ export function PhotoDock({ viewpoints, photo, photoCovers, onPhoto, onClose, hi
           <>
             <CoversContext value={photoCovers}>
               <Compare index={index} onClose={onClose}>
-                <input type="range" min="0" max="100" value={fade} onChange={(event) => setFade(event.target.valueAsNumber)} aria-label="Fade the photo over the 3D view" />
+                <input type="range" min="0" max="100" value={fade} onChange={(event) => setFade(event.target.valueAsNumber)} aria-label={t('Fade the photo over the 3D view')} />
               </Compare>
             </CoversContext>
-            <nav ref={cover} className={styles.strip} aria-label="Photos">
-              <span>Fly to a photo</span>
+            <nav ref={cover} className={styles.strip} aria-label={t('Photos')}>
+              <span>{t('Fly to a photo')}</span>
               {viewpoints.map(({ file, width, height }, number) => (
                 <button
                   type="button"
                   key={file}
                   ref={number === index ? chosen : undefined}
-                  data-number={number + 1}
-                  title={`Fly to photo ${number + 1}`}
-                  aria-label={`Fly to photo ${number + 1}`}
+                  data-number={figure(number + 1)}
+                  title={t('Fly to photo {number}', { number: figure(number + 1) })}
+                  aria-label={t('Fly to photo {number}', { number: figure(number + 1) })}
                   aria-current={number === index || undefined}
                   style={{ aspectRatio: `${width} / ${height}` }}
                   onClick={() => onPhoto(number)}
@@ -104,10 +105,10 @@ export function PhotoDock({ viewpoints, photo, photoCovers, onPhoto, onClose, hi
 
 function Compare({ index, onClose, children }: { index?: number; onClose: () => void; children: ReactNode }) {
   return (
-    <div ref={useCover('bottom')} className={styles.compare} data-shown={index !== undefined} role="group" aria-label="Compare with the photo">
-      <span>{index !== undefined && `Photo ${index + 1}`}</span>
-      <label>3D {children} Photo</label>
-      <button type="button" onClick={onClose}>Close</button>
+    <div ref={useCover('bottom')} className={styles.compare} data-shown={index !== undefined} role="group" aria-label={t('Compare with the photo')}>
+      <span>{index !== undefined && t('Photo {number}', { number: figure(index + 1) })}</span>
+      <label>{t('3D {slider} Photo', { slider: children })}</label>
+      <button type="button" onClick={onClose}>{t('Close')}</button>
     </div>
   );
 }

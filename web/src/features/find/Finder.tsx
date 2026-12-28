@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { useCar } from '../../cars/car';
 import { asShown } from '../../cars/shown';
 import { classes } from '../../ui/classes';
+import { t } from '../../lang';
 import { useCover } from '../../ui/covers';
 import { isNarrow } from '../../ui/narrow';
 import { SearchField } from '../../ui/SearchField';
@@ -74,8 +75,8 @@ export function Finder() {
       <SearchField
         ref={field}
         className={styles.field}
-        label="Search for a part, a figure or a symptom"
-        placeholder={isNarrow() ? 'Part, figure or symptom' : 'Find a part, a figure, a symptom'}
+        label={t('Search for a part, a figure or a symptom')}
+        placeholder={isNarrow() ? t('Part, figure or symptom') : t('Find a part, a figure, a symptom')}
         enterKeyHint="search"
         autoComplete="off"
         spellCheck={false}
@@ -106,12 +107,12 @@ export function Finder() {
               ))}
               {all.length > these.length && (
                 <button type="button" className={styles.more} onClick={() => setWhole(kind)}>
-                  Show {all.length - these.length} more
+                  {t('Show {n} more', { n: all.length - these.length })}
                 </button>
               )}
             </section>
           ))}
-          {!groups.length && <p>{hits ? 'Nothing with these words. Try fewer, in English or Spanish.' : 'Looking…'}</p>}
+          {!groups.length && <p>{hits ? t('Nothing with these words. Try fewer, in English or Spanish.') : t('Looking…')}</p>}
         </div>
       )}
     </div>

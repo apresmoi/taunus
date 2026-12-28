@@ -1,9 +1,27 @@
+import { longDay } from '../../ui/words';
+import { beside, figure, inShops, t } from '../../lang';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
 import type { Catalogue, Offer, Step } from '../../data/tuning';
 import { OutLink } from '../../ui/OutLink';
-import { type Book, countReadySteps, missingTools, stepState, suggestNextTool } from './log';
+import { stateLabel, type Book, countReadySteps, missingTools, stepState, suggestNextTool } from './log';
 import styles from './ToolsView.module.css';
+
+const PRIORITY: Record<string, string> = {
+  'use-existing': t('use existing'),
+  'borrow-or-buy': t('borrow or buy'),
+  'buy-first': t('buy first'),
+  'borrow-or-shop': t('borrow or shop'),
+  'buy-after-baseline': t('buy after baseline'),
+  'later': t('later'),
+};
+
+const STOCK: Record<string, string> = {
+  'out-of-stock': t('out of stock'),
+  'listed': t('listed'),
+  'in-stock': t('in stock'),
+  'reference': t('reference'),
+};
 
 interface ToolsViewProps {
   catalogue: Catalogue;
@@ -28,8 +46,8 @@ export function ToolsView({ catalogue, steps, book, onOwnedChange }: ToolsViewPr
 
   return (
     <section className={styles.narrow}>
-      <h1>What I have</h1>
-      <p className={styles.lead}>Tick tools you can use or borrow. Check the safety steps before starting.</p>
+      <h1>{t('What I have')}</h1>
+      <p className={styles.lead}>{t('Tick tools you can use or borrow. Check the safety steps before starting.')}</p>
 
       <div aria-live="polite">
         <div className={styles.suggestion}>
@@ -39,7 +57,7 @@ export function ToolsView({ catalogue, steps, book, onOwnedChange }: ToolsViewPr
             </summary>
             {available.map((step) => (
               <Link key={step.id} to={`/${car.id}/tune/${step.id}`}>
-                {`${step.title} · ${stepState(book, step)}`}
+                {`${step.title} · ${stateLabel(stepState(book, step))}`}
               </Link>
             ))}
           </details>
@@ -47,7 +65,9 @@ export function ToolsView({ catalogue, steps, book, onOwnedChange }: ToolsViewPr
           {suggestion ? (
             <>
               <p>
-                {`${suggestion.tool.es} adds ${suggestion.steps.length}${suggestion.steps.length === 1 ? ' check.' : ' checks.'}`}
+                {suggestion.steps.length === 1
+                  ? t('{tool} adds 1 check.', { tool: inShops(suggestion.tool) })
+                  : t('{tool} adds {n} checks.', { tool: inShops(suggestion.tool), n: figure(suggestion.steps.length) })}
               </p>
               <div className={styles.related}>
                 {suggestion.steps.map((step) => (
@@ -59,13 +79,13 @@ export function ToolsView({ catalogue, steps, book, onOwnedChange }: ToolsViewPr
               {bestListing ? <OfferItem offer={bestListing} /> : <p>{suggestion.tool.value}</p>}
             </>
           ) : (
-            <p>No single extra tool opens another pending step.</p>
+            <p>{t('No single extra tool opens another pending step.')}</p>
           )}
         </div>
       </div>
 
       <details>
-        <summary>{`Buying advice · Prices checked ${catalogue.checkedOn}`}</summary>
+        <summary>{t('Buying advice · Prices checked {date}', { date: longDay(catalogue.checkedOn) })}</summary>
         {catalogue.notes.map((note) => (
           <p key={note}>{note}</p>
         ))}
@@ -82,15 +102,15 @@ export function ToolsView({ catalogue, steps, book, onOwnedChange }: ToolsViewPr
                 onChange={(event) => toggleTool(tool.id, event.target.checked)}
               />
               <span>
-                {tool.es}
-                <small className="quiet">{tool.name}</small>
+                {inShops(tool)}
+                {beside(tool.other) && <small className="quiet">{tool.name}</small>}
               </span>
             </label>
             <details>
-              <summary>Details</summary>
-              <p>{`${tool.priority.replaceAll('-', ' ')} · ${tool.value}`}</p>
+              <summary>{t('Details')}</summary>
+              <p>{`${PRIORITY[tool.priority]} · ${tool.value}`}</p>
               <p>{tool.spec}</p>
-              <p>{`Avoid ${tool.avoid}`}</p>
+              <p>{t('Avoid {what}', { what: tool.avoid })}</p>
               {tool.offers.map((offer) => (
                 <OfferItem key={`${offer.shop}-${offer.name}-${offer.url}`} offer={offer} />
               ))}
@@ -110,14 +130,14 @@ export function ToolsView({ catalogue, steps, book, onOwnedChange }: ToolsViewPr
 }
 
 function OfferItem({ offer }: { offer: Offer }) {
-  const formatPrice = (amount: number) => `ARS ${amount.toLocaleString('es-AR')}`;
-  const amount = offer.priceArs ? formatPrice(offer.priceArs) : 'Ask for price';
-  const transfer = offer.transferArs ? ` · ${formatPrice(offer.transferArs)} by transfer` : '';
+  const formatPrice = (amount: number) => t('ARS {price}', { price: figure(amount) });
+  const amount = offer.priceArs ? formatPrice(offer.priceArs) : t('Ask for price');
+  const transfer = offer.transferArs ? ` · ${t('{price} by transfer', { price: formatPrice(offer.transferArs) })}` : '';
 
   return (
     <div className={styles.offer}>
       <OutLink to={offer.url}>{`${offer.shop} · ${amount} ↗`}</OutLink>
-      <p className="quiet">{`${offer.name} · ${offer.stock.replaceAll('-', ' ')}${transfer}`}</p>
+      <p className="quiet">{`${offer.name} · ${STOCK[offer.stock]}${transfer}`}</p>
       <p>{offer.note}</p>
     </div>
   );

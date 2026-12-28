@@ -63,6 +63,17 @@
   background: var(--text);
 }
 
+.language {
+  display: grid;
+  align-items: center;
+  height: var(--control);
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--quiet);
+  text-decoration: none;
+  background: var(--panel);
+}
+
 /* What belongs to the page itself */
 .second {
   display: flex;
@@ -86,6 +97,7 @@
 
 @media (hover: hover) {
   .name:hover,
+  .language:hover,
   .pages a:not([aria-current]):hover {
     color: #fff;
     background-color: #35373a;
@@ -98,6 +110,12 @@
   }
 }
 
+@media (max-width: 860px) {
+  .pages a {
+    padding: 0 7px;
+  }
+}
+
 @media print {
   .bar,
   .foot {
@@ -106,7 +124,8 @@
 }
 
 @media (max-width: 700px) {
-  .pages {
+  .pages,
+  .language {
     display: none;
   }
 

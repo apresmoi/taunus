@@ -1,6 +1,7 @@
 import { Link, Navigate, useLocation } from 'react-router';
 import { cars } from 'virtual:cars';
 import type { Car } from '../cars/types';
+import { t } from '../lang';
 import styles from './Message.module.css';
 import { MOVED } from './pages';
 
@@ -12,8 +13,8 @@ export function Lost() {
   if (now !== null) return <Navigate to={`/${first.id}/${now}`} replace />;
   return (
     <main className={styles.message}>
-      <h1>There is nothing here</h1>
-      <Link to="/">Go to the car</Link>
+      <h1>{t('There is nothing here')}</h1>
+      <Link to="/">{t('Go to the car')}</Link>
     </main>
   );
 }

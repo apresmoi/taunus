@@ -1,3 +1,4 @@
+import { figure, inShops, t } from '../../lang';
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
@@ -8,7 +9,7 @@ import { Sources } from '../../features/books/Sources';
 import { FindingPicture } from '../../features/guide/FindingPicture';
 import { Remarks } from '../../features/mine/Remarks';
 import { classes } from '../../ui/classes';
-import { type Book, missingTools, nextStep, stepState } from './log';
+import { stateLabel, type Book, missingTools, nextStep, stepState } from './log';
 import { type Attempt, engineState, type Result, stepNumber } from './readings';
 import { ReadingsForm } from './ReadingsForm';
 import { SafetyWarnings } from './SafetyWarnings';
@@ -45,10 +46,11 @@ export function StepView({
   const car = useCar();
   const readingsRef = useRef<HTMLElement>(null);
   const stage = program.stages.find((group) => group.steps.includes(step))!;
+  const status = stateLabel(stepState(book, step));
   const missing = missingTools(book, step);
   const next = nextStep(book, steps);
   const hasHistory = book.history.some((attempt) => attempt.step === step.id);
-  const toolName = (id: string) => catalogue.tools.find((tool) => tool.id === id)!.es;
+  const toolName = (id: string) => inShops(catalogue.tools.find((tool) => tool.id === id)!);
   const { notes, findings } = mine;
   const finding = findings.find(({ id }) => id === notes.tuning.findings?.[step.id]);
 
@@ -56,17 +58,22 @@ export function StepView({
     <>
       {(justSaved || hasHistory) && (
         <div className={styles.saved}>
-          {`${justSaved ? 'Saved · ' : ''}${stepState(book, step)}`}
+          {justSaved ? t('Saved · {status}', { status }) : status}
           {next && next !== step ? (
-            <Link to={`/${car.id}/tune/${next.id}`}>{`Next · ${next.title} ›`}</Link>
+            <Link to={`/${car.id}/tune/${next.id}`}>{t('Next · {title} ›', { title: next.title })}</Link>
           ) : (
-            <Link to={`/${car.id}/tune/log`}>View readings ›</Link>
+            <Link to={`/${car.id}/tune/log`}>{t('View readings ›')}</Link>
           )}
         </div>
       )}
 
       <div className={styles.eyebrow}>
-        {`Step ${stepNumber(steps, step)} / ${steps.length} · ${stage.title}${step.optional ? ' · Optional' : ''}`}
+        {t('Step {step} / {all} · {stage}', {
+          step: stepNumber(steps, step),
+          all: figure(steps.length),
+          stage: stage.title,
+        })}
+        {step.optional && ` · ${t('Optional')}`}
       </div>
       <h1>{step.title}</h1>
       <p className={styles.why}>{step.why}</p>
@@ -74,9 +81,9 @@ export function StepView({
       <div className={styles.columns}>
         <section className={styles.procedure}>
           <div className={styles.gear}>
-            <strong>{`Engine ${engineState(step)}`}</strong>
+            <strong>{t('Engine {state}', { state: engineState(step) })}</strong>
             <Link to={`/${car.id}/tune/tools-owned`}>{`${step.tools.map(toolName).join(' · ')} ›`}</Link>
-            {missing.length > 0 && <p className={styles.missing}>{`Missing · ${missing.map(toolName).join(', ')}`}</p>}
+            {missing.length > 0 && <p className={styles.missing}>{t('Missing · {tools}', { tools: missing.map(toolName).join(', ') })}</p>}
             <button
               type="button"
               className={styles.jump}
@@ -85,7 +92,7 @@ export function StepView({
                 readingsRef.current?.scrollIntoView({ block: 'start' });
               }}
             >
-              Enter readings ↓
+              {t('Enter readings ↓')}
             </button>
           </div>
 
@@ -113,11 +120,11 @@ export function StepView({
           </p>
 
           {MIXTURE_STEPS.has(step.id) && (
-            <Link to={`/${car.id}/tune/mixture`}>Mixture table and jet calculator ›</Link>
+            <Link to={`/${car.id}/tune/mixture`}>{t('Mixture table and jet calculator ›')}</Link>
           )}
 
           <details className={styles.about}>
-            <summary>About this tune</summary>
+            <summary>{t('About this tune')}</summary>
             {program.intro.map((text) => (
               <p key={text}>{text}</p>
             ))}

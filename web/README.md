@@ -5,8 +5,10 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
     npm install
     npm run dev       # while working on it
     npm run check     # types and lint
-    npm run build     # writes dist/; behind a longer address: npm run build -- --base=/taunus/
+    npm run build     # writes dist/ in Spanish and dist/en/ in English
     npm test          # walks through dist/ in Chrome
+
+`npm run dev -- --mode en` speaks English. Behind a longer address the build needs that as `BASE`, such as `BASE=/taunus/`. With `SITE=https://apresmoi.github.io` it tells search engines where each page is in the other language.
 
 ## Where things are
 
@@ -16,10 +18,11 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 | `src/cars` | which cars there are, what there is to show of each, and as which version and in which paint each is shown |
 | `src/pages` | one folder for each page: `car` (3D car, Parts, Diagnose), `data`, `tune`, `models`, and on the owner's computer `books`, `mine`, `engine`, `inside` |
 | `src/features` | what more than one page uses: the search (`find`), the diagnosis, the card of a part, the books on a sheet, photos, and remarks about the owner's car (`mine`) |
+| `src/lang` | the two languages: `t('…')`, names, figures |
 | `src/ui` | plain pieces without any knowledge of cars: menus, panels, rows, buttons |
 | `src/data` | the files of a car: their types, and how they are loaded |
 | `src/viewer` | the 3D scenes and cameras. Nothing in here knows React. `car/crowd.ts` draws the car, `look` has its light and surfaces |
-| `plugins` | tell the build which cars there are, and give every page its own file |
+| `plugins` | tell the build which cars there are, give it the Spanish of the texts, and every page its own file in each language |
 | `tests` | what `npm test` does |
 | `pack.mjs` | packs a car's models for the website. `tools/models.py` runs it |
 | `public/cars/<car>` | the data of a car, written by the scripts in `tools`. `private` in it stays out of Git |
@@ -32,6 +35,8 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 - **Everything is about one car**, the first part of the address. `useCar()` gives it, `fileOf(car, file)` the address of one of its files, and `car.has.photos` whether there are any. Whatever may be missing has to be left out without a trace: the public website has no photos, no books, no scan and nothing about the owner's own car.
 - **What is about the owner's own car** is loaded with `loadMine` and stands beside the general texts in a box of its own (`features/mine/Remarks.tsx`), or on the pages under My car. No general text says "your car".
 - **One search** finds everything that has a name (`features/find/hits.ts`). What is new and has a name belongs in there.
+- **Two languages, built one after the other.** The code has its texts in English, right where they are used: `t('Take off: {name}', { name })`. Their Spanish is in `../lang/es/app.json`, and the build fails when one has none. `python3 ../tools/lang.py` lists them, too. Where the same English is said in two ways in Spanish, one gets a remark behind a bar, `t('Parts|the page')`. Numbers go through `figure()`, days through `shortDay()`.
+- **The data comes translated.** `loadTexts` takes `guide.es.json` for `guide.json`. Everything with a name has it in both languages: `name` is the one of the website, `other` that of the other language. In English the Spanish name stands beside it (`beside()`), because that is what shops here call it.
 - **The address says what is open**: the tab, the plan, the problem, the page of a book. Components read it with `useParams` and change it with `useNavigate`, so that every view can be linked to and the back button works.
 - **Data** is loaded with `use(loadGuide(car))`. `perCar` keeps what was loaded.
 - **3D scenes** are classes in `src/viewer` that own their canvas and draw only when something has changed. A page creates one in an effect and disposes of it in the clean-up, which has to free everything: geometries, textures, listeners, the WebGL context. What the interface shows of a scene is in a small zustand store of its own, `viewer.state`. Components read that store and call the scene's methods, never the other way round.

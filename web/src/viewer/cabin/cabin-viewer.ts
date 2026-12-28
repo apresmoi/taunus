@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
 import { Color, PerspectiveCamera, Scene, type Vector4Tuple, WebGLRenderer } from 'three';
 import { createStore } from 'zustand/vanilla';
@@ -61,7 +62,7 @@ export class CabinViewer {
     this.scene.background = new Color(0x2b2d30);
     void this.load(files).catch(() => {
       if (this.lifetime.signal.aborted) return;
-      this.state.setState({ failure: 'The cabin could not be loaded.' });
+      this.state.setState({ failure: t('The cabin could not be loaded.') });
       this.dispose();
     });
   }

@@ -2,7 +2,7 @@
 // the general texts. Only the website on the owner's computer has it. tools/guide.py puts it together from cars/<id>/mine.
 
 import { fileOf, perCar } from '../cars/car';
-import { loadJson } from './json';
+import { loadTexts } from './json';
 
 /** Something that caught the eye in the owner's photos, or the ear in recordings of the engine. */
 export interface Finding {
@@ -41,4 +41,4 @@ export interface Mine {
 
 const NOTHING: Mine = { findings: [], notes: { parts: {}, problems: {}, circuits: {}, search: {}, shop: {}, tuning: {} } };
 
-export const loadMine = perCar(async (car) => (car.has.mine ? loadJson<Mine>(fileOf(car, 'private/guide/mine.json')) : NOTHING));
+export const loadMine = perCar(async (car) => (car.has.mine ? loadTexts<Mine>(fileOf(car, 'private/guide/mine.json')) : NOTHING));

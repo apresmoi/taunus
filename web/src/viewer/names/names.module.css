@@ -145,8 +145,15 @@
   }
 }
 
-/* As wide as a plan on the sheet */
+/* As wide as a plan on the sheet, and no wider than what is left beside a spot */
 @media (max-width: 700px) {
+  .tag {
+    width: max-content;
+    max-width: 46vw;
+    line-height: 16px;
+    white-space: normal;
+  }
+
   .plan {
     max-width: 21vw;
     font-size: 12.5px;

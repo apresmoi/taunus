@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { useCar } from '../cars/car';
 import { asShown, useShown } from '../cars/shown';
 import { Finder } from '../features/find/Finder';
+import { inOther, LANG, t } from '../lang';
 import { classes } from '../ui/classes';
 import { useCover } from '../ui/covers';
 import { Menu, useCloseMenu } from '../ui/Menu';
@@ -28,20 +29,20 @@ interface TopBarProps {
 export function TopBar({ children, edge }: TopBarProps) {
   const car = useCar();
   const { pathname } = useLocation();
-  const pages = pagesOf(car);
+  const pages = pagesOf(car, t);
   const here = pathname.split('/').slice(2).join('/');
   const page = pageAt(pages, here);
   const parts = page?.parts ?? [];
   const addressOf = ({ path, at = car.id }: PageEntry) => asShown(`/${at}/${path}`);
   const sold = useShown((all) => all[car.id]);
-  const [name, years] = sold ? [sold.version.name, sold.version.years] : [car.name.replace(/ coupé| saloon/, ''), car.year];
+  const [name, years] = sold ? [sold.version.name, sold.version.years] : [car.name.replace(/ coupé| saloon| sedán/, ''), car.year];
   return (
     <>
       <header className={styles.bar} ref={useCover(edge)} data-rows={parts.length > 1 || children ? 2 : 1}>
-        <Link to={asShown(`/${car.id}`)} className={styles.name} title="To the whole car">
+        <Link to={asShown(`/${car.id}`)} className={styles.name} title={t('To the whole car')}>
           {name.startsWith('Taunus') ? name : `Taunus ${name}`} <span>{years}</span>
         </Link>
-        <nav className={styles.pages} aria-label="Pages">
+        <nav className={styles.pages} aria-label={t('Pages')}>
           {pages.map((one) => (
             <Link key={one.path} to={addressOf(one)} aria-current={one === page ? 'page' : undefined}>
               {one.name}
@@ -49,6 +50,7 @@ export function TopBar({ children, edge }: TopBarProps) {
           ))}
         </nav>
         <Finder key={car.id} />
+        <OtherLanguage className={styles.language}>{LANG === 'es' ? 'EN' : 'ES'}</OtherLanguage>
         {(parts.length > 1 || children) && (
           <div className={styles.second}>
             {parts.length > 1 && <Tabs label={page!.name} tabs={parts.map((part) => ({ to: addressOf(part), name: part.name }))} />}
@@ -56,20 +58,33 @@ export function TopBar({ children, edge }: TopBarProps) {
           </div>
         )}
       </header>
-      <nav className={styles.foot} aria-label="Pages" ref={useCover('bottom')}>
+      <nav className={styles.foot} aria-label={t('Pages')} ref={useCover('bottom')}>
         {pages.slice(0, IN_REACH).map((one) => (
           <Link key={one.path} to={addressOf(one)} aria-current={one === page ? 'page' : undefined}>
             <Icon name={one.path || 'car'} />
             {one.name}
           </Link>
         ))}
-        {pages.length > IN_REACH && (
-          <Menu name={<><Icon name="more" />More</>} lit={pages.indexOf(page!) >= IN_REACH} align="right">
-            <More pages={pages.slice(IN_REACH)} addressOf={addressOf} />
-          </Menu>
-        )}
+        <Menu name={<><Icon name="more" />{t('More')}</>} lit={pages.indexOf(page!) >= IN_REACH} align="right">
+          <More pages={pages.slice(IN_REACH)} addressOf={addressOf} />
+          <OtherLanguage>
+            <Icon name="language" />
+            {LANG === 'es' ? 'In English' : 'En castellano'}
+          </OtherLanguage>
+        </Menu>
       </nav>
     </>
+  );
+}
+
+/** Leads to the same page in the other language, which is a website of its own. */
+function OtherLanguage({ className, children }: { className?: string; children: ReactNode }) {
+  const here = useLocation();
+  const [lang, name] = LANG === 'es' ? ['en', 'This page in English'] : ['es', 'Esta página en castellano'];
+  return (
+    <a className={className} href={inOther(here)} lang={lang} hrefLang={lang} title={name} aria-label={name}>
+      {children}
+    </a>
   );
 }
 

@@ -4,12 +4,13 @@ import { Lost } from '../../app/Lost';
 import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { useCar } from '../../cars/car';
-import { type Answer, type AnswerLine, loadAnswers } from '../../data/answers';
+import { type Answer, type AnswerLine, type Answers, loadAnswers } from '../../data/answers';
 import { Sources } from '../../features/books/Sources';
+import { beside, localised, t } from '../../lang';
 import { classes } from '../../ui/classes';
 import styles from './DataPage.module.css';
 
-const OFTEN = { id: 'often', name: 'Needed most', es: 'lo más buscado' };
+const [OFTEN] = localised<Answers['groups'][number]>([{ id: 'often', name: 'Needed most', es: 'lo más buscado' }]);
 
 /** The figures from Ford's books, without having to open them. The address can name one of them. */
 export function DataPage() {
@@ -21,7 +22,7 @@ function Quick() {
   const { about, groups, specs } = use(loadAnswers(true));
   const { answer } = useParams();
   const list = useRef<HTMLElement>(null);
-  useTitle('Data');
+  useTitle(t('Data'));
   const parts = [OFTEN, ...groups].map((group) => ({ ...group, answers: specs.filter(({ often, group: id }) => (group === OFTEN ? often : id === group.id)) }));
   // One that is asked for is shown in its own group, among its neighbours.
   useEffect(() => {
@@ -31,7 +32,7 @@ function Quick() {
     <>
       <TopBar />
       <main className={styles.page}>
-        <nav className={styles.groups} aria-label="Groups">
+        <nav className={styles.groups} aria-label={t('Groups')}>
           {parts.map(({ id, name }) => (
             <button key={id} type="button" onClick={() => document.getElementById(`group-${id}`)!.scrollIntoView({ behavior: 'smooth' })}>
               {name}
@@ -40,13 +41,13 @@ function Quick() {
         </nav>
         <section ref={list} className={styles.list}>
           <header>
-            <h1>Quick answers</h1>
+            <h1>{t('Quick answers')}</h1>
             <p>{about}</p>
           </header>
-          {parts.map(({ id, name, es, answers }) => (
+          {parts.map(({ id, name, other, answers }) => (
             <section key={id} id={`group-${id}`} aria-label={name}>
               <h2>
-                {name} <small>{es}</small>
+                {name} <small>{beside(other)}</small>
               </h2>
               <div className={styles.cards}>
                 {answers.map((one) => (
@@ -61,12 +62,12 @@ function Quick() {
   );
 }
 
-function Card({ answer: { id, name, es, lines, say, doubt, part, order }, chosen, anchor }: { answer: Answer; chosen: boolean; anchor: boolean }) {
+function Card({ answer: { id, name, other, lines, say, doubt, part, order }, chosen, anchor }: { answer: Answer; chosen: boolean; anchor: boolean }) {
   const car = useCar();
   return (
     <article id={anchor ? id : undefined} className={classes(styles.card, chosen && styles.chosen)}>
       <h3>{name}</h3>
-      <p className="quiet">{es}</p>
+      {beside(other) && <p className="quiet">{beside(other)}</p>}
       {say && <p>{say}</p>}
       <dl>
         {inBlocks(lines).map(({ what, lines: these }) => (
@@ -87,7 +88,7 @@ function Card({ answer: { id, name, es, lines, say, doubt, part, order }, chosen
       {order && <Order {...order} />}
       {doubt && (
         <p className={styles.doubt}>
-          <b>Careful. </b>
+          <b>{t('Careful.')} </b>
           {doubt}
         </p>
       )}
@@ -95,7 +96,7 @@ function Card({ answer: { id, name, es, lines, say, doubt, part, order }, chosen
         <span>
           <Sources of={[...new Set(lines.map(({ source }) => source))]} />
         </span>
-        {part && <Link to={`/${car.id}?part=${part}`}>Show in 3D</Link>}
+        {part && <Link to={`/${car.id}?part=${part}`}>{t('Show in 3D')}</Link>}
       </footer>
     </article>
   );
@@ -128,7 +129,7 @@ function Order({ rows, front, caption }: NonNullable<Answer['order']>) {
         )}
       </svg>
       <figcaption>
-        {front === 'left' ? '← front of the car. ' : 'Front of the car →. '}
+        {front === 'left' ? t('← front of the car.') : t('Front of the car →.')}{' '}
         {caption}
       </figcaption>
     </figure>

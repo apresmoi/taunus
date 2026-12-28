@@ -1,10 +1,10 @@
 // Places to look at the car from.
 
-export interface View {
+import { localised, type Named } from '../../lang';
+
+export interface View extends Named {
   /** In an address: ?look=engine. */
   id: string;
-  name: string;
-  es: string;
   /** Degrees: 0 is from the front, 90 from the driver's side. */
   azimuth: number;
   /** Degrees from straight above. */
@@ -15,7 +15,7 @@ export interface View {
   open?: string;
 }
 
-export const VIEWS: View[] = [
+export const VIEWS: View[] = localised<View>([
   { id: 'engine', name: 'Engine bay', es: 'vano motor', azimuth: 14, polar: 40, at: { center: [0, 0.72, 1.3], radius: 0.7 }, open: 'hood' },
   { id: 'dashboard', name: 'Dashboard', es: 'tablero', azimuth: 182, polar: 68, at: { center: [0.14, 0.76, 0.5], radius: 0.3, farthest: 0.95 } },
   { id: 'cabin', name: 'Cabin', es: 'interior', azimuth: 112, polar: 64, at: { center: [0.15, 0.72, -0.1], radius: 0.62 }, open: 'driver-door' },
@@ -28,4 +28,4 @@ export const VIEWS: View[] = [
   { id: 'right', name: "Passenger's side", es: 'lado del acompañante', azimuth: -90, polar: 84 },
   { id: 'above', name: 'From above', es: 'desde arriba', azimuth: 90, polar: 3 },
   { id: 'below', name: 'From below', es: 'desde abajo', azimuth: 90, polar: 177 },
-];
+]);

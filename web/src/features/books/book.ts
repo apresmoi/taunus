@@ -1,5 +1,6 @@
 // The parts catalogue as tools/book.py prepared it: sections of drawings with the parts on them.
 
+import { FILES } from '../../lang';
 import { fileOf, perCar } from '../../cars/car';
 import { loadJson } from '../../data/json';
 import type { Callout, Picture } from './drawing';
@@ -128,7 +129,7 @@ export class Book {
 
   picture(page: number): Picture {
     const [width, height] = this.file.sizes[page];
-    return { url: `${import.meta.env.BASE_URL}books/parts/${page}.webp`, width, height, area: this.file.areas[page] ?? [0, 0, 1, 1] };
+    return { url: `${FILES}books/parts/${page}.webp`, width, height, area: this.file.areas[page] ?? [0, 0, 1, 1] };
   }
 
   private readPart(entry: PartEntry, section: Section): Part {

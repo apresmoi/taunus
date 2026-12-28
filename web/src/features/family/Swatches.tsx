@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { type Family, nameOf, type Sold, type Version } from '../../data/family';
+import { type Family, meaningOf, nameOf, type Sold, type Version } from '../../data/family';
+import { t } from '../../lang';
 import styles from './Swatches.module.css';
 
 interface SwatchesProps {
@@ -13,7 +14,7 @@ interface SwatchesProps {
 /** The paints of a version, to choose one. */
 export function Swatches({ family, version, chosen, onChoose }: SwatchesProps) {
   return (
-    <div className={styles.swatches} role="group" aria-label={`Colours of the ${version.name}`}>
+    <div className={styles.swatches} role="group" aria-label={t('Colours of the {version}', { version: version.name })}>
       {version.colours.map((id) => {
         const colour = family.colours[id];
         const second = colour.second ?? version.stripes?.[id] ?? colour.hex;
@@ -23,8 +24,8 @@ export function Swatches({ family, version, chosen, onChoose }: SwatchesProps) {
             type="button"
             className={styles.swatch}
             style={{ '--paint': colour.hex, '--second': second } as CSSProperties}
-            title={`${nameOf(colour)}, ${colour.en}`}
-            aria-label={`${nameOf(colour)}, ${colour.en}`}
+            title={[nameOf(colour), meaningOf(colour)].filter(Boolean).join(', ')}
+            aria-label={[nameOf(colour), meaningOf(colour)].filter(Boolean).join(', ')}
             aria-pressed={id === chosen}
             onClick={() => onChoose({ version, colour: id })}
           />

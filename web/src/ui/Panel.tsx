@@ -1,4 +1,5 @@
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { t } from '../lang';
 import { classes } from './classes';
 import { useCover } from './covers';
 import { isNarrow } from './narrow';
@@ -27,7 +28,7 @@ export function SidePanel({ label, place = '', children }: { label: string; plac
       }}
     >
       <button type="button" className={styles.size} onClick={() => setFull(!full)}>
-        {full ? 'Show it on the car' : 'Read on the whole screen'}
+        {full ? t('Show it on the car') : t('Read on the whole screen')}
       </button>
       {children}
     </section>
@@ -49,7 +50,7 @@ export function Card({ label, over = false, onClose, children }: { label: string
     // On a narrow window it lies at the bottom, and what it is about has to show above it.
     <section ref={useCover(isNarrow() ? 'bottom' : undefined)} className={classes(styles.panel, styles.card, over && styles.over)} aria-label={label}>
       {onClose && (
-        <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
+        <button type="button" className={styles.close} aria-label={t('Close')} onClick={onClose}>
           ×
         </button>
       )}

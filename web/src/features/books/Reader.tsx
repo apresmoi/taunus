@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { type ReactNode, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { classes } from '../../ui/classes';
 import { type Area, type Callout, Drawing, type Picture } from './drawing';
@@ -101,7 +102,7 @@ export function Reader(props: ReaderProps) {
           </div>
         </header>
         <div className={styles.stage}>
-          <div className={styles.drawing} ref={surface}>
+          <div className={styles.drawing} ref={surface} data-missing={t('This page could not be loaded.')}>
             <canvas ref={canvas} role="img" aria-label={description} />
             <div className={styles.spots} ref={spots} />
           </div>
@@ -109,11 +110,11 @@ export function Reader(props: ReaderProps) {
             <div className={styles.pages}>
               {buttons}
               {manual && (
-                <button type="button" aria-label="Turn the picture" title="Turn the picture" onClick={() => drawing.current!.turnPage()}>↻</button>
+                <button type="button" aria-label={t('Turn the picture')} title={t('Turn the picture')} onClick={() => drawing.current!.turnPage()}>↻</button>
               )}
             </div>
           )}
-          {strayed && <button type="button" className={styles.reset} onClick={() => drawing.current!.reset()}>Reset view</button>}
+          {strayed && <button type="button" className={styles.reset} onClick={() => drawing.current!.reset()}>{t('Reset view')}</button>}
           {note && <p className={styles.note}>{note}</p>}
         </div>
         <Divider onToggle={() => divide(share.current > 0.8 ? 0 : 0.92)} onDivide={divide} />
@@ -130,7 +131,7 @@ function Divider({ onToggle, onDivide }: { onToggle: () => void; onDivide: (shar
     <button
       type="button"
       className={styles.divider}
-      aria-label="Make the drawing larger or smaller"
+      aria-label={t('Make the drawing larger or smaller')}
       onClick={() => {
         if (!dragged.current) onToggle();
       }}

@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
+import { figure, t } from '../../lang';
 import { GEARS } from '../../viewer/car/drive';
 import { STROKES } from '../../viewer/car/markers';
 import { Note } from './Dock';
 import styles from './Running.module.css';
 import { useCarState, useViewer } from './viewer';
 
-const IN_ORDER = ['Intake', 'Compression', 'Power', 'Exhaust'];
+const IN_ORDER = [t('Intake'), t('Compression'), t('Power'), t('Exhaust')];
 
 /** While the engine runs: the gears, and what the colours mean. */
 export function Running() {
@@ -15,17 +16,17 @@ export function Running() {
   return (
     <div className={styles.running}>
       <Note className={styles.gears}>
-        <span>Gear</span>
+        <span>{t('Gear')}</span>
         {GEARS.map((one) => (
           <button key={one} type="button" aria-pressed={one === gear} onClick={() => engine.change(one)}>
             {one}
           </button>
         ))}
         <button type="button" aria-pressed={bare} onClick={() => engine.setBare(!bare)}>
-          Without the car
+          {t('Without the car')}
         </button>
         <button type="button" onClick={() => engine.run(false)}>
-          Stop
+          {t('Stop')}
         </button>
       </Note>
       {gear ? (
@@ -47,6 +48,6 @@ export function Running() {
 
 /** What a gear does, in words. */
 function meaningOf(ratios: { shaft: number; wheels: number } | null): string {
-  if (!ratios) return 'In neutral these gears turn, but nothing reaches the wheels. A noise that stops when you press the clutch comes from here.';
-  return `Lit up: what carries the power. The engine turns ${ratios.shaft.toFixed(2)} times for one turn of the shaft, and ${ratios.wheels.toFixed(1)} times for one of the wheels.`;
+  if (!ratios) return t('In neutral these gears turn, but nothing reaches the wheels. A noise that stops when you press the clutch comes from here.');
+  return t('Lit up: what carries the power. The engine turns {shaft} times for one turn of the shaft, and {wheels} times for one of the wheels.', { shaft: figure(ratios.shaft, 2), wheels: figure(ratios.wheels, 1) });
 }

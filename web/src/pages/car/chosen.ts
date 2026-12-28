@@ -4,6 +4,7 @@
 
 import type { Guide, GuidePart } from '../../data/guide';
 import type { PartInfo } from '../../features/parts/PartCard';
+import { t } from '../../lang';
 import { keyOf } from '../../viewer/car/apart';
 import type { CarPart } from '../../viewer/car/car-scene';
 import type { CarViewer } from '../../viewer/car/car-viewer';
@@ -20,20 +21,20 @@ export interface Chosen {
 }
 
 const SIZES: Record<string, string> = {
-  manual: 'True to size, from the workshop manual',
-  catalogue: 'True to size, from the parts catalogue',
-  scan: 'Measured on a real car',
-  drawing: "Proportions from Ford's drawing",
-  estimated: 'Size estimated',
+  manual: t('True to size, from the workshop manual'),
+  catalogue: t('True to size, from the parts catalogue'),
+  scan: t('Measured on a real car'),
+  drawing: t("Proportions from Ford's drawing"),
+  estimated: t('Size estimated'),
 };
 
 export function chosenIn(address: URLSearchParams, viewer: CarViewer, guide: Guide): Chosen | null {
   const whole = address.has('whole') && viewer.scene.whole(address.get('whole')!);
   if (whole) {
-    const { assembly: { name, es }, parts } = whole;
+    const { assembly: { name, other }, parts } = whole;
     const [main] = parts;
     // What is known about its main part alone is not about all of it.
-    const info = { ...describe({ ...main, name, es }, guide.parts.find((other) => isSame(other, main))), node: undefined };
+    const info = { ...describe({ ...main, name, other }, guide.parts.find((one) => isSame(one, main))), node: undefined };
     return { info, mark: viewer.markOf(parts, name), part: main };
   }
   const key = address.get('part') ?? address.get('kind');
@@ -53,7 +54,7 @@ function describe(part: CarPart, known?: GuidePart): PartInfo {
     group: part.group,
     id: known?.id ?? part.id,
     name: part.name,
-    es: part.es,
+    other: part.other,
     catalogue: part.catalogue ?? known?.catalogue,
     size: SIZES[part.exact ?? ''],
   };

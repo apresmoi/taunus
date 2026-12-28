@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { type ReactNode, useLayoutEffect, useRef } from 'react';
 import { useCover } from '../../ui/covers';
 import styles from './EnginePage.module.css';
@@ -20,7 +21,7 @@ export function ModelList<Entry extends { name: string }>({ label, entries, chos
   }, [chosen]);
 
   return (
-    <nav ref={cover} className={styles.list} aria-label={label} onPointerLeave={() => onPoint?.(null)}>
+    <nav ref={cover} className={styles.list} aria-label={label === 'Parts' ? t('Parts') : t('Noises')} onPointerLeave={() => onPoint?.(null)}>
       {entries.map((entry, index) => (
         <button
           key={index}

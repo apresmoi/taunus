@@ -1,3 +1,4 @@
+import { figure, t } from '../../lang';
 import { type RefObject, useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
@@ -8,7 +9,6 @@ import { classes } from '../../ui/classes';
 import {
   actionLocks,
   choiceWarning,
-  hasOutsideFeedback,
   limitsFor,
   matchedOutcomes,
   readingFeedback,
@@ -84,7 +84,7 @@ export function ReadingsForm({ step, guide, mixture, book, sectionRef, onRecord,
 
   return (
     <section ref={sectionRef} className={styles.readings} tabIndex={-1}>
-      <h2>Readings</h2>
+      <h2>{t('Readings')}</h2>
       {orderedReadings(step).map((reading) => (
         <ReadingField
           key={reading.id}
@@ -98,7 +98,7 @@ export function ReadingsForm({ step, guide, mixture, book, sectionRef, onRecord,
             updateDraft({ ...attempt, fields: { ...attempt.fields, [reading.id]: nextField } });
           }}
           onChangeUnit={(nextUnit) => {
-            const nextField = convertFieldUnit(reading, attempt.fields[reading.id], nextUnit);
+            const nextField = convertFieldUnit(step, reading, attempt.fields[reading.id], nextUnit);
             updateDraft({ ...attempt, fields: { ...attempt.fields, [reading.id]: nextField } });
           }}
           onToggleChoice={(slotIndex, optionId) => handleChoice(reading, slotIndex, optionId)}
@@ -112,7 +112,7 @@ export function ReadingsForm({ step, guide, mixture, book, sectionRef, onRecord,
       </div>
 
       <details className={styles.other}>
-        <summary>Compare all outcomes</summary>
+        <summary>{t('Compare all outcomes')}</summary>
         {step.outcomes.map((outcome) => (
           <div key={outcome.id}>
             <label className={styles.tick}>
@@ -130,34 +130,34 @@ export function ReadingsForm({ step, guide, mixture, book, sectionRef, onRecord,
       </details>
 
       <label className={styles.noteLabel}>
-        Notes
+        {t('Notes')}
         <textarea
           rows={2}
-          placeholder="Conditions, changes or symptoms"
+          placeholder={t('Conditions, changes or symptoms')}
           value={attempt.notes}
           onChange={(event) => onRecord({ ...attempt, notes: event.target.value })}
         />
       </label>
 
-      <h3>Save this check</h3>
+      <h3>{t('Save this check')}</h3>
       <div className={styles.actions}>
         <button type="button" className={styles.pass} disabled={locks.good} onClick={() => finish('Good')}>
-          Good
+          {t('Good')}
         </button>
         <button type="button" className={styles.repair} onClick={() => finish('Needs work')}>
-          Needs work
+          {t('Needs work')}
         </button>
         <button type="button" disabled={locks.save} onClick={() => finish('To do')}>
-          Save pending
+          {t('Save pending')}
         </button>
         <button type="button" disabled={locks.skip} onClick={() => finish('Skipped')}>
-          Skip
+          {t('Skip')}
         </button>
       </div>
 
       {history.length > 0 && (
         <>
-          <h3>Earlier checks</h3>
+          <h3>{t('Earlier checks')}</h3>
           {history.map((item, index) => (
             <LogEntry key={`${item.date}-${index}`} step={step} attempt={item} />
           ))}
@@ -189,16 +189,16 @@ function ReadingField({
   onToggleChoice,
 }: ReadingFieldProps) {
   const field = attempt.fields[reading.id];
-  const scale = unitsOf(reading);
+  const scale = unitsOf(step, reading);
   const unitNames = Object.keys(scale);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const scrollFeedback = useRef(false);
 
-  const notes = reading.options ? [] : readingFeedback(step, reading, attempt, mixture);
-  const warning = reading.options ? choiceWarning(reading, attempt) : '';
-  const feedbackText = reading.options ? warning : notes.join(' · ');
-  const outside = reading.options ? reading.id === 'movement' : hasOutsideFeedback(notes);
-  const limits = limitsFor(reading, attempt);
+  const { notes, outside } = reading.options
+    ? { notes: [choiceWarning(reading, attempt)], outside: reading.id === 'movement' }
+    : readingFeedback(step, reading, attempt, mixture);
+  const feedbackText = notes.join(' · ');
+  const limits = limitsFor(reading, attempt, mixture);
   const activeRow = reading.id === 'lambda' ? windowFor(mixture, attempt) : undefined;
   const isNeedle = reading.id === 'needle';
 
@@ -214,7 +214,7 @@ function ReadingField({
         <strong>{reading.name}</strong>
         {unitNames.length > 1 ? (
           <select
-            aria-label={`${reading.name} unit`}
+            aria-label={t('{name} unit', { name: reading.name })}
             value={field.unit}
             onChange={(event) => onChangeUnit(event.target.value)}
           >
@@ -225,14 +225,16 @@ function ReadingField({
             ))}
           </select>
         ) : (
-          field.unit && <span className="quiet">{field.unit}</span>
+          reading.unit && <span className="quiet">{reading.unit}</span>
         )}
       </div>
 
       <div className={reading.options ? styles.observation : styles.numbers}>
         {field.values.map((value, index) => {
           const slotLabel =
-            reading.scope === 'single' ? '' : `${reading.scope === 'cylinder' ? 'Cyl. ' : 'Barrel '}${index + 1}`;
+            reading.scope === 'single' ? '' : reading.scope === 'cylinder'
+              ? t('Cyl. {n}', { n: figure(index + 1) })
+              : t('Barrel {n}', { n: figure(index + 1) });
           if (reading.options) {
             return (
               <div key={index} className={styles.slot}>
@@ -299,7 +301,7 @@ function OutcomeExplanation({ outcome, guide }: { outcome: Outcome; guide: Guide
   const car = useCar();
   return (
     <div className={outcome.stop ? styles.caution : styles.meaning}>
-      <strong>{outcome.stop ? `Stop. ${outcome.next}` : outcome.means}</strong>
+      <strong>{outcome.stop ? t('Stop. {next}', { next: outcome.next }) : outcome.means}</strong>
       <p>{outcome.stop ? outcome.means : outcome.next}</p>
       <div className={styles.related}>
         {outcome.problems.map((id) => (
@@ -309,7 +311,7 @@ function OutcomeExplanation({ outcome, guide }: { outcome: Outcome; guide: Guide
         ))}
         {outcome.parts.map((id) => (
           <Link key={`part-${id}`} to={`/${car.id}/?part=${id}`} target="_blank" rel="noreferrer">
-            {guide.parts.find((part) => part.id === id)?.es ?? id}
+            {guide.parts.find((part) => part.id === id)?.name ?? id}
           </Link>
         ))}
       </div>

@@ -1,3 +1,4 @@
+import { inShops, t } from '../../lang';
 import type { Catalogue, Program, Step } from '../../data/tuning';
 import { type Book, missingTools, stepState } from './log';
 import { engineState, slotsOf, stepNumber } from './readings';
@@ -16,19 +17,19 @@ export function Worksheet({ program, catalogue, steps, book }: WorksheetProps) {
   const printable = steps.filter(
     (step) => !missingTools(book, step).length && !['Good', 'Skipped'].includes(stepState(book, step)),
   );
-  const toolName = (id: string) => catalogue.tools.find((tool) => tool.id === id)!.es;
+  const toolName = (id: string) => inShops(catalogue.tools.find((tool) => tool.id === id)!);
 
   return (
     <section className={styles.paper}>
-      <h1>Taunus 2.3 SP · Date ______________</h1>
+      <h1>{t('Taunus 2.3 SP · Date ______________')}</h1>
       <p>{program.intro[1]}</p>
       {printable.length === 0 ? (
-        <p>No pending checks with these tools.</p>
+        <p>{t('No pending checks with these tools.')}</p>
       ) : (
         printable.map((step) => (
           <section key={step.id}>
             <h2>{`${stepNumber(steps, step)} · ${step.title}`}</h2>
-            <p>{`Engine ${engineState(step)} · ${step.tools.map(toolName).join(', ')}`}</p>
+            <p>{t('Engine {state} · {tools}', { state: engineState(step), tools: step.tools.map(toolName).join(', ') })}</p>
             <SafetyWarnings book={book} steps={steps} step={step} />
             {step.care && <strong>{step.care}</strong>}
             <ol>
@@ -42,7 +43,7 @@ export function Worksheet({ program, catalogue, steps, book }: WorksheetProps) {
               </p>
             ))}
             <p className={styles.writing}>
-              Notes ___________________________________________________________________
+              {t('Notes')} ___________________________________________________________________
             </p>
           </section>
         ))

@@ -2407,7 +2407,7 @@
       "Open the throttle quickly by hand and watch the small nozzles."
      ],
      "good": "Strong jets of petrol, at once. Petrol is there. If the spark is good too, go on with the timing belt.",
-     "bad": "No jets: the bowl is empty. Put five litres into the tank first, because the gauge can lie. Then check the pump.",
+     "bad": "No jets: most likely the bowl is empty. Put five litres into the tank first, because the gauge can lie. Then check the pump.",
      "fix": "",
      "care": "No flames, and don't bend over the carburettor while someone turns the starter. It can spit fire.",
      "source": [
@@ -3508,8 +3508,8 @@
      "part": "vacuum-advance",
      "do": [
       "Engine off. Look for a round flat capsule with a thin hose on the side of the distributor.",
-      "Take the cap off. Pull the hose off at the carburettor's end and suck on it.",
-      "Hold the suction with your tongue for ten seconds."
+      "Take the cap off. Pull the hose off at the carburettor's end and draw the air out of it with a hand vacuum pump or a large syringe.",
+      "Hold the vacuum for ten seconds."
      ],
      "good": "The plate in the distributor turns as you suck, and the suction holds.",
      "bad": "Nothing moves, or the suction is lost. The hose or the capsule's diaphragm leaks.",
@@ -4255,7 +4255,7 @@
      ],
      "good": "It slides without sticking, springs back by itself, turns freely one way only, and its teeth are whole.",
      "bad": "It sticks or comes back slowly, turns freely both ways or neither, or its teeth are chewed.",
-     "fix": "If it only sticks, clean the shaft with its spiral grooves and put a drop of thin oil on it, no grease. Otherwise replace the gear with its clutch. Shops call it impulsor de arranque or bendix, and list it for the Taunus and Sierra 2.3. Have the bushes and brushes looked at as well, because this starter also turns too slowly after a pause.",
+     "fix": "If it only sticks, clean the shaft with its spiral grooves and put a drop of thin oil on it, no grease. Otherwise replace the gear with its clutch. Shops call it impulsor de arranque or bendix, and list it for the Taunus and Sierra 2.3. Have the bushes and brushes looked at as well, above all if the starter also turns slowly.",
      "care": "Put the car safely on stands before you go under it. The starter is heavy: support it before the last bolt comes out.",
      "source": [
       "general"
@@ -5253,7 +5253,7 @@
     "escape roto",
     "huele a escape"
    ],
-   "stop": "Exhaust gas kills without a warning smell. Don't run the engine in a garage, and until the leak is repaired drive only with a window open.",
+   "stop": "Exhaust gas kills without a warning smell. Don't run the engine in a garage, and repair the leak before you use the car again. If it has to be moved, open the windows and leave the heater fan off.",
    "first": "Listen from outside at a cold start, once at the engine and once along the car. A sharp puffing in the engine bay comes from the headers. A deep roar under the floor comes from the pipe or a silencer.",
    "checks": [
     {
@@ -5325,13 +5325,13 @@
      "name": "Can fumes get into the car?",
      "part": "heater-box",
      "do": [
-      "Engine idling, bonnet closed, car in the open. Sit inside with the windows shut and the fan on for one minute.",
+      "Engine idling, bonnet closed, car in the open. Let the heater fan run for one minute with the windows shut and nobody inside. Then open a door and smell.",
       "Look for open holes in the bulkhead round wires and pipes."
      ],
      "good": "No smell inside.",
      "bad": "It smells of exhaust. The heater sucks its air from the back of the engine bay.",
-     "fix": "Keep the heater fan off and a window open until the exhaust is tight. Close the holes with rubber grommets.",
-     "care": "Get out at once if you feel dizzy or get a headache.",
+     "fix": "Repair the exhaust before you use the car again. If it has to be moved until then, open the windows and leave the heater fan off. Close the holes with rubber grommets.",
+     "care": "Don't sit inside during the test. Go into the fresh air at once if you feel dizzy or get a headache.",
      "source": [
       "general"
      ]
@@ -6479,7 +6479,7 @@
       "Key at II, engine off. The oil lamp in the dashboard should light, and the gauge in the console should read zero.",
       "If the oil gauge sender is disconnected, identify its wire from the diagram first. Key at II, engine off, connect the confirmed gauge wire to earth through a small 12 V bulb. If the needle moves, switch off and reconnect it."
      ],
-     "good": "Lamp on and gauge at zero before the start. A brief flicker of the lamp under hard braking is harmless, but steady light while running means stop.",
+     "good": "Lamp on and gauge at zero before the start. The owner's manual calls a brief flicker of the lamp under hard braking harmless, but check the oil level then. A steady light while running means stop.",
      "bad": "The gauge shows something with the engine off, or it stays at zero with the engine running because the sender has no wire. If the lamp doesn't light, its bulb is dead or it isn't connected: then nothing warns you.",
      "fix": "Replace the sender if it leaks or reads wrong. Screw it in with 1.1 to 2.4 kgm (manual, page 115).",
      "care": "",

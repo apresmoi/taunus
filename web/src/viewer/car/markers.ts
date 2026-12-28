@@ -1,6 +1,7 @@
 // How parts look that are not shown as they are: lit up, under suspicion, see-through, or as Ford had them.
 
 import { Color, DoubleSide, ShaderMaterial } from 'three';
+import { t } from '../../lang';
 import { type Look, PLAIN } from '../look/surface';
 
 const ORANGE = 0xff7f45; // --accent in base.css
@@ -12,10 +13,10 @@ function marker(color: number, glow: number, roughness: number, opacity = 1): Lo
 
 /** What the pistons of the running engine are coloured by, in order from when their cylinder fires. */
 export const STROKES = [
-  { name: 'Power', color: 0xe4572e },
-  { name: 'Exhaust', color: 0x5f646b },
-  { name: 'Intake', color: 0x3d8fd1 },
-  { name: 'Compression', color: 0xf0b93a },
+  { name: t('Power'), color: 0xe4572e },
+  { name: t('Exhaust'), color: 0x5f646b },
+  { name: t('Intake'), color: 0x3d8fd1 },
+  { name: t('Compression'), color: 0xf0b93a },
 ].map((stroke) => ({ ...stroke, look: marker(stroke.color, 0, 0.8) }));
 
 export const MARKERS = {

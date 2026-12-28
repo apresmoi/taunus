@@ -1,6 +1,7 @@
 // What can be opened on the car, and how it moves.
 
 import { MathUtils, Vector3 } from 'three';
+import { localised, type Named } from '../../lang';
 
 const { degToRad, smoothstep } = MathUtils;
 
@@ -15,10 +16,8 @@ export interface Hinge {
 /** How far something is open at a moment of its movement. Both go from 0 to 1. */
 export type Path = (moment: number) => number;
 
-export interface Opening {
+export interface Opening extends Named {
   id: string;
-  name: string;
-  es: string;
 }
 
 interface Plan extends Opening {
@@ -49,7 +48,7 @@ const REAR_WINDOW = hinge([0.765, 0.92, -0.53], [-0.155, 0.327, 0], -5);
 const SEAT = hinge([0, 0.47, -0.17], [1, 0, 0], 42);
 const GLASS = /^(glass|chrome)$/;
 
-export const OPENINGS: Plan[] = [
+export const OPENINGS: Plan[] = localised<Plan>([
   {
     id: 'hood',
     name: 'Hood',
@@ -61,14 +60,14 @@ export const OPENINGS: Plan[] = [
     partner: (moment) => smoothstep(moment, 0.5, 0.9),
   },
   { id: 'boot', name: 'Boot', es: 'baúl', like: 'boot-lid', moves: [{ nodes: /^boot-latch$/, hinge: hinge([0, 1.062, -1.8], [1, 0, 0], 62) }] },
-  { id: 'driver-door', name: "Driver's door", es: 'puerta', like: 'driver-door' },
-  { id: 'passenger-door', name: "Passenger's door", es: 'puerta', like: 'passenger-door' },
-  { id: 'driver-window', name: "Driver's window", es: 'ventanilla', moves: [{ nodes: /^driver-door-window$/, material: /^glass$/, hinge: WINDOW }] },
-  { id: 'passenger-window', name: "Passenger's window", es: 'ventanilla', moves: [{ nodes: /^passenger-door-window$/, material: /^glass$/, hinge: mirrored(WINDOW) }] },
+  { id: 'driver-door', name: "Driver's door", es: 'puerta del conductor', like: 'driver-door' },
+  { id: 'passenger-door', name: "Passenger's door", es: 'puerta del acompañante', like: 'passenger-door' },
+  { id: 'driver-window', name: "Driver's window", es: 'ventanilla del conductor', moves: [{ nodes: /^driver-door-window$/, material: /^glass$/, hinge: WINDOW }] },
+  { id: 'passenger-window', name: "Passenger's window", es: 'ventanilla del acompañante', moves: [{ nodes: /^passenger-door-window$/, material: /^glass$/, hinge: mirrored(WINDOW) }] },
   {
     id: 'rear-windows',
     name: 'Rear side windows',
-    es: 'ventanillas',
+    es: 'ventanillas traseras',
     moves: [
       { nodes: /^rear-side-window-left$/, material: GLASS, hinge: REAR_WINDOW },
       { nodes: /^rear-side-window-right$/, material: GLASS, hinge: mirrored(REAR_WINDOW) },
@@ -76,5 +75,5 @@ export const OPENINGS: Plan[] = [
   },
   { id: 'fuel-flap', name: 'Fuel flap', es: 'tapa de nafta', moves: [{ nodes: /^fuel-flap$/, hinge: hinge([-0.842, 0.75, -1.764], [0, 1, 0], 95) }] },
   { id: 'glovebox', name: 'Glovebox', es: 'guantera', moves: [{ nodes: /^glovebox-lid$/, hinge: hinge([-0.32, 0.778, 0.52], [-1, 0, 0], 70) }] },
-  { id: 'front-seats', name: 'Front seats', es: 'asientos', moves: [{ nodes: /^front-(headrest|seat-backrest)/, hinge: SEAT }] },
-];
+  { id: 'front-seats', name: 'Front seats', es: 'asientos delanteros', moves: [{ nodes: /^front-(headrest|seat-backrest)/, hinge: SEAT }] },
+]);

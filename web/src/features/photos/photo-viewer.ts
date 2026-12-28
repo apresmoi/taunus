@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { addCanvas } from '../../viewer/canvas';
 import { Covers } from '../../viewer/covers';
@@ -28,7 +29,7 @@ export function usePhotoViewer<Viewer extends { dispose(): void }>(
         active = create(canvas, covers, photoCovers);
         setViewer(active);
       } catch {
-        setFailure('This browser could not start 3D graphics (WebGL).');
+        setFailure(t('This browser could not start 3D graphics (WebGL).'));
       }
     });
     return () => {

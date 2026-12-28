@@ -1,3 +1,4 @@
+import { figure, t } from '../../lang';
 import { useMemo } from 'react';
 import type { Ware } from '../../data/shop';
 import { classes } from '../../ui/classes';
@@ -26,7 +27,7 @@ export function CatalogueContents({ book, shop, section, chosen, onMove }: Catal
         type="button"
         data-section
         className={classes(reader.group, lone && reader.lone, other && reader.other)}
-        title={other ? 'Not for this car' : undefined}
+        title={other ? t('Not for this car') : undefined}
         aria-current={group === section || undefined}
         onClick={() => onMove({ page: firstPage(group) })}
       >
@@ -43,15 +44,15 @@ export function CatalogueContents({ book, shop, section, chosen, onMove }: Catal
   const current = section && book.chapters.find(({ sections }) => sections.includes(section))?.name;
   return (
     <Contents
-      label="Search the parts by name or number"
-      placeholder="Thermostat, termostato, 8575…"
+      label={t('Search the parts by name or number')}
+      placeholder={t('Thermostat, termostato, 8575…')}
       groups={groups}
       current={current}
       section={section}
       listClass={styles.list}
       results={(query) => {
         const { sections, parts } = search.find(query, section);
-        if (!sections.length && !parts.length) return <p className="quiet">Nothing found. Try one word of the name, in English or Spanish, or a piece of the part number.</p>;
+        if (!sections.length && !parts.length) return <p className="quiet">{t('Nothing found. Try one word of the name, in English or Spanish, or a piece of the part number.')}</p>;
         return (
           <>
             {sections.slice(0, 5).map((group) => row(group))}
@@ -68,12 +69,12 @@ export function CatalogueContents({ book, shop, section, chosen, onMove }: Catal
                   onClick={() => onMove({ page: book.drawingOf(part) ?? firstPage(part.section), figure: part.figure || undefined })}
                 >
                   <b>{part.name}</b>
-                  <span className={classes(styles.number, styles[fits])}>{fits === 'no' ? 'not for this car' : number}</span>
+                  <span className={classes(styles.number, styles[fits])}>{fits === 'no' ? t('not for this car') : number}</span>
                   <small>{`${part.spanish} · ${part.section.name}${part.figure && `, ${part.figure.replace('-', '–')}`}`}</small>
                 </button>
               );
             })}
-            {parts.length > 60 && <p className="quiet">And {parts.length - 60} more. Another word narrows it down.</p>}
+            {parts.length > 60 && <p className="quiet">{t('And {n} more. Another word narrows it down.', { n: figure(parts.length - 60) })}</p>}
           </>
         );
       }}

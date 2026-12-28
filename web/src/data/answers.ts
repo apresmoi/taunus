@@ -1,7 +1,8 @@
 // The figures that are looked up again and again, from Ford's books. docs/specs.json has them, and docs/specs.md says
 // how. They hold for the Argentine Taunus as a whole, so they are the same for every car.
 
-import { loadJson } from './json';
+import { FILES } from '../lang';
+import { loadTexts } from './json';
 
 export interface AnswerLine {
   what: string;
@@ -17,7 +18,8 @@ export interface Answer {
   id: string;
   group: string;
   name: string;
-  es: string;
+  /** In the other language. */
+  other: string;
   /** Other words that people search for. */
   also?: string[];
   /** Whether it is among those that are needed most. */
@@ -35,7 +37,7 @@ export interface Answer {
 
 export interface Answers {
   about: string;
-  groups: { id: string; name: string; es: string }[];
+  groups: { id: string; name: string; other: string }[];
   specs: Answer[];
 }
 
@@ -45,7 +47,7 @@ let loading: Promise<Answers> | null = null;
 
 export function loadAnswers(there: boolean): Promise<Answers> {
   if (!there) return Promise.resolve(NONE);
-  loading ??= loadJson<Answers>(`${import.meta.env.BASE_URL}specs.json`);
+  loading ??= loadTexts<Answers>(`${FILES}specs.json`);
   loading.catch(() => (loading = null));
   return loading;
 }

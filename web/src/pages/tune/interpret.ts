@@ -1,7 +1,8 @@
 // Rules that turn tuning readings and choices into feedback, warnings and matched outcomes.
 
+import { figure, t } from '../../lang';
 import type { Limit, Mixture, MixtureRow, Reading, Step } from '../../data/tuning';
-import { type Attempt, compareToLimit, parseDecimal, roundValue, unitsOf } from './readings';
+import { type Attempt, compareToLimit, displayUnit, displayValue, parseDecimal, roundValue, unitsOf } from './readings';
 
 /**
  * Only suggests an outcome when a choice has a direct match. The owner can add other observations,
@@ -85,34 +86,34 @@ export function windowFor(mixture: Mixture, attempt: Attempt): MixtureRow | unde
   return mixture.table.find((row) => row.id === attempt.fields.window?.values[0]);
 }
 
-export function limitsFor(reading: Reading, attempt: Attempt): Limit[] {
-  return reading.id === 'lambda'
-    ? reading.limits.filter((limit) => limit.label.startsWith(`${attempt.fields.window.values[0]} — `))
-    : reading.limits;
+export function limitsFor(reading: Reading, attempt: Attempt, mixture: Mixture): Limit[] {
+  if (reading.id !== 'lambda') return reading.limits;
+  const index = mixture.table.findIndex((row) => row.id === attempt.fields.window.values[0]);
+  return reading.limits[index] ? [reading.limits[index]] : [];
 }
 
 function advice(step: Step, reading: Reading, high: boolean): string | undefined {
   const next = (id: string) => step.outcomes.find((outcome) => outcome.id === id)?.next;
   switch (step.id) {
     case 'compression':
-      return reading.id === 'spread' ? next('uneven') : 'Repeat and compare all four cylinders.';
+      return reading.id === 'spread' ? next('uneven') : t('Repeat and compare all four cylinders.');
     case 'base-timing':
-      return reading.id === 'speed' ? 'Set 700 rpm before checking timing.' : next('off');
+      return reading.id === 'speed' ? t('Set 700 rpm before checking timing.') : next('off');
     case 'alternator-output':
       if (reading.id === 'ripple') return next('ripple');
       break;
     case 'oil-pressure':
-      return high ? next('high') : 'Verify the gauge. Stop if pressure falls away or the warning stays on.';
+      return high ? next('high') : t('Verify the gauge. Stop if pressure falls away or the warning stays on.');
     case 'warm-up':
-      return high ? 'Watch the trend. Stop if it keeps climbing.' : next('cold');
+      return high ? t('Watch the trend. Stop if it keeps climbing.') : next('cold');
     case 'manifold-vacuum':
-      return 'Check the port, altitude and needle pattern.';
+      return t('Check the port, altitude and needle pattern.');
     case 'vacuum-idle':
-      return 'Find the smooth peak and reset speed to 700 rpm.';
+      return t('Find the smooth peak and reset speed to 700 rpm.');
     case 'final-recheck':
-      return 'Repeat at the same temperature with A/C off.';
+      return t('Repeat at the same temperature with A/C off.');
     case 'spark-and-module':
-      return reading.id === 'gap' ? 'Check the plug type and reset the gap.' : next('all-weak');
+      return reading.id === 'gap' ? t('Check the plug type and reset the gap.') : next('all-weak');
     case 'exhaust-pressure':
       return next('restricted');
     case 'wideband-install':
@@ -123,38 +124,44 @@ function advice(step: Step, reading: Reading, high: boolean): string | undefined
   return next(high ? 'high' : 'low');
 }
 
-export function readingFeedback(step: Step, reading: Reading, attempt: Attempt, mixture: Mixture): string[] {
+export function readingFeedback(step: Step, reading: Reading, attempt: Attempt, mixture: Mixture) {
   const { values, unit, original } = attempt.fields[reading.id];
-  if (!values.some(Boolean)) return [];
-  const scale = unitsOf(reading);
+  if (!values.some(Boolean)) return { notes: [], outside: false };
+  const scale = unitsOf(step, reading);
   const numbers = values.map((text, index) => original?.[index] ?? parseDecimal(text) / scale[unit]);
-  if (numbers.some((number, index) => values[index] && !Number.isFinite(number))) return ['Enter a number.'];
-  const limit = limitsFor(reading, attempt)[0];
-  if (!limit) return ['Choose a test window first.'];
+  if (numbers.some((number, index) => values[index] && !Number.isFinite(number))) return { notes: [t('Enter a number.')], outside: true };
+  const limit = limitsFor(reading, attempt, mixture)[0];
+  if (!limit) return { notes: [t('Choose a test window first.')], outside: false };
   if (reading.id === 'idle-lambda' && attempt.fields.sensor.values[0] !== 'ready') {
-    return ['Confirm a steady, warm sensor first.'];
+    return { notes: [t('Confirm a steady, warm sensor first.')], outside: true };
   }
   const notes: string[] = [];
   const results = new Set<string>();
   numbers.forEach((number, index) => {
     if (!Number.isFinite(number)) return;
-    let result = compareToLimit(number, limit);
+    let result: ReturnType<typeof compareToLimit> | 'Confirm' = compareToLimit(number, limit);
     if (reading.id === 'ripple' && number === limit.max) result = 'Confirm';
     if (!result) return;
-    const extra = reading.unit === 'λ' && result !== 'In range' ? (result === 'Low' ? ' · rich' : ' · lean') : '';
-    notes.push((numbers.length > 1 ? `#${index + 1} ` : '') + result + extra);
+    const lambda = reading.id === 'lambda' || reading.id === 'idle-lambda';
+    const label = {
+      Low: lambda ? t('Low · rich') : t('Low'),
+      High: lambda ? t('High · lean') : t('High'),
+      Confirm: t('Confirm'),
+      'In range': t('In range'),
+    }[result];
+    notes.push(numbers.length > 1 ? t('#{n} {label}', { n: figure(index + 1), label }) : label);
     results.add(result);
   });
   const filled = numbers.filter(Number.isFinite);
   if (filled.length > 1) {
     const spread = Math.max(...filled) - Math.min(...filled);
-    notes.push(`Spread ${roundValue(spread * scale[unit])} ${unit}`);
+    notes.push(t('Spread {value} {unit}', { value: displayValue(roundValue(spread * scale[unit])), unit: displayUnit(step, reading, unit) }));
     if (
       reading.id === 'dry-pressure' &&
       compareToLimit(spread, step.readings.find((field) => field.id === 'spread')!.limits[0]) === 'High'
     ) {
-      notes.push('Uneven against the older reference. Repeat, then check leak-down.');
-      return notes;
+      notes.push(t('Uneven against the older reference. Repeat, then check leak-down.'));
+      return { notes, outside: true };
     }
   }
   for (const result of results) {
@@ -162,16 +169,12 @@ export function readingFeedback(step: Step, reading: Reading, attempt: Attempt, 
     const next = reading.id === 'lambda' ? windowFor(mixture, attempt)?.check : advice(step, reading, result === 'High');
     if (next && !notes.includes(next)) notes.push(next);
   }
-  return notes;
-}
-
-export function hasOutsideFeedback(notes: string[]): boolean {
-  return notes.some((note) => /Low|High|Uneven|Confirm|Enter/.test(note));
+  return { notes, outside: [...results].some((result) => result !== 'In range') };
 }
 
 export function choiceWarning(reading: Reading, attempt: Attempt): string {
   if (reading.id === 'movement' && attempt.fields.movement?.values[0] === 'stuck') {
-    return 'Stop. Check throttle return before starting.';
+    return t('Stop. Check throttle return before starting.');
   }
   return '';
 }

@@ -1,6 +1,7 @@
 // The car that the pages are about, and its files.
 
 import { createContext, useContext } from 'react';
+import { FILES } from '../lang';
 import type { Car } from './types';
 
 export const CarContext = createContext<Car | null>(null);
@@ -17,7 +18,7 @@ const SHARED = /^(guide|circuits|search|shop|tuning|private\/books)\//;
 
 /** The address of one of a car's files. */
 export function fileOf({ id, base }: Car, file: string): string {
-  return `${import.meta.env.BASE_URL}cars/${base && SHARED.test(file) ? base : id}/${file}`;
+  return `${FILES}cars/${base && SHARED.test(file) ? base : id}/${file}`;
 }
 
 /** Makes something out of a car's files, once for each car. After a failure it can be tried again. */

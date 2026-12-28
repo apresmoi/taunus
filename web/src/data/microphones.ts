@@ -2,7 +2,7 @@
 
 import { createStore } from 'zustand/vanilla';
 import { fileOf, perCar } from '../cars/car';
-import { loadJson } from './json';
+import { loadJson, loadTexts } from './json';
 
 /** A spot on the car in metres, and the way out of the surface there. */
 export interface Spot {
@@ -36,7 +36,7 @@ const PLACED = 'private/noise/placed.json';
 export const loadMicrophones = perCar(async (car) => {
   if (!car.has.microphones) return null;
   const [{ places }, { places: spots }] = await Promise.all([
-    loadJson<{ places: MicPlace[] }>(fileOf(car, 'private/noise/mics.json')),
+    loadTexts<{ places: MicPlace[] }>(fileOf(car, 'private/noise/mics.json')),
     loadJson<{ places: Placed['spots'] }>(fileOf(car, PLACED)),
   ]);
   const placed = createStore<Placed>()(() => ({ spots, failed: false }));

@@ -1,3 +1,5 @@
+import type { Guide } from '../../data/guide';
+import { english, t } from '../../lang';
 import { type BufferGeometry, Vector3 } from 'three';
 import { createStore } from 'zustand/vanilla';
 import type { Rect } from '../camera/flying';
@@ -13,6 +15,7 @@ import { type NamedSpot, type Noise, Noises } from './noises';
 import { type Part, Parts } from './parts';
 
 interface BayFiles {
+  guide: Guide;
   scan: string;
   noises?: string;
 }
@@ -67,12 +70,12 @@ export class BayViewer {
     this.tags = new Tags(names, this.scene.camera, this.scene);
     void this.load(files).catch(() => {
       if (this.lifetime.signal.aborted) return;
-      this.state.setState({ failure: 'The model could not be loaded.' });
+      this.state.setState({ failure: t('The model could not be loaded.') });
       this.dispose();
     });
   }
 
-  private async load({ scan, noises }: BayFiles) {
+  private async load({ scan, noises, guide }: BayFiles) {
     const signal = this.lifetime.signal;
     // Wait for the small file first, so a failure cannot leave an unowned model loading.
     const viewpoints = await loadViewpoints(scan + 'cameras.json', signal);
@@ -81,11 +84,24 @@ export class BayViewer {
     });
     signal.throwIfAborted();
     this.parts = await Parts.load(scan + 'parts.json', scan + 'parts.bin', geometry, signal);
+    const names: Record<string, string> = {
+      'Power steering belt and pulley': t('Power steering belt and pulley'),
+      'A/C compressor': t('A/C compressor'),
+      'Exhaust headers': t('Exhaust headers'),
+      'Power steering pump': t('Power steering pump'),
+      'A/C receiver-drier': t('A/C receiver-drier'),
+    };
+    for (const part of this.parts.list) {
+      part.guidePart = guide.parts.find((entry) => english(entry) === part.name);
+      part.name = part.guidePart?.name ?? names[part.name] ?? part.name;
+    }
     this.scene.add(this.parts.glow);
     if (noises) {
       const response = await fetch(scan + 'mics.json', { signal });
       if (!response.ok) throw new Error(`Microphones: ${response.status}`);
-      this.microphones = await response.json();
+      const labels: Record<string, string> = { 'Left mic': t('Left mic'), 'Right mic': t('Right mic'), Phone: t('Phone') };
+      const microphones: NamedSpot[] = await response.json();
+      this.microphones = microphones.map((mic) => ({ ...mic, name: labels[mic.name] ?? mic.name }));
       this.noises = await Noises.load(noises, geometry, signal);
       this.scene.add(this.noises.map);
     }
@@ -157,7 +173,7 @@ export class BayViewer {
         this.noises.hide();
         this.scene.dim(false);
         this.redraw = true;
-        this.state.setState({ noiseError: 'The location of this noise could not be loaded.' });
+        this.state.setState({ noiseError: t('The location of this noise could not be loaded.') });
       }
     }
   }

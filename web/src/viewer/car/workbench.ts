@@ -1,5 +1,6 @@
 // Takes single parts off the car, and puts them back.
 
+import { t } from '../../lang';
 import type { Assembly } from './assemblies';
 import type { CarPart } from './car-scene';
 import type { CarViewer } from './car-viewer';
@@ -20,12 +21,13 @@ export class Workbench {
     const { scene } = this.viewer;
     const what = scene.isLoose(part) ? part : scene.nextOff(part);
     const loose = scene.isLoose(what);
-    const name = 'node' in what ? '' : `: ${what.name}`;
-    const actions = [{ name: `${loose ? 'Put back' : 'Take off'}${name}`, run: () => this.setLoose(what, !loose) }];
+    const { name } = what;
+    const doing = 'node' in what ? (loose ? t('Put back') : t('Take off')) : loose ? t('Put back: {name}', { name }) : t('Take off: {name}', { name });
+    const actions = [{ name: doing, run: () => this.setLoose(what, !loose) }];
     const opening = scene.openingOf(part);
     if (opening) {
       const open = scene.isOpen(opening.id);
-      actions.push({ name: `${open ? 'Shut' : 'Open'}: ${opening.name}`, run: () => this.viewer.setOpen(opening.id, !open) });
+      actions.push({ name: open ? t('Shut: {name}', { name: opening.name }) : t('Open: {name}', { name: opening.name }), run: () => this.viewer.setOpen(opening.id, !open) });
     }
     return actions;
   }

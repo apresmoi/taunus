@@ -3,6 +3,7 @@
 
 import { MathUtils, Sphere, Vector3 } from 'three';
 import type { Alignment, Change, Line, Reading } from '../../data/alignment';
+import { t } from '../../lang';
 import type { CarPart, CarScene, FordPart } from './car-scene';
 import type { CarViewer } from './car-viewer';
 import { type Measure, Rulers } from './rulers';
@@ -115,7 +116,7 @@ export class Comparison {
 
     const replaced = changes.filter((change) => !change.asNew);
     this.fords = scene.setFords(this.piecesOf(this.shown), replaced);
-    this.light(this.partsOf(this.shown), single && replaced.length ? 'On your car' : '');
+    this.light(this.partsOf(this.shown), single && replaced.length ? t('On your car') : '');
     this.rulers.show([
       ...lines.flatMap((line) => line.rulers.map((ruler, index): Measure => {
         if (single) return { ruler, kind: 'off' };

@@ -1,5 +1,6 @@
 // Pure calculations for tuning readings, units, limits and cylinder spread.
 
+import { figure, t } from '../../lang';
 import type { Limit, Reading, Step } from '../../data/tuning';
 
 export type Result = 'Good' | 'Needs work' | 'Skipped' | 'To do';
@@ -21,16 +22,24 @@ export interface Attempt {
 }
 
 const ENGINE_STATES: Record<string, string> = {
-  'off-cold': 'off and cold',
-  'off-cool': 'off and cool',
-  'off-warm': 'off and warm',
-  'off-and-cranking': 'off, then crank',
-  'warm-cranking': 'warm, then crank',
-  'off-cold-and-idle': 'off and cold, then idle',
-  'off-cold-and-warm-idle': 'off and cold, then warm idle',
-  'off-cold-and-road-warm': 'off and cold, then warm on the road',
-  'warm-varied-rpm': 'warm, at several speeds',
-  'road-warm': 'warm, on the road',
+  'off': t('off'),
+  'warm-idle-and-2000': t('warm idle and 2,000 rpm'),
+  'cold-to-warm': t('cold to warm'),
+  'cranking-and-warm-2000': t('cranking and warm 2,000 rpm'),
+  'warm-2000': t('warm 2,000 rpm'),
+  'warm-idle': t('warm idle'),
+  'cold-start-idle': t('cold start idle'),
+  'cold-to-warm-and-hot-restart': t('cold to warm and hot restart'),
+  'off-cold': t('off and cold'),
+  'off-cool': t('off and cool'),
+  'off-warm': t('off and warm'),
+  'off-and-cranking': t('off, then crank'),
+  'warm-cranking': t('warm, then crank'),
+  'off-cold-and-idle': t('off and cold, then idle'),
+  'off-cold-and-warm-idle': t('off and cold, then warm idle'),
+  'off-cold-and-road-warm': t('off and cold, then warm on the road'),
+  'warm-varied-rpm': t('warm, at several speeds'),
+  'road-warm': t('warm, on the road'),
 };
 
 // Scale of one original unit on each dial. Compare readings in the book's unit.
@@ -53,13 +62,44 @@ export function slotsOf(reading: Reading): number {
 }
 
 export function engineState(step: Step): string {
-  return ENGINE_STATES[step.engineState] ?? step.engineState.replaceAll('-', ' ').replace('2000', '2,000 rpm');
+  return ENGINE_STATES[step.engineState];
 }
 
-export function unitsOf(reading: Reading): Record<string, number> {
-  if (reading.unit === 'inHg') return VACUUM_UNITS;
-  if (reading.unit.startsWith('psi')) return PRESSURE_UNITS;
-  return { [reading.unit]: 1 };
+export function unitsOf(step: Step, reading: Reading): Record<string, number> {
+  if (['test-vacuum', 'idle-vacuum', 'swing', 'held-vacuum', 'vacuum', 'power-vacuum'].includes(reading.id)) return VACUUM_UNITS;
+  if (['compression', 'oil-pressure', 'exhaust-pressure', 'fuel-pressure'].includes(step.id)) return PRESSURE_UNITS;
+  return { [storedUnit(step, reading)]: 1 };
+}
+
+function storedUnit(step: Step, reading: Reading): string {
+  switch (step.id) {
+    case 'battery-voltage':
+    case 'voltage-drop':
+      return 'V DC';
+    case 'alternator-output':
+      return reading.id === 'ripple' ? 'V AC RMS' : 'V DC';
+    case 'charging-current':
+      return reading.id === 'alternator-amps' ? 'A DC' : 'V DC';
+    case 'spark-and-module':
+      if (reading.id.includes('supply-') || reading.id === 'earth-drop') return 'V DC';
+      break;
+    case 'base-timing':
+      if (reading.id === 'advance') return '° BTDC';
+      break;
+    case 'advance-curve':
+      return reading.id === 'added' ? '° crank' : '° BTDC';
+    case 'vacuum-idle':
+      if (reading.id === 'needle-turns') return 'turns';
+      break;
+    case 'jets-and-power':
+      if (['main-jet', 'idle-jet', 'corrector'].includes(reading.id)) return 'stamp';
+      break;
+  }
+  return reading.unit;
+}
+
+export function displayUnit(step: Step, reading: Reading, unit: string): string {
+  return Object.keys(unitsOf(step, reading)).length > 1 ? unit : reading.unit;
 }
 
 export function parseDecimal(text: string): number {
@@ -71,7 +111,12 @@ export function roundValue(value: number): string {
   return String(Number(value.toPrecision(7)));
 }
 
-export function compareToLimit(value: number, limit: Limit): string {
+export function displayValue(text: string): string {
+  const value = parseDecimal(text);
+  return Number.isFinite(value) ? figure(value, Math.min(20, text.split(/[.,]/)[1]?.length ?? 0)) : text;
+}
+
+export function compareToLimit(value: number, limit: Limit): 'Low' | 'High' | 'In range' | '' {
   const min = limit.target ?? limit.min;
   const max = limit.target ?? limit.max;
   if (min === undefined && max === undefined) return '';
@@ -81,7 +126,7 @@ export function compareToLimit(value: number, limit: Limit): string {
 }
 
 export function stepNumber(steps: Step[], step: Step): string {
-  return String(steps.indexOf(step) + 1).padStart(2, '0');
+  return figure(steps.indexOf(step) + 1).padStart(2, '0');
 }
 
 export function blankAttempt(step: Step): Attempt {
@@ -90,7 +135,7 @@ export function blankAttempt(step: Step): Attempt {
       reading.id,
       {
         values: Array<string>(slotsOf(reading)).fill(''),
-        unit: Object.keys(unitsOf(reading))[0],
+        unit: Object.keys(unitsOf(step, reading))[0],
       },
     ]),
   );
@@ -108,8 +153,8 @@ export function updateNumberField(field: FieldValue, index: number, value: strin
   return { ...field, values, original };
 }
 
-export function convertFieldUnit(reading: Reading, field: FieldValue, nextUnit: string): FieldValue {
-  const scale = unitsOf(reading);
+export function convertFieldUnit(step: Step, reading: Reading, field: FieldValue, nextUnit: string): FieldValue {
+  const scale = unitsOf(step, reading);
   const original = field.original ? [...field.original] : field.values.map(() => null);
   const values = field.values.map((text, index) => {
     const parsed = parseDecimal(text);
@@ -136,8 +181,8 @@ export function syncSpread(step: Step, attempt: Attempt): Attempt {
   const all = cylinderField.values.map(parseDecimal);
   if (!all.every(Number.isFinite)) return attempt;
   const spreadField = attempt.fields.spread;
-  const spread = (Math.max(...all) - Math.min(...all)) / unitsOf(cylinders)[cylinderField.unit];
-  const nextValue = roundValue(spread * unitsOf(spreadReading)[spreadField.unit]);
+  const spread = (Math.max(...all) - Math.min(...all)) / unitsOf(step, cylinders)[cylinderField.unit];
+  const nextValue = roundValue(spread * unitsOf(step, spreadReading)[spreadField.unit]);
   const nextField: FieldValue = spreadField.original
     ? { ...spreadField, values: [nextValue], original: [spread] }
     : { ...spreadField, values: [nextValue] };

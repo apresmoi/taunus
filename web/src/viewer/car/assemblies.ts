@@ -1,8 +1,8 @@
 // Parts that come off the car together, such as an alternator, before they come off each other.
 
-export interface Assembly {
-  name: string;
-  es: string;
+import { localised, type Named } from '../../lang';
+
+export interface Assembly extends Named {
   /** What it moves like when it comes off. */
   main: string;
   /** Its parts, by the names of their nodes. Some names occur in two groups. */
@@ -17,7 +17,7 @@ const SIDES = [
   ['right', "passenger's side", 'lado del acompañante'],
 ] as const;
 
-export const ASSEMBLIES: Assembly[] = [
+export const ASSEMBLIES: Assembly[] = localised<Assembly>([
   { name: "Driver's door", es: 'puerta del conductor', main: 'driver-door', nodes: /^driver-door/, opensLike: 'driver-door' },
   { name: "Passenger's door", es: 'puerta del acompañante', main: 'passenger-door', nodes: /^passenger-door/, opensLike: 'passenger-door' },
   { name: 'Hood', es: 'capot', main: 'hood', nodes: /^hood(-catch)?$/ },
@@ -64,4 +64,4 @@ export const ASSEMBLIES: Assembly[] = [
   { name: 'Instrument cluster', es: 'tablero de instrumentos', main: 'instrument-housing', nodes: /^(instrument-|speedometer$|fuel-gauge|temperature-gauge|tachometer|indicator-lamp-|oil-pressure-lamp|high-beam-lamp|charge-lamp)/, group: 'inside' },
   { name: 'A/C unit in the cabin', es: 'equipo de aire del interior', main: 'ac-housing-lower', nodes: /^ac-/, group: 'inside' },
   { name: 'Spare wheel', es: 'rueda de auxilio', main: 'spare-wheel', nodes: /^spare-(tyre|wheel)$/ },
-];
+]);

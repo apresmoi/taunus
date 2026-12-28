@@ -1,7 +1,7 @@
 // The engine tuning program and tool catalogue, as cars/<id>/tuning/FORMAT.md describes them.
 
 import { fileOf, perCar } from '../cars/car';
-import { loadJson } from './json';
+import { loadTexts } from './json';
 
 export interface Limit {
   label: string;
@@ -93,7 +93,8 @@ export interface Offer {
 export interface Tool {
   id: string;
   name: string;
-  es: string;
+  /** In the other language. */
+  other: string;
   spec: string;
   value: string;
   avoid: string;
@@ -116,8 +117,8 @@ export interface Tuning {
 
 export const loadTuning = perCar(async (car): Promise<Tuning> => {
   const [program, catalogue] = await Promise.all([
-    loadJson<Program>(fileOf(car, 'tuning/program.json')),
-    loadJson<Catalogue>(fileOf(car, 'tuning/tools.json')),
+    loadTexts<Program>(fileOf(car, 'tuning/program.json')),
+    loadTexts<Catalogue>(fileOf(car, 'tuning/tools.json')),
   ]);
   return {
     program,

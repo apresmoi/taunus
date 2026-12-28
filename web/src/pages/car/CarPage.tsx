@@ -8,6 +8,7 @@ import { useCar } from '../../cars/car';
 import { setShown } from '../../cars/shown';
 import { Failing } from '../../data/failing';
 import { soldAs } from '../../data/family';
+import { t } from '../../lang';
 import { CoversContext } from '../../ui/covers';
 import { keyOf } from '../../viewer/car/apart';
 import { CarViewer } from '../../viewer/car/car-viewer';
@@ -30,7 +31,7 @@ export function CarPage() {
     CarViewer.load({ host: host.current!, car, covers, onProgress: setProgress, signal: stop.signal }).then(setViewer, (error) => {
       if (stop.signal.aborted) return;
       console.error(error);
-      setFailure(error instanceof Failing ? error.message : 'The car could not be loaded.');
+      setFailure(error instanceof Failing ? error.message : t('The car could not be loaded.'));
     });
     return () => {
       stop.abort();
@@ -42,7 +43,7 @@ export function CarPage() {
     <div className={styles.page}>
       <div ref={host} />
       {failure && <Failure>{failure}</Failure>}
-      {!viewer && !failure && <Loading progress={progress}>{progress < 1 ? `Loading the car… ${Math.round(progress * 100)}%` : 'Preparing the model…'}</Loading>}
+      {!viewer && !failure && <Loading progress={progress}>{progress < 1 ? t('Loading the car… {share}%', { share: Math.round(progress * 100) }) : t('Preparing the model…')}</Loading>}
       {viewer && (
         <CoversContext value={covers}>
           <ViewerContext value={viewer}>

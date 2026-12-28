@@ -1,7 +1,8 @@
 // Every Taunus of the family that the owner's car belongs to, as tools/family.py prepared it.
 
 import type { Car } from '../cars/types';
-import { loadJson } from './json';
+import { FILES, LANG, t } from '../lang';
+import { loadTexts } from './json';
 
 export interface Version {
   id: string;
@@ -30,6 +31,7 @@ export interface Colour {
   /** On the plate of the car, if that is known. */
   code: string | null;
   name: string;
+  /** What that means. */
   en: string;
   /** As in CSS, and that of a second paint on the same car. */
   hex: string;
@@ -59,7 +61,7 @@ let loading: Promise<Family> | null = null;
 
 /** The same for every car. */
 export function loadFamily(): Promise<Family> {
-  loading ??= loadJson<Family>(`${import.meta.env.BASE_URL}family.json`);
+  loading ??= loadTexts<Family>(`${FILES}family.json`);
   loading.catch(() => (loading = null));
   return loading;
 }
@@ -91,6 +93,7 @@ export function nameOf({ name, code }: Colour): string {
 }
 
 /** "Albatross grey, metallic" */
-export function meaningOf({ en, kind, guessed }: Colour): string {
-  return [en, kind === 'metallic' && !/metallic/i.test(en) && 'metallic', guessed && 'tone estimated'].filter(Boolean).join(', ');
+export function meaningOf({ name, en: meaning, kind, guessed }: Colour): string {
+  const known = LANG === 'es' && meaning.toLowerCase() === name.toLowerCase(); // Ford Argentina's own names
+  return [!known && meaning, kind === 'metallic' && !/metallic|metalizad/i.test(meaning) && t('metallic'), guessed && t('tone estimated')].filter(Boolean).join(', ');
 }

@@ -5,7 +5,7 @@ import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, NeutralTone
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { beltRunner, place } from './motion.mjs';
 import type { Change, Piece as Crooked } from '../../data/alignment';
-import { loadJson } from '../../data/json';
+import { loadJson, loadNamed } from '../../data/json';
 import { type Borrowed, borrows } from '../../data/parts';
 import { easeInOut } from '../camera/flying';
 import { finishOf } from '../look/finishes';
@@ -74,7 +74,8 @@ interface PartEntry {
   group: string;
   id: string;
   name: string;
-  es: string;
+  /** In the other language. */
+  other: string;
   catalogue?: { page: number; fig: string }[];
   exact?: string;
   source?: string;
@@ -287,7 +288,7 @@ export class CarScene {
    */
   async load(folder: string, list: string, hasPlans: boolean, onProgress: (share: number) => void, onFiner: () => void, signal: AbortSignal) {
     const beside = `${folder}${list.slice(0, list.lastIndexOf('/') + 1)}`;
-    const own = await loadJson<Models>(`${folder}${list}`);
+    const own = await loadNamed<Models>(`${folder}${list}`);
     const { base } = own;
     // What it shares with another car comes from there.
     const theirs = `${folder}../${base?.car}/models/`;
@@ -296,7 +297,7 @@ export class CarScene {
     const [pack, layout, other, sight] = await Promise.all([
       Pack.open([{ folder: beside }, ...(base ? [{ folder: theirs, keep: shared }] : [])]),
       hasPlans ? Apart.load(`${beside}apart.json`) : Apart.none(),
-      base ? loadJson<Models>(`${theirs}models.json`) : null,
+      base ? loadNamed<Models>(`${theirs}models.json`) : null,
       loadJson<Sight>(`${beside}sight.json`),
     ]);
     signal.throwIfAborted();
@@ -485,7 +486,7 @@ export class CarScene {
       const line = `${hinge.point} ${hinge.axis}`;
       return [[piece, { line, other, hinge: { point: new Vector3(...hinge.point), axis: new Vector3(...hinge.axis).normalize(), open: degToRad(hinge.open) } }]] as const;
     }));
-    for (const { id, name, es, like, path, partner, moves = [] } of OPENINGS) {
+    for (const { id, name, other: also, like, path, partner, moves = [] } of OPENINGS) {
       let found = false;
       const line = like && [...filed].find(([{ part }]) => part.node === like)?.[1].line;
       for (const [piece, { line: own, other, hinge }] of filed) {
@@ -506,7 +507,7 @@ export class CarScene {
           for (const patch of moving) patch.swinging = { opening: id, hinge: own };
         }
       }
-      if (found) this.openings.push({ id, name, es });
+      if (found) this.openings.push({ id, name, other: also });
     }
   }
 

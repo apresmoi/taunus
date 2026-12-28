@@ -2,7 +2,8 @@
 // from cars/<id>/search, through tools/search.py.
 
 import { fileOf, perCar } from '../cars/car';
-import { loadJson } from './json';
+import { inShops, type Named } from '../lang';
+import { loadTexts } from './json';
 
 export interface Size {
   mm: number;
@@ -40,10 +41,10 @@ export interface SearchWords {
   parts: Record<string, number>;
 }
 
-export const loadSearchWords = perCar(async (car): Promise<SearchWords> => (car.has.search ? loadJson(fileOf(car, 'search/search.json')) : { entries: [], parts: {} }));
+export const loadSearchWords = perCar(async (car): Promise<SearchWords> => (car.has.search ? loadTexts(fileOf(car, 'search/search.json')) : { entries: [], parts: {} }));
 
 /** `node` is the part's in the 3D models, if it has one. A part without words is searched by its Spanish name. */
-export function wordsFor({ entries, parts }: SearchWords, { group, node, id, es }: { group?: string; node?: string; id: string; es: string }): SearchEntry {
+export function wordsFor({ entries, parts }: SearchWords, { group, node, id, ...named }: { group?: string; node?: string; id: string } & Named): SearchEntry {
   const known = [`${group}:${node}`, node, id].find((name) => name && name in parts);
-  return known ? entries[parts[known]] : { shops: [`${es.split(/[,(]/)[0].trim()} Ford Taunus`] };
+  return known ? entries[parts[known]] : { shops: [`${inShops(named).split(/[,(]/)[0].trim()} Ford Taunus`] };
 }

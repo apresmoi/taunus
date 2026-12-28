@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react';
 import type { Check, Guide, GuidePart, Problem } from '../../data/guide';
 import { resultOf, useResults, type Verdict } from '../../data/results';
+import { beside, t } from '../../lang';
 import { classes } from '../../ui/classes';
 import { shortDay } from '../../ui/words';
 import type { Notes } from '../../data/mine';
@@ -42,7 +43,7 @@ export function ProblemView({ guide, notes, problem, onPart, onSuspects, extra, 
   return (
     <>
       <h2>{problem.name}</h2>
-      <p className="quiet">{problem.es}</p>
+      {beside(problem.other) && <p className="quiet">{beside(problem.other)}</p>}
       {problem.stop && <p className={styles.warning}>{problem.stop}</p>}
       {extra}
       <p>{problem.first}</p>
@@ -56,7 +57,7 @@ export function ProblemView({ guide, notes, problem, onPart, onSuspects, extra, 
           </li>
         ))}
       </ol>
-      {verdicts.every((verdict) => verdict === 'good') && <p className="quiet">All of these are fine. Repeat the checks you were least sure of, or pick another problem that fits.</p>}
+      {verdicts.every((verdict) => verdict === 'good') && <p className="quiet">{t('All of these are fine. Repeat the checks you were least sure of, or pick another problem that fits.')}</p>}
       {verdicts.some(Boolean) && (
         <button
           type="button"
@@ -66,7 +67,7 @@ export function ProblemView({ guide, notes, problem, onPart, onSuspects, extra, 
             setCurrent(null);
           }}
         >
-          Start over
+          {t('Start over')}
         </button>
       )}
     </>
@@ -91,13 +92,15 @@ function Title({ check, part, day, open, onToggle }: { check: Check; part: Guide
 
 function Details({ check, remarks, part, verdict, onPart, onJudge }: { check: Check; remarks?: string[]; part: GuidePart; verdict?: Verdict; onPart: (part: GuidePart) => void; onJudge: (verdict: Verdict) => void }) {
   const answers: [Verdict, string, string][] = [
-    ['good', 'Fine.', check.good],
-    ['bad', 'Not right.', check.bad],
+    ['good', t('Fine.'), check.good],
+    ['bad', t('Not right.'), check.bad],
   ];
   return (
     <div className={styles.details}>
       <button type="button" className={styles.part} onClick={() => onPart(part)}>
-        <b>{part.name}</b> ({part.es}). {part.where}
+        <b>{part.name}</b>
+        {beside(part.other) ? ` (${part.other}). ` : '. '}
+        {part.where}
       </button>
       <ol className={styles.steps}>
         {check.do.map((step) => (
@@ -113,12 +116,12 @@ function Details({ check, remarks, part, verdict, onPart, onJudge }: { check: Ch
       ))}
       {check.fix && verdict === 'bad' && (
         <p>
-          <b>What to do. </b>
+          <b>{t('What to do.')} </b>
           {check.fix}
         </p>
       )}
       <p className={styles.sources}>
-        From <Sources of={check.source} />
+        {t('From {sources}', { sources: <Sources of={check.source} /> })}
       </p>
     </div>
   );

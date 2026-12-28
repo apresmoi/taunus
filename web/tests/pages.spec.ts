@@ -20,9 +20,9 @@ test('every page that this copy of the website has opens', async ({ page }) => {
 });
 
 test('addresses of the earlier website still lead somewhere', async ({ page }) => {
-  await page.goto('car.html#plan=brakes');
-  await expect(page).toHaveURL(`${CAR}/plans/brakes`);
-  await page.goto('tune.html');
+  await page.goto('../car.html#plan=brakes');
+  await expect(page).toHaveURL(`../${CAR}/plans/brakes`);
+  await page.goto('../tune.html');
   await expect(page).toHaveURL(new RegExp(`${CAR}/tune`));
 });
 

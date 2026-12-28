@@ -198,7 +198,7 @@
 }
 
 .book .missing::after {
-  content: 'This page could not be loaded.';
+  content: attr(data-missing);
   position: absolute;
   inset: 0;
   display: grid;

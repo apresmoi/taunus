@@ -3,7 +3,8 @@
 // places.
 
 import { MathUtils, Vector3 } from 'three';
-import { loadJson } from '../../data/json';
+import { loadNamed } from '../../data/json';
+import type { Named } from '../../lang';
 import { easeInOut } from '../camera/flying';
 
 type Triple = [number, number, number];
@@ -11,16 +12,13 @@ type Triple = [number, number, number];
 const UNDER_WAY = 0.6; // how long a single thing moves, as a share of the way from together to apart
 
 /** A system of the car, such as the brakes. */
-export interface Plan {
+export interface Plan extends Named {
   id: string;
-  name: string;
-  es: string;
 }
 
 /** What a mechanic takes off as one thing. */
-export interface Unit {
+export interface Unit extends Named {
   id: string;
-  name: string;
   /** The plan that it is in. */
   plan: string;
   /** How far it is from its place in the car, in metres, when its plan is open. */
@@ -66,7 +64,7 @@ export class Apart {
   }
 
   static async load(url: string): Promise<Apart> {
-    return new Apart(await loadJson(url));
+    return new Apart(await loadNamed(url));
   }
 
   get plans(): Plan[] {

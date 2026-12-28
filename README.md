@@ -2,7 +2,9 @@
 
 The Ford Taunus in 3D, to find out what is wrong with one and to take it apart without getting dirty: every part, symptoms and what to check, wiring, figures from Ford's books, a tune-up step by step, and every version that Ford Argentina sold from 1974 to 1984 in its colours.
 
-https://apresmoi.github.io/taunus/ has it. GitHub builds that from this repository whenever `main` changes (`.github/workflows/pages.yml`).
+It is at https://apresmoi.github.io/taunus/ in Argentine Spanish and at https://apresmoi.github.io/taunus/en/ in English. GitHub builds that from this repository whenever `main` changes (`.github/workflows/pages.yml`).
+
+*En castellano: el Ford Taunus en 3D, para encontrar qué le pasa y desarmarlo sin ensuciarse. Cada pieza, síntomas y qué revisar, el circuito eléctrico, los datos de los libros de Ford, la puesta a punto paso a paso y todas las versiones que vendió Ford Argentina de 1974 a 1984, en sus colores.*
 
 ## Open it on your computer
 
@@ -21,7 +23,7 @@ Then it is at http://localhost:4180.
 | **Tune-up** | engine and carburettor checks with the tools you have. Your readings stay in your browser |
 | **Models** | every Taunus of the family with its colours. Those with a 3D body open in the colour that you pick |
 
-The field at the top finds all of it, in English or Spanish. The card of every part has Ford's number, figures, faults, and words to search for it on MercadoLibre and Google. Every view has an address of its own, such as `/1983-gt-coupe/plans/engine/pistons`.
+The field at the top finds all of it, in English or Spanish. The card of every part has Ford's number, figures, faults, and words to search for it on MercadoLibre and Google. Every view has an address of its own, such as `/1983-gt-coupe/plans/engine/pistons`, and the same one behind `/en` in English.
 
 The black GT SP5 that greets you is modelled after a real car, with Ford's own parts wherever that one has something else. The other three bodies come from Ford's dimensioned drawings and photos.
 
@@ -35,6 +37,7 @@ What is known about one particular car stays out of all this. It has a folder of
 | --- | --- |
 | `cars/` | a folder for each body of the Taunus. See below |
 | `web/` | the website, a React app around 3D scenes. `web/README.md` says how it is arranged and how to change it |
+| `lang/` | the Spanish of every text, and in `glossary.md` how to write it. The sources are in English |
 | `tools/` | the scripts that make what the website shows. They work on the car that `CAR` names, and `tools/places.py` tells them where things are |
 | `docs/family/` | every version of the Taunus from 1970 to 1994 and its paints, with sources |
 | `docs/specs.json` | the figures on the page Data, each with the page of the book that it comes from |
@@ -54,7 +57,7 @@ What is known about one particular car stays out of all this. It has a folder of
 
 ## Change something
 
-The website shows copies. After changing a source, run its script and then `npm run build` in `web/`. The first five are in the car's folder:
+The website shows copies. After changing a source, run its script, then `python3 tools/lang.py`, which writes the Spanish files and says which texts still have no Spanish in `lang/es/`, and then `npm run build` in `web/`. The first five are in the car's folder:
 
 | Changed | Run |
 | --- | --- |

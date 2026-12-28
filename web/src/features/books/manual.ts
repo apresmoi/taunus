@@ -1,6 +1,7 @@
 // A manual as tools/manual.py prepared it: pages, and what could be taken from them. There are two, the
 // workshop manual and Ford's own for the owner.
 
+import { figure, FILES, t } from '../../lang';
 import { fileOf, perCar } from '../../cars/car';
 import { loadJson } from '../../data/json';
 import type { Area, Picture } from './drawing';
@@ -142,7 +143,8 @@ interface ManualFile {
 
 /** "Page 114", or "Page 13 (printed 12)". */
 export function nameOf({ number, printed }: Page): string {
-  return number ? `Page ${number}${printed && ` (printed ${printed})`}` : 'Cover';
+  if (!number) return t('Cover');
+  return printed ? t('Page {page} (printed {printed})', { page: figure(number), printed }) : t('Page {page}', { page: figure(number) });
 }
 
 export class Manual {
@@ -185,7 +187,7 @@ export class Manual {
 
   picture({ number }: Page): Picture {
     const { size, area } = this.file.pages[number];
-    return { url: `${import.meta.env.BASE_URL}books/${this.name}/${number}.webp`, width: size[0], height: size[1], area, text: number !== this.cover.number };
+    return { url: `${FILES}books/${this.name}/${number}.webp`, width: size[0], height: size[1], area, text: number !== this.cover.number };
   }
 
   /** The drawing with this number. The book uses a few numbers twice: then it is the one nearest to a page. */

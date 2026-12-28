@@ -8,6 +8,7 @@ import {
   Object3D,
   Vector3,
 } from 'three';
+import type { GuidePart } from '../../data/guide';
 
 /** An entry of parts.json. Its place in the list is its id in parts.bin. */
 interface PartEntry {
@@ -18,6 +19,7 @@ interface PartEntry {
 }
 
 export interface Part {
+  guidePart?: GuidePart;
   name: string;
   /** A ball that holds nearly all of the part. */
   center: Vector3;

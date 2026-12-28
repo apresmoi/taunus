@@ -1,3 +1,4 @@
+import { t } from '../../lang';
 import { Suspense } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { Loading } from '../../app/Loading';
@@ -26,7 +27,7 @@ export function BooksPage() {
     <>
       <TopBar />
       <main className={styles.page}>
-        <Suspense fallback={<Loading>{`Loading the ${BOOKS[book].name.toLowerCase()}…`}</Loading>}>
+        <Suspense fallback={<Loading>{t('Loading the {book}…', { book: BOOKS[book].name.toLowerCase() })}</Loading>}>
           <BookSheetContext value={null}>
             <BookView
               key={book}

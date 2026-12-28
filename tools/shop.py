@@ -50,7 +50,7 @@ for ware in sorted(wares, key=lambda ware: (FITS.index(ware["fits"]), not ware["
         "name": ware["name_en"],
         "fits": ware["fits"],
         "why": ware["why"],
-        "sizes": ware["sizes"],
+        "sizes": [{"what": what, "size": size} for what, size in ware["sizes"].items()],
         "shop": ware["shop"],
         "url": ware["url"],
         "seen": ware["seen"],
