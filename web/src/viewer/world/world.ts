@@ -74,7 +74,7 @@ export class World {
     shadow.flipY = false;
     const light = lighting(this.phone, atlas, shadow);
     this.light = light;
-    light.aggregate.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+    light.aggregate.anisotropy = light.crazed.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
     this.sunlightMap = shadows(this.renderer, this.phone, atlas);
     light.uniforms.depthMap.value = this.sunlightMap.depth;
     light.uniforms.sunMatrix.value = this.sunlightMap.matrix;
@@ -173,6 +173,7 @@ export class World {
     material.dispose();
     grain.dispose();
     this.light.aggregate.dispose();
+    this.light.crazed.dispose();
     sky.material.dispose();
     sky.geometry.dispose();
     uniforms.atlas.value.dispose();

@@ -11,6 +11,9 @@ export function canvas(width: number, height: number) {
   sheet.height = height;
   return sheet.getContext('2d')!;
 }
+/** The sun is wider than a wire some metres up, so that it casts no shadow to be seen. */
+const THIN = 0.035; // metres
+export const WIRE = 1.05;
 export class Tile {
   readonly animals: import('./herd').Animal[] = [];
   animal(station: number, left: number, index: number) {
@@ -102,7 +105,7 @@ export class Tile {
         point[1] + direction.y * sign,
         point[2] + direction.z * sign,
       ];
-      this.face([shift(from, -1), shift(to, -1), shift(to, 1), shift(from, 1)], color);
+      this.face([shift(from, -1), shift(to, -1), shift(to, 1), shift(from, 1)], color, 1, width < THIN ? WIRE : 1);
     }
   }
   card(

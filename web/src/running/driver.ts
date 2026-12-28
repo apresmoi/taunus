@@ -2,7 +2,7 @@
 // if asked, follow the road. They have the same pedals as anybody else, and can stall it, too.
 
 import { type Machine, neededChoke } from '../sim/machine';
-import { along, at, lane, length } from '../sim/road';
+import { along, at, lane, length, route } from '../sim/road';
 import type { Controls } from '../sim/types';
 
 export interface Wishes {
@@ -38,6 +38,7 @@ const STARTING = {
 };
 const COLD = 313; // kelvins of the water
 const GIVES_UP = 11;
+const NEARLY = 0.045; // radians between the car and the road
 const DEAD = 60; // rpm below which it has stalled, and they turn the key again
 /** An engine that dies again so soon has drowned, or is too cold. They go on where the pedal is down. */
 const DROWNED = { within: 2, below: 300, from: { warm: 4.2, cold: 5 } };
@@ -60,6 +61,8 @@ export class Driver {
   private caught: number | null = null;
   /** Steers against what is left over in a long bend. */
   private lean = 0;
+  /** The direction in which they hold the car while nobody asks for another: the road slopes to its edges, and would lead it off. */
+  private course: number | null = null;
   /** Seconds that the car has stood against something, or lain on its roof. */
   private trapped = 0;
   /** Whether they have tried to start it for long enough. */
@@ -228,6 +231,15 @@ export class Driver {
     };
   }
 
+  /** The way that the car points to, or that of the road if that is nearly the same. */
+  private straightOn(): number {
+    const { car } = this.machine;
+    if (car.road !== route) return car.yaw;
+    const off = along(car.x, car.z).heading - car.yaw;
+    const nearest = off - Math.PI * Math.round(off / Math.PI); // in either direction
+    return Math.abs(nearest) < NEARLY ? car.yaw + nearest : car.yaw;
+  }
+
   private steer(time: number) {
     const { machine: { controls, car }, wishes: { steers, steering } } = this;
     const lock = car.lock;
@@ -245,7 +257,10 @@ export class Driver {
     } else {
       // As far as the tyres bear it at this speed: a key knows nothing between not at all and all the way.
       const most = Math.min(1, (Math.atan((2.5781 * GRIP) / Math.max(car.speed * car.speed, 1)) + 0.012) / lock);
-      const goal = clamp(steering, -1, 1) * most;
+      if (steering || car.speed < -0.3) this.course = null;
+      else if (Math.abs(this.steering) < 0.04) this.course ??= this.straightOn();
+      const hold = this.course === null ? 0 : clamp(-(1.1 * (this.course - car.yaw) - 0.16 * car.yawRate) / lock, -0.12, 0.12);
+      const goal = clamp(steering, -1, 1) * most + hold;
       const back = Math.abs(goal) < Math.abs(this.steering);
       this.steering = towards(this.steering, goal, (back ? 3.2 : 1.5 + 0.9 * most) * time);
     }

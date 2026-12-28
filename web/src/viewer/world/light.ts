@@ -13,9 +13,10 @@ import {
   Vector3,
   type Texture,
 } from 'three';
-import { bridge, holes, hump, rails, repairs, village, gravel } from '../../sim/road';
+import { bridge, hump, rails, village, gravel } from '../../sim/road';
 
 import { randomSource } from '../../sim/scenery';
+import { cracks, stones, tarmac } from './tarmac';
 
 // Estimated clear afternoon, 27 degrees elevation. Shading is in display RGB
 // so the painted atlas, aerial perspective and sky use the same colour scale.
@@ -43,10 +44,11 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
   grain.minFilter = LinearMipmapLinearFilter;
   grain.generateMipmaps = true;
   grain.needsUpdate = true;
-  const aggregate = grain.clone();
-  aggregate.needsUpdate = true;
+  const aggregate = stones(phone, random);
+  const crazed = cracks(phone, random);
   const uniforms = {
     aggregate: { value: aggregate },
+    crazed: { value: crazed },
     panorama: { value: null as Texture | null },
     depthMap: { value: null as Texture | null },
     sunMatrix: { value: new Matrix4() },
@@ -140,7 +142,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     varying vec3 paint,info;
     varying float fade;
     varying vec2 coords;
-    uniform sampler2D atlas,shade,portraits,aggregate;
+    uniform sampler2D atlas,shade,portraits,aggregate,crazed;
     uniform bool withCar;
     uniform highp sampler2DShadow depthMap;
     uniform highp sampler2D carMap;
@@ -182,6 +184,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
       float blur=max(.001,fwidth(d)*.55);
       return 1.-smoothstep(width-blur,width+blur,abs(d));
     }
+    ${tarmac(phone)}
     void main(){
       vec3 ray=normalize(place-eye);
       float depth=distance(place,eye);
@@ -190,7 +193,8 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
         if(threshold>fade) discard;
       }
       float station=info.x,left=info.y,side=abs(left);
-      float baked=1.;vec3 color=paint;float coverage=1.;
+      // The bump is how much more or less sun a spot gets than level ground.
+      float baked=1.,bump=1.;vec3 color=paint;float coverage=1.;
       if(info.z>6.5&&info.z<7.5){
         vec4 tree=texture2D(portraits,coords);
         if(tree.a<.12)discard;
@@ -222,7 +226,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
       float mottling=noiseAt(ground*2.7);
       vec3 grit=texture2D(grain,ground*.41).rgb-.5;
       if(info.z<.5){
-        float edge=side+(mottling-.5)*.14+(broad-.5)*.17+grit.x*.07;
+        float edge=side+(mottling-.5)*.14+(broad-.5)*.17+.05*(noiseAt(ground*11.)-.5)+.018*(noiseAt(ground*41.)-.5);
         bool village=station>=${village[0]}.&&station<${village[1]}.;
         bool ripio=station>=${gravel[0]}.&&station<${gravel[1]}.;
         bool span=station>=${bridge[0]}.&&station<=${bridge[1]}.;
@@ -250,51 +254,62 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
         }else if(edge<3.65&&!ripio || span && side<5.){
           color=span?vec3(.64,.62,.57):vec3(.425,.422,.414);
           vec2 road=vec2(left,station);
-          #ifdef PHONE
           float tar=0.;
-          #else
-          float fines=texture2D(aggregate,road*.69).r-.5;
-          color+=.021*(noiseAt(road*vec2(7.,.08))-.5)+.13*fines;
+          vec4 chips=stonesAt(place.xz,mottling);
+          #ifndef PHONE
+          color+=.021*(noiseAt(road*vec2(7.,.08))-.5);
           float fault=left+2.31+.27*(noiseAt(road*.31)-.5)+.066*(mottling-.5);
-          float tar=line(fault,.013)*smoothstep(.51,.68,noiseAt(road*.061));
+          tar=line(fault,.013)*smoothstep(.51,.68,noiseAt(road*.061));
           color-=.18*tar;
           float drip=noiseAt(road*vec2(4.,1.53))+.26*mottling;
           float oil=smoothstep(.78,.96,drip)*(1.-smoothstep(.08,.44,abs(side-1.825)));
           color-=vec3(.059,.065,.069)*oil;
-          float chip=smoothstep(.21,.39,abs(fines));
-          color+=.19*sign(fines)*chip*(1.-smoothstep(2.,9.,depth));
           color-=.052*smoothstep(3.34,3.68,side)*smoothstep(.19,.34,abs(grit.g));
           float edgeCrack=abs(noiseAt(road*5.7)+.12*grit.g-.48);
           color-=.13*line(edgeCrack,.028)*smoothstep(2.99,3.62,side)*(1.-smoothstep(4.,14.,depth));
           if(station>1930.&&station<3020.)color-=.046*(1.-smoothstep(.03,.25,tracks))*smoothstep(.39,.76,noiseAt(road*.033));
           #endif
-          color+=speck+.056*wear+.023*(broad-.5)-.024*(1.-smoothstep(.02,.27,abs(side-1.825)));
-          float crack=abs(noiseAt(ground*.73)+.12*mottling-.5);
-          color-=.15*(1.-smoothstep(.001,.011,crack))*smoothstep(.58,.81,broad)*(1.-smoothstep(8.,35.,depth));
-          ${repairs.map(([station, left]) => `if(abs(station-${station}.)<1.7&&abs(left-(${left.toFixed(2)}))<1.) color*=.72;`).join('\n')}
-          ${holes.map(([station, left]) => `color*=.46+.54*smoothstep(.46,1.,length(vec2((station-${station}.)/.38,(left-(${left.toFixed(2)}))/.26))+.25*grit.x+.16*(mottling-.5));`).join('\n')}
+          color+=.031*(mottling-.5)+.056*wear+.023*(broad-.5)-.024*(1.-smoothstep(.02,.27,abs(side-1.825)));
+          if(!span)age(road,place.xz,tracks,depth,color,chips,tar);
+          repair(road,broad,color,chips,tar);
+          pothole(place,ray,station,color,chips,bump);
+          color*=1.+.95*(chips.r-.5);
+          // The wheels have ground the stones flat in their tracks.
+          vec2 rise=(chips.gb-.5)*(.34+.3*wear);
+          bump*=max(.2,1.-dot(rise,sun.xz)/sun.y);
           #ifndef PHONE
           float seam=left-.46-.045*noiseAt(ground*.56)-.008*mottling;
           color-=.14*line(seam,.012)*smoothstep(.36,.63,noiseAt(ground*.026));
           #endif
-          float shine=pow(max(0.,dot(reflect(ray,vec3(0.,1.,0.)),sun)),16.);
+          float shine=pow(max(0.,dot(reflect(ray,normalize(vec3(-.5*rise.x,1.,-.5*rise.y))),sun)),16.);
           color+=vec3(.24,.195,.14)*shine*(.63+.3*mottling+.32*(1.-wear)+tar)+vec3(.074,.083,.099)*pow(1.-abs(ray.y),6.);
           bool yellow=station>1860.&&station<3070.||station>4920.||station<65.;
           float stripe=line(side-3.46,.068);
           if(yellow) stripe=max(stripe,line(side-.12,.055));
           else if(mod(station,12.)<4.5) stripe=max(stripe,line(left,.065));
-          color=mix(color,yellow&&side<1.?vec3(.97,.73,.22):vec3(.95,.93,.84),stripe*(.72+.23*grit.r+.2*(broad-.5)));
+          // The paint has gone from the hollows between the stones first, then from the stones.
+          float painted=.93*smoothstep(.0,.3,chips.a+.75*noiseAt(road*2.9)+.45*noiseAt(road*17.)-.42);
+          color=mix(color,yellow&&side<1.?vec3(.95,.71,.22):vec3(.93,.91,.83),stripe*painted);
           ${[...bridge, ...rails].map((station) => `color=mix(color,vec3(.17,.15,.13),line(station-${station.toFixed(3)},.075));`).join('\n')}
         }else{
-          vec3 soil=vec3(.69,.56,.425)+speck*1.5+.11*(broad-.5);
+          vec3 soil=vec3(.655,.555,.44)+.11*(broad-.5)+.07*(mottling-.5);
           if(ripio) soil+=.11*wear+.07*(noiseAt(ground*.7)-.5)+.021*cos(station*8.976+left*.4)*(1.-smoothstep(12.,50.,depth));
-          else soil-=.058*line(abs(side-4.76)-.62,.13);
+          else soil-=.05*(1.-smoothstep(.02,.3,abs(abs(side-4.76)-.62+.11*(noiseAt(ground*vec2(.9))-.5))))*(.55+.7*mottling);
+          // Earth with gravel in it, more of it where the tarmac crumbles away
+          vec4 gravel=stonesAt(place.xz*.6,mottling);
+          float loose=smoothstep(.42,.6,gravel.a*(.55+.45*noiseAt(ground*1.3))+(ripio?.2*wear:.24*(1.-smoothstep(3.7,4.3,side))));
+          soil=mix(soil+.5*(gravel.r-.5)*.12,vec3(.6,.555,.5)*(1.+1.2*(gravel.r-.5)),.8*loose);
+          vec2 rise=(gravel.gb-.5)*(.16+.6*loose)+.35*(vec2(noiseAt(ground*7.+3.),noiseAt(ground*7.+91.))-.5)*(1.-smoothstep(5.,22.,depth));
+          bump=max(.25,1.-dot(rise,sun.xz)/sun.y);
+          // The tarmac stands a little higher.
+          soil*=1.-.42*(1.-smoothstep(3.65,3.7,edge));
           float grass=smoothstep(4.8,5.75,edge+.46*broad+.25*mottling);
           vec3 pasture=mix(vec3(.3,.34,.155),vec3(.78,.68,.365),.5*broad+.3*mottling+.2*noiseAt(ground*.044));
           #ifndef PHONE
           pasture+=.23*(noiseAt(ground*16.)-.5)+.14*(noiseAt(ground*5.)-.5);
           #endif
           color=mix(soil,pasture+speck,grass);
+          bump=mix(bump,1.,grass);
         }
         vec2 tile=vec2(mod(floor(station/100.),8.),floor(station/800.));
         vec2 local=vec2(left/32.+.5,fract(station/100.));
@@ -343,6 +358,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
       {
         float light=baked;
         if(depth<39.)light=mix(visibility(place),baked,smoothstep(28.,39.,depth));
+        light*=bump;
 
         if(info.z==0.&&station>=4000.&&station<4300.){
           float trunk=length(vec2(mod(station-3.5,12.5)-6.25,side-4.86));
@@ -361,5 +377,5 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
       gl_FragColor=vec4(mix(color,air(ray),1.-exp(-depth*.00135)),coverage);
     }`,
   });
-  return { sky, material, grain, aggregate, uniforms };
+  return { sky, material, grain, aggregate, crazed, uniforms };
 }

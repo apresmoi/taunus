@@ -61,7 +61,7 @@ Run `node run.mjs src/sim/bench/<name>.ts`. Optional arguments are in the file h
 | How does an engine behave at a prescribed speed? | `dyno`, `cranking`, `idle`, `faults`, `speed` use the fixtures in `simple.ts`. |
 | Does the car start, idle and recover from faults? | `starting` isolates the choke. `cold`, `idle-stop`, `machine`, `change` and `half-rate` use the complete car. |
 | Does a part agree with its reference? | `flow`, `belt`, `carburettor`, `petrol`, `ignition`, `electrics`, `oil`, `cooling` and `tyre`. |
-| Does the car follow the road? | `driver` uses the full machine. `road` checks the surface and lap. `driving`, `driving-faults` and `driving-speed` isolate the chassis. |
+| Does the car follow the road? | `driver` uses the full machine. `straight` lets it go on with nobody steering, and gives the wheel a push. `road` checks the surface and lap. `driving`, `driving-faults` and `driving-speed` isolate the chassis. |
 | How loud is it at the wheel? | `inside` gives dB(A) at steady speeds, and what of it comes from where. |
 | What reaches the ear? | `listen` measures the engine alone. `noises` compares its spectrum with that of a recorded engine, where `mine/noise/idle-bands.json` has one, at 128 Pa full scale. `record` writes individual voices at 20 Pa full scale. All share `wave.ts`. Give them an output folder outside the project. |
 

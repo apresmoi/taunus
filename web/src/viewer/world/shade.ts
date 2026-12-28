@@ -16,6 +16,7 @@ import {
 } from 'three';
 import { along } from '../../sim/road';
 import { sunlight } from './light';
+import { WIRE } from './tile';
 
 // Estimated coverage of the local map, with room for tall trees on the sunward edge.
 export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture) {
@@ -44,7 +45,7 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
         #endif
         sampleAt=vec3(uv,detail.z);
         gl_Position=projectionMatrix*viewMatrix*point;
-        if(detail.z<.5||detail.z>6.5||detail.z==2.)gl_Position=vec4(2.,2.,2.,1.);
+        if(detail.z<.5||detail.z>6.5||detail.z==2.||abs(detail.z-${WIRE.toFixed(2)})<.01)gl_Position=vec4(2.,2.,2.,1.);
       }`,
     fragmentShader: `
       uniform sampler2D atlas;

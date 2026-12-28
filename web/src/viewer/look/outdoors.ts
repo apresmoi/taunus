@@ -201,8 +201,8 @@ export class Outdoors {
   private readonly back = new Matrix4();
   private readonly turn = new Matrix4();
 
-  /** Before each picture: `ball` is around everything of the car, `casters` what of it throws shadows. */
-  prepare({ body, world, sun, trees }: Place, ball: Sphere, casters: Casters) {
+  /** Before each picture: `ball` is around everything of the car, `casters` what of it throws shadows. Whoever sits inside sees little of what the paint mirrors. */
+  prepare({ body, world, sun, trees }: Place, ball: Sphere, casters: Casters, isInside: boolean) {
     const { uniforms } = this;
     this.skies ??= [0, 1, 2].map((i) => skyMatrix(brightness(SKY.toArray()[i], GROUND.toArray()[i], sun, [1.6, 1.3, 0.9][i]))) as [Matrix4, Matrix4, Matrix4];
     this.turn.extractRotation(body);
@@ -216,7 +216,7 @@ export class Outdoors {
       uniforms.toTreeShade.value.multiplyMatrices(trees.matrix, body);
     }
     this.throwShadow(ball, casters);
-    this.lookAround(world, ball.center);
+    this.lookAround(world, ball.center, isInside || this.phone ? 1 : 2);
   }
 
   private throwShadow({ center, radius }: Sphere, { mesh }: Casters) {
@@ -242,14 +242,14 @@ export class Outdoors {
   }
 
   /** Takes the next pictures around the car, and works out anew what some of its surfaces mirror. */
-  private lookAround(world: Object3D, center: Vector3) {
+  private lookAround(world: Object3D, center: Vector3, many: number) {
     const { renderer, stage, sides, eyes, picture, blur } = this;
     stage.children = [world]; // which stays where it is
     const before = renderer.getRenderTarget();
     const cameras = eyes.children as PerspectiveCamera[];
     // The cameras face along the axes of the world, wherever the car points to.
     const at = new Matrix4().copy(this.back).setPosition(center);
-    for (let i = 0; i < (this.isFirst ? 6 : this.phone ? 1 : 2); i++) {
+    for (let i = 0; i < (this.isFirst ? 6 : many); i++) {
       const eye = cameras[this.side];
       eye.matrixAutoUpdate = eye.matrixWorldAutoUpdate = false;
       eye.matrixWorld.multiplyMatrices(at, eye.matrix);
@@ -260,14 +260,18 @@ export class Outdoors {
     }
     renderer.setRenderTarget(before);
     stage.children = [];
-    const layers = this.isFirst ? DULL : 2;
-    for (let i = 0; i < layers; i++) {
-      // The sharpest changes the most.
-      const layer = this.isFirst ? i : i ? (this.layer = (this.layer % (DULL - 1)) + 1) : 0;
+    for (const layer of this.layersDue(many)) {
       blur.uniforms.roughness.value = (layer / (DULL - 1)) ** 2;
       this.sheet.paint(blur, picture as unknown as WebGLRenderTarget, layer);
     }
     this.isFirst = false;
+  }
+
+  /** The sharpest layer changes the most: where there is time for two, it is always one of them. The others take turns. */
+  private layersDue(many: number): number[] {
+    if (this.isFirst) return Array.from({ length: DULL }, (_, layer) => layer);
+    this.layer = (this.layer + 1) % (many > 1 ? DULL - 1 : DULL);
+    return many > 1 ? [0, this.layer + 1] : [this.layer];
   }
 
   dispose() {

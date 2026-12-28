@@ -203,16 +203,23 @@ ${LAMPS}
 /** A picture laid over the part from three sides: how steep it is there, and the stains. */
 vec4 laidOver(float kind, vec3 at, vec3 share, vec3 dx, vec3 dy) {
   vec4 sum = vec4(0.0);
+  // On the road there is no time to look at a grain from its best side.
+  #ifdef OUTSIDE
+    float level = log2(max(length(dx), length(dy)) * float(textureSize(reliefs, 0).x)) - 0.6;
+    #define SEEN(at, dx, dy) textureLod(reliefs, vec3(at, kind), level)
+  #else
+    #define SEEN(at, dx, dy) textureGrad(reliefs, vec3(at, kind), dx, dy)
+  #endif
   if (share.x > 0.02) {
-    vec4 one = textureGrad(reliefs, vec3(at.zy, kind), dx.zy, dy.zy);
+    vec4 one = SEEN(at.zy, dx.zy, dy.zy);
     sum += vec4(0.0, one.y * 2.0 - 1.0, one.x * 2.0 - 1.0, one.w) * share.x;
   }
   if (share.y > 0.02) {
-    vec4 one = textureGrad(reliefs, vec3(at.xz, kind), dx.xz, dy.xz);
+    vec4 one = SEEN(at.xz, dx.xz, dy.xz);
     sum += vec4(one.x * 2.0 - 1.0, 0.0, one.y * 2.0 - 1.0, one.w) * share.y;
   }
   if (share.z > 0.02) {
-    vec4 one = textureGrad(reliefs, vec3(at.xy, kind), dx.xy, dy.xy);
+    vec4 one = SEEN(at.xy, dx.xy, dy.xy);
     sum += vec4(one.xy * 2.0 - 1.0, 0.0, one.w) * share.z;
   }
   return sum;

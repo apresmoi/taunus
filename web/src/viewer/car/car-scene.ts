@@ -630,6 +630,7 @@ export class CarScene {
     if (this.dents === dents || (!dents.length && !this.dents.length)) return;
     this.dents = dents;
     this.crowd.setDents(dents, this.frontSet);
+    this.forgetSeat();
     this.changed = true;
     for (const { part: { group, like }, patches } of this.pieces.values()) {
       const mounted = ON_ENGINE[group]?.test(like);
@@ -882,6 +883,7 @@ export class CarScene {
   }
 
   private dress() {
+    this.forgetSeat();
     const hinting = new Set([...LANDMARKS, ...[...this.lit, ...this.suspects].map(({ group }) => group)]);
     const looks = new Map<Piece, { special: Look | null; veil: keyof typeof VEILS | null; isCut: boolean }>();
     const { opened } = this;
@@ -1273,6 +1275,40 @@ export class CarScene {
     return new make(this.renderer, { phone: PHONE });
   }
 
+  /** Where somebody's eyes were when they began to look around in the car, which pieces they have seen since, and in how many glances. */
+  private readonly seat = { eye: new Vector3(), seen: new Uint8Array(), glances: 0 };
+
+  private forgetSeat() {
+    if (this.crowd) this.crowd.fromSeat = null;
+    this.seat.glances = 0;
+  }
+
+  /** Finds out what somebody who sits in the car can see at all, with a glance for each picture: the engine behind the dashboard need not be drawn. */
+  private lookFromSeat() {
+    const { crowd, seat, eye: { value: eye } } = this;
+    if (!this.sitsInside.value || !this.isShut || seat.eye.distanceTo(eye) > MOVES) this.forgetSeat();
+    if (!this.sitsInside.value || !this.isShut || crowd.fromSeat) return;
+    if (!seat.glances) {
+      seat.eye.copy(eye);
+      // Small things turn into sight, such as needles and what the steering wheel hides.
+      seat.seen = Uint8Array.from(this.patches, ({ shape: { half }, home }) => Number(Math.hypot(...half) < SMALL && isInCabin(new Vector3().setFromMatrixPosition(home))));
+    }
+    const way = GLANCES[seat.glances % GLANCES.length];
+    const look = new PerspectiveCamera(95, 1, 0.03, 30);
+    // The head sways, and finds other gaps to look through.
+    look.position.copy(seat.eye).add(SWAYS[Math.floor(seat.glances / GLANCES.length)]);
+    look.lookAt(way.clone().add(look.position));
+    look.updateMatrixWorld(true);
+    // It is much wider than what one sees on the screen, but the shapes have to be as exact.
+    const numbers = crowd.numbersIn(this.renderer, look, GLANCE, GLANCE, 2 * this.renderer.domElement.height);
+    for (let i = 0; i < numbers.length; i += 4) {
+      const number = numbers[i] + 256 * numbers[i + 1];
+      if (number) seat.seen[number - 1] = 1;
+    }
+    seat.glances++;
+    if (seat.glances === GLANCES.length * SWAYS.length) crowd.fromSeat = seat.seen;
+  }
+
   /** Shows in the mirror over the windscreen what is behind, for whoever sits in the car. */
   private lookInMirror() {
     const glass = [...this.pieces.values()].find(({ part, shown, patches }) => shown && part.like === 'inside-mirror-glass' && patches.length);
@@ -1297,7 +1333,7 @@ export class CarScene {
     toWorld.copy(group.matrixWorld).invert();
     this.clock += seconds;
     world.update(new Vector3().setFromMatrixPosition(this.camera.matrixWorld).applyMatrix4(toWorld), this.clock);
-    outdoors!.prepare({ body: toWorld, world: group, sun: world.sun, trees: world.treeShade }, AROUND, this.crowd.casters());
+    outdoors!.prepare({ body: toWorld, world: group, sun: world.sun, trees: world.treeShade }, AROUND, this.crowd.casters(), this.sitsInside.value > 0);
     const { map, matrix } = outdoors!.ownShadow;
     this.plane.copy(group.matrix);
     world.carShadow = { map, matrix: this.shadowOnRoad.multiplyMatrices(matrix, group.matrixWorld), floor: daylight.floor.after.value!, plane: this.plane };
@@ -1389,6 +1425,7 @@ export class CarScene {
   }
 
   private arrange() {
+    this.forgetSeat();
     const turn = new Quaternion();
     const way = easeInOut(this.arrived);
     for (const piece of this.pieces.values()) {
@@ -1499,6 +1536,7 @@ export class CarScene {
         [camera.near, camera.far] = OUTSIDE;
         camera.updateProjectionMatrix();
         this.lightOutside(this.outside, seconds);
+        this.lookFromSeat();
         this.lookInMirror();
       }
       this.crowd.choose(camera, renderer.domElement.height);
@@ -1608,6 +1646,12 @@ export class CarScene {
   }
 }
 
+const MOVES = 0.12; // metres of the head, after which one looks around anew
+const SMALL = 0.045; // metres
+const GLANCE = 700; // pixels
+const vectors = (...rows: number[][]) => rows.map((row) => new Vector3(...row));
+const GLANCES = vectors([0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0], [0, 1, 0.01], [0, -1, 0.01]);
+const SWAYS = vectors([0, 0, 0], [0.05, 0, 0], [-0.05, 0, 0], [0, 0.04, 0], [0, -0.04, 0], [0, 0, 0.06]);
 /** Metres between which things are drawn on the road. */
 const OUTSIDE = [0.07, 3200];
 /** Everything that throws the shadow of the car. */

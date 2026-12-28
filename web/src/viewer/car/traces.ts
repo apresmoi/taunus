@@ -1,3 +1,5 @@
+// What the car leaves behind on the road and beside it: black marks and smoke of sliding tyres, dust, stones, tracks in the grass.
+
 import {
   BufferAttribute,
   BufferGeometry,
@@ -13,8 +15,11 @@ import {
 import { halfTrack, wheelbase } from '../../sim/cars';
 import { along, relief } from '../../sim/road';
 import { randomSource } from '../../sim/scenery';
-import type { World } from '../world/world';
 import type { Sight } from '../../sim/sight';
+import type { World } from '../world/world';
+import { turbulence } from './fire/volume';
+
+const TOGETHER = 0.55; // metres from one puff to the next
 
 // Estimated track widths, optical depths, particle speeds and settling times in SI units.
 // Two fixed rings keep the cost independent of the length of a journey.
@@ -30,6 +35,7 @@ export class Traces {
   private segment = 0;
   private readonly count: number;
   private readonly capacity: number;
+  private readonly eddies = turbulence(true);
   private readonly tracks = new BufferGeometry();
   private readonly clouds = new InstancedBufferGeometry();
   private readonly rubber = new ShaderMaterial({
@@ -56,12 +62,14 @@ export class Traces {
   private readonly air = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { time: { value: 0 } },
+    uniforms: { time: { value: 0 }, eddies: { value: this.eddies } },
     vertexShader: `
       uniform float time;
       attribute vec4 source,flight;
       varying vec2 local;
+      varying vec3 sampleAt;
       varying vec4 tint;
+      varying float over;
       void main(){
         float age=time-source.w;
         bool stone=flight.w<0.,dust=flight.z>0.;
@@ -75,17 +83,26 @@ export class Traces {
         vec4 center=modelViewMatrix*vec4(p,1.);
         center.xy+=position.xy*radius;
         local=position.xy;
+        // Metres above the ground, where a cloud ends softly instead of being cut off.
+        over=p.y-source.y+dot(vec3(position.xy*radius,0.),normalize((modelViewMatrix*vec4(0.,1.,0.,0.)).xyz));
+        sampleAt=vec3(position.xy*(.42+.2*sqrt(age))+source.w*3.1,source.w*7.3+age*.3);
         tint=vec4(stone?vec3(.34,.255,.16):dust?vec3(.78,.64,.45):vec3(.78,.83,.92),
           abs(flight.w)*pow(1.-age/life,stone?.3:1.65));
         gl_Position=projectionMatrix*center;
       }`,
     fragmentShader: `
+      precision highp sampler3D;
+      uniform sampler3D eddies;
       varying vec2 local;
+      varying vec3 sampleAt;
       varying vec4 tint;
+      varying float over;
       void main(){
-        float r=dot(local,local);
-        float edge=1.-smoothstep(.04,1.,r);
-        gl_FragColor=vec4(tint.rgb,tint.a*edge*edge);
+        float round=max(0.,1.-dot(local,local));
+        if(tint.a>.95){gl_FragColor=vec4(tint.rgb,tint.a*smoothstep(0.,.3,round));return;}
+        float curl=texture(eddies,sampleAt).r+.55*texture(eddies,sampleAt*2.7).r;
+        float veil=round*clamp(.34+1.15*curl,0.,1.25);
+        gl_FragColor=vec4(tint.rgb*(1.+.14*local.y),tint.a*veil*sqrt(veil)*smoothstep(-.03,.24,over));
       }`,
   });
 
@@ -194,7 +211,8 @@ export class Traces {
       }
       if (length > 0.065 || !Number.isFinite(last.y)) last.set(x, height, z);
       const strength = loose ? Math.min(1, Math.abs(speed) / 15 + slip) : slip;
-      this.emission[i] += elapsed * strength * (this.count / 15);
+      // Close enough together that they make one cloud, however fast the car is.
+      this.emission[i] += Math.max(elapsed * strength * (this.count / 15), strength > 0.05 ? (elapsed * Math.abs(speed)) / TOGETHER : 0);
       while (this.emission[i] >= 1) {
         this.emission[i]--;
         const stone = loose && this.random() < 0.19;
@@ -206,7 +224,7 @@ export class Traces {
           kick * sine + this.random() * 2 - 1,
           kick * cosine + this.random() * 2 - 1,
           Number(loose),
-          stone ? -1 : loose ? (verge ? 0.21 : 0.36) : 0.41,
+          stone ? -1 : (loose ? (verge ? 0.3 : 0.5) : 0.62) * Math.min(1, 0.25 + strength),
         );
         this.lastCloud = time;
       }
@@ -226,5 +244,6 @@ export class Traces {
     this.clouds.dispose();
     this.rubber.dispose();
     this.air.dispose();
+    this.eddies.dispose();
   }
 }

@@ -41,6 +41,7 @@ const PASSES = ['off', 'solid', 'clear', 'veil'] as const;
 const [OFF, SOLID, CLEAR, VEIL] = [0, 1, 2, 3];
 
 const EXACT = 1.4; // pixels by which a shape may be off on the screen
+const BAND = 0.35; // metres of depth within which the order does not matter
 const NEAR = 1.5; // metres from the eye within which everything is drawn, also what should be hidden
 const BESIDE = Math.cos((28 * Math.PI) / 180); // of the angle between two directions from which one sees much the same
 const INK = 'vec3(0.012, 0.0125, 0.0137)'; // of veils and edges
@@ -131,6 +132,8 @@ export class Crowd {
   private sight: { ways: Vector3[]; seen: (Set<number> | null)[] } | null = null;
   /** Whether that counts now. */
   isShut = false;
+  /** Which of the solid pieces can be seen by somebody who sits in the car, if one does. All others need not be drawn. */
+  fromSeat: Uint8Array | null = null;
   private readonly extras = new Set<Extra>();
   /** Where the middles of the pieces are, and how far they reach. */
   private readonly balls: Float32Array;
@@ -332,6 +335,7 @@ export class Crowd {
     return PASSES[this.passes[piece]];
   }
 
+  private readonly solids: { piece: number; level: number; away: number }[] = [];
   private readonly frustum = new Frustum();
   private readonly ball = new Sphere();
 
@@ -349,9 +353,10 @@ export class Crowd {
     const [, clear, veil] = levels[there[MID] ? MID : FAR]!.runs;
     const seenThrough: { piece: number; away: number }[] = [];
     const isHidden = this.hiding(new Vector3().setFromMatrixPosition(camera.matrixWorld));
+    this.solids.length = 0;
     for (let piece = 0; piece < this.many; piece++) {
       const pass = passes[piece];
-      if (pass === OFF) continue;
+      if (pass === OFF || (pass === SOLID && this.fromSeat && !this.fromSeat[piece])) continue;
       const at = piece * 4;
       ball.center.fromArray(balls, at);
       ball.radius = balls[at + 3];
@@ -369,9 +374,12 @@ export class Crowd {
         if (this.sawn[piece]) level = MID;
         if (!there[level]) this.wanted = Math.max(this.wanted ?? FAR, level);
         while (!there[level]) level--;
-        levels[level]!.runs[0].add(piece);
+        this.solids.push({ piece, level, away: away - ball.radius });
       }
     }
+    // What is nearer hides more, so it comes first: nothing is painted twice. Beside each other they are drawn in one go.
+    this.solids.sort((one, other) => Math.floor(one.away / BAND) - Math.floor(other.away / BAND) || one.piece - other.piece);
+    for (const { piece, level } of this.solids) levels[level]!.runs[0].add(piece);
     // One sees through what is nearer, so it comes last.
     seenThrough.sort((one, other) => other.away - one.away);
     for (const { piece } of seenThrough) clear.add(piece);
@@ -419,11 +427,11 @@ export class Crowd {
     };
   }
 
-  /** The number of the solid piece that each pixel of a small picture shows, from 1, with 0 for none. */
-  numbersIn(renderer: WebGLRenderer, camera: PerspectiveCamera, width: number, height: number): Uint8Array {
+  /** The number of the solid piece that each pixel of a small picture shows, from 1, with 0 for none. The shapes are as exact as in one that is `fine` pixels high. */
+  numbersIn(renderer: WebGLRenderer, camera: PerspectiveCamera, width: number, height: number, fine = height): Uint8Array {
     const { picture, stage, number } = this;
     picture.setSize(width, height);
-    this.choose(camera, height);
+    this.choose(camera, fine);
     const shown = this.levels.flatMap((level) => (level?.runs[0].many ? [level.runs[0].object] : []));
     const parents = shown.map(({ parent }) => parent!);
     stage.add(...shown);
