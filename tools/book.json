@@ -128,7 +128,7 @@
     "9.51": "Five-speed gearbox: shafts and gears",
     "9.52": "Five-speed gearbox: selectors"
   },
-  "about": {"name": "How to read the catalogue", "pages": [3, 4, 15, 16]},
+  "about": {"name": "How to read the catalogue", "spanish": "Cómo leer el catálogo", "pages": [3, 4, 15, 16]},
   "sideways": [34, 127, 128, 165, 172, 268, 274, 281, 283, 286, 288],
   "old codes": {"9.10": "9.40", "9.20": "9.41", "9.30": "9.42", "9.40": "9.30", "9.50": "9.31", "9.60": "9.32", "9.70": "9.33", "9.80": "9.34"},
   "replaced": {"7.40": {"from figure": 5, "reason": "For the imported distributor, fitted until 1976"}},

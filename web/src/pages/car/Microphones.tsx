@@ -1,6 +1,6 @@
 import { t } from '../../lang';
 import { use, useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 import { useStore } from 'zustand';
 import { useCar } from '../../cars/car';
 import { loadMicrophones, type MicPlace, type Microphones as Loaded } from '../../data/microphones';
@@ -17,8 +17,9 @@ const ENGINE = VIEWS.find(({ id }) => id === 'engine')!;
 
 /** Where the microphones sat while the engine was recorded, for the owner to put right. */
 export function Microphones() {
-  const microphones = use(loadMicrophones(useCar()));
-  return microphones && <Placing {...microphones} />;
+  const car = useCar();
+  const microphones = use(loadMicrophones(car));
+  return microphones ? <Placing {...microphones} /> : <Navigate to={`/${car.id}`} replace />;
 }
 
 function Placing({ places, placed, place }: Loaded) {

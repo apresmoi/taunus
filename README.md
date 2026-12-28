@@ -21,7 +21,7 @@ Then it is at http://localhost:4180.
 | **Diagnose** | from what you notice to the cause, one check after the other |
 | **Data** | the figures that one looks up again and again: torques, gaps, belts, fuses, wire colours |
 | **Tune-up** | engine and carburettor checks with the tools you have. Your readings stay in your browser |
-| **Models** | every Taunus of the family with its colours. Those with a 3D body open in the colour that you pick. **Yours, as it is** makes one look like your own: the colour and the seats out of your photos, burnt paint, rust and patches with a brush. It all stays in your browser |
+| **Models** | every Taunus of the family with its colours. Those with a 3D body open in the colour that you pick. **Yours, as it is** makes one look like your own: the colour and the seats out of your photos, the photos themselves laid on the bodywork, burnt paint, rust and patches with a brush. It all stays in your browser |
 
 The field at the top finds all of it, in English or Spanish. The card of every part has Ford's number, figures, what has to come off first, faults, and words to search for it on MercadoLibre and Google. Every view has an address of its own, such as `/1983-gt-coupe/plans/engine/pistons`, and the same one behind `/en` in English.
 

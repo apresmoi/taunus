@@ -139,8 +139,8 @@
     flex: none;
   }
 
-  /* The page's own controls need the room. Its neighbours are under "More" as well. */
-  .second > nav:first-child:not(:only-child) {
+  /* Beside a page's own controls there is no room for them, and they are under "More" as well. */
+  .second > .neighbours {
     display: none;
   }
 

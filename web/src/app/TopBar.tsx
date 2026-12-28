@@ -18,7 +18,7 @@ const IN_REACH = 4; // pages at the foot of a narrow window, before "More"
 interface TopBarProps {
   /** What the page itself puts there, in a second row. */
   children?: ReactNode;
-  /** Set to 'top' where nothing may lie behind it. */
+  /** Set to 'top' where nothing may lie behind it, not even behind a single row. */
   edge?: Edge;
 }
 
@@ -35,10 +35,11 @@ export function TopBar({ children, edge }: TopBarProps) {
   const parts = page?.parts ?? [];
   const addressOf = ({ path, at = car.id }: PageEntry) => asShown(`/${at}/${path}`);
   const sold = useShown((all) => all[car.id]);
+  const rows = parts.length > 1 || children ? 2 : 1;
   const [name, years] = sold ? [sold.version.name, sold.version.years] : [car.name.replace(/ coupé| saloon| sedán/, ''), car.year];
   return (
     <>
-      <header className={styles.bar} ref={useCover(edge)} data-rows={parts.length > 1 || children ? 2 : 1}>
+      <header className={styles.bar} ref={useCover(edge ?? (rows > 1 ? 'top' : undefined))} data-rows={rows}>
         <Link to={asShown(`/${car.id}`)} className={styles.name} title={t('To the whole car')}>
           {name.startsWith('Taunus') ? name : `Taunus ${name}`} <span>{years}</span>
         </Link>
@@ -51,9 +52,15 @@ export function TopBar({ children, edge }: TopBarProps) {
         </nav>
         <Finder key={car.id} />
         <OtherLanguage className={styles.language}>{LANG === 'es' ? 'EN' : 'ES'}</OtherLanguage>
-        {(parts.length > 1 || children) && (
+        {rows > 1 && (
           <div className={styles.second}>
-            {parts.length > 1 && <Tabs label={page!.name} tabs={parts.map((part) => ({ to: addressOf(part), name: part.name }))} />}
+            {parts.length > 1 && (
+              <Tabs
+                className={children ? styles.neighbours : undefined}
+                label={page!.name}
+                tabs={parts.map((part) => ({ to: addressOf(part), name: part.name }))}
+              />
+            )}
             {children}
           </div>
         )}

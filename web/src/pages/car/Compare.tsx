@@ -1,5 +1,5 @@
 import { type ReactNode, use, useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 import { useCar } from '../../cars/car';
 import { type Alignment, type Change, type Line, loadAlignment, type Reading } from '../../data/alignment';
 import { BookLink } from '../../features/books/BookLink';
@@ -33,8 +33,9 @@ const UNKNOWN = t("The photos can't tell");
 
 /** Lays the car over what Ford built: what is out of line, and what was changed. */
 export function Compare() {
-  const alignment = use(loadAlignment(useCar()));
-  return alignment && <Comparing alignment={alignment} />;
+  const car = useCar();
+  const alignment = use(loadAlignment(car));
+  return alignment ? <Comparing alignment={alignment} /> : <Navigate to={`/${car.id}`} replace />;
 }
 
 function Comparing({ alignment }: { alignment: Alignment }) {

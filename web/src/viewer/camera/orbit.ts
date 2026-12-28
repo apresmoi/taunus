@@ -22,7 +22,7 @@ export type Side = Pick<View, 'azimuth' | 'polar'>;
 /** What the opening view shows, and from which side. */
 interface Home extends Side {
   center: Vector3;
-  /** Of the ball that should fill the view, in a wide window and in a tall one. */
+  /** Of the ball that should fill the height of a wide window, and of the one that should fill the width of a tall one. */
   radius: { wide: number; tall: number };
 }
 
@@ -134,7 +134,9 @@ export class Orbit extends FlyingCamera implements Steerable {
   private openingView(): View {
     const { center, radius, azimuth, polar } = this.home;
     const { width, height } = this.area;
-    return { target: center, azimuth, polar, distance: this.distanceFor(width > height ? radius.wide : radius.tall, 1) };
+    // An almost square window, like the half of a phone, needs both.
+    const distance = Math.max(radius.wide / height, radius.tall / width) * 2 * this.focal();
+    return { target: center, azimuth, polar, distance: Math.min(distance, FARTHEST.ball) };
   }
 
   /** From how far away a ball of this size fills a share of the view. */

@@ -26,6 +26,14 @@ test('addresses of the earlier website still lead somewhere', async ({ page }) =
   await expect(page).toHaveURL(new RegExp(`${CAR}/tune`));
 });
 
+test('a page that only the owner has leads to the car elsewhere', async ({ page }) => {
+  await openCar(page);
+  const own = await page.getByRole('link', { name: 'My car' }).count();
+  await page.goto(`${CAR}/compare`);
+  if (own) await expect(page.getByRole('region', { name: "Comparison with Ford's car" })).toBeVisible({ timeout: 60_000 });
+  else await expect(page).toHaveURL(new RegExp(`${CAR}/?$`), { timeout: 60_000 });
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -42,6 +50,15 @@ test.describe('on a phone', () => {
       await page.waitForTimeout(1500);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     }
+  });
+
+  test('the tune-up keeps its own tabs', async ({ page }) => {
+    await page.goto(`${CAR}/tune`);
+    const tabs = page.getByRole('navigation', { name: 'Engine tuning' });
+    await tabs.getByRole('link', { name: 'Mixture' }).click();
+    await expect(page).toHaveURL(new RegExp(`${CAR}/tune/mixture`));
+    await tabs.getByRole('link', { name: 'Steps' }).click();
+    await expect(page.getByRole('heading', { name: 'Engine tune' })).toBeVisible();
   });
 
   test('a problem can be read on the whole screen', async ({ page }) => {

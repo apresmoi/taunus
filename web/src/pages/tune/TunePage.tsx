@@ -128,6 +128,7 @@ function TuneWorkspace() {
   }, []);
 
   useEffect(() => {
+    const arriving = previousSectionRef.current === null;
     const stayingOnMixture = previousSectionRef.current === 'mixture' && activeSection === 'mixture';
     previousSectionRef.current = activeSection;
 
@@ -136,11 +137,9 @@ function TuneWorkspace() {
       return;
     }
 
-    if (showList) {
-      asideRef.current?.querySelector('a')?.focus({ preventScroll: true });
-    } else if (id) {
-      mainRef.current?.focus({ preventScroll: true });
-    }
+    // Whoever has only just arrived keeps the focus where the browser puts it.
+    const opened = showList ? asideRef.current?.querySelector('a') : id ? mainRef.current : null;
+    if (!arriving) opened?.focus({ preventScroll: true });
     if (mainRef.current) mainRef.current.scrollTop = 0;
     asideRef.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
     if (id === 'calculator' || location.hash === '#calculator') {

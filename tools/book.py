@@ -27,7 +27,7 @@ from fits import DEPENDS, NO, YES, judge, read_years, years_in_words
 from places import ABOUT, BOOKS, DOCS, PRIVATE
 from wording import british
 
-catalogue, scans_folder, listed = DOCS / "catalogue", BOOKS / "parts", PRIVATE / "books/parts.json"
+catalogue, scans_folder, parts_book = DOCS / "catalogue", BOOKS / "parts", PRIVATE / "books/parts.json"
 notes = json.loads(Path(__file__).with_name("book.json").read_text())
 
 QUALITY = 45  # of the WebP pages; fine print stays readable
@@ -337,7 +337,7 @@ def main():
     car, pages = json.loads(ABOUT.read_text()), read_pages()
     sections = pair(pages)
     verdicts = judge_all(sections, car)
-    for folder in (scans_folder, listed.parent):
+    for folder in (scans_folder, parts_book.parent):
         folder.mkdir(parents=True, exist_ok=True)
     scans = sorted(int(path.stem[1:]) for path in (catalogue / "pages").glob("p*.jpg"))
     with ThreadPoolExecutor(4) as pool:
@@ -400,15 +400,16 @@ def main():
             "code": code, "name": name, "spanish": sentence(re.sub(r" - \d\d/.*", "", section["title"])),
             "drawings": [page["page"] for page in section["drawings"]], "lists": [page["page"] for page in section["lists"]], "parts": parts,
         })
-    book["sections"].append({"code": "", "name": notes["about"]["name"], "spanish": "", "drawings": [], "lists": notes["about"]["pages"], "parts": []})
+    about = notes["about"]
+    book["sections"].append({"code": "", "name": about["name"], "spanish": about["spanish"], "drawings": [], "lists": about["pages"], "parts": []})
     book["texts"] = list(texts.places)
-    listed.write_text(json.dumps(book, ensure_ascii=False, separators=(",", ":")))
+    parts_book.write_text(json.dumps(book, ensure_ascii=False, separators=(",", ":")))
 
     total = sum(counts.values())
     shares = ", ".join(f"{verdict} {counts[verdict]} ({100 * counts[verdict] / total:.0f}%)" for verdict in VERDICTS)
     missing = [number for number in scans if number not in pages]
     print(f"{len(sections)} sections with {total} lines. For this car: {shares}")
-    print(f"{listed.name} {listed.stat().st_size // 1024} KB, pages {sum(p.stat().st_size for p in scans_folder.iterdir()) // 2**20} MB")
+    print(f"{parts_book.name} {parts_book.stat().st_size // 1024} KB, pages {sum(p.stat().st_size for p in scans_folder.iterdir()) // 2**20} MB")
     if missing:
         print(f"{len(missing)} pages are not extracted yet: {', '.join(map(str, missing))}")
     print(f"{len(loose)} numbers on drawings that no list explains: {'; '.join(loose)}")
