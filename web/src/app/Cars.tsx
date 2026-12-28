@@ -1,10 +1,13 @@
 import { Link, Navigate } from 'react-router';
 import { cars } from 'virtual:cars';
+import { ownTaunus } from '../data/own-taunus';
 import styles from './Message.module.css';
 
-/** The front door: straight to the owner's car, or the list of cars. */
+/** The front door: straight to the visitor's own Taunus, or else to the car that greets people, or the list of cars. */
 export function Cars() {
-  if (cars.length === 1 || cars[0]?.mine) return <Navigate to={`/${cars[0].id}`} replace />;
+  const own = ownTaunus();
+  if (own && cars.some(({ id }) => own.startsWith(`/${id}?`))) return <Navigate to={own} replace />;
+  if (cars.length === 1 || cars[0]?.first) return <Navigate to={`/${cars[0].id}`} replace />;
   return (
     <main className={styles.message}>
       <h1>Which car?</h1>

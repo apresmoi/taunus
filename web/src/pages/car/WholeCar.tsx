@@ -1,16 +1,26 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties, useEffect } from 'react';
+import { useSearchParams } from 'react-router';
+import { useCar } from '../../cars/car';
 import { Choice, Menu, Switch } from '../../ui/Menu';
 import { SYSTEMS } from '../../viewer/car/systems';
 import { VIEWS } from '../../viewer/car/views';
 import { Colours, ShownAs } from './Colours';
-import { Dock, Hint, Note } from './Dock';
+import { Dock, Hint, Note, Reset } from './Dock';
 import { Running } from './Running';
-import { useCarState, useViewer } from './viewer';
+import { useCarState, useGo, useViewer } from './viewer';
 import styles from './WholeCar.module.css';
 
 /** The car as it stands, to open, look through, light up and take parts off. */
 export function WholeCar() {
   const viewer = useViewer();
+  const car = useCar();
+  const go = useGo();
+  const [address] = useSearchParams();
+  const look = address.get('look');
+  useEffect(() => {
+    const view = VIEWS.find(({ id }) => id === look);
+    if (view) viewer.lookFrom(view);
+  }, [viewer, look]);
   const { glass, open, systems, named, off, running, sold } = useCarState((state) => state);
   const { openings } = viewer.scene;
   const all = openings.map(({ id }) => id);
@@ -30,6 +40,7 @@ export function WholeCar() {
               <ShownAs />
             ) : (
               <Hint
+                car={`${car.maker} ${car.name}, ${car.year}`}
                 mouse="Drag to turn, scroll to zoom, Shift-drag to move. Click a part to see what it is."
                 touch="Drag to turn, pinch to zoom, two fingers to move. Tap a part to see what it is."
               />
@@ -38,9 +49,15 @@ export function WholeCar() {
         </>
       }
     >
-      <button type="button" aria-label="See through" aria-pressed={glass} onClick={() => viewer.setGlass(!glass)}>
-        <span className="long">See through</span>
-        <span className="short">Glass</span>
+      <Menu name="Look at">
+        {VIEWS.map((view) => (
+          <Choice key={view.id} onChoose={() => viewer.lookFrom(view)}>
+            {view.name}
+          </Choice>
+        ))}
+      </Menu>
+      <button type="button" aria-pressed={glass} onClick={() => viewer.setGlass(!glass)}>
+        See through
       </button>
       <Menu name="Open" lit={open.length > 0}>
         <Switch on={open.length === all.length} onSwitch={(on) => all.forEach((id) => viewer.setOpen(id, on))}>
@@ -62,22 +79,22 @@ export function WholeCar() {
           </Switch>
         ))}
       </Menu>
-      <Menu name="View">
-        {VIEWS.map((view) => (
-          <Choice key={view.name} onChoose={() => viewer.lookFrom(view)}>
-            {view.name}
-          </Choice>
-        ))}
-      </Menu>
       <Colours />
       <button type="button" aria-pressed={named} onClick={() => viewer.nameEverything(!named)}>
         Names
       </button>
       {viewer.engine.canRun && (
         <button type="button" aria-pressed={running} onClick={() => viewer.engine.run(!running)}>
-          Run<span className="long"> the engine</span>
+          Run the engine
         </button>
       )}
+      <Reset
+        onReset={() => {
+          go('', { replace: true });
+          viewer.tidyUp();
+          viewer.camera.reset();
+        }}
+      />
     </Dock>
   );
 }

@@ -12,9 +12,12 @@ export function useCar(): Car {
   return car;
 }
 
+/** The folders with what a car shares with its base: see LENT in types.ts. */
+const SHARED = /^(guide|circuits|search|shop|tuning|private\/books)\//;
+
 /** The address of one of a car's files. */
-export function fileOf({ id }: Car, file: string): string {
-  return `${import.meta.env.BASE_URL}cars/${id}/${file}`;
+export function fileOf({ id, base }: Car, file: string): string {
+  return `${import.meta.env.BASE_URL}cars/${base && SHARED.test(file) ? base : id}/${file}`;
 }
 
 /** Makes something out of a car's files, once for each car. After a failure it can be tried again. */

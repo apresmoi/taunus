@@ -217,7 +217,7 @@
           "fig": "23"
         }
       ],
-      "compare": "This car is missing the original SP5 decal on the flap."
+      "compare": "Check the model and decal position before ordering."
     },
     "roof": {
       "shops": [
@@ -274,7 +274,7 @@
           "fig": "15"
         }
       ],
-      "compare": "The opening for the large tailpipe was added. The original pipe runs below the panel."
+      "compare": "The original pipe runs below the panel."
     },
     "sill-left": {
       "shops": [
@@ -527,7 +527,7 @@
         "faro iodo parrilla Taunus GT SP",
         "faro auxiliar amarillo halógeno"
       ],
-      "compare": "The yellow lamps on this car sit where Ford used clear high-beam lamps."
+      "compare": "Ford used clear high-beam lamps. Check the brackets and lens colour."
     },
     "indicator-left": {
       "shops": [
@@ -709,7 +709,7 @@
           "fig": "18"
         }
       ],
-      "compare": "The TAUNUS letters and Ford oval are present. The 2.3 GT badge is missing."
+      "compare": "Check which letters, oval and engine badge the boot lid takes."
     },
     "exhaust-tip": {
       "shops": [
@@ -717,7 +717,7 @@
         "salida escape 90 mm",
         "puntera escape universal"
       ],
-      "compare": "The fitted tip measures about 90 mm across. Ford used a narrow pipe below the skirt."
+      "compare": "Ford used a narrow pipe below the skirt."
     },
     "wiper-right": {
       "shops": [
@@ -794,7 +794,7 @@
         "tuerca rueda Taunus llanta de aleación",
         "tuerca rueda asiento llanta"
       ],
-      "compare": "Two nuts sit too deep. Match the thread and the shape and width of the seat on the alloy wheel."
+      "compare": "Check that every nut seats properly. Match the thread and the shape and width of the seat on the alloy wheel."
     },
     "tyre-*": {
       "shops": [
@@ -802,7 +802,7 @@
         "cubierta Pirelli 185/70 R13",
         "cubierta 185/70 R13"
       ],
-      "compare": "The rear sidewall reads 185/70 R13. Read the size and load and speed ratings on the tyre you are replacing."
+      "compare": "Read the size and load and speed ratings on the tyre you are replacing."
     },
     "tyre-rear-right": {
       "shops": [
@@ -825,7 +825,7 @@
           "fig": "1"
         }
       ],
-      "compare": "Ford used a small breather filter and a hose to the air cleaner. The pipe on this cap is open."
+      "compare": "Ford used a small breather filter and a hose to the air cleaner."
     },
     "spark-plug-*": {
       "shops": [
@@ -873,7 +873,7 @@
           "fig": "1"
         }
       ],
-      "compare": "Match the fitted module and shaft drive. Ford used points and a condenser."
+      "compare": "For electronic ignition, match the fitted module and shaft drive. Ford used points and a condenser."
     },
     "distributor-gear": {
       "shops": [
@@ -1338,7 +1338,7 @@
           "fig": "1"
         }
       ],
-      "compare": "This sump is stamped 74BR 6675 B, while Ford listed a different sump for the SP. Check depth and pickup position."
+      "compare": "Check the sump stamp, depth and pickup position. Ford listed a different sump for the SP."
     },
     "oil-pickup": {
       "shops": [
@@ -1818,7 +1818,7 @@
         "tapa carburador Solex 34 EIES",
         "carburador Solex 34 34 desarme"
       ],
-      "compare": "Match the casting with the fitted 1986 Solex. Ford listed Solex 104000070 for the SP5."
+      "compare": "Match the casting to the carburettor stamp. Ford listed Solex 104000070 for the SP5."
     },
     "carburettor-cover-gasket": {
       "shops": [
@@ -1834,7 +1834,7 @@
         "carburador Solex 34 EIES doble boca",
         "carburador Solex 34 34 desarme"
       ],
-      "compare": "The fitted unit is a later Solex 104000109. Ford listed Solex 104000070 for the SP5."
+      "compare": "Ford listed Solex 104000070 for the SP5."
     },
     "carburettor-throttle-body": {
       "shops": [
@@ -1842,7 +1842,7 @@
         "base carburador Solex 34 EIES",
         "carburador Solex 34 34 desarme"
       ],
-      "compare": "Match the throttle linkage and bore spacing on the fitted Solex."
+      "compare": "Match the throttle linkage and bore spacing on the Solex if fitted."
     },
     "throttle-valves": {
       "shops": [
@@ -1858,7 +1858,7 @@
         "mando mariposa Solex 34 EIES",
         "carburador Solex 34 34 desarme"
       ],
-      "compare": "Match the levers and gears with the fitted Solex."
+      "compare": "Match the levers and gears with the Solex if fitted."
     },
     "carburettor-idle-screws": {
       "shops": [
@@ -1874,7 +1874,7 @@
         "economizador Solex 34 EIES",
         "kit reparación Solex 34 34"
       ],
-      "compare": "Compare the fitted Solex valve and its mounting."
+      "compare": "For a Solex, compare the valve and its mounting."
     },
     "carburettor-accelerator-pump": {
       "shops": [
@@ -1882,7 +1882,7 @@
         "diafragma pique carburador Taunus DBP 13",
         "kit reparación Solex 34 34"
       ],
-      "compare": "Match the hole pattern and pin length on the fitted Solex."
+      "compare": "Match the hole pattern and pin length on the Solex if fitted."
     },
     "automatic-choke": {
       "shops": [
@@ -1890,7 +1890,7 @@
         "cuerpo cebador Solex 34 EIES",
         "carburador Solex 34 34 desarme"
       ],
-      "compare": "Match the housing with the two coolant connections on the fitted Solex."
+      "compare": "Match the housing with the two coolant connections on the Solex if fitted."
     },
     "throttle-cable": {
       "shops": [
@@ -1905,7 +1905,7 @@
           "fig": "1"
         }
       ],
-      "compare": "Compare both ends and the housing length. The fitted Solex is from 1986."
+      "compare": "Compare both ends and the housing length."
     },
     "carburettor-base-gasket": {
       "shops": [
@@ -1928,7 +1928,7 @@
           "fig": "26"
         }
       ],
-      "compare": "Check bolt spacing where the fitted Solex 34/34 sits."
+      "compare": "Check bolt spacing at the base of a Solex 34/34."
     },
     "intake-manifold-fittings": {
       "shops": [
@@ -2075,7 +2075,7 @@
           "fig": "7"
         }
       ],
-      "compare": "Ford ran this hose from the breather elbow to the air cleaner. One end is loose on this car."
+      "compare": "Ford ran this hose from the breather elbow to the air cleaner."
     },
     "distributor-cap": {
       "shops": [
@@ -2104,7 +2104,7 @@
         "captor distribuidor Indiel Taunus 2.3",
         "módulo encendido electrónico Taunus"
       ],
-      "compare": "Match the unit and wiring fitted inside the distributor. Ford used points and a condenser."
+      "compare": "For electronic ignition, match the unit and wiring fitted inside the distributor. Ford used points and a condenser."
     },
     "distributor-shaft": {
       "shops": [
@@ -2119,7 +2119,7 @@
         "pulmón distribuidor Taunus 2.3 Rofil 4089",
         "avance vacío Taunus 2.3"
       ],
-      "compare": "Match the pull rod and mount to the fitted electronic distributor."
+      "compare": "For electronic ignition, match the pull rod and mount to the fitted electronic distributor."
     },
     "distributor-clamp": {
       "shops": [
@@ -2202,7 +2202,7 @@
           "fig": "1"
         }
       ],
-      "compare": "Identify the fitted module and check whether it needs a resistor. Ford used a points coil fed through a resistor wire."
+      "compare": "For electronic ignition, identify the fitted module and check whether it needs a resistor. Ford used a points coil fed through a resistor wire."
     },
     "ignition-coil-top": {
       "shops": [
@@ -2224,7 +2224,7 @@
         "chicote módulo encendido Indiel",
         "ficha módulo encendido electrónico"
       ],
-      "compare": "Match the terminals to the fitted module and coil."
+      "compare": "For electronic ignition, match the terminals to the fitted module and coil."
     },
     "battery": {
       "shops": [
@@ -2252,7 +2252,7 @@
         "borne negativo batería placa apriete",
         "borne batería negativo universal"
       ],
-      "compare": "Two bare cables share the clamp on this car. Ford used one earth cable there."
+      "compare": "Ford used one earth cable there."
     },
     "battery-cable-positive": {
       "shops": [
@@ -2267,7 +2267,7 @@
           "fig": "7"
         }
       ],
-      "compare": "Match the route, cable thickness and starter stud. The car also has extra red wires at the battery."
+      "compare": "Match the route, cable thickness and starter stud."
     },
     "battery-cable-negative": {
       "shops": [
@@ -2549,7 +2549,7 @@
           "fig": "(29)"
         }
       ],
-      "compare": "The fitted belt reads A52, about 1321 mm inside. Ford specified R-JC-555-L, so check adjustment before substituting."
+      "compare": "Ford specified R-JC-555-L. Check the old belt and adjustment range before substituting."
     },
     "steering-belt": {
       "shops": [
@@ -2708,7 +2708,7 @@
           "fig": "23"
         }
       ],
-      "compare": "The fitted hose is marked for R-134a and R-1234yf. Ford used R-12, so identify the refrigerant and fittings in use."
+      "compare": "Ford used R-12, so identify the refrigerant and fittings in use."
     },
     "ac-liquid-hose": {
       "shops": [
@@ -2775,7 +2775,7 @@
           "fig": "17"
         }
       ],
-      "compare": "Check core size and port position. Ford fitted an electric fan in front, which is missing here."
+      "compare": "Check core size, port position and clearance for the electric fan."
     },
     "water-pump": {
       "shops": [
@@ -2942,7 +2942,7 @@
           "fig": "48"
         }
       ],
-      "compare": "This header joins four pipes into one at a two-bolt flange. Ford used a four-into-two header and a separate collector."
+      "compare": "Ford used a four-into-two header and a separate collector."
     },
     "exhaust-port-flange-*": {
       "shops": [
@@ -3137,7 +3137,7 @@
           "fig": "18"
         }
       ],
-      "compare": "Verify the disc diameter and count the splines. Wobron lists this disc under a Saginaw Taunus and a Sierra 2.3, so check it against your five-speed box."
+      "compare": "Verify the disc diameter and count the splines. Wobron lists this disc under a Saginaw Taunus and a Sierra 2.3, so check it against the gearbox fitted."
     },
     "clutch-pressure-plate": {
       "shops": [
@@ -3723,6 +3723,12 @@
         }
       ]
     },
+    "gear-knob-pattern": {
+      "shops": [
+        "diagrama perilla palanca Taunus SP5 cinco marchas"
+      ],
+      "compare": "Check the reverse gate at the upper left and fifth at the upper right."
+    },
     "gear-knob": {
       "shops": [
         "bocha palanca cambios Taunus SP5 5 marchas",
@@ -3780,7 +3786,7 @@
           "fig": "3"
         }
       ],
-      "compare": "The fitted tube is one piece, about 76 mm across, with a joint at each end. Ford used a two-piece shaft with a centre bearing."
+      "compare": "Ford used a two-piece shaft with a centre bearing."
     },
     "propshaft-joint-front": {
       "shops": [
@@ -3788,15 +3794,15 @@
         "cruceta cardán Taunus",
         "cruceta cardán por diámetro y ancho"
       ],
-      "compare": "Measure across the cups and check the clip style. This car's one-piece shaft differs from Ford's two-piece shaft."
+      "compare": "Measure across the cups and check the clip style."
     },
     "propshaft-joint-rear": {
       "shops": [
-        "cruceta trasera cardán Taunus una pieza",
+        "cruceta trasera cardán Taunus SP5",
         "cruceta cardán Taunus",
         "cruceta cardán por diámetro y ancho"
       ],
-      "compare": "Measure across the cups and check the clip style. This car's one-piece shaft differs from Ford's two-piece shaft."
+      "compare": "Measure across the cups and check the clip style."
     },
     "propshaft-slip-yoke": {
       "shops": [
@@ -3804,7 +3810,7 @@
         "yugo cardán caja quinta Taunus",
         "horquilla deslizante cardán por estrías"
       ],
-      "compare": "Match the splines, oil seal surface and joint cups on the fitted one-piece shaft."
+      "compare": "Match the splines, oil seal surface and joint cups on a one-piece conversion."
     },
     "rear-axle-housing": {
       "shops": [
@@ -4260,7 +4266,7 @@
           "fig": "4"
         }
       ],
-      "compare": "This car has SADAR dampers, while Ford used an SP-specific set. Compare both mounts and extended length."
+      "compare": "Ford used an SP-specific set. Compare both mounts and extended length."
     },
     "rear-bump-rubber-*": {
       "shops": [
@@ -4508,7 +4514,7 @@
           "fig": "1"
         }
       ],
-      "compare": "The fitted joint bolts to the arm, while Ford supplied both together. Compare the bolt pattern and taper."
+      "compare": "Ford supplied the joint with the arm. For a bolt-on replacement compare bolt pattern and taper."
     },
     "front-lower-ball-joint-*": {
       "shops": [
@@ -4523,7 +4529,7 @@
           "fig": "8"
         }
       ],
-      "compare": "The fitted joint bolts to the arm, while Ford supplied both together. Compare the bolt pattern and taper."
+      "compare": "Ford supplied the joint with the arm. For a bolt-on joint compare the bolt pattern and taper."
     },
     "front-strut-rod-left": {
       "shops": [
@@ -4581,7 +4587,7 @@
           "fig": "5"
         }
       ],
-      "compare": "This car has SADAR dampers, while Ford used an SP-specific set. Compare the bottom crossbar and extended length."
+      "compare": "Ford used an SP-specific set. Compare the bottom crossbar and extended length."
     },
     "front-bump-stop-*": {
       "shops": [
@@ -4995,6 +5001,14 @@
       ],
       "compare": "Compare the hub splines and the horn contact."
     },
+    "steering-wheel-emblem": {
+      "shops": [
+        "pulsador bocina volante Ford Taunus",
+        "tapa bocina volante Taunus SP5",
+        "insignia óvalo Ford volante"
+      ],
+      "compare": "Measure across the button: the emblem is stuck or clipped into it."
+    },
     "steering-column-tube": {
       "shops": [
         "caño columna dirección Taunus 81/84",
@@ -5242,7 +5256,7 @@
         "junta brida escape 2 agujeros",
         "brida escape 2 bulones por medida"
       ],
-      "compare": "The fitted 4-into-1 header uses a two-bolt flange. Compare bolt spacing and port diameter."
+      "compare": "Compare bolt spacing and port diameter."
     },
     "exhaust-front-pipe": {
       "shops": [
@@ -5278,7 +5292,7 @@
           "fig": "11"
         }
       ],
-      "compare": "The fitted can is about 35 cm long. Ford used a longer oval can."
+      "compare": "Ford used a longer oval can."
     },
     "exhaust-middle-hanger": {
       "shops": [
@@ -5305,7 +5319,7 @@
         "caño escape Taunus 2.3 con brida",
         "caño escape a medida"
       ],
-      "compare": "This car uses a two-bolt flange ahead of the axle. Ford joined the pipes with slip joints and U-clamps."
+      "compare": "Ford joined the pipes with slip joints and U-clamps."
     },
     "exhaust-joint": {
       "shops": [
@@ -5336,7 +5350,7 @@
           "fig": "12"
         }
       ],
-      "compare": "The fitted can is round, about 120 mm across. Ford used an oval can with a narrow outlet under the skirt."
+      "compare": "Ford used an oval can with a narrow outlet under the skirt."
     },
     "exhaust-rear-hanger": {
       "shops": [
@@ -5474,7 +5488,7 @@
           "fig": "15"
         }
       ],
-      "compare": "This car uses rubber under the floor. Ford used steel pipe with short rubber ends."
+      "compare": "Ford used steel pipe with short rubber ends."
     },
     "fuel-return-line": {
       "shops": [
@@ -5494,7 +5508,7 @@
           "fig": "28"
         }
       ],
-      "compare": "This car has a rubber return line. Ford used steel pipe with short rubber ends."
+      "compare": "Ford used steel pipe with short rubber ends."
     },
     "fuel-filter": {
       "shops": [
@@ -5509,14 +5523,14 @@
           "fig": "17"
         }
       ],
-      "compare": "The fitted filter has three nipples. Ford used a small FG-2 ahead of the pump with a stiff connecting pipe."
+      "compare": "Ford used a small FG-2 ahead of the pump with a stiff connecting pipe."
     },
     "fuel-hose-pump-to-filter": {
       "shops": [
         "manguera nafta bomba a filtro Ford Taunus 2.3",
         "manguera nafta carburador por metro"
       ],
-      "compare": "This hose feeds the replacement three-port filter. Match both nipples."
+      "compare": "Match both nipples."
     },
     "brake-servo": {
       "shops": [
@@ -5586,7 +5600,7 @@
           "fig": "1"
         }
       ],
-      "compare": "The fitted MP08 casting has two adapters where Ford's pipe screwed in directly. Compare port threads and flare seats."
+      "compare": "Check for adapters on an MP08 casting. Compare port threads and flare seats."
     },
     "brake-reservoir-front": {
       "shops": [
@@ -5670,14 +5684,14 @@
           "fig": "3"
         }
       ],
-      "compare": "The fitted outlet has adapters where Ford used one pipe into the cylinder. Match the threads and seats on the parts being used."
+      "compare": "Ford's pipe screwed directly into the cylinder. Match threads and flare seats on any adapters."
     },
     "brake-pipe-adapter": {
       "shops": [
         "adaptador rosca caño bomba freno Taunus MP08",
         "niple adaptador bomba freno rosca por medida"
       ],
-      "compare": "Two brass adapters are fitted where Ford's pipe screwed in directly. Identify both threads and flare seats."
+      "compare": "Check for adapters and identify both threads and flare seats."
     },
     "brake-control-valve": {
       "shops": [
@@ -5975,7 +5989,7 @@
           "fig": "1"
         }
       ],
-      "compare": "Compare both ends and the housing length. The fitted Solex is from 1986."
+      "compare": "Compare both ends and the housing length."
     },
     "radiator": {
       "shops": [
@@ -6287,7 +6301,7 @@
         "manguera calefacción moldeada Taunus",
         "manguera agua calefacción por metro"
       ],
-      "compare": "This car has a steel T-piece. Ford used a plain hose here."
+      "compare": "Ford used a plain hose here."
     },
     "heater-hose-feed": {
       "shops": [
@@ -6295,7 +6309,7 @@
         "manguera calefacción Taunus C4439",
         "manguera agua calefacción por metro"
       ],
-      "compare": "This car has a steel T-piece. Ford used a plain hose here."
+      "compare": "Ford used a plain hose here."
     },
     "heater-hose-bypass": {
       "shops": [
@@ -6303,7 +6317,7 @@
         "manguera agua calefacción curva",
         "manguera calefacción por metro"
       ],
-      "compare": "The added hose joins two T-pieces. Ford used two separate hoses."
+      "compare": "Ford used two separate hoses."
     },
     "heater-hose-feed-front": {
       "shops": [
@@ -6326,14 +6340,14 @@
         "manguera agua cebador Solex 34 34 Taunus",
         "manguera agua carburador por metro"
       ],
-      "compare": "Match the nipple on the fitted 1986 Solex and the coolant fitting."
+      "compare": "Match the carburettor nipple and coolant fitting."
     },
     "choke-hose-return": {
       "shops": [
         "manguera retorno agua cebador Solex 34 34 Taunus",
         "manguera agua carburador por metro"
       ],
-      "compare": "Match both nipples and the bend on the fitted Solex."
+      "compare": "Match both nipples and the bend on the Solex if fitted."
     },
     "heater-hose-clamps": {
       "shops": [
@@ -6757,6 +6771,12 @@
         }
       ]
     },
+    "hazard-switch-sign": {
+      "shops": [
+        "tecla balizas Taunus triángulo blanco"
+      ],
+      "compare": "Check the double triangle above the rocker."
+    },
     "hazard-switch": {
       "shops": [
         "tecla balizas Taunus 81/84",
@@ -6770,6 +6790,12 @@
         }
       ],
       "compare": "Compare connector pins and the shape of the rocker."
+    },
+    "heated-window-switch-sign": {
+      "shops": [
+        "tecla luneta térmica Taunus"
+      ],
+      "compare": "Check the white heated window symbol."
     },
     "heated-window-switch": {
       "shops": [
@@ -6803,6 +6829,12 @@
       ],
       "compare": "Compare the connector and mounting."
     },
+    "cigar-lighter-centre": {
+      "shops": [
+        "perilla negra encendedor Taunus"
+      ],
+      "compare": "Match the recessed black centre and the polished rim."
+    },
     "cigar-lighter": {
       "shops": [
         "encendedor tablero 12 V Taunus 81/84",
@@ -6828,7 +6860,7 @@
         "autoestéreo para hueco tablero Taunus",
         "radio pasacassette Taunus original"
       ],
-      "compare": "Read the fitted radio label to find its missing face. Ford supplied a cassette radio."
+      "compare": "Ford supplied a cassette radio. For a replacement CD unit match the face to its model number."
     },
     "instrument-lens": {
       "shops": [
@@ -7006,7 +7038,7 @@
           "fig": "30"
         }
       ],
-      "compare": "Match both ends, including the original five-speed gearbox fitting."
+      "compare": "Match both ends, including the gearbox fitting for the correct number of gears."
     },
     "column-cover-upper": {
       "shops": [
@@ -7445,6 +7477,12 @@
       ],
       "compare": "Measure the opening and match the terminals."
     },
+    "console-socket-contacts": {
+      "shops": [
+        "cargador USB doble 12 V encendedor"
+      ],
+      "compare": "Compare the two USB ports and socket diameter."
+    },
     "console-socket": {
       "shops": [
         "toma 12 V consola cargador USB auto",
@@ -7452,6 +7490,12 @@
         "toma encendedor 12 V"
       ],
       "compare": "Check whether the broken piece is the plug-in charger or the socket."
+    },
+    "gear-lever-boot-stitching": {
+      "shops": [
+        "hilo rojo fuelle palanca de cambios Taunus"
+      ],
+      "compare": "Match the seam and collar stitching."
     },
     "gear-lever-boot": {
       "shops": [
@@ -7489,6 +7533,21 @@
         "alfombra automotor buclé por metro"
       ],
       "compare": "Match the tunnel and seat-rail cutouts."
+    },
+    "floor-mat-*": {
+      "shops": [
+        "alfombras de goma Ford Taunus",
+        "juego alfombras goma Taunus Coupé",
+        "cubre alfombras Taunus bordado"
+      ],
+      "compare": "The front ones must stay clear of the pedals."
+    },
+    "mat-*": {
+      "shops": [
+        "alfombras de goma Ford Taunus",
+        "juego alfombras goma Taunus Coupé"
+      ],
+      "compare": "The lettering comes with the mats, not on its own."
     },
     "sun-visor-left": {
       "shops": [
@@ -7581,7 +7640,7 @@
         "reloj digital techo luz Taunus SP5",
         "plafón interior 12 V por medida"
       ],
-      "compare": "A plain lamp occupies the larger opening. Ford used a clock with a lamp there."
+      "compare": "Check the opening size. Some roof fittings combine a clock and a lamp."
     },
     "front-headrest-*": {
       "shops": [
@@ -7597,14 +7656,14 @@
         "tapizado butaca Taunus SP5",
         "butaca Taunus desarme"
       ],
-      "compare": "This car has quilted black vinyl. Ford used grey cloth with leather-look edges."
+      "compare": "Ford used grey cloth with leather-look edges."
     },
     "front-seat-backrest-stitching-*": {
       "shops": [
         "hilo rojo costura tapicería automotor",
         "tapizado vinílico negro rombos costura roja"
       ],
-      "compare": "Match the red thread and stitch spacing on the fitted vinyl."
+      "compare": "Match the upholstery material, thread and stitch spacing."
     },
     "front-seat-cushion-*": {
       "shops": [
@@ -7612,14 +7671,14 @@
         "espuma asiento delantero Taunus",
         "butaca Taunus desarme"
       ],
-      "compare": "This car has quilted black vinyl. Ford used grey cloth with leather-look edges."
+      "compare": "Ford used grey cloth with leather-look edges."
     },
     "front-seat-cushion-stitching-*": {
       "shops": [
         "hilo rojo costura tapicería automotor",
         "tapizado vinílico negro rombos costura roja"
       ],
-      "compare": "Match the red thread and stitch spacing on the fitted vinyl."
+      "compare": "Match the thread and stitch spacing to the upholstery."
     },
     "front-seat-hinges-*": {
       "shops": [
@@ -7643,14 +7702,14 @@
         "almohadón asiento trasero Taunus",
         "desarme Taunus Coupé"
       ],
-      "compare": "This car has quilted black vinyl. Ford used grey cloth with leather-look edges."
+      "compare": "Ford used grey cloth with leather-look edges."
     },
     "rear-seat-cushion-stitching": {
       "shops": [
         "hilo rojo costura tapicería automotor",
         "tapizado vinílico negro rombos costura roja"
       ],
-      "compare": "Match the red thread and stitch spacing on the fitted vinyl."
+      "compare": "Match the thread and stitch spacing to the upholstery."
     },
     "rear-seat-backrest": {
       "shops": [
@@ -7658,14 +7717,14 @@
         "asiento trasero Taunus",
         "desarme Taunus Coupé"
       ],
-      "compare": "This car has quilted black vinyl. Ford used grey cloth with leather-look edges."
+      "compare": "Ford used grey cloth with leather-look edges."
     },
     "rear-seat-backrest-stitching": {
       "shops": [
         "hilo rojo costura tapicería automotor",
         "tapizado vinílico negro rombos costura roja"
       ],
-      "compare": "Match the red thread and stitch spacing on the fitted vinyl."
+      "compare": "Match the thread and stitch spacing to the upholstery."
     },
     "rear-shelf": {
       "shops": [
@@ -7901,7 +7960,7 @@
         "parlante auto puerta por diámetro",
         "rejilla parlante auto por medida"
       ],
-      "compare": "Measure diameter and mounting depth. The driver's speaker is missing its grille."
+      "compare": "Measure diameter and mounting depth."
     },
     "window-winder-left": {
       "shops": [
@@ -8413,7 +8472,7 @@
         "cableado borne positivo batería Ford Taunus 2.3",
         "terminales cable batería auto"
       ],
-      "compare": "Several red wires were added. Identify what each one feeds before choosing cable or terminals."
+      "compare": "Identify what each one feeds before choosing cable or terminals."
     },
     "loom-ac-clutch": {
       "shops": [
@@ -8462,7 +8521,7 @@
         "ramal bobina electrónico Ford Taunus 2.3",
         "terminales bobina encendido auto"
       ],
-      "compare": "Match the connections to the fitted electronic ignition. Ford's original coil feed used a resistor wire."
+      "compare": "On a conversion, match the connections to the module. Ford's original coil feed used a resistor wire."
     },
     "loom-gearbox": {
       "shops": [
@@ -8476,14 +8535,14 @@
         "cable automotor 6 hilos por metro",
         "ramal conversion GNC ficha 6 vías"
       ],
-      "compare": "This cut cable may be from a removed gas conversion. Identify its purpose before replacing it."
+      "compare": "Trace any spare cable before replacing it. Check for wiring left by a GNC conversion."
     },
     "added-wire-yellow": {
       "shops": [
         "cable amarillo automotor por metro",
         "terminal cable automotor por ficha"
       ],
-      "compare": "The wire appears to be part of the cut added cable. Trace it before replacing it."
+      "compare": "Trace any extra wire back to its source before replacing it."
     },
     "added-fuse-box-wires": {
       "shops": [
@@ -8504,7 +8563,7 @@
         "cable masa batería a carrocería",
         "cable masa batería por metro"
       ],
-      "compare": "The fitted clamp holds bare cable. Check the body-end hole and routing."
+      "compare": "Check the body-end hole and routing."
     },
     "plug-bulkhead-a": {
       "shops": [
@@ -9581,6 +9640,374 @@
         }
       ],
       "compare": "Compare the fixed glass channel and the flap where the vent opens."
+    },
+    "fuel-inlet-filter": {
+      "shops": [
+        "filtro nafta FG2 Taunus 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "FG-2",
+          "page": 262,
+          "fig": "17"
+        }
+      ]
+    },
+    "fuel-filter-pipe": {
+      "shops": [
+        "caño entrada bomba nafta Taunus 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "BAD9DZ-9B273-A",
+          "page": 262,
+          "fig": "19"
+        }
+      ]
+    },
+    "fuel-delivery-hose": {
+      "shops": [
+        "manguera bomba a carburador Taunus 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "81BR-9C327-A",
+          "page": 262,
+          "fig": "20"
+        }
+      ]
+    },
+    "fuel-supply-pipe": {
+      "shops": [
+        "cañería alimentación nafta Ford Taunus SP"
+      ],
+      "numbers": [
+        {
+          "number": "74BR-9289-A",
+          "page": 170,
+          "fig": "15"
+        },
+        {
+          "number": "82BR-9A318-A",
+          "page": 171,
+          "fig": "23"
+        },
+        {
+          "number": "BAD7DS-9324-A",
+          "page": 262,
+          "fig": "18"
+        },
+        {
+          "number": "BAC8TZ-9324-A",
+          "page": 170,
+          "fig": "16"
+        }
+      ]
+    },
+    "fuel-return-pipe": {
+      "shops": [
+        "caño retorno nafta Taunus GT SP"
+      ],
+      "numbers": [
+        {
+          "number": "82BR-9A337-A",
+          "page": 171,
+          "fig": "27"
+        },
+        {
+          "number": "80BR-9D297-E",
+          "page": 171,
+          "fig": "28"
+        },
+        {
+          "number": "80BR-9C318-D",
+          "page": 171,
+          "fig": "29"
+        },
+        {
+          "number": "801F-9324-EA",
+          "page": 170,
+          "fig": "22"
+        }
+      ]
+    },
+    "fuel-pipe-clips": {
+      "shops": [
+        "grampa caño nafta piso Taunus"
+      ],
+      "numbers": [
+        {
+          "number": "74BR-9A317-A",
+          "page": 61,
+          "fig": "31"
+        }
+      ]
+    },
+    "heater-hose-outlet": {
+      "shops": [
+        "manguera salida radiador calefacción Taunus 2.3"
+      ]
+    },
+    "heater-hose-inlet": {
+      "shops": [
+        "manguera entrada radiador calefacción Taunus 2.3"
+      ]
+    },
+    "breather-filter": {
+      "shops": [
+        "filtro respiradero tapa aceite Taunus Sierra 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "D9FZ-6768-B",
+          "page": 280,
+          "fig": "12"
+        }
+      ]
+    },
+    "breather-inlet-hose": {
+      "shops": [
+        "manguera venteo tapa válvulas Taunus 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "81BR-6853-A",
+          "page": 280,
+          "fig": "7"
+        }
+      ]
+    },
+    "brake-pipe-master-rear": {
+      "shops": [
+        "caño de freno bomba a válvula Taunus 81 84"
+      ],
+      "numbers": [
+        {
+          "number": "80BR-2B253-A",
+          "page": 154,
+          "fig": "3"
+        }
+      ]
+    },
+    "propshaft-coupling": {
+      "shops": [
+        "manchón cardán Taunus SP5 6 agujeros"
+      ],
+      "numbers": [
+        {
+          "number": "72GG-4684-BA",
+          "page": 129,
+          "fig": "6"
+        }
+      ]
+    },
+    "propshaft-front": {
+      "shops": [
+        "cardán Taunus SP5 dos tramos delantero"
+      ],
+      "compare": "Ford lists the two sections together. Check the overall length and the centre support position.",
+      "numbers": [
+        {
+          "number": "83BR-4602-A",
+          "page": 126,
+          "fig": "3"
+        }
+      ]
+    },
+    "propshaft-rear": {
+      "shops": [
+        "cardán Taunus SP5 dos tramos trasero"
+      ],
+      "compare": "Ford lists the two sections together. Check the overall length and the centre support position.",
+      "numbers": [
+        {
+          "number": "83BR-4602-A",
+          "page": 126,
+          "fig": "3"
+        }
+      ]
+    },
+    "propshaft-joint-middle": {
+      "shops": [
+        "cruceta central cardán Taunus SP5"
+      ]
+    },
+    "propshaft-centre-bearing": {
+      "shops": [
+        "puente cardán con rulemán Ford Taunus SP5"
+      ],
+      "numbers": [
+        {
+          "number": "71BG-4812-AA",
+          "page": 129,
+          "fig": "12"
+        },
+        {
+          "number": "74BR-4843-A",
+          "page": 129,
+          "fig": "13"
+        }
+      ]
+    },
+    "exhaust-manifold": {
+      "shops": [
+        "múltiple escape tubular Taunus GT SP 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "81BR-9428-A",
+          "page": 250,
+          "fig": "48"
+        }
+      ]
+    },
+    "exhaust-front-collector": {
+      "shops": [
+        "bajada doble escape Taunus GT SP 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "78BR-9A479-A",
+          "page": 250,
+          "fig": "49"
+        }
+      ]
+    },
+    "exhaust-front-box": {
+      "shops": [
+        "silenciador delantero largo Taunus GT SP"
+      ],
+      "numbers": [
+        {
+          "number": "78BR-5K214-A",
+          "page": 173,
+          "fig": "11"
+        }
+      ]
+    },
+    "exhaust-rear-box": {
+      "shops": [
+        "silenciador trasero Taunus GT SP coupé"
+      ],
+      "numbers": [
+        {
+          "number": "78BR-5K244-C",
+          "page": 173,
+          "fig": "12"
+        }
+      ]
+    },
+    "ac-condenser-shroud": {
+      "shops": [
+        "encauzador electro aire acondicionado Taunus"
+      ],
+      "numbers": [
+        {
+          "number": "80BR-19R924-A",
+          "page": 230,
+          "fig": "19"
+        }
+      ]
+    },
+    "ac-condenser-fan": {
+      "shops": [
+        "electroventilador condensador aire Taunus"
+      ],
+      "numbers": [
+        {
+          "number": "80BR-19S924-A",
+          "page": 230,
+          "fig": "20"
+        },
+        {
+          "number": "80BR-19T924-A",
+          "page": 230,
+          "fig": "21"
+        }
+      ]
+    },
+    "battery-earth-cable": {
+      "shops": [
+        "cable masa batería a motor Taunus 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "81BR-14301-A",
+          "page": 198,
+          "fig": "6"
+        }
+      ]
+    },
+    "battery-starter-cable": {
+      "shops": [
+        "cable positivo batería a burro Taunus 2.3"
+      ],
+      "numbers": [
+        {
+          "number": "80BR-14300-A",
+          "page": 198,
+          "fig": "7"
+        }
+      ]
+    },
+    "wheel-nuts-rear-right": {
+      "shops": [
+        "tuerca ancha llanta aleación Taunus SP5"
+      ],
+      "compare": "Check that every nut seats properly. Match the thread and the shape and width of the seat on the alloy wheel.",
+      "numbers": [
+        {
+          "number": "75EB-1012-AB",
+          "page": 164,
+          "fig": "4"
+        }
+      ]
+    },
+    "wheel-cap-rear-right": {
+      "shops": [
+        "taza centro llanta aleación Taunus SP5"
+      ],
+      "numbers": [
+        {
+          "number": "78BB-1000-AA",
+          "page": 164,
+          "fig": "16"
+        }
+      ]
+    },
+    "radio-cassette": {
+      "shops": [
+        "radio pasacassette original Ford Taunus 82 84"
+      ],
+      "numbers": [
+        {
+          "number": "82BR-18805-A",
+          "page": 211,
+          "fig": "1a"
+        }
+      ]
+    },
+    "door-speaker-grille-left": {
+      "shops": [
+        "rejilla parlante puerta Taunus coupé izquierda"
+      ]
+    },
+    "door-speaker-grille-right": {
+      "shops": [
+        "rejilla parlante puerta Taunus coupé derecha"
+      ]
+    },
+    "aerial-electric": {
+      "shops": [
+        "antena eléctrica guardabarro Ford Taunus"
+      ],
+      "numbers": [
+        {
+          "number": "82BR-18828-A",
+          "page": 215,
+          "fig": "1"
+        }
+      ]
     }
   }
 }

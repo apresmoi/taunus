@@ -24,10 +24,12 @@ export interface Sizes {
 }
 
 export interface SearchEntry {
+  /** What it is called in cars/<id>/search, for remarks about it. */
+  key?: string;
   /** Searches in the words of Argentine sellers, the most exact first, and others for what is found abroad. */
   shops: string[];
   web?: string[];
-  numbers?: { number: string }[];
+  numbers?: { number: string; page?: number; fig?: string }[];
   compare?: string;
   size?: Sizes;
 }

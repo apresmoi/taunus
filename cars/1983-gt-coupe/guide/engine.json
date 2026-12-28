@@ -5,7 +5,7 @@
    "name": "Battery",
    "es": "Batería",
    "does": "Feeds the starter and everything else while the engine is off.",
-   "where": "In the front corner on the passenger's side. The negative post is at the front, the positive one at the rear under the red cover.",
+   "where": "In a front corner of the engine bay. Check the + and − marks before connecting the cables.",
    "photo": {
     "time": "151103",
     "x": 0.338,
@@ -34,11 +34,6 @@
      "source": "general"
     },
     {
-     "what": "Fitted now",
-     "value": "Uboldi, 65 Ah, 480 A cold cranking",
-     "source": "photos"
-    },
-    {
      "what": "Original rating with A/C and heated rear window",
      "value": "12 V 55 Ah",
      "source": "owner's manual 103"
@@ -60,7 +55,7 @@
    "name": "Battery clamps and cables",
    "es": "Bornes y cables de batería",
    "does": "Carry the starter's current, up to a few hundred amperes. One poor joint here is enough to stop the car.",
-   "where": "On top of the battery. In the photos the negative cables have no lugs: their bare strands are only squeezed under the clamp. Several extra wires hang on the positive one.",
+   "where": "On top of the battery.",
    "photo": {
     "time": "151118",
     "x": 0.283,
@@ -94,7 +89,7 @@
    "name": "Engine earth cable",
    "es": "Cable de masa al motor",
    "does": "Brings the current back from the engine block to the battery's negative post.",
-   "where": "It ends at a bolt low on the block on the battery side, behind the alternator. You see it from below. In the photos some of its strands are broken at the lug.",
+   "where": "It ends at a bolt low on the block on the battery side, behind the alternator. You see it from below.",
    "photo": {
     "time": "161940",
     "x": 0.775,
@@ -213,7 +208,7 @@
    "name": "Alternator",
    "es": "Alternador",
    "does": "Makes the electricity while the engine runs and recharges the battery.",
-   "where": "Low at the front on the battery side, below the air conditioning compressor. You see it properly only from below.",
+   "where": "Low at the front on the battery side, below the air conditioning compressor if fitted. You see it properly only from below.",
    "photo": {
     "time": "161934",
     "x": 0.391,
@@ -325,7 +320,7 @@
    "name": "Charge lamp and voltmeter",
    "es": "Luz de carga y voltímetro",
    "does": "The lamp lights in key positions I and II and goes out when the alternator charges. Occasional flicker at idle can be normal, but steady light while running means a fault. The voltmeter shows how well it charges.",
-   "where": "The lamp with the battery sign is in the row below the fuel gauge. The voltmeter is one of the two small round gauges in the console in front of the gear lever.",
+   "where": "The lamp with the battery sign is in the row below the fuel gauge. The voltmeter, if fitted, is one of the two small round gauges in the console in front of the gear lever.",
    "photo": {
     "time": "162335",
     "x": 0.536,
@@ -341,7 +336,7 @@
   },
   {
    "id": "alarm",
-   "name": "Alarm",
+   "name": "Alarm (if fitted)",
    "es": "Alarma",
    "does": "Not original. Many alarms also cut the starter or the ignition, and all of them draw current when the car is parked.",
    "where": "Its parts are hidden behind the trim."
@@ -351,7 +346,7 @@
    "name": "Ignition coil",
    "es": "Bobina de encendido",
    "does": "Turns the battery's 12 volts into the 20,000 or more that the spark needs.",
-   "where": "On the bulkhead on the driver's side, close to the windscreen. It isn't the original one. The + terminal has the module's red wire, a white and a pale violet wire. The − terminal has the module's black wire.",
+   "where": "On the bulkhead near the windscreen. Trace the low-voltage wires before disconnecting them.",
    "photo": {
     "time": "161758",
     "x": 0.52,
@@ -381,7 +376,7 @@
      "source": "manual 255"
     },
     {
-     "what": "The same with the key at II and the coil's − earthed, if the original resistance wire is still there. Unplug the electronic module's red and black cable first, and earth the coil for a few seconds only",
+     "what": "The same with the key at II and the coil's − earthed, if the original resistance wire is still there. Disconnect any electronic module first, and earth the coil for a few seconds only",
      "value": "4.5 to 6.9 V",
      "source": "manual 255"
     }
@@ -392,7 +387,7 @@
    "name": "Distributor cap and rotor",
    "es": "Tapa y rotor del distribuidor",
    "does": "The rotor turns inside the cap and hands each spark to the right cylinder.",
-   "where": "At the front of the engine on the driver's side, below the air filter. The four orange leads and the black one from the coil go into the cap.",
+   "where": "At the front of the engine on the driver's side, below the air filter. The centre lead comes from the coil.",
    "photo": {
     "time": "161658",
     "x": 0.508,
@@ -431,8 +426,8 @@
    "id": "ignition-module",
    "name": "Ignition module and its cable",
    "es": "Módulo de encendido y su cable",
-   "does": "Replaces the contact points: it switches the coil's current on and off. The points in the manual (pages 257 to 262) don't exist on this car.",
-   "where": "Most likely inside the distributor: look under the cap once to be sure. Its red and black cable leaves at the side. In the photos the black sleeve has pulled back there and the red wire shows.",
+   "does": "An electronic module, if fitted, switches the coil current in place of contact points. With points, turn the engine by hand with the key off until the rubbing block sits on a cam peak. Set the gap to 0.43–0.52 mm (owner's manual 100, workshop manual 260–262). Check dwell against the distributor maker's figure.",
+   "where": "Look under the distributor cap for the module and follow its cable out of the housing.",
    "model": [
     "ignition-module-cable",
     "distributor-pickup"
@@ -464,7 +459,7 @@
    ],
    "values": [
     {
-     "what": "At idle (700 rpm), vacuum hose off and plugged",
+     "what": "SP at idle (700 rpm), vacuum hose off and plugged",
      "value": "14 degrees before PMS",
      "source": "owner's manual 100"
     },
@@ -474,7 +469,7 @@
      "source": "manual 266"
     },
     {
-     "what": "At 2500 rpm, worked out from 14 degrees at idle plus the book's distributor table. More likely right, because the crankshaft turns twice as fast as the distributor",
+     "what": "SP at 2500 rpm, worked out from 14 degrees at idle plus the book's distributor table. More likely right, because the crankshaft turns twice as fast as the distributor",
      "value": "about 28 to 31 degrees",
      "source": "manual 264"
     },
@@ -490,7 +485,7 @@
    "name": "Vacuum advance",
    "es": "Avance por vacío (pulmón)",
    "does": "Brings the spark forward at part throttle. That saves petrol and helps the engine respond.",
-   "where": "A flat round capsule on the side of the distributor with a thin hose to the carburettor. On cars with air conditioning the hose runs through a temperature valve. The photos don't show whether the distributor fitted here has a capsule.",
+   "where": "A flat round capsule on the side of the distributor with a thin hose to the carburettor. On cars with air conditioning the hose runs through a temperature valve.",
    "catalogue": [
     {
      "page": 293,
@@ -512,7 +507,7 @@
    "name": "Spark plugs",
    "es": "Bujías",
    "does": "Light the mixture in the four cylinders. Their colour tells how each cylinder burns.",
-   "where": "In the side of the cylinder head on the battery side, under the orange boots, just above the headers. Cylinder 1 is the one next to the radiator.",
+   "where": "In the side of the cylinder head on the battery side, under the plug boots, just above the headers. Cylinder 1 is the one next to the radiator.",
    "photo": {
     "time": "161547",
     "x": 0.605,
@@ -562,7 +557,7 @@
    "name": "Spark plug wires",
    "es": "Cables de bujía",
    "does": "Carry the spark from the distributor cap to the plugs. In this guide they are called leads.",
-   "where": "The four orange leads (Ferrazzi Competición) over the valve cover. The black one comes from the coil.",
+   "where": "Four leads run from the distributor cap to the plugs. The centre lead goes to the coil.",
    "photo": {
     "time": "161555",
     "x": 0.279,
@@ -606,7 +601,7 @@
    "name": "Air filter",
    "es": "Filtro de aire",
    "does": "Keeps dust out of the engine and quietens the intake.",
-   "where": "The large blue drum on top of the engine. The carburettor sits under it.",
+   "where": "The large round housing on top of the engine. The carburettor sits under it.",
    "photo": {
     "time": "151019",
     "x": 0.551,
@@ -635,7 +630,7 @@
    "name": "Carburettor",
    "es": "Carburador",
    "does": "Mixes petrol and air. The SP engine has two barrels whose throttles open together through a pair of gears.",
-   "where": "Under the air filter on the driver's side. It is the Solex type of the manual, not the Galileo: it has two barrels, and its gears and its power valve match Ford's drawing for the SP. The stamp on it begins with 86, so it was made after the car.",
+   "where": "Under the air filter on the driver's side. Read the stamp before choosing Solex or Galileo settings.",
    "photo": {
     "time": "162006",
     "x": 0.52,
@@ -664,14 +659,9 @@
    ],
    "values": [
     {
-     "what": "Idle speed, engine warm",
+     "what": "Idle speed for the SP",
      "value": "700 rpm",
      "source": "owner's manual 100"
-    },
-    {
-     "what": "Idle measured on the recordings",
-     "value": "about 830 rpm, wandering between 750 and 870",
-     "source": "noises"
     },
     {
      "what": "Ford's interval",
@@ -840,7 +830,7 @@
    "name": "Inlet manifold",
    "es": "Múltiple de admisión",
    "does": "Leads the mixture from the carburettor to the four cylinders.",
-   "where": "The light alloy casting on the driver's side of the cylinder head, under the carburettor. Coolant warms it. In the photos there's a dried crust on its joint with the head, as coolant leaves.",
+   "where": "The light alloy casting on the driver's side of the cylinder head, under the carburettor. Coolant warms it.",
    "photo": {
     "time": "161615",
     "x": 0.6575,
@@ -886,7 +876,7 @@
    "name": "Crankcase ventilation",
    "es": "Ventilación del cárter (válvula PCV)",
    "does": "Sucks the oil vapour out of the engine and burns it. Fresh air should enter through the oil filler cap, filtered by the air filter.",
-   "where": "The valve is the green plastic piece in the hoses below the carburettor, on the driver's side. In the photos the fresh-air side is open: nothing is on the stub of the oil filler cap, and a thick hose from under the air filter ends in the open at the front.",
+   "where": "Follow the breather hoses between the crankcase, inlet manifold and air cleaner.",
    "photo": {
     "time": "162000",
     "x": 0.224,
@@ -968,7 +958,7 @@
    "name": "Fuel filter",
    "es": "Filtro de nafta",
    "does": "Holds back rust and dirt from the tank.",
-   "where": "The white plastic filter at the front on the driver's side, beside the power steering pulley. It has three hoses. The third one is probably the return to the tank, which the SP engine has.",
+   "where": "Follow the petrol pipe to the pump. Ford used an FG-2 before the pump. On a replacement filter with three connections, trace the return line too.",
    "photo": {
     "time": "162000",
     "x": 0.86,
@@ -992,8 +982,8 @@
    "id": "fuel-hoses",
    "name": "Fuel hoses",
    "es": "Mangueras de nafta",
-   "does": "Carry petrol from the tank to the pump, the filter and the carburettor, and back.",
-   "where": "On the driver's side. In the photos one hose at the fuel filter is cracked all over. The one next to it is new.",
+   "does": "Carry petrol between the tank, pump and carburettor. Check the steel pipes and short rubber ends, or the whole run if converted to rubber. Check the return if fitted.",
+   "where": "On the driver's side.",
    "photo": {
     "time": "162000",
     "x": 0.469,
@@ -1438,7 +1428,7 @@
    "name": "Oil filler cap",
    "es": "Tapa de llenado de aceite",
    "does": "Closes the opening for the oil. The stub on it should be connected to the air filter by a hose.",
-   "where": "At the rear end of the valve cover. In the photos the stub is open, so dust gets in and oil vapour gets out. Its hose belongs to the empty round hole at the back of the air filter's housing.",
+   "where": "At the rear end of the valve cover. Check the hose to the air cleaner and its breather filter.",
    "photo": {
     "time": "161557",
     "x": 0.454,
@@ -1460,7 +1450,7 @@
    "name": "Oil filter",
    "es": "Filtro de aceite",
    "does": "Cleans the oil. A valve in it keeps the passages full overnight.",
-   "where": "On the block on the driver's side, under the inlet manifold. The one fitted is a Motorcraft, white with red stripes.",
+   "where": "On the block on the driver's side, under the inlet manifold.",
    "photo": {
     "time": "161611",
     "x": 0.49,
@@ -1531,7 +1521,7 @@
    "name": "Oil pressure gauge and sender",
    "es": "Manómetro y bulbo de presión de aceite",
    "does": "Show whether the bearings get oil.",
-   "where": "The sender is the large can with a rubber boot at the back of the engine on the driver's side. The small brass switch with the pink wire on the same T-piece is for a warning lamp. The gauge is one of the two small round ones in the console.",
+   "where": "If a gauge is fitted, its sender is the large can with a rubber boot at the back of the engine on the driver's side. The small brass switch with the pink wire on the same T-piece is for a warning lamp. The gauge is one of the two small round ones in the console.",
    "photo": {
     "time": "161611",
     "x": 0.374,
@@ -1578,7 +1568,7 @@
    "name": "Front oil seals",
    "es": "Retenes delanteros",
    "does": "Seal the crankshaft, the auxiliary shaft and the camshaft where they leave the engine at the front.",
-   "where": "Behind the crankshaft pulley and the timing cover. In the photos the engine is wet with black oil around the crankshaft pulley and along the front of the sump.",
+   "where": "Behind the crankshaft pulley and the timing cover.",
    "photo": {
     "time": "161934",
     "x": 0.75,
@@ -1655,7 +1645,7 @@
    "name": "Radiator",
    "es": "Radiador",
    "does": "Gives the engine's heat to the air.",
-   "where": "At the very front, behind the grille. The condenser of the air conditioning sits in front of it. In the photos the corner of its top tank next to the overflow tank has a green crust.",
+   "where": "At the very front, behind the grille. On cars with A/C the condenser sits in front of it.",
    "photo": {
     "time": "151019",
     "x": 0.489,
@@ -1723,7 +1713,7 @@
    "name": "Coolant overflow tank",
    "es": "Depósito recuperador de agua",
    "does": "Takes the coolant that the radiator pushes out when hot, and gives it back when it cools.",
-   "where": "The brown tank in the front corner on the driver's side. In the photos it has no cap, and the hose from the radiator just hangs in its neck.",
+   "where": "The brown tank in the front corner on the driver's side.",
    "photo": {
     "time": "151123",
     "x": 0.73,
@@ -1829,7 +1819,7 @@
    "name": "Fan shroud",
    "es": "Deflector del ventilador",
    "does": "Makes the fan pull its air through the whole radiator. The fan turns inside it.",
-   "where": "Around the fan, bolted to the back of the radiator. Its edge is torn in the photos.",
+   "where": "Around the fan, bolted to the back of the radiator.",
    "photo": {
     "time": "151105",
     "x": 0.241,
@@ -1851,7 +1841,7 @@
    "name": "Core plugs",
    "es": "Tapones de agua del block",
    "does": "Steel cups that close the casting holes of the engine block. They rust through from inside.",
-   "where": "In the side of the block, behind the headers. In the photos one of them is bare metal with black sealant round it and rust runs below: somebody has probably stopped a leak there.",
+   "where": "In the side of the block, behind the headers.",
    "photo": {
     "time": "161622",
     "x": 0.564,
@@ -1908,10 +1898,10 @@
   },
   {
    "id": "exhaust-headers",
-   "name": "Exhaust headers",
+   "name": "Exhaust manifold or headers",
    "es": "Múltiple de escape de caños (headers)",
-   "does": "Four pipes that lead the exhaust gas from the cylinders into one. Ford's own manifold for the SP (number 48 in the parts book) joins into two, so this is probably a replacement.",
-   "where": "On the battery side of the engine. The pipes meet low down at the back, and a flange with two bolts joins them to the exhaust pipe.",
+   "does": "The exhaust manifold carries gas from the cylinders to the exhaust pipe. Ford's SP manifold (number 48 in the parts book) joins four pipes into two. Replacement headers may join all four into one.",
+   "where": "On the battery side of the engine. Follow the manifold down to the exhaust joint.",
    "photo": {
     "time": "161547",
     "x": 0.48,
@@ -1952,10 +1942,10 @@
   },
   {
    "id": "compressor-belt",
-   "name": "A/C compressor belt",
+   "name": "A/C compressor belt (if fitted)",
    "es": "Correa del compresor de aire",
    "does": "Drives the air conditioning compressor. You can take it off and still drive.",
-   "where": "At the front of the engine, from the crankshaft over the compressor and the idler pulley. In the photos at least six cracks run across its back. It is marked A52, 13 x 1321.",
+   "where": "At the front of the engine, from the crankshaft over the compressor and the idler pulley.",
    "model": [
     "ac-belt"
    ],
@@ -1997,7 +1987,7 @@
    "id": "pump-bracket",
    "name": "Pump bracket",
    "es": "Soporte de la bomba de dirección",
-   "does": "Carries the power steering pump and the idler pulley.",
+   "does": "Carries the power steering pump if fitted and the idler pulley.",
    "where": "The light alloy arm at the front of the engine on the driver's side.",
    "photo": {
     "time": "151122",
@@ -2025,14 +2015,16 @@
     "no arranca",
     "burro de arranque",
     "hace clac",
-    "no gira"
+    "no gira",
+    "starter clicks",
+    "no da arranque"
    ],
    "stop": "",
-   "first": "First turn the key back to position I and try III again: the lock blocks a second try until you return to I. If it still does nothing, switch the headlamps on and turn the key to III. If the lamps go out or turn very dim, the current doesn't get through: look at the battery, the clamps and the earth cable. If they stay bright, look at the alarm, the start signal and the starter itself.",
+   "first": "First turn the key back to position I and try III again: the lock blocks a second try until you return to I. If it still does nothing, switch the headlamps on and turn the key to III. If the lamps go out or turn very dim, the current doesn't get through: look at the battery, the clamps and the earth cable. If they stay bright, look at any alarm fitted, the start signal and the starter itself.",
    "checks": [
     {
      "id": "alarm",
-     "name": "Is the alarm blocking the starter?",
+     "name": "Is the alarm blocking the starter (if fitted)?",
      "part": "alarm",
      "do": [
       "Switch the alarm on and off once with its remote. It should beep.",
@@ -2043,7 +2035,6 @@
      "fix": "Put a new battery in the remote first. If the trouble comes back, have the alarm's cut-out relay taken out of the starter wire.",
      "care": "",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -2069,16 +2060,15 @@
      "part": "battery-clamps",
      "do": [
       "Key off. Try to turn each clamp on its post by hand.",
-      "Look closely at the negative clamp. In the photos its cables have no lugs: the bare strands are only squeezed in, and some stick out.",
+      "Look closely at the negative clamp.",
       "Take off the negative clamp first, then the positive one. Scrape the posts and clamps bright.",
       "Put the positive clamp back first, the negative one last."
      ],
      "good": "Both clamps sit tight on bright metal, and every cable is held by a bolt or a crimped lug.",
      "bad": "A clamp turns, is dull or crusted, or holds a cable only by its bare strands. That alone can stop the starter.",
-     "fix": "Fit a new negative clamp with a bolt, and have a proper lug crimped on every cable. Bring the extra wires together on one terminal with a fuse, and close the red cover over the positive clamp.",
+     "fix": "Fit a new negative clamp with a bolt, and have a proper lug crimped on every cable. Fuse each added feed near the battery. Cover the positive terminal.",
      "care": "Don't touch the positive post and the car's metal with the same spanner. It makes a short circuit and can burn you. The alarm may sound when you disconnect the battery.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2087,17 +2077,16 @@
      "name": "Do the cables carry the current?",
      "part": "engine-earth-cable",
      "do": [
-      "Key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Multimeter at 20 volts DC. Put one probe on the battery's negative post itself, the other on bare metal of the engine block.",
       "Have someone hold the key at III for three seconds. Read the meter.",
       "Do the same between the battery's positive post and the thick cable's nut on the starter."
      ],
      "good": "Up to 0.3 V to the block and up to 0.5 V to the starter. This only counts if the lamps dim or the starter at least clicks. Without current there's no loss to measure.",
-     "bad": "More than that is lost in the cable or at its ends. In the photos the earth cable has broken strands at its lug on the block.",
+     "bad": "More than that is lost in the cable or at its ends.",
      "fix": "Fit a new cable of the same thickness with crimped lugs, on metal scraped bright.",
      "care": "Gear lever in neutral, handbrake on. Reach the starter's nut only with cold headers and the car safely on stands.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2106,20 +2095,19 @@
      "name": "Does the start signal reach the solenoid?",
      "part": "ignition-switch",
      "do": [
-      "Headers cold, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Headers cold, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Find the thin wire on the solenoid, the small cylinder on top of the starter. Leave it connected.",
       "Multimeter at 20 volts DC: red probe on that terminal, black probe on the engine block.",
       "Have someone hold the key at III."
      ],
      "good": "9 V or more. The signal arrives, so the solenoid or the motor is at fault: go on with the starter.",
      "bad": "Little or nothing. The break is in the ignition switch, its wire, the alarm's cut-out or a relay. Ford gave cars with air conditioning an extra relay in this circuit.",
-     "fix": "Turn the key hard against III and wiggle it. If the starter comes in, the contacts of the ignition switch are worn: replace the switch. If not, follow the wires at the starter: in the photos they hang from a steel wire close to the hot headers.",
+     "fix": "Turn the key hard against III and wiggle it. If the starter comes in, the contacts of the ignition switch are worn: replace the switch. If not, follow the wires at the starter. Check for heat damage and loose supports.",
      "care": "Gear lever in neutral, handbrake on, car safely on stands. The starter can come in at any moment.",
      "source": [
-      "photos",
+      "general",
       "manual 272",
-      "catalogue 289",
-      "general"
+      "catalogue 289"
      ]
     },
     {
@@ -2127,7 +2115,7 @@
      "name": "Does the starter itself work?",
      "part": "starter-motor",
      "do": [
-      "Headers cold, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Headers cold, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Listen at the starter while someone turns the key.",
       "Multimeter at 20 volts DC: measure between the short thick link from the solenoid to the motor and the engine block, with the key at III."
      ],
@@ -2179,7 +2167,7 @@
      "name": "What does the battery do while the starter turns?",
      "part": "battery",
      "do": [
-      "Key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Multimeter at 20 volts DC on the two battery posts themselves.",
       "Have someone turn the starter for five seconds. Read the lowest value."
      ],
@@ -2197,16 +2185,15 @@
      "part": "battery-clamps",
      "do": [
       "Key off. Try to turn each clamp on its post by hand.",
-      "Look closely at the negative clamp. In the photos its cables have no lugs: the bare strands are only squeezed in, and some stick out.",
+      "Look closely at the negative clamp.",
       "Take off the negative clamp first, then the positive one. Scrape the posts and clamps bright.",
       "Put the positive clamp back first, the negative one last."
      ],
      "good": "Both clamps sit tight on bright metal, and every cable is held by a bolt or a crimped lug.",
      "bad": "A clamp turns, is dull or crusted, or holds a cable only by its bare strands. That alone can stop the starter.",
-     "fix": "Fit a new negative clamp with a bolt, and have a proper lug crimped on every cable. Bring the extra wires together on one terminal with a fuse, and close the red cover over the positive clamp.",
+     "fix": "Fit a new negative clamp with a bolt, and have a proper lug crimped on every cable. Fuse each added feed near the battery. Cover the positive terminal.",
      "care": "Don't touch the positive post and the car's metal with the same spanner. It makes a short circuit and can burn you. The alarm may sound when you disconnect the battery.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2215,17 +2202,16 @@
      "name": "Do the cables lose too much voltage?",
      "part": "engine-earth-cable",
      "do": [
-      "Key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Set the multimeter to 20 volts DC. Put one probe on the battery's negative post itself and the other on bare metal of the engine block.",
       "Have someone turn the starter for three seconds. Read the meter.",
       "Do the same between the battery's positive post and the thick cable's nut on the starter."
      ],
      "good": "Up to 0.3 V to the block and up to 0.5 V to the starter. The cables are fine.",
-     "bad": "More than that is lost in the cable or at its ends. In the photos the earth cable has broken strands at its lug on the block.",
+     "bad": "More than that is lost in the cable or at its ends.",
      "fix": "Fit a new cable of the same thickness with crimped lugs. Scrape the metal under the lugs bright. If the battery hangs on two thin cables, replace both.",
      "care": "Gear lever in neutral, handbrake on, belts clear. Reach the starter's nut only with cold headers and the car safely on stands.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2238,7 +2224,7 @@
      ],
      "good": "The same both times.",
      "bad": "It turns freely without ignition, and jerks or stops against something with it. The spark comes too early and pushes the piston back.",
-     "fix": "Set the ignition timing to 14 degrees before PMS at 700 rpm (manual, page 266).",
+     "fix": "Use the figures for the engine and gearbox (owner's manual 100). The SP takes 14 degrees before PMS at 700 rpm. The manual 2.3 takes 12 degrees at 675 rpm without A/C or 700 rpm with it. The automatic 2.3 takes 16 degrees at 575 or 600 rpm respectively. The 2.0 takes 12 degrees at 675 rpm without A/C.",
      "care": "Gear lever in neutral, handbrake on, everything clear of the fan and the belts.",
      "source": [
       "owner's manual 100",
@@ -2258,7 +2244,6 @@
      "fix": "Fit a heat shield or a heat sleeve between the headers and the starter and its cable, and have worn bushes and brushes replaced.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2292,7 +2277,11 @@
     "no spark",
     "sin chispa",
     "no le llega nafta",
-    "gira y no arranca"
+    "gira y no arranca",
+    "cranks but won't start",
+    "turns over but won't fire",
+    "engine turns but does not catch",
+    "da arranque pero no prende"
    ],
    "stop": "",
    "first": "The engine needs spark, petrol and compression at the right moment. Turn the starter for ten seconds and smell at the exhaust pipe. If it smells of petrol, look for the spark first. If it smells of nothing, start with “Does petrol reach the carburettor?”.",
@@ -2325,7 +2314,7 @@
       "Fix its end with a dry wooden clothes peg 5 mm from bare metal of the engine.",
       "Have someone turn the starter for three seconds. Then put the lead back."
      ],
-     "good": "A strong spark jumps across. The coil and the module work, so the cap or the rotor stops the spark.",
+     "good": "A strong spark jumps across. Check the cap and rotor.",
      "bad": "No spark. Skip to the coil's supply.",
      "fix": "",
      "care": "Nobody touches the lead, the coil or the peg while the starter turns. The spark must always have a way to earth, or the module can burn out.",
@@ -2358,52 +2347,54 @@
      "name": "Does the coil get voltage?",
      "part": "ignition-coil",
      "do": [
-      "Connect a 12 V brake lamp bulb (21 W) between the coil's + terminal, the one with the red wire, and bare metal of the engine. A meter alone can show 12 V through a bad joint.",
+      "Connect a 12 V brake lamp bulb (21 W) between the coil's + terminal, and bare metal of the engine. A meter alone can show 12 V through a bad joint.",
       "Key at II. Look at the bulb.",
       "Have someone turn the starter and look again."
      ],
      "good": "It lights brightly at II and only a little less while the starter turns.",
      "bad": "Dark at II: the supply is broken. Bright at II but dark while the starter turns: the start contact or its wire is at fault. Much dimmer than directly at the battery: a bad joint, or the resistance wire of the old contact points. Many electronic modules need the full 12 V.",
-     "fix": "Follow the white and the pale violet wire from the coil back to the ignition switch and look for loose or cut ends. In the photos a cut cable with four wires and a loose double plug lie beside the coil, and two bundles of wires pass through a bare metal hole just below it: look for chafed insulation there.",
+     "fix": "Trace the supply from coil + to the ignition switch. Look for loose ends and chafing at holes in the body.",
      "care": "Gear lever in neutral, handbrake on, everything clear of the fan and the belts. The bulb gets hot.",
      "source": [
-      "photos",
-      "manual 255",
-      "general"
+      "general",
+      "manual 255"
      ]
     },
     {
      "id": "module-cable",
-     "name": "Is the module's cable sound?",
+     "name": "If fitted, is the module cable sound?",
      "part": "ignition-module",
      "do": [
-      "Key off. Look at the red and black cable where it enters the side of the distributor.",
+      "Key off. Check the module cable at the distributor.",
       "If it has a plug there, pull it off, look for green or broken contacts, and press it back until it sits firmly.",
       "Bend the cable gently. Feel for a soft place where the strands inside are broken."
      ],
      "good": "The plug is clean and tight, and both wires are whole.",
-     "bad": "In the photos the black sleeve has pulled back at the distributor and the red wire shows. A broken strand or a short circuit there stops the spark, often only now and then.",
+     "bad": "A broken strand or a short circuit there stops the spark, often only now and then.",
      "fix": "Repair the wires with soldered joints and heat-shrink sleeve, and tie the cable so that it can't bend at the plug.",
      "care": "",
      "source": [
-      "photos"
+      "general"
      ]
     },
     {
      "id": "module",
-     "name": "Does the module switch the coil?",
+     "name": "Do the points or the module switch the coil?",
      "part": "ignition-module",
      "do": [
-      "Key off. Connect a 12 V test lamp between the battery's positive post and the coil's − terminal (black wire).",
+      "With points, turn the engine by hand with the key off until the rubbing block sits on a cam peak. Set the gap to 0.43–0.52 mm (owner's manual 100, workshop manual 260–262). Check dwell against the distributor maker's figure. With a module, check its maker's test procedure first. Use a 12 V test lamp only if permitted. Key off, connect it between battery + and coil −.",
       "Have someone turn the starter for five seconds and watch the lamp.",
-      "If it doesn't flicker: key off, lamp off, module's black wire off the − terminal. Key at II, and measure there against the battery's negative post, at 20 volts DC."
+      "If it does not flicker, switch off. Disconnect the lamp and the distributor lead from coil −. Turn the key to II briefly and measure coil − against battery negative on the 20 volts DC range."
      ],
-     "good": "The lamp flickers. The module switches: with a good supply and no spark, the coil is dead.",
-     "bad": "No flicker, and without the black wire the − terminal shows 0 V: the winding of the coil is broken. It shows battery voltage: the coil is whole, so the module or its cable is dead.",
-     "fix": "The manual says nothing about this module. Look for a make and a number inside the distributor before you buy a new module or a complete electronic distributor for the 2.3.",
+     "good": "The lamp flickers as the points or module switch. If the supply is good, test the coil.",
+     "bad": "With the distributor disconnected and power at coil +, 0 V at coil − suggests an open primary winding. Battery voltage there points to the switching circuit.",
+     "fix": "Check the points and condenser or identify the module and test its wiring before buying parts.",
      "care": "Gear lever in neutral, handbrake on, everything clear of the fan and the belts. Don't touch the coil's terminals while the starter turns: they give a strong shock.",
      "source": [
-      "general"
+      "general",
+      "manual 260",
+      "manual 262",
+      "owner's manual 100"
      ]
     },
     {
@@ -2430,18 +2421,17 @@
      "name": "Does the fuel pump deliver?",
      "part": "fuel-pump",
      "do": [
-      "Key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Pull the petrol hose off the carburettor and lead it into a petrol can.",
       "Have someone turn the starter for ten seconds."
      ],
      "good": "Petrol comes in strong spurts. Then the fault is in the carburettor: the small strainer at its inlet, or a stuck needle valve.",
      "bad": "Little or nothing. Look for a cracked hose or a clogged filter before the pump, then replace the pump.",
-     "fix": "Blow through the hoses and fit a new filter first. In the photos a hose at the filter is cracked: the pump then sucks air instead of petrol.",
+     "fix": "Blow through the hoses and fit a new filter first.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach. Hold the can on the driver's side, away from the starter and the battery.",
      "source": [
-      "photos",
-      "manual 127",
-      "general"
+      "general",
+      "manual 127"
      ]
     },
     {
@@ -2497,9 +2487,8 @@
      "care": "Never start the engine without the air filter. A flame from the carburettor can set the engine bay on fire.",
      "source": [
       "owner's manual 94",
-      "photos",
-      "catalogue 274",
-      "general"
+      "general",
+      "catalogue 274"
      ]
     },
     {
@@ -2530,11 +2519,10 @@
       "Bend each one a little and look for cracks. Wipe under each clamp with a white cloth and smell it."
      ],
      "good": "All hoses are smooth and dry, also when you bend them, and every clamp is tight.",
-     "bad": "A hose is cracked, soft, swollen or damp. In the photos one hose at the fuel filter is cracked all over.",
+     "bad": "A hose is cracked, soft, swollen or damp.",
      "fix": "Replace the cracked hose now, before anything else, and every other old one with it. Use hose marked for petrol, SAE 30R7 or 30R9, and new clamps.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach. Catch what runs out in a metal can.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2597,9 +2585,9 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "On the SP, start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS.",
+     "good": "On the SP, 14 degrees before PMS. For other engines use the timing table in the owner's manual, page 100.",
      "bad": "Later than 12 degrees makes starting hard. Earlier than 16 makes the starter kick back.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
@@ -2614,7 +2602,7 @@
      "name": "Do all cylinders have compression?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -2680,7 +2668,6 @@
      "care": "Engine and headers are hot. Spray cleaner only when they have cooled down.",
      "source": [
       "owner's manual 94",
-      "photos",
       "general"
      ]
     },
@@ -2693,7 +2680,7 @@
       "No spark: key off, lay a cold wet cloth around the coil's body for five minutes and test again."
      ],
      "good": "The spark is as strong as when cold.",
-     "bad": "The spark comes back when the coil has cooled: replace the coil. If cooling the coil doesn't help but waiting an hour does, suspect the module in the distributor.",
+     "bad": "The spark comes back when the coil has cooled: replace the coil. If cooling the coil doesn't help but waiting an hour does, check the condenser on a points distributor or the module on electronic ignition.",
      "fix": "Ask for a coil that suits this electronic ignition. The shop's coil BO0085 is listed for a Taunus without electronic ignition.",
      "care": "Not if you smell petrol. The headers below the plugs are burning hot: wear gloves. Keep the plug away from the petrol hoses, and the water off the coil's terminals. Nobody touches the plug or the lead while the starter turns. Gear lever in neutral, handbrake on, everything clear of the fan and the belts.",
      "source": [
@@ -2712,7 +2699,6 @@
      "fix": "",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2722,16 +2708,15 @@
      "part": "fuel-hoses",
      "do": [
       "Engine cold. Look where the petrol hoses, the pump and the filter come close to hot parts.",
-      "Follow the filter's third hose, probably the return to the tank. Look for kinks or a plug in it."
+      "If there is a return line, trace it to the tank. Check for kinks or a blockage."
      ],
-     "good": "The hoses run clear of hot parts, and the return is open.",
+     "good": "The hoses run clear of hot parts, and any return line is open.",
      "bad": "A hose touches hot metal, or the return is pinched or plugged. Petrol stands still in the hot hoses and turns to vapour.",
-     "fix": "Move and clip the hoses away from the heat and open the return. The flow back to the tank keeps the petrol cool.",
+     "fix": "Move and clip the hoses away from the heat and clear any blocked return. The flow back to the tank keeps the petrol cool.",
      "care": "",
      "source": [
-      "photos",
-      "catalogue 171",
-      "general"
+      "general",
+      "catalogue 171"
      ]
     },
     {
@@ -2742,9 +2727,9 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS.",
+     "good": "On the SP, 14 degrees before PMS. For other engines use the timing table in the owner's manual, page 100.",
      "bad": "Earlier than 16 degrees, the hot engine kicks back against the starter.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
@@ -2768,18 +2753,18 @@
     "se corta"
    ],
    "stop": "",
-   "first": "When does it die? The moment you let go of the key: look at the coil's supply. Always after one or two seconds: the alarm. After ten seconds or more: petrol, choke or idle.",
+   "first": "When does it die? The moment you let go of the key: look at the coil's supply. Always after one or two seconds: any alarm fitted. After ten seconds or more: petrol, choke or idle.",
    "checks": [
     {
      "id": "supply",
      "name": "Does the coil keep its voltage when you let go of the key?",
      "part": "ignition-switch",
      "do": [
-      "Engine off. Multimeter at 20 volts DC: black probe on the battery's negative post, red probe on the coil's + terminal, the one with the red wire. Tape both on.",
+      "Engine off. Multimeter at 20 volts DC: black probe on the battery's negative post, red probe on the coil's + terminal. Tape both on.",
       "Start the engine and watch the reading as the key springs back to II."
      ],
-     "good": "It stays at 9 V or more.",
-     "bad": "It falls to zero as you let go: the contact for II in the ignition switch, or the wire from there to the coil, is broken. It falls to between 5 and 8 V, and the engine dies at that moment: the resistance wire of the old contact points is still there, and that's too little for many electronic modules.",
+     "good": "With a direct feed it stays at 9 V or more. A ballasted points coil can run at a lower voltage.",
+     "bad": "It falls to zero as you let go: the contact for II in the ignition switch, or the wire from there to the coil, is broken. If an electronic ignition cuts out as the feed drops to between 5 and 8 V, check for a ballast wire left from the points circuit.",
      "fix": "Zero: wiggle the key at II and the wires at the lock and watch the meter. Replace the switch or the wire that makes it jump. Too little: look up what the maker of the module asks for. Most need the full 12 V.",
      "care": "Never touch the coil's terminals while the engine runs: they give a strong shock. Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
@@ -2791,7 +2776,7 @@
     },
     {
      "id": "alarm",
-     "name": "Does the alarm cut the engine off?",
+     "name": "Does the alarm cut the engine off (if fitted)?",
      "part": "alarm",
      "do": [
       "Count the seconds until it dies, three times in a row.",
@@ -2802,7 +2787,6 @@
      "fix": "Have the alarm's cut-out relay removed from the ignition wire. If it fails on the road, the engine stops.",
      "care": "",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -2821,9 +2805,8 @@
      "care": "Never start the engine without the air filter. A flame from the carburettor can set the engine bay on fire.",
      "source": [
       "owner's manual 94",
-      "photos",
-      "catalogue 274",
-      "general"
+      "general",
+      "catalogue 274"
      ]
     },
     {
@@ -2855,11 +2838,10 @@
       "Bend each one a little and look for cracks. Wipe under each clamp with a white cloth and smell it."
      ],
      "good": "All hoses are smooth and dry, also when you bend them, and every clamp is tight.",
-     "bad": "A hose is cracked, soft, swollen or damp. In the photos one hose at the fuel filter is cracked all over.",
+     "bad": "A hose is cracked, soft, swollen or damp.",
      "fix": "Replace the cracked hose now, before anything else, and every other old one with it. Use hose marked for petrol, SAE 30R7 or 30R9, and new clamps.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach. Catch what runs out in a metal can.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2886,14 +2868,13 @@
      "do": [
       "Engine warm and idling. Listen along the hoses, the foot of the carburettor and the inlet manifold.",
       "Pinch each vacuum hose shut for a second with your fingers or padded pliers. Start with the thick one to the brake booster.",
-      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer. The photos show crust on that joint."
+      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer."
      ],
      "good": "Nothing changes when you pinch or wet anything.",
      "bad": "The engine speeds up, slows down or dies when you pinch a hose or wet a joint. That's where air gets in.",
      "fix": "Replace the hose or tighten the joint. If the foot of the carburettor or the inlet manifold leaks, tighten its nuts evenly first, then renew the gasket.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only water, and keep it off the distributor. Petrol or brake cleaner can catch fire on the hot headers.",
      "source": [
-      "photos",
       "general"
      ]
     }
@@ -2911,10 +2892,13 @@
     "regula mal",
     "tiembla",
     "se para en los semáforos",
-    "marcha lenta"
+    "marcha lenta",
+    "inestable en ralentí",
+    "stalls at idle",
+    "se para"
    ],
    "stop": "",
-   "first": "Listen to the beat. A stumble that comes round regularly means that one cylinder is missing. An idle that wanders up and down means mixture, air or timing. In the recordings the warm engine idled at about 830 rpm and wandered between 750 and 870.",
+   "first": "Listen to the beat. A stumble that comes round regularly means that one cylinder is missing. An idle that wanders up and down means mixture, air or timing.",
    "checks": [
     {
      "id": "vacuum-leak",
@@ -2923,14 +2907,13 @@
      "do": [
       "Engine warm and idling. Listen along the hoses, the foot of the carburettor and the inlet manifold.",
       "Pinch each vacuum hose shut for a second with your fingers or padded pliers. Start with the thick one to the brake booster.",
-      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer. The photos show crust on that joint."
+      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer."
      ],
      "good": "Nothing changes, whatever you pinch or wet.",
      "bad": "The idle changes when you pinch one hose or wet one joint. That's where air gets in.",
      "fix": "Replace the hose or tighten the joint. If the foot of the carburettor or the inlet manifold leaks, tighten its nuts evenly first, then renew the gasket.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only water, and keep it off the distributor. Petrol or brake cleaner can catch fire on the hot headers.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2946,7 +2929,6 @@
      "fix": "Free the shaft and the levers with carburettor cleaner on a cold engine. Check that both coolant hoses at the choke housing get hot.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -2963,7 +2945,7 @@
      "good": "The engine shakes more with each of the four. All cylinders pull: the fault concerns all of them, so look at mixture, air and timing.",
      "bad": "Nothing changes with one of them. That cylinder doesn't pull. Try another plug and another lead there, then measure its compression.",
      "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
+     "care": "An open lead can damage an electronic module and give you a shock. Always give the spark a path to earth. Skip this test if you smell petrol.",
      "source": [
       "general"
      ]
@@ -2975,14 +2957,14 @@
      "do": [
       "Engine idling: pull the lower hose off the green ventilation valve below the carburettor. It should hiss, and you should feel strong suction. Push it back on.",
       "Engine off: take the valve out and shake it. It should rattle.",
-      "Look at the thick hose under the front of the air filter and at the stub on the oil filler cap. The photos show both open."
+      "Look at the thick hose under the front of the air filter and at the stub on the oil filler cap."
      ],
      "good": "It hisses, sucks and rattles, and the hose runs from the oil filler cap to the air filter.",
      "bad": "No hiss or no rattle: the valve or its hose is blocked. An open hose lets dust into the engine.",
-     "fix": "Replace the valve. Join the stub on the filler cap to the round hole at the back of the air filter's housing with a hose, and close the stub that the loose hose hangs on. Don't plug the system and turn the carburettor screws instead: the manual warns against it.",
+     "fix": "Replace a faulty valve. Restore the breather hose and filter to the original routing. Never block the ventilation system to adjust the idle.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "photos",
+      "general",
       "manual 30",
       "manual 31"
      ]
@@ -2993,7 +2975,7 @@
      "part": "carburettor",
      "do": [
       "Engine warm, choke open, air conditioning off. You need a rev counter that reads low speeds well.",
-      "Set the idle to 700 rpm with the speed screw, the one that holds the throttle lever.",
+      "On the SP, set the idle to 700 rpm with the speed screw, the one that holds the throttle lever.",
       "Turn the mixture screw (number 31 in the parts book, page 268) slowly in and out until the engine runs fastest. Count the turns, so that you can go back.",
       "Bring the speed back to 700 rpm and repeat both steps."
      ],
@@ -3016,9 +2998,9 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS, and the mark stands still.",
+     "good": "On the SP the mark stays at 14 degrees before PMS.",
      "bad": "The mark is somewhere else, or it dances. A dancing mark points to play in the distributor's shaft.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
@@ -3037,11 +3019,11 @@
       "Handbrake on, engine idling, bonnet open: have someone hold the brake, put it in first gear and let the clutch come up just until it bites. Watch the engine from the side."
      ],
      "good": "The rubber is whole, and the engine tilts only a little.",
-     "bad": "In the photos the rubber of both front mounts is cracked. If the engine jumps up or knocks against something, a mount has torn, and every small stumble shakes the car.",
+     "bad": "If the engine jumps up or knocks against something, a mount has torn, and every small stumble shakes the car.",
      "fix": "Replace both front mounts as a pair (manual, pages 44 and 45).",
      "care": "Nobody stands in front of or behind the car during this test. Put the car safely on stands before you go under it.",
      "source": [
-      "photos",
+      "general",
       "manual 44",
       "manual 45"
      ]
@@ -3068,7 +3050,7 @@
      "name": "Do all cylinders have compression?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -3120,18 +3102,18 @@
     },
     {
      "id": "module-cable",
-     "name": "Does the module's cable have a loose contact?",
+     "name": "If fitted, does the module cable have a loose contact?",
      "part": "ignition-module",
      "do": [
-      "Engine idling. Push the red and black cable at the side of the distributor gently to and fro with a dry wooden stick.",
+      "Engine idling. Push the module cable at the side of the distributor gently to and fro with a dry wooden stick.",
       "Do the same with the wires on the coil's terminals."
      ],
      "good": "The engine doesn't react.",
-     "bad": "It stumbles or stops. In the photos the cable's sleeve has pulled back at the distributor and the red wire shows.",
+     "bad": "It stumbles or stops.",
      "fix": "Repair the wires with soldered joints and heat-shrink sleeve, and tie the cable so that it can't move at the plug.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only a dry stick, not your fingers.",
      "source": [
-      "photos"
+      "general"
      ]
     },
     {
@@ -3179,10 +3161,9 @@
      ],
      "good": "The reading stays steady.",
      "bad": "It drops for a moment when you move one of them. That's the loose contact.",
-     "fix": "Clean and tighten that joint. In the photos several extra wires hang on the battery's positive clamp, and a cut cable lies beside the coil: any joint there can work loose.",
+     "fix": "Clean and tighten that joint.",
      "care": "Never touch the coil's terminals while the engine runs: they give a strong shock. Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3197,10 +3178,10 @@
      ],
      "good": "Strong jets. There's enough petrol.",
      "bad": "Weak jets or none. The filter, a cracked hose, the pump or the tank's vent lets too little through.",
-     "fix": "Replace the filter and the cracked hose first. Open the tank's cap: if it hisses and the car then runs well, the cap doesn't let air in. After that, test the pump: at least 350 cm³ in 15 seconds at 2000 rpm.",
+     "fix": "Replace the filter and any cracked hose first. Open the tank's cap: if it hisses and the car then runs well, the cap doesn't let air in. After that, test the pump: at least 350 cm³ in 15 seconds at 2000 rpm.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach.",
      "source": [
-      "photos",
+      "general",
       "manual 143",
       "manual 144"
      ]
@@ -3212,14 +3193,13 @@
      "do": [
       "Engine warm and idling. Listen along the hoses, the foot of the carburettor and the inlet manifold.",
       "Pinch each vacuum hose shut for a second with your fingers or padded pliers. Start with the thick one to the brake booster.",
-      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer. The photos show crust on that joint."
+      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer."
      ],
      "good": "Nothing changes, whatever you pinch or wet.",
      "bad": "The engine reacts when you pinch one hose or wet one joint. Air gets in there and makes the mixture too thin.",
      "fix": "Replace the hose or tighten the joint. If the foot of the carburettor or the inlet manifold leaks, tighten its nuts evenly first, then renew the gasket.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only water, and keep it off the distributor. Petrol or brake cleaner can catch fire on the hot headers.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3228,7 +3208,7 @@
      "name": "Do all cylinders have compression?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -3275,9 +3255,8 @@
      "fix": "Take up the cable's slack at its adjuster. On the SP both throttles open together through a pair of gears: see that their teeth mesh.",
      "care": "",
      "source": [
-      "photos",
-      "catalogue 268",
-      "general"
+      "general",
+      "catalogue 268"
      ]
     },
     {
@@ -3293,7 +3272,6 @@
      "fix": "Fit a new filter ring. Don't drive without one.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3310,7 +3288,7 @@
      "good": "The engine loses speed with each of the four.",
      "bad": "Nothing changes with one of them. That cylinder doesn't pull: look at its plug, its lead and its compression.",
      "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
+     "care": "An open lead can damage an electronic module and give you a shock. Always give the spark a path to earth. Skip this test if you smell petrol.",
      "source": [
       "general"
      ]
@@ -3323,10 +3301,10 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS.",
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS.",
       "Have someone bring the engine slowly to 2500 rpm and watch the mark move."
      ],
-     "good": "14 degrees at idle, and moving up smoothly to about 28 to 31 degrees at 2500 rpm.",
+     "good": "On the SP, 14 degrees at idle, and moving up smoothly to about 28 to 31 degrees at 2500 rpm.",
      "bad": "Late at idle, or it hardly moves as the speed rises: the weights in the distributor stick. Late ignition costs a lot of power and heats the engine.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end. If the mark sticks, free the weights inside the distributor. The older workshop manual prints 16.5 to 19 degrees for 2500 rpm, but its own distributor table adds about 14 to 17 degrees to the idle setting, and an electronic distributor may differ from both. Trust an even movement more than the number.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
@@ -3343,16 +3321,16 @@
      "part": "fuel-pump",
      "do": [
       "Engine cold. Look at the filter and all hoses for dirt, kinks and cracks.",
-      "Key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Pull the petrol hose off the carburettor and lead it into a petrol can.",
       "Have someone turn the starter for ten seconds."
      ],
      "good": "Petrol comes in strong, even spurts.",
      "bad": "It dribbles, or bubbles come with it. The filter is clogged, a hose sucks in air or the pump is worn.",
-     "fix": "Replace the filter and the cracked hose, then the pump. The manual's full test needs a gauge and a running engine: 0.25 to 0.38 kg/cm² and at least 350 cm³ in 15 seconds at 2000 rpm. Leave that one to a workshop.",
+     "fix": "Replace the filter and any cracked hose, then the pump. The manual's full test needs a gauge and a running engine: 0.25 to 0.38 kg/cm² and at least 350 cm³ in 15 seconds at 2000 rpm. Leave that one to a workshop.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach. Hold the can on the driver's side, away from the starter and the battery.",
      "source": [
-      "photos",
+      "general",
       "manual 143",
       "manual 144"
      ]
@@ -3396,7 +3374,7 @@
      "name": "Do all cylinders have compression?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -3423,7 +3401,7 @@
      ],
      "good": "All lobes are smooth. Tall minus flat is the lift, about 6 mm, and it differs by no more than 0.15 mm between them. The 10.16 mm in the manual is the movement of the valve.",
      "bad": "One lobe is lower, pitted or worn round. Its valve hardly opens.",
-     "fix": "Replace the camshaft together with all rockers. Ask for the SP camshaft (78BR-6250-A), and clean the oil passages that feed it, or the new one wears out as well.",
+     "fix": "Replace the camshaft together with all rockers. On the SP ask for camshaft 78BR-6250-A. Clean the oil passages that feed it, or the new one wears out as well.",
      "care": "Turn the engine only clockwise.",
      "source": [
       "manual 13",
@@ -3494,14 +3472,13 @@
      "do": [
       "Engine warm and idling. Listen along the hoses, the foot of the carburettor and the inlet manifold.",
       "Pinch each vacuum hose shut for a second with your fingers or padded pliers. Start with the thick one to the brake booster.",
-      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer. The photos show crust on that joint."
+      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer."
      ],
      "good": "Nothing changes, whatever you pinch or wet.",
      "bad": "The engine reacts when you pinch one hose or wet one joint. The extra air makes the mixture too thin just when it should be rich.",
      "fix": "Replace the hose or tighten the joint. If the foot of the carburettor or the inlet manifold leaks, tighten its nuts evenly first, then renew the gasket.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only water, and keep it off the distributor. Petrol or brake cleaner can catch fire on the hot headers.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3513,10 +3490,10 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS.",
-     "bad": "Later than 12 degrees makes the engine lazy when you open the throttle.",
+     "good": "On the SP, 14 degrees before PMS. For other engines use the timing table in the owner's manual, page 100.",
+     "bad": "On the SP, later than 12 degrees makes the engine lazy when you open the throttle.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
      "source": [
@@ -3604,12 +3581,12 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS.",
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS.",
       "Have someone bring the engine slowly to 2500 rpm and watch the mark move."
      ],
-     "good": "14 degrees at idle, and moving up smoothly to about 28 to 31 degrees at 2500 rpm.",
+     "good": "On the SP, 14 degrees at idle, and moving up smoothly to about 28 to 31 degrees at 2500 rpm.",
      "bad": "More than 16 degrees at idle, or much more than 31 at 2500 rpm. The spark comes too early.",
-     "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end. If it still pinks at 14 degrees, try 12. If the mark runs far ahead as the speed rises, the springs in the distributor are weak: have it tested on a bench (manual, pages 262 to 264).",
+     "fix": "On the SP, switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end. If it still pinks at 14 degrees, try 12. If the mark runs far ahead as the speed rises, the springs in the distributor are weak: have it tested on a bench (manual, pages 262 to 264).",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
      "source": [
       "owner's manual 100",
@@ -3657,14 +3634,13 @@
      "do": [
       "Engine warm and idling. Listen along the hoses, the foot of the carburettor and the inlet manifold.",
       "Pinch each vacuum hose shut for a second with your fingers or padded pliers. Start with the thick one to the brake booster.",
-      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer. The photos show crust on that joint."
+      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer."
      ],
      "good": "Nothing changes, whatever you pinch or wet.",
      "bad": "The engine reacts. The extra air makes the mixture too thin, and a thin mixture pinks.",
      "fix": "Replace the hose or tighten the joint. If the foot of the carburettor or the inlet manifold leaks, tighten its nuts evenly first, then renew the gasket.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only water, and keep it off the distributor. Petrol or brake cleaner can catch fire on the hot headers.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3673,7 +3649,7 @@
      "name": "Is there a thick layer of carbon in the cylinders?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -3717,11 +3693,11 @@
       "Follow each lead from its plug to the cap. In the rotor's direction the order must be 1-3-4-2."
      ],
      "good": "1-3-4-2.",
-     "bad": "Two leads are swapped. The new orange leads are a good reason to look.",
+     "bad": "Two leads are swapped.",
      "fix": "Swap them back.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "manual 8",
       "manual 116",
       "manual 271"
@@ -3735,9 +3711,9 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS.",
+     "good": "On the SP, 14 degrees before PMS. For other engines use the timing table in the owner's manual, page 100.",
      "bad": "Several degrees off. Too early bangs out of the carburettor, too late out of the exhaust.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
@@ -3770,14 +3746,13 @@
      "do": [
       "Engine warm and idling. Listen along the hoses, the foot of the carburettor and the inlet manifold.",
       "Pinch each vacuum hose shut for a second with your fingers or padded pliers. Start with the thick one to the brake booster.",
-      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer. The photos show crust on that joint."
+      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer."
      ],
      "good": "Nothing changes, whatever you pinch or wet.",
      "bad": "The engine reacts. Too thin a mixture burns so slowly that it's still alight when the inlet valve opens.",
      "fix": "Replace the hose or tighten the joint. If the foot of the carburettor or the inlet manifold leaks, tighten its nuts evenly first, then renew the gasket.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only water, and keep it off the distributor. Petrol or brake cleaner can catch fire on the hot headers.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3793,7 +3768,6 @@
      "fix": "Tighten the joint when cold or renew its gasket. See “Exhaust blows”.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3820,7 +3794,7 @@
      "name": "Do the valves seal?",
      "part": "valves",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Press the compression gauge into each plug hole in turn. Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes.",
       "If one is low, put a spoonful of oil into it and measure again."
      ],
@@ -3867,7 +3841,6 @@
      "fix": "Free the levers with carburettor cleaner on a cold engine. If one coolant hose stays cold, there's air or a blockage in it.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3885,7 +3858,6 @@
      "fix": "Oil or replace the cable and give it 2 to 3 mm of slack. A throttle that sticks is dangerous: don't drive until it snaps shut.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3896,14 +3868,13 @@
      "do": [
       "Engine warm and idling. Listen along the hoses, the foot of the carburettor and the inlet manifold.",
       "Pinch each vacuum hose shut for a second with your fingers or padded pliers. Start with the thick one to the brake booster.",
-      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer. The photos show crust on that joint."
+      "Wet the foot of the carburettor and the joint between the inlet manifold and the cylinder head with plain water from a plant sprayer."
      ],
      "good": "Nothing changes, whatever you pinch or wet.",
      "bad": "The speed falls when you pinch one hose or wet one joint. Extra air gets in there.",
      "fix": "Replace the hose or tighten the joint. If the foot of the carburettor or the inlet manifold leaks, tighten its nuts evenly first, then renew the gasket.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Use only water, and keep it off the distributor. Petrol or brake cleaner can catch fire on the hot headers.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3914,7 +3885,7 @@
      "do": [
       "Engine warm, air conditioning off. Turn the idle speed screw out a little at a time. Count the turns."
      ],
-     "good": "The speed comes down evenly to 700 rpm.",
+     "good": "On the SP, the speed comes down evenly to 700 rpm.",
      "bad": "It stays high although the screw no longer touches the lever. Air or a hanging throttle feeds the engine.",
      "fix": "",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts.",
@@ -3931,9 +3902,9 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS.",
+     "good": "On the SP, 14 degrees before PMS. For other engines use the timing table in the owner's manual, page 100.",
      "bad": "More than 16 degrees raises the idle.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
@@ -3970,10 +3941,9 @@
      ],
      "good": "It falls to 0 V at once.",
      "bad": "Voltage stays. The ignition switch hangs, or the coil gets current from another circuit.",
-     "fix": "Stop the engine in gear, key off. Unplug the voltage regulator and try again: if the engine stops now, the current came through the circuit of the charge lamp. If not, take the wires off the coil's + terminal one at a time, engine off each time, and try again. The red one belongs to the module.",
+     "fix": "Stop the engine in gear, key off. Unplug the voltage regulator and try again: if the engine stops now, the current came through the circuit of the charge lamp. If not, take the wires off the coil's + terminal one at a time, engine off each time, and try again.",
      "care": "Never touch the coil's terminals while the engine runs: they give a strong shock. Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -3984,14 +3954,13 @@
      "do": [
       "Read the idle speed with the engine warm. Before switching off, let it idle for half a minute."
      ],
-     "good": "About 700 rpm. In the recordings it was 830.",
+     "good": "About 700 rpm.",
      "bad": "Above 900 rpm. The faster it turns, the more easily it runs on.",
-     "fix": "Set the idle to 700 rpm.",
+     "fix": "On the SP, set the idle to 700 rpm.",
      "care": "",
      "source": [
-      "noises",
-      "owner's manual 100",
-      "general"
+      "general",
+      "owner's manual 100"
      ]
     },
     {
@@ -4017,10 +3986,10 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS.",
-     "bad": "Later than 12 degrees heats the engine, and the idle screw is then usually too far in.",
+     "good": "On the SP, 14 degrees before PMS. For other engines use the timing table in the owner's manual, page 100.",
+     "bad": "On the SP, later than 12 degrees heats the engine, and the idle screw is then usually too far in.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
      "source": [
@@ -4058,7 +4027,9 @@
     "thirsty",
     "gasta mucho",
     "chupa nafta",
-    "consumo alto"
+    "consumo alto",
+    "drinks too much",
+    "gasta mucha nafta"
    ],
    "stop": "",
    "first": "Measure before you repair. Fill the tank until the pump clicks off, drive at least 200 km, fill it again at the same pump. Litres divided by kilometres, times 100, is the consumption. Hard driving, short trips and the air conditioning alone explain several litres.",
@@ -4088,11 +4059,10 @@
       "Lay cardboard under the engine and under the tank overnight."
      ],
      "good": "Everything is dry.",
-     "bad": "A wet place or a smell. In the photos one hose at the filter is cracked.",
+     "bad": "A wet place or a smell.",
      "fix": "Don't drive on with a leak. Replace the cracked hose and its clamps now.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -4108,7 +4078,6 @@
      "fix": "Free the shaft and the levers on a cold engine and check that both coolant hoses at the choke housing get hot.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -4152,10 +4121,10 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS.",
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS.",
       "Have someone bring the engine slowly to 2500 rpm and watch the mark move."
      ],
-     "good": "14 degrees at idle, and moving up smoothly to about 28 to 31 degrees at 2500 rpm.",
+     "good": "On the SP, 14 degrees at idle, and moving up smoothly to about 28 to 31 degrees at 2500 rpm.",
      "bad": "Late, or it doesn't move. The engine then needs more petrol for the same power.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
@@ -4176,7 +4145,7 @@
      ],
      "good": "Plugs light brown, pipe grey, nozzles dry.",
      "bad": "Black soot on all plugs and in the pipe. The float sits too high, the needle valve leaks, the power valve's diaphragm is torn, or a jet is too large.",
-     "fix": "Have the carburettor overhauled with a repair kit for the 2.3 SP. The stamp on it begins with 86, so it's from a later car than this one: its jets may not be the SP's.",
+     "fix": "Match the repair kit and jets to the carburettor stamp and engine.",
      "care": "",
      "source": [
       "manual 129",
@@ -4202,7 +4171,7 @@
     "impulsor"
    ],
    "stop": "",
-   "first": "Your recordings caught it after every start: hard bursts, once per turn of the engine, that go on for 3 to 6 seconds after it has caught and then stop at once. They come from the same spot as the starter's clunk, so most likely its small gear keeps touching the flywheel. The A/C compressor and the steering pump are elsewhere and turn at other speeds.",
+   "first": "If the clatter starts as the engine catches, check whether the starter pinion stays in mesh. Compare the sound with the starter's clunk.",
    "checks": [
     {
      "id": "key",
@@ -4219,7 +4188,6 @@
      "care": "",
      "source": [
       "owner's manual 24",
-      "noises",
       "general"
      ]
     },
@@ -4255,7 +4223,6 @@
      "fix": "Tighten what is loose and listen again. Tie up wires and hoses that touch the pipes.",
      "care": "Put the car safely on stands before you go under it.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4264,7 +4231,7 @@
      "name": "Does the starter still get current after you let go?",
      "part": "starter-motor",
      "do": [
-      "Headers cold, key off. Find the thin yellow wire on the solenoid, the small cylinder on top of the starter. Leave it connected.",
+      "Headers cold, key off. Find the start signal wire on the solenoid, the small cylinder on top of the starter. Leave it connected.",
       "Multimeter at 20 volts DC: clip the red lead to that terminal and the black one to bare metal of the engine. Lay the meter where you can read it from above.",
       "Start the engine and watch the meter as the key springs back to II."
      ],
@@ -4273,9 +4240,8 @@
      "fix": "Follow the wire back from the starter to the lock. Replace the part behind which the voltage goes away and before which it stays.",
      "care": "Keep the leads clear of the headers, the fan and the belts. Nobody may be under the car while the engine runs.",
      "source": [
-      "photos",
-      "manual 272",
-      "general"
+      "general",
+      "manual 272"
      ]
     },
     {
@@ -4292,7 +4258,6 @@
      "fix": "If it only sticks, clean the shaft with its spiral grooves and put a drop of thin oil on it, no grease. Otherwise replace the gear with its clutch. Shops call it impulsor de arranque or bendix, and list it for the Taunus and Sierra 2.3. Have the bushes and brushes looked at as well, because this starter also turns too slowly after a pause.",
      "care": "Put the car safely on stands before you go under it. The starter is heavy: support it before the last bolt comes out.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4311,7 +4276,6 @@
      "source": [
       "manual 45",
       "manual 59",
-      "noises",
       "general"
      ]
     }
@@ -4336,7 +4300,7 @@
     "junta de tapa"
    ],
    "stop": "",
-   "first": "Your recordings caught it: a puff of gas from one cylinder, every second turn of the engine. It starts right after that cylinder's spark and is nearly over when its exhaust valve opens. So the gas more likely gets out past the spark plug or the head gasket than at an exhaust joint.",
+   "first": "A puff every second turn can come from one cylinder. Check the plug seat, head gasket and exhaust joints.",
    "checks": [
     {
      "id": "plug-seat",
@@ -4351,9 +4315,8 @@
      "fix": "Clean the seat. Screw the plug in by hand until it touches, then a sixteenth of a turn with the spanner. These plugs seal with a cone and have no washer.",
      "care": "",
      "source": [
-      "noises",
-      "manual 243",
-      "general"
+      "general",
+      "manual 243"
      ]
     },
     {
@@ -4369,9 +4332,8 @@
      "good": "It stays with each of the four.",
      "bad": "It's nearly gone with one of them. That cylinder leaks: at its spark plug, at the head gasket beside it or at its exhaust joint.",
      "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
+     "care": "An open lead can damage an electronic module and give you a shock. Always give the spark a path to earth. Skip this test if you smell petrol.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4381,16 +4343,14 @@
      "part": "exhaust-headers",
      "do": [
       "Engine off and cold. Take a torch and a small mirror.",
-      "Look round the welds where the four pipes meet, and round the flange with two bolts just below and behind them.",
+      "Inspect the manifold joint and flange. On tubular headers check each weld, especially where four pipes join into one.",
       "Then look at the four joints at the cylinder head."
      ],
      "good": "No black traces.",
      "bad": "A dark fan of soot points to the leak.",
-     "fix": "At the flange: renew the gasket and tighten both bolts evenly. At a weld: have the headers taken off and welded. At the head: tighten the bolts with the engine cold, then renew the gasket.",
+     "fix": "At the flange: renew the gasket and tighten the flange bolts evenly. At a weld: have the headers taken off and welded. At the head: tighten the bolts with the engine cold, then renew the gasket.",
      "care": "",
      "source": [
-      "noises",
-      "photos",
       "general"
      ]
     },
@@ -4404,10 +4364,9 @@
      ],
      "good": "No place is clearly louder than the others.",
      "bad": "The puff is loud at one place. That's the leak.",
-     "fix": "At the flange: renew the gasket and tighten both bolts evenly. At a weld: have the headers taken off and welded. At the head: tighten the bolts with the engine cold, then renew the gasket.",
+     "fix": "At the flange: renew the gasket and tighten the flange bolts evenly. At a weld: have the headers taken off and welded. At the head: tighten the bolts with the engine cold, then renew the gasket.",
      "care": "Stop when the pipes get hot. Keep hands, hair, sleeves and tools away from the fan and the belts. Do this outside: exhaust gas is poisonous.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4424,7 +4383,6 @@
      "fix": "",
      "care": "Exhaust gas is poisonous. Do this outside.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4449,7 +4407,7 @@
      "name": "Do all cylinders have compression?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -4482,7 +4440,7 @@
     "toc toc"
    ],
    "stop": "",
-   "first": "Your recordings caught a dull metallic knock every second turn of the engine. It lies at the top, towards the front of the valve cover, give or take 18 cm, and comes just as one of the cylinders fires. Cutting out one cylinder at a time tells a piston from the valve gear.",
+   "first": "A knock every second turn can come from the valve gear. Cutting out one cylinder at a time helps distinguish it from piston noise.",
    "checks": [
     {
      "id": "oil-level",
@@ -4515,9 +4473,8 @@
      "good": "It stays the same with each of the four. No piston and no rod bearing then: go on with the fuel pump.",
      "bad": "It gets much softer with one of them. The piston or the rod bearing of that cylinder knocks. Don't drive on: see “Deep knock that grows with load”.",
      "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
+     "care": "An open lead can damage an electronic module and give you a shock. Always give the spark a path to earth. Skip this test if you smell petrol.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4535,7 +4492,7 @@
      "fix": "Engine off and cold: take the pump off (two bolts) and look at the lever's tip, its pin and its spring. If it's worn or slack, fit a new pump with a new gasket, and grease the lever's tip.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Taking the pump off spills petrol: no flames.",
      "source": [
-      "noises",
+      "general",
       "manual 127",
       "manual 128"
      ]
@@ -4553,7 +4510,6 @@
      "fix": "Tighten it and listen again.",
      "care": "",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4631,7 +4587,7 @@
     "clinking"
    ],
    "stop": "",
-   "first": "A short bright tick, once per camshaft turn. Practically only the microphone on the battery side heard it. It lies roughly 21 cm to that side of the valve cover's centre line, but give or take 15 cm, so it can be the valve gear, the headers or something that touches them. The alternator and the other belt-driven parts can't make it: they turn at other speeds.",
+   "first": "For a bright tick once per camshaft turn, check the valve gear, the exhaust and anything touching it.",
    "checks": [
     {
      "id": "spark",
@@ -4645,7 +4601,6 @@
      "fix": "Replace that lead, or lay it clear of the headers.",
      "care": "Don't touch anything of the ignition. Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4654,7 +4609,7 @@
      "name": "Does something touch the headers?",
      "part": "exhaust-headers",
      "do": [
-      "Engine off and cold. Push and pull at everything round the headers. In the photos the thin air conditioning hose crosses the rear pipe with little more than 1 cm of air, and a bundle of wires hangs from a steel wire beside them.",
+      "Engine off and cold. Push and pull at everything round the headers.",
       "Tap the header pipes with a wooden handle and listen for the same tick."
      ],
      "good": "Nothing touches, and nothing ticks.",
@@ -4662,8 +4617,6 @@
      "fix": "Bend or tie it clear by two fingers' width. Wires and hoses there also melt.",
      "care": "",
      "source": [
-      "noises",
-      "photos",
       "general"
      ]
     },
@@ -4679,7 +4632,6 @@
      "fix": "Tighten them evenly from the middle outwards. If the tick stays, renew the gasket.",
      "care": "Don't force an old bolt in the head: stop when it feels tight.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -4696,9 +4648,8 @@
      "good": "It stays with each of the four. That points to the valve gear.",
      "bad": "It goes with one of them. A small leak in the exhaust or at the spark plug of that cylinder ticks.",
      "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
+     "care": "An open lead can damage an electronic module and give you a shock. Always give the spark a path to earth. Skip this test if you smell petrol.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4733,7 +4684,6 @@
      "fix": "",
      "care": "The headers are hot. Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -4821,11 +4771,11 @@
       "Press a wooden bar against the engine and try to rock it."
      ],
      "good": "The rubber is whole, and the engine moves only a little without a knock.",
-     "bad": "It knocks as it moves. In the photos the rubber of both front mounts is cracked. A torn mount thuds when you accelerate or change gear.",
+     "bad": "It knocks as it moves. A torn mount thuds when you accelerate or change gear.",
      "fix": "Replace both front mounts (manual, pages 44 and 45).",
      "care": "Put the car safely on stands before you go under it.",
      "source": [
-      "photos",
+      "general",
       "manual 44",
       "manual 45"
      ]
@@ -4877,7 +4827,7 @@
      "good": "It stays the same with each of the four. Then the main bearings, the flywheel or something outside the cylinders is at fault.",
      "bad": "It gets much softer with one of them: that cylinder's rod bearing or piston.",
      "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
+     "care": "An open lead can damage an electronic module and give you a shock. Always give the spark a path to earth. Skip this test if you smell petrol.",
      "source": [
       "general"
      ]
@@ -4959,16 +4909,15 @@
       "Read the make and the number on the filter. Ask the shop whether it has a non-return valve.",
       "Think back: how old is the oil, and how thick is it?"
      ],
-     "good": "A known make, as the Motorcraft in the photos, and oil of the right thickness less than a year old.",
+     "good": "A filter of known make and oil of the right thickness less than a year old.",
      "bad": "A nameless filter, or old, thin or very thick oil.",
      "fix": "Change both: 4.3 litres of 15W-40, 20W-40 or 20W-50, and a Motorcraft R-FL-8 or equivalent. Oil the filter's rubber and tighten it by hand, half a turn after it touches.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "owner's manual 97",
       "owner's manual 106",
-      "manual 115",
-      "general"
+      "manual 115"
      ]
     },
     {
@@ -4983,7 +4932,6 @@
      "fix": "",
      "care": "Exhaust gas is poisonous. Do this outside.",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -5000,7 +4948,7 @@
      "good": "It stays the same with each of the four.",
      "bad": "It gets softer with one of them. A worn piston slaps in its cold cylinder. That's tolerable if it's gone within a few minutes.",
      "fix": "",
-     "care": "Pulling a lead off a running engine works with contact points, but not here: an open lead can burn out the electronic module, and the shock is harder. Always give the spark a way to metal. Don't do this if you smell petrol.",
+     "care": "An open lead can damage an electronic module and give you a shock. Always give the spark a path to earth. Skip this test if you smell petrol.",
      "source": [
       "general"
      ]
@@ -5058,7 +5006,7 @@
     "silba al arrancar"
    ],
    "stop": "If the alternator belt breaks, stop at once: the water pump and the fan stand still as well, and the engine overheats.",
-   "first": "This engine has three belts at the front. Which one squeals? Right after starting: the alternator belt. When the air conditioning comes on: the compressor belt. With the steering at full lock: the power steering belt.",
+   "first": "Check which belts are fitted. A squeal after starting suggests the alternator belt. With A/C on, check the compressor belt. At full lock, check the power steering belt if fitted.",
    "checks": [
     {
      "id": "alternator-belt",
@@ -5085,17 +5033,16 @@
       "Bend the belt backwards and look for cracks on its back and its flanks."
      ],
      "good": "It gives 10 to 15 mm and has no cracks.",
-     "bad": "In the photos at least six cracks run across its back. It will tear soon, and the pieces can hit the fan and the hoses.",
-     "fix": "Replace it: 13 x 1321 mm (A52). It's tightened at the idler pulley. If you don't need the air conditioning, you can leave the belt off.",
+     "bad": "The belt is cracked or frayed. A broken belt can hit the fan and hoses.",
+     "fix": "Match the section and length to the pulleys and the idler's adjustment range.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
     {
      "id": "steering-belt",
-     "name": "Is the power steering belt tight and sound?",
+     "name": "Is the power steering belt tight and sound (if fitted)?",
      "part": "power-steering-belt",
      "do": [
       "Key out. Press the middle of the longest run with your thumb and look at the flanks.",
@@ -5106,7 +5053,6 @@
      "fix": "Tighten it at the pump, or replace it: AVX 13x1100.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -5175,11 +5121,11 @@
     "bearing noise"
    ],
    "stop": "",
-   "first": "Switch the air conditioning on and off, then turn the steering to full lock. A noise that changes with one of them comes from there. A noise that only follows the engine's speed comes from the alternator, the water pump, the idler pulley or the timing belt's tensioner.",
+   "first": "Switch the A/C on and off if fitted. With power steering, briefly turn to full lock. A noise that changes with one of them comes from there. A noise that only follows the engine's speed comes from the alternator, the water pump, the idler pulley or the timing belt's tensioner.",
    "checks": [
     {
      "id": "steering-pump",
-     "name": "Is it the power steering pump?",
+     "name": "Is it the power steering pump (if fitted)?",
      "part": "power-steering-pump",
      "do": [
       "Look at the fluid level in the black tank. Look for foam.",
@@ -5270,7 +5216,6 @@
      "fix": "Replace its bearing or the pulley.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -5309,23 +5254,21 @@
     "huele a escape"
    ],
    "stop": "Exhaust gas kills without a warning smell. Don't run the engine in a garage, and until the leak is repaired drive only with a window open.",
-   "first": "Listen from outside at a cold start, once at the engine and once along the car. A sharp puffing in the engine bay comes from the headers. A deep roar under the floor comes from the pipe or a silencer. The hissing tick in your recordings is probably such a leak.",
+   "first": "Listen from outside at a cold start, once at the engine and once along the car. A sharp puffing in the engine bay comes from the headers. A deep roar under the floor comes from the pipe or a silencer.",
    "checks": [
     {
      "id": "headers",
      "name": "Do the headers leak?",
      "part": "exhaust-headers",
      "do": [
-      "Engine cold. Look with a torch for soot at the four joints at the head, at the welds and at the flange with two bolts.",
+      "Engine cold. Look with a torch for soot at the four joints at the head, at any welds and at the flange.",
       "Start the engine and move one end of a hose along them during the first two minutes, the other end at your ear."
      ],
      "good": "No soot, and no puff.",
      "bad": "Soot, or a puff at one place.",
-     "fix": "At the flange: a new gasket and both bolts tightened evenly. At the head: tighten the bolts cold, from the middle outwards, then renew the gasket. At a weld: have it welded with the headers off the car.",
+     "fix": "At the flange: a new gasket and the flange bolts tightened evenly. At the head: tighten the bolts cold, from the middle outwards, then renew the gasket. At a weld: have it welded with the headers off the car.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. The pipes get hot within two minutes.",
      "source": [
-      "noises",
-      "photos",
       "general"
      ]
     },
@@ -5368,11 +5311,11 @@
       "Engine off. Look at the rubber blocks left and right of the engine from below."
      ],
      "good": "The rubber is whole.",
-     "bad": "In the photos the rubber of both front mounts is cracked. An engine that rocks too much tears the exhaust's joints open.",
+     "bad": "An engine that rocks too much tears the exhaust's joints open.",
      "fix": "Replace both front mounts (manual, pages 44 and 45).",
      "care": "Put the car safely on stands before you go under it.",
      "source": [
-      "photos",
+      "general",
       "manual 44",
       "manual 45"
      ]
@@ -5453,14 +5396,14 @@
      "do": [
       "Engine off. Pull the hose off the ventilation valve and look inside it and into the valve.",
       "Shake the valve. It should rattle.",
-      "Look at the open stub on the oil filler cap and at the loose hose under the front of the air filter."
+      "Check the oil filler cap stub and breather hose to the air cleaner."
      ],
      "good": "Only a thin film of oil, and the valve rattles.",
      "bad": "Oil runs out of the hose, or the valve is stuck. The engine drinks its oil through it.",
      "fix": "Clean the oil separator and replace the green valve. Join the filler cap to the round hole at the back of the air filter's housing with a hose.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "manual 28",
       "manual 31"
      ]
@@ -5470,7 +5413,7 @@
      "name": "Does gas blow past the pistons?",
      "part": "pistons",
      "do": [
-      "Engine warm and idling. Look at the open stub on the oil filler cap, or take the cap off.",
+      "Engine warm and idling. Look at the stub on the oil filler cap, or take the cap off.",
       "Have someone raise the speed to 2500 rpm for a moment."
      ],
      "good": "Hardly any vapour, and no pressure.",
@@ -5520,7 +5463,7 @@
      "name": "Do all cylinders have compression?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -5565,7 +5508,6 @@
      "fix": "Free the shaft and the levers with carburettor cleaner on a cold engine. Both coolant hoses at the choke housing must get hot.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -5605,7 +5547,7 @@
      "name": "Is the idle mixture too rich?",
      "part": "carburettor",
      "do": [
-      "Engine warm, choke open, idling at 700 rpm.",
+      "On the SP, engine warm, choke open, idling at 700 rpm.",
       "Turn the mixture screw (number 31 in the parts book, page 268) in by a quarter of a turn at a time. Count the turns."
      ],
      "good": "The screw doesn't change the smoke. Turn it back to where it was.",
@@ -5631,9 +5573,8 @@
      "fix": "Renew the diaphragm and its gasket. They come in the repair kit for the 2.3 SP carburettor. Mind the spring behind the cover.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach.",
      "source": [
-      "photos",
-      "catalogue 268",
-      "general"
+      "general",
+      "catalogue 268"
      ]
     },
     {
@@ -5753,7 +5694,7 @@
      "name": "Do all cylinders have compression?",
      "part": "pistons",
      "do": [
-      "Battery full, engine warm, key off. Unplug the red and black cable at the side of the distributor, or take its red wire off the coil's + terminal and put the nut back on the other two, so that the engine can't start.",
+      "Battery full, engine warm, key off. Disconnect and insulate the low-voltage feeds to the coil and any electronic module so the engine cannot start.",
       "Let the headers cool until you can touch them. Take out all four plugs. Screw or press the compression gauge into the first plug hole.",
       "Have someone hold the accelerator on the floor and turn the starter for at least five compression strokes. Note the highest reading.",
       "Do the same with the other three, with the same number of strokes.",
@@ -5761,7 +5702,7 @@
      ],
      "good": "All four read 9.2 to 11.2 kg/cm² (130 to 160 psi) and lie within 1.05 kg/cm² (15 psi) of each other. At altitude all of them read lower.",
      "bad": "Two neighbours low: the head gasket has blown between them. One low cylinder: a burnt valve, or the gasket leaks into the cooling system there.",
-     "fix": "The cylinder head must come off. Have it checked for cracks and planed flat, and fit the gasket for the 2.3 the right way up: it's marked “frente arriba” (manual, page 114).",
+     "fix": "The cylinder head must come off. Have it checked for cracks and planed flat, and fit the gasket for the engine size. The 2.3 gasket is marked “frente arriba” (manual, page 114).",
      "care": "Gear lever in neutral, handbrake on, everything clear of the fan and the belts. Petrol mist comes out of the plug holes right above the headers: no flames, no sparks, no hot pipes.",
      "source": [
       "manual 8",
@@ -5796,11 +5737,10 @@
       "Bend each one a little and look for cracks. Wipe under each clamp with a white cloth and smell it."
      ],
      "good": "All hoses are smooth and dry, also when you bend them, and every clamp is tight.",
-     "bad": "A hose is cracked, soft, swollen or damp. In the photos one hose at the fuel filter is cracked all over.",
+     "bad": "A hose is cracked, soft, swollen or damp.",
      "fix": "Replace the cracked hose now, before anything else, and every other old one with it. Use hose marked for petrol, SAE 30R7 or 30R9, and new clamps.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach. Catch what runs out in a metal can.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -5831,7 +5771,6 @@
      "fix": "Replace the pump.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach. Put the car safely on stands before you go under it.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -5876,15 +5815,14 @@
      "name": "Is the fuel filter tight?",
      "part": "fuel-filter",
      "do": [
-      "Engine off. Wipe the filter dry, also its seam and the three hose ends.",
+      "Engine off. Wipe the filter, seam and all pipe joints dry.",
       "Only if nothing was wet so far: have someone start the engine. Look with a torch for one minute, then switch off."
      ],
      "good": "It stays dry.",
      "bad": "A drop forms at the seam or at a clamp.",
-     "fix": "Tighten the clamps with feeling, because the filter is plastic. Replace a filter that's cracked or leaks at its seam.",
+     "fix": "Tighten the clamps with feeling, especially on a plastic filter. Replace a filter that's cracked or leaks at its seam.",
      "care": "Petrol catches fire easily. Work outside with the engine cold, no flames, no cigarettes, and a fire extinguisher within reach. Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "photos",
       "general"
      ]
     }
@@ -5902,7 +5840,7 @@
     "humo del motor"
    ],
    "stop": "",
-   "first": "Oil smells burnt when it drips on something hot. On this car that's mostly the headers, right under the edge of the valve cover. Look there first, with a torch, before the engine has cooled down.",
+   "first": "Oil smells burnt on hot metal. Look below the valve cover at the exhaust with a torch.",
    "checks": [
     {
      "id": "cover",
@@ -5926,14 +5864,13 @@
      "name": "Is it a burnt wire or hose instead?",
      "part": "exhaust-headers",
      "do": [
-      "Engine off and cold. Look at everything that passes close to the headers. In the photos a bundle of wires in a ribbed tube hangs from a steel wire beside them, and the thin air conditioning hose crosses the rear pipe with little more than 1 cm of air."
+      "Engine off and cold. Look at everything that passes close to the headers."
      ],
      "good": "Nothing touches them, and nothing is brown, soft or melted.",
      "bad": "Melted plastic or brittle rubber. A bare wire there can start a fire.",
      "fix": "Disconnect the battery, repair the wire and tie it well clear of the pipes.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -5942,15 +5879,15 @@
      "name": "Does oil vapour come out of the filler cap?",
      "part": "oil-filler-cap",
      "do": [
-      "Engine warm and idling. Look at the open stub on the oil filler cap at the rear of the valve cover.",
+      "Engine warm and idling. Look at the stub on the oil filler cap at the rear of the valve cover.",
       "Feel round it for an oily film."
      ],
      "good": "A hose joins it to the air filter, and everything round it is dry.",
-     "bad": "It's open, as in the photos. Oil vapour drifts out, settles on hot parts and gets into the cabin through the heater.",
+     "bad": "It's open. Oil vapour drifts out, settles on hot parts and gets into the cabin through the heater.",
      "fix": "Join the stub to the round hole at the back of the air filter's housing with an oil-proof hose.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "manual 28",
       "catalogue 279"
      ]
@@ -5963,11 +5900,11 @@
       "Engine off. Look from below at the crankshaft pulley, the timing cover and the front of the sump."
      ],
      "good": "Dry or only dusty.",
-     "bad": "Wet and black, as in the photos. The fan and the wind carry the oil back to the exhaust.",
+     "bad": "Wet and black. The fan and the wind carry the oil back to the exhaust.",
      "fix": "See “Leaks oil”.",
      "care": "Put the car safely on stands before you go under it.",
      "source": [
-      "photos"
+      "general"
      ]
     },
     {
@@ -6030,11 +5967,10 @@
       "Press and bend the hoses only when the engine is cold."
      ],
      "good": "Dry and clean.",
-     "bad": "Damp, or a crust at a clamp. In the photos the heater hose is frayed at its T-piece near the bulkhead and stands away from the pipe, with brown stains round the clamps.",
-     "fix": "Replace the frayed hose first, then every other one that is hard, swollen or crusted, with new clamps. If a hose slips off on the road, all the coolant is gone within a minute.",
+     "bad": "Damp, or a crust at a clamp.",
+     "fix": "Replace any frayed hose first, then every other one that is hard, swollen or crusted, with new clamps. If a hose slips off on the road, all the coolant is gone within a minute.",
      "care": "Coolant under pressure is far hotter than it looks. Loosen a clamp only on a cold engine.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6046,11 +5982,11 @@
       "Look at the tank in the front corner on the driver's side and at the paint round it."
      ],
      "good": "It has a cap, and the hose from the radiator reaches down into the coolant.",
-     "bad": "In the photos the cap is missing and the hose just hangs in the neck. Hot coolant steams and splashes out.",
+     "bad": "Hot coolant steams and splashes out.",
      "fix": "Fit a cap with a tube that reaches almost to the bottom of the tank.",
      "care": "",
      "source": [
-      "photos"
+      "general"
      ]
     },
     {
@@ -6077,11 +6013,11 @@
       "Wipe them dry, drive for a day, let the engine cool and look again."
      ],
      "good": "All dry.",
-     "bad": "Damp, a drip or fresh rust under one of them. In the photos one is bare metal with black sealant round it: somebody has probably stopped a leak there before.",
+     "bad": "Damp, a drip or fresh rust under one of them.",
      "fix": "Replace the plug soon (manual, page 64), and the others with it. The headers have to come off for that.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "manual 64"
      ]
     }
@@ -6098,7 +6034,11 @@
     "calienta",
     "hierve",
     "boils",
-    "temperatura alta"
+    "temperatura alta",
+    "too hot in traffic",
+    "gets hot",
+    "levanta temperatura",
+    "calienta en el tránsito"
    ],
    "stop": "Stop as soon as the needle reaches the red or steam comes out. Without steam, leave it in neutral at a fast idle until the needle drops. If it doesn't drop within a minute, or steam comes out, switch the engine off at once. A few minutes too long can warp the cylinder head. Wait until the upper hose has cooled before you open anything.",
    "first": "Hot in traffic but fine on the road: too little air, so look at the fan and its belt. Hot on the road and uphill: too little water, so look at the radiator and the thermostat. Hot within minutes: no coolant, a stuck thermostat or the head gasket.",
@@ -6112,12 +6052,11 @@
       "Take the radiator cap off and look."
      ],
      "good": "Full to the neck.",
-     "bad": "Low. Fill it up with half water and half coolant, and find out where it went: see “Loses coolant”. The whole system holds 8.6 litres. One likely reason is the overflow tank: in the photos the hose only hangs in its neck.",
+     "bad": "Low. Fill it up with half water and half coolant, and find out where it went: see “Loses coolant”. The whole system holds 8.6 litres.",
      "fix": "",
      "care": "Never open the cap of a hot radiator, not even a little. Boiling coolant shoots out.",
      "source": [
       "owner's manual 107",
-      "photos",
       "general"
      ]
     },
@@ -6179,11 +6118,10 @@
       "Engine off. Look from the front and from behind through the fins of the radiator, with a torch behind them. Look at the shroud too."
      ],
      "good": "Light shines through everywhere, and the shroud is whole and in its place.",
-     "bad": "Leaves, insects or bent fins block it, or the shroud is torn. The photos show a torn edge.",
+     "bad": "Leaves, insects or bent fins block it, or the shroud is torn.",
      "fix": "Rinse the fins from the engine's side with a soft jet of water. Repair or replace the shroud.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6215,7 +6153,6 @@
      "fix": "Replace the hose. A clogged radiator can also cause it.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6227,10 +6164,10 @@
       "Warm the engine up, then switch it off. Air conditioning off.",
       "Pull the thin vacuum hose off the distributor, if it has one, and plug the hose.",
       "Clip the timing light on the lead of cylinder 1, the one next to the radiator, and connect it to the battery.",
-      "Start the engine and let it idle at about 700 rpm. Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
+      "Start the engine and let it idle at the specified speed (about 700 rpm on the SP). Point the light at the crankshaft pulley and read the scale at the pointer. PMS is top dead centre. The scale has a 10 on both sides of it: the one towards 20 and 30 is before PMS."
      ],
-     "good": "14 degrees before PMS.",
-     "bad": "Later than 12 degrees heats the engine and the headers.",
+     "good": "On the SP, 14 degrees before PMS. For other engines use the timing table in the owner's manual, page 100.",
+     "bad": "On the SP, later than 12 degrees heats the engine and the headers.",
      "fix": "Switch off. Loosen the clamp at the foot of the distributor and turn its body by a few millimetres: anticlockwise, seen from above, makes the spark earlier, clockwise later. Tighten the clamp, start and measure again. Put the vacuum hose back on at the end.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. Route the light's cables away from them too.",
      "source": [
@@ -6332,7 +6269,6 @@
      "fix": "Repair the thermostat first. The choke gets its heat from the same coolant.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     }
@@ -6363,11 +6299,10 @@
       "Squeeze each hose once the engine is cold."
      ],
      "good": "Dry, and the rubber is firm and elastic.",
-     "bad": "Damp or crusted at a clamp, or the rubber is soft, hard or cracked. In the photos the heater hose is frayed at its T-piece near the bulkhead and stands away from the pipe.",
+     "bad": "Damp or crusted at a clamp, or the rubber is soft, hard or cracked.",
      "fix": "Replace that hose first. If it slips off on the road, all the coolant is gone within a minute.",
      "care": "Loosen nothing on a hot engine.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6380,11 +6315,10 @@
       "Fill the tank to one third. Drive until the engine is hot, let it cool overnight and compare the level."
      ],
      "good": "The hose ends under the coolant, and the level rises when hot and falls again when cold.",
-     "bad": "The hose ends in the air. In the photos it only hangs in the neck of the tank, which has no cap. The radiator then sucks in air as it cools, and loses a little coolant each time.",
+     "bad": "The hose ends in the air. The radiator then sucks in air as it cools, and loses a little coolant each time.",
      "fix": "Fit a cap with a tube that reaches almost to the bottom, and keep the tank one third full.",
      "care": "",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6401,7 +6335,6 @@
      "fix": "Fit a new cap with the same pressure stamped on it.",
      "care": "Open the cap only when the upper hose is cold.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6414,11 +6347,11 @@
       "Wipe the crust off with a damp cloth. Look again after two or three drives."
      ],
      "good": "The joint stays clean.",
-     "bad": "New crust. The photos show white and rust-brown crust there. The gasket seeps coolant and may also let air in, which upsets the idle.",
+     "bad": "New crust. The gasket seeps coolant and may also let air in, which upsets the idle.",
      "fix": "Tighten the manifold's eight bolts evenly on a cold engine. If the crust comes back, renew the gasket (manual, page 49).",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "manual 49",
       "manual 121"
      ]
@@ -6432,11 +6365,11 @@
       "Wipe them dry, drive for a day, let the engine cool and look again."
      ],
      "good": "All dry.",
-     "bad": "Damp, a drip or fresh rust under one of them. In the photos one is bare metal with black sealant round it: somebody has probably stopped a leak there before.",
+     "bad": "Damp, a drip or fresh rust under one of them.",
      "fix": "Replace the plug soon (manual, page 64), and the others with it. The headers have to come off for that.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "manual 64"
      ]
     },
@@ -6480,11 +6413,10 @@
       "Pump it up to the pressure stamped on the cap and wait ten minutes. Look everywhere with a torch."
      ],
      "good": "The pressure holds.",
-     "bad": "It falls, and drops show the place. Look also at the corner of the radiator's top tank next to the overflow tank, which has a green crust in the photos. If everything stays dry, the coolant goes into the engine or the car.",
+     "bad": "It falls, and drops show the place. Look also at the corner of the radiator's top tank next to the overflow tank. If everything stays dry, the coolant goes into the engine or the car.",
      "fix": "",
      "care": "Let the pressure out before you unscrew the tester.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6545,7 +6477,7 @@
      "part": "oil-pressure-gauge",
      "do": [
       "Key at II, engine off. The oil lamp in the dashboard should light, and the gauge in the console should read zero.",
-      "In the photos no wire goes to the sender, the large can at the back of the engine on the driver's side. A loose yellow wire with a small plug hangs beside it. Key at II, engine off: hold that wire on bare metal through a small 12 V bulb. If the gauge's needle moves, plug the wire onto the contact under the rubber cap."
+      "If the oil gauge sender is disconnected, identify its wire from the diagram first. Key at II, engine off, connect the confirmed gauge wire to earth through a small 12 V bulb. If the needle moves, switch off and reconnect it."
      ],
      "good": "Lamp on and gauge at zero before the start. A brief flicker of the lamp under hard braking is harmless, but steady light while running means stop.",
      "bad": "The gauge shows something with the engine off, or it stays at zero with the engine running because the sender has no wire. If the lamp doesn't light, its bulb is dead or it isn't connected: then nothing warns you.",
@@ -6553,10 +6485,9 @@
      "care": "",
      "source": [
       "owner's manual 31",
-      "photos",
+      "general",
       "manual 115",
-      "catalogue 247",
-      "general"
+      "catalogue 247"
      ]
     },
     {
@@ -6667,7 +6598,7 @@
     "retén"
    ],
    "stop": "",
-   "first": "Clean first, or you'll chase old dirt. Plug the open stub on the oil filler cap and cover the distributor and the coil. Spray the cold engine with degreaser, rinse it gently, drive one day, then look. Oil runs down and backwards, so the highest wet place furthest forward is the source. In the photos the front of the sump and the area round the crankshaft pulley are wet and black.",
+   "first": "Clean first, or you'll chase old dirt. Cover any open stub on the oil filler cap and cover the distributor and the coil. Spray the cold engine with degreaser, rinse it gently, drive one day, then look. Oil runs down and backwards, so the highest wet place furthest forward is the source.",
    "checks": [
     {
      "id": "level",
@@ -6714,7 +6645,7 @@
      "fix": "Renew all three seals together with the timing belt and the tensioner (manual, pages 49 to 57). An oily belt swells and can break.",
      "care": "Put the car safely on stands before you go under it.",
      "source": [
-      "photos",
+      "general",
       "manual 49",
       "manual 54",
       "manual 57"
@@ -6732,7 +6663,7 @@
      "fix": "Tighten the small bolts lightly and evenly. Fit a new washer to the drain plug. If the corners leak, the gasket must be renewed with sealant at the four joints.",
      "care": "Put the car safely on stands before you go under it.",
      "source": [
-      "photos",
+      "general",
       "manual 61",
       "manual 63"
      ]
@@ -6742,14 +6673,14 @@
      "name": "Do the filter, the sender or the distributor leak?",
      "part": "oil-filter",
      "do": [
-      "Look with a torch at the red and white oil filter, at the large pressure sender above it at the back, at the foot of the distributor and at the flange of the fuel pump."
+      "Look with a torch at the oil filter, at the large pressure sender above it at the back, at the foot of the distributor and at the flange of the fuel pump."
      ],
      "good": "All dry.",
      "bad": "One of them is wet from its own height downwards.",
      "fix": "Tighten the filter by hand. Replace a sender that sweats oil. The distributor has a rubber ring at its foot, the fuel pump a gasket.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "manual 115"
      ]
     },
@@ -6801,7 +6732,7 @@
     "amanece sin batería"
    ],
    "stop": "",
-   "first": "Two questions halve the search. Does the battery itself hold its charge? And does the car draw current while it's parked? Extra wires hang on the battery and the fuse box, so a hidden consumer is likely.",
+   "first": "Two questions halve the search. Does the battery itself hold its charge? And does the car draw current while it's parked? Check any added wiring for a drain.",
    "checks": [
     {
      "id": "self",
@@ -6827,7 +6758,7 @@
       "Key out, everything off, doors shut, bonnet open. If a lamp lights in the engine bay, take its bulb out.",
       "Set the meter to 10 A DC and move its red lead to the 10 A socket.",
       "Take the negative clamp off and connect the meter between the battery's negative post and the clamp.",
-      "Arm the alarm. Wait ten minutes and read."
+      "Arm the alarm if fitted. Wait ten minutes and read."
      ],
      "good": "Below 0.05 A (50 milliamperes).",
      "bad": "More. At 0.5 A this battery is too weak to start the car after about three days, at 3 A after one night.",
@@ -6851,7 +6782,7 @@
      "fix": "Look along that circuit: a boot or interior lamp that stays on, a radio, a relay that hangs.",
      "care": "",
      "source": [
-      "photos",
+      "general",
       "catalogue 196"
      ]
     },
@@ -6864,16 +6795,16 @@
       "Take them off one at a time and watch the meter."
      ],
      "good": "The current stays the same with all of them.",
-     "bad": "It falls with one of them. In the photos several added wires hang there.",
+     "bad": "It falls with one of them.",
      "fix": "Find out what it feeds. Remove it, or give it a fuse close to the battery and a switch.",
      "care": "The positive clamp stays live. Never touch it and the car's metal with the same tool.",
      "source": [
-      "photos"
+      "general"
      ]
     },
     {
      "id": "alarm",
-     "name": "Is it the alarm?",
+     "name": "Is it the alarm (if fitted)?",
      "part": "alarm",
      "do": [
       "Leave the meter connected. Compare the reading with the alarm armed, disarmed and with its fuse out."
@@ -6883,7 +6814,6 @@
      "fix": "Have it repaired or taken out completely, with its cut-out relays.",
      "care": "",
      "source": [
-      "noises",
       "general"
      ]
     },
@@ -6967,7 +6897,6 @@
      "care": "",
      "source": [
       "owner's manual 31",
-      "photos",
       "general"
      ]
     },
@@ -6982,10 +6911,9 @@
      ],
      "good": "Up to 0.5 V on the first, up to 0.2 V on the second.",
      "bad": "More. A joint on the way is loose or corroded.",
-     "fix": "Clean the joints on the alternator, at the regulator and at the battery. In the photos the battery's negative clamp and the engine's earth cable are poor.",
+     "fix": "Clean the joints on the alternator, at the regulator and at the battery.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts. You work close to the alternator belt: put the probes on with the engine off, using clips.",
      "source": [
-      "photos",
       "general"
      ]
     },
@@ -6999,7 +6927,7 @@
      ],
      "good": "Several volts, up to battery voltage. The regulator does its work, but the alternator doesn't: go on with the brushes.",
      "bad": "0 V. No current arrives. The regulator, its earth or the wire is at fault.",
-     "fix": "Clean the regulator's plug and the place where its box is screwed to the body. Then replace the regulator with one that suits the alternator fitted here. Ford gave the GT SP a 60 A alternator of a different build from the one in the manual (catalogue, pages 284 and 285).",
+     "fix": "Clean the regulator's plug and the place where its box is screwed to the body. Then replace the regulator with one that suits the alternator in use. Ford gave the GT SP a 60 A alternator of a different build from the one in the manual (catalogue, pages 284 and 285).",
      "care": "Clip the probes on with the engine off and lead the cables out to the side, clear of the belts. Never disconnect the battery or the alternator while the engine runs. The voltage peak destroys the diodes and the ignition module.",
      "source": [
       "manual 270",
@@ -7096,7 +7024,6 @@
      "fix": "Take the box off, scrape the metal bright under its screws and screw it on tightly. The battery's earth cable belongs to the same path: see that it's sound.",
      "care": "Keep hands, hair, sleeves and tools away from the fan and the belts.",
      "source": [
-      "photos",
       "general"
      ]
     },

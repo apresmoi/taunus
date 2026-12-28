@@ -6,8 +6,9 @@ import { createStore } from 'zustand/vanilla';
 import { fileOf } from '../../cars/car';
 import type { Car } from '../../cars/types';
 import { type Alignment, loadAlignment } from '../../data/alignment';
-import { type Family, loadFamily, type Sold, soldAs } from '../../data/family';
+import { type Family, loadFamily, type Sold } from '../../data/family';
 import { Failing } from '../../data/failing';
+import { modelsOf } from '../../data/parts';
 import { listen } from '../camera/input';
 import { Orbit, type Side } from '../camera/orbit';
 import { addCanvas } from '../canvas';
@@ -51,13 +52,15 @@ export interface CarState {
   /** Whether that is out of sight. */
   aside: boolean;
   running: boolean;
+  /** Whether it runs without the car around it. */
+  bare: boolean;
   /** Null until one is chosen. */
   gear: Gear | null;
-  /** The version and the paint that it is shown in. Null for the owner's car as it is. */
+  /** The version and the paint that it is shown in. Null for the one that greets people. */
   sold: Sold | null;
 }
 
-const AT_REST: CarState = { glass: false, open: [], systems: [], named: false, off: [], aside: false, running: false, gear: null, sold: null };
+const AT_REST: CarState = { glass: false, open: [], systems: [], named: false, off: [], aside: false, running: false, bare: false, gear: null, sold: null };
 
 /** What only the page can do. */
 export interface Requests {
@@ -111,7 +114,7 @@ export class CarViewer {
     const [alignment, family] = await Promise.all([
       loadAlignment(car),
       loadFamily(),
-      scene.load(fileOf(car, ''), car.has.ownModels ? 'private/models/models.json' : 'models/models.json', onProgress, () => viewer?.redraw(), signal),
+      scene.load(fileOf(car, ''), `${modelsOf(car)}/models.json`, car.has.plans, onProgress, () => viewer?.redraw(), signal),
     ]);
     signal.throwIfAborted();
     viewer = new CarViewer(scene, canvas, host, covers, alignment, family, car, signal);
@@ -242,7 +245,6 @@ export class CarViewer {
   /** Puts the car together as it stands in the yard, seen from where one sees it first. A tab of the page begins with this. */
   start(tab: 'car' | 'plans' | 'diagnose' | 'compare' | 'microphones') {
     this.wholeCar = tab === 'car';
-    if (!this.wholeCar) this.showAs(soldAs(this.family, this.car, new URLSearchParams()));
     this.nameEverything(this.state.getState().named);
     this.diagnosis.end();
     this.comparison?.end();
@@ -290,7 +292,7 @@ export class CarViewer {
     this.redraw();
   }
 
-  /** Shows the car as Ford sold one of its versions, in one of the paints. Null shows the owner's as it is. */
+  /** Shows the car as Ford sold one of its versions, in one of the paints. Null shows the one that greets people. */
   showAs(sold: Sold | null) {
     const before = this.state.getState().sold;
     if (sold?.version === before?.version && sold?.colour === before?.colour) return;
@@ -331,9 +333,9 @@ export class CarViewer {
     this.lookInside('part', !parts.some((part) => this.scene.isInSight(part, this.camera.eye)));
   }
 
-  /** Shows one group of the models alone, with the car around it as a hint, or the whole car again. */
-  showAlone(group: Group | null) {
-    this.scene.setFocus(group);
+  /** Shows one group of the models alone, with the car around it as a hint unless it is to be `bare`, or the whole car again. */
+  showAlone(group: Group | null, bare = false) {
+    this.scene.setFocus(group, bare);
     this.requests.onPart(null);
     if (group) this.camera.showBall(...this.ballAround(group.parts), GROUP_SIZE);
     else this.camera.reset();

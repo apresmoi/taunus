@@ -436,8 +436,8 @@
       "source": "78BB-1000-AA. Profile estimated as on the other wheels, fitted to the 62 mm centre bore."
     },
     "ford-cassette": {
-      "name": "Cassette radio face",
-      "es": "Frente del pasacasete",
+      "name": "Cassette radio",
+      "es": "Radio pasacasete",
       "change": "radio",
       "catalogue": [
         {
@@ -450,7 +450,7 @@
         }
       ],
       "exact": "drawing",
-      "source": "82BR-18805-A, p. 209 fig. 1a, scaled to the measured opening. Knob and button depths estimated."
+      "source": "82BR-18805-A, p. 209 fig. 1a, scaled to the measured opening. Case depth estimated to reach the console plug."
     },
     "ford-grille-left": {
       "name": "Door speaker grille, left",
@@ -463,7 +463,7 @@
         }
       ],
       "exact": "estimated",
-      "source": "P. 210 fig. 36. Grille scaled to the measured door speaker frame, slots estimated."
+      "source": "P. 210 fig. 36. Grille scaled to the measured frame. Speaker depth estimated to meet the door wiring."
     },
     "ford-grille-right": {
       "name": "Door speaker grille, right",
@@ -476,7 +476,7 @@
         }
       ],
       "exact": "estimated",
-      "source": "P. 210 fig. 36. Grille scaled to the measured door speaker frame, slots estimated."
+      "source": "P. 210 fig. 36. Grille scaled to the measured frame. Speaker depth estimated to meet the door wiring."
     },
     "ford-aerial": {
       "name": "Retracted electric aerial",

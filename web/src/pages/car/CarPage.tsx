@@ -5,18 +5,18 @@ import { Loading } from '../../app/Loading';
 import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { useCar } from '../../cars/car';
+import { setShown } from '../../cars/shown';
 import { Failing } from '../../data/failing';
+import { soldAs } from '../../data/family';
 import { CoversContext } from '../../ui/covers';
-import { Tabs } from '../../ui/Tabs';
 import { keyOf } from '../../viewer/car/apart';
 import { CarViewer } from '../../viewer/car/car-viewer';
 import { Covers } from '../../viewer/covers';
 import { AboutPart } from './AboutPart';
 import styles from './CarPage.module.css';
-import { Finder } from './Finder';
 import { planPath, useGo, useViewer, ViewerContext, withPart } from './viewer';
 
-/** The whole car in 3D, with four things to do with it. */
+/** The whole car in 3D, for the pages that show it: to look at, taken apart, for a diagnosis, and against Ford's. */
 export function CarPage() {
   const car = useCar();
   useTitle();
@@ -39,7 +39,7 @@ export function CarPage() {
   }, [car, covers]);
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <div ref={host} />
       {failure && <Failure>{failure}</Failure>}
       {!viewer && !failure && <Loading progress={progress}>{progress < 1 ? `Loading the car… ${Math.round(progress * 100)}%` : 'Preparing the model…'}</Loading>}
@@ -50,19 +50,14 @@ export function CarPage() {
           </ViewerContext>
         </CoversContext>
       )}
-    </main>
+    </div>
   );
 }
 
-const TABS = [
-  { path: '', name: 'Whole car' },
-  { path: 'plans', name: 'Floor plans', needs: 'plans' },
-  { path: 'diagnose', name: 'Diagnose', needs: 'guide' },
-  { path: 'compare', name: 'Compare', needs: 'alignment' },
-] as const;
+const TABS = ['', 'plans', 'diagnose', 'compare', 'microphones'] as const;
 
-/** Not among the tabs, because it is only of use after a new recording. The engine page leads there. */
-const MICROPHONES = { path: 'microphones' } as const;
+/** These show the owner's own car, whatever it is shown as elsewhere. */
+const AS_IT_IS = ['compare', 'microphones'];
 
 function Controls() {
   const car = useCar();
@@ -70,11 +65,18 @@ function Controls() {
   const go = useGo();
   const [address, setAddress] = useSearchParams();
   const [, , here = ''] = useLocation().pathname.split('/');
-  const tabs = TABS.filter((entry) => !('needs' in entry) || car.has[entry.needs]);
-  const { path: tab } = [...TABS, MICROPHONES].find(({ path }) => path === here) ?? TABS[0];
+  const tab = TABS.find((path) => path === here) ?? '';
 
   // Before the effects of what is on the tab, which show their own things on the car
   useLayoutEffect(() => viewer.start(tab || 'car'), [viewer, tab]);
+
+  const sold = AS_IT_IS.includes(tab) ? null : soldAs(viewer.family, car, address);
+  const [version, colour] = [sold?.version, sold?.colour];
+  useLayoutEffect(() => {
+    const now = version && colour ? { version, colour } : null;
+    viewer.showAs(now);
+    if (!AS_IT_IS.includes(tab)) setShown(car.id, now);
+  }, [viewer, car, tab, version, colour]);
 
   useEffect(() => {
     viewer.answer({
@@ -82,7 +84,7 @@ function Controls() {
         const compared = tab === 'compare' && part && viewer.comparison?.about(part);
         if (compared) return go(`compare/${compared.id}`);
         // It was clicked, so the camera stays where it is.
-        if (part || address.has('part') || address.has('kind')) setAddress((now) => withPart(now, part && keyOf(part)), { replace: true, state: { stay: true } });
+        if (part || ['part', 'kind', 'whole'].some((name) => address.has(name))) setAddress((now) => withPart(now, part && keyOf(part)), { replace: true, state: { stay: true } });
       },
       onPlan: (plan, unit) => go(planPath(plan, unit)),
       onCompared: (id) => go(`compare/${id}`),
@@ -91,35 +93,16 @@ function Controls() {
 
   return (
     <>
-      <TopBar>
-        {tabs.length > 1 && (
-          <Tabs label="What to do with the car" className={styles.tabs} tabs={tabs.map(({ path, name }) => ({ to: `/${car.id}/${path}`, name, exact: path === '' }))} />
-        )}
-        <Finder onPlans={tab === 'plans'} />
-        <button
-          type="button"
-          className={styles.reset}
-          aria-label="Reset view"
-          onClick={() => {
-            go(tab === 'plans' ? 'plans' : tab, { replace: true });
-            if (tab === 'plans') return viewer.plans.show(null, null);
-            viewer.tidyUp();
-            viewer.camera.reset();
-          }}
-        >
-          <span className="long">Reset view</span>
-          <span className="short" aria-hidden="true">
-            ↺
-          </span>
-        </button>
-      </TopBar>
+      <TopBar />
       {/* While these load, the car stays in sight. */}
-      <Suspense>
-        <Outlet />
-      </Suspense>
-      <Suspense>
-        <AboutPart onPlans={tab === 'plans'} />
-      </Suspense>
+      <main>
+        <Suspense>
+          <Outlet />
+        </Suspense>
+        <Suspense>
+          <AboutPart onPlans={tab === 'plans'} />
+        </Suspense>
+      </main>
     </>
   );
 }

@@ -68,11 +68,6 @@
           "what": "Fuse 7, nearest the front of the car",
           "value": "16 A: indicators, brake lights, supply of the instruments, voltmeter, oil pressure gauge",
           "source": "owner's manual 104"
-        },
-        {
-          "what": "What sits there now",
-          "value": "5 and 6 are stamped 16. Fuses 1, 2, 3 and 7 are blue, which usually means 25 A: too big, in place 2 by far",
-          "source": "photos"
         }
       ]
     },
@@ -80,8 +75,8 @@
       "id": "wiring",
       "name": "Wiring and added wires",
       "es": "Instalación eléctrica y cables agregados",
-      "does": "Carries the current. An alarm, a radio and other things were added to it over the years.",
-      "where": "Two looms: one round the engine bay, one behind the dashboard and along the driver's sill to the rear. In the photos a cut cable and a brown wire with a free plug lie near the wiper motor, and two bundles pass through a bare hole below the ignition coil.",
+      "does": "Carries the current.",
+      "where": "Two looms: one round the engine bay, one behind the dashboard and along the driver's sill to the rear.",
       "photo": {
         "time": "161812",
         "x": 0.365,
@@ -109,7 +104,7 @@
       "name": "Body earth cable",
       "es": "Cable de masa a la carrocería",
       "does": "Brings the current of the lamps and motors back from the body to the battery.",
-      "where": "From the battery's negative clamp to a bolt on the body beside it. In the photos the negative cables end in bare strands under the clamp.",
+      "where": "From the battery's negative clamp to a bolt on the body beside it.",
       "catalogue": [
         {
           "page": 196,
@@ -126,7 +121,7 @@
       "name": "Headlamps",
       "es": "Faros delanteros (ópticas)",
       "does": "One bulb in each gives low and high beam. Ford fitted H4 halogen bulbs to the GT.",
-      "where": "At the front, between the orange indicators and the yellow spotlamps.",
+      "where": "At the front, between the orange indicators and the spotlamps, if fitted.",
       "photo": {
         "time": "161833",
         "x": 0.245,
@@ -185,11 +180,6 @@
           "what": "Its four fuses",
           "value": "8 A each: two for the low beams, two for the high beams",
           "source": "owner's manual 88"
-        },
-        {
-          "what": "What sits there now",
-          "value": "three blue ones, which usually means 25 A, and one orange one",
-          "source": "photos"
         }
       ]
     },
@@ -449,7 +439,7 @@
       "name": "Horn relay",
       "es": "Relé de bocina",
       "does": "Switches the big current of the horns.",
-      "where": "On Ford's drawing it sits at the front of the driver's inner wing. The photos don't show it for certain.",
+      "where": "On Ford's drawing it sits at the front of the driver's inner wing.",
       "catalogue": [
         {
           "page": 196,
@@ -692,7 +682,7 @@
       "name": "Intermittent wiper relay",
       "es": "Relé intermitente del limpiaparabrisas",
       "does": "Makes the pauses between two sweeps.",
-      "where": "Behind the dashboard. The photos don't show it.",
+      "where": "Behind the dashboard.",
       "catalogue": [
         {
           "page": 50,
@@ -982,7 +972,7 @@
       "name": "Heater hoses",
       "es": "Mangueras de calefacción",
       "does": "Bring hot coolant from the engine to the heater core and back.",
-      "where": "On the passenger's side, between the engine's rear and the heater box, close to the exhaust headers. In the photos the end of one is frayed at a T-piece near the bulkhead.",
+      "where": "On the passenger's side, between the engine's rear and the heater box, close to the exhaust headers.",
       "photo": {
         "time": "161551",
         "x": 0.18,
@@ -1013,7 +1003,7 @@
       "name": "Heater valve",
       "es": "Robinete (válvula) de calefacción",
       "does": "Shuts off the hot coolant to the heater. On Ford's drawing vacuum works it, not a cable.",
-      "where": "On Ford's drawing it sits in one of the heater hoses. This car doesn't have one: in the photos both heater pipes run straight through, with a small hose between them.",
+      "where": "On Ford's drawing it sits in one of the heater hoses.",
       "catalogue": [
         {
           "page": 47,
@@ -1084,7 +1074,7 @@
     },
     {
       "id": "ac-compressor",
-      "name": "A/C compressor",
+      "name": "A/C compressor (if fitted)",
       "es": "Compresor del aire acondicionado",
       "does": "Pumps the refrigerant round. It turns only while its clutch is engaged.",
       "where": "Front of the engine on the passenger's side, beside the battery.",
@@ -1114,7 +1104,7 @@
     },
     {
       "id": "ac-clutch",
-      "name": "A/C compressor clutch",
+      "name": "A/C compressor clutch (if fitted)",
       "es": "Embrague del compresor",
       "does": "A magnet that locks the compressor to its pulley. One of its two thin wires goes to a screw on the compressor: that is its earth.",
       "where": "At the front of the A/C compressor, in the pulley.",
@@ -1141,10 +1131,10 @@
     },
     {
       "id": "ac-pressure-switch",
-      "name": "A/C pressure switches",
+      "name": "A/C pressure switches (if fitted)",
       "es": "Presostatos del aire acondicionado",
       "does": "Cut the A/C compressor off when the pressure is too low or too high. That protects it when refrigerant is missing.",
-      "where": "One sits on top of the A/C compressor, with half bare connectors in the photos. Ford's drawing shows a low-pressure switch at the evaporator too.",
+      "where": "One sits on top of the A/C compressor. Ford's drawing shows a low-pressure switch at the evaporator too.",
       "photo": {
         "time": "162022",
         "x": 0.52,
@@ -1164,9 +1154,9 @@
     },
     {
       "id": "ac-hoses",
-      "name": "A/C hoses",
+      "name": "A/C hoses (if fitted)",
       "es": "Mangueras del aire acondicionado",
-      "does": "Carry the refrigerant. The hose in the photo is printed R-134a, so the system is probably no longer filled with the original R-12.",
+      "does": "Carry the refrigerant.",
       "where": "From the A/C compressor to the condenser, and to the evaporator through the bulkhead. One crosses an exhaust header with little more than a centimetre of air between them.",
       "photo": {
         "time": "161551",
@@ -1187,9 +1177,9 @@
     },
     {
       "id": "ac-condenser",
-      "name": "A/C condenser",
+      "name": "A/C condenser (if fitted)",
       "es": "Condensador",
-      "does": "Gives the heat from the cabin to the outside air. Ford put an electric fan in front of it, for when the car stands. This car has none.",
+      "does": "Gives the heat from the cabin to the outside air. Ford put an electric fan in front of it, for when the car stands.",
       "where": "In front of the engine's radiator, behind the grille.",
       "catalogue": [
         {
@@ -1211,7 +1201,7 @@
     },
     {
       "id": "ac-receiver-drier",
-      "name": "A/C receiver-drier",
+      "name": "A/C receiver-drier (if fitted)",
       "es": "Filtro deshidratador del aire",
       "does": "Stores the refrigerant and takes the water out of it.",
       "where": "The silver can on the driver's side of the engine bay, near the front.",
@@ -1234,7 +1224,7 @@
     },
     {
       "id": "ac-evaporator",
-      "name": "A/C evaporator unit",
+      "name": "A/C evaporator unit (if fitted)",
       "es": "Evaporador del aire acondicionado",
       "does": "Cools the air in the car. It has its own fan and a hose that drains the water to the outside.",
       "where": "The Nippondenso unit under the middle of the dashboard.",
@@ -1260,10 +1250,10 @@
     },
     {
       "id": "ac-controls",
-      "name": "A/C controls and relays",
+      "name": "A/C controls and relays (if fitted)",
       "es": "Comandos y relés del aire",
       "does": "The panel switches the fan and sets the cold. Two relays sit at the unit under the dashboard, and the fuse is in the engine bay.",
-      "where": "The panel is in the console, behind the USB adapter in the photo.",
+      "where": "The panel is in the console.",
       "photo": {
         "time": "162322",
         "x": 0.43,
@@ -1693,7 +1683,7 @@
           "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fit 3 amps in place 2, 8 amps in 3 and 4, and 16 amps in the others, never more. If it blows again, go to that problem.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -1764,7 +1754,6 @@
           "fix": "Scrape the contacts bright and fit bulbs of 12 V and 4 or 5 W. If both lamps are dead, look at fuse 3 and at the rear position lights.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "owner's manual 105",
             "catalogue 207"
@@ -1784,7 +1773,7 @@
           "fix": "Screw in a new switch. Some oil may come out, so have it ready.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
-            "photos",
+            "general",
             "catalogue 325",
             "catalogue 326"
           ]
@@ -1802,7 +1791,7 @@
           "fix": "Take out its screw, clean the switch and the hole, and put it back. The cigar lighter shares fuse 1: if that is dead too, start there.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 196"
           ]
         }
@@ -1834,10 +1823,10 @@
           ],
           "good": "All whole, with clean clips.",
           "bad": "One is burnt through, or its clips are brown and loose.",
-          "fix": "Fit four fuses of 8 amps: two are for the low beams, two for the high beams. Three blue ones sit there now, which usually means 25 amps: change them.",
+          "fix": "Fit four fuses of 8 amps: two are for the low beams, two for the high beams.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 88",
             "catalogue 196"
           ]
@@ -1949,15 +1938,14 @@
           "part": "battery-clamps",
           "do": [
             "Lights on. Hold one tip of the multimeter on the lead post itself and the other on its clamp. Do both posts.",
-            "Wiggle the clamps and the red wires that are screwed to the positive clamp."
+            "Wiggle the clamps and any extra wires attached to the positive clamp."
           ],
           "good": "Less than 0.1 volts at each, and nothing flickers.",
           "bad": "More than 0.1 volts, or the lights flicker when you wiggle.",
-          "fix": "Take the negative clamp off first, then the positive one. Clean the posts, the clamps and every added ring until they shine. Put the positive one on first and the negative one last. Then close the red cover over the positive clamp: it stands open in the photos.",
+          "fix": "Take the negative clamp off first, then the positive one. Clean the posts, the clamps and every added ring until they shine. Put the positive one on first and the negative one last. Then close the red cover over the positive clamp.",
           "care": "Don't let a tool touch the positive clamp and the body at the same time. Take rings and watch off.",
           "source": [
-            "general",
-            "photos"
+            "general"
           ]
         },
         {
@@ -1970,7 +1958,7 @@
           ],
           "good": "Less than 0.2 volts both times.",
           "bad": "More. The cable to the body or the strap to the engine is loose or rotten.",
-          "fix": "Undo the bolt, scrape cable and body bright, and bolt them together again. In the photos the negative cables end in bare strands under the clamp: have proper lugs pressed on.",
+          "fix": "Undo the bolt, scrape cable and body bright, and bolt them together again. Have proper lugs crimped onto any bare cable ends.",
           "care": "",
           "source": [
             "general",
@@ -2000,7 +1988,7 @@
           "part": "fuse-box",
           "do": [
             "Lights off. Take the clear lid off.",
-            "Look for green or brown clips. In the photos the lower ones are green.",
+            "Look for green or brown clips.",
             "Turn every fuse a few times in its clips."
           ],
           "good": "Bright metal, and the fuses sit tight.",
@@ -2008,7 +1996,6 @@
           "fix": "Take the negative clamp off the battery. Clean the clips with fine paper, bend them together a little and grease them lightly.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -2059,7 +2046,6 @@
           "fix": "Open a door. If the interior light is dead too, look at fuse 1, right next to the windscreen. If it lights, go on with the flasher unit.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -2075,7 +2061,7 @@
           "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 7 is the one nearest the front of the car. It takes 16 amps at most.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -2176,7 +2162,7 @@
           "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 7 is the one nearest the front of the car. It takes 16 amps at most.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -2240,11 +2226,10 @@
           ],
           "good": "About 12 volts. Clean the holder and the earth.",
           "bad": "Nothing. The wire is broken between the pedal and the rear. It runs along the driver's sill.",
-          "fix": "Look first where the wire was cut into for the alarm or the radio.",
+          "fix": "Look first for splices made for the alarm or the radio.",
           "care": "",
           "source": [
             "general",
-            "photos",
             "manual 267",
             "manual 268"
           ]
@@ -2276,7 +2261,7 @@
           "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 5 takes 16 amps at most.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -2294,7 +2279,6 @@
           "fix": "",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 196"
           ]
@@ -2328,7 +2312,7 @@
           "fix": "Renew the switch on the steering column.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 178"
           ]
         }
@@ -2380,7 +2364,7 @@
           ],
           "good": "Something between about 5 and 200 ohms, and clearly different when the tank is fuller.",
           "bad": "No reading at all, or always the same. The sender is worn or its float has filled with fuel.",
-          "fix": "Renew the sender. The parts book gives 80BR-9275-A for this car, and the shop sells it as V-265.",
+          "fix": "Renew the sender. The parts book gives 80BR-9275-A for the SP5, and the shop sells it as V-265.",
           "care": "No flame, no cigarette, no lamp with a cable near the tank. Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
             "general",
@@ -2432,10 +2416,9 @@
           ],
           "good": "The voltmeter agrees within half a volt, and the oil gauge rises with the engine.",
           "bad": "The voltmeter is wrong or dead: its plug under the console is loose. The oil gauge is at zero while the engine runs.",
-          "fix": "Treat a zero on the oil gauge as real until you know better: stop the engine and check the oil. In the photos no wire goes to its sender, the large can at the back of the engine. Look there first.",
+          "fix": "Treat a zero on the oil gauge as real until you know better: stop the engine and check the oil. Check the gauge sender connection at the back of the engine.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 59"
           ]
@@ -2455,7 +2438,7 @@
         "cortocircuito"
       ],
       "stop": "Never fit a bigger fuse, foil or a piece of wire. The cable then burns instead of the fuse, and the car can catch fire.",
-      "first": "Four of the seven fuses in the photos are blue, which usually means 25 amps, but Ford lists only 16, 8 and 3 amps. Put that right first. Then find out which of the things on that fuse blows it.",
+      "first": "Check the fuse ratings against the handbook first. The seven-fuse box takes only 16, 8 and 3 amps. Then trace the circuit that blows the fuse.",
       "checks": [
         {
           "id": "right-size",
@@ -2466,11 +2449,11 @@
             "Take the fuses out one by one and read the number on the metal strip."
           ],
           "good": "16 amps in places 1, 5, 6 and 7, 8 amps in 3 and 4, 3 amps in 2.",
-          "bad": "Any of them is bigger. It lets a short heat the wires behind the dashboard before it blows. Four are blue in the photos, which usually means 25 amps.",
+          "bad": "Any of them is bigger. It lets a short heat the wires behind the dashboard before it blows.",
           "fix": "Fit Ford's sizes. Place 2, the second from the windscreen, matters most: it feeds the thin wires of the instrument lights.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -2488,7 +2471,6 @@
           "fix": "Unplug that thing and try again. If the fuse holds now, the thing itself is broken. If it still blows, it is the wire.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -2506,7 +2488,6 @@
           "fix": "Mend the wire with a soldered joint and shrink sleeve. Put a rubber grommet or a piece of slit hose over the edge that cut it.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -2520,10 +2501,9 @@
           ],
           "good": "The fuse blows with all of them unplugged.",
           "bad": "It holds once a certain one is off.",
-          "fix": "Give each added thing its own fuse close to the battery. In the photos a cut cable with bare ends and a brown wire with a bare plug lie near the wiper motor, and a cable hangs under the steering column. Find out what they belong to and insulate every end.",
+          "fix": "Give each addition its own fuse close to the battery. Trace and insulate loose wires.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -2540,7 +2520,6 @@
           "fix": "Free or renew it. Look at the problems about the wipers and the heater fan.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         }
@@ -2591,7 +2570,7 @@
           "fix": "Turn the fuse in its clips, and scrape green or brown clips clean. Fuse 2 takes only 3 amps, because it feeds small lamps through thin wires.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -2658,7 +2637,7 @@
           "fix": "Turn the fuse in its clips and scrape them clean. Fuse 6 takes 16 amps. If it blows again, the linkage or the motor is stiff.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -2675,7 +2654,6 @@
           "fix": "Set the arm in its rest position and tighten the nut. Renew an arm with worn teeth.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 50"
           ]
@@ -2793,7 +2771,7 @@
           "fix": "Rinse it and fill it with water and a little cleaner. Don't mix it up with the coolant overflow tank on the driver's side.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 53"
           ]
         },
@@ -2819,7 +2797,7 @@
           "part": "washer-hose",
           "do": [
             "Pull the hose off the pump and work the washer.",
-            "Push it back on and follow it to the jets. In the photo a loop of it lies on the metal box beside the washer tank: look there for a kink.",
+            "Push it back on and follow it to the jets. Check for kinks.",
             "Pull the hose off at the jets and try again."
           ],
           "good": "Water comes out strongly at the jets' end of the hose. The jets are blocked.",
@@ -2827,7 +2805,7 @@
           "fix": "Join or renew the hose. Clean the sieve and the rubber ring at the pump.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 53"
           ]
         },
@@ -2978,7 +2956,7 @@
           "care": "",
           "source": [
             "owner's manual 38",
-            "photos",
+            "general",
             "owner's manual 89",
             "catalogue 197",
             "catalogue 200"
@@ -3046,8 +3024,7 @@
           "fix": "Fill it up, let the engine run warm with the heater on hot and fill again. Then find out where it went: go to the problem about losing coolant.",
           "care": "Never open the radiator cap on a hot engine. Boiling coolant shoots out.",
           "source": [
-            "general",
-            "photos"
+            "general"
           ]
         },
         {
@@ -3063,7 +3040,6 @@
           "fix": "",
           "care": "The exhaust headers right beside these hoses are much hotter. Don't touch them.",
           "source": [
-            "photos",
             "general",
             "catalogue 47"
           ]
@@ -3078,12 +3054,11 @@
           ],
           "good": "Both hoses are hot up to the heater box. The coolant flows: go on with the flaps.",
           "bad": "One stays cool from a certain point on. It's blocked there, or most of the coolant takes the short way through the small hose.",
-          "fix": "Rinse the heater core and the hoses with a garden hose, the other way round. This car has no heater valve, so the slider moves only the air flap.",
+          "fix": "Rinse the heater core and the hoses with a garden hose, the other way round. If a heater valve is fitted, check that it opens. Without one, check the air flap.",
           "care": "The hoses are burning hot. Undo them only when the engine is cold.",
           "source": [
-            "photos",
-            "catalogue 47",
-            "general"
+            "general",
+            "catalogue 47"
           ]
         },
         {
@@ -3099,7 +3074,7 @@
           "fix": "Reach behind the panel, find the loose cable and clip it back on.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 45",
             "catalogue 46"
           ]
@@ -3150,7 +3125,7 @@
           "fix": "Turn the fuse in its clips and scrape them clean. Fuse 5 takes 16 amps. If it blows again, the fan is stiff.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 104"
           ]
         },
@@ -3184,7 +3159,7 @@
           "fix": "Measure against bare metal too. If you find 12 volts there, only the earth wire is bad.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "manual 269",
             "catalogue 47"
           ]
@@ -3202,7 +3177,6 @@
           "fix": "Clean it. A drop of thin oil on the bearing helps for a while. If the fan stays silent with 12 volts, renew it.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 48"
           ]
@@ -3247,7 +3221,7 @@
           "part": "heater-hoses",
           "do": [
             "Engine cold. Open the radiator cap and note how far the coolant stands below the neck.",
-            "Look at the heater hoses too. In the photos the end of one is frayed at a T-piece near the bulkhead.",
+            "Look at the heater hoses too.",
             "Look again after a few days."
           ],
           "good": "It stands as high as before, and the hoses are dry.",
@@ -3255,7 +3229,6 @@
           "fix": "Cut the frayed end off or renew the hose. For the rest go to the problem about losing coolant.",
           "care": "Never open the radiator cap on a hot engine. Boiling coolant shoots out.",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -3313,7 +3286,7 @@
     {
       "id": "ac-not-cold",
       "area": "Heating and air conditioning",
-      "name": "The air conditioning doesn't cool",
+      "name": "The air conditioning doesn't cool (if fitted)",
       "es": "El aire acondicionado no enfría",
       "also": [
         "AC not cold",
@@ -3322,7 +3295,7 @@
         "no enfría el aire"
       ],
       "stop": "",
-      "first": "Look at the compressor's belt before you start the engine: it is cracked in your photos. Then see whether the A/C compressor turns at all. If it does and the air stays warm, most often refrigerant is missing.",
+      "first": "Look at the compressor's belt before you start the engine. Then see whether the A/C compressor turns at all. If it does and the air stays warm, most often refrigerant is missing.",
       "checks": [
         {
           "id": "belt",
@@ -3333,18 +3306,17 @@
             "Press it in the middle of its longest free run."
           ],
           "good": "No cracks, and it gives about 10 to 15 mm.",
-          "bad": "It is cracked, slack or glassy. In the photos it has at least six cracks right across its back.",
-          "fix": "Renew it before you run the cooling again. A belt that breaks at speed hits the fan and the hoses, and anybody who leans over the engine. The one fitted is marked A52, and Ford's number for a car with power steering is R-JC-555-L. Tighten it with the idler pulley.",
+          "bad": "It is cracked, slack or glassy.",
+          "fix": "Renew it before you run the cooling again. A belt that breaks at speed hits the fan and the hoses, and anybody who leans over the engine. Ford's number for a car with power steering is R-JC-555-L. Tighten it with the idler pulley.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 230"
           ]
         },
         {
           "id": "clutch-turns",
-          "name": "Does the A/C compressor turn?",
+          "name": "Does the A/C compressor turn (if fitted)?",
           "part": "ac-clutch",
           "do": [
             "Engine at a fast idle, fan of the air conditioning on fast, set to the coldest.",
@@ -3356,7 +3328,6 @@
           "fix": "",
           "care": "Keep hands, hair and sleeves away from the belts and the fan.",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -3372,7 +3343,6 @@
           "fix": "Switch the cold off and let the fan run for ten minutes. If the air gets stronger, it was ice: set it a little warmer and have the cold switch checked. If not, the unit must be cleaned.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 226"
           ]
@@ -3386,15 +3356,14 @@
             "Drive a while at a steady speed and see whether it cools better than in slow traffic."
           ],
           "good": "Clean fins, and it cools the same in traffic.",
-          "bad": "Leaves and dirt in the fins, or the cold fades in slow traffic. Ford's electric fan in front of the condenser is missing on this car.",
+          "bad": "Leaves and dirt in the fins, or the cold fades in slow traffic.",
           "fix": "Rinse the fins with a soft garden hose, engine off and cold. Even with a fan, Ford warns against running the A/C at idle for more than 20 to 30 minutes; without a fan, watch the temperature gauge closely in traffic or have a flat 12 V fan fitted in front of the condenser, with its own relay and fuse.",
           "care": "",
           "source": [
             "owner's manual 86",
             "owner's manual 69",
-            "photos",
-            "catalogue 229",
-            "general"
+            "general",
+            "catalogue 229"
           ]
         },
         {
@@ -3407,10 +3376,9 @@
           ],
           "good": "One is hot, the other cold and wet. The system works, so look for hot air: go on with the heater.",
           "bad": "Both are about the same. The refrigerant has escaped, or the A/C compressor doesn't pump.",
-          "fix": "Look for oily dirt at the unions and where a hose passes close to the exhaust header: that is where it leaks. The workshop has to find the leak, empty the system and fill it. Show them the hose that is printed R-134a, because the original filling was R-12.",
+          "fix": "Check for oily dirt at the unions and near the exhaust. Have an A/C shop identify the refrigerant, recover it and repair the leak before refilling. Ford used R-12. A hose marked R-134a alone cannot confirm a conversion.",
           "care": "Never undo a pipe or hose of the air conditioning yourself. The refrigerant freezes skin and eyes. Only a workshop with the right pump may open it. The hot one can burn you.",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -3427,7 +3395,6 @@
           "fix": "The workshop renews it whenever the system is opened. It costs little.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 230"
           ]
@@ -3441,11 +3408,10 @@
             "Switch only the heater fan on and feel the air."
           ],
           "good": "The air is as cool as the air outside.",
-          "bad": "It is warm. The air flap doesn't shut, and hot coolant always runs through the heater, because this car has no heater valve.",
+          "bad": "It is warm. Check whether the air flap closes and whether the heater valve, if fitted, shuts off the coolant.",
           "fix": "Set the cable of the heat slider, so that the flap shuts fully. A valve in the heater hose for the summer helps too.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 47"
           ]
@@ -3455,7 +3421,7 @@
     {
       "id": "ac-clutch-dead",
       "area": "Heating and air conditioning",
-      "name": "The air conditioning compressor doesn't switch on",
+      "name": "The air conditioning compressor doesn't switch on (if fitted)",
       "es": "No engancha el compresor del aire",
       "also": [
         "AC clutch",
@@ -3479,7 +3445,6 @@
           "fix": "",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -3517,7 +3482,6 @@
           "fix": "",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -3542,7 +3506,7 @@
           "name": "Is there refrigerant in it?",
           "part": "ac-pressure-switch",
           "do": [
-            "Ignition off. Look at the connectors on the switch on top of the A/C compressor. In the photos they are half bare and loose.",
+            "Ignition off.",
             "Pull them off and measure the ohms across the switch.",
             "Do the same at the low-pressure switch, on the pipe at the evaporator under the dashboard."
           ],
@@ -3551,7 +3515,6 @@
           "fix": "Have the pressure measured, the leak mended and the system filled. Never bridge the switch to make the compressor run: without refrigerant it gets no oil and seizes.",
           "care": "Never undo a pipe or hose of the air conditioning yourself. The refrigerant freezes skin and eyes. Only a workshop with the right pump may open it.",
           "source": [
-            "photos",
             "general",
             "catalogue 226",
             "catalogue 227"
@@ -3590,7 +3553,7 @@
         },
         {
           "id": "ac-drain",
-          "name": "Does the air conditioning drain outside?",
+          "name": "Does the air conditioning drain outside (if fitted)?",
           "part": "ac-evaporator",
           "do": [
             "Run the cooling for ten minutes with the car standing.",
@@ -3601,7 +3564,6 @@
           "fix": "Find the thin hose at the bottom of the unit, blow it through and push it back through the floor.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 226"
           ]
@@ -3619,7 +3581,6 @@
           "fix": "Take the leaves out by hand or with a vacuum cleaner. Look for rust at the lowest points.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 39"
           ]
@@ -3742,7 +3703,6 @@
           "fix": "Loosen the striker's screws a little, move it by 1 or 2 mm, tighten them and try again. Mark the old place first.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 71"
           ]
@@ -3760,7 +3720,6 @@
           "fix": "Spray the latch clean, work it and grease it. Renew it if it still sticks. A door that opens in a bend is dangerous.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 71"
           ]
@@ -3777,7 +3736,6 @@
           "fix": "Press the seal down onto its edge. New seals need some weeks to settle.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         }
@@ -3863,7 +3821,6 @@
           "care": "",
           "source": [
             "owner's manual 24",
-            "photos",
             "general",
             "catalogue 178"
           ]
@@ -3914,7 +3871,6 @@
           "fix": "Bend the edge of the opening out a little or renew the seal. If the whole door sits askew, mend that first.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 67"
           ]
@@ -3987,7 +3943,6 @@
           "fix": "",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 39"
           ]
@@ -4007,7 +3962,7 @@
         "zócalos podridos"
       ],
       "stop": "Don't drive if metal gives way where the suspension, the steering, the seats or the seat belts are bolted on.",
-      "first": "Tap with the handle of a screwdriver: sound metal rings, rotten metal sounds dull. Start with the parts that hold the wheels, then look where water and mud collect. In the photos the front crossmember and the rear axle have surface rust, but no holes to be seen.",
+      "first": "Tap with the handle of a screwdriver: sound metal rings, rotten metal sounds dull. Start with the parts that hold the wheels, then look where water and mud collect.",
       "checks": [
         {
           "id": "rails",
@@ -4087,14 +4042,13 @@
           "part": "battery-tray",
           "do": [
             "Take the battery out, negative clamp first.",
-            "Look at the tray and at the metal below it. The photo shows a rusty patch on the beam beside the washer tank."
+            "Look at the tray and at the metal below it."
           ],
           "good": "Painted metal, only dusty.",
           "bad": "White or brown crusts, or thin metal.",
           "fix": "Wash it with water and baking soda, scrape it, prime and paint it. Put a plastic mat under the battery.",
           "care": "Acid burns skin and eyes: wear glasses and gloves, and wash off splashes with plenty of water. No flames or sparks. Never touch the positive clamp and the body with the same spanner. The negative clamp goes back on last.",
           "source": [
-            "photos",
             "general",
             "catalogue 36"
           ]
@@ -4112,7 +4066,6 @@
           "fix": "Clean it out and wash it. Spray wax into it when it is dry.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 39"
           ]

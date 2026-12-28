@@ -27,7 +27,7 @@ export class RunningEngine {
     const { scene, state } = this.viewer;
     if (running === state.getState().running) return;
     this.angle = running ? 0 : null;
-    state.setState({ running, gear: null });
+    state.setState({ running, gear: null, bare: false });
     scene.setGear('N');
     scene.setAngle(this.angle);
     this.show(running ? 'engine' : null);
@@ -41,6 +41,14 @@ export class RunningEngine {
     this.show('drivetrain');
     const parts = this.shown!.parts.filter(({ id }) => GEARBOX.includes(id));
     camera.showBall(...this.viewer.ballAround(parts), 1, FROM_THE_SIDE);
+  }
+
+  /** Takes the car away around it, or puts it back. The engine goes on running. */
+  setBare(bare: boolean) {
+    const { scene, state } = this.viewer;
+    state.setState({ bare });
+    scene.setFocus(this.shown, bare);
+    this.viewer.redraw();
   }
 
   /** How often the engine turns for one turn of the propeller shaft and of the wheels. Null in neutral. */
@@ -59,6 +67,6 @@ export class RunningEngine {
 
   private show(id: string | null) {
     this.shown = this.viewer.scene.groups.find((group) => group.id === id) ?? null;
-    this.viewer.showAlone(this.shown);
+    this.viewer.showAlone(this.shown, this.viewer.state.getState().bare);
   }
 }

@@ -1,7 +1,10 @@
 // Places to look at the car from.
 
 export interface View {
+  /** In an address: ?look=engine. */
+  id: string;
   name: string;
+  es: string;
   /** Degrees: 0 is from the front, 90 from the driver's side. */
   azimuth: number;
   /** Degrees from straight above. */
@@ -13,16 +16,16 @@ export interface View {
 }
 
 export const VIEWS: View[] = [
-  { name: 'Front', azimuth: 0, polar: 82 },
-  { name: 'Rear', azimuth: 180, polar: 80 },
-  { name: "Driver's side", azimuth: 90, polar: 84 },
-  { name: "Passenger's side", azimuth: -90, polar: 84 },
-  { name: 'From above', azimuth: 90, polar: 3 },
-  { name: 'From below', azimuth: 90, polar: 177 },
-  { name: 'Under the engine', azimuth: 14, polar: 152, at: { center: [0, 0.3, 1.2], radius: 0.75 } },
-  { name: 'Under the rear axle', azimuth: 166, polar: 148, at: { center: [0, 0.35, -1.25], radius: 0.8 } },
-  { name: 'Engine', azimuth: 14, polar: 40, at: { center: [0, 0.72, 1.3], radius: 0.7 }, open: 'hood' },
-  { name: 'Cabin', azimuth: 112, polar: 64, at: { center: [0.15, 0.72, -0.1], radius: 0.62 }, open: 'driver-door' },
-  { name: 'Dashboard', azimuth: 182, polar: 68, at: { center: [0.14, 0.76, 0.5], radius: 0.3, farthest: 0.95 } },
-  { name: 'Boot', azimuth: 180, polar: 52, at: { center: [0, 0.6, -1.7], radius: 0.7 }, open: 'boot' },
+  { id: 'engine', name: 'Engine bay', es: 'vano motor', azimuth: 14, polar: 40, at: { center: [0, 0.72, 1.3], radius: 0.7 }, open: 'hood' },
+  { id: 'dashboard', name: 'Dashboard', es: 'tablero', azimuth: 182, polar: 68, at: { center: [0.14, 0.76, 0.5], radius: 0.3, farthest: 0.95 } },
+  { id: 'cabin', name: 'Cabin', es: 'interior', azimuth: 112, polar: 64, at: { center: [0.15, 0.72, -0.1], radius: 0.62 }, open: 'driver-door' },
+  { id: 'boot', name: 'Boot', es: 'baúl', azimuth: 180, polar: 52, at: { center: [0, 0.6, -1.7], radius: 0.7 }, open: 'boot' },
+  { id: 'under-engine', name: 'Under the engine', es: 'debajo del motor', azimuth: 14, polar: 152, at: { center: [0, 0.3, 1.2], radius: 0.75 } },
+  { id: 'under-axle', name: 'Under the rear axle', es: 'debajo del diferencial', azimuth: 166, polar: 148, at: { center: [0, 0.35, -1.25], radius: 0.8 } },
+  { id: 'front', name: 'Front', es: 'frente', azimuth: 0, polar: 82 },
+  { id: 'rear', name: 'Rear', es: 'cola', azimuth: 180, polar: 80 },
+  { id: 'left', name: "Driver's side", es: 'lado del conductor', azimuth: 90, polar: 84 },
+  { id: 'right', name: "Passenger's side", es: 'lado del acompañante', azimuth: -90, polar: 84 },
+  { id: 'above', name: 'From above', es: 'desde arriba', azimuth: 90, polar: 3 },
+  { id: 'below', name: 'From below', es: 'desde abajo', azimuth: 90, polar: 177 },
 ];

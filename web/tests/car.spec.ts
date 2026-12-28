@@ -34,17 +34,12 @@ test('a click on the car says what is there, and the address keeps it', async ({
   await expect(page).not.toHaveURL(/part=/);
 });
 
-test('parts are found by their Spanish names', async ({ page }) => {
-  await openCar(page);
-  await page.getByLabel('Find a part or a hose').fill('servofreno');
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: /Brake servo/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'MercadoLibre' })).toHaveAttribute('href', /mercadolibre\.com\.ar/);
-});
-
-test('the engine runs, and shows what each gear turns', async ({ page }) => {
+test('the engine runs, with and without the car, and shows what each gear turns', async ({ page }) => {
   await openCar(page);
   await page.getByRole('button', { name: 'Run the engine' }).click();
+  await expect(page.getByText('Compression')).toBeVisible();
+  await page.getByRole('button', { name: 'Without the car' }).click();
+  await expect(page.getByRole('button', { name: 'Without the car' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Compression')).toBeVisible();
   await page.getByRole('button', { name: '3', exact: true }).click();
   await expect(page.getByText(/The engine turns 1\.\d+ times/)).toBeVisible();
@@ -52,7 +47,13 @@ test('the engine runs, and shows what each gear turns', async ({ page }) => {
   await expect(page.getByText(/The engine turns/)).toBeHidden();
 });
 
-test('floor plans lead from the sheet to a part and back', async ({ page }) => {
+test('an address leads to a place in the car', async ({ page }) => {
+  await openCar(page, '?look=engine');
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Hood/ })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the parts lead from the sheet with all systems to one of them and back', async ({ page }) => {
   await openCar(page, '/plans');
   await page.getByRole('button', { name: 'Engine', exact: true }).click();
   await expect(page).toHaveURL(`${CAR}/plans/engine`);
@@ -61,11 +62,10 @@ test('floor plans lead from the sheet to a part and back', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Piston, cylinder 1' })).toBeVisible();
   await page.getByRole('button', { name: 'Show it in the car' }).click();
   await expect(page).toHaveURL(/1983-gt-coupe\/\?part=engine/);
-  await page.goBack();
-  await page.goBack();
-  await expect(page).toHaveURL(`${CAR}/plans/engine`);
-  await page.getByRole('link', { name: 'Floor plans' }).first().click();
-  await expect(page.getByText('Click a plan to open it.')).toBeVisible();
+  await page.getByRole('button', { name: 'See it taken apart' }).click();
+  await expect(page).toHaveURL(/plans\/engine\/pistons\?part=engine/);
+  await page.getByRole('link', { name: 'All parts' }).click();
+  await expect(page.getByText('Click a system to open it.')).toBeVisible();
 });
 
 test('a diagnosis remembers what came out of the checks', async ({ page }) => {
@@ -77,15 +77,4 @@ test('a diagnosis remembers what came out of the checks', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Start over' })).toBeVisible({ timeout: 60_000 });
   await page.getByRole('button', { name: 'All problems' }).click();
   await expect(page.getByRole('searchbox', { name: 'Search the problems' })).toBeVisible();
-});
-
-test('the comparison shows what is not as Ford built it', async ({ page }) => {
-  await openCar(page, '/compare');
-  await page.getByRole('button', { name: 'The front bumper hangs crooked' }).click();
-  await expect(page.getByRole('heading', { name: 'What it means' })).toBeVisible();
-  await page.goBack();
-  await page.getByRole('button', { name: /Not as Ford fitted it/ }).click();
-  await page.getByRole('button', { name: /^Driveshaft in one piece/ }).first().click();
-  await expect(page).toHaveURL(`${CAR}/compare/driveshaft`);
-  await expect(page.getByText('Front propeller shaft', { exact: true })).toBeVisible({ timeout: 20_000 }); // on the car
 });

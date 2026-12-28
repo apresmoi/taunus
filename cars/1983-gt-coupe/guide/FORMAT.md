@@ -1,8 +1,8 @@
 # The diagnosis guide
 
-One JSON file per system of the car: `engine.json`, `chassis.json`, `body.json`. The website shows a list of problems. For the chosen one it lights up the suspects on the 3D model and leads through the checks, one after another. The owner ticks each check as fine or bad.
+Write for anyone with an Argentine Taunus from 1974 to 1984, with the 2.0 or 2.3 engine. Name the version or optional equipment when it matters. Put observations about the owner's own car in `mine/notes.json` beside these folders.
 
-The owner drives and repairs this car. They have ordinary tools, a multimeter and a timing light, but no workshop, and they read English and Spanish. The car is in Argentina, 1983, coupé GT SP5: 2.3 litre OHC engine with hydraulic lash adjusters, two-barrel carburettor, manual gearbox, power steering, air conditioning, rear-wheel drive, front discs and rear drums with a servo. It is not all original. The photos show an electronic ignition module in the distributor instead of contact points, new orange spark plug leads, exhaust headers instead of the cast manifold and an alarm.
+One JSON file per system of the car: `engine.json`, `chassis.json`, `body.json`. The website shows a list of problems. For the chosen one it lights up the suspects on the 3D model and leads through the checks, one after another. The owner ticks each check as fine or bad.
 
 ```json
 {
@@ -43,7 +43,7 @@ The owner drives and repairs this car. They have ordinary tools, a multimeter an
 
 ## Parts
 - `id`: English, lower case, hyphens. `es`: the name an Argentine parts shop uses.
-- `does` and `where`: one or two plain sentences each. `where` must hold for this car, so look at the photos.
+- `does` and `where`: one or two plain sentences each. `where` should explain how to find the part on each relevant version.
 - `model`: the `id` of its 3D models, only when they have another one and stand elsewhere in the parts catalogue. Otherwise the website finds them by `id` or `catalogue`.
 - `photo`: the time in the file name of the photo that shows the part best, and the spot in it as shares of the upright photo's width and height. Leave `photo` and `spot` out when no photo shows the part. Never guess a spot.
 - `spot`: only for the engine bay: the position that `look.py` prints for that photo and place.
@@ -63,9 +63,9 @@ The owner drives and repairs this car. They have ordinary tools, a multimeter an
 - `do`: one to five short steps for one person with ordinary tools. Say what must run or be off.
 - `good` and `bad`: what the result looks like and what follows from it. This is the heart of the guide. A reading must have a number.
 - `fix`: what to do about it, when that is not obvious. `care`: a real danger in this very step, or empty. Do not repeat general warnings.
-- `source`: `"manual 254"` or `"catalogue 293"` with the page number of the image file, `"owner's manual 104"` with the printed one, `"photos"`, `"noises"`, or `"general"` for ordinary workshop knowledge. Everything from general knowledge must say so. Every figure from the book must be compared with the page image.
+- `source`: `"manual 254"` or `"catalogue 293"` with the page number of the image file, `"owner's manual 104"` with the printed one, or `"general"` for ordinary workshop knowledge. Everything from general knowledge must say so. Every figure from the book must be compared with the page image.
 
 ## Writing
-Plain English, short sentences, one idea in each. Name things the same way everywhere. No filler, no "it is important to". When two causes look alike, say how to tell them apart. When something is uncertain on this car, say so.
+Plain English, short sentences, one idea in each. Name things the same way everywhere. No filler, no "it is important to". When two causes look alike, say how to tell them apart. When something is different between versions, say so.
 
 `python3 cars/1983-gt-coupe/guide/check.py` finds missing fields, unknown parts, duplicate ids and figures without a source.

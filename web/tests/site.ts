@@ -22,5 +22,5 @@ export const test = base.extend<{ errors: string[] }>({
 /** Opens an address of the car page, and waits for the car. */
 export async function openCar(page: Page, path = '') {
   await page.goto(CAR + path);
-  await expect(page.getByRole('button', { name: 'Reset view' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('searchbox', { name: 'Search for a part, a figure or a symptom' })).toBeVisible({ timeout: 60_000 });
 }

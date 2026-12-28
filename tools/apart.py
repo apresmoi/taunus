@@ -20,35 +20,26 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-from places import MODELS, PUBLISHED, model_of
+from model_meshes import meshes_of
+from places import MODELS, PRIVATE, PUBLISHED
 
 # Follow each circuit from union to union. The breather has a loose end on this car.
 ROUTES = """
 accelerator-lever accelerator-cable throttle-cable throttle-linkage
-fuel-sender fuel-supply-line fuel-pump fuel-hose-pump-to-filter fuel-filter fuel-hose carburettor-cover
-fuel-filter fuel-return-line fuel-sender
 fuel-tank fuel-filler-neck fuel-filler-seal
 oil-separator pcv-hose-lower pcv-valve pcv-hose-upper intake-manifold-fittings
-air-filter-housing breather-hose
 ignition-coil-top coil-lead distributor-cap
 distributor-vacuum-unit distributor-vacuum-hose carburettor-body
 distributor-housing ignition-module-cable ignition-coil-top
-battery-clamp-positive battery-cable-positive starter-solenoid
-battery-clamp-negative battery-cable-negative cylinder-block
 ac-compressor ac-discharge-hose ac-condenser ac-condenser-pipe ac-receiver-drier ac-liquid-hose ac-cabin-liquid-hose ac-hose-ends ac-cabin-suction-hose ac-suction-hose ac-compressor
 bulkhead clutch-cable clutch-fork
 handbrake-lever handbrake-cable rear-brake-back-plate-*
 steering-pump-reservoir steering-pressure-hose steering-rack-housing steering-return-hose steering-pump-reservoir
-exhaust-headers exhaust-front-flange exhaust-front-pipe exhaust-front-silencer exhaust-middle-pipe exhaust-joint exhaust-rear-pipe exhaust-rear-silencer exhaust-tip
 brake-servo-check-valve brake-vacuum-hose intake-manifold-fittings
 brake-master-cylinder brake-pipe-front-circuit brake-control-valve
-brake-master-cylinder brake-pipe-adapter brake-pipe-rear-circuit brake-control-valve
 brake-control-valve brake-pipe-front-* front-brake-hose-* front-caliper-pipe-* front-brake-caliper-*
 brake-control-valve brake-pipe-rear brake-hose-rear brake-pipe-axle-left rear-wheel-cylinder-left brake-pipe-axle-cross rear-wheel-cylinder-right
-radiator radiator-hose-upper thermostat-housing heater-hose-feed-front heater-pipe-lower heater-hose-feed heater-core
-radiator radiator-hose-lower water-pump heater-hose-return-front heater-pipe-upper heater-hose-return heater-core
 radiator-cap overflow-hose overflow-tank
-heater-hose-feed heater-hose-bypass heater-hose-return
 heater-pipe-upper choke-hose-feed automatic-choke choke-hose-return intake-manifold
 heater-control heater-control-cables heater-distribution-box
 washer-pump washer-hose washer-jet-*
@@ -69,7 +60,6 @@ loom-bulkhead loom-heater-fan heater-blower-motor
 loom-engine-bay-passenger loom-regulator voltage-regulator
 loom-bulkhead loom-starter starter-solenoid
 loom-engine-bay-passenger loom-alternator alternator-housing
-loom-engine-bay-passenger loom-battery-plus battery-clamp-positive
 loom-alternator loom-ac-clutch ac-clutch-coil
 loom-ac-clutch ac-pressure-switch
 loom-engine-bay-passenger loom-washer-pump washer-pump
@@ -77,10 +67,7 @@ loom-bulkhead loom-senders oil-pressure-switch
 loom-senders accessories:temperature-gauge
 loom-bulkhead loom-coil ignition-coil-top
 loom-bulkhead loom-gearbox reverse-light-switch
-bulkhead added-cables-coil added-wire-yellow
-fuse-box added-fuse-box-wires
 bell-housing earth-engine-strap bulkhead
-battery-clamp-negative earth-battery-body front-panel
 loom-engine-bay-driver plug-bulkhead-a loom-dashboard plug-bulkhead-b loom-engine-bay-driver
 loom-dashboard loom-column ignition-switch
 loom-column indicator-stalk
@@ -91,7 +78,6 @@ loom-dash-switches heated-window-switch
 loom-dash-switches cigar-lighter
 loom-dash-switches dash-dimmer
 loom-dash-switches brake-warning-lamp
-loom-dashboard loom-console radio
 loom-console heater-control
 loom-console ac-control-panel
 loom-console inside:oil-pressure-gauge
@@ -99,9 +85,7 @@ loom-console voltmeter
 loom-console console-socket
 loom-dashboard loom-brake-light brake-light-switch
 loom-dashboard loom-door-driver door-switch-left
-loom-door-driver door-speaker-left
 loom-dashboard loom-door-passenger door-switch-right
-loom-door-passenger door-speaker-right
 loom-dashboard loom-roof-lamps interior-lamp-front
 loom-roof-lamps interior-lamp-rear
 loom-dashboard loom-sill loom-tail tail-lamp-right
@@ -109,15 +93,50 @@ loom-sill tail-lamp-left
 loom-tail loom-number-plate number-plate-lamp-*
 loom-sill loom-tank-sender fuel-sender
 loom-dashboard loom-rear-window rear-window
-radio loom-speakers rear-shelf
 distributor-cap spark-plug-lead-# spark-plug-#
+"""
+
+OWNER_ROUTES = """
+fuel-sender fuel-supply-line fuel-pump fuel-hose-pump-to-filter fuel-filter fuel-hose carburettor-cover
+fuel-filter fuel-return-line fuel-sender
+air-filter-housing breather-hose
+battery-clamp-positive battery-cable-positive starter-solenoid
+battery-clamp-negative battery-cable-negative cylinder-block
+exhaust-headers exhaust-front-flange exhaust-front-pipe exhaust-front-silencer exhaust-middle-pipe exhaust-joint exhaust-rear-pipe exhaust-rear-silencer exhaust-tip
+brake-master-cylinder brake-pipe-adapter brake-pipe-rear-circuit brake-control-valve
+radiator radiator-hose-upper thermostat-housing heater-hose-feed-front heater-pipe-lower heater-hose-feed heater-core
+radiator radiator-hose-lower water-pump heater-hose-return-front heater-pipe-upper heater-hose-return heater-core
+heater-hose-feed heater-hose-bypass heater-hose-return
+loom-engine-bay-passenger loom-battery-plus battery-clamp-positive
+bulkhead added-cables-coil added-wire-yellow
+fuse-box added-fuse-box-wires
+battery-clamp-negative earth-battery-body front-panel
+loom-dashboard loom-console radio
+loom-door-driver door-speaker-left
+loom-door-passenger door-speaker-right
+radio loom-speakers rear-shelf
+"""
+
+FORD_ROUTES = """
+fuel-sender fuel-supply-pipe fuel-inlet-filter fuel-filter-pipe fuel-pump fuel-delivery-hose carburettor-cover
+carburettor-cover fuel-return-pipe fuel-sender
+oil-filler-cap breather-filter breather-inlet-hose air-filter-housing
+battery battery-starter-cable starter-solenoid-cap
+battery battery-earth-cable cylinder-block
+loom-engine-bay-passenger loom-battery-plus battery-starter-cable
+battery-earth-cable earth-battery-body front-panel
+brake-master-cylinder brake-pipe-master-rear brake-control-valve
+radiator radiator-hose-upper thermostat-housing heater-hose-feed-front heater-pipe-lower heater-hose-inlet heater-core
+radiator radiator-hose-lower water-pump heater-hose-return-front heater-pipe-upper heater-hose-outlet heater-core
+loom-dashboard loom-console radio-cassette loom-speakers rear-shelf
+loom-door-driver door-speaker-grille-left
+loom-door-passenger door-speaker-grille-right
 """
 
 # Explicit contacts within subassemblies. The other joints come from the meshes.
 JOINTS = """
 rear-anti-roll-bar rear-lower-arm-*
 ignition-coil-bracket ignition-coil
-aerial front-fender-left
 ac-low-pressure-switch ac-hose-ends
 sill-plate-* carpet
 mat-script-left mat-panel-left
@@ -130,7 +149,6 @@ parcel-tray bulkhead
 seat-belt-rear-black floor-rear-seat
 seat-belt-rear-brown floor-rear-seat
 dashboard-crossmember hinge-pillar-*
-exhaust-hanger-plate exhaust-middle-hanger
 front-rail-* inner-wing-*
 jack floor-boot-right
 wheel-wrench floor-boot-right
@@ -164,7 +182,6 @@ door-drains-right passenger-door passenger-door-window
 window-winder-* window-channels-*
 door-latch-left driver-door
 door-latch-right passenger-door
-exhaust-middle-hanger exhaust-middle-pipe
 seat-belt-reel-* seat-belt-front-*
 seat-belt-buckle-* gearbox-tunnel
 demister-duct-* heater-distribution-box
@@ -179,12 +196,10 @@ piston-# piston-pin-# connecting-rod-# rod-bearing-upper-# rod-bearing-lower-# r
 spark-plug-# cylinder-head
 carburettor-throttle-body carburettor-base-gasket
 intake-manifold intake-manifold-gasket
-exhaust-headers exhaust-gasket
 alternator-housing alternator-bracket
 ac-compressor ac-compressor-bracket
 water-pump water-pump-gasket
 gearbox-case gearbox-extension
-propshaft-joint-rear propshaft
 steering-column-shaft steering-intermediate-shaft
 engine-mount-* engine-mount-bracket-*
 fuel-tank fuel-tank-strap-*
@@ -193,9 +208,40 @@ wiper-pivot-* wiper-*
 spare-wheel spare-wheel-bracket
 """
 
+OWNER_JOINTS = """
+aerial front-fender-left
+exhaust-hanger-plate exhaust-middle-hanger
+exhaust-middle-hanger exhaust-middle-pipe
+exhaust-headers exhaust-gasket
+propshaft-joint-rear propshaft
+"""
+
+FORD_JOINTS = """
+aerial-electric front-fender-left
+gearbox-rear-seal propshaft-coupling propshaft-front propshaft-joint-middle propshaft-rear propshaft-joint-rear pinion-flange
+propshaft-front propshaft-centre-bearing gearbox-tunnel
+exhaust-gasket exhaust-port-flange-# exhaust-manifold
+exhaust-manifold exhaust-front-collector exhaust-front-box exhaust-joint exhaust-rear-box
+exhaust-hanger-plate exhaust-front-box gearbox-case
+ac-condenser ac-condenser-shroud ac-condenser-fan
+fuel-supply-pipe fuel-pipe-clips fuel-return-pipe
+wheel-cap-rear-right wheel-rear-right wheel-nuts-rear-right
+"""
+
 
 # In mm from the run ends in the groups’ measurements.py files.
 TIPS = {
+    ("loom-console", "radio-cassette"): (-18, 812, 681),
+    ("loom-speakers", "radio-cassette"): (-22, 806, 666),
+    ("loom-door-driver", "door-speaker-grille-left"): (738, 616, 472),
+    ("loom-door-passenger", "door-speaker-grille-right"): (-696, 616, 472),
+    ("fuel-filter-pipe", "fuel-pump"): (233, 372, 1418),
+    ("fuel-delivery-hose", "fuel-pump"): (211, 405, 1533),
+    ("fuel-delivery-hose", "carburettor-cover"): (234, 754, 1374),
+    ("fuel-return-pipe", "carburettor-cover"): (250, 759, 1294),
+    ("brake-pipe-master-rear", "brake-master-cylinder"): (403, 757, 1288),
+    ("battery-earth-cable", "cylinder-block"): (-104, 391, 1391),
+    ("battery-starter-cable", "starter-solenoid-cap"): (-189, 375, 1250),
     ("ac-liquid-hose", "ac-cabin-hoses"): (498.8, 647.5, 949.5),
     ("ac-cabin-hoses", "ac-suction-hose"): (536, 705, 981),
     ("ac-liquid-hose", "ac-cabin-liquid-hose"): (498.8, 647.5, 949.5),
@@ -293,6 +339,11 @@ SCALES = {
 # Keep repeated sets in columns, shafts and their gears in rows.
 # Slashes separate rows. Brackets and stars work as in plans.json.
 PART_ROWS = {
+    "driveshaft": "propshaft-slip-yoke propshaft-joint-front propshaft-coupling propshaft-front propshaft-centre-bearing / "
+    "propshaft propshaft-joint-middle propshaft-rear propshaft-joint-rear",
+    "fuel-lines": "fuel-supply-* / fuel-pipe-clips / fuel-return-*",
+    "fuel-pump": "fuel-inlet-filter fuel-filter-pipe fuel-pump fuel-hose-pump-to-filter fuel-filter fuel-hose fuel-delivery-hose",
+    "condenser": "ac-condenser-fan ac-condenser-shroud ac-condenser / ac-receiver-drier* ac-sight-glass",
     "cylinder-head": "oil-filler-cap valve-cover valve-cover-gasket / "
     "camshaft-seal camshaft-bearing-1 camshaft-bearing-2 camshaft camshaft-bearing-3 camshaft-bearing-4 camshaft-plate / "
     "cam-follower-* / lash-adjuster-* / valve-keepers-* / valve-spring-retainer-* / valve-spring-?*-? / "
@@ -325,12 +376,12 @@ PART_ROWS = {
     "distributor-vacuum-hose distributor-vacuum-unit distributor-rotor distributor-housing ignition-coil ignition-coil-bracket / "
     "distributor-pickup distributor-shaft distributor-clamp ignition-module-cable",
     "rear": "tail-lamp-right rear-panel tail-lamp-left / number-plate-lamp-right rear-bumper number-plate-lamp-left",
-    "heater-pipes": "choke-hose-* heater-pipe-clips / heater-hose-return-front heater-pipe-upper heater-hose-return / "
-    "heater-hose-feed-front heater-pipe-lower heater-hose-feed / heater-hose-clamps heater-hose-bypass",
+    "heater-pipes": "choke-hose-* heater-pipe-clips / heater-hose-return-front heater-pipe-upper heater-hose-return heater-hose-outlet / "
+    "heater-hose-feed-front heater-pipe-lower heater-hose-feed heater-hose-inlet / heater-hose-clamps heater-hose-bypass",
 }
 
 
-def read():
+def read(folder):
     spec = json.loads((MODELS / "plans.json").read_text())["plans"]
     plans = [{k: plan[k] for k in ("id", "name", "es")} for plan in spec]
     units, rules, parts = {}, [], {}
@@ -342,41 +393,31 @@ def read():
             units[uid] = {"id": uid, "name": assembly["name"], "plan": plan["id"]}
             rules.extend((pattern, uid) for pattern in assembly["parts"])
 
-    models = json.loads((PUBLISHED / "models/models.json").read_text())
-    for group in models["groups"]:
-        if group["id"] == "own":
+    models = json.loads((folder / "models.json").read_text())
+    entries = {(p["group"], p["node"]): p for p in models["parts"] if p["group"] != "own"}
+    meshes = defaultdict(list)
+    for key, mesh, transform in meshes_of(MODELS, entries, folder.parent == PRIVATE):
+        vertices = trimesh.transform_points(mesh.vertices, transform)
+        meshes[key].append((vertices.astype(np.float32), mesh.faces.astype(np.int32)))
+    for (group, node), entry in entries.items():
+        if entry.get("standIn"):
             continue
-        entries = {p["node"]: p for p in models["parts"] if p["group"] == group["id"]}
-        scene = trimesh.load_scene(model_of(group["id"]), process=False)
-        meshes = defaultdict(list)
-        # A door can own several meshes as well as a separately moving window.
-        for child in sorted(scene.graph.nodes_geometry):
-            transform, geometry = scene.graph[child]
-            node = child
-            while node not in entries:
-                node = scene.graph.transforms.parents[node]
-            mesh = scene.geometry[geometry]
-            vertices = trimesh.transform_points(mesh.vertices, transform)
-            meshes[node].append((vertices.astype(np.float32), mesh.faces.astype(np.int32)))
-        for node, entry in entries.items():
-            if entry.get("standIn"):
-                continue
-            key = group["id"] + ":" + node
-            uid = next((uid for pattern, uid in rules if fnmatchcase(key if ":" in pattern else node, pattern)), None)
-            points = np.vstack([v for v, f in meshes[node]])
-            sample = points[:: max(1, len(points) // 900)].astype(float)
-            parts[key] = {
-                "unit": uid,
-                "node": node,
-                "meshes": meshes[node],
-                "points": sample,
-                "lo": points.min(0),
-                "hi": points.max(0),
-                "center": (points.max(0) + points.min(0)) / 2,
-                "step": entry.get("step", 1),
-                "explode": np.array(entry.get("explode", [0, 0, 0]), float),
-            }
-        del scene, meshes
+        key = group + ":" + node
+        uid = next((uid for pattern, uid in rules if fnmatchcase(key if ":" in pattern else node, pattern)), None)
+        points = np.vstack([v for v, f in meshes[group, node]])
+        sample = points[:: max(1, len(points) // 900)].astype(float)
+        parts[key] = {
+            "unit": uid,
+            "node": node,
+            "meshes": meshes[group, node],
+            "points": sample,
+            "lo": points.min(0),
+            "hi": points.max(0),
+            "center": (points.max(0) + points.min(0)) / 2,
+            "step": entry.get("step", 1),
+            "explode": np.array(entry.get("explode", [0, 0, 0]), float),
+        }
+
 
     missing = [k for k, p in parts.items() if not p["unit"]]
     if missing:
@@ -645,12 +686,14 @@ def connections(parts):
             # Two hoses share a union. Either one can be selected on its own.
             links.append({"parts": [b, a], "kind": "hose", "at": link["at"]})
 
-    routes = ROUTES
+    factory = "propshaft-coupling" in keys
+    routes = ROUTES + (FORD_ROUTES if factory else OWNER_ROUTES)
+    joints = JOINTS + (FORD_JOINTS if factory else OWNER_JOINTS)
     if "pcv-hoses" in keys:
         routes = routes.replace("pcv-hose-lower", "pcv-hoses").replace("pcv-hose-upper", "pcv-hoses")
     if "ac-cabin-hoses" in keys:
         routes = routes.replace("ac-cabin-liquid-hose", "ac-cabin-hoses").replace("ac-cabin-suction-hose", "ac-cabin-hoses")
-    for table, kind in [(JOINTS, "fit"), (routes, "hose")]:
+    for table, kind in [(joints, "fit"), (routes, "hose")]:
         for line in table.strip().splitlines():
             sides = ["left", "right"] if "*" in line else ["1", "2", "3", "4"] if "#" in line else [""]
             for side in sides:
@@ -810,9 +853,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pictures", type=Path, help="Write the plans and assemblies here.")
     pictures = parser.parse_args().pictures
+    for root in (PUBLISHED, PRIVATE):
+        if (root / "models/models.json").exists():
+            print(root / "models")
+            draw(root / "models", pictures / "private" if pictures and root == PRIVATE else pictures)
+
+
+def draw(folder, pictures):
     if pictures:
         pictures.mkdir(parents=True, exist_ok=True)
-    plans, units, parts = read()
+    plans, units, parts = read(folder)
     members = defaultdict(dict)
     for k, p in parts.items():
         members[p["unit"]][k] = p
@@ -834,7 +884,7 @@ def main():
         "outline": edge,
         "lines": lines,
     }
-    (PUBLISHED / "models/apart.json").write_text(json.dumps(data) + "\n")
+    (folder / "apart.json").write_text(json.dumps(data) + "\n")
     missing = set(parts) - {key for link in links for key in link["parts"]}
     print(f"{len(plans)} plans, {len(units)} assemblies, {len(parts)} parts, {len(links)} links, {len(missing)} without a link", *sorted(missing))
     for plan, drawings in [(True, layouts), (False, members)]:

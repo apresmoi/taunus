@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useCar } from '../../cars/car';
 import { nameOf, type Sold, soldAs } from '../../data/family';
@@ -30,18 +29,19 @@ function useSold(): [Sold | null, (sold: Sold | null) => void] {
 
 /** The menu with every paint that Ford sold on this body, by the version that had it. */
 export function Colours() {
-  const viewer = useViewer();
-  const { id, mine } = useCar();
-  const { family } = viewer;
+  const { family } = useViewer();
+  const { id, first, factory, has } = useCar();
   const [sold, change] = useSold();
   const [version, colour] = [sold?.version.id, sold?.colour];
-  useEffect(() => {
-    viewer.showAs(version && colour ? { version: family.versions.find((one) => one.id === version)!, colour } : null);
-  }, [viewer, family, version, colour]);
   return (
-    <Menu name="Colours" lit={Boolean(mine && sold)}>
+    <Menu name="Colours" lit={Boolean(first && sold)}>
       <div className={styles.versions}>
-        {mine && <Choice onChoose={() => change(null)}>As it is now</Choice>}
+        {first && <Choice onChoose={() => change(null)}>{has.mine ? 'Your car as it is, black with a red pearl' : 'Black with a red pearl'}</Choice>}
+        {factory && (
+          <Choice onChoose={() => change({ version: family.versions.find((one) => one.id === factory.version)!, colour: factory.colour })}>
+            Your car as it left the factory, {nameOf(family.colours[factory.colour])}
+          </Choice>
+        )}
         {family.versions
           .filter(({ car }) => car === id)
           .map((one) => (
@@ -58,10 +58,10 @@ export function Colours() {
   );
 }
 
-/** What the car is shown as, unless that is the owner's as it is. */
+/** What the car is shown as, unless it is just the one that greets people. */
 export function ShownAs() {
   const { family } = useViewer();
-  const { mine } = useCar();
+  const { first, has } = useCar();
   const sold = useCarState((state) => state.sold);
   const [, change] = useSold();
   if (!sold) return null;
@@ -76,12 +76,12 @@ export function ShownAs() {
         </strong>{' '}
         {nameOf(paint)}, <span className="quiet">{paint.en}</span>
       </p>
-      {mine ? (
+      {first ? (
         <button type="button" onClick={() => change(null)}>
-          Back to yours
+          {has.mine ? 'Back to yours' : 'Back to black'}
         </button>
       ) : (
-        <Link to="/">Back to yours</Link>
+        <Link to="models">All models</Link>
       )}
     </Note>
   );

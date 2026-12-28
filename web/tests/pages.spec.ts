@@ -1,15 +1,21 @@
 import { CAR, expect, openCar, test } from './site';
 
-const PAGES = ['Engine', 'Inside', 'Books', 'Tune', 'Models'];
+const PAGES = ['Parts', 'Diagnose', 'Data', 'Tune-up', 'Models', 'My car'];
 
 test('every page that this copy of the website has opens', async ({ page }) => {
   await openCar(page);
   for (const name of PAGES) {
-    const link = page.getByRole('navigation', { name: 'Pages' }).getByRole('link', { name });
-    if (!(await link.count())) continue; // the public website has no scan, no cabin and no books
+    const link = page.getByRole('banner').getByRole('navigation', { name: 'Pages' }).getByRole('link', { name });
+    if (!(await link.count())) continue; // the public website has nothing about the owner's car
     await link.click();
     await expect(link).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('status')).toBeHidden({ timeout: 60_000 });
+    const parts = await page.getByRole('navigation', { name, exact: true }).getByRole('link').all();
+    for (const part of parts) {
+      await part.click();
+      await expect(part).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByRole('status')).toBeHidden({ timeout: 60_000 });
+    }
   }
 });
 
@@ -23,17 +29,29 @@ test('addresses of the earlier website still lead somewhere', async ({ page }) =
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test('the pages wait behind the name of the open one, and nothing is wider than the screen', async ({ page }) => {
+  test('the pages are at its foot, and nothing is wider than the screen', async ({ page }) => {
     await openCar(page);
     const pages = page.getByRole('navigation', { name: 'Pages' });
-    await expect(pages.getByRole('link', { name: 'Tune' })).toBeHidden();
-    await pages.getByRole('link', { name: 'Car' }).click();
-    await pages.getByRole('link', { name: 'Tune' }).click();
+    await pages.getByRole('link', { name: 'Diagnose' }).click();
+    await expect(page).toHaveURL(new RegExp(`${CAR}/diagnose`));
+    await pages.getByRole('button', { name: 'More' }).click();
+    await pages.getByRole('link', { name: 'Tune-up' }).click();
     await expect(page).toHaveURL(new RegExp(`${CAR}/tune`));
-    for (const path of ['', '/plans', '/diagnose', '/compare', '/tune', '/models']) {
+    for (const path of ['', '/plans', '/diagnose', '/data', '/tune', '/models']) {
       await page.goto(CAR + path);
       await page.waitForTimeout(1500);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     }
+  });
+
+  test('a problem can be read on the whole screen', async ({ page }) => {
+    await openCar(page);
+    await page.goto(`${CAR}/diagnose/runs-hot`);
+    const panel = page.getByRole('region', { name: 'Diagnosis' });
+    const half = (await panel.boundingBox())!.height;
+    await page.getByRole('button', { name: 'Read on the whole screen' }).click();
+    expect((await panel.boundingBox())!.height).toBeGreaterThan(half * 1.4);
+    await page.getByRole('button', { name: 'Show it on the car' }).click();
+    expect((await panel.boundingBox())!.height).toBeCloseTo(half, 0);
   });
 });

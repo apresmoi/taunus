@@ -1,10 +1,8 @@
 // Parts that are the same thing in several places, such as the four pistons, and their names.
 
-import type { CarPart } from './car-scene';
-
 /** Puts parts with the same id together, under the part of the name that they share. */
-export function groupEqual(parts: CarPart[]): { name: string; parts: CarPart[] }[] {
-  const kinds = new Map<string, CarPart[]>();
+export function groupEqual<Part extends { id: string; name: string }>(parts: Part[]): { name: string; parts: Part[] }[] {
+  const kinds = new Map<string, Part[]>();
   for (const part of parts) {
     const kind = `${part.id}: ${kindOf(part.name)}`;
     kinds.set(kind, [...(kinds.get(kind) ?? []), part]);

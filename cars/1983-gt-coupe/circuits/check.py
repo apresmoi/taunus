@@ -4,9 +4,6 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parents[3] / "tools"))
-from places import MORE_PHOTOS, ORIGINALS
-
 here = Path(__file__).resolve().parent
 root = here.parent
 LIVE = {"always", "key I", "key II", "key III", "lights", "lights, key I", "engine running", "unknown"}
@@ -22,14 +19,12 @@ def complain(where, what):
 
 
 def source(where, text):
-    found = re.fullmatch(r"(manual|catalogue|owner's manual) (\d+)|photo (\d{6})|(photos|general|diagram|german diagram)", text)
+    found = re.fullmatch(r"(manual|catalogue|owner's manual) (\d+)|a 1983 GT SP5|general|diagram|german diagram", text)
     if not found:
         return complain(where, f"odd source {text!r}")
-    book, page, time, _ = found.groups()
+    book, page = found.groups()
     if book and not (root.parents[1] / f"docs/{FOLDERS.get(book, book)}/pages/p{int(page):03d}.jpg").exists():
         complain(where, f"no page {text}")
-    if time and not any((folder / f"20261224_{time}.jpg").exists() for folder in (ORIGINALS, MORE_PHOTOS)):
-        complain(where, f"no photo {time}")
 
 
 def colour(where, text):
@@ -83,8 +78,8 @@ for circuit in data["circuits"]:
             if step["wire"]:
                 colour(there, step["wire"])
                 source(there, step["source"])
-            if step["sure"] == "certain" and not step["source"].startswith("photo "):
-                complain(there, "certain without a photo")
+            if step["sure"] == "certain" and step["source"] != "a 1983 GT SP5":
+                complain(there, "certain without a car that shows it")
             if "book" in step:
                 colour(there, step["book"])
 for loom in sorted(looms - used):

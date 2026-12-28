@@ -1,6 +1,6 @@
 .path {
   position: fixed;
-  top: calc(var(--top) + var(--control) + 8px);
+  top: calc(var(--head) + 8px);
   left: var(--left);
   display: flex;
   align-items: center;
@@ -51,11 +51,14 @@
   }
 }
 
-/* Below both rows of buttons, and without the hint */
+/* Without the hint */
 @media (max-width: 700px) {
   .path {
-    top: calc(var(--top) + 2 * var(--control) + 20px);
+    max-width: calc(100vw - var(--left) - var(--right));
     padding: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
   }
 
   .path span {

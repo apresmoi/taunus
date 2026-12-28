@@ -11,13 +11,29 @@ import sys
 from difflib import SequenceMatcher
 from fnmatch import fnmatchcase
 
-from places import HERE, PUBLISHED
+from places import HERE, MODELS, PRIVATE, PUBLISHED
 
 source, target = HERE / "search", PUBLISHED / "search"
 LONGEST = 60  # characters in a search for MercadoLibre
 SURE = {"measured", "book", "usual", "guess"}
 
-models = json.loads((PUBLISHED / "models/models.json").read_text())["parts"]
+published = json.loads((PUBLISHED / "models/models.json").read_text())
+models = published["parts"]
+# Both cars use the same index. Keep the public description first for shared names.
+owner = PRIVATE / "models/models.json"
+if owner.exists():
+    originals = json.loads(owner.read_text())["parts"]
+elif (MODELS / "ford/as-built.json").exists():
+    # A public checkout has the source groups, but no private build.
+    originals = []
+    for group in published["groups"]:
+        name = group["id"]
+        parts = json.loads((MODELS / name / f"{name}.json").read_text())["parts"]
+        originals.extend({"group": name, "node": node, **part} for node, part in parts.items())
+else:
+    originals = []
+known = {(part["group"], part["node"]) for part in models}
+models.extend(part for part in originals if part["group"] != "own" and (part["group"], part["node"]) not in known)
 words, hoses = (json.loads(file.read_text())["parts"] if file.exists() else {} for file in (source / "parts.json", source / "hoses.json"))
 
 
@@ -48,6 +64,7 @@ for part in models:
         continue
     if keys not in numbers:
         entry, sizes = dict(words.get(word, {})), dict(hoses.get(hose, {}))
+        entry["key"] = word or hose
         # What is sold by its size is found by its size, and then the words for this car still help.
         entry["shops"] = list(dict.fromkeys(sizes.pop("shops", []) + entry.get("shops", [])))
         if sizes:

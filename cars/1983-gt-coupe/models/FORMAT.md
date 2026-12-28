@@ -12,8 +12,20 @@ Each folder holds one group of parts, built to true size by scripts, so that a c
 | `accessories/` | what is bolted to the engine or wired up around it: carburettor, air filter, ignition, starter, alternator, belts, air conditioning, battery, fuses | generated shapes, CadQuery or Blender |
 | `inside/` | dashboard, instruments, switches, relays, seats, belts, door mechanisms | CadQuery or Blender |
 | `structure/` | floor, rails, bulkhead, inner wings, spare wheel | CadQuery or Blender |
-| `ford/` | what Ford fitted where this car has something else, for the comparison on the website. `change` in its json is the `id` of the difference in `cars/1983-gt-coupe/alignment/original.json` | CadQuery or Blender |
+| `ford/` | what Ford fitted where this car has something else, for the comparison on the website. `change` in its json is the `id` of the difference in `cars/1983-gt-coupe/mine/alignment/original.json` | CadQuery or Blender |
 | `wiring/` | wiring looms, plugs, earth points. The circuits are in `cars/1983-gt-coupe/circuits` | CadQuery or Blender |
+
+## Ford equipment and the owner's car
+
+`ford/as-built.json` describes the public car. Each entry in `omit` matches a full `group/node` with shell wildcards.
+Each key in `parts` names a mesh in `ford/ford.glb`. Its `group` and `node` give its place in the public model.
+The remaining fields describe it like any other part. Use a `material` already in the car, since the comparison file
+colours every part blue. A moving replacement can name the old node in `hinge` to inherit its opening movement.
+
+Keep the source groups intact. The owner's copy takes those groups as they are and keeps the blue shapes and
+`ford.json` descriptions for comparison. The public car keeps the head flanges, gasket and bolts and the exhaust
+joint ahead of the axle. The new silencers include their pipes and hangers. The coupling includes the gearbox hub.
+The console socket and charger share a mesh that fills a hole in the panel.
 
 ## The car's frame
 

@@ -13,8 +13,20 @@ test('a sister of the car opens in 3D, in the colours that Ford sold', async ({ 
   await page.getByRole('button', { name: 'Open', exact: true }).click();
   await page.getByRole('button', { name: /^Hood/ }).click();
   await page.keyboard.press('Escape');
-  await page.getByRole('link', { name: 'Back to yours' }).click();
-  await expect(page).toHaveURL(new RegExp(`${CAR}$`));
+  // The version and the paint stay from page to page.
+  await page.getByRole('banner').getByRole('link', { name: 'Diagnose' }).click();
+  await expect(page).toHaveURL(/1975-gt-coupe\/diagnose\?as=ar-1975-gt-coupe&colour=ar-N-1974/);
+  await expect(page.getByRole('banner').getByRole('link', { name: /^Taunus GT 1975–80/ })).toBeVisible();
+});
+
+test('a visitor’s own Taunus greets them the next time', async ({ page }) => {
+  await page.goto(`${CAR}/models`);
+  const own = page.getByRole('button', { name: 'This is my Taunus' });
+  await page.getByRole('heading', { name: 'Every Taunus of the family' }).waitFor();
+  test.skip(!(await own.count()), 'On the owner’s computer that is known.');
+  await own.nth(8).click();
+  await page.goto('./');
+  await expect(page).toHaveURL(/1981-ghia-saloon\?as=ar-1981-l-saloon-4/);
 });
 
 test('the car shows how it left the factory', async ({ page }) => {
@@ -23,8 +35,8 @@ test('the car shows how it left the factory', async ({ page }) => {
   await page.getByRole('group', { name: 'Colours of the GT SP5' }).getByRole('button', { name: /^Gris Albatros/ }).click();
   await page.keyboard.press('Escape');
   await expect(page.getByText('GT SP5, 1983')).toBeVisible();
-  await page.getByRole('button', { name: 'Back to yours' }).click();
-  await expect(page.getByText('GT SP5, 1983')).toBeHidden();
+  await page.getByRole('button', { name: /^Back to (yours|black)/ }).click();
+  await expect(page.getByText('GT SP5, 1983', { exact: true })).toBeHidden();
   await expect(page).not.toHaveURL(/as=/);
 });
 

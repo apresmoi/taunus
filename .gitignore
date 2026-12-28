@@ -8,27 +8,24 @@ __pycache__/
 
 # This repository is public, so what follows stays on the owner's computer.
 
-# The owner's photos, videos and recordings, and pictures made from them. They tell where the car is
-# parked, and show its number plate and chassis number. models/own holds parts that a thief should
-# not know about.
+# Everything about the owner's own car: what the photos and recordings show, what is worn, changed or crooked on it,
+# and parts that a thief should not know about. It is a Git repository of its own.
+/cars/*/mine/
+
+# The owner's photos, videos and recordings, and pictures made from them. They tell where the car is parked, and show its
+# number plate and chassis number.
 /*.jpg
 /*.mp4
 /audio/
 /photos-1614/
 /photos-flat/
 /model/
-/cars/*/inspection/tiles/
-/cars/*/alignment/measure/picks/*.jpg
 /cars/*/models/*/renders/
 /cars/*/models/*/pictures/
 /cars/*/models/*/checks/
 /cars/*/models/body/masks/
 /cars/*/models/generated/
 /cars/*/models/painted/
-/cars/*/models/own/
-/cars/*/noise/PLAN*.pdf
-/cars/*/noise/PLAN*.png
-/cars/*/paint/points.npz
 /web/public/cars/*/private/
 
 # Other people's work: scans of Ford's books and what was copied from them, pictures from shops and of another car
@@ -37,7 +34,6 @@ __pycache__/
 /docs/owner/
 /cars/*/shop/photos/
 /cars/*/circuits/sources/
-/cars/*/alignment/reference/
 /web/public/books/
 
 # No pictures at all from the site's folder, whatever they show

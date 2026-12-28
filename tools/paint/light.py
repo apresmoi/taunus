@@ -36,7 +36,7 @@ def original(time):
 
 
 def private():
-    return json.loads((car.PAINT / "photos.json").read_text())["private"]
+    return json.loads((car.PHOTOGRAPHED / "photos.json").read_text())["private"]
 
 
 @lru_cache

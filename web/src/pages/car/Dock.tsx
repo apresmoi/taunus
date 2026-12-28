@@ -9,7 +9,7 @@ import styles from './Dock.module.css';
  */
 export function Dock({ above, beside = false, children }: { above?: ReactNode; beside?: boolean; children?: ReactNode }) {
   return (
-    <div ref={useCover('bottom')} className={styles.dock}>
+    <div ref={useCover('bottom')} className={styles.dock} data-tools={children ? '' : undefined}>
       {above && <div className={classes(styles.above, beside && styles.beside)}>{above}</div>}
       {children && <div className={styles.bar}>{children}</div>}
     </div>
@@ -25,8 +25,17 @@ export function Note({ className, children }: { className?: string; children: Re
   );
 }
 
-/** How to move about with a mouse and with fingers, until one does. */
-export function Hint({ mouse, touch }: { mouse: string; touch: string }) {
+/** Shows the whole car again, as it was at first. */
+export function Reset({ onReset }: { onReset: () => void }) {
+  return (
+    <button type="button" className={styles.reset} aria-label="Reset view" title="Reset view" onClick={onReset}>
+      ↺
+    </button>
+  );
+}
+
+/** Which car this is, and how to move about with a mouse and with fingers, until one does. */
+export function Hint({ car, mouse, touch }: { car: string; mouse: string; touch: string }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     if (done) return;
@@ -38,8 +47,11 @@ export function Hint({ mouse, touch }: { mouse: string; touch: string }) {
   if (done) return null;
   return (
     <Note className={styles.hint}>
-      <span className={styles.mouse}>{mouse}</span>
-      <span className={styles.touch}>{touch}</span>
+      <p>
+        <strong className={styles.car}>{car}</strong>
+        <span className={styles.mouse}>{mouse}</span>
+        <span className={styles.touch}>{touch}</span>
+      </p>
     </Note>
   );
 }

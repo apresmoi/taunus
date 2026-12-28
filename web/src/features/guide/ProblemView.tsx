@@ -3,11 +3,15 @@ import type { Check, Guide, GuidePart, Problem } from '../../data/guide';
 import { resultOf, useResults, type Verdict } from '../../data/results';
 import { classes } from '../../ui/classes';
 import { shortDay } from '../../ui/words';
+import type { Notes } from '../../data/mine';
 import { Sources } from '../books/Sources';
+import { Remarks } from '../mine/Remarks';
 import styles from './ProblemView.module.css';
 
 interface ProblemViewProps {
   guide: Guide;
+  /** Remarks about the owner's own car. */
+  notes?: Notes['problems'][string];
   problem: Problem;
   onPart: (part: GuidePart) => void;
   onSuspects: (suspects: GuidePart[], current: GuidePart | null) => void;
@@ -16,7 +20,7 @@ interface ProblemViewProps {
 }
 
 /** One problem, and the checks that find its cause one after the other. */
-export function ProblemView({ guide, problem, onPart, onSuspects, extra, background }: ProblemViewProps) {
+export function ProblemView({ guide, notes, problem, onPart, onSuspects, extra, background }: ProblemViewProps) {
   const { all, set, clear } = useResults();
   const [current, setCurrent] = useState<Check | null>(null);
   const { checks } = problem;
@@ -42,12 +46,13 @@ export function ProblemView({ guide, problem, onPart, onSuspects, extra, backgro
       {problem.stop && <p className={styles.warning}>{problem.stop}</p>}
       {extra}
       <p>{problem.first}</p>
+      <Remarks of={notes?.first} />
       {background}
       <ol className={styles.checks}>
         {checks.map((check, index) => (
           <li key={check.id} className={verdicts[index] && styles[verdicts[index]]}>
             <Title check={check} part={guide.part(check.part)} day={resultOf(all, problem, check)?.on} open={check === current} onToggle={() => setCurrent(check === current ? null : check)} />
-            {check === current && <Details check={check} part={guide.part(check.part)} verdict={verdicts[index]} onPart={onPart} onJudge={(verdict) => judge(check, verdict)} />}
+            {check === current && <Details check={check} remarks={notes?.checks?.[check.id]} part={guide.part(check.part)} verdict={verdicts[index]} onPart={onPart} onJudge={(verdict) => judge(check, verdict)} />}
           </li>
         ))}
       </ol>
@@ -84,7 +89,7 @@ function Title({ check, part, day, open, onToggle }: { check: Check; part: Guide
   );
 }
 
-function Details({ check, part, verdict, onPart, onJudge }: { check: Check; part: GuidePart; verdict?: Verdict; onPart: (part: GuidePart) => void; onJudge: (verdict: Verdict) => void }) {
+function Details({ check, remarks, part, verdict, onPart, onJudge }: { check: Check; remarks?: string[]; part: GuidePart; verdict?: Verdict; onPart: (part: GuidePart) => void; onJudge: (verdict: Verdict) => void }) {
   const answers: [Verdict, string, string][] = [
     ['good', 'Fine.', check.good],
     ['bad', 'Not right.', check.bad],
@@ -100,6 +105,7 @@ function Details({ check, part, verdict, onPart, onJudge }: { check: Check; part
         ))}
       </ol>
       {check.care && <p className={styles.warning}>{check.care}</p>}
+      <Remarks of={remarks} />
       {answers.map(([kind, label, text]) => (
         <button key={kind} type="button" className={classes(styles.answer, styles[kind])} aria-pressed={verdict === kind} onClick={() => onJudge(kind)}>
           <b>{label}</b> {text}

@@ -1,5 +1,6 @@
 // The chosen part, as the address has it: ?part=engine:piston-1 is one part, ?kind=engine:piston-1 everything
-// that is the same thing, and ?part=water-pump what the diagnosis guide calls by that name.
+// that is the same thing, ?whole=distributor-housing all that comes off the car with it, and ?part=water-pump what the
+// diagnosis guide calls by that name.
 
 import type { Guide, GuidePart } from '../../data/guide';
 import type { PartInfo } from '../../features/parts/PartCard';
@@ -21,12 +22,20 @@ export interface Chosen {
 const SIZES: Record<string, string> = {
   manual: 'True to size, from the workshop manual',
   catalogue: 'True to size, from the parts catalogue',
-  scan: 'Measured on your car',
+  scan: 'Measured on a real car',
   drawing: "Proportions from Ford's drawing",
   estimated: 'Size estimated',
 };
 
 export function chosenIn(address: URLSearchParams, viewer: CarViewer, guide: Guide): Chosen | null {
+  const whole = address.has('whole') && viewer.scene.whole(address.get('whole')!);
+  if (whole) {
+    const { assembly: { name, es }, parts } = whole;
+    const [main] = parts;
+    // What is known about its main part alone is not about all of it.
+    const info = { ...describe({ ...main, name, es }, guide.parts.find((other) => isSame(other, main))), node: undefined };
+    return { info, mark: viewer.markOf(parts, name), part: main };
+  }
   const key = address.get('part') ?? address.get('kind');
   if (!key) return null;
   const known = guide.parts.find(({ id }) => id === key);
@@ -38,7 +47,6 @@ export function chosenIn(address: URLSearchParams, viewer: CarViewer, guide: Gui
 }
 
 function describe(part: CarPart, known?: GuidePart): PartInfo {
-  const size = SIZES[part.exact ?? ''];
   return {
     ...known,
     node: part.node,
@@ -47,6 +55,6 @@ function describe(part: CarPart, known?: GuidePart): PartInfo {
     name: part.name,
     es: part.es,
     catalogue: part.catalogue ?? known?.catalogue,
-    size: size && (part.source ? `${size}: ${part.source}` : size),
+    size: SIZES[part.exact ?? ''],
   };
 }

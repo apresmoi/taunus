@@ -45,10 +45,11 @@ const SAME = [
 ].map((group) => group.map(plain));
 
 /** Words that say little about what a thing is, so a name is not worse for having them. */
-export const FILLERS = new Set(['assembly', 'set', 'kit', 'conjunto', 'conj', 'juego', 'and', 'y', 'de', 'the', 'with', 'of', 'for', 'to', 'in', 'del', 'la', 'el']);
+export const FILLERS = new Set(['assembly', 'set', 'kit', 'conjunto', 'conj', 'juego', 'and', 'y', 'de', 'the', 'with', 'of', 'for', 'to', 'in', 'del', 'la', 'el', 'but', 'a', 'is', 'it', 'my', 'does', 'how', 'what', 'which', 'when', 'se', 'los', 'las', 'un', 'una', 'mi', 'que']);
 
 export function wordsOf(text: string): string[] {
-  return plain(text).split(/[^\da-z]+/).filter(Boolean);
+  // "won't" is also typed as "wont".
+  return plain(text).replace(/['’]/g, '').split(/[^\da-z]+/).filter(Boolean);
 }
 
 /** How well one of the words fits what was typed, from 0 to 1. */

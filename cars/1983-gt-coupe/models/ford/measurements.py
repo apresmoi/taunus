@@ -17,7 +17,7 @@ from models.structure import measurements as B
 from models.drivetrain import measurements as D
 from models.inside import measurements as I
 
-changes = {c["id"]: c for c in json.loads((ROOT / "alignment/original.json").read_text())["changed"]}
+changes = {c["id"]: c for c in json.loads((ROOT / "mine/alignment/original.json").read_text())["changed"]}
 X, Y, Z = np.eye(3)
 
 
@@ -159,9 +159,9 @@ MID_BENDS = S.MIDDLE_PIPE_BENDS
 REAR_RUN = [*S.REAR_PIPE, REAR_CAN[0]+Z*(-12)]
 REAR_BENDS = [*S.REAR_PIPE_BENDS, 50]
 # Alignment reference: 570 ±30 to the left, 340 ±30 high. Lower end of
-# that range to clear this skirt, with the reach of the present outlet.
+# that range to clear this skirt, with the reach estimated from the earlier body model.
 TIP = [(588, 352, -2034), (584, 338, -2070), (575, 317, -2104),
-       (570, 313, -2146), (570, 312, B.BODY.EXHAUST[2]*1000)]
+       (570, 313, -2146), (570, 312, -2242)]
 TIP_R, WALL = B.BODY.EXHAUST_BORE[0]*1000, 1.7         # body/measurements.py throat. Drop under the skirt estimated
 SLEEVE = (26, 28)
 U_BOLT = (31, 3, 39, 6)

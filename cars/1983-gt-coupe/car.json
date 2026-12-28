@@ -14,9 +14,5 @@
   "interior": "black",
   "vinyl_roof": false,
   "console": true,
-  "mine": true,
-  "factory": {
-    "version": "ar-1983-gt-sp5-coupe",
-    "colour": "ar-7A-1982"
-  }
+  "first": true
 }

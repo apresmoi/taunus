@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[3] / "tools"))
-from places import MORE_PHOTOS, ORIGINALS, PUBLISHED
+from places import MINE, MORE_PHOTOS, ORIGINALS, PUBLISHED
 
 import cv2
 import numpy as np
@@ -36,7 +36,7 @@ EXIF, ZOOM = 0x8769, 41988
 SRGB = ImageCms.createProfile("sRGB")
 
 _published = {camera["file"][9:15]: camera for camera in json.loads((PUBLISHED / "private/photos/cameras.json").read_text())}
-_corrected = json.loads((here / "cameras.json").read_text())["cameras"]
+_corrected = json.loads((MINE / "cameras.json").read_text())["cameras"]
 TIMES = sorted(_published.keys() | _corrected.keys())
 
 

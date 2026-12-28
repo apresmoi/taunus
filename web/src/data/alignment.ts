@@ -101,4 +101,4 @@ export interface Alignment {
 }
 
 /** Null when nothing has been measured yet. */
-export const loadAlignment = perCar(async (car) => (car.has.alignment ? loadJson<Alignment>(fileOf(car, 'alignment/alignment.json')) : null));
+export const loadAlignment = perCar(async (car) => (car.has.alignment ? loadJson<Alignment>(fileOf(car, 'private/alignment/alignment.json')) : null));

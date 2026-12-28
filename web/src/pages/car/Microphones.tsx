@@ -12,7 +12,7 @@ import { Dock, Hint } from './Dock';
 import styles from './Microphones.module.css';
 import { useGo, useViewer } from './viewer';
 
-const ENGINE = VIEWS.find(({ name }) => name === 'Engine')!;
+const ENGINE = VIEWS.find(({ id }) => id === 'engine')!;
 
 /** Where the microphones sat while the engine was recorded, for the owner to put right. */
 export function Microphones() {
@@ -61,7 +61,7 @@ function Placing({ places, placed, place }: Loaded) {
         )}
         {failed && <p className={styles.failed}>This could not be saved. Is the website's server running?</p>}
       </SidePanel>
-      <Dock above={chosen && <Hint mouse="Click the car where the microphone sat. Drag to turn, scroll to zoom, Shift-drag to move." touch="Tap the car where the microphone sat. Drag to turn, pinch to zoom, two fingers to move." />}>
+      <Dock above={chosen && <Hint car={chosen.name} mouse="Click the car where the microphone sat. Drag to turn, scroll to zoom, Shift-drag to move." touch="Tap the car where the microphone sat. Drag to turn, pinch to zoom, two fingers to move." />}>
         <Menu name="Hide" lit={hidden.length > 0}>
           {viewer.scene.groups.map(({ id, title }) => (
             <Switch key={id} on={hidden.includes(id)} onSwitch={(on) => setHidden(on ? [...hidden, id] : hidden.filter((other) => other !== id))}>
@@ -69,9 +69,9 @@ function Placing({ places, placed, place }: Loaded) {
             </Switch>
           ))}
         </Menu>
-        <Menu name="View">
+        <Menu name="Look at">
           {VIEWS.map((view) => (
-            <Choice key={view.name} onChoose={() => viewer.lookFrom({ ...view, open: undefined })}>
+            <Choice key={view.id} onChoose={() => viewer.lookFrom({ ...view, open: undefined })}>
               {view.name}
             </Choice>
           ))}

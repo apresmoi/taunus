@@ -14,9 +14,7 @@ export interface GuidePart {
   where: string;
   /** What its 3D models are called, if not by its own id. */
   model?: string[];
-  /** A place on the scan of the engine bay, for parts that are not marked on it themselves. */
-  spot?: [number, number, number];
-  /** The same place on the model of the whole car. */
+  /** Its place on the model of the whole car, if it has no model of its own. */
   place?: [number, number, number];
   values?: { what: string; value: string; source: string }[];
   catalogue?: { page: number; fig: string }[];
@@ -49,32 +47,13 @@ export interface Problem {
   checks: Check[];
 }
 
-/** Something that caught the eye in the owner's photos, or the ear in recordings of the engine. */
-export interface Finding {
-  id: string;
-  /** Missing if it was the photos. */
-  from?: 'recordings';
-  title: string;
-  seen: string;
-  matters: string;
-  check: string;
-  sure: 'certain' | 'likely' | 'unsure';
-  level: 'urgent' | 'soon' | 'note';
-  /** Missing for the engine bay. */
-  area?: 'outside' | 'underneath' | 'inside';
-  picture: string;
-  spot?: [number, number, number];
-  place?: [number, number, number];
-}
-
 export class Guide {
   private readonly byId: Map<string, GuidePart>;
 
-  constructor({ note, parts, problems, findings }: Pick<Guide, 'note' | 'parts' | 'problems' | 'findings'>) {
+  constructor({ note, parts, problems }: Pick<Guide, 'note' | 'parts' | 'problems'>) {
     this.note = note;
     this.parts = parts;
     this.problems = problems;
-    this.findings = findings;
     this.byId = new Map(parts.map((part) => [part.id, part]));
   }
 
@@ -82,7 +61,6 @@ export class Guide {
   readonly note: string;
   readonly parts: GuidePart[];
   readonly problems: Problem[];
-  readonly findings: Finding[];
 
   part(id: string): GuidePart {
     return this.byId.get(id)!;
@@ -102,6 +80,6 @@ export class Guide {
   }
 }
 
-const NOTHING = { note: '', parts: [], problems: [], findings: [] };
+const NOTHING = { note: '', parts: [], problems: [] };
 
 export const loadGuide = perCar(async (car) => new Guide(car.has.guide ? await loadJson(fileOf(car, 'guide/guide.json')) : NOTHING));

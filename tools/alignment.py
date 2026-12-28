@@ -2,7 +2,7 @@
 
 Usage: python tools/alignment.py, after the models have changed as well
 
-Reads cars/<id>/alignment, laid out as in cars/<id>/alignment/FORMAT.md, and writes alignment/ for the website:
+Reads cars/<id>/mine/alignment, laid out as in its FORMAT.md, and writes private/alignment/ for the owner's website:
 
   alignment.json   everything in one file, as web/src/data/alignment.ts describes it
   *.webp           close-ups of what was changed, *-ford.webp of the same places on an original car
@@ -20,9 +20,9 @@ from PIL import Image
 from scipy.spatial.transform import Rotation
 
 from closeup import close_up
-from places import HERE, PUBLISHED
+from places import HERE, MINE, PRIVATE, PUBLISHED
 
-docs, published = HERE / "alignment", PUBLISHED / "alignment"
+docs, published = MINE / "alignment", PRIVATE / "alignment"
 target = published.with_name("alignment.new")  # takes its place at the end, so that a failure leaves the site as it was
 UNITS = {"degrees": "°"}
 

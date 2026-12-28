@@ -32,6 +32,8 @@ export const router = createBrowserRouter(
         { path: 'engine/*', lazy: async () => ({ Component: (await import('../pages/engine')).EnginePage }) },
         { path: 'inside', lazy: async () => ({ Component: (await import('../pages/inside')).InsidePage }) },
         { path: 'books/:book?/:page?/:figure?', lazy: async () => ({ Component: (await import('../pages/books')).BooksPage }) },
+        { path: 'data/:answer?', lazy: async () => ({ Component: (await import('../pages/data')).DataPage }) },
+        { path: 'mine', lazy: async () => ({ Component: (await import('../pages/mine')).MinePage }) },
         { path: 'models', lazy: async () => ({ Component: (await import('../pages/models')).ModelsPage }) },
         { path: 'tune/:section?', lazy: async () => ({ Component: (await import('../pages/tune')).TunePage }) },
       ],

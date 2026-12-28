@@ -12,10 +12,10 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 
 | Folder | What it holds |
 | --- | --- |
-| `src/app` | the frame: addresses (`router.tsx`), the bar along the top, loading and failing |
-| `src/cars` | which cars there are, and what there is to show of each |
-| `src/pages` | one folder for each page: `car`, `engine`, `inside`, `books`, `tune` |
-| `src/features` | what more than one page uses: the diagnosis, the card of a part, the books on a sheet, photos |
+| `src/app` | the frame: addresses (`router.tsx`), the list of pages (`pages.ts`), the bar along the top and the one at the foot of a phone, loading and failing |
+| `src/cars` | which cars there are, what there is to show of each, and as which version and in which paint each is shown |
+| `src/pages` | one folder for each page: `car` (3D car, Parts, Diagnose), `data`, `tune`, `models`, and on the owner's computer `books`, `mine`, `engine`, `inside` |
+| `src/features` | what more than one page uses: the search (`find`), the diagnosis, the card of a part, the books on a sheet, photos, and remarks about the owner's car (`mine`) |
 | `src/ui` | plain pieces without any knowledge of cars: menus, panels, rows, buttons |
 | `src/data` | the files of a car: their types, and how they are loaded |
 | `src/viewer` | the 3D scenes and cameras. Nothing in here knows React. `car/crowd.ts` draws the car, `look` has its light and surfaces |
@@ -24,11 +24,14 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 | `pack.mjs` | packs a car's models for the website. `tools/models.py` runs it |
 | `public/cars/<car>` | the data of a car, written by the scripts in `tools`. `private` in it stays out of Git |
 | `public/family.json` | every version of the Taunus with its paints, from `tools/family.py` |
+| `public/specs.json` | the figures on the page Data, from `tools/specs.py` |
 | `public/books` | the scanned books, which are the same for every car. They stay out of Git too |
 
 ## How it works together
 
-- **Everything is about one car**, the first part of the address. `useCar()` gives it, `fileOf(car, file)` the address of one of its files, and `car.has.photos` whether there are any. Whatever may be missing has to be left out without a trace: the public website has no photos, no books and no scan.
+- **Everything is about one car**, the first part of the address. `useCar()` gives it, `fileOf(car, file)` the address of one of its files, and `car.has.photos` whether there are any. Whatever may be missing has to be left out without a trace: the public website has no photos, no books, no scan and nothing about the owner's own car.
+- **What is about the owner's own car** is loaded with `loadMine` and stands beside the general texts in a box of its own (`features/mine/Remarks.tsx`), or on the pages under My car. No general text says "your car".
+- **One search** finds everything that has a name (`features/find/hits.ts`). What is new and has a name belongs in there.
 - **The address says what is open**: the tab, the plan, the problem, the page of a book. Components read it with `useParams` and change it with `useNavigate`, so that every view can be linked to and the back button works.
 - **Data** is loaded with `use(loadGuide(car))`. `perCar` keeps what was loaded.
 - **3D scenes** are classes in `src/viewer` that own their canvas and draw only when something has changed. A page creates one in an effect and disposes of it in the clean-up, which has to free everything: geometries, textures, listeners, the WebGL context. What the interface shows of a scene is in a small zustand store of its own, `viewer.state`. Components read that store and call the scene's methods, never the other way round.
@@ -46,16 +49,16 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 
 ## Another car
 
-A sister of the owner's car, which only has a body of its own:
+A sister of the first car, which only has a body of its own:
 
 1. Make `cars/<id>/car.json` like that of `cars/1975-gt-coupe`. The folder name is the address on the website, and `base` the car that it shares the rest with.
 2. Put its body in `cars/<id>/models/body`, as `cars/1983-gt-coupe/models/FORMAT.md` says. Parts that only some versions have get `versions`, and painted bands go under `stripes`. `fits.json` says with patterns which parts of the other car fit into it.
 3. Name the car in `docs/family/family.json` for the versions that it can show.
 4. From the project folder run `CAR=<id> python tools/models.py`, then `python tools/family.py`. Build again in `web`.
 
-A car with everything of its own, to diagnose:
+A car with everything of its own:
 
-1. Make `cars/<id>/car.json` like `cars/1983-gt-coupe/car.json`, and put its parts and plans in `cars/<id>/models`. Start with the groups that fit from another car. Check their measurements, part numbers and the way they fit together. The cars share Ford's books in `docs`, the tools and the website, including the engine motion in `src/viewer/car/motion.mjs`.
-2. Put the guide, inspection, alignment, circuits, shop, search and tuning files beside `models`, each in its own folder. Keep each car's cameras in `paint` and its recording plans and runs in `noise`. Check the owner's folders in `tools/places.py` before using photos or recordings.
-3. From the project folder, set `export CAR=<id>` (replace `<id>` with the folder name). Run the scripts in the main README for the files you have. They write `web/public/cars/<id>`. Keep private files out of Git.
+1. Make `cars/<id>/car.json` like `cars/1983-gt-coupe/car.json`, and put its parts and plans in `cars/<id>/models`. Start with the groups that fit from another car. Check their measurements, part numbers and the way they fit together. The cars share the tools and the website, including the engine motion in `src/viewer/car/motion.mjs`.
+2. Put the guide, circuits, shop, search and tuning files beside `models`, each in its own folder. What is about one particular car goes into `mine`, which stays out of Git.
+3. From the project folder, set `export CAR=<id>` (replace `<id>` with the folder name). Run the scripts in the main README for the files you have. They write `web/public/cars/<id>`.
 4. Build again in `web`. The website finds each `car.json` and shows the pages for which that car has data.

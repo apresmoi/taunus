@@ -18,6 +18,6 @@ test('the owner says where a microphone sat', async ({ page }) => {
   expect(saved.crossbar.at).toHaveLength(3);
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect.poll(() => Object.keys(saved)).toEqual([]);
-  await page.getByRole('link', { name: 'Whole car' }).click();
+  await page.getByRole('banner').getByRole('link', { name: '3D car' }).click();
   await expect(page.getByRole('button', { name: 'See through' })).toBeVisible();
 });

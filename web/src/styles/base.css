@@ -16,6 +16,10 @@
   --control: 34px;
   --thumb: 56px;
   --gap: 12px;
+  --foot: 0px; /* the height of the pages' names at the foot of a narrow window */
+  --bottom: max(var(--gap), env(safe-area-inset-bottom));
+  --head: calc(var(--top) + var(--control)); /* down to where the bar along the top reaches */
+  --under: 0px; /* how much of the window a page's own bar along the bottom takes, with the gap above it */
   --top: max(var(--gap), env(safe-area-inset-top));
   --left: max(var(--gap), env(safe-area-inset-left));
   --right: max(var(--gap), env(safe-area-inset-right));
@@ -30,6 +34,26 @@
     --thumb: 60px;
     --gap: 8px;
   }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --foot: calc(54px + env(safe-area-inset-bottom));
+    --bottom: calc(var(--foot) + var(--gap));
+  }
+}
+
+/* The page has something of its own in the bar, or along the bottom. */
+:root:has(header[data-rows='2']) {
+  --head: calc(var(--top) + 2 * var(--control) + 8px);
+}
+
+:root:has([data-tools]) {
+  --under: calc(var(--control) + 14px);
+}
+
+:root:has([data-strip]) {
+  --under: calc(var(--thumb) + 24px);
 }
 
 @media (max-height: 480px) {

@@ -80,7 +80,7 @@
     }
    ],
    "fits": "likely",
-   "why": "Only for an Indiel distributor. The tall tower in the middle of the cap in your photos looks like this type, not like the Motorcraft one. Read the name on the body first.",
+   "why": "Only for an Indiel distributor. Read the name on the body first.",
    "sizes": {},
    "shop": "Campomar",
    "url": "https://www.campomarsa.com.ar/catalogue",
@@ -715,7 +715,7 @@
     }
    ],
    "fits": "ask",
-   "why": "This is Ford's own coil for the car, but it is made for contact points and a resistor wire. Your car has an electronic module, so ask which coil that needs.",
+   "why": "Ford's points coil uses a resistor wire. For an electronic conversion check the module maker's coil requirements.",
    "sizes": {},
    "shop": "Campomar",
    "url": "https://www.campomarsa.com.ar/catalogue",
@@ -839,7 +839,7 @@
     }
    ],
    "fits": "likely",
-   "why": "Listed for the newer Taunus. Ford kept one linkage, 74BR-17K484-A, for this car's years.",
+   "why": "Listed for the newer Taunus. Ford kept one linkage, 74BR-17K484-A, for the later cars.",
    "sizes": {},
    "shop": "Campomar",
    "url": "https://www.campomarsa.com.ar/catalogue",
@@ -947,7 +947,7 @@
     }
    ],
    "fits": "likely",
-   "why": "Listed for the Taunus from 1980 on, and it has the two pipes that this car needs.",
+   "why": "Listed for the Taunus from 1980 on, and for the two-pipe layout.",
    "sizes": {},
    "shop": "Campomar",
    "url": "https://www.campomarsa.com.ar/catalogue",

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router';
 import { useStore } from 'zustand';
 import { Lost } from '../../app/Lost';
 import { useTitle } from '../../app/title';
@@ -13,8 +14,8 @@ import type { Covers } from '../../viewer/covers';
 import styles from './InsidePage.module.css';
 
 const HINT = {
-  mouse: 'Drag to look around, scroll to move closer. Step along with Next, or pick a photo.',
-  touch: 'Drag to look around, pinch to move closer. Step along with Next.',
+  mouse: 'Drag to look around, scroll to move closer. Step from photo to photo, or pick one.',
+  touch: 'Drag to look around, pinch to move closer. Step from photo to photo.',
 };
 
 export function InsidePage() {
@@ -41,6 +42,7 @@ function Inside() {
 }
 
 function InsideView({ viewer, photoCovers, used }: { viewer: CabinViewer; photoCovers: Covers; used: boolean }) {
+  const car = useCar();
   const { ready, failure, progress, viewpoints, photo } = useStore(viewer.state);
   useEffect(() => {
     if (!ready || failure) return;
@@ -60,9 +62,10 @@ function InsideView({ viewer, photoCovers, used }: { viewer: CabinViewer; photoC
       <CoversContext value={photoCovers}>
         <TopBar edge="top">
           <div className={styles.steps}>
-            <button type="button" aria-label="Previous photo" onClick={() => viewer.step(-1)}>← Back</button>
-            <button type="button" aria-label="Next photo" onClick={() => viewer.step(1)}>Next →</button>
+            <button type="button" onClick={() => viewer.step(-1)}>‹ Photo before</button>
+            <button type="button" onClick={() => viewer.step(1)}>Next photo ›</button>
           </div>
+          <Link className={styles.model} to={`/${car.id}?look=dashboard`}>The dashboard in 3D</Link>
         </TopBar>
       </CoversContext>
     </>

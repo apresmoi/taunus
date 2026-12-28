@@ -1,0 +1,171 @@
+// Everything on the website that has a name, and how to find it with a few words in English or Spanish.
+
+import { perCar } from '../../cars/car';
+import type { Car } from '../../cars/types';
+import { type Answer, loadAnswers } from '../../data/answers';
+import { addressOf as addressOfSold, loadFamily } from '../../data/family';
+import { loadGuide } from '../../data/guide';
+import { loadJson } from '../../data/json';
+import { loadMine } from '../../data/mine';
+import { loadParts } from '../../data/parts';
+import { fileOf } from '../../cars/car';
+import { ASSEMBLIES } from '../../viewer/car/assemblies';
+import { VIEWS } from '../../viewer/car/views';
+import { manuals } from '../books/manual';
+import { addressOf as addressOfPage } from '../books/places';
+import { FILLERS, match, sum, wordsOf } from '../books/words';
+
+/** The kinds of things, in the order in which equally good ones are listed. */
+const KINDS = {
+  mine: 'Your car',
+  answer: 'Quick answers',
+  symptom: 'What is wrong',
+  part: 'Parts',
+  unit: 'Taken apart',
+  view: 'Look at',
+  model: 'Models',
+  book: 'In the books',
+} as const;
+
+export type Kind = keyof typeof KINDS;
+
+export interface Hit {
+  kind: Kind;
+  name: string;
+  /** Its Spanish name, or something else that tells it apart. */
+  more?: string;
+  /** At the end of its line: the figure that was asked for, or where it is. */
+  note?: string;
+  /** Its address. */
+  to: string;
+  /** Its address in the parts diagrams, if it has one there. */
+  apart?: string;
+  /** The words of each of its names, and others that it is known by. */
+  own: string[][];
+  also: string[];
+  /** Whether many people look for it. */
+  often?: boolean;
+}
+
+export interface Group {
+  kind: Kind;
+  title: string;
+  hits: Hit[];
+}
+
+const LONGEST = 34; // letters of a figure that is shown beside its name
+const ENOUGH = 0.6; // of the words that were typed
+
+type Named = Omit<Hit, 'own' | 'also'> & { also?: string[] };
+
+function hit({ also = [], ...named }: Named): Hit {
+  return { ...named, own: [named.name, named.more ?? ''].map(wordsOf), also: wordsOf(also.join(' ')) };
+}
+
+/** What there is to find, for one car. */
+export const loadHits = perCar(async (car): Promise<Hit[]> => {
+  const [answers, guide, parts, family, mine, books] = await Promise.all([
+    loadAnswers(car.has.answers),
+    loadGuide(car),
+    loadParts(car),
+    loadFamily(),
+    aboutMine(car),
+    inBooks(car),
+  ]);
+  const at = `/${car.id}`;
+  // What the guide and the assemblies have as a whole comes before the pieces that it consists of.
+  const named = guide.parts.map((part) => ({ ...part, name: part.name.replace(' (if fitted)', '') }));
+  const known = new Set(named.map(({ name }) => name.toLowerCase()));
+  const plans = `/${parts.laidOut}/plans`;
+  const apartOf = new Map(parts.kinds.flatMap(({ id, key, unit }) => (unit ? [[id, `${plans}/${unit.plan}/${unit.id}?kind=${key}`]] : [])));
+  const nodes = new Set(parts.kinds.map(({ key }) => key.split(':')[1]));
+  const wholes = ASSEMBLIES.filter(({ name, main }) => nodes.has(main) && !known.has(name.toLowerCase()));
+  for (const { name } of wholes) known.add(name.toLowerCase());
+  return [
+    ...mine,
+    ...answers.specs.map((answer) => hit({ kind: 'answer', name: answer.name, more: answer.es, note: figureOf(answer), to: `${at}/data/${answer.id}`, also: answer.also, often: answer.often })),
+    ...guide.problems.map(({ id, name, es, area, also = [] }) => hit({ kind: 'symptom', name, more: es, note: area, to: `${at}/diagnose/${id}`, also })),
+    ...wholes.map(({ name, es, main }) => hit({ kind: 'part', name, more: es, note: 'as a whole', to: `${at}/?whole=${main}`, apart: apartOf.get(main) })),
+    ...named.map(({ id, name, es }) => hit({ kind: 'part', name, more: es, to: `${at}/?part=${id}`, apart: apartOf.get(id) })),
+    ...parts.kinds
+      .filter(({ name }) => !known.has(name.toLowerCase()))
+      .map(({ key, name, es, unit }) =>
+        hit({ kind: 'part', name, more: es, note: unit?.name, to: `${at}/?kind=${key}`, apart: unit && `${plans}/${unit.plan}/${unit.id}?kind=${key}` }),
+      ),
+    ...parts.units.map(({ id, name, plan }) => hit({ kind: 'unit', name, to: `${plans}/${plan}/${id}` })),
+    ...VIEWS.filter(({ at: part }) => part).map(({ id, name, es }) => hit({ kind: 'view', name, more: es, to: `${at}/?look=${id}` })),
+    ...family.versions
+      .filter(({ car: shown }) => shown)
+      .map((version) =>
+        hit({ kind: 'model', name: version.name, more: [version.market, version.years].filter(Boolean).join(', '), note: version.engine.split(',')[0], to: addressOfSold({ version, colour: version.first! }), also: [version.engine, 'taunus', version.group.replace('-', ' ')] }),
+      ),
+    ...books,
+  ];
+});
+
+/** Its figure, if that is short, or how many there are. */
+function figureOf({ lines }: Answer): string {
+  const [{ value }] = lines;
+  return lines.length < 3 && value.length <= LONGEST ? value : `${lines.length} figures`;
+}
+
+/** What the owner's photos, recordings and measurements showed. */
+async function aboutMine(car: Car): Promise<Hit[]> {
+  const at = `/${car.id}`;
+  const [{ findings }, noises, alignment] = await Promise.all([
+    loadMine(car),
+    car.has.noises ? loadJson<{ noises: { id: string; name: string }[] }>(fileOf(car, 'private/noise/noise.json')) : { noises: [] },
+    car.has.alignment ? loadJson<{ lines: { id: string; title: string; far: string }[]; changes: { id: string; name: string }[] }>(fileOf(car, 'private/alignment/alignment.json')) : { lines: [], changes: [] },
+  ]);
+  return [
+    ...findings.map(({ id, title, from }) => hit({ kind: 'mine', name: title, note: from ? 'heard' : 'seen', to: `${at}/diagnose/seen/${id}` })),
+    ...noises.noises.map(({ id, name }) => hit({ kind: 'mine', name, note: 'recording', to: `${at}/engine/noises/${id}`, also: ['noise ruido sound listen'] })),
+    ...alignment.lines.map(({ id, title, far }) => hit({ kind: 'mine', name: title, note: far, to: `${at}/compare/${id}`, also: ['crooked out of line torcido'] })),
+    ...alignment.changes.map(({ id, name }) => hit({ kind: 'mine', name, note: 'changed', to: `${at}/compare/${id}` })),
+  ];
+}
+
+/** The chapters of the manuals, and the jobs that they describe. */
+async function inBooks(car: Car): Promise<Hit[]> {
+  const names = (['workshop', 'owner'] as const).filter((name) => car.has[name === 'workshop' ? 'workshopManual' : 'ownersManual']);
+  const books = await Promise.all(names.map((name) => manuals[name](car)));
+  return books.flatMap((manual) => {
+    const place = (page: number) => ({ note: `${manual.name === 'owner' ? "Owner's" : 'Workshop'}, p. ${page}`, to: addressOfPage(car, manual.name, { page }) });
+    return [
+      ...manual.pages.flatMap(({ number, procedures }) => procedures.filter(({ before }) => !before).map(({ name }) => hit({ kind: 'book', name, ...place(number) }))),
+      ...manual.chapters.flatMap(({ sections }) => sections.map(({ name, page }) => hit({ kind: 'book', name, ...place(page) }))),
+    ];
+  });
+}
+
+/** What fits a few words best, by its kind. The kind with the best hit comes first. */
+export function find(hits: Hit[], query: string): Group[] {
+  const typed = wordsOf(query);
+  const words = typed.filter((word) => !FILLERS.has(word));
+  const wanted = words.length ? words : typed;
+  if (!wanted.length) return [];
+  const found = hits
+    .map((one) => ({ one, score: scoreOf(one, wanted) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || a.one.name.length - b.one.name.length);
+  const kinds = [...new Set(found.map(({ one }) => one.kind))];
+  return kinds.map((kind) => ({ kind, title: KINDS[kind], hits: found.filter(({ one }) => one.kind === kind).map(({ one }) => one) }));
+}
+
+/** How well something fits, or 0 if it has too few of the words. Nobody types just those that somebody else chose. */
+function scoreOf({ kind, own, also, often }: Hit, wanted: string[]): number {
+  const fits = wanted.map((word) => Math.max(...own.map((name) => match(name, word)), match(also, word) * 0.8));
+  const there = fits.filter((fit) => fit > 0).length;
+  const share = there / wanted.length;
+  if (share < ENOUGH) return 0;
+  // A short name that is all about these words is meant rather than a long one that has them too.
+  const about = own.map((name) => {
+    const words = name.filter((word) => !FILLERS.has(word));
+    return words.length ? wanted.filter((word) => match(words, word) > 0).length / Math.max(words.length, wanted.length) : 0;
+  });
+  return (sum(fits) / wanted.length + 0.5 * Math.max(...about) + WEIGHTS[kind] + (often ? OFTEN : 0)) * share ** 2;
+}
+
+/** What people are after more often than the rest. */
+const WEIGHTS: Record<Kind, number> = { mine: 0.06, answer: 0.15, symptom: 0.1, part: 0.12, unit: 0, view: 0.25, model: 0, book: -0.3 };
+const OFTEN = 0.25;

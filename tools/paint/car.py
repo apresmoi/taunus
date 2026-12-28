@@ -15,7 +15,8 @@ from glb import Glb
 
 here = Path(__file__).resolve().parent
 sys.path.append(str(here.parent))
-from places import FLAT, MODELS, PAINT
+from places import FLAT, MINE, MODELS
+PHOTOGRAPHED = MINE / "paint"  # from where the photos were taken, and what differed from the models then
 WORK = Path(os.environ.get("PAINT_WORK", Path(tempfile.gettempdir()) / "taunus-paint"))  # results of the steps, to go on from
 sys.path.insert(1, str(MODELS))  # fit.py from here, photos.py from the models, before tools/photos.py
 
@@ -158,7 +159,7 @@ class Car:
 def stance(time):
     """What stood open in a photo, and what had been taken off."""
     found = {"open": [], "away": []}
-    for change in json.loads((PAINT / "photos.json").read_text())["changes"]:
+    for change in json.loads((PHOTOGRAPHED / "photos.json").read_text())["changes"]:
         if change["from"] <= time <= change["to"]:
             for state in found:
                 found[state] += change.get(state, [])

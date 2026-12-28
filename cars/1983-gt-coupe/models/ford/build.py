@@ -86,9 +86,11 @@ def fuel_lines():
 
 def heater():
     for key, name, es, p in M.HEATER:
+        # Two clamps in the old set were on the feed and choke hoses, away from the tees.
+        clips = [band(*M.S.HOSE_FEED_FRONT[:2], 15, 10), band(*M.S.HOSE_CHOKE[:2], 13, 10)] if key == "feed" else []
         part("heater-"+key, "heater-t-pieces", name+" hose at heater", es+" del calefactor",
              "Unbranched hose as on p. 47. Diameter and both ends from the scan, bend across the missing tee inferred.",
-             [tube(curve(p), M.HEATER_R, 20), band(*p[:2], *M.HEATER_BAND), band(*p[:-3:-1], *M.HEATER_BAND)],
+             [tube(curve(p), M.HEATER_R, 20), band(*p[:2], *M.HEATER_BAND), band(*p[:-3:-1], *M.HEATER_BAND), *clips],
              [(47, 18), (47, 19)], "scan")
 
 
@@ -330,7 +332,10 @@ def radio():
     axes = basis(M.DASH_NORMAL, -X)
     x, y, z = axes
     at = M.RADIO
-    pieces = [box(at, M.RADIO_SIZE, axes)]
+    # The face alone leaves the speaker lead and console plug behind the dash unsupported.
+    width, height, _ = M.RADIO_SIZE
+    pieces = [box(at, M.RADIO_SIZE, axes), box(at-82*z, (width-4, height-2, 154), axes),
+              box(np.array([-20, 810, 664]), (34, 18, 13))]
     for sign in (-1, 1):
         pieces.append(turned(at+sign*M.KNOB_OFFSET*x, z, M.KNOB, 24))
     for u, v, w, *size in M.DIAL:
@@ -338,21 +343,25 @@ def radio():
     count, pitch, height, size = M.BUTTONS
     for i in range(count):
         pieces.append(box(at+x*pitch*(i-(count-1)/2)+z*height, size, axes))
-    part("cassette", "radio", "Cassette radio face", "Frente del pasacasete",
-         "82BR-18805-A, p. 209 fig. 1a, scaled to the measured opening. Knob and button depths estimated.",
+    part("cassette", "radio", "Cassette radio", "Radio pasacasete",
+         "82BR-18805-A, p. 209 fig. 1a, scaled to the measured opening. Case depth estimated to reach the console plug.",
          pieces, [(209, "1a"), (209, 6)], "drawing")
     w, h, depth = M.GRILLE
     count, rib, edge = M.SLATS
     for side, en, es in [(1, "left", "izquierda"), (-1, "right", "derecha")]:
         centre = np.array([side*(M.I.DOOR_TRIM_X-depth/2), np.mean(M.I.SPEAKER[2:]), np.mean(M.I.SPEAKER[:2])])
-        grille = [box(centre, (depth, rib, w))]
+        # The plugs lie at different depths behind the two door cards.
+        axis = side*X
+        seat = centre+axis*depth/2
+        grille = [box(centre, (depth, rib, w)),
+                  turned(seat, axis, [(-1, 50), (4, 50), (26, 34), (28, 27), (46, 27)], 32, across=Z)]
         for sign in (-1, 1):
             grille.extend([box(centre+Y*sign*(h-edge)/2, (depth, edge, w)),
                            box(centre+Z*sign*(w-edge)/2, (depth, h, edge))])
         for offset in np.linspace(-w/2+edge, w/2-edge, count+2)[1:-1]:
             grille.append(box(centre+offset*Z, (depth, h-edge, rib)))
         part("grille-"+en, "radio", "Door speaker grille, "+en, "Rejilla de parlante, puerta "+es,
-             "P. 210 fig. 36. Grille scaled to the measured door speaker frame, slots estimated.", grille, [(210, 36)])
+             "P. 210 fig. 36. Grille scaled to the measured frame. Speaker depth estimated to meet the door wiring.", grille, [(210, 36)])
     foot = M.AERIAL
     r, d, drop = M.DRUM
     hub = foot-Y*drop+Z*r

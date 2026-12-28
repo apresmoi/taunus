@@ -3,14 +3,7 @@
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  padding: var(--top) var(--right) max(var(--gap), env(safe-area-inset-bottom)) var(--left);
-  gap: var(--gap);
-}
-
-.bar {
-  position: relative;
-  inset: auto;
-  flex-shrink: 0;
+  padding: calc(var(--head) + var(--gap)) var(--right) var(--bottom) var(--left);
 }
 
 .list {
@@ -112,9 +105,49 @@
 }
 
 .open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
   margin-top: auto;
+}
+
+.open a {
   color: var(--text);
   text-underline-offset: 3px;
+}
+
+.open button {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--quiet);
+  background: #ffffff12;
+}
+
+/* A way to each shape, for a long list */
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 190px), 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.shapes button {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  height: auto;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: left;
+  color: var(--ink);
+  background: #9aa0a6;
+}
+
+.shapes button:last-child {
+  color: var(--quiet);
+  background: #ffffff12;
 }
 
 @media (hover: hover) {
@@ -122,7 +155,11 @@
     background: #a7adb3;
   }
 
-  .open:hover {
+  .open :is(a, button):hover {
     color: #fff;
+  }
+
+  .shapes button:hover {
+    filter: brightness(1.08);
   }
 }

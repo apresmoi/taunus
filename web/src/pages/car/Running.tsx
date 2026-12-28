@@ -11,6 +11,7 @@ const IN_ORDER = ['Intake', 'Compression', 'Power', 'Exhaust'];
 export function Running() {
   const { engine } = useViewer();
   const gear = useCarState((state) => state.gear);
+  const bare = useCarState((state) => state.bare);
   return (
     <div className={styles.running}>
       <Note className={styles.gears}>
@@ -20,6 +21,9 @@ export function Running() {
             {one}
           </button>
         ))}
+        <button type="button" aria-pressed={bare} onClick={() => engine.setBare(!bare)}>
+          Without the car
+        </button>
         <button type="button" onClick={() => engine.run(false)}>
           Stop
         </button>

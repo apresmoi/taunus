@@ -5,9 +5,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CAR = os.environ.get("CAR", "1983-gt-coupe")
 HERE = ROOT / "cars" / CAR
+MINE = HERE / "mine"  # what is about the owner's own car and not about any Taunus. A Git repository of its own, which stays here
 MODELS = HERE / "models"
 PAINT = HERE / "paint"
-NOISE = HERE / "noise"
+NOISE = MINE / "noise"
 DOCS = ROOT / "docs"  # Ford's books
 ORIGINALS = ROOT  # first photos and videos
 MORE_PHOTOS = ROOT / "photos-1614"  # second set of photos

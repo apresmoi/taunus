@@ -11,7 +11,7 @@
      "name": "Battery to the ignition switch",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"}
@@ -21,7 +21,7 @@
      "name": "Fuse 1, live all the time",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R-A", "loom": ["loom-dashboard"], "sure": "likely", "source": "diagram"},
       {"part": "fuse-box", "at": "fuse 1"}
@@ -31,7 +31,7 @@
      "name": "Fuses 5, 6 and 7, live with the key at I or II",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -43,7 +43,7 @@
      "name": "Fuses 2, 3 and 4, fed by the light switch",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "manual 268"},
       {"part": "light-wiper-stalks", "at": "light switch, red wire"},
@@ -55,9 +55,9 @@
      "name": "A second live wire, from the starter",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "N", "loom": [], "sure": "certain", "source": "photo 161542", "nodes": ["battery-cable-positive"]},
-      {"part": "starter-motor", "at": "big stud of the solenoid, a small red terminal sits on it too"},
-      {"wire": "R", "loom": ["loom-starter"], "sure": "likely", "source": "photo 161551", "note": "Red or orange. It comes out of the starter's ribbed tube and most likely starts at the big stud (photos 161551 and 161932)."},
+      {"wire": "N", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["battery-cable-positive"]},
+      {"part": "starter-motor", "at": "large solenoid stud"},
+      {"wire": "R", "loom": ["loom-starter"], "sure": "likely", "source": "a 1983 GT SP5", "note": "Trace any extra feed from the solenoid before disconnecting it."},
       {"name": "Bundle below the heater box", "at": "what the wire feeds isn't known"}
      ]
     },
@@ -66,7 +66,7 @@
      "steps": [
       {"earth": "Lamps and motors screwed or wired to the bodywork"},
       {"part": "body-earth"},
-      {"wire": "N", "loom": ["earth-battery-body"], "sure": "certain", "source": "photo 151103"},
+      {"wire": "N", "loom": ["earth-battery-body"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"part": "battery-clamps", "at": "− clamp"}
      ]
     },
@@ -74,7 +74,7 @@
      "name": "Between engine and bodywork",
      "steps": [
       {"earth": "Bell housing"},
-      {"wire": "", "loom": ["earth-engine-strap"], "sure": "unknown", "source": "", "note": "A flat braid of bare copper, see photo 161547."},
+      {"wire": "", "loom": ["earth-engine-strap"], "sure": "unknown", "source": "", "note": "Check for an earth braid between engine and body."},
       {"earth": "Bulkhead below the heater box"}
      ]
     },
@@ -82,14 +82,14 @@
      "name": "Back to the battery from the engine",
      "steps": [
       {"part": "engine-earth-cable", "at": "bolt low on the block"},
-      {"wire": "N", "loom": [], "sure": "certain", "source": "photo 161940", "nodes": ["battery-cable-negative"]},
+      {"wire": "N", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["battery-cable-negative"]},
       {"part": "battery-clamps", "at": "− clamp"}
      ]
     }
    ],
    "measure": "Engine off, headlamps on: measure from the battery's − post to bare metal of the body, then to bare metal of the engine. Below 0.2 V each time is good, more means a bad earth cable or clamp.",
-   "notes": "The red wires on the + clamp look newer than the car. Ford's junction block behind the battery (catalogue 196, no. 8) doesn't show in the photos. The two negative cables have no lugs, their bare strands sit under the clamp. A bare copper braid joins the bell housing to the bulkhead below the heater box.",
-   "sources": ["diagram", "manual 257", "manual 268", "manual 272", "owner's manual 104", "photos", "general"]
+   "notes": "Check the battery junction block (catalogue 196, no. 8), cable lugs and earth braid. Added feeds may bypass the block.",
+   "sources": ["diagram", "manual 257", "manual 268", "manual 272", "owner's manual 104", "a 1983 GT SP5", "general"]
   },
   {
    "id": "starting",
@@ -102,11 +102,11 @@
      "name": "The big current",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "N", "loom": [], "sure": "certain", "source": "photo 161542", "nodes": ["battery-cable-positive"]},
+      {"wire": "N", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["battery-cable-positive"]},
       {"part": "starter-motor", "at": "big stud of the solenoid"},
       {"earth": "Through the engine block"},
       {"part": "engine-earth-cable"},
-      {"wire": "N", "loom": [], "sure": "certain", "source": "photo 161940", "nodes": ["battery-cable-negative"]},
+      {"wire": "N", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["battery-cable-negative"]},
       {"part": "battery", "at": "− post"}
      ]
     },
@@ -114,22 +114,22 @@
      "name": "The signal from the key",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
       {"wire": "N", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 272"},
       {"name": "Multiple plug at the bulkhead", "at": "plug B", "node": "plug-bulkhead-b"},
       {"wire": "", "loom": ["loom-bulkhead"], "sure": "unknown", "source": "", "book": "N"},
-      {"wire": "Y", "loom": ["loom-starter"], "sure": "certain", "source": "photo 161903", "book": "N", "note": "Yellow, the only thin wire on the solenoid."},
+      {"wire": "Y", "loom": ["loom-starter"], "sure": "certain", "source": "a 1983 GT SP5", "book": "N", "note": "Identify the start terminal before testing."},
       {"part": "starter-motor", "at": "thin terminal of the solenoid"},
       {"earth": "Through the starter's body to the engine"}
      ]
     }
    ],
    "measure": "Gearbox in neutral, handbrake on, a helper holds the key at III: measure from the solenoid's thin terminal to bare engine metal. 9 V or more means that the signal is good and the fault is in the starter or its big cable.",
-   "notes": "In Ford's parts book, cars with air conditioning have an extra starter relay (catalogue 289, no. 31). The photos don't show one. The alarm may also cut this signal. The starter's loom hangs on a steel wire close to the hot headers. A red or orange wire comes out of the same tube, see the supply.",
-   "sources": ["diagram", "manual 272", "catalogue 289", "photos", "general"]
+   "notes": "In Ford's parts book, cars with air conditioning have an extra starter relay (catalogue 289, no. 31). An aftermarket alarm can interrupt the start signal. Keep the loom clear of the exhaust.",
+   "sources": ["diagram", "manual 272", "catalogue 289", "a 1983 GT SP5", "general"]
   },
   {
    "id": "ignition",
@@ -142,32 +142,32 @@
      "name": "Current to the coil",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
       {"wire": "G", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 268"},
       {"part": "instruments", "at": "rev counter"},
-      {"wire": "K", "loom": ["loom-dashboard"], "sure": "likely", "source": "diagram", "note": "Ford's resistance wire, 1.3 to 1.4 ohms. It may have been replaced when the electronic module was fitted."},
+      {"wire": "K", "loom": ["loom-dashboard"], "sure": "likely", "source": "diagram", "note": "Ford's resistance wire, 1.3 to 1.4 ohms. It may have been replaced on an electronic conversion."},
       {"name": "Multiple plug at the bulkhead", "at": "plug B", "node": "plug-bulkhead-b"},
-      {"wire": "", "loom": ["loom-coil"], "sure": "unknown", "source": "", "book": "N", "note": "The white or the pale violet wire on the coil's + stud, see photo 161758. Which of the two brings the supply isn't known."},
+      {"wire": "", "loom": ["loom-coil"], "sure": "unknown", "source": "", "book": "N", "note": "Trace the feed to coil +. A second wire may bypass the ballast during starting."},
       {"part": "ignition-coil", "at": "+ stud"}
      ]
     },
     {
-     "name": "Through the coil to the module",
+     "name": "Through the coil to an electronic module, if fitted",
      "steps": [
       {"part": "ignition-coil", "at": "− stud"},
-      {"wire": "N", "loom": [], "sure": "certain", "source": "photo 161758", "nodes": ["ignition-module-cable"]},
+      {"wire": "N", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["ignition-module-cable"]},
       {"part": "ignition-module", "at": "black wire"},
       {"earth": "Through the distributor's body to the engine"}
      ]
     },
     {
-     "name": "Supply of the module",
+     "name": "Module supply, if fitted",
      "steps": [
       {"part": "ignition-coil", "at": "+ stud"},
-      {"wire": "R", "loom": [], "sure": "certain", "source": "photo 161758", "nodes": ["ignition-module-cable"]},
+      {"wire": "R", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["ignition-module-cable"]},
       {"part": "ignition-module", "at": "red wire"}
      ]
     },
@@ -175,8 +175,8 @@
      "name": "Full voltage while the starter turns",
      "steps": [
       {"part": "starter-motor", "at": "second thin terminal of the solenoid"},
-      {"wire": "", "loom": ["loom-starter", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "N-Y", "note": "Photo 161903 shows only one thin wire on the solenoid, the yellow one of the starter's signal. So this connection is most likely gone."},
-      {"wire": "", "loom": ["loom-coil"], "sure": "unknown", "source": "", "book": "N-Y", "note": "The other one of the two wires on the + stud, if it still has this job."},
+      {"wire": "", "loom": ["loom-starter", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "N-Y", "note": "Check whether a separate ballast bypass is still connected to the solenoid."},
+      {"wire": "", "loom": ["loom-coil"], "sure": "unknown", "source": "", "book": "N-Y", "note": "Trace the cranking bypass to coil +, if fitted."},
       {"part": "ignition-coil", "at": "+ stud"}
      ]
     },
@@ -184,17 +184,17 @@
      "name": "The spark",
      "steps": [
       {"part": "ignition-coil", "at": "middle socket"},
-      {"wire": "N", "loom": [], "sure": "certain", "source": "photo 161758", "nodes": ["coil-lead"]},
+      {"wire": "N", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["coil-lead"]},
       {"part": "distributor", "at": "middle of the cap"},
-      {"wire": "O", "loom": [], "sure": "certain", "source": "photo 161555", "nodes": ["spark-plug-lead-1", "spark-plug-lead-2", "spark-plug-lead-3", "spark-plug-lead-4"]},
+      {"wire": "O", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "nodes": ["spark-plug-lead-1", "spark-plug-lead-2", "spark-plug-lead-3", "spark-plug-lead-4"]},
       {"part": "spark-plugs"},
       {"earth": "Through the cylinder head"}
      ]
     }
    ],
-   "measure": "Key at II for less than a minute, engine off: measure from the coil's + stud to bare engine metal. 5 V or more is good, then go on with the module and the coil.",
-   "notes": "The coil and the electronic module are not original. The condenser and the points in Ford's diagram are gone. Right below the coil a cable of six cores comes out of a bare hole. None of its ends is connected to anything, see the added wires.",
-   "sources": ["diagram", "manual 255", "manual 257", "manual 268", "manual 271", "photos", "general"]
+   "measure": "Key at II for less than a minute, engine off: measure from the coil's + stud to bare engine metal. 5 V or more is good, then go on with the coil and the points or module.",
+   "notes": "Ford's points and condenser connect to coil −. On an electronic conversion check the module's supply, switching lead and earth against its own diagram. Keep the ballast if the coil requires it.",
+   "sources": ["diagram", "manual 255", "manual 257", "manual 268", "manual 271", "a 1983 GT SP5", "general"]
   },
   {
    "id": "charging",
@@ -207,8 +207,8 @@
      "name": "Charge current to the battery",
      "steps": [
       {"part": "alternator", "at": "big stud, B+"},
-      {"wire": "R", "loom": ["loom-alternator"], "sure": "certain", "source": "photo 161940", "book": "N", "note": "Two thick red wires in one sleeve."},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-alternator"], "sure": "certain", "source": "a 1983 GT SP5", "book": "N", "note": "Check the charging leads and their terminals."},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"part": "battery", "at": "+ post"}
      ]
     },
@@ -216,7 +216,7 @@
      "name": "Charge lamp",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -234,9 +234,9 @@
      "name": "Field current from the regulator",
      "steps": [
       {"part": "voltage-regulator", "at": "terminal F"},
-      {"wire": "O", "loom": ["loom-regulator"], "sure": "certain", "source": "photo 161545"},
+      {"wire": "O", "loom": ["loom-regulator"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger"], "sure": "unknown", "source": "", "book": "O"},
-      {"wire": "O", "loom": ["loom-alternator"], "sure": "certain", "source": "photo 161940"},
+      {"wire": "O", "loom": ["loom-alternator"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"part": "alternator", "at": "terminal F"}
      ]
     },
@@ -244,7 +244,7 @@
      "name": "Start signal from the alternator",
      "steps": [
       {"part": "alternator", "at": "terminal S"},
-      {"wire": "N", "loom": ["loom-alternator"], "sure": "certain", "source": "photo 161940", "book": "B-N", "note": "Thin black wire. A stripe can't be seen."},
+      {"wire": "N", "loom": ["loom-alternator"], "sure": "certain", "source": "a 1983 GT SP5", "book": "B-N", "note": "Check for a stripe before matching the wire."},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-regulator"], "sure": "unknown", "source": "", "book": "B-N"},
       {"part": "voltage-regulator", "at": "terminal S"}
      ]
@@ -253,17 +253,17 @@
      "name": "Supply of the regulator",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger"], "sure": "unknown", "source": "", "book": "Y"},
-      {"wire": "R", "loom": ["loom-regulator"], "sure": "likely", "source": "photo 161545", "book": "Y", "note": "A red and a blue wire show at the regulator beside the orange one. The red one is most likely the supply."},
+      {"wire": "R", "loom": ["loom-regulator"], "sure": "likely", "source": "a 1983 GT SP5", "book": "Y", "note": "Confirm the regulator feed by measuring it."},
       {"part": "voltage-regulator", "at": "terminal A"},
       {"earth": "Through the regulator's screws to the inner wing"}
      ]
     }
    ],
    "measure": "Engine at about 2000 rpm, lights off: measure across the battery's posts, 13.8 to 14.5 V is good. If it is lower, more than 0.5 V between the alternator's big stud and the battery's + post means bad wires or clamps, less means alternator or regulator.",
-   "notes": "The two thick red wires at the alternator are not Ford's colour, and the plug at the regulator looks newer than the car. The loom hangs beside the compressor, and the wire of the air conditioning joins it there.",
-   "sources": ["diagram", "manual 270", "manual 272", "photos", "general"]
+   "notes": "Check the alternator plug and regulator against the wiring fitted. Keep the loom clear of the compressor belt if fitted.",
+   "sources": ["diagram", "manual 270", "manual 272", "a 1983 GT SP5", "general"]
   },
   {
    "id": "headlamps",
@@ -276,12 +276,12 @@
      "name": "The big current, dipped beam",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "", "loom": ["loom-dashboard", "loom-engine-bay-driver"], "sure": "unknown", "source": "", "book": "R"},
-      {"wire": "R", "loom": ["loom-headlamp-relay"], "sure": "likely", "source": "photo 161704", "note": "Most likely the supply. Its stamp on the relay is hidden."},
-      {"part": "headlamp-relay", "at": "supply, then its orange and its lower blue fuse"},
-      {"wire": "Y", "loom": ["loom-headlamp-relay"], "sure": "likely", "source": "photo 161704", "book": "Y", "note": "Ochre yellow, behind the orange fuse. Behind the lower blue fuse sit two pale violet wires in one sleeve. These two fuses should be the dipped beams, one for each side, as the other two are stamped for the high beam."},
+      {"wire": "R", "loom": ["loom-headlamp-relay"], "sure": "likely", "source": "a 1983 GT SP5", "note": "Most likely the supply. Its stamp on the relay is hidden."},
+      {"part": "headlamp-relay", "at": "supply and dipped-beam fuses"},
+      {"wire": "Y", "loom": ["loom-headlamp-relay"], "sure": "likely", "source": "a 1983 GT SP5", "book": "Y", "note": "Identify the high-beam pair by their markings before testing the dipped beams."},
       {"wire": "", "loom": ["loom-engine-bay-driver", "loom-front", "loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": "", "book": "Y"},
       {"part": "headlamps", "at": "dipped beam"},
       {"wire": "", "loom": ["loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": "", "book": "M"},
@@ -291,9 +291,9 @@
     {
      "name": "The big current, high beam",
      "steps": [
-      {"part": "headlamp-relay", "at": "stamped 56a, its two upper blue fuses"},
-      {"wire": "O", "loom": ["loom-headlamp-relay"], "sure": "certain", "source": "photo 161704", "book": "B", "note": "Two orange wires, one for each fuse."},
-      {"wire": "", "loom": ["loom-engine-bay-driver", "loom-front", "loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": "", "book": "B", "note": "An orange wire goes into a cream-coloured plug behind the driver's headlamp, but there it is joined to a pale violet one (photos 151107 and 151110). So its colour doesn't tell which beam it feeds."},
+      {"part": "headlamp-relay", "at": "stamped 56a, high-beam fuses"},
+      {"wire": "O", "loom": ["loom-headlamp-relay"], "sure": "certain", "source": "a 1983 GT SP5", "book": "B", "note": "One feed for each fuse."},
+      {"wire": "", "loom": ["loom-engine-bay-driver", "loom-front", "loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": "", "book": "B", "note": "A splice can change the colour. Trace each beam to its bulb."},
       {"part": "headlamps", "at": "high beam"},
       {"wire": "", "loom": ["loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": "", "book": "M"},
       {"earth": "On the bodywork beside each headlamp"}
@@ -303,7 +303,7 @@
      "name": "Signal for the dipped beam",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -313,7 +313,7 @@
       {"part": "indicator-stalk", "at": "dip switch"},
       {"wire": "R-Y", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 268"},
       {"name": "Multiple plug at the bulkhead", "at": "plug A", "node": "plug-bulkhead-a"},
-      {"wire": "", "loom": ["loom-engine-bay-driver", "loom-headlamp-relay"], "sure": "unknown", "source": "", "book": "R-Y", "note": "Two blue wires, a light and a dark one, share one spade of the relay (photo 161704). They are this signal or the relay's earth."},
+      {"wire": "", "loom": ["loom-engine-bay-driver", "loom-headlamp-relay"], "sure": "unknown", "source": "", "book": "R-Y", "note": "Distinguish the relay signal from the earth by testing it."},
       {"part": "headlamp-relay", "at": "coil of the dipped beam"}
      ]
     },
@@ -324,7 +324,7 @@
       {"wire": "A-R", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 268"},
       {"name": "Multiple plug at the bulkhead", "at": "plug B", "node": "plug-bulkhead-b"},
       {"wire": "", "loom": ["loom-engine-bay-driver"], "sure": "unknown", "source": "", "book": "A-R"},
-      {"wire": "B", "loom": ["loom-headlamp-relay"], "sure": "certain", "source": "photo 161708", "book": "A-R", "note": "White with black marks, a stripe or worn print."},
+      {"wire": "B", "loom": ["loom-headlamp-relay"], "sure": "certain", "source": "a 1983 GT SP5", "book": "A-R", "note": "White with black marks, a stripe or worn print."},
       {"part": "headlamp-relay", "at": "stamped SH, coil of the high beam"}
      ]
     },
@@ -341,9 +341,9 @@
      ]
     }
    ],
-   "measure": "Key at II, dipped beam on: lift the relay's rubber flap and measure from both metal ends of its orange fuse and its lower blue fuse to bare metal. 12 V on all of them means that the relay is good and the fault lies towards the lamps.",
-   "notes": "The loom at the relay was made new, with other colours than Ford's. Ford fits four fuses of 8 A in the relay (owner's manual 88). Three blue ones, which are usually 25 A, and an orange one sit there now. Which side each of the four feeds must be tried out. Behind the driver's headlamp somebody joined wires of different colours: violet to orange, and green to two yellow ones. If a lamp on that side stays dark or flickers, look at these joints.",
-   "sources": ["diagram", "manual 268", "manual 270", "owner's manual 34", "owner's manual 88", "photos"]
+   "measure": "Key at II, dipped beam on: lift the relay's rubber flap and measure from both metal ends of both dipped-beam fuses to bare metal. 12 V on all of them means that the relay is good and the fault lies towards the lamps.",
+   "notes": "Ford specifies four 8 A fuses in the relay (owner's manual 88). Check each rating and identify which lamp it feeds. Inspect any splices behind a flickering lamp.",
+   "sources": ["diagram", "manual 268", "manual 270", "owner's manual 34", "owner's manual 88", "a 1983 GT SP5"]
   },
   {
    "id": "spotlamps",
@@ -356,9 +356,9 @@
      "name": "Current to the spotlamps",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
-      {"name": "Spotlamp relay with its own 16 A fuse", "at": "not found in the photos"},
+      {"name": "Spotlamp relay with its own 16 A fuse", "at": "check the relay location against the loom"},
       {"wire": "", "loom": ["loom-front", "loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": ""},
       {"name": "Spotlamps", "at": "behind the grille"},
       {"earth": "On the bodywork behind the grille"}
@@ -367,7 +367,7 @@
    ],
    "measure": "High beam on: unplug one spotlamp and measure between the two contacts of its plug. 12 V means that the bulb is dead, 0 V sends you to the relay and its fuse.",
    "notes": "Ford gave the GT SP from 1983 a separate relay (catalogue 200, no. 75), a fuse of 16 A for it (page 199, no. 33) and a loom of their own (page 203, no. 20). Colours, the relay's place and what switches it are not known. On the GT of 1974 to 1980 the lamps were fed from the high beam's relay through a switch in the dashboard, with a black and a white wire.",
-   "sources": ["catalogue 199", "catalogue 200", "catalogue 203", "diagram", "photos"]
+   "sources": ["catalogue 199", "catalogue 200", "catalogue 203", "diagram", "a 1983 GT SP5"]
   },
   {
    "id": "position-lamps",
@@ -380,7 +380,7 @@
      "name": "Rear lamps",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "manual 268"},
       {"part": "light-wiper-stalks", "at": "light switch, red wire"},
@@ -396,7 +396,7 @@
      "steps": [
       {"part": "fuse-box", "at": "fuse 3"},
       {"wire": "G", "loom": ["loom-dashboard", "loom-sill", "loom-tail"], "sure": "likely", "source": "manual 268"},
-      {"wire": "R", "loom": ["loom-number-plate"], "sure": "likely", "source": "photo 162520", "book": "G", "note": "A red and a grey or black wire hang below the bumper. The red one is most likely the supply, the other one the earth."},
+      {"wire": "R", "loom": ["loom-number-plate"], "sure": "likely", "source": "a 1983 GT SP5", "book": "G", "note": "Identify supply and earth at the bumper."},
       {"part": "number-plate-lamps"},
       {"earth": "In the boot or on the bumper"}
      ]
@@ -405,22 +405,22 @@
      "name": "Front lamps",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "manual 268"},
       {"part": "light-wiper-stalks", "at": "light switch, red wire"},
       {"wire": "G-V", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 268"},
       {"part": "fuse-box", "at": "fuse 4"},
-      {"wire": "", "loom": ["loom-dashboard", "loom-engine-bay-driver", "loom-front"], "sure": "unknown", "source": "", "book": "G-N", "note": "Ford's wire left the box on the engine side. That contact is empty on this car."},
-      {"wire": "", "loom": ["loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": "", "book": "G-N", "note": "A pale green wire sits in a small plug behind the right headlamp (photo 151103), another green one is joined to two yellow ones behind the left headlamp (photo 151107). They belong to the position lights or to the indicators, which isn't known."},
+      {"wire": "", "loom": ["loom-dashboard", "loom-engine-bay-driver", "loom-front"], "sure": "unknown", "source": "", "book": "G-N", "note": "Ford's wire left the box on the engine side."},
+      {"wire": "", "loom": ["loom-lamps-left", "loom-lamps-right"], "sure": "unknown", "source": "", "book": "G-N", "note": "Check whether each wire feeds the position lamp or the indicator."},
       {"part": "front-lamps", "at": "position light"},
       {"earth": "Through the lamp's screws to the body"}
      ]
     }
    ],
    "measure": "Light switch at the first click, no key: measure from both metal ends of fuses 3 and 4 to bare metal. 12 V everywhere is good, then go on to the lamps.",
-   "notes": "Ford's sizes are 8 A for fuses 3 and 4 (owner's manual 104). Fuse 3 is blue now, usually 25 A. A light blue wire was added on the engine side of fuse 3.",
-   "sources": ["diagram", "manual 268", "owner's manual 104", "photos"]
+   "notes": "Ford's sizes are 8 A for fuses 3 and 4 (owner's manual 104).",
+   "sources": ["diagram", "manual 268", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "instrument-lights",
@@ -433,7 +433,7 @@
      "name": "Current to the bulbs",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "manual 268"},
       {"part": "light-wiper-stalks", "at": "light switch, red wire"},
@@ -449,8 +449,8 @@
     }
    ],
    "measure": "Light switch at the first click, dimmer turned fully left: measure from both metal ends of fuse 2 to bare metal. 12 V on both is good, then go on to the dimmer.",
-   "notes": "Ford's size for fuse 2 is 3 A (owner's manual 104). A blue one sits there now, usually 25 A: the thin wires behind the dashboard would burn before it blows. Two light blue wires were added on it. Fuse 2 also lights the radio, the heater control, the lighter, the ashtray and the console.",
-   "sources": ["diagram", "manual 268", "manual 270", "owner's manual 33", "owner's manual 104", "photos"]
+   "notes": "Ford's size for fuse 2 is 3 A (owner's manual 104). Fuse 2 also lights the radio, the heater control, the lighter, the ashtray and the console.",
+   "sources": ["diagram", "manual 268", "manual 270", "owner's manual 33", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "indicators",
@@ -463,7 +463,7 @@
      "name": "Current to the stalk",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -519,8 +519,8 @@
     }
    ],
    "measure": "Switch the hazard lights on: if all four lamps flash, then flasher, bulbs and their wires are good. Then key at I and measure from both metal ends of fuse 7 to bare metal: 12 V on both leaves the hazard switch and the stalk.",
-   "notes": "The current passes through the hazard switch even when the hazard lights are off. A worn hazard switch therefore kills the indicators. A red wire was added on the engine side of fuse 7. The green wires behind the headlamps may belong here, see the position lamps.",
-   "sources": ["diagram", "manual 268", "owner's manual 34", "owner's manual 104", "photos"]
+   "notes": "The current passes through the hazard switch even when the hazard lights are off. A worn hazard switch therefore kills the indicators.",
+   "sources": ["diagram", "manual 268", "owner's manual 34", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "hazard-lights",
@@ -533,7 +533,7 @@
      "name": "Current to all four lamps",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R-A", "loom": ["loom-dashboard"], "sure": "likely", "source": "diagram"},
       {"part": "fuse-box", "at": "fuse 1"},
@@ -550,8 +550,8 @@
     }
    ],
    "measure": "Key out: measure from both metal ends of fuse 1 to bare metal. 12 V on both is good, then go on to the hazard switch.",
-   "notes": "Fuse 1 should be 16 A (owner's manual 104). It is blue now, usually 25 A. A light blue wire was added on its engine side.",
-   "sources": ["diagram", "manual 268", "owner's manual 37", "owner's manual 104", "photos"]
+   "notes": "Fuse 1 should be 16 A (owner's manual 104).",
+   "sources": ["diagram", "manual 268", "owner's manual 37", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "brake-lights",
@@ -564,7 +564,7 @@
      "name": "Current to the lamps",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -579,8 +579,8 @@
     }
    ],
    "measure": "Key at I, a helper presses the brake pedal: measure from the black and red wire at the switch above the pedal to bare metal. 12 V means that switch and fuse are good and the fault lies towards the lamps.",
-   "notes": "Fuse 7 also feeds the indicators. If they work, the fuse is good. Its size should be 16 A (owner's manual 104), a blue one sits there now, usually 25 A.",
-   "sources": ["diagram", "manual 268", "owner's manual 104", "photos"]
+   "notes": "Fuse 7 also feeds the indicators. If they work, the fuse is good. Its size should be 16 A (owner's manual 104).",
+   "sources": ["diagram", "manual 268", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "reversing-light",
@@ -593,14 +593,14 @@
      "name": "Current to the lamps",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
       {"wire": "N-Y", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 257"},
       {"part": "fuse-box", "at": "fuse 6"},
       {"wire": "N-P", "loom": ["loom-dashboard"], "sure": "likely", "source": "manual 268"},
-      {"wire": "", "loom": ["loom-bulkhead", "loom-gearbox"], "sure": "unknown", "source": "", "book": "N-P", "note": "A thin ribbed tube goes from the bundle below the heater box under the floor on the passenger's side (photo 161547). Where it ends can't be seen."},
+      {"wire": "", "loom": ["loom-bulkhead", "loom-gearbox"], "sure": "unknown", "source": "", "book": "N-P", "note": "Trace the switch loom under the floor."},
       {"part": "reversing-light-switch"},
       {"wire": "", "loom": ["loom-gearbox", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "N"},
       {"wire": "N", "loom": ["loom-dashboard", "loom-sill", "loom-tail"], "sure": "likely", "source": "manual 268"},
@@ -609,9 +609,9 @@
      ]
     }
    ],
-   "measure": "Look first whether wires end in the open ribbed tube that hangs from the gearbox. Then key at I, engine off: measure from both metal ends of fuse 6 to bare metal. If there are 12 V on both, join the two wires at the switch on the gearbox: if the lamps light now, the switch is dead.",
-   "notes": "On Ford's drawing these wires go through the cabin's floor. On this car a thin ribbed tube with an open end hangs down from the gearbox, 15 cm above the road (photos 162546 and 162556). Most likely it belongs to this switch, and the lamps stay dark until its wires are joined again. Tie it up in any case, the propeller shaft turns right beside it.",
-   "sources": ["diagram", "manual 268", "owner's manual 104", "photos"]
+   "measure": "Check the gearbox switch wires for breaks. Then key at I, engine off: measure from both metal ends of fuse 6 to bare metal. If there are 12 V on both, join the two wires at the switch on the gearbox: if the lamps light now, the switch is dead.",
+   "notes": "Ford routes these wires through the cabin floor. Secure loose ends away from the propeller shaft.",
+   "sources": ["diagram", "manual 268", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "interior-light",
@@ -624,7 +624,7 @@
      "name": "Roof lamps",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R-A", "loom": ["loom-dashboard"], "sure": "likely", "source": "diagram"},
       {"part": "fuse-box", "at": "fuse 1"},
@@ -638,7 +638,7 @@
    ],
    "measure": "Key out, door open, the lamp's switch set to follow the doors: lever a lamp out and measure from its red wire to bare metal. 12 V is good, then look at the bulb, the door switch and its brown wire.",
    "notes": "The door switch sits on the earth side: a chafed brown wire keeps the lamp burning but blows no fuse. The diagram shows one roof lamp. From 1981 Ford fitted two in the roof and two below the dashboard (catalogue 199, no. 43), and lamps in the engine bay, the boot and the glovebox on the same fuse 1 (owner's manual 104).",
-   "sources": ["diagram", "manual 268", "catalogue 199", "owner's manual 38", "owner's manual 104", "photos"]
+   "sources": ["diagram", "manual 268", "catalogue 199", "owner's manual 38", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "horns",
@@ -651,13 +651,13 @@
      "name": "Current to the horns",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
       {"wire": "N-Y", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 257"},
       {"part": "fuse-box", "at": "fuse 5"},
-      {"wire": "", "loom": ["loom-dashboard", "loom-engine-bay-driver", "loom-horns"], "sure": "unknown", "source": "", "book": "R", "note": "Ford's older cars fed the relay straight from the battery with a red wire. This car's fuse box puts the horn on fuse 5."},
+      {"wire": "", "loom": ["loom-dashboard", "loom-engine-bay-driver", "loom-horns"], "sure": "unknown", "source": "", "book": "R", "note": "On earlier cars a red wire fed the relay from the battery. Check whether the horn uses fuse 5."},
       {"part": "horn-relay", "at": "supply"},
       {"wire": "", "loom": ["loom-horns", "loom-front"], "sure": "unknown", "source": "", "book": "N-V"},
       {"part": "horns"},
@@ -678,8 +678,8 @@
     }
    ],
    "measure": "Key at I: measure from both metal ends of fuse 5 to bare metal, 12 V on both is good. Then press the horn button: a click at the front of the driver's inner wing without a sound means horns or their wires, no click means relay or button.",
-   "notes": "On Ford's diagram the button only joins the relay to earth, it doesn't carry the horns' current. The engine side of fuse 5 is an empty contact, so the relay must get its current another way. Horns and relay don't show in any photo.",
-   "sources": ["diagram", "manual 268", "manual 269", "owner's manual 34", "owner's manual 104", "photos"]
+   "notes": "On Ford's diagram the button only joins the relay to earth, it doesn't carry the horns' current.",
+   "sources": ["diagram", "manual 268", "manual 269", "owner's manual 34", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "wipers",
@@ -692,7 +692,7 @@
      "name": "Slow and fast",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -712,7 +712,7 @@
      "name": "Back to the rest position",
      "steps": [
       {"part": "fuse-box", "at": "fuse 6"},
-      {"wire": "", "loom": ["loom-bulkhead"], "sure": "unknown", "source": "", "book": "N-P", "note": "Ford's wire left the box on the engine side. That contact is empty on this car."},
+      {"wire": "", "loom": ["loom-bulkhead"], "sure": "unknown", "source": "", "book": "N-P", "note": "Ford's wire left the box on the engine side."},
       {"part": "wiper-motor", "at": "park switch"},
       {"wire": "", "loom": ["loom-bulkhead"], "sure": "unknown", "source": "", "book": "M"},
       {"name": "Multiple plug at the bulkhead", "at": "plug A", "node": "plug-bulkhead-a"},
@@ -732,8 +732,8 @@
     }
    ],
    "measure": "Key at I, wiper switched to slow: measure in the motor's plug from the wire for slow to bare metal. 12 V without movement means motor, its earth or the linkage, 0 V sends you to fuse 6 and the switch.",
-   "notes": "The diagram has no interval relay. Ford fitted it from 1981 (catalogue 200, no. 70), its wires are not known. The relay sits in the way back to rest, so a dead one can also stop the wipers in the wrong place. The plug at the motor lies under the black cover, its colours don't show in the photos.",
-   "sources": ["diagram", "manual 268", "manual 269", "catalogue 200", "german diagram", "owner's manual 35", "owner's manual 104", "photos"]
+   "notes": "The diagram has no interval relay. Ford fitted it from 1981 (catalogue 200, no. 70), its wires are not known. The relay sits in the way back to rest, so a dead one can also stop the wipers in the wrong place.",
+   "sources": ["diagram", "manual 268", "manual 269", "catalogue 200", "german diagram", "owner's manual 35", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "washer",
@@ -746,13 +746,13 @@
      "name": "Current to the pump",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
       {"wire": "N-Y", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 257"},
       {"part": "fuse-box", "at": "fuse 6"},
-      {"wire": "", "loom": ["loom-dashboard", "loom-bulkhead", "loom-engine-bay-passenger", "loom-washer-pump"], "sure": "unknown", "source": "", "note": "A black sleeve with a white band brings two wires to the pump, a light blue and a grey one (photo 151057). Which one is the supply isn't known."},
+      {"wire": "", "loom": ["loom-dashboard", "loom-bulkhead", "loom-engine-bay-passenger", "loom-washer-pump"], "sure": "unknown", "source": "", "note": "Identify the supply at the pump plug."},
       {"part": "washer-pump"},
       {"wire": "", "loom": ["loom-washer-pump", "loom-engine-bay-passenger", "loom-bulkhead", "loom-dashboard", "loom-column"], "sure": "unknown", "source": "", "note": "The other one of the two."},
       {"part": "light-wiper-stalks", "at": "wiper stalk pushed towards the column"},
@@ -761,8 +761,8 @@
     }
    ],
    "measure": "Key at I, plug pulled off the pump, a helper pushes the stalk: measure between the plug's two contacts. 12 V means that the pump is dead. With 0 V measure each contact to bare metal: 12 V on one of them means that the stalk or its earth is bad, on none fuse 6 or the wire.",
-   "notes": "That the stalk switches the pump's earth is how the German Taunus does it, and likely here. Then one of the two wires has 12 V whenever the key is at I. The sleeve disappears behind the tank and most likely joins the main loom there.",
-   "sources": ["german diagram", "owner's manual 36", "owner's manual 104", "photos"]
+   "notes": "That the stalk switches the pump's earth is how the German Taunus does it, and likely here. Then one of the two wires has 12 V whenever the key is at I.",
+   "sources": ["german diagram", "owner's manual 36", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "heater-fan",
@@ -775,13 +775,13 @@
      "name": "Current to the motor",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
       {"wire": "N-Y", "loom": ["loom-column", "loom-dashboard"], "sure": "likely", "source": "manual 257"},
       {"part": "fuse-box", "at": "fuse 5"},
-      {"wire": "", "loom": ["loom-bulkhead", "loom-heater-fan"], "sure": "unknown", "source": "", "book": "N-Y-R", "note": "Ford's wire left the box on the engine side. That contact is empty on this car."},
+      {"wire": "", "loom": ["loom-bulkhead", "loom-heater-fan"], "sure": "unknown", "source": "", "book": "N-Y-R", "note": "Ford's wire left the box on the engine side."},
       {"part": "heater-fan"},
       {"wire": "", "loom": ["loom-heater-fan", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "M-Y"},
       {"name": "Multiple plug at the bulkhead", "at": "plug A", "node": "plug-bulkhead-a"},
@@ -795,7 +795,7 @@
    ],
    "measure": "Key at I, fan switched to fast: pull the grey plug off the motor and measure between its two contacts, 12 V means that the motor is dead. 12 V only from one contact to bare metal means a bad switch or a bad earth.",
    "notes": "On Ford's diagram the switch sits behind the motor, on the earth side. So the motor has voltage whenever the key is at I. The fan of the air conditioning is another one, see there.",
-   "sources": ["diagram", "manual 269", "owner's manual 104", "photos"]
+   "sources": ["diagram", "manual 269", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "heated-window",
@@ -808,12 +808,12 @@
      "name": "Current to the glass",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "", "loom": ["loom-dashboard", "loom-rear-window"], "sure": "unknown", "source": ""},
       {"part": "heated-window-relay", "at": "with its own 25 A fuse"},
       {"wire": "", "loom": ["loom-rear-window"], "sure": "unknown", "source": ""},
-      {"name": "Contact on the glass, driver's side", "at": "no wire on it"},
+      {"name": "Contact on the glass, driver's side", "at": "supply terminal"},
       {"part": "heated-rear-window"},
       {"wire": "", "loom": ["loom-rear-window"], "sure": "unknown", "source": ""},
       {"earth": "At a screw of the rear pillar in the boot"}
@@ -823,7 +823,7 @@
      "name": "Signal for the relay",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -834,9 +834,9 @@
      ]
     }
    ],
-   "measure": "Look first at the contact on the driver's edge of the glass: in the photos no wire is connected to it. Key at II, switch on: 12 V from the loose wire beside it to bare metal means that only this connection is missing.",
-   "notes": "No wire colour of this circuit is known: the diagram we have is older than the heated window. Ford puts the 25 A fuse on the relay, at the bonnet release under the dashboard (owner's manual 89). At the passenger's edge the trim is torn, look there for the earth wire. Use it only with the engine running.",
-   "sources": ["owner's manual 37", "owner's manual 89", "catalogue 197", "catalogue 200", "german diagram", "photos"]
+   "measure": "Check the connection at the driver's edge of the glass. Key at II, switch on, measure the feed against bare metal. With 12 V present, check the terminal, element and earth.",
+   "notes": "No wire colour of this circuit is known: the diagram we have is older than the heated window. Ford puts the 25 A fuse on the relay, at the bonnet release under the dashboard (owner's manual 89). Use it only with the engine running.",
+   "sources": ["owner's manual 37", "owner's manual 89", "catalogue 197", "catalogue 200", "german diagram", "a 1983 GT SP5"]
   },
   {
    "id": "air-conditioning",
@@ -849,17 +849,17 @@
      "name": "Compressor clutch",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"name": "Fuse and relays of the air conditioning", "at": "behind the A/C panel or on the passenger's inner wing"},
       {"wire": "", "loom": ["loom-console"], "sure": "unknown", "source": ""},
       {"part": "ac-controls", "at": "fan switch and thermostat"},
       {"wire": "", "loom": ["loom-dashboard", "loom-bulkhead", "loom-engine-bay-passenger", "loom-alternator"], "sure": "unknown", "source": ""},
-      {"wire": "G", "loom": ["loom-ac-clutch"], "sure": "certain", "source": "photo 162022", "note": "Grey cable with two cores. It joins the alternator's loom below the compressor."},
+      {"wire": "G", "loom": ["loom-ac-clutch"], "sure": "certain", "source": "a 1983 GT SP5", "note": "Grey cable with two cores. It joins the alternator's loom below the compressor."},
       {"part": "ac-pressure-switch", "at": "on top of the compressor"},
-      {"wire": "N", "loom": ["loom-ac-clutch"], "sure": "certain", "source": "photo 162022"},
+      {"wire": "N", "loom": ["loom-ac-clutch"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"part": "ac-clutch"},
-      {"wire": "N", "loom": ["loom-ac-clutch"], "sure": "certain", "source": "photo 162022"},
+      {"wire": "N", "loom": ["loom-ac-clutch"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"earth": "At a screw on the compressor"}
      ]
     },
@@ -873,7 +873,7 @@
      ]
     },
     {
-     "name": "Fan of the condenser, not found on this car",
+     "name": "Condenser fan, if fitted",
      "steps": [
       {"part": "ac-controls", "at": "relay"},
       {"wire": "", "loom": [], "sure": "unknown", "source": ""},
@@ -882,8 +882,8 @@
     }
    ],
    "measure": "Engine running, A/C fan on, coldest setting, leads clear of the belts: measure from each of the two contacts of the pressure switch on the compressor to bare metal. 12 V on both means clutch or its earth, on one only the switch or too little refrigerant, on none the relays, the fuse or the thermostat.",
-   "notes": "No Ford diagram of the air conditioning was found. The owner's manual (page 89) gives a 16 A fuse on the passenger's inner wing above its relay. The parts book lists a 30 A fuse and two 30 A relays behind the panel (pages 227 and 230). The photos show neither. The contacts of the pressure switch are half bare. Ford fits an electric fan in front of the condenser (catalogue 229), but in photos 161833 and 161839 only bare fins stand behind the grille. Look for a cut wire or a loose plug there. Without that fan the air conditioning cools badly in slow traffic.",
-   "sources": ["owner's manual 89", "catalogue 225", "catalogue 226", "catalogue 227", "catalogue 228", "catalogue 229", "catalogue 230", "photos", "general"]
+   "notes": "No Ford diagram of the air conditioning was found. The owner's manual (page 89) gives a 16 A fuse on the passenger's inner wing above its relay. The parts book lists a 30 A fuse and two 30 A relays behind the panel (pages 227 and 230). Ford lists a condenser fan (catalogue 229). Check its wiring. A missing or stalled fan reduces cooling in traffic.",
+   "sources": ["owner's manual 89", "catalogue 225", "catalogue 226", "catalogue 227", "catalogue 228", "catalogue 229", "catalogue 230", "a 1983 GT SP5", "general"]
   },
   {
    "id": "fuel-temperature",
@@ -896,7 +896,7 @@
      "name": "Steady voltage for both gauges",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -926,15 +926,15 @@
       {"part": "temperature-gauge", "at": "right half of the middle dial"},
       {"wire": "B-R", "loom": ["loom-instruments", "loom-dashboard"], "sure": "likely", "source": "manual 270"},
       {"name": "Multiple plug at the bulkhead", "at": "plug A", "node": "plug-bulkhead-a"},
-      {"wire": "", "loom": ["loom-senders"], "sure": "unknown", "source": "", "book": "B-R", "note": "Neither the sender nor its wire shows in any photo."},
+      {"wire": "", "loom": ["loom-senders"], "sure": "unknown", "source": "", "book": "B-R", "note": "Trace the sender wire to its terminal."},
       {"part": "temperature-gauge", "at": "sender low in the engine block"},
       {"earth": "Through the engine block"}
      ]
     }
    ],
    "measure": "If both gauges are wrong, start at fuse 7 and the regulator. If only one is wrong, key out, unplug its sender and measure from the sender's contact to bare metal: 0 ohms or no reading at all means a dead sender.",
-   "notes": "The regulator on the back of the instruments is number 81BR-10804-A from 1981 (catalogue 61). Whether the violet resistance wire still exists on this car isn't known.",
-   "sources": ["diagram", "manual 269", "manual 270", "catalogue 61", "photos", "general"]
+   "notes": "The regulator on the back of the instruments is number 81BR-10804-A from 1981 (catalogue 61).",
+   "sources": ["diagram", "manual 269", "manual 270", "catalogue 61", "a 1983 GT SP5", "general"]
   },
   {
    "id": "rev-counter",
@@ -955,7 +955,7 @@
     }
    ],
    "measure": "Engine idling: about 750 rpm is good. If the needle is dead while the engine runs, look at the wire on the back of the rev counter first.",
-   "notes": "On Ford's older cars the rev counter hangs on the wire that feeds the coil. If that still holds here, a bad contact on its back can stop the engine. With the electronic module and another coil it may have been wired anew.",
+   "notes": "On Ford's older cars the rev counter hangs on the wire that feeds the coil. If that still holds here, a bad contact on its back can stop the engine. After an electronic conversion it may have been wired anew.",
    "sources": ["diagram", "manual 268", "catalogue 61", "general"]
   },
   {
@@ -969,7 +969,7 @@
      "name": "Oil lamp",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -980,7 +980,7 @@
       {"wire": "A-V", "loom": ["loom-instruments", "loom-dashboard"], "sure": "likely", "source": "manual 270"},
       {"name": "Multiple plug at the bulkhead", "at": "plug B", "node": "plug-bulkhead-b"},
       {"wire": "", "loom": ["loom-senders"], "sure": "unknown", "source": "", "book": "A-V"},
-      {"wire": "K", "loom": [], "sure": "certain", "source": "photo 161611", "book": "A-V", "nodes": ["oil-pressure-switch"]},
+      {"wire": "K", "loom": [], "sure": "certain", "source": "a 1983 GT SP5", "book": "A-V", "nodes": ["oil-pressure-switch"]},
       {"part": "oil-pressure-gauge", "at": "small brass switch on the T-piece"},
       {"earth": "Through the engine block"}
      ]
@@ -989,7 +989,7 @@
      "name": "Oil pressure gauge in the console",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -997,24 +997,24 @@
       {"part": "fuse-box", "at": "fuse 7"},
       {"wire": "", "loom": ["loom-dashboard", "loom-console"], "sure": "unknown", "source": ""},
       {"part": "oil-pressure-gauge", "at": "gauge in the console"},
-      {"wire": "", "loom": ["loom-console", "loom-dashboard"], "sure": "unknown", "source": "", "note": "It ends somewhere before the sender. In photos 161611, 161615 and 161617 no wire leaves the sender's rubber cap."},
-      {"part": "oil-pressure-gauge", "at": "large can with the rubber cap, no wire on it"},
+      {"wire": "", "loom": ["loom-console", "loom-dashboard"], "sure": "unknown", "source": "", "note": "Check continuity to the gauge sender."},
+      {"part": "oil-pressure-gauge", "at": "large can with rubber cap"},
       {"earth": "Through the engine block"}
      ]
     },
     {
-     "name": "A loose wire beside that sender",
+     "name": "Example of an added wire near the sender",
      "steps": [
-      {"name": "Cut cable below the coil", "at": "its yellow core"},
-      {"wire": "Y", "loom": ["added-wire-yellow"], "sure": "certain", "source": "photo 161615", "note": "Yellow, in a black sleeve that is coiled up behind the engine."},
-      {"name": "Small black plug, 6 cm beside the sender", "at": "plugged into nothing"}
+      {"name": "Additional cable near the coil", "at": "its yellow core"},
+      {"wire": "Y", "loom": ["added-wire-yellow"], "sure": "certain", "source": "a 1983 GT SP5", "note": "Trace any spare lead before connecting it."},
+      {"name": "Plug near the sender", "at": "confirm its function"}
      ]
     },
     {
      "name": "Voltmeter in the console",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -1027,8 +1027,8 @@
     }
    ],
    "measure": "Key at II, engine off: the red oil lamp must light. If it doesn't, hold the pink wire of the small brass switch on bare engine metal: lamp on means a dead switch, lamp off means bulb, wire or fuse 7.",
-   "notes": "The console's loom is number 83BR-14K024-A from 1983 (catalogue 62), its colours are not known. The owner's manual puts gauge and voltmeter on fuse 7. The gauge can't work as long as its sender has no wire. The loose yellow wire beside it may belong there, but nothing proves it. Measure it before you plug it in. If the red lamp burns while the engine runs, stop the engine at once.",
-   "sources": ["diagram", "manual 270", "catalogue 62", "owner's manual 32", "owner's manual 104", "photos"]
+   "notes": "The console's loom is number 83BR-14K024-A from 1983 (catalogue 62), its colours are not known. The owner's manual puts gauge and voltmeter on fuse 7. If the red lamp burns while the engine runs, stop the engine at once.",
+   "sources": ["diagram", "manual 270", "catalogue 62", "owner's manual 32", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "brake-failure-lamp",
@@ -1041,7 +1041,7 @@
      "name": "Warning",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R", "loom": ["loom-dashboard", "loom-column"], "sure": "likely", "source": "diagram"},
       {"part": "ignition-switch", "at": "red wire, live all the time"},
@@ -1054,8 +1054,8 @@
     }
    ],
    "measure": "Engine running: press the red lamp, it must light. Then hold the wire of the switch in the brake valve on bare metal: the lamp must light without pressing.",
-   "notes": "Ford describes how it behaves: it lights while the starter turns, and when you press it with the engine running (owner's manual 32). No wire colour is known. In photos 161642, 161647 and 151053 no wire can be seen at the switch in the brake valve. Find it first: without it the lamp can't warn.",
-   "sources": ["owner's manual 32", "catalogue 58", "photos"]
+   "notes": "Ford describes how it behaves: it lights while the starter turns, and when you press it with the engine running (owner's manual 32). No wire colour is known.",
+   "sources": ["owner's manual 32", "catalogue 58", "a 1983 GT SP5"]
   },
   {
    "id": "cigar-lighter",
@@ -1068,12 +1068,12 @@
      "name": "Lighter",
      "steps": [
       {"part": "battery", "at": "+ post"},
-      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "photo 151059"},
+      {"wire": "R", "loom": ["loom-battery-plus"], "sure": "certain", "source": "a 1983 GT SP5"},
       {"wire": "", "loom": ["loom-engine-bay-passenger", "loom-bulkhead"], "sure": "unknown", "source": "", "book": "R", "note": "Hidden inside the loom, from the battery's corner to the cabin."},
       {"wire": "R-A", "loom": ["loom-dashboard"], "sure": "likely", "source": "diagram"},
       {"part": "fuse-box", "at": "fuse 1"},
       {"wire": "R", "loom": ["loom-dashboard", "loom-dash-switches"], "sure": "likely", "source": "diagram"},
-      {"name": "Cigar lighter", "at": "above the rocker switches, its knob is missing"},
+      {"name": "Cigar lighter", "at": "above the rocker switches"},
       {"earth": "Through its collar to the dashboard"}
      ]
     },
@@ -1081,14 +1081,14 @@
      "name": "Socket in the console",
      "steps": [
       {"wire": "", "loom": ["loom-console"], "sure": "unknown", "source": ""},
-      {"name": "12 V socket in the console", "at": "with a broken USB charger"},
+      {"name": "12 V socket in the console", "at": "if fitted"},
       {"earth": "Behind the console"}
      ]
     }
    ],
-   "measure": "Key out: measure from the contact at the bottom of the lighter's hole to its metal wall. 12 V is good, then only the heating element is missing.",
-   "notes": "The socket in the console is not Ford's. Where it gets its current from is not known. The USB charger in it has bare contacts.",
-   "sources": ["diagram", "owner's manual 104", "photos"]
+   "measure": "Key out: measure from the contact at the bottom of the lighter's hole to its metal wall. 12 V is good, check the heating element.",
+   "notes": "If a socket has been added, trace its feed and check its fuse. Remove chargers with exposed contacts.",
+   "sources": ["diagram", "owner's manual 104", "a 1983 GT SP5"]
   },
   {
    "id": "radio",
@@ -1111,67 +1111,67 @@
      "steps": [
       {"name": "Radio"},
       {"wire": "", "loom": ["loom-dashboard", "loom-door-driver", "loom-door-passenger", "loom-speakers"], "sure": "unknown", "source": ""},
-      {"name": "Speakers", "at": "one in each door, two on the rear shelf"},
+      {"name": "Speakers", "at": "check door and rear shelf locations"},
       {"wire": "", "loom": ["loom-speakers"], "sure": "unknown", "source": ""},
       {"name": "Radio"}
      ]
     }
    ],
-   "measure": "Pull the radio out and measure in its plug against bare metal. One wire must have 12 V all the time, a second one with the key at I.",
-   "notes": "The radio is a later one with a removable front, and the front is missing. Ford's older cars fed the radio with a yellow and black wire, its lamp with a blue and red one. How this radio is wired is not known.",
-   "sources": ["diagram", "catalogue 211", "catalogue 212", "catalogue 213", "photos"]
+   "measure": "Check the radio maker's pinout. For a unit with a memory feed, pull the radio out and measure in its plug against bare metal. One wire must have 12 V all the time, a second one with the key at I.",
+   "notes": "Ford's older cars fed the radio with a yellow and black wire and its lamp with a blue and red wire. Check the pinout of any replacement radio.",
+   "sources": ["diagram", "catalogue 211", "catalogue 212", "catalogue 213", "a 1983 GT SP5"]
   },
   {
    "id": "added-wires",
-   "name": "Added wires that nobody has traced",
+   "name": "Added wiring on a 1983 GT SP5 (example)",
    "es": "Cables agregados sin identificar",
    "problems": ["fuse-blows", "battery-flat"],
    "live": "unknown",
    "ways": [
     {
-     "name": "Four light blue wires on the fuse box",
+     "name": "Additional feeds from the fuse box",
      "steps": [
       {"part": "fuse-box", "at": "engine side of fuses 1, 2 and 3"},
-      {"wire": "A", "loom": ["added-fuse-box-wires"], "sure": "certain", "source": "photo 161732", "note": "One on fuse 1, two on fuse 2, one on fuse 3."},
-      {"name": "Below the thick air hose", "at": "the end is not seen"}
+      {"wire": "A", "loom": ["added-fuse-box-wires"], "sure": "certain", "source": "a 1983 GT SP5", "note": "Check each added connection against the fuse rating."},
+      {"name": "Additional wiring loom", "at": "trace to the load"}
      ]
     },
     {
      "name": "Red wire on the fuse box",
      "steps": [
       {"part": "fuse-box", "at": "engine side of fuse 7"},
-      {"wire": "R", "loom": ["added-fuse-box-wires"], "sure": "certain", "source": "photo 161732"},
-      {"name": "Below the thick air hose", "at": "the end is not seen"}
+      {"wire": "R", "loom": ["added-fuse-box-wires"], "sure": "certain", "source": "a 1983 GT SP5"},
+      {"name": "Additional wiring loom", "at": "trace to the load"}
      ]
     },
     {
-     "name": "Cut cable below the coil",
+     "name": "Additional cable near the coil",
      "steps": [
-      {"name": "Cabin", "at": "where it starts is not known"},
-      {"wire": "N", "loom": ["added-cables-coil"], "sure": "certain", "source": "photo 161603", "note": "Black cable of 7 mm. Six cores show: green, blue, white and black at its cut end, brown and yellow at a slit in its sheath."},
-      {"name": "Cut end on the wiper motor's cover"}
+      {"name": "Cabin", "at": "trace the supply"},
+      {"wire": "N", "loom": ["added-cables-coil"], "sure": "certain", "source": "a 1983 GT SP5", "note": "Check every core of an added cable before removing it."},
+      {"name": "Cable end near the wiper motor"}
      ]
     },
     {
      "name": "Its brown core",
      "steps": [
-      {"name": "Slit in the cable, below the coil"},
-      {"wire": "M", "loom": ["added-cables-coil"], "sure": "certain", "source": "photo 161606"},
-      {"name": "Double spade connector", "at": "plugged into nothing"}
+      {"name": "Branch from the additional cable"},
+      {"wire": "M", "loom": ["added-cables-coil"], "sure": "certain", "source": "a 1983 GT SP5"},
+      {"name": "Double spade connector", "at": "check for exposed contacts"}
      ]
     },
     {
      "name": "Its yellow core",
      "steps": [
-      {"name": "Slit in the cable, below the coil"},
-      {"wire": "Y", "loom": ["added-wire-yellow"], "sure": "certain", "source": "photo 161606", "note": "It runs in 1 m of black sleeve, coiled up twice behind the engine."},
-      {"name": "Small black plug beside the oil pressure sender", "at": "plugged into nothing, photos 161615 and 161617"}
+      {"name": "Branch from the additional cable"},
+      {"wire": "Y", "loom": ["added-wire-yellow"], "sure": "certain", "source": "a 1983 GT SP5", "note": "Trace the sleeve behind the engine."},
+      {"name": "Auxiliary plug near the oil pressure sender", "at": "check the terminal"}
      ]
     }
    ],
-   "measure": "Key out, then at II: measure from each open end to bare metal of the body, also in the brown wire's double spade and in the yellow wire's plug. Near 12 V means a live wire: pull its fuse and insulate the end.",
-   "notes": "None of these wires is Ford's. Going by Ford's diagram, the light blue and red ones sit on the fused side of the box, but those fuses are too big now. The car once ran on gas, a GNC sticker on the windscreen shows it (photo 161443). Such a system has its own cables, and the one below the coil may be left over from it. No end of it in the engine bay is connected, so once you have found that all its cores are dead, it can come out. The bare hole it comes through needs a grommet in any case: a second cable runs through it.",
-   "sources": ["photos", "general"]
+   "measure": "With the key out, then at II, measure each disconnected wire against the body. Near 12 V means a live wire. Isolate the supply and insulate the end.",
+   "notes": "Check whether added feeds are fused. Insulate exposed terminals before reconnecting the battery. A former GNC conversion can leave spare wiring. Identify and isolate each circuit before removing unused cables. Fit grommets wherever cables pass through sheet metal.",
+   "sources": ["a 1983 GT SP5", "general"]
   }
  ]
 }

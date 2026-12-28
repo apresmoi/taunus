@@ -4,8 +4,13 @@ import styles from './Menu.module.css';
 
 const CloseContext = createContext<() => void>(() => {});
 
+/** For something in a menu that closes it, such as a link. */
+export function useCloseMenu(): () => void {
+  return useContext(CloseContext);
+}
+
 /** A button that opens a short list of choices. `lit` marks it while something in the list is switched on. */
-export function Menu({ name, lit = false, children }: { name: string; lit?: boolean; children: ReactNode }) {
+export function Menu({ name, lit = false, align, children }: { name: ReactNode; lit?: boolean; align?: 'right'; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const place = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -32,7 +37,7 @@ export function Menu({ name, lit = false, children }: { name: string; lit?: bool
       </button>
       {open && (
         <CloseContext value={() => setOpen(false)}>
-          <div className={styles.choices}>{children}</div>
+          <div className={classes(styles.choices, align && styles[align])}>{children}</div>
         </CloseContext>
       )}
     </div>

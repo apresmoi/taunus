@@ -8,7 +8,6 @@ import { useCar } from '../../cars/car';
 import { BookSheetContext } from '../../features/books/BookSheet';
 import BookView from '../../features/books/BookView';
 import { addressOf, BOOKS, type BookName, placeIn } from '../../features/books/places';
-import { Tabs } from '../../ui/Tabs';
 import styles from './BooksPage.module.css';
 
 export function BooksPage() {
@@ -24,20 +23,20 @@ export function BooksPage() {
   if (!available.length) return <Lost />;
   if (!book) return <Navigate to={addressOf(car, available[0], null)} replace />;
   return (
-    <main className={styles.page}>
-      <TopBar className={styles.bar}>
-        <Tabs label="Books" className={styles.books} tabs={available.map((name) => ({ to: addressOf(car, name, null), name: BOOKS[name].short }))} />
-      </TopBar>
-      <Suspense fallback={<Loading>{`Loading the ${BOOKS[book].name.toLowerCase()}…`}</Loading>}>
-        <BookSheetContext value={null}>
-          <BookView
-            key={book}
-            book={book}
-            place={place}
-            onMove={(next) => navigate(addressOf(car, book, next), { replace: next?.page === place?.page })}
-          />
-        </BookSheetContext>
-      </Suspense>
-    </main>
+    <>
+      <TopBar />
+      <main className={styles.page}>
+        <Suspense fallback={<Loading>{`Loading the ${BOOKS[book].name.toLowerCase()}…`}</Loading>}>
+          <BookSheetContext value={null}>
+            <BookView
+              key={book}
+              book={book}
+              place={place}
+              onMove={(next) => navigate(addressOf(car, book, next), { replace: next?.page === place?.page })}
+            />
+          </BookSheetContext>
+        </Suspense>
+      </main>
+    </>
   );
 }

@@ -187,10 +187,10 @@ function ChangeView({ change }: { change: Change }) {
       {change.sure === 'likely' && <p className="quiet">Likely, but the photos alone do not prove it.</p>}
       {fords.length > 0 && <Legend />}
       <h4>On your car</h4>
-      {change.picture && <Picture file={`alignment/${change.picture}`} />}
+      {change.picture && <Picture file={`private/alignment/${change.picture}`} />}
       <p>{change.now}</p>
       <h4>What Ford fitted</h4>
-      {change.reference && <Picture file={`alignment/${change.reference}`} />}
+      {change.reference && <Picture file={`private/alignment/${change.reference}`} />}
       <p>{change.ford}</p>
       {change.reference && car.has.photos && <p className="quiet">The picture shows an unrestored GT SP of 1983.</p>}
       {change.asNew && <p className="quiet">The car is shown here as it left the factory.</p>}

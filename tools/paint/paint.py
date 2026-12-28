@@ -418,7 +418,7 @@ def paint(group, shots):
     say(f"{group}: looking for what the photos show")
     model = car.model_file(group)
     source, studio = hashlib.sha256(model.read_bytes()).hexdigest(), Studio(shots)
-    sources = [model, cameras.FILE, *sorted(fit.FOLDER.glob("*.npz")), car.PAINT / "photos.json", *(car.here / f"{name}.py" for name in ("car", "light", "paint", "seen", "spots", "unfold"))]
+    sources = [model, cameras.FILE, *sorted(fit.FOLDER.glob("*.npz")), car.PHOTOGRAPHED / "photos.json", *(car.here / f"{name}.py" for name in ("car", "light", "paint", "seen", "spots", "unfold"))]
     copies = [light.flat_file(shot.time) for shot in shots if light.flat_file(shot.time).exists()]
     found, small = kept(f"{group}-shapes", sources, lambda: look(studio, group))
     rusty, places = kept(f"{group}-rust", sources, lambda: look_for_rust(studio, group))

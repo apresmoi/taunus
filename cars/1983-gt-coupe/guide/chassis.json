@@ -190,8 +190,8 @@
       "id": "gearbox",
       "name": "Gearbox",
       "es": "Caja de cambios (caja de quinta)",
-      "does": "Five forward gears and reverse. Fourth goes straight through, fifth lets the engine turn slower on the road.",
-      "where": "Under the console, behind the engine. The gear knob shows five gears, so the manual's chapter on the four-speed box fits only in part.",
+      "does": "Manual gearboxes have four or five forward gears and reverse. Fourth is direct. Fifth, if fitted, lowers engine speed on the road.",
+      "where": "Under the console, behind the engine. Check the gearbox type before using the four-speed manual.",
       "model": [
         "gearbox-case",
         "gearbox-cover",
@@ -347,7 +347,7 @@
       "name": "Engine mounts",
       "es": "Tacos (patas) de motor",
       "does": "Two rubber blocks that carry the engine and soak up its shaking.",
-      "where": "Left and right of the engine, on the front crossmember. In the photos both are cracked all over.",
+      "where": "Left and right of the engine, on the front crossmember.",
       "photo": {
         "time": "161932",
         "x": 0.225,
@@ -388,7 +388,7 @@
       "name": "Propeller shaft",
       "es": "Cardan (árbol de transmisión)",
       "does": "Carries the power from the gearbox to the rear axle.",
-      "where": "Under the middle of the car, in the tunnel. On this car it's one plain tube. Ford's drawing and the manual show two halves with a bearing in the middle.",
+      "where": "In the tunnel under the floor. Ford used two halves with a centre bearing. A one-piece replacement has no centre bearing.",
       "model": [
         "propshaft"
       ],
@@ -413,8 +413,8 @@
       "id": "flexible-coupling",
       "name": "Flexible coupling",
       "es": "Manchón (acople elástico)",
-      "does": "A thick rubber ring that softens the jerks between the gearbox and Ford's two-piece propeller shaft. The shaft of this car isn't Ford's, so it may have a metal joint there instead.",
-      "where": "Just behind the gearbox, if there is one. The photos don't show that end of the shaft.",
+      "does": "A thick rubber ring that softens the jerks between the gearbox and Ford's two-piece propeller shaft.",
+      "where": "Just behind the gearbox, if there is one.",
       "catalogue": [
         {
           "page": 127,
@@ -430,8 +430,8 @@
       "id": "centre-bearing",
       "name": "Centre bearing",
       "es": "Soporte central (cojinete) de cardan",
-      "does": "Holds the middle of Ford's two-piece propeller shaft in a rubber ring. This car doesn't have one: its shaft is a single tube.",
-      "where": "On Ford's drawing it sits under the floor, about halfway along the shaft. In the photos there's nothing.",
+      "does": "Holds the middle of Ford's two-piece propeller shaft in a rubber ring.",
+      "where": "On Ford's drawing it sits under the floor, about halfway along the shaft.",
       "catalogue": [
         {
           "page": 127,
@@ -465,7 +465,7 @@
       "name": "Universal joints",
       "es": "Crucetas",
       "does": "Let the propeller shaft bend while it turns.",
-      "where": "One at the rear axle, and probably one behind the gearbox, where the photos show nothing. The shaft isn't Ford's, so measure the old joint before you buy a new one.",
+      "where": "Look at the axle flange and follow the shaft forwards. Check whether the gearbox end has a rubber coupling or a metal joint. Measure each joint before buying.",
       "catalogue": [
         {
           "page": 127,
@@ -542,7 +542,7 @@
       "name": "Axle filler plug",
       "es": "Tapón de llenado del diferencial",
       "does": "Closes the hole for filling and checking the oil.",
-      "where": "In the middle of the axle's rear cover, right behind the stabiliser bar. The photo shows a dark, damp patch round it.",
+      "where": "In the middle of the axle's rear cover, right behind the stabiliser bar.",
       "photo": {
         "time": "162549",
         "x": 0.515,
@@ -655,7 +655,7 @@
       "name": "Brake pedal",
       "es": "Pedal de freno",
       "does": "Pushes the rod of the brake booster. A spring pulls it back.",
-      "where": "The middle one of the three pedals. Keep the floor around it clear: in a photo a jar of air freshener stands by the driver's seat and could roll under it.",
+      "where": "The middle pedal on a manual car. Keep the floor clear of loose objects.",
       "photo": {
         "time": "162330",
         "x": 0.755,
@@ -837,7 +837,7 @@
       "name": "Brake pressure valve",
       "es": "Válvula de control de freno",
       "does": "Shares the pressure between front and rear, so that the rear wheels don't lock first. Pipes from both halves of the brakes meet here.",
-      "where": "The metal block with five pipes on the driver's inner wing, below the brake master cylinder. In the photos it has yellow crumbs on it, perhaps dried brake fluid.",
+      "where": "The metal block with five pipes on the driver's inner wing, below the brake master cylinder.",
       "photo": {
         "time": "161642",
         "x": 0.309,
@@ -859,8 +859,8 @@
       "id": "brake-pipe-joint",
       "name": "Pipe joint on the master cylinder",
       "es": "Unión del caño de freno en la bomba",
-      "does": "Joins a brake pipe to the master cylinder. Somebody has put two brass adapters in between.",
-      "where": "On the outer side of the master cylinder, towards the wing, at the outlet nearer to the brake booster. In the photos its steel nut is badly rusted and a dark, shiny crust sits round the upper adapter.",
+      "does": "Joins a brake pipe to the master cylinder.",
+      "where": "On the outer side of the master cylinder, towards the wing, at the outlet nearer to the brake booster.",
       "photo": {
         "time": "161642",
         "x": 0.469,
@@ -1025,7 +1025,7 @@
           "source": "manual 336"
         },
         {
-          "what": "Width of the pads for this car, as the makers list them. The 78 mm ones are for older cars",
+          "what": "Width of the pads for the later brakes, as the makers list them. The 78 mm ones are for older cars",
           "value": "about 98 mm",
           "source": "general"
         },
@@ -1334,7 +1334,7 @@
     },
     {
       "id": "power-steering-pump",
-      "name": "Power steering pump",
+      "name": "Power steering pump (if fitted)",
       "es": "Bomba de dirección hidráulica",
       "does": "Makes the oil pressure that helps you turn the wheel.",
       "where": "Front of the engine on the driver's side, in a black housing beside the distributor.",
@@ -1368,7 +1368,7 @@
     },
     {
       "id": "power-steering-reservoir",
-      "name": "Power steering reservoir and cap",
+      "name": "Power steering reservoir and cap (if fitted)",
       "es": "Depósito y tapa de la dirección hidráulica",
       "does": "Holds the fluid. Its cap says: fill to proper level, do not overfill, use approved fluid.",
       "where": "The black box round the power steering pump, with a black screw cap on top.",
@@ -1417,9 +1417,9 @@
     },
     {
       "id": "power-steering-belt",
-      "name": "Power steering belt and pulley",
+      "name": "Power steering belt and pulley (if fitted)",
       "es": "Correa y polea de la dirección hidráulica",
-      "does": "Drives the pump from the engine. The belt in the photo is marked AVX13x1100.",
+      "does": "Drives the pump from the engine.",
       "where": "At the front of the engine on the driver's side, right behind the radiator.",
       "photo": {
         "time": "161957",
@@ -1444,7 +1444,7 @@
     },
     {
       "id": "steering-hoses",
-      "name": "Power steering hoses",
+      "name": "Power steering hoses (if fitted)",
       "es": "Mangueras de la dirección hidráulica",
       "does": "One takes the fluid to the steering rack under high pressure, the other brings it back.",
       "where": "From the pump down the driver's side to the steering rack.",
@@ -1743,7 +1743,7 @@
       "id": "rear-shock-absorbers",
       "name": "Rear shock absorbers",
       "es": "Amortiguadores traseros",
-      "does": "Stop the rear from bouncing after a bump. In the photos they look fairly new.",
+      "does": "Stop the rear from bouncing after a bump.",
       "where": "The slanted silver tubes behind the rear axle.",
       "photo": {
         "time": "162544",
@@ -1807,7 +1807,7 @@
       "id": "tyres",
       "name": "Tyres",
       "es": "Cubiertas (neumáticos)",
-      "does": "The only thing that touches the road. The front one in the photo is an old Pirelli P400.",
+      "does": "The only thing that touches the road.",
       "where": "On all four wheels.",
       "model": [
         "tyre"
@@ -1999,7 +1999,7 @@
           ],
           "good": "It bites about halfway up and doesn't slip any more. Keep watching it.",
           "bad": "It bites only near the top and slips, although the free play is right. The linings are used up or the pressure plate is weak.",
-          "fix": "Take the gearbox out. Renew the disc, the pressure plate and the release bearing in one go. Ask for the pressure plate of the 2.3 SP. Look at the flywheel for cracks and blue spots.",
+          "fix": "Take the gearbox out. Renew the disc, the pressure plate and the release bearing in one go. On the SP ask for the pressure plate of the 2.3 SP. Look at the flywheel for cracks and blue spots.",
           "care": "",
           "source": [
             "general",
@@ -2033,11 +2033,11 @@
             "Look with a torch at its pivot and at the cable's end on top of it."
           ],
           "good": "It goes to the floor and doesn't wobble. The cable sits straight in its hook, and nothing hangs in the way.",
-          "bad": "The mat is in the way, the pivot wobbles or the cable has half jumped off. In the photos a thin loose wire also hangs down beside this pedal.",
-          "fix": "Fix the mat so that it can't slide, and tie the loose wire up. Renew the plastic bushes or the cable.",
+          "bad": "The mat is in the way, the pivot wobbles or the cable has half jumped off.",
+          "fix": "Fix the mat so that it can't slide, and tie any loose wires up. Renew the plastic bushes or the cable.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 143"
           ]
         },
@@ -2144,7 +2144,7 @@
         "a los saltos"
       ],
       "stop": "",
-      "first": "Judder comes from something that can move but shouldn't, or from a clutch that grabs. Start with the rubber mounts: both engine mounts are cracked in your photos.",
+      "first": "Judder comes from something that can move but shouldn't, or from a clutch that grabs. Start with the rubber mounts.",
       "checks": [
         {
           "id": "engine-mounts",
@@ -2159,7 +2159,7 @@
           "fix": "Renew both blocks. Hold the engine up with the jack and a wide piece of wood under the oil sump while they are out.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
-            "photos",
+            "general",
             "catalogue 165"
           ]
         },
@@ -2201,12 +2201,12 @@
           "name": "Is the front joint of the propeller shaft sound?",
           "part": "flexible-coupling",
           "do": [
-            "Look just behind the gearbox: a rubber ring with bolts, or a metal joint. The photos don't show which one this car has.",
+            "Look just behind the gearbox: a rubber ring with bolts, or a metal joint.",
             "Turn the shaft a little to and fro and watch the joint."
           ],
           "good": "The rubber is whole and its bolts are tight, or the metal joint has no play.",
           "bad": "Cracks run out from the bolts, a bolt has room to move, or the metal joint has play.",
-          "fix": "Renew it before it breaks. A broken one lets the shaft thrash about under the floor. The shaft isn't Ford's, so measure the old part first.",
+          "fix": "Renew it before it breaks. A broken one lets the shaft thrash about under the floor. Measure the old part first.",
           "care": "",
           "source": [
             "general",
@@ -2357,10 +2357,9 @@
           ],
           "good": "The lever stands free in every gear.",
           "bad": "Something pushes it. The car's shaking then does the rest.",
-          "fix": "Trim or refit the gaiter and the rubber boot. The leather gaiter in the photos doesn't look original.",
+          "fix": "Trim or refit the gaiter and the rubber boot.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -2393,10 +2392,10 @@
           ],
           "good": "The rubber is whole and gives only a little.",
           "bad": "The rubber is torn or parted from the metal. When you pull or lift off, the gearbox moves and the lever stays behind.",
-          "fix": "Renew the worn blocks. Both engine mounts are cracked in your photos.",
+          "fix": "Renew the worn blocks.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
-            "photos",
+            "general",
             "catalogue 165"
           ]
         },
@@ -2496,7 +2495,7 @@
           ],
           "good": "The oil reaches the lower edge of the hole or stands just below it.",
           "bad": "You can't reach it, or it is black and thick like honey. Cold, thick oil makes every gear stiff.",
-          "fix": "Fill with gear oil SAE 75W-90 or 80W of class GL-4 until it stands at the lower edge. Don't take GL-5: it eats the bronze synchroniser rings. The box holds about 1.9 litres in all. The 1.10 litres in the manual are for the four-speed box.",
+          "fix": "For the four-speed box the manual gives 1.10 litres of SAE 90 hypoid oil (page 150). Fill the five-speed box with gear oil SAE 75W-90 or 80W of class GL-4 until it stands at the lower edge. Don't take GL-5: it eats the bronze synchroniser rings. The box holds about 1.9 litres in all.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
             "general",
@@ -2582,11 +2581,12 @@
           ],
           "good": "The oil reaches the lower edge of the hole or just below. A fine grey shimmer is normal.",
           "bad": "The level is low, or you feel chips of metal.",
-          "fix": "Low: fill with gear oil SAE 75W-90 or 80W of class GL-4 up to the lower edge and find the leak. Don't take GL-5: it eats the bronze synchroniser rings. Chips: the box has to be opened soon.",
+          "fix": "For the four-speed box the manual gives 1.10 litres of SAE 90 hypoid oil (page 150). If the five-speed box is low, fill with gear oil SAE 75W-90 or 80W of class GL-4 up to the lower edge and find the leak. Don't take GL-5: it eats the bronze synchroniser rings. Chips: the box has to be opened soon.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
             "general",
-            "catalogue 325"
+            "catalogue 325",
+            "manual 150"
           ]
         },
         {
@@ -2665,11 +2665,12 @@
           ],
           "good": "It reaches the lower edge of the hole or just below.",
           "bad": "It is lower.",
-          "fix": "Fill with gear oil SAE 75W-90 or 80W of class GL-4 up to the lower edge. Don't take GL-5: it eats the bronze synchroniser rings. A box that runs dry is ruined within a few kilometres.",
+          "fix": "For the four-speed box the manual gives 1.10 litres of SAE 90 hypoid oil (page 150). Fill the five-speed box with gear oil SAE 75W-90 or 80W of class GL-4 up to the lower edge. Don't take GL-5: it eats the bronze synchroniser rings. A box that runs dry is ruined within a few kilometres.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
             "general",
-            "catalogue 325"
+            "catalogue 325",
+            "manual 150"
           ]
         },
         {
@@ -2683,7 +2684,7 @@
           ],
           "good": "Dry, and the shaft has hardly any room to move.",
           "bad": "Oil runs out round the shaft. If the shaft also moves, the bush behind the seal is worn too.",
-          "fix": "Mark how the shaft sits on the axle flange. Undo the four bolts there and hold the shaft up. Pull it out of the gearbox to the rear and close the hole with a plug. Then renew the seal, and compare it with the old one before you fit it.",
+          "fix": "On a two-piece shaft, mark both halves and support the centre bearing before undoing its mount. Mark how the shaft sits on the axle flange. Undo the four bolts there and hold the shaft up. Pull it out of the gearbox to the rear and close the hole with a plug. Then renew the seal, and compare it with the old one before you fit it.",
           "care": "After the drive the exhaust beside the gearbox is hot.",
           "source": [
             "manual 183",
@@ -2787,7 +2788,7 @@
           ],
           "good": "No movement and no dust.",
           "bad": "You can see or feel movement, or reddish dust comes out. The joint is worn.",
-          "fix": "Mark how the shaft sits and fit a new joint. Measure the old one first, because the shaft isn't Ford's. A driveshaft workshop does it in an hour and can balance the shaft.",
+          "fix": "Mark how the shaft sits and fit a new joint. Measure the old one first to match the shaft fitted. A driveshaft workshop does it in an hour and can balance the shaft.",
           "care": "",
           "source": [
             "general",
@@ -2853,11 +2854,11 @@
             "Push the engine to each side at the top."
           ],
           "good": "The rubber is whole.",
-          "bad": "A block is torn or the engine jumps. Both are already cracked in your photos.",
+          "bad": "A block is torn or the engine jumps.",
           "fix": "Renew the engine mounts in pairs.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 165"
           ]
         },
@@ -2981,19 +2982,18 @@
         },
         {
           "id": "angles",
-          "name": "Do both joints bend by the same angle?",
-          "part": "propeller-shaft",
+          "name": "Are the shaft joints and supports aligned?",
+          "part": "centre-bearing",
           "do": [
-            "Look whether the forks at both ends of the shaft lie in the same plane.",
+            "On a one-piece shaft, check that the end forks lie in the same plane. On a two-piece shaft, check the centre bearing and its rubber support for play or tears.",
             "Look at the gearbox mount and at the bushes of the rear arms. If they have sunk, the angles change.",
             "Did it start after work on the shaft? Undo it at the axle, turn it half a turn and bolt it on again."
           ],
-          "good": "The forks line up, and the mounts are whole. Measured in the photos the shaft bends by about 2° at the gearbox and 5° at the axle. On a shaft in one piece they should be nearly equal, so have a workshop measure them.",
-          "bad": "The forks are turned against each other, or a mount has sunk.",
+          "good": "On a one-piece shaft the forks line up and the joint angles are nearly equal. A two-piece shaft should turn smoothly without movement at the centre support.",
+          "bad": "The forks are turned against each other, or a mount has sunk. A rough centre bearing or split support can also cause vibration.",
           "fix": "Renew sunken mounts first. Then have a driveshaft workshop set the angles and balance the shaft.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         }
@@ -3039,13 +3039,12 @@
             "Feel for the oil with a finger."
           ],
           "good": "The oil reaches the lower edge of the hole.",
-          "bad": "It stands lower. The photo shows a damp patch round this plug, so some oil may be gone.",
+          "bad": "It stands lower.",
           "fix": "Top up with Ford BAC9AZ-19580-A/C (hypoid gear oil, SAE 90, GL-5; full axle holds 1.1 litres) until it reaches the hole. Ford fills the axle for life, so only top up unless it is opened for repair. Then look for the leak.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
             "owner's manual 106",
             "owner's manual 97",
-            "photos",
             "general",
             "catalogue 131"
           ]
@@ -3114,7 +3113,7 @@
         "aceite en la campana"
       ],
       "stop": "Don't drive if a rear wheel is wet inside. Oil on the brake linings takes away that brake.",
-      "first": "The photos show a damp patch round the filler plug on the axle's rear cover. Start there and check the level at the same time. Then clean the axle, drive a day and see where it gets wet first.",
+      "first": "Start at the filler plug on the rear cover and check the level. Clean the axle, drive for a day and look for fresh oil.",
       "checks": [
         {
           "id": "plug",
@@ -3130,7 +3129,7 @@
           "fix": "Take it out, clean the thread, wind PTFE tape round it and tighten it.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
-            "photos",
+            "general",
             "catalogue 131"
           ]
         },
@@ -3237,7 +3236,9 @@
         "pedal bajo",
         "pedal goes to the floor",
         "freno esponjoso",
-        "aire en los frenos"
+        "aire en los frenos",
+        "soft pedal",
+        "pedal esponjoso"
       ],
       "stop": "Don't drive until you know why. A pedal that sinks today can go to the floor at the next stop.",
       "first": "Press the pedal hard with the engine off and hold it. If it sinks slowly, fluid is escaping or the master cylinder leaks inside. If it is springy, there is air in the pipes, and if pumping lifts it, the rear shoes sit too far from the drums.",
@@ -3265,16 +3266,15 @@
           "name": "Is the pipe joint on the master cylinder wet?",
           "part": "brake-pipe-joint",
           "do": [
-            "Engine off. Find the two brass adapters on the outer side of the master cylinder and wipe them dry.",
+            "Engine off. Wipe the pipe joint and any adapters on the master cylinder dry.",
             "A helper presses the pedal hard for one minute.",
             "Touch the joint all round with white paper."
           ],
-          "good": "The paper stays dry. Look again every week, because the steel nut is badly rusted in the photos.",
+          "good": "The paper stays dry.",
           "bad": "The paper gets damp. The joint leaks, and it can give way. Don't drive.",
-          "fix": "Have a brake shop renew the pipe and the adapters. Don't turn the rusted nut yourself: it can twist the pipe off. Then the brakes must be bled. Afterwards pump the pedal until it is firm, and try the brakes at walking pace before you go on the road.",
+          "fix": "Have a brake shop renew the pipe and any damaged adapters. Don't turn a rusted nut yourself: it can twist the pipe off. Then the brakes must be bled. Afterwards pump the pedal until it is firm, and try the brakes at walking pace before you go on the road.",
           "care": "Wear glasses: if the rusted joint gives way, fluid squirts out. Brake fluid eats paint, so wash off a spill with water at once.",
           "source": [
-            "photos",
             "general",
             "catalogue 153"
           ]
@@ -3401,11 +3401,10 @@
             "Press it by hand and watch the mat."
           ],
           "good": "Nothing is there and the mat stays flat.",
-          "bad": "The mat has slid under it, or something has rolled there. In a photo a jar stands on the driver's floor beside the seat.",
+          "bad": "The mat has slid under it, or something has rolled there.",
           "fix": "Clear the floor. Fix the mat so that it can't slide. Never leave loose things there.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -4129,12 +4128,11 @@
           "fix": "Find the leak first. After the repair the lamp can stay on until the brakes are bled, because the brake pressure valve has moved to one side.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 24",
             "owner's manual 32",
             "owner's manual 77",
-            "owner's manual 105",
-            "general"
+            "owner's manual 105"
           ]
         },
         {
@@ -4150,7 +4148,6 @@
           "fix": "Topping up is no repair. Find the leak.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 148"
           ]
@@ -4160,16 +4157,15 @@
           "name": "Is the pipe joint on the master cylinder wet?",
           "part": "brake-pipe-joint",
           "do": [
-            "Engine off. Find the two brass adapters on the outer side of the master cylinder and wipe them dry.",
+            "Engine off. Wipe the pipe joint and any adapters on the master cylinder dry.",
             "A helper presses the pedal hard for one minute.",
             "Touch the joint all round with white paper."
           ],
-          "good": "The paper stays dry. Look again every week, because the steel nut is badly rusted in the photos.",
+          "good": "The paper stays dry.",
           "bad": "The paper gets damp. The joint leaks, and it can give way. Don't drive.",
-          "fix": "Have a brake shop renew the pipe and the adapters. Don't turn the rusted nut yourself: it can twist the pipe off. Then the brakes must be bled. Afterwards pump the pedal until it is firm, and try the brakes at walking pace before you go on the road.",
+          "fix": "Have a brake shop renew the pipe and any damaged adapters. Don't turn a rusted nut yourself: it can twist the pipe off. Then the brakes must be bled. Afterwards pump the pedal until it is firm, and try the brakes at walking pace before you go on the road.",
           "care": "Wear glasses: if the rusted joint gives way, fluid squirts out. Brake fluid eats paint, so wash off a spill with water at once.",
           "source": [
-            "photos",
             "general",
             "catalogue 153"
           ]
@@ -4183,11 +4179,10 @@
             "Look at the face of the brake booster below it."
           ],
           "good": "Dry paper.",
-          "bad": "Wet paper, or bubbled and eaten paint. In the photos the front of the booster is corroded white low down. Old brake fluid can do that, so look closely here.",
+          "bad": "Wet paper, or bubbled and eaten paint.",
           "fix": "The rear seal of the master cylinder leaks. Renew the cylinder. Afterwards pump the pedal until it is firm, and try the brakes at walking pace before you go on the road.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },
@@ -4212,7 +4207,7 @@
           "name": "Are the pipes and the valve dry?",
           "part": "brake-valve",
           "do": [
-            "Wipe the yellow crumbs off the brake pressure valve on the driver's inner wing, and wipe its five pipe ends dry.",
+            "Wipe any residue off the brake pressure valve on the driver's inner wing, and wipe its five pipe ends dry.",
             "A helper presses the pedal hard for one minute. Touch the valve with white paper.",
             "Follow the pipes under the floor and along the rear axle. Look for rust, above all under the clips."
           ],
@@ -4221,7 +4216,7 @@
           "fix": "Renew the pipe. Hold the other half with a second spanner so that it doesn't twist. Bleed the brakes. Afterwards pump the pedal until it is firm, and try the brakes at walking pace before you go on the road.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
-            "photos",
+            "general",
             "manual 351",
             "manual 353",
             "catalogue 153"
@@ -4291,7 +4286,7 @@
         "dirección hidráulica"
       ],
       "stop": "",
-      "first": "If it is heavy only when parking, start with the tyres. If it is heavy at every speed and to both sides, the belt, the fluid or the pump doesn't help. You can still steer, but with much more force.",
+      "first": "If it is heavy only when parking, start with the tyres. With power steering, check the belt, fluid and pump if both directions are heavy at every speed. With manual steering, skip to the mechanical checks.",
       "checks": [
         {
           "id": "tyres",
@@ -4312,7 +4307,7 @@
         },
         {
           "id": "belt",
-          "name": "Is the power steering belt tight and dry?",
+          "name": "Is the power steering belt tight and dry (if fitted)?",
           "part": "power-steering-belt",
           "do": [
             "Switch the engine off and take the key out.",
@@ -4321,10 +4316,9 @@
           ],
           "good": "It gives about 10 to 15 mm. The flanks are dull and dry.",
           "bad": "It gives more, or it is glassy, cracked or oily. It slips, often with a squeal.",
-          "fix": "Tighten or renew it. The belt in the photo is an AVX13x1100. Clean oil off the pulleys first.",
+          "fix": "Tighten or renew it. Clean oil off the pulleys first.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 190"
           ]
@@ -4343,13 +4337,12 @@
           "fix": "Fill slowly to the mark, never over it. Ford specifies BAC1AZ-19582-C (ATF Type F), total capacity 0.8 litres. Low fluid means a leak: go to that problem.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "owner's manual 69",
             "owner's manual 84",
             "owner's manual 85",
             "owner's manual 97",
-            "owner's manual 107",
-            "general"
+            "owner's manual 107"
           ]
         },
         {
@@ -4489,7 +4482,7 @@
           "fix": "Tighten the four bolts to 4.2 to 6.9 kgm (41 to 68 Nm) and bend the locking tabs. Renew soft rubbers.",
           "care": "The bolts are under the car. Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
-            "photos",
+            "general",
             "manual 313",
             "manual 328",
             "catalogue 181"
@@ -4623,7 +4616,7 @@
         },
         {
           "id": "power-pull",
-          "name": "Does the power steering pull by itself?",
+          "name": "Does the power steering pull by itself (if fitted)?",
           "part": "steering-rack",
           "do": [
             "Put the front on axle stands, so that both wheels hang. Gearbox in neutral, handbrake on.",
@@ -4818,7 +4811,7 @@
         "zumba la dirección"
       ],
       "stop": "",
-      "first": "At the very end of the lock a hiss or groan is normal. Don't hold the wheel there for more than a few seconds, because the pump then works against a closed valve.",
+      "first": "With power steering, at the very end of the lock a hiss or groan is normal. Don't hold the wheel there for more than a few seconds, because the pump then works against a closed valve.",
       "checks": [
         {
           "id": "belt",
@@ -4833,8 +4826,7 @@
           "fix": "Tighten it, or renew it if it shines or has cracks. Belt spray is no repair.",
           "care": "Take the key out before you put a hand near the belts.",
           "source": [
-            "general",
-            "photos"
+            "general"
           ]
         },
         {
@@ -4911,7 +4903,7 @@
     {
       "id": "steering-fluid-loss",
       "area": "Steering",
-      "name": "The power steering loses fluid",
+      "name": "The power steering loses fluid (if fitted)",
       "es": "Pierde líquido la dirección hidráulica",
       "also": [
         "power steering leak",
@@ -4935,7 +4927,7 @@
           "fix": "Take fluid out down to the mark. Renew the cap if it still leaks.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 190"
           ]
         },
@@ -4989,7 +4981,7 @@
           "fix": "Tighten it gently with the right spanner. Renew the seal ring if that doesn't help.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 186"
           ]
         },
@@ -5058,7 +5050,6 @@
           "fix": "Renew all the rubbers in one go. The 2.3 SP has a thicker bar of 18 mm, so ask for its rubbers.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 124"
           ]
@@ -5091,7 +5082,7 @@
           ],
           "good": "The wheel gives a little and nothing knocks.",
           "bad": "A joint opens and closes. Don't drive.",
-          "fix": "Renew the worn joint. The makers sell upper and lower joints on their own, and those on this car look bolted on already. Have the wheel alignment set afterwards.",
+          "fix": "Renew the worn joint. Check whether it bolts on or comes with the arm. Have the wheel alignment set afterwards.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down. Lift the arm only a little. The spring presses on it with great force: never undo a joint or an arm without a spring compressor.",
           "source": [
             "general",
@@ -5130,7 +5121,6 @@
           "fix": "Tighten the nuts. Renew worn rubbers in pairs.",
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down.",
           "source": [
-            "photos",
             "general",
             "catalogue 136",
             "catalogue 138"
@@ -5150,7 +5140,6 @@
           "care": "The pipe stays hot for an hour. Let it cool.",
           "source": [
             "general",
-            "photos",
             "catalogue 174"
           ]
         }
@@ -5212,12 +5201,11 @@
             "Push one rear corner down hard three times and let go.",
             "Look at the silver tubes behind the axle for oil."
           ],
-          "good": "It comes up once and stops. In the photos the rear ones look new and dry.",
+          "good": "It comes up once and stops.",
           "bad": "It swings on, or oil runs down.",
           "fix": "Renew both rear ones. Ford's number for the GT SP is R-AW-2.",
           "care": "",
           "source": [
-            "photos",
             "general",
             "catalogue 138"
           ]
@@ -5234,7 +5222,7 @@
           "fix": "Renew the links and rubbers on both sides. The 2.3 SP has a bar of 18 mm.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 124"
           ]
         },
@@ -5251,7 +5239,7 @@
           "fix": "Renew the bushes on both sides.",
           "care": "",
           "source": [
-            "photos",
+            "general",
             "catalogue 138"
           ]
         },
@@ -5320,7 +5308,6 @@
           "care": "Go under the car only when it stands on axle stands, never on the jack alone. Put them under the front crossmember or under the tubes of the rear axle, clear of the brake pipe. Use firm, level ground and chock the wheels that stay down. A spring is under great force: never undo an arm without a spring compressor.",
           "source": [
             "general",
-            "photos",
             "catalogue 124"
           ]
         },
@@ -5401,11 +5388,10 @@
             "Look for cracks between the blocks."
           ],
           "good": "Less than about ten years old and without cracks.",
-          "bad": "Older, or cracked. The front tyre in the photo is a Pirelli P400, an old pattern, with fine cracks at the edge. Old rubber grips badly in the wet and can burst.",
+          "bad": "Older, or cracked. Old rubber grips badly in the wet and can burst.",
           "fix": "Renew them, however much tread is left. The two on one axle must be equal.",
           "care": "",
           "source": [
-            "photos",
             "general"
           ]
         },

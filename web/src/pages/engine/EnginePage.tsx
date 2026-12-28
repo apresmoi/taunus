@@ -1,12 +1,11 @@
 import { Suspense, use, useLayoutEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Navigate, useNavigate, useParams } from 'react-router';
 import { useStore } from 'zustand';
 import { Lost } from '../../app/Lost';
 import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { fileOf, useCar } from '../../cars/car';
-import { Guide, loadGuide } from '../../data/guide';
-import { GuidePanel } from '../../features/guide/GuidePanel';
+import { type Guide, loadGuide } from '../../data/guide';
 import { PartCard } from '../../features/parts/PartCard';
 import { PhotoDock } from '../../features/photos/PhotoDock';
 import { usePhotoViewer } from '../../features/photos/photo-viewer';
@@ -21,27 +20,29 @@ import styles from './EnginePage.module.css';
 import { ModelList } from './ModelList';
 import { NoiseCard } from './NoiseCard';
 
-const EMPTY_GUIDE = new Guide({ note: '', parts: [], problems: [], findings: [] });
 const LOOKS: { value: Look; name: string }[] = [{ value: 'color', name: 'Colour' }, { value: 'surface', name: 'Surface' }];
 const TABS = [
-  { value: 'diagnose', name: 'Diagnose' },
-  { value: 'parts', name: 'Parts' },
   { value: 'noises', name: 'Noises' },
+  { value: 'parts', name: 'Parts' },
 ] as const;
 const HINT = {
   mouse: 'Drag to turn, scroll to zoom, Shift-drag to move, double-click to centre. Click a part to see its name.',
-  touch: 'Drag to turn, pinch to zoom, two fingers to move, double-tap to centre. Tap a part to see its name.',
+  touch: 'Drag to turn, pinch to zoom, two fingers to move, double-tap to centre. Tap a part to see its name.',
 };
 
+/** A photographic scan of the owner's engine bay, with where its noises come from. */
 export function EnginePage() {
   const car = useCar();
+  const { '*': place = '' } = useParams();
+  // The diagnosis was here once. Now it is with the whole car.
+  if (place.startsWith('diagnose')) return <Navigate to={`/${car.id}/${place}`} replace />;
   return car.has.scan ? <Engine key={car.id} /> : <Lost />;
 }
 
 function Engine() {
   const car = useCar();
   useTitle('Engine bay');
-  const guide = car.has.guide ? use(loadGuide(car)) : EMPTY_GUIDE;
+  const guide = use(loadGuide(car));
   const layer = useRef<HTMLDivElement>(null);
   const { host, viewer, covers, photoCovers, failure, used } = usePhotoViewer('3D model of the engine bay', (canvas, model, photos) =>
     new BayViewer(canvas, layer.current!, model, photos, {
@@ -68,88 +69,43 @@ function Controls({ viewer, photoCovers, guide, used }: { viewer: BayViewer; pho
   const car = useCar();
   const navigate = useNavigate();
   const { '*': place = '' } = useParams();
-  const [section, item, seen] = place.split('/');
-  const tab = TABS.find(({ value }) => value === section)?.value ?? null;
-  const problem = tab === 'diagnose' && item !== 'seen' ? guide.problems.find(({ id }) => id === item) : undefined;
-  const finding = tab === 'diagnose' && item === 'seen' ? guide.findings.find(({ id }) => id === seen) : undefined;
-  const { look, parts, chosen, described, noises, viewpoints, photo, noiseError } = useStore(viewer.state);
-  const noise = tab === 'noises' ? (item ? noises.find(({ id }) => id === item) : noises[0]) : undefined;
-  const firstNoise = noises[0];
-  const noiseProblem = noise && guide.problems.find(({ id }) => id === noise.id);
-  const problemNoise = problem && noises.find(({ id }) => id === problem.id);
-  const part = described ?? guide.parts.find(({ name }) => name === chosen?.name);
-  const [openedGuide, setOpenedGuide] = useState(false);
+  const [section, item] = place.split('/');
+  const { look, parts, chosen, noises, viewpoints, photo, noiseError } = useStore(viewer.state);
+  const tab = section === 'parts' || !noises.length ? 'parts' : 'noises';
+  const noise = tab === 'noises' ? (noises.find(({ id }) => id === item) ?? noises[0]) : undefined;
+  const problem = noise && guide.problems.find(({ id }) => id === noise.id);
+  const part = guide.parts.find(({ name }) => name === chosen?.name);
   const [noiseDetails, setNoiseDetails] = useState(true);
-  if (tab === 'diagnose' && !openedGuide) setOpenedGuide(true);
-  const path = `/${car.id}/engine`;
-  const go = (next = '') => navigate(next ? `${path}/${next}` : path);
-  const openProblem = (id: string) => go(`diagnose/${id}`);
-  const openNoise = (id: string) => go(`noises/${id}`);
+  const go = (next: string) => navigate(`/${car.id}/${next}`);
+  const openNoise = (id: string) => go(`engine/noises/${id}`);
 
   useLayoutEffect(() => viewer.choosePart(null), [place, viewer]);
-  useLayoutEffect(() => {
-    viewer.showParts(tab === 'parts');
-    if (tab !== 'diagnose') viewer.showSuspects([], null);
-  }, [tab, viewer]);
-
-  useLayoutEffect(() => viewer.showFinding(finding), [finding, viewer]);
+  useLayoutEffect(() => viewer.showParts(tab === 'parts'), [tab, viewer]);
   useLayoutEffect(() => { void viewer.showNoise(noise ?? null, tab === 'noises'); }, [noise, tab, viewer]);
-  const touchHint = tab === null;
   return (
     <>
-      <PhotoDock viewpoints={viewpoints} photo={photo} photoCovers={photoCovers} onPhoto={(index) => viewer.visit(index)} onClose={() => viewer.closePhoto()} hint={HINT} hintOn={!used && tab !== 'diagnose'} hintOnNarrow={touchHint} shade />
+      <PhotoDock viewpoints={viewpoints} photo={photo} photoCovers={photoCovers} onPhoto={(index) => viewer.visit(index)} onClose={() => viewer.closePhoto()} hint={HINT} hintOn={!used} hintOnNarrow={false} shade />
       <CoversContext value={photoCovers}>
         <TopBar edge="top">
+          <Segments label="Show on the model" options={TABS.filter(({ value }) => value === 'parts' || noises.length)} value={tab} onChange={(next) => go(`engine/${next}`)} />
           <Segments label="Show the model in" options={LOOKS} value={look} onChange={(next) => viewer.setLook(next)} />
-          <Segments
-            label="Show on the model"
-            options={TABS.filter(({ value }) => value === 'parts' || (value === 'diagnose' ? guide.problems.length || guide.findings.length : firstNoise))}
-            value={tab}
-            onChange={(next) => {
-              if (next === tab) go();
-              else if (next === 'noises' && firstNoise) openNoise(firstNoise.id);
-              else go(next);
-            }}
-          />
           <button className={styles.reset} type="button" aria-label="Reset view" onClick={() => viewer.reset()}>
-            <span className="long">Reset view</span><span className="short" aria-hidden="true">↺</span>
+            ↺
           </button>
         </TopBar>
       </CoversContext>
-      <div className={styles.panels} data-photo={photo !== null} data-guide={tab === 'diagnose'}>
-        {openedGuide && (
-          <div hidden={tab !== 'diagnose'}>
-            <GuidePanel
-              guide={guide}
-              problem={problem}
-              finding={finding}
-              onProblem={({ id }) => openProblem(id)}
-              onFinding={({ id }) => go(`diagnose/seen/${id}`)}
-              onList={() => go('diagnose')}
-              onPart={(part) => viewer.describePart(part)}
-              onSuspects={(suspects, current) => viewer.showSuspects(suspects, current)}
-              extra={problemNoise && <button className={styles.listen} type="button" onClick={() => openNoise(problemNoise.id)}>Hear it, and see where it comes from</button>}
-            />
-          </div>
-        )}
-        <div hidden={tab !== 'parts'}>
-          <ModelList
-            label="Parts"
-            entries={parts}
-            chosen={chosen}
-            onChoose={(part) => viewer.choosePart(part, true)}
-            onPoint={(part) => viewer.pointAtPart(part)}
-          />
-        </div>
-        <div hidden={tab !== 'noises'}>
+      <div className={styles.panels} data-photo={photo !== null}>
+        {tab === 'parts' ? (
+          <ModelList label="Parts" entries={parts} chosen={chosen} onChoose={(one) => viewer.choosePart(one, true)} onPoint={(one) => viewer.pointAtPart(one)} />
+        ) : (
           <ModelList label="Noises" entries={noises} chosen={noise} onChoose={({ id }) => openNoise(id)}>
             {car.has.microphones && (
-              <button type="button" className={styles.more} onClick={() => navigate(`/${car.id}/microphones`)}>
+              <button type="button" className={styles.more} onClick={() => go('microphones')}>
                 Where the microphones were ›
               </button>
             )}
           </ModelList>
-        </div>
+        )}
         {noise && (
           <NoiseCard
             noise={noise}
@@ -157,19 +113,13 @@ function Controls({ viewer, photoCovers, guide, used }: { viewer: BayViewer; pho
             error={noiseError}
             open={noiseDetails}
             onToggle={() => setNoiseDetails(!noiseDetails)}
-            onCause={noiseProblem && (() => openProblem(noiseProblem.id))}
+            onCause={problem && (() => go(`diagnose/${problem.id}`))}
           />
         )}
-        {part && tab !== 'noises' && (
+        {part && tab === 'parts' && (
           <div className={styles.part}>
             <Suspense>
-              <PartCard
-                part={part}
-                guide={guide}
-                over={tab === 'diagnose'}
-                onClose={() => viewer.choosePart(null)}
-                onProblem={({ id }) => openProblem(id)}
-              />
+              <PartCard part={part} guide={guide} onClose={() => viewer.choosePart(null)} onProblem={({ id }) => go(`diagnose/${id}`)} />
             </Suspense>
           </div>
         )}

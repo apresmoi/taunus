@@ -1,15 +1,17 @@
-import { type ReactNode, useLayoutEffect, useRef } from 'react';
+import { type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { classes } from './classes';
 import { useCover } from './covers';
+import { isNarrow } from './narrow';
 import styles from './Panel.module.css';
 
 /**
  * The panel along the left side: a list, or something out of it. `place` names what is open, and is empty for the
- * list. That comes back as far down as it was left.
+ * list. That comes back as far down as it was left. On a narrow window it takes the lower half, or all of it.
  */
 export function SidePanel({ label, place = '', children }: { label: string; place?: string; children: ReactNode }) {
   const panel = useRef<HTMLElement>(null);
-  const cover = useCover('left', panel);
+  const [full, setFull] = useState(false);
+  const cover = useCover(full && isNarrow() ? undefined : 'left', panel);
   const scrolled = useRef(0);
   useLayoutEffect(() => {
     panel.current!.scrollTop = place ? 0 : scrolled.current;
@@ -19,10 +21,14 @@ export function SidePanel({ label, place = '', children }: { label: string; plac
       ref={cover}
       className={classes(styles.panel, styles.side)}
       aria-label={label}
+      data-size={full ? 'full' : 'half'}
       onScroll={() => {
         if (!place) scrolled.current = panel.current!.scrollTop;
       }}
     >
+      <button type="button" className={styles.size} onClick={() => setFull(!full)}>
+        {full ? 'Show it on the car' : 'Read on the whole screen'}
+      </button>
       {children}
     </section>
   );
@@ -40,7 +46,8 @@ export function Back({ onClick, children }: { onClick: () => void; children: Rea
 /** A card on the right side, about one thing. `over` puts it over the side panel on a narrow window. */
 export function Card({ label, over = false, onClose, children }: { label: string; over?: boolean; onClose?: () => void; children: ReactNode }) {
   return (
-    <section ref={useCover()} className={classes(styles.panel, styles.card, over && styles.over)} aria-label={label}>
+    // On a narrow window it lies at the bottom, and what it is about has to show above it.
+    <section ref={useCover(isNarrow() ? 'bottom' : undefined)} className={classes(styles.panel, styles.card, over && styles.over)} aria-label={label}>
       {onClose && (
         <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
           ×

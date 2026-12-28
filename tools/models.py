@@ -5,11 +5,12 @@ Usage: python tools/models.py [--without group,group] [models-folder] [target-fo
 Collects the groups described in cars/<id>/models/FORMAT.md into models/ of the car's files for the website:
 models.json with what is known about the parts, and their shapes as web/pack.mjs packs them. How single parts look
 that their material's name does not tell is in cars/<id>/paint/looks.json. On the owner's computer private/models/ gets
-a copy of its own, which stays out of the public repository: it also has the parts in models/own, and the owner's
-photos on the groups that tools/paint has laid them on. tools/sight.py adds from where each part can be seen, which
-takes half a minute. Reports parts without a node, nodes without a description and groups that are not there yet.
+the original groups, the comparison shapes, the parts in mine/own and the owner's photos. The public car uses
+ford/as-built.json where available. tools/sight.py checks visibility separately for each car. Reports parts without
+a node, nodes without a description and groups that are not there yet.
 """
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -18,9 +19,10 @@ import struct
 import subprocess
 import sys
 import tempfile
+from fnmatch import fnmatchcase
 from pathlib import Path
 
-from places import ABOUT, HERE, MODELS, PAINT, PUBLISHED, ROOT
+from places import ABOUT, HERE, MINE, MODELS, PAINT, PUBLISHED, ROOT
 
 parser = argparse.ArgumentParser(description="Put the 3D models of the car's parts on the website.")
 parser.add_argument("--without", default="", help="groups to leave out, such as unfinished ones: front,systems")
@@ -114,10 +116,36 @@ def texture(group):
     return packed
 
 
+def split_shaft(drive):
+    """The coupling turns with the gearbox. Each tube turns about its own pair of joints."""
+    turns = drive["turns"]
+    turns["propshaft-coupling"] = turns.pop("propshaft-slip-yoke")
+    joints = drive["universal-joints"]
+    middle = joints.pop("propshaft-joint-front")
+    front = middle["centre"]
+    middle["centre"] = [-0.018989, 0.225297, -0.305588]
+    middle["partner"] = "propshaft-front"
+    joints["propshaft-joint-middle"] = middle
+    for end, a, b in [("front", front, middle["centre"]), ("rear", middle["centre"], joints["propshaft-joint-rear"]["centre"])]:
+        axis = "propshaft-" + end
+        delta = [y - x for x, y in zip(a, b)]
+        length = sum(x * x for x in delta) ** 0.5
+        drive["axes"][axis] = {"point": a, "direction": [x / length for x in delta]}
+        turns[axis] = {**turns["propshaft"], "axis": axis}
+    # Drive.crossOf uses this axis for the forks on the rear tube.
+    turns["propshaft"]["axis"] = "propshaft-rear"
+
+
 def publish(folder, groups):
     """Writes the list of these groups and parts, and packs their shapes."""
+    plans = target / folder / "apart.json"
+    kept = plans.read_bytes() if plans.exists() else None
     shutil.rmtree(target / folder, ignore_errors=True)
     (target / folder).mkdir(parents=True)
+    if kept:
+        plans.write_bytes(kept)
+    factory = source / "ford/as-built.json"
+    spec = json.loads(factory.read_text()) if folder != PRIVATE and factory.exists() else {"omit": [], "parts": {}}
     found = {"groups": [], "parts": []}
     models = []
     for group, (title, model, described) in groups.items():
@@ -128,12 +156,19 @@ def publish(folder, groups):
             entry["paint"] = f"{folder}/{group}.bc7"
             shutil.copy(texture(group), target / entry["paint"])
         found["groups"].append(entry)
-        models.append({"id": group, "model": str(model)})
-        found["parts"] += [{"node": name, "group": group, **part, **looks_of(group, name, part, paint)} for name, part in described["parts"].items()]
+        omit = [name for name in described["parts"] if any(fnmatchcase(f"{group}/{name}", pattern) for pattern in spec["omit"])]
+        models.append({"id": group, "model": str(model), "omit": omit})
+        found["parts"] += [{"node": name, "group": group, **part, **looks_of(group, name, part, paint)} for name, part in described["parts"].items() if name not in omit]
         if group == "engine":
             found["motion"] = described.get("motion")  # how it runs, for web/src/viewer/car/motion.mjs
         if group == "drivetrain":
-            found["drive"] = with_wheels(described["motions"])  # how it turns in each gear, for web/src/viewer/car/drive.ts
+            found["drive"] = with_wheels(copy.deepcopy(described["motions"]))  # how it turns in each gear, for web/src/viewer/car/drive.ts
+    take = {key: part for key, part in spec["parts"].items() if part["group"] in groups}
+    if take:
+        models.append({"model": str(source / "ford/ford.glb"), "take": take})
+        found["parts"].extend({**part, **looks_of(part["group"], part["node"], part, None)} for part in take.values())
+        if "drive" in found:
+            split_shaft(found["drive"])
     for part in found["parts"]:
         other, nodes = STAND_INS.get(part["group"], ("", []))
         if part["node"] in nodes and other in groups:
@@ -142,9 +177,12 @@ def publish(folder, groups):
         found["base"] = {"car": json.loads(ABOUT.read_text())["base"], **json.loads(fits.read_text())}
     if stripes := stripes_of(groups):
         found["stripes"] = stripes
-    if (fords := source / "ford/ford.json").exists():  # what Ford fitted where this car has something else
+    if folder == PRIVATE and (fords := source / "ford/ford.json").exists():  # what Ford fitted where this car has something else
+        shutil.copy(fords.with_suffix(".glb"), target / folder / "ford.glb")
         parts = json.loads(fords.read_text())["parts"]
-        found["fords"] = {"file": "models/ford.glb", "parts": [{"node": node, **{key: part[key] for key in ("name", "change", "exact", "source")}} for node, part in parts.items()]}
+        found["fords"] = {"file": f"{folder}/ford.glb", "parts": [{"node": node, **{key: part[key] for key in ("name", "change", "exact", "source")}} for node, part in parts.items()]}
+    for part in found["parts"]:
+        part.pop("source", None)  # that is for who works on the models. The website only says how exact a part is
     (target / folder / "models.json").write_text(json.dumps(found, ensure_ascii=False))
     with tempfile.NamedTemporaryFile("w", suffix=".json") as listed:
         json.dump({"groups": models}, listed)
@@ -155,8 +193,9 @@ def publish(folder, groups):
 
 groups = {}
 for group, title in {**GROUPS, OWN: "Alarm"}.items():
-    models = sorted((source / group).glob("*.glb"))
-    description = source / group / f"{group}.json"
+    folder = MINE / OWN if group == OWN else source / group
+    models = sorted(folder.glob("*.glb"))
+    description = folder / f"{group}.json"
     if not models or not description.exists() or group in unfinished:
         if not (HERE / "fits.json").exists():  # or it comes from another car
             print(f"{group}: not there yet")
@@ -173,15 +212,9 @@ for group, title in {**GROUPS, OWN: "Alarm"}.items():
     groups[group] = title, models[0], described
     print(f"{group}: {len(described['parts'])} parts, {triangles} triangles, {models[0].stat().st_size / 1e6:.1f} MB")
 
-plans = target / "models/apart.json"  # from tools/apart.py, which runs after this
-kept = plans.read_text() if plans.exists() else None
 found = publish("models", {group: described for group, described in groups.items() if group != OWN})
-if kept:
-    plans.write_text(kept)
-if (source / "ford/ford.glb").exists():
-    shutil.copy(source / "ford/ford.glb", target / "models/ford.glb")
 if OWN in groups or (source / "painted").exists():
-    found = publish(PRIVATE, groups)
+    publish(PRIVATE, groups)
 
 subprocess.run([sys.executable, ROOT / "tools/sight.py"], check=True)  # from where each part can be seen
 if not (HERE / "guide").exists():

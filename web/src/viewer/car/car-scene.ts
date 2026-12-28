@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { beltRunner, place } from './motion.mjs';
 import type { Change, Piece as Crooked } from '../../data/alignment';
 import { loadJson } from '../../data/json';
+import { type Borrowed, borrows } from '../../data/parts';
 import { easeInOut } from '../camera/flying';
 import { finishOf } from '../look/finishes';
 import { Floor } from '../look/floor';
@@ -48,7 +49,7 @@ interface Models {
   /** What Ford fitted where this car has something else. `change` is what was changed, as in alignment.ts. */
   fords?: { file: string; parts: FordPart[] };
   /** Another car that it shares parts with, and patterns for group/part that tell which of them. */
-  base?: { car: string; fits: string[]; not: string[] };
+  base?: Borrowed;
   /** Painted bands and panels that some versions of it have. */
   stripes?: Zone[];
 }
@@ -281,20 +282,20 @@ export class CarScene {
 
   /**
    * `folder` has the files of the car, and `list` is the one among them that names its parts. The files with their
-   * shapes are beside that. `onProgress` gets a share from 0 to 1. The car can be drawn after this, and gets finer
+   * shapes are beside that, and so are the parts diagrams if it has any. `onProgress` gets a share from 0 to 1. The car can be drawn after this, and gets finer
    * while more is loading: `onFiner` is called then.
    */
-  async load(folder: string, list: string, onProgress: (share: number) => void, onFiner: () => void, signal: AbortSignal) {
+  async load(folder: string, list: string, hasPlans: boolean, onProgress: (share: number) => void, onFiner: () => void, signal: AbortSignal) {
     const beside = `${folder}${list.slice(0, list.lastIndexOf('/') + 1)}`;
     const own = await loadJson<Models>(`${folder}${list}`);
     const { base } = own;
     // What it shares with another car comes from there.
     const theirs = `${folder}../${base?.car}/models/`;
-    const [fits, not] = [base?.fits, base?.not].map((patterns = []) => patterns.map((pattern) => new RegExp(pattern)));
-    const shared = ({ group, name }: NodeEntry) => fits.some((some) => some.test(`${group}/${name}`)) && !not.some((some) => some.test(`${group}/${name}`));
+    const isLent = base ? borrows(base) : () => false;
+    const shared = ({ group, name }: NodeEntry) => isLent(group, name);
     const [pack, layout, other, sight] = await Promise.all([
       Pack.open([{ folder: beside }, ...(base ? [{ folder: theirs, keep: shared }] : [])]),
-      own.fords ? Apart.load(`${folder}models/apart.json`) : Apart.none(),
+      hasPlans ? Apart.load(`${beside}apart.json`) : Apart.none(),
       base ? loadJson<Models>(`${theirs}models.json`) : null,
       loadJson<Sight>(`${beside}sight.json`),
     ]);
@@ -315,7 +316,7 @@ export class CarScene {
     this.floor = new Floor(this.daylight);
     this.scene.add(this.floor.mesh);
     const ownGroups = new Set(own.groups.map(({ id }) => id));
-    const lent = (other?.parts ?? []).filter((part) => shared({ group: part.group, name: part.node }));
+    const lent = (other?.parts ?? []).filter(({ group, node }) => isLent(group, node));
     this.addParts([...own.groups, ...(other?.groups ?? []).filter(({ id }) => !ownGroups.has(id))], [...own.parts, ...lent]);
     this.crowd.setSight(Array.from({ length: sight.ways }, (_, i) => evenly(i, sight.ways)), this.patches.map((patch) => {
       const part = this.partOf.get(patch);
@@ -542,9 +543,10 @@ export class CarScene {
     this.dress();
   }
 
-  /** Shows one group on its own, with the rest of the car as glass. */
-  setFocus(group: Group | null) {
+  /** Shows one group on its own, with the rest of the car as glass, or without it. */
+  setFocus(group: Group | null, bare = false) {
     this.focus = group;
+    this.bare = bare;
     this.dress();
     this.arrange();
   }
@@ -598,7 +600,7 @@ export class CarScene {
       const doubled = part.standIn && this.focus?.id !== part.group;
       const laidAside = this.looseHidden && (this.looseness(part) === 1 || this.looseness(assembly) === 1);
       const absent = (this.places !== null && this.places(part) === null) || (part.versions !== undefined && !part.versions.includes(this.version ?? part.versions[0]));
-      piece.shown = !doubled && !laidAside && !absent && (special !== null || !((bodywork && this.body === 'off') || clutter));
+      piece.shown = !doubled && !laidAside && !absent && !(foreign && this.bare) && (special !== null || !((bodywork && this.body === 'off') || clutter));
       looks.set(piece, { special, veil });
     }
     let edged = false;
@@ -622,6 +624,8 @@ export class CarScene {
   }
 
   private edged = false;
+  /** Whether nothing is shown around the group that is on its own. */
+  private bare = false;
 
   /** The edges of see-through things are only loaded once there are any. They hang on the middle level. */
   private async loadEdges() {
@@ -771,6 +775,15 @@ export class CarScene {
   nextOff(part: CarPart): CarPart | Assembly {
     const { assembly } = this.pieces.get(part)!;
     return assembly && !this.isLoose(assembly) ? assembly : part;
+  }
+
+  /** The assembly with this main part, and everything that belongs to it. The main part comes first. */
+  whole(main: string): { assembly: Assembly; parts: CarPart[] } | null {
+    const pieces = [...this.pieces.values()];
+    const assembly = pieces.find(({ part, assembly: its }) => its?.main === main && part.node === main)?.assembly;
+    if (!assembly) return null;
+    const parts = pieces.filter((piece) => piece.assembly === assembly).map(({ part }) => part);
+    return { assembly, parts: parts.sort((one, other) => Number(other.node === main) - Number(one.node === main)) };
   }
 
   isLoose(what: CarPart | Assembly): boolean {

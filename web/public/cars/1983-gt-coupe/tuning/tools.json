@@ -3,7 +3,7 @@
   "checkedOn": "2026-12-26",
   "currency": "ARS",
   "notes": [
-    "First replace the cracked petrol hose and use the gauge you have. Borrow a compression tester or buy it first. Borrow the timing light and multimeter if you can. The project guide says they may already be available.",
+    "Replace any cracked petrol hoses first. Borrow a compression tester or buy it first. Borrow a timing light and multimeter if possible.",
     "Prices are snapshots in Argentine pesos, before delivery or welding. Stock and payment discounts can change.",
     "Use a workshop for one-off leak-down, exhaust restriction, fuel volume, regulated alternator load and four-gas tests. Get a written reading while the car is warm."
   ],
@@ -51,10 +51,10 @@
       "id": "vacuum-gauge",
       "name": "Manifold vacuum gauge",
       "es": "Vacuómetro",
-      "priority": "use-existing",
+      "priority": "borrow-or-buy",
       "spec": "Gauge that reads to about 30 inHg, tees and snug manifold-vacuum hose.",
       "avoid": "An instrument whose needle is too damped to show flicks. Applying petrol to a vacuum-only gauge.",
-      "value": "Already owned. Use it for leaks, needle patterns and provisional idle mixture.",
+      "value": "Use it for leaks, needle patterns and provisional idle mixture.",
       "offers": [
         {
           "shop": "Bosquetec",
@@ -126,7 +126,7 @@
       "priority": "borrow-or-shop",
       "spec": "About 0–100 or 0–150 psi with a legible hot-idle scale, hot-oil-rated hose and an exact sender-thread adapter.",
       "avoid": "Forcing an NPT adaptor into a different thread. Broad scales with very coarse low readings.",
-      "value": "Worth borrowing now if the steady knock remains. Pay for a verified reading if the warning light or dash gauge is suspect.",
+      "value": "Worth borrowing now if a steady knock persists. Pay for a verified reading if the warning light or dash gauge is suspect.",
       "offers": [
         {
           "shop": "Herramientas Pergamino",
@@ -206,7 +206,7 @@
       "priority": "borrow-or-shop",
       "spec": "Hall-effect DC current clamp, zero function and 100 A range or above for alternator output. Confirm jaw clearance.",
       "avoid": "AC-only clamps, or using the meter in series. A 100 A clamp can saturate on starter current.",
-      "value": "Skip buying for this car unless you will reuse it. Voltage and cable drop show most faults.",
+      "value": "Skip buying unless you will reuse it. Voltage and cable drop show most faults.",
       "offers": [
         {
           "shop": "Lega Electrónica",
@@ -285,7 +285,7 @@
       "priority": "borrow-or-buy",
       "spec": "Adjustable emissivity, small spot at the working distance and range to about 400 °C or more.",
       "avoid": "Pointing at shiny metal and treating the result as exhaust-gas or coolant temperature.",
-      "value": "Useful for this four-pipe header and thermostat housing. A contact thermocouple is another option for comparison.",
+      "value": "Useful for separate exhaust pipes and the thermostat housing. A contact thermocouple is another option for comparison.",
       "offers": [
         {
           "shop": "Compel",

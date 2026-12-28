@@ -3,7 +3,8 @@
 
 import { MathUtils, Sphere, Vector3 } from 'three';
 import { nodesOf, type Step } from '../../data/circuits';
-import type { Finding, GuidePart } from '../../data/guide';
+import type { GuidePart } from '../../data/guide';
+import type { Finding } from '../../data/mine';
 import type { Side } from '../camera/orbit';
 import type { Mark } from '../names/marks';
 import type { CarPart } from './car-scene';

@@ -1,6 +1,6 @@
 """Find the places in 3D that spots in the photos belong to.
 
-Usage: python tools/spots.py            adds "spot" and "place" to cars/<id>/inspection/*.json
+Usage: python tools/spots.py            adds "spot" and "place" to cars/<id>/mine/inspection/*.json
        python tools/spots.py <time> <x> <y>        prints both for one spot in one photo
 
 "spot" is on the scan of the engine bay, in its own coordinates, for photos of the engine. A finding
@@ -19,7 +19,7 @@ import trimesh
 from scipy.spatial.transform import Rotation
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 
-from places import HERE, MODELS, PRIVATE, PUBLISHED
+from places import MINE, MODELS, PRIVATE, PUBLISHED
 
 sys.path.insert(0, str(MODELS))
 from frame import level_to_car, scan_to_car  # noqa: E402
@@ -39,7 +39,7 @@ def cameras(file):
 def rays(kind):
     if kind == "scan":
         return RayMeshIntersector(trimesh.load(PRIVATE / "scan/engine-bay.glb", force="mesh", process=False))
-    files = sorted(path for path in MODELS.glob("*/*.glb") if path.parent.name not in ("painted", "generated", "own"))
+    files = sorted(path for path in MODELS.glob("*/*.glb") if path.parent.name not in ("painted", "generated"))
     if not files:
         return None
     return RayMeshIntersector(trimesh.util.concatenate([trimesh.load(file, force="mesh", process=False) for file in files]))
@@ -110,7 +110,7 @@ if __name__ == "__main__":
         time, x, y = sys.argv[1:]
         print(locate([{"time": time, "x": float(x), "y": float(y)}]))
         sys.exit()
-    for file in sorted((HERE / "inspection").glob("*.json")):
+    for file in sorted((MINE / "inspection").glob("*.json")):
         inspection = json.loads(file.read_text())
         for finding in inspection["findings"]:
             if "photos" not in finding:  # heard in a recording, so somebody has given its place

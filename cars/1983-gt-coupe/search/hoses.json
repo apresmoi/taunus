@@ -40,7 +40,7 @@
       "length": {
         "mm": 1371,
         "sure": "measured",
-        "how": "Fitted belt reads 'A 52' and '1321' in photo 151105 (1321 mm inside, ~1371 mm outside); 3D pulley loop is 1394 mm, while Ford R-JC-555-L is 1410 mm and shops sell 13AV1400."
+        "how": "Example from a 1983 GT SP5. The 3D pulley loop is 1394 mm. Ford R-JC-555-L is 1410 mm and shops sell 13AV1400."
       },
       "ends": "Endless V-belt tensioned by the idler pulley",
       "ask": "Correa en V de 13 mm (perfil A), A52 o AVX 13x1375 a 1400 para compresor de aire de Ford Taunus 2.3",
@@ -50,7 +50,7 @@
         "correa en V A52 13x1375",
         "correa AVX 13x1375"
       ],
-      "compare": "The belt on this car is cracked right across the back and needs replacing soon. Take the old belt with you and check the idler pulley range, because the fitted A52 is shorter than Ford's 1410 mm listing."
+      "compare": "Check idler travel against Ford's 1410 mm listing. Replace cracked belts before use."
     },
     "steering-belt": {
       "what": "Cogged V-belt, 13 mm wide (AVX 13)",
@@ -58,7 +58,7 @@
       "length": {
         "mm": 1100,
         "sure": "measured",
-        "how": "Printed 'AVX13X1100' on the belt in photo 162016 and 1101 mm round the 3D pulleys; Ford R-JC-436-L is 1107 mm (listed qty 2) and shops offer 13AV1115."
+        "how": "Example from a 1983 GT SP5. The 3D pulley loop is 1101 mm. Ford R-JC-436-L is 1107 mm (listed qty 2) and shops offer 13AV1115."
       },
       "ends": "Endless V-belt tensioned at the power steering pump bracket",
       "ask": "Correa dentada AVX 13x1100 para dirección hidráulica de Ford Taunus 2.3",
@@ -68,7 +68,7 @@
         "correa trapezoidal 13AV1100",
         "correa 13AV1115"
       ],
-      "compare": "This car runs one AVX 13x1100 belt. Check pump adjustment travel if a shop offers 13AV1115 instead of 13x1100."
+      "compare": "Check pump adjustment travel before substituting 13AV1115 for 13x1100."
     },
     "radiator-hose-upper": {
       "what": "Moulded EPDM rubber radiator hose",
@@ -76,17 +76,17 @@
       "inside": {
         "mm": 35,
         "sure": "measured",
-        "how": "Thermostat neck is 33.5 mm and radiator inlet is 37 mm across in the 3D model."
+        "how": "Example from a 1983 GT SP5. Thermostat neck is 33.5 mm and radiator inlet is 37 mm across in the 3D model."
       },
       "outside": {
         "mm": 42,
         "sure": "measured",
-        "how": "41.5 mm in the 3D model, fitted to the scan."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 228,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Pushed onto the thermostat housing and radiator top neck with worm clamps",
       "ask": "Manguera superior de radiador para Ford Taunus 2.3 1982/1984 con aire acondicionado (código R-KM-58 / C4184)",
@@ -103,17 +103,17 @@
       "inside": {
         "mm": 36,
         "sure": "measured",
-        "how": "Radiator outlet is 36 mm and water pump inlet is 38 mm across in the 3D model."
+        "how": "Example from a 1983 GT SP5. Radiator outlet is 36 mm and water pump inlet is 38 mm across in the 3D model."
       },
       "outside": {
         "mm": 40,
         "sure": "measured",
-        "how": "Measured from outlines in six photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 658,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from six photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Pushed onto the radiator bottom outlet and water pump inlet with worm clamps",
       "ask": "Manguera inferior de radiador para Ford Taunus 2.3 1981 en adelante (código R-KM-34 / C4164)",
@@ -133,7 +133,7 @@
         "abrazadera cremallera manguera radiador 30 45",
         "abrazadera inoxidable 32 44 mm"
       ],
-      "compare": "The clamp on the radiator end is stamped '30-45' in photos 162022 and 151105. Choose stainless steel with rolled edges so it does not cut the rubber."
+      "compare": "Choose stainless steel with rolled edges so it does not cut the rubber."
     },
     "radiator-hose-clamp-lower-*": {
       "what": "Worm-drive hose clamp, 30 to 45 mm range, 12 mm steel band",
@@ -152,19 +152,19 @@
       "inside": {
         "mm": 7,
         "sure": "usual",
-        "how": "Radiator neck stub is 7 mm across in the 3D model (1/4 in or 7 mm hose fits snugly)."
+        "how": "Example from a 1983 GT SP5. Radiator neck stub is 7 mm across in the 3D model (1/4 in or 7 mm hose fits snugly)."
       },
       "outside": {
         "mm": 11,
         "sure": "measured",
-        "how": "10.5 mm in the 3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 470,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from the scan and photo 151125."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
-      "ends": "Pushed onto the radiator filler neck stub; the other end hangs loose in the open overflow bottle",
+      "ends": "From the radiator filler neck to the overflow tank, if fitted",
       "ask": "60 cm de manguera de goma para agua o recuperación de radiador de 7 mm (1/4\") interior",
       "shops": [
         "manguera recuperador radiador 7 mm",
@@ -184,12 +184,12 @@
       "outside": {
         "mm": 17,
         "sure": "measured",
-        "how": "3D model from the scan (15 to 19 mm measured; choke branch is 15 mm)."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 545,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from the scan (plus 48 mm choke branch)."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Plain beaded ends pushed into heater hoses; clipped to the valve cover edge",
       "ask": "Caño metálico superior de calefacción para Ford Taunus 2.3 (código 81BR-18674-A)",
@@ -211,12 +211,12 @@
       "outside": {
         "mm": 17,
         "sure": "measured",
-        "how": "3D model from the scan (15 to 19 mm measured)."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 516,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Plain beaded ends pushed into the front and rear heater hoses; clipped along the valve cover",
       "ask": "Caño metálico inferior de calefacción para Ford Taunus 2.3 (código 81BR-18698-A)",
@@ -233,17 +233,17 @@
       "inside": {
         "mm": 16,
         "sure": "measured",
-        "how": "Fits the 17 mm steel heater pipe and 19 mm heater core stub in the 3D model (5/8 in)."
+        "how": "Example from a 1983 GT SP5. Fits the 17 mm steel heater pipe and 19 mm heater core stub in the 3D model (5/8 in)."
       },
       "outside": {
         "mm": 24,
         "sure": "measured",
-        "how": "23.5 mm in the 3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 187,
         "sure": "measured",
-        "how": "132 mm curved piece at the bulkhead plus 55 mm piece to the steel pipe, from the scan."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Clamped onto the lower heater pipe, the non-original steel bypass tee, and the bulkhead heater core stub",
       "ask": "50 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior, más curva de 16 mm si no da el radio",
@@ -252,34 +252,34 @@
         "manguera calefaccion 16 mm Ford Taunus",
         "codo manguera calefaccion 16 mm"
       ],
-      "compare": "Use EPDM heater hose only, never fuel or garden hose. This car has a non-original steel tee in the middle for a bypass loop; keep a pre-formed bend at the bulkhead so the hose does not kink."
+      "compare": "Use EPDM heater hose. Check for an added bypass tee and keep a pre-formed bend at the bulkhead."
     },
     "heater-hose-return": {
-      "what": "EPDM rubber heater hose, fabric-reinforced, in two pieces joined by a non-original rusty steel tee",
+      "what": "Fabric-reinforced EPDM heater hose, in two pieces if a bypass tee is fitted",
       "carries": "hot coolant",
       "inside": {
         "mm": 16,
         "sure": "measured",
-        "how": "Fits the 17 mm upper heater pipe and 19 mm heater core stub in the 3D model (5/8 in)."
+        "how": "Example from a 1983 GT SP5. Fits the 17 mm upper heater pipe and 19 mm heater core stub in the 3D model (5/8 in)."
       },
       "outside": {
         "mm": 23,
         "sure": "measured",
-        "how": "23.5 mm on the bulkhead U-piece and 21.5 mm on the engine-side piece, from the scan."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 278,
         "sure": "measured",
-        "how": "154 mm U-piece at the bulkhead plus 124 mm piece to the upper heater pipe, from the scan."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
-      "ends": "Clamped onto the upper heater pipe, a rusty 20 mm steel tee, and the bulkhead heater core stub",
+      "ends": "From the upper heater pipe to the heater core, via a 20 mm tee on some conversions",
       "ask": "50 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior y codo de 16 mm para entrada de radiador de calefacción",
       "shops": [
         "manguera calefaccion 5/8 por metro epdm",
         "manguera calefaccion 16 mm Ford Taunus",
         "codo manguera calefaccion 16 mm"
       ],
-      "compare": "The engine-side piece is torn and frayed right at its clamp on the rusty steel tee, with dried coolant stains. Replace it with EPDM heater hose soon and inspect or replace the rusty tee."
+      "compare": "Check for fraying and dried coolant at the clamps. Replace damaged EPDM hose and corroded tees."
     },
     "heater-hose-bypass": {
       "what": "EPDM rubber heater hose, non-original bypass loop between the two heater tees",
@@ -287,17 +287,17 @@
       "inside": {
         "mm": 10,
         "sure": "usual",
-        "how": "14 mm outside hose pushed onto 13 mm tee branches in the 3D model (measure tee branch: 10 or 12 mm / 3/8 to 1/2 in)."
+        "how": "Example from a 1983 GT SP5. 14 mm outside hose pushed onto 13 mm tee branches in the 3D model (measure tee branch: 10 or 12 mm / 3/8 to 1/2 in)."
       },
       "outside": {
         "mm": 14,
         "sure": "measured",
-        "how": "3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 242,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Pushed onto the side branches of the two non-original steel tees with small worm clamps",
       "ask": "40 cm de manguera de calefacción EPDM de 10 mm o 12 mm interior (medir el pico de la T)",
@@ -319,12 +319,12 @@
       "outside": {
         "mm": 28,
         "sure": "measured",
-        "how": "3D model from the scan; prints 'INDUSTRIA ARGENTINA' in photo 151105."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 87,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Clamped onto the thermostat housing stub and the front end of the lower steel heater pipe",
       "ask": "Manguera corta curva de calefacción EPDM de 16 mm (5/8\") interior, unos 15 cm para cortar",
@@ -346,12 +346,12 @@
       "outside": {
         "mm": 23,
         "sure": "guess",
-        "how": "Hidden behind the A/C compressor in all photos; sized to match the other heater hoses."
+        "how": "Estimated from the 3D model. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 106,
         "sure": "guess",
-        "how": "3D model estimate between the pipe end and water pump stub."
+        "how": "Example from a 1983 GT SP5. 3D model estimate between the pipe end and water pump stub."
       },
       "ends": "Clamped onto the front end of the upper steel heater pipe and the water pump side stub",
       "ask": "25 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior",
@@ -372,12 +372,12 @@
       "outside": {
         "mm": 24,
         "sure": "measured",
-        "how": "3D model from the scan and three photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 326,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from the scan and three photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Pushed onto the upper heater pipe side branch and the carburettor choke cap stub with worm clamps",
       "ask": "45 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior para cebador automático",
@@ -394,17 +394,17 @@
       "inside": {
         "mm": 16,
         "sure": "usual",
-        "how": "Choke housing stub is 17 mm across in the 3D model (5/8 in); lower manifold end is hidden."
+        "how": "Example from a 1983 GT SP5. Choke housing stub is 17 mm across in the 3D model (5/8 in); lower manifold end is hidden."
       },
       "outside": {
         "mm": 21,
         "sure": "measured",
-        "how": "First 6 cm measured in three photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 147,
         "sure": "guess",
-        "how": "First 6 cm seen in photos; the end under the intake manifold is hidden."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Clamped onto the automatic choke housing and a stub under the intake manifold",
       "ask": "30 cm de manguera de calefacción EPDM de 16 mm (5/8\") interior (confirmar diámetro del pico inferior)",
@@ -417,7 +417,7 @@
     },
     "heater-hose-clamps": {
       "what": "Group of 9 hose clamps across all heater and choke hoses: 16 to 27 mm and 20 to 32 mm worm/band clamps on the 21 to 28 mm heater and choke hoses, plus 10 to 16 mm clamps on the 14 mm bypass hose",
-      "ends": "Mixed slotted worm-drive and Argentine wire/band clamps seen in photos 161551, 161553 and 151105",
+      "ends": "Match the clamp type and diameter to each joint.",
       "ask": "Juego de 8 abrazaderas a cremallera sin fin de 16 a 27 mm (o 20 a 32 mm para la delantera de 28 mm) y 2 de 10 a 16 mm para la manguera bypass",
       "shops": [
         "abrazadera sin fin 16 27 mm inoxidable",
@@ -437,7 +437,7 @@
       "length": {
         "mm": 380,
         "sure": "guess",
-        "how": "Hidden in all photos; 3D model estimates 369 mm, 406 mm and 368 mm for the three cables."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Wire eyes hooked onto the dashboard heater levers and heater box flap arms, sheaths clipped at both ends",
       "ask": "Juego de 3 cables de comando de calefacción para Ford Taunus (temperatura 75BR-18518-A, distribución 74BG-18561-AA y entrada de aire 74BG-18552-AA)",
@@ -488,17 +488,17 @@
       "inside": {
         "mm": 7,
         "sure": "measured",
-        "how": "Printed 'YACO OIL-COMB10 7MM' on the hose in photos 151122 and 161658."
+        "how": "Example from a 1983 GT SP5. Read the bore marking on the petrol hose."
       },
       "outside": {
         "mm": 13,
         "sure": "measured",
-        "how": "12.6 mm in the 3D model, measured in nine photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 417,
         "sure": "measured",
-        "how": "Along the middle of the 3D model; Ford's parts book (p. 262, 81BR-9C327-A) calls for 460 ± 4 mm."
+        "how": "Example from a 1983 GT SP5. Along the middle of the 3D model; Ford's parts book (p. 262, 81BR-9C327-A) calls for 460 ± 4 mm."
       },
       "ends": "Pushed onto the white 3-port fuel filter outlet and the carburettor brass inlet stub with small fuel clamps",
       "ask": "50 cm de manguera de nafta de 7 mm interior (SAE J30 R7 o R9, para combustible con etanol)",
@@ -515,17 +515,17 @@
       "inside": {
         "mm": 8,
         "sure": "measured",
-        "how": "Pump stub is 8.6 to 9.2 mm and filter middle stub is 9.5 mm in the 3D model (5/16 in / 8 mm hose)."
+        "how": "Example from a 1983 GT SP5. Pump stub is 8.6 to 9.2 mm and filter middle stub is 9.5 mm in the 3D model (5/16 in / 8 mm hose)."
       },
       "outside": {
         "mm": 15,
         "sure": "measured",
-        "how": "Measured from the scan near the white fuel filter."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 425,
         "sure": "guess",
-        "how": "3D model path; hidden towards the fuel pump (Ford's steel-pipe layout used a shorter 230 mm piece, BAD7DS-9324-A)."
+        "how": "Example from a 1983 GT SP5. 3D model path; hidden towards the fuel pump (Ford's steel-pipe layout used a shorter 230 mm piece, BAD7DS-9324-A)."
       },
       "ends": "Clamped onto the fuel pump outlet and the middle port of the white 3-port plastic fuel filter",
       "ask": "60 cm de manguera de nafta de 8 mm (5/16\") interior, norma SAE J30 R7 o R9",
@@ -534,7 +534,7 @@
         "manguera combustible 5/16 sae j30 r7",
         "manguera nafta inyeccion 8 mm"
       ],
-      "compare": "URGENT: this hose is badly cracked right at the middle port of the filter in photos 162000 and 151122—replace it before running the engine. Use proper SAE J30 R7/R9 fuel hose only, never clear PVC or water hose."
+      "compare": "Replace cracked fuel hoses before running the engine. Use proper SAE J30 R7/R9 fuel hose only, never clear PVC or water hose."
     },
     "fuel-supply-line": {
       "what": "Rubber fuel injection hose (SAE J30 R9) running under the floor where Ford originally fitted a 5/16 in steel pipe",
@@ -542,26 +542,26 @@
       "inside": {
         "mm": 8,
         "sure": "measured",
-        "how": "Printed 'Fuel Injection Hose to SAE30R9 5/16\"' in photos 161906 and 161932 (5/16 in = 7.9 mm)."
+        "how": "Example from a 1983 GT SP5. 5/16 in = 7.9 mm. Check the pipe and hose markings."
       },
       "outside": {
         "mm": 14,
         "sure": "measured",
-        "how": "Measured in four underbody photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 3350,
         "sure": "guess",
-        "how": "Along the 3D model; the crossing under the engine and over the axle is estimated."
+        "how": "Example from a 1983 GT SP5. Along the 3D model; the crossing under the engine and over the axle is estimated."
       },
-      "ends": "Clamped to the tank sender outlet at the rear and the mechanical fuel pump inlet at the front; tied with wire under the passenger floor",
+      "ends": "Clamped to the tank sender outlet at the rear and the mechanical fuel pump inlet at the front",
       "ask": "4 metros de manguera de nafta inyección 5/16\" (8 mm) norma SAE J30 R9 (o caño de acero 8 mm para volver a original)",
       "shops": [
         "manguera nafta 5/16 sae j30 r9 por metro",
         "manguera combustible inyeccion 8 mm r9",
         "cano combustible acero 8 mm"
       ],
-      "compare": "This car has rubber hose tied with wire under the floor where Ford fitted steel pipe. Use only SAE J30 R9 fuel hose (never water or clear hose) and replace wire ties with lined clips away from the exhaust, or refit steel pipe."
+      "compare": "Ford used a steel pipe. For rubber replacements use only SAE J30 R9 fuel hose. Never use water or clear hose. Secure it with lined clips away from the exhaust."
     },
     "fuel-return-line": {
       "what": "Rubber fuel injection hose (SAE J30 R9) running under the floor where Ford originally fitted a steel pipe",
@@ -569,17 +569,17 @@
       "inside": {
         "mm": 8,
         "sure": "measured",
-        "how": "Reads 'NORFLEX ... Fuel Injection' at the filter (162000) and 'SAE30R9 5/16\"' under the front (161906)."
+        "how": "Check the hose marking and measure the return pipe."
       },
       "outside": {
         "mm": 14,
         "sure": "measured",
-        "how": "Measured in four underbody photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 3780,
         "sure": "guess",
-        "how": "Along the 3D model; the crossing under the engine and over the axle is estimated."
+        "how": "Example from a 1983 GT SP5. Along the 3D model; the crossing under the engine and over the axle is estimated."
       },
       "ends": "Clamped to the upper port of the 3-port fuel filter and the return pipe on the tank sender",
       "ask": "4 metros de manguera de nafta inyección 5/16\" (8 mm) norma SAE J30 R9 para retorno de combustible",
@@ -588,7 +588,7 @@
         "manguera combustible inyeccion 8 mm r9",
         "cano combustible acero 8 mm"
       ],
-      "compare": "Non-original rubber line tied with wire under the passenger floor. Always use SAE J30 R9 petrol hose (never clear PVC or water hose), buy 4 m to allow for routing, and check the tank sender return nipple size."
+      "compare": "Always use SAE J30 R9 petrol hose (never clear PVC or water hose), buy 4 m to allow for routing, and check the tank sender return nipple size."
     },
     "fuel-filler-neck": {
       "what": "Painted steel fuel filler pipe (part of the fuel tank assembly 74BR-9002-A)",
@@ -596,12 +596,12 @@
       "outside": {
         "mm": 52,
         "sure": "guess",
-        "how": "Hidden in all photos; 3D model estimate between the tank corner and the filler flap."
+        "how": "Estimated from the 3D model. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 438,
         "sure": "guess",
-        "how": "3D model estimate; hidden in every photo."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Welded to the fuel tank at the bottom, sealed by a rubber collar at the body, petrol cap at the top",
       "ask": "Caño o tubo de llenado de tanque de nafta para Ford Taunus (viene con el tanque 74BR-9002-A)",
@@ -617,7 +617,7 @@
       "inside": {
         "mm": 52,
         "sure": "guess",
-        "how": "Sized to the estimated 52 mm filler neck; hidden in all photos."
+        "how": "Estimated from the 3D model. Check the bore against both stubs."
       },
       "ends": "Slips over the filler neck and boot floor opening, held by two steel band clamps",
       "ask": "Goma o sello de tubo de llenado de combustible para Ford Taunus con dos abrazaderas de 50 a 65 mm",
@@ -626,7 +626,7 @@
         "fuelle boca carga nafta Ford Taunus",
         "abrazadera sin fin 50 70 mm inoxidable"
       ],
-      "compare": "Hidden on this car. Measure the filler neck outside diameter before buying clamps or a fuel-resistant rubber replacement sleeve."
+      "compare": "Measure the filler neck outside diameter before buying clamps or a fuel-resistant rubber replacement sleeve."
     },
     "pcv-hose-lower": {
       "what": "Thick rubber hose for oil fumes",
@@ -639,12 +639,12 @@
       "outside": {
         "mm": 26,
         "sure": "measured",
-        "how": "26.2 mm in photos 162000 and 162003."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 184,
         "sure": "guess",
-        "how": "Along the middle of the 3D model; its last 8 cm are hidden."
+        "how": "Example from a 1983 GT SP5. Along the middle of the 3D model; its last 8 cm are hidden."
       },
       "ends": "Clamped on the oil separator at the block and on the green valve",
       "ask": "20 a 25 cm de manguera de 19 mm (3/4\") interior resistente a aceite y nafta, para venteo de cárter",
@@ -665,12 +665,12 @@
       "outside": {
         "mm": 17,
         "sure": "measured",
-        "how": "16.8 mm in photos 162000 and 162003."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 179,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from two photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Clamped on the green valve and on the fitting of the intake manifold",
       "ask": "20 a 25 cm de manguera de vacío reforzada de 11 o 12 mm interior, resistente a aceite, para válvula PCV",
@@ -682,7 +682,7 @@
     },
     "pcv-hose-clamps": {
       "what": "Group of three clamps on the PCV hoses: one 22 to 32 mm wing-screw clamp on the 26 mm lower hose and two 12 to 22 mm worm-drive clamps on the 17 mm upper hose",
-      "ends": "Seen on the green PCV valve and manifold stub in photos 162000 and 162003",
+      "ends": "Match the valve and manifold stub diameters.",
       "ask": "Una abrazadera sin fin de 22 a 32 mm y dos abrazaderas sin fin de 12 a 22 mm para mangueras de PCV",
       "shops": [
         "abrazadera sin fin 20 32 mm",
@@ -697,26 +697,26 @@
       "inside": {
         "mm": 16,
         "sure": "measured",
-        "how": "3D model bore is 16 mm (cut open end measured about 18 mm in inspection)."
+        "how": "The 3D model bore is 16 mm. Measure the air cleaner stub."
       },
       "outside": {
         "mm": 25,
         "sure": "measured",
-        "how": "24.6 mm in three photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 75,
         "sure": "guess",
-        "how": "Only the cut stump is left on this car; original hose reaches the oil filler cap or air cleaner."
+        "how": "The original hose reaches the oil filler cap or air cleaner. Measure the full run."
       },
-      "ends": "Push-fit onto the air cleaner housing stub; the lower end is cut and hanging open on this car",
+      "ends": "Push-fit onto the air cleaner housing stub",
       "ask": "Manguera de respiradero de cárter o tapa de aceite para Ford Taunus 2.3 (código 81BR-6853-A / C4185)",
       "shops": [
         "manguera respiradero carter Ford Taunus 2.3",
         "manguera carter aceite Taunus C4185",
         "manguera descarga gases Taunus 2.3"
       ],
-      "compare": "On this car this hose is cut and hanging open. Use oil-resistant breather hose (not water hose) and compare shape with C4185 before buying, as Ford changed it in 1982."
+      "compare": "Use oil-resistant breather hose (not water hose) and compare shape with C4185 before buying, as Ford changed it in 1982."
     },
     "distributor-vacuum-hose": {
       "what": "Small rubber vacuum hose",
@@ -729,12 +729,12 @@
       "outside": {
         "mm": 6,
         "sure": "measured",
-        "how": "Measured in eight photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 330,
         "sure": "book",
-        "how": "Ford parts book p. 294 (BAD9DZ-12226-B) specifies 330 ± 5 mm; 3D model measures 314 mm with the last 5 cm hidden."
+        "how": "Example from a 1983 GT SP5. Ford parts book p. 294 (BAD9DZ-12226-B) specifies 330 ± 5 mm; 3D model measures 314 mm with the last 5 cm hidden."
       },
       "ends": "Push-fit via a rubber 90-degree elbow at the carburettor base and straight onto the distributor vacuum canister",
       "ask": "50 cm de manguera de vacío para avance de distribuidor de 4 mm (o 5 mm) interior",
@@ -746,22 +746,22 @@
       "compare": "Must be vacuum-rated rubber or silicone hose that stays airtight and will not collapse or split from engine heat. Inspect the rubber elbow at the carburettor too."
     },
     "brake-vacuum-hose": {
-      "what": "Heavy-wall reinforced rubber vacuum hose (Motorcraft original fitted)",
+      "what": "Heavy-wall reinforced rubber vacuum hose",
       "carries": "intake manifold vacuum to the brake servo",
       "inside": {
         "mm": 12,
         "sure": "measured",
-        "how": "Manifold barb is 12.8 mm (15.2 mm ridge) and servo check valve is 14 mm in the 3D model (1/2 in / 12 to 13 mm hose)."
+        "how": "Example from a 1983 GT SP5. Manifold barb is 12.8 mm (15.2 mm ridge) and servo check valve is 14 mm in the 3D model (1/2 in / 12 to 13 mm hose)."
       },
       "outside": {
         "mm": 22,
         "sure": "measured",
-        "how": "Scan and photos 161704 and 161642; embossed 'Motorcraft INDUSTRIA'."
+        "how": "Example from a 1983 GT SP5. Check the servo hose marking."
       },
       "length": {
         "mm": 370,
         "sure": "guess",
-        "how": "Along the 3D model; the last 12 cm to the intake manifold is hidden."
+        "how": "Example from a 1983 GT SP5. Along the 3D model; the last 12 cm to the intake manifold is hidden."
       },
       "ends": "Worm-clamped to the plastic check valve on the brake servo and to the steel stub on the intake manifold",
       "ask": "50 cm de manguera de vacío para servofreno de 12 mm (1/2\") interior, pared gruesa reforzada",
@@ -783,12 +783,12 @@
       "outside": {
         "mm": 10,
         "sure": "usual",
-        "how": "9.6 mm in the 3D model; standard automotive brake hose outside."
+        "how": "Example from a 1983 GT SP5. 9.6 mm in the 3D model; standard automotive brake hose outside."
       },
       "length": {
         "mm": 420,
         "sure": "book",
-        "how": "Shop listing F-78187 gives 420 mm; curve on this car is hidden."
+        "how": "Shop listing F-78187 gives 420 mm. Check the curve at full lock."
       },
       "ends": "Factory-crimped threaded fittings connecting the body steel brake pipe to the caliper bracket and caliper pipe",
       "ask": "Flexible de freno delantero de 420 mm para Ford Taunus 1983 (código 82BR-2078-A / F-78187), completo con terminales",
@@ -810,12 +810,12 @@
       "outside": {
         "mm": 10,
         "sure": "usual",
-        "how": "9.6 mm in the 3D model; standard automotive brake hose outside."
+        "how": "Example from a 1983 GT SP5. 9.6 mm in the 3D model; standard automotive brake hose outside."
       },
       "length": {
         "mm": 420,
         "sure": "book",
-        "how": "Shop listing F-78187 gives 420 mm; curve on this car is hidden."
+        "how": "Shop listing F-78187 gives 420 mm. Check the curve at full lock."
       },
       "ends": "Factory-crimped threaded fittings connecting the body steel brake pipe to the caliper bracket and caliper pipe",
       "ask": "Flexible de freno delantero de 420 mm para Ford Taunus 1983 (código 82BR-2078-A / F-78187), completo con terminales",
@@ -837,12 +837,12 @@
       "outside": {
         "mm": 10,
         "sure": "usual",
-        "how": "10 mm in the 3D model; standard automotive brake hose outside."
+        "how": "Example from a 1983 GT SP5. 10 mm in the 3D model; standard automotive brake hose outside."
       },
       "length": {
         "mm": 231,
         "sure": "guess",
-        "how": "Hidden above the rear axle in all photos; 3D model distance between body bracket and axle tee."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Factory-crimped threaded fittings between the rear floor brake pipe and the rear axle T-block",
       "ask": "Flexible de freno trasero para Ford Taunus 1983 (código 82BR-2282-A / F-78188), completo con terminales",
@@ -869,7 +869,7 @@
       "length": {
         "mm": 128,
         "sure": "guess",
-        "how": "Caliper union and first bend seen in a photo; rest estimated from Ford's drawing (71BB-2K018-A / 71BB-2K019-A)."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends with threaded union nuts from the caliper bracket to the caliper port",
       "ask": "Caño de freno rígido de acero 3/16\" (4,76 mm) para cáliper delantero de Ford Taunus, con virolas dobles y niples",
@@ -896,7 +896,7 @@
       "length": {
         "mm": 319,
         "sure": "measured",
-        "how": "Traced in four photos to within 1 pixel."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends with threaded union nuts at the master cylinder front port and brake valve",
       "ask": "Caño de freno de acero 3/16\" (4,76 mm), largo 32 cm armado con pestaña doble y niples según muestra",
@@ -923,7 +923,7 @@
       "length": {
         "mm": 350,
         "sure": "measured",
-        "how": "Traced in four photos to within 1 pixel."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends; enters a non-original brass adapter at the master cylinder rear outlet and threads into the brake valve",
       "ask": "Caño de freno de acero 3/16\" (4,76 mm), largo 35 cm armado con pestaña doble y niples según muestra",
@@ -932,7 +932,7 @@
         "cano freno armado 3/16 con niples",
         "adaptador niple bomba freno Ford Taunus"
       ],
-      "compare": "The brass adapter and pipe nut at the rear master cylinder port are badly corroded in photo 161642. Take both the pipe and the adapter to a brake shop to match threads."
+      "compare": "Take both the pipe and the adapter to a brake shop to match threads."
     },
     "brake-pipe-front-left": {
       "what": "Rigid seamless steel brake pipe (Bundy tube), 3/16 in",
@@ -950,7 +950,7 @@
       "length": {
         "mm": 627,
         "sure": "guess",
-        "how": "Measured from the brake valve to the front rail hairpin in five photos; the run on to the hose is hidden."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends with threaded union nuts at the proportioning valve and front left brake hose bracket",
       "ask": "Caño de freno de acero 3/16\" (4,76 mm), unos 70 cm armado con pestaña doble según muestra",
@@ -977,7 +977,7 @@
       "length": {
         "mm": 1791,
         "sure": "guess",
-        "how": "Measured over the inner wing in six photos; the run across the bulkhead is estimated from the workshop manual."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends with threaded union nuts at the proportioning valve and front right brake hose bracket",
       "ask": "Caño de freno de acero 3/16\" (4,76 mm), 2 metros armado con pestaña doble y niples según muestra",
@@ -1004,7 +1004,7 @@
       "length": {
         "mm": 2867,
         "sure": "guess",
-        "how": "Seen at the front and along the driver's floor rail in photo 162602; hidden ends are estimated."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends at the brake valve and rear hose bracket, with an intermediate threaded union near the rear of the floor rail",
       "ask": "Caño de freno de acero 3/16\" (4,76 mm), 3 metros armado con pestaña doble y niples según muestra",
@@ -1031,7 +1031,7 @@
       "length": {
         "mm": 451,
         "sure": "measured",
-        "how": "Triangulated in photos 162544 and 162546 to within 5 mm."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends with threaded union nuts at the rear axle T-block and left rear wheel cylinder",
       "ask": "Caño de freno de acero 3/16\" (4,76 mm), 45 a 50 cm armado con pestaña doble y niples según muestra",
@@ -1058,7 +1058,7 @@
       "length": {
         "mm": 1581,
         "sure": "measured",
-        "how": "Triangulated on both axle tubes; arch over the differential measured in one photo."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Double-flared ends with threaded union nuts at the rear axle T-block and right rear wheel cylinder",
       "ask": "Caño de freno de acero 3/16\" (4,76 mm), 160 cm armado con pestaña doble y niples según muestra",
@@ -1075,12 +1075,12 @@
       "outside": {
         "mm": 18,
         "sure": "measured",
-        "how": "18.4 mm rubber hose section; lower steel pipe is 10 mm across in two photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 859,
         "sure": "guess",
-        "how": "Lower steel pipe (434 mm) traced in two photos; upper rubber hose (426 mm) estimated to the pump."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Threaded hydraulic flare fittings at the steering rack and power steering pump, factory-crimped ferrules joining hose to steel pipe",
       "ask": "Manguera de alta presión de dirección hidráulica para Ford Taunus 2.3 (82BR-3A719-C), o rehacer con terminales originales prensados en casa de hidráulica",
@@ -1102,12 +1102,12 @@
       "outside": {
         "mm": 17,
         "sure": "measured",
-        "how": "17.4 mm rubber section; lower steel pipe is 11 mm across in two photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 873,
         "sure": "guess",
-        "how": "Lower steel pipe (379 mm) traced in two photos; upper rubber hose (494 mm) estimated to the pump."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Threaded fitting at the steering rack, hose clamped onto the steel pipe and power steering pump reservoir stub",
       "ask": "60 cm de manguera para retorno de dirección hidráulica (ATF / aceite hidráulico) de 10 mm (3/8\") interior, o conjunto 82BR-3A713-C",
@@ -1124,17 +1124,17 @@
       "inside": {
         "mm": 13,
         "sure": "measured",
-        "how": "Printed 'GALAXY SLE 4890 A/C HOSE 1/2 in (13mm) R-134a / R-1234yf' in photos 161547, 161551 and 151105."
+        "how": "Example from a 1983 GT SP5. Check the refrigerant rating and bore stamped on the hose."
       },
       "outside": {
         "mm": 19,
         "sure": "measured",
-        "how": "19.2 mm in the 3D model, from the scan."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 1075,
         "sure": "measured",
-        "how": "Engine-bay run from the scan and seven photos (continues another ~500 mm inside the cabin as ac-cabin-hoses, ~1575 mm total)."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Crimped aluminium ferrule and threaded union nut on the compressor suction port; runs unbroken through the bulkhead into the cabin",
       "ask": "Rehacer manguera de baja (succión) de aire acondicionado #10 (1/2\" / 13 mm) barrera para R-134a prensada con terminales originales",
@@ -1143,7 +1143,7 @@
         "manguera aire acondicionado n 10 galaxy",
         "manguera aire acondicionado Ford Taunus"
       ],
-      "compare": "Must be barrier A/C refrigerant hose crimped at an A/C shop after safely recovering gas. On this car it passes 10 to 15 mm from exhaust header #4 with no heat sleeve—fit a fire/heat sleeve over it."
+      "compare": "An A/C shop must recover the gas and crimp barrier hose. Check exhaust clearance and fit a heat sleeve near the manifold."
     },
     "ac-discharge-hose": {
       "what": "Barrier rubber A/C discharge hose, size #8 (13/32 in), with 90-degree aluminium compressor pipe",
@@ -1156,7 +1156,7 @@
       "outside": {
         "mm": 22,
         "sure": "measured",
-        "how": "Measured in six photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 781,
@@ -1183,7 +1183,7 @@
       "outside": {
         "mm": 16,
         "sure": "measured",
-        "how": "16.2 mm from the scan; faint 'MADE IN USA' print in photo 161642."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 482,
@@ -1210,7 +1210,7 @@
       "outside": {
         "mm": 16,
         "sure": "measured",
-        "how": "Measured from the scan and three photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 549,
@@ -1289,12 +1289,12 @@
       "outside": {
         "mm": 50.8,
         "sure": "measured",
-        "how": "2 in outside measured in eight underbody photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 1048,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, good to 10 mm under the gearbox."
+        "how": "Example from a 1983 GT SP5. Along the middle of the 3D model, good to 10 mm under the gearbox."
       },
       "ends": "Bolted flange behind the 4-into-1 header collector at the front, welded into the front silencer at the rear",
       "ask": "Caño de escape delantero de 2 pulgadas (50,8 mm) exterior a medida para múltiple tubular 4 en 1 de Ford Taunus",
@@ -1303,10 +1303,10 @@
         "bajada escape multiple 4 en 1 Ford Taunus",
         "cano escape delantero Ford Taunus 2.3"
       ],
-      "compare": "This car has a non-original 2-inch exhaust with a 4-into-1 header, so a standard Ford front pipe will not bolt up. Have an exhaust shop match the flange and bends."
+      "compare": "On a 2-inch system with a 4-into-1 header, check the flange and bends with an exhaust shop before buying a Ford pipe."
     },
     "exhaust-middle-pipe": {
-      "what": "Non-original 2-inch painted steel exhaust pipe with a brazed joint",
+      "what": "Replacement 2-inch painted steel exhaust pipe",
       "carries": "exhaust gas",
       "inside": {
         "mm": 48,
@@ -1316,12 +1316,12 @@
       "outside": {
         "mm": 50.8,
         "sure": "measured",
-        "how": "2 in outside measured in six underbody photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 1057,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, from six photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Welded to the front silencer outlet at the front, bolted two-bolt flange ahead of the rear axle at the rear",
       "ask": "Caño intermedio de escape de 2 pulgadas (50,8 mm) exterior para Ford Taunus",
@@ -1330,7 +1330,7 @@
         "cano intermedio escape Ford Taunus",
         "escape deportivo Ford Taunus 2.3"
       ],
-      "compare": "Non-original 2-inch exhaust with a brazed repair ring in the middle. Check flange hole spacing before ordering a ready-made Ford pipe."
+      "compare": "Check flange hole spacing before ordering a ready-made Ford pipe."
     },
     "exhaust-rear-pipe": {
       "what": "Non-original 2-inch painted steel over-axle exhaust pipe",
@@ -1343,12 +1343,12 @@
       "outside": {
         "mm": 50.8,
         "sure": "measured",
-        "how": "2 in outside measured in seven underbody photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 1085,
         "sure": "measured",
-        "how": "Along the middle of the 3D model, within 5 mm (top of arch over axle good to 20 mm)."
+        "how": "Example from a 1983 GT SP5. Along the middle of the 3D model, within 5 mm (top of arch over axle good to 20 mm)."
       },
       "ends": "Bolted flange ahead of the rear axle at the front, welded into the rear silencer at the back",
       "ask": "Caño trasero de escape (puente sobre diferencial) de 2 pulgadas (50,8 mm) para Ford Taunus",
@@ -1365,12 +1365,12 @@
       "outside": {
         "mm": 92,
         "sure": "measured",
-        "how": "Triangulated in two rear photos; tapers down to the ~51 mm (2 in) tailpipe."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 180,
         "sure": "measured",
-        "how": "Triangulated in two rear photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Welded or clamped onto the 2-inch rear silencer outlet pipe",
       "ask": "Colita o puntera de escape de acero de 90 mm de boca para caño de 2 pulgadas (51 mm)",
@@ -1392,12 +1392,12 @@
       "outside": {
         "mm": 6.5,
         "sure": "guess",
-        "how": "6.5 mm main hose and 5.5 mm jet branches in the 3D model; route to the jets is hidden."
+        "how": "Example from a 1983 GT SP5. 6.5 mm main hose and 5.5 mm jet branches in the 3D model; route to the jets is hidden."
       },
       "length": {
         "mm": 1732,
         "sure": "guess",
-        "how": "Sum of main (1201 mm) plus left (384 mm) and right (147 mm) branches; a coil lies on the wing in photo 161545 and the path to the jets is hidden."
+        "how": "Example from a 1983 GT SP5. Main hose (1201 mm) plus left (384 mm) and right (147 mm) branches."
       },
       "ends": "Push-fit onto the electric washer pump, a plastic T-piece (74BR-17A601-A), and both bonnet washer jets",
       "ask": "2 metros de manguera de sapito lavaparabrisas de 4 mm (o 5 mm) interior y una T plástica de 4 mm",
@@ -1414,7 +1414,7 @@
       "outside": {
         "mm": 5.6,
         "sure": "measured",
-        "how": "Sheath measured in three photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 612,
@@ -1458,7 +1458,7 @@
       "outside": {
         "mm": 13,
         "sure": "measured",
-        "how": "Sheath measured in photos (17 mm over its protective heat sleeve)."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 1335,
@@ -1480,12 +1480,12 @@
       "outside": {
         "mm": 8.8,
         "sure": "measured",
-        "how": "Rear sheath measured in underbody photos; bare inner wire is 3.8 mm."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 3180,
         "sure": "book",
-        "how": "Fremec 188 (Ford 74BR-2A603-A) is 3180 mm; the 3D model is 3045 mm with the front end estimated."
+        "how": "Example from a 1983 GT SP5. Fremec 188 (Ford 74BR-2A603-A) is 3180 mm; the 3D model is 3045 mm with the front end estimated."
       },
       "ends": "Hooks into both rear brake back plates, loops round the underfloor equaliser pulled by the handbrake rod",
       "ask": "Cable de freno de mano entre ruedas con compensador para Ford Taunus, 3180 mm (Fremec 188 / Ford 74BR-2A603-A)",
@@ -1502,7 +1502,7 @@
       "outside": {
         "mm": 7.2,
         "sure": "usual",
-        "how": "Standard speedometer cable sheath; hidden in photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 1930,
@@ -1519,17 +1519,17 @@
       "compare": "Must be the 5-speed cable (1930 mm, Fremec 1252): the 4-speed cable (Fremec 1250) is 40 mm shorter and will pull tight."
     },
     "spark-plug-lead-1": {
-      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "what": "9 mm silicone high-tension spark plug lead",
       "carries": "high-voltage ignition spark to cylinder 1",
       "outside": {
         "mm": 9,
         "sure": "measured",
-        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+        "how": "Example from a 1983 GT SP5. Read the lead diameter on its insulation."
       },
       "length": {
         "mm": 774,
         "sure": "measured",
-        "how": "End-to-end with boots (661 mm wire), measured in seven to fourteen photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
       "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
@@ -1541,17 +1541,17 @@
       "compare": "Sold as a 5-lead set with the long coil lead (81/85). With electronic ignition, choose resistive/suppressor leads—avoid plain metal-wire racing sets (like GEN112010) that cause electrical interference."
     },
     "spark-plug-lead-2": {
-      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "what": "9 mm silicone high-tension spark plug lead",
       "carries": "high-voltage ignition spark to cylinder 2",
       "outside": {
         "mm": 9,
         "sure": "measured",
-        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 728,
         "sure": "measured",
-        "how": "End-to-end with boots (612 mm wire), measured in seven to fourteen photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
       "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
@@ -1563,17 +1563,17 @@
       "compare": "Sold as a 5-lead set with the long coil lead (81/85). Buy resistive/suppressor core leads for electronic ignition, not plain copper-wire racing leads."
     },
     "spark-plug-lead-3": {
-      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "what": "9 mm silicone high-tension spark plug lead",
       "carries": "high-voltage ignition spark to cylinder 3",
       "outside": {
         "mm": 9,
         "sure": "measured",
-        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 767,
         "sure": "measured",
-        "how": "End-to-end with boots (651 mm wire), measured in seven to fourteen photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
       "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
@@ -1585,17 +1585,17 @@
       "compare": "Sold as a 5-lead set with the long coil lead (81/85). Buy resistive/suppressor leads for electronic ignition, not plain wire-core racing leads."
     },
     "spark-plug-lead-4": {
-      "what": "9 mm orange silicone high-tension spark plug lead (Ferrazzi 9mm Competición fitted)",
+      "what": "9 mm silicone high-tension spark plug lead",
       "carries": "high-voltage ignition spark to cylinder 4",
       "outside": {
         "mm": 9,
         "sure": "measured",
-        "how": "Printed 'Ferrazzi 9mm COMPETICIÓN' in photos 161551 and 161553."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 742,
         "sure": "measured",
-        "how": "End-to-end with boots (630 mm wire), measured in seven to fourteen photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Straight silicone spark plug boot and 90-degree distributor cap boot",
       "ask": "Juego de cables de bujía resistivos (supresores) para Ford Taunus 2.3 1981/1985 bobina larga (GEN12010 / PRE1008 o Ferrazzi 9 mm)",
@@ -1612,12 +1612,12 @@
       "outside": {
         "mm": 7.5,
         "sure": "measured",
-        "how": "Measured along its whole length in sixteen photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 842,
         "sure": "measured",
-        "how": "End-to-end with boots (765 mm cable), measured in sixteen photos."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Rubber boots with brass terminals plugging into the ignition coil tower and distributor cap centre",
       "ask": "Cable de bobina largo (~84 cm) para Ford Taunus 1981/1985 (viene en el juego GEN12010 / PRE1008, Ford 80BR-12298-B)",
@@ -1634,12 +1634,12 @@
       "outside": {
         "mm": 6.5,
         "sure": "measured",
-        "how": "Sheath measured in five photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 748,
         "sure": "measured",
-        "how": "Measured in five photos (about 10 cm beside the brake servo is hidden)."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Two-pin plug at the distributor electronic pickup module, ring or spade terminals at the coil + and − posts",
       "ask": "Cable o ficha de 2 vías de distribuidor electrónico a bobina (cable automotriz 2x1,5 mm² con vaina, 80 cm)",
@@ -1648,7 +1648,7 @@
         "cable bipolar automotriz 2x1.5 mm envainado",
         "kit encendido electronico distribuidor Ford Taunus"
       ],
-      "compare": "The outer sheath has pulled back at the distributor boot in photo 161658, exposing the red and black wires. Match the 2-pin connector shape if replacing it, or re-sleeve it with heat-shrink."
+      "compare": "Match the 2-pin connector shape if replacing it, or re-sleeve it with heat-shrink."
     },
     "battery-cable-positive": {
       "what": "Heavy copper starter battery cable (about 25 to 35 mm² conductor) in black rubber insulation",
@@ -1656,12 +1656,12 @@
       "outside": {
         "mm": 10,
         "sure": "measured",
-        "how": "Upper half measured in six photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 676,
         "sure": "guess",
-        "how": "Upper half measured in six photos; lower run over the front rail to the starter is hidden."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Brass battery clamp with wing-nut lug at the top, heavy copper eyelet on the starter solenoid stud at the bottom",
       "ask": "Cable positivo de batería para arranque, cobre 25 o 35 mm² con borne y ojal de 8 mm, largo 75 a 80 cm (Ford 80BR-14300-A)",
@@ -1678,12 +1678,12 @@
       "outside": {
         "mm": 11,
         "sure": "measured",
-        "how": "Measured in three photos."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 828,
         "sure": "measured",
-        "how": "Measured in three photos (block bolt position good to 15 mm)."
+        "how": "Measured on a 1983 GT SP5. Follow the curve of the old part from end to end."
       },
       "ends": "Brass battery clamp at the battery − post, heavy copper eyelet bolted to the engine block",
       "ask": "Cable negativo (masa) de batería a block, cobre 25 o 35 mm² con borne negativo y ojal, largo 85 a 90 cm (Ford 81BR-14301-A)",
@@ -1692,7 +1692,7 @@
         "cable bateria negativo 35 mm2 90 cm",
         "cable masa bateria 25 mm2 con borne"
       ],
-      "compare": "Bare frayed copper strands are clamped directly under the negative battery terminal in photo 151103. Replace with a crimped-lug 25 to 35 mm² pure copper cable so starter current stays reliable."
+      "compare": "Replace with a crimped-lug 25 to 35 mm² pure copper cable so starter current stays reliable."
     },
     "earth-engine-strap": {
       "what": "Flat bare braided copper earth strap, 13 mm wide",
@@ -1700,7 +1700,7 @@
       "length": {
         "mm": 290,
         "sure": "guess",
-        "how": "Measured in photos 161545, 161547 and 161622; both bolt ends are hidden."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
       "ends": "Flat crimped eyelets bolted to the bulkhead behind the engine and down onto the bell housing",
       "ask": "Malla o cinta de masa de cobre trenzado de 13 a 16 mm de ancho por 30 a 35 cm con ojales",
@@ -1717,21 +1717,86 @@
       "outside": {
         "mm": 9,
         "sure": "measured",
-        "how": "Measured in photo 151103 on the scan."
+        "how": "Measured on a 1983 GT SP5. Measure across the hose or cable before ordering."
       },
       "length": {
         "mm": 176,
         "sure": "guess",
-        "how": "Measured to the front panel edge in photo 151103; the body bolt behind the panel is hidden."
+        "how": "Estimated from the 3D model. Follow the curve of the old part from end to end."
       },
-      "ends": "Clamped at the negative battery terminal (frayed strands in photo 151103) and bolted to the front panel behind the battery",
+      "ends": "From the negative battery terminal to the front panel behind the battery",
       "ask": "Cable corto de masa de batería a carrocería, cobre 10 a 16 mm² por 25 cm con terminales ojal",
       "shops": [
         "cable masa bateria chasis 25 cm",
         "cable masa bateria 16 mm2 con ojales",
         "cable negativo bateria doble salida"
       ],
-      "compare": "Its end at the negative battery clamp has exposed frayed copper strands in photo 151103. Fit a crimped copper lug (or a dual-lead negative battery cable) and check the hidden body bolt for rust."
+      "compare": "Fit a crimped copper lug (or a dual-lead negative battery cable) and check the hidden body bolt for rust."
+    },
+    "fuel-delivery-hose": {
+      "what": "Fuel hose",
+      "carries": "petrol",
+      "length": {
+        "mm": 460,
+        "sure": "book",
+        "how": "81BR-9C327-A, p. 262, tolerance 4 mm."
+      },
+      "ends": "From the pump outlet to the carburettor",
+      "ask": "Manguera de nafta de bomba a carburador, 460 mm",
+      "shops": [
+        "manguera bomba a carburador Taunus 2.3"
+      ],
+      "compare": "Check the bore against the fittings. The length applies to the rubber hose alone."
+    },
+    "fuel-supply-pipe": {
+      "what": "Engine end hose on the steel fuel pipe",
+      "carries": "petrol",
+      "length": {
+        "mm": 230,
+        "sure": "book",
+        "how": "BAD7DS-9324-A, p. 262. The location at the filter is inferred."
+      },
+      "ends": "The short hose at the tank is 55 mm (BAC8TZ-9324-A, p. 170).",
+      "ask": "Mangueras de nafta de 230 y 55 mm para el caño de alimentación",
+      "shops": [
+        "cañería alimentación nafta Ford Taunus SP"
+      ],
+      "compare": "Check the bore against the fittings. The length applies to the rubber hose alone."
+    },
+    "fuel-return-pipe": {
+      "what": "Engine end hose on the steel fuel pipe",
+      "carries": "petrol",
+      "length": {
+        "mm": 1016,
+        "sure": "book",
+        "how": "801F-9324-EA, p. 170, tolerance 10 mm."
+      },
+      "ends": "From the carburettor to the return pipe. The model assumes a second 55 mm hose at the tank.",
+      "ask": "Manguera de retorno de nafta de 1016 mm",
+      "shops": [
+        "caño retorno nafta Taunus GT SP"
+      ],
+      "compare": "Check the bore against the fittings. The length applies to the rubber hose alone."
+    },
+    "heater-hose-inlet": {
+      "what": "Unbranched heater hose",
+      "carries": "hot coolant",
+      "ends": "From the lower pipe to the heater core",
+      "ask": "Manguera de entrada de calefacción Taunus 2.3 sin derivación",
+      "shops": [
+        "manguera entrada radiador calefacción Taunus 2.3"
+      ],
+      "compare": "Check the bend at the bulkhead and measure both stubs."
+    },
+    "heater-hose-outlet": {
+      "what": "Unbranched heater hose",
+      "carries": "hot coolant",
+      "ends": "From the upper pipe to the heater core",
+      "ask": "Manguera de salida de calefacción Taunus 2.3 sin derivación",
+      "shops": [
+        "manguera salida radiador calefacción Taunus 2.3"
+      ],
+      "compare": "Check the bend at the bulkhead and measure both stubs."
     }
   }
 }

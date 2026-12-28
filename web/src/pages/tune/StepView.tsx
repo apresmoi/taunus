@@ -2,9 +2,11 @@ import { useRef } from 'react';
 import { Link } from 'react-router';
 import { useCar } from '../../cars/car';
 import type { Guide } from '../../data/guide';
+import type { Mine } from '../../data/mine';
 import type { Catalogue, Program, Step } from '../../data/tuning';
 import { Sources } from '../../features/books/Sources';
 import { FindingPicture } from '../../features/guide/FindingPicture';
+import { Remarks } from '../../features/mine/Remarks';
 import { classes } from '../../ui/classes';
 import { type Book, missingTools, nextStep, stepState } from './log';
 import { type Attempt, engineState, type Result, stepNumber } from './readings';
@@ -19,6 +21,7 @@ interface StepViewProps {
   catalogue: Catalogue;
   steps: Step[];
   guide: Guide;
+  mine: Mine;
   book: Book;
   step: Step;
   justSaved: boolean;
@@ -32,6 +35,7 @@ export function StepView({
   catalogue,
   steps,
   guide,
+  mine,
   book,
   step,
   justSaved,
@@ -45,7 +49,8 @@ export function StepView({
   const next = nextStep(book, steps);
   const hasHistory = book.history.some((attempt) => attempt.step === step.id);
   const toolName = (id: string) => catalogue.tools.find((tool) => tool.id === id)!.es;
-  const finding = step.finding && guide.findings.find(({ id }) => id === step.finding);
+  const { notes, findings } = mine;
+  const finding = findings.find(({ id }) => id === notes.tuning.findings?.[step.id]);
 
   return (
     <>
@@ -88,7 +93,9 @@ export function StepView({
 
           {step.care && <p className={styles.caution}>{step.care}</p>}
 
-          {finding && (finding.from === 'recordings' || car.has.photos) && (
+          <Remarks of={notes.tuning.steps?.[step.id]} />
+
+          {finding && (
             <figure className={classes(styles.figure, finding.from === 'recordings' && styles.drawn)}>
               <FindingPicture finding={finding} />
               <figcaption>{finding.title}</figcaption>
@@ -114,6 +121,7 @@ export function StepView({
             {program.intro.map((text) => (
               <p key={text}>{text}</p>
             ))}
+            <Remarks of={notes.tuning.intro} />
           </details>
         </section>
 

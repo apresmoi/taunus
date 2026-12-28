@@ -1,0 +1,269 @@
+{
+ "about": "The Taunus family, for the page Models of the website. Facts, codes and colours come from argentina.json and europe.json beside it, which name their sources. `car` and `version` say with which 3D body a version is shown: `like` means that this body is that of a sister, so lamps, badges or trim differ a little. Without `car` nobody has modelled it yet. `first` is the paint to show first. tools/family.py makes the website's file from this.",
+ "groups": [
+  {
+   "id": "coupe-1981",
+   "title": "Coupé, 1981–84",
+   "text": "The flat front of the later Argentine coupé."
+  },
+  {
+   "id": "coupe-1975",
+   "title": "Coupé, 1975–80",
+   "text": "The first face, with the raised middle of the bonnet and chrome bumpers. Roof and glass are the same as on the 1981–84 coupé."
+  },
+  {
+   "id": "saloon-1981",
+   "title": "Four-door saloon, 1981–84",
+   "text": "The later Argentine coupé's front on the saloon body that Germany had as the Taunus ’80."
+  },
+  {
+   "id": "saloon-1974",
+   "title": "Four-door saloon, 1974–80",
+   "text": "The first Taunus built in Argentina, with a lower roof and rounder windows."
+  },
+  {
+   "id": "others",
+   "title": "Not modelled yet",
+   "text": "Other bodies of the family, from Germany and Turkey."
+  }
+ ],
+ "versions": [
+  {
+   "id": "ar-1983-gt-sp5-coupe",
+   "group": "coupe-1981",
+   "name": "GT SP5",
+   "years": "1983",
+   "engine": "2.3 SP, 132 hp, five gears",
+   "car": "1983-gt-coupe",
+   "version": "sp5",
+   "signs": "Two rectangular lamps in the grille, black below with a double stripe, alloy wheels.",
+   "colours": [
+    "7A",
+    "B",
+    "G",
+    "J"
+   ],
+   "stripes": {
+    "7A": "#c00000",
+    "B": "#e8641b",
+    "G": "#f2f2f0",
+    "J": "#f0c419"
+   },
+   "first": "7A"
+  },
+  {
+   "id": "ar-1981-gt-sp-coupe",
+   "group": "coupe-1981",
+   "name": "GT SP",
+   "years": "1981–83",
+   "engine": "2.3 SP, 132 hp",
+   "car": "1983-gt-coupe",
+   "version": "sp",
+   "signs": "A low band along the sides, SP on the wings.",
+   "colours": [
+    "B",
+    "H",
+    "J",
+    "P",
+    "A"
+   ],
+   "stripes": {
+    "A": "#8c9093"
+   },
+   "first": "J"
+  },
+  {
+   "id": "ar-1981-gt-coupe",
+   "group": "coupe-1981",
+   "name": "GT",
+   "years": "1981–83",
+   "engine": "2.3, 122 hp",
+   "car": "1983-gt-coupe",
+   "version": "gt",
+   "signs": "Black grille, alloy wheels, GT on the boot lid. 6,898 built, with the SPs.",
+   "colours": "all",
+   "first": "S"
+  },
+  {
+   "id": "ar-1975-gt-coupe",
+   "group": "coupe-1975",
+   "name": "GT",
+   "years": "1975–80",
+   "engine": "2.3, 122 hp",
+   "car": "1975-gt-coupe",
+   "version": "gt",
+   "signs": "Black grille with GT and two round lamps, black panel between the tail lamps. 18,980 built, with the SPs.",
+   "colours": "all",
+   "first": "L"
+  },
+  {
+   "id": "ar-1979-gt-sp-coupe",
+   "group": "coupe-1975",
+   "name": "GT SP",
+   "years": "1979–80",
+   "engine": "2.3 SP, 132 hp",
+   "car": "1975-gt-coupe",
+   "version": "gt-sp",
+   "signs": "Second colour on bonnet, boot lid and low on the sides, edged in white. Chromed sports wheels.",
+   "colours": [
+    "72",
+    "71",
+    "73",
+    "70"
+   ],
+   "first": "72"
+  },
+  {
+   "id": "de-tc1-coupe",
+   "group": "coupe-1975",
+   "market": "Germany",
+   "name": "Taunus TC coupé",
+   "years": "1970–75",
+   "engine": "1.3 to 2.3 V6, 55 to 108 PS",
+   "car": "1975-gt-coupe",
+   "version": "gt",
+   "like": true,
+   "signs": "The same body, sold in Germany as L, XL, GT and GXL.",
+   "colours": "TC1",
+   "first": "5"
+  },
+  {
+   "id": "ar-1981-ghia-saloon-4",
+   "group": "saloon-1981",
+   "name": "Ghia",
+   "years": "1981–84",
+   "engine": "2.3, 122 hp",
+   "car": "1981-ghia-saloon",
+   "version": "ghia",
+   "signs": "Alloy wheels, two mirrors, a crest on the wings. 32,624 built, with the Ghia S.",
+   "colours": "all",
+   "first": "8A"
+  },
+  {
+   "id": "ar-1982-ghia-s-saloon-4",
+   "group": "saloon-1981",
+   "name": "Ghia S",
+   "years": "1982–84",
+   "engine": "2.3 SP, 132 hp",
+   "car": "1981-ghia-saloon",
+   "version": "ghia-s",
+   "signs": "The engine of the SP in the saloon. Only an S beside the Ghia badge gives it away.",
+   "colours": "all",
+   "first": "7C"
+  },
+  {
+   "id": "ar-1981-l-saloon-4",
+   "group": "saloon-1981",
+   "name": "L",
+   "years": "1981–84",
+   "engine": "2.0, 92 hp",
+   "car": "1981-ghia-saloon",
+   "version": "l",
+   "signs": "Steel wheels, one mirror. 36,183 built.",
+   "colours": "all",
+   "first": "I"
+  },
+  {
+   "id": "de-tc3-saloon-4",
+   "group": "saloon-1981",
+   "market": "Germany",
+   "name": "Taunus ’80",
+   "years": "1979–82",
+   "engine": "1.3 to 2.3 V6, 55 to 114 PS",
+   "car": "1981-ghia-saloon",
+   "version": "ghia",
+   "like": true,
+   "signs": "The same body, sold in Germany as L, GL and Ghia.",
+   "colours": "TC3",
+   "first": "4 (XSC 1362 / 1462)"
+  },
+  {
+   "id": "ar-1974-gxl-saloon-4",
+   "group": "saloon-1974",
+   "name": "GXL",
+   "years": "1974–80",
+   "engine": "2.3, 122 hp",
+   "car": "1974-gxl-saloon",
+   "version": "gxl",
+   "signs": "Bright grille with two round lamps, mouldings along the sides, sports wheels. 57,262 built.",
+   "colours": "all",
+   "first": "N"
+  },
+  {
+   "id": "ar-1974-l-saloon-4",
+   "group": "saloon-1974",
+   "name": "L",
+   "years": "1974–80",
+   "engine": "2.0, 92 hp",
+   "car": "1974-gxl-saloon",
+   "version": "l",
+   "signs": "Bright grille without round lamps, plain steel wheels. 45,084 built.",
+   "colours": "all",
+   "first": "C"
+  },
+  {
+   "id": "de-tc1-saloon-4",
+   "group": "saloon-1974",
+   "market": "Germany",
+   "name": "Taunus TC",
+   "years": "1970–75",
+   "engine": "1.3 to 2.3 V6, 55 to 108 PS",
+   "car": "1974-gxl-saloon",
+   "version": "gxl",
+   "like": true,
+   "signs": "The same body, sold in Germany as L, XL, GT and GXL.",
+   "colours": "TC1",
+   "first": "S"
+  },
+  {
+   "id": "de-tc1-saloon-2",
+   "group": "others",
+   "market": "Germany",
+   "name": "Taunus TC, two-door saloon",
+   "years": "1970–75",
+   "engine": "1.3 to 2.3 V6, 55 to 108 PS",
+   "signs": "The first face with a saloon roof and two long doors.",
+   "colours": "TC1"
+  },
+  {
+   "id": "de-tc1-estate",
+   "group": "others",
+   "market": "Germany",
+   "name": "Taunus TC Turnier, estate",
+   "years": "1970–75",
+   "engine": "1.3 to 2.3 V6, 55 to 108 PS",
+   "signs": "Its rear body stayed in use until 1982, under all three faces.",
+   "colours": "TC1"
+  },
+  {
+   "id": "de-tc2",
+   "group": "others",
+   "market": "Germany",
+   "name": "Taunus of 1976, two and four doors, estate",
+   "years": "1976–79",
+   "engine": "1.3 to 2.3 V6, 55 to 108 PS",
+   "signs": "New panels all around, flat bonnet, upright lamps. There was no coupé any more.",
+   "colours": "TC2"
+  },
+  {
+   "id": "de-tc3-others",
+   "group": "others",
+   "market": "Germany",
+   "name": "Taunus ’80, two-door saloon and estate",
+   "years": "1979–82",
+   "engine": "1.3 to 2.3 V6, 55 to 114 PS",
+   "signs": "The same flat front on two more bodies.",
+   "colours": "TC3"
+  },
+  {
+   "id": "tr-otosan",
+   "group": "others",
+   "market": "Turkey",
+   "name": "Otosan Taunus GT and GTS",
+   "years": "1990–94",
+   "engine": "1.6 and 2.0, 92 and 116 PS",
+   "signs": "The last Taunus: Ford Argentina's tools went to Istanbul in 1984, and the saloon got a face of its own there.",
+   "colours": []
+  }
+ ]
+}

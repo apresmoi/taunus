@@ -34,7 +34,7 @@ from PIL import Image, ImageDraw, ImageFont
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from places import FLAT, MODELS, MORE_PHOTOS, ORIGINALS, PAINT
+from places import FLAT, MINE, MODELS, MORE_PHOTOS, ORIGINALS
 sys.path.insert(0, str(MODELS))
 from photos import EXIF, TIMES, TURNS, ZOOM, Photo  # noqa: E402
 
@@ -59,7 +59,7 @@ AWAY = "windscreen|rear-window|rear-side-window|-door-window|passenger-door|door
 HOOD_SHUT = "162150"  # the hood stood open until then
 DOOR_OPEN = "162234", "162251"  # from the first to the last photo of the open door, which can't be compared with the models
 # Where each photo was taken. These cameras are sharper than those in models/, because each has a lens of its own.
-CAMERAS = json.loads((PAINT / "cameras.json").read_text())["cameras"]
+CAMERAS = json.loads((MINE / "paint/cameras.json").read_text())["cameras"]
 
 
 def linear(srgb):

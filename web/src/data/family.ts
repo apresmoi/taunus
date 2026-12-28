@@ -71,10 +71,10 @@ export interface Sold {
   colour: string;
 }
 
-/** What the address of a car asks for, or else how it is shown first. Null for a real car as it stands there. */
-export function soldAs({ versions }: Family, { id, mine }: Car, asked: URLSearchParams): Sold | null {
+/** What the address of a car asks for, or else how it is shown first. Null for the one that greets people, in its own black. */
+export function soldAs({ versions }: Family, { id, first }: Car, asked: URLSearchParams): Sold | null {
   const own = versions.filter(({ car }) => car === id);
-  const version = own.find((one) => one.id === asked.get('as')) ?? (mine ? null : own[0]);
+  const version = own.find((one) => one.id === asked.get('as')) ?? (first ? null : own[0]);
   if (!version) return null;
   const colour = version.colours.find((one) => one === asked.get('colour')) ?? version.first ?? version.colours[0];
   return { version, colour };

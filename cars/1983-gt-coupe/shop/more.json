@@ -16,7 +16,7 @@
     }
    ],
    "fits": "certain",
-   "why": "The maker names this exact version, 2.3 8v SP5. The page gives no size: expect the large pad, about 98 mm wide.",
+   "why": "The maker names the 2.3 8v SP5. The page gives no size: expect the large pad, about 98 mm wide.",
    "sizes": {},
    "ford": [],
    "listed_for": "FORD TAUNUS 2.3 8v SP5, 77/86 (also 2.0 8v and 2.3 8v)",
@@ -122,7 +122,7 @@
     }
    ],
    "fits": "certain",
-   "why": "The page names this exact version but gives no size. The sizes here come from Brembo's page for the European Taunus 2.3 and from the workshop manual, which agree.",
+   "why": "The page names the SP5 but gives no size. The sizes here come from Brembo's page for the European Taunus 2.3 and from the workshop manual, which agree.",
    "sizes": {
     "diameter": "248 mm (Brembo, European Taunus 2.3); 247.7 mm (workshop manual)",
     "thickness": "12.7 mm new (Brembo)",
@@ -153,7 +153,7 @@
     }
    ],
    "fits": "likely",
-   "why": "The years cover the car, but the page gives no size. Measure against the sizes listed under HF9058.",
+   "why": "The listed years include 1983, but the page gives no size. Measure against the sizes listed under HF9058.",
    "sizes": {},
    "ford": [],
    "listed_for": "Ford Taunus from 1977",
@@ -419,7 +419,7 @@
     }
    ],
    "fits": "ask",
-   "why": "The years cover the car, but the page gives no bore and does not say plain or self-adjusting. Ask for 20.63 mm (13/16\").",
+   "why": "The listed years include 1983, but the page gives no bore and does not say plain or self-adjusting. Ask for 20.63 mm (13/16\").",
    "sizes": {},
    "ford": [],
    "listed_for": "Ford Taunus Ghia, rear, from 1981",
@@ -525,7 +525,7 @@
     }
    ],
    "fits": "likely",
-   "why": "The years cover the car. Ford used three numbers for it between 1981 and 1983, so compare the outlets, the reservoir and the pushrod. The manual's 20.6 mm bore is for earlier cars.",
+   "why": "The listed years include 1983. Ford used three numbers for it between 1981 and 1983, so compare the outlets, the reservoir and the pushrod. The manual's 20.6 mm bore is for earlier cars.",
    "sizes": {
     "bore": "22.22 mm"
    },
@@ -868,7 +868,7 @@
     }
    ],
    "fits": "ask",
-   "why": "The page does not say which belt it is. By length it is the compressor belt: Ford's number R-JC-555-L, with power steering, reads as 55.5 inches (1410 mm), and R-JC-550-L, without, as 55.0 inches (1397 mm). This car has power steering, so check that 1400 mm still reaches.",
+   "why": "The page does not say which belt it is. By length it is the compressor belt: Ford's number R-JC-555-L, with power steering, reads as 55.5 inches (1410 mm), and R-JC-550-L, without, as 55.0 inches (1397 mm). With power steering, check that 1400 mm still reaches.",
    "sizes": {
     "width": "13 mm (from the code)",
     "length": "1400 mm (from the code)"
@@ -1569,7 +1569,7 @@
     }
    ],
    "fits": "ask",
-   "why": "Right for an electronic distributor on this engine, not for points. It works without a ballast resistor, so a resistor wire left from the points must be bypassed. Follow what the module maker asks.",
+   "why": "For compatible electronic distributors only. Do not use with points. It works without a ballast resistor, so a resistor wire left from the points must be bypassed. Follow what the module maker asks.",
    "sizes": {
     "voltage": "12 V",
     "ballast resistor": "none"
@@ -1713,7 +1713,7 @@
     }
    ],
    "fits": "certain",
-   "why": "The years cover the car, and Ford kept one lower arm from 1974 on.",
+   "why": "The listed years include 1983, and Ford kept one lower arm from 1974 on.",
    "sizes": {
     "taper diameter": "16.3 mm"
    },
@@ -1765,7 +1765,7 @@
     }
    ],
    "fits": "certain",
-   "why": "The years cover the car, and Ford kept one upper arm from 1974 on. TRC's version is TRC11703.",
+   "why": "The listed years include 1983, and Ford kept one upper arm from 1974 on. TRC's version is TRC11703.",
    "sizes": {},
    "ford": [],
    "listed_for": "Ford Taunus, 74 to 84",
@@ -1845,7 +1845,7 @@
     }
    ],
    "fits": "ask",
-   "why": "The versions differ in the thread at the rack: 680142 M14 x 1.5, 680143 M21 x 1.25 (Burman rack), 680144 M19 x 1.25. The Taunus had racks from several makers, and this car has power steering. Measure that thread first. Shown in stock.",
+   "why": "The versions differ in the thread at the rack: 680142 M14 x 1.5, 680143 M21 x 1.25 (Burman rack), 680144 M19 x 1.25. The Taunus had racks from several makers. Measure that thread first. Shown in stock.",
    "sizes": {
     "length": "260.5 mm (680142, 680143), 259 mm (680144)",
     "outer thread": "M14 x 2"
@@ -2204,7 +2204,7 @@
     }
    ],
    "fits": "certain",
-   "why": "The years cover the car, and Ford used one link for every bar, also the SP's. Ford's bolt is M8 x 186 mm; this one has a 3/8 inch thread, so keep its own nuts. Difrani's version is D2194. Shown in stock.",
+   "why": "The listed years include 1983, and Ford used one link for every bar, also the SP's. Ford's bolt is M8 x 186 mm; this one has a 3/8 inch thread, so keep its own nuts. Difrani's version is D2194. Shown in stock.",
    "sizes": {
     "length": "184 mm",
     "thread": "3/8\""
@@ -2323,7 +2323,7 @@
     }
    ],
    "fits": "likely",
-   "why": "The years cover the car, and Ford lists one front spring for every version. Club Taunus gives 350 mm, front and rear, as the original height of a coupé, which seems to be wheel centre to arch edge: measure that first. Shown in stock.",
+   "why": "The listed years include 1983, and Ford lists one front spring for every version. Club Taunus gives 350 mm, front and rear, as the original height of a coupé, which seems to be wheel centre to arch edge: measure that first. Shown in stock.",
    "sizes": {
     "height": "335 mm",
     "wire": "14.3 mm",
@@ -2356,7 +2356,7 @@
     }
    ],
    "fits": "likely",
-   "why": "The years cover the car, and Ford lists one rear spring from 1982 on. 1-072016TP is the heavy-duty version for cars with a gas tank. Shown in stock.",
+   "why": "The listed years include 1983, and Ford lists one rear spring from 1982 on. 1-072016TP is the heavy-duty version for cars with a gas tank. Shown in stock.",
    "sizes": {
     "height": "315 mm",
     "wire": "13.5 mm",
@@ -2539,7 +2539,7 @@
     }
    ],
    "fits": "ask",
-   "why": "The disc fits (see 67066). The cover may not suit: Ford gave the 2.3 \"SP\" its own, 81BR-7563-B. The page names only the four-speed Saginaw gearbox; this car has five speeds. Compare the old cover.",
+   "why": "The disc fits (see 67066). The cover may not suit: Ford gave the 2.3 \"SP\" its own, 81BR-7563-B. The page names only the four-speed Saginaw gearbox. Check compatibility with a five-speed box separately. Compare the old cover.",
    "sizes": {
     "diameter": "215 mm",
     "splines": "23 x 1\""
@@ -2799,7 +2799,7 @@
     }
    ],
    "fits": "ask",
-   "why": "Ford's coupling for the two-piece shaft: the page prints the number as 72664684-BA, a misprint of 72GG-4684-BA. Your car has a one-piece shaft, and the photos don't show how it is joined to the gearbox. Look there first.",
+   "why": "Ford's coupling for the two-piece shaft: the page prints the number as 72664684-BA, a misprint of 72GG-4684-BA. Check the joint behind the gearbox on one-piece conversions.",
    "sizes": {},
    "ford": [
     "72664684-BA"
@@ -2827,7 +2827,7 @@
     }
    ],
    "fits": "ask",
-   "why": "Right for Ford's shaft of 1974 to 1985. Yours is not Ford's, so measure the old joint first: 27 mm across the cups, 61.85 mm over both. HB e Hijos lists the same size, Spicer 5-310X, for all Taunus. Search the code on the page. ETMA's stronger version is EP1-042.",
+   "why": "Right for Ford's shaft of 1974 to 1985. On a replacement shaft measure the old joint first: 27 mm across the cups, 61.85 mm over both. HB e Hijos lists the same size, Spicer 5-310X, for all Taunus. Search the code on the page. ETMA's stronger version is EP1-042.",
    "sizes": {
     "cup diameter": "27 mm",
     "width across cups": "61.85 mm"
@@ -2856,7 +2856,7 @@
     }
    ],
    "fits": "ask",
-   "why": "Only for Ford's two-piece shaft. Your car has a one-piece shaft without this support.",
+   "why": "Only for Ford's two-piece shaft.",
    "sizes": {},
    "ford": [],
    "listed_for": "Taunus",
@@ -2880,7 +2880,7 @@
     }
    ],
    "fits": "ask",
-   "why": "Only for Ford's two-piece shaft. Your car has a one-piece shaft without this support.",
+   "why": "Only for Ford's two-piece shaft.",
    "sizes": {},
    "ford": [],
    "listed_for": "Ford Taunus",
@@ -2984,7 +2984,7 @@
     }
    ],
    "fits": "likely",
-   "why": "Right years, gearbox and air conditioning. Facorsa uses the same core, 0009, in parts it lists for \"Taunus Ghia - SP5\". Ford changed the radiator number in 1983, so compare hose ends and brackets.",
+   "why": "Check the model year, gearbox and A/C equipment. Facorsa uses the same core, 0009, in parts it lists for \"Taunus Ghia - SP5\". Ford changed the radiator number in 1983, so compare hose ends and brackets.",
    "sizes": {
     "core": "350 x 495 mm",
     "core thickness": "42 mm, 3 rows"
@@ -3013,7 +3013,7 @@
     }
    ],
    "fits": "ask",
-   "why": "The years cover the car. Ford changed the cap in 1983, when the expansion tank came in. Read the pressure on the old cap first.",
+   "why": "The listed years include 1983. Ford changed the cap in 1983, when the expansion tank came in. Read the pressure on the old cap first.",
    "sizes": {},
    "ford": [],
    "listed_for": "Ford Falcon, Fairlane, Taunus, 1982 to 1990",
@@ -3131,7 +3131,7 @@
     }
    ],
    "fits": "likely",
-   "why": "Right years and air conditioning. The copper version is CC2502FA, core 170 x 190 mm.",
+   "why": "Check the year and A/C layout. The copper version is CC2502FA, core 170 x 190 mm.",
    "sizes": {
     "core": "175 x 195 mm",
     "core thickness": "42 mm, 2 rows"

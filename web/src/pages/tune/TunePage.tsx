@@ -5,6 +5,7 @@ import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { perCar, useCar } from '../../cars/car';
 import { loadGuide } from '../../data/guide';
+import { loadMine } from '../../data/mine';
 import { loadTuning, type Step } from '../../data/tuning';
 import { classes } from '../../ui/classes';
 import tabs from '../../ui/Tabs.module.css';
@@ -27,9 +28,9 @@ const SECTIONS = [
 ] as const;
 
 const loadTunePage = perCar(async (car) => {
-  const [tuning, guide] = await Promise.all([loadTuning(car), loadGuide(car)]);
+  const [tuning, guide, mine] = await Promise.all([loadTuning(car), loadGuide(car), loadMine(car)]);
   openTuningLog(tuning.steps, tuning.catalogue.tools);
-  return { tuning, guide };
+  return { tuning, guide, mine };
 });
 
 let nextSaveToken = 0;
@@ -61,7 +62,7 @@ function TuneWorkspace() {
   const { section: rawSection } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const { tuning, guide } = use(loadTunePage(car));
+  const { tuning, guide, mine } = use(loadTunePage(car));
   const { program, catalogue, steps } = tuning;
 
   const book = useTuningLog((state) => state.book);
@@ -92,7 +93,7 @@ function TuneWorkspace() {
         steps[0]
       : undefined;
 
-  useTitle('Tune');
+  useTitle('Tune-up');
 
   useEffect(() => {
     let printing = false;
@@ -155,7 +156,7 @@ function TuneWorkspace() {
 
   return (
     <div className={classes(styles.page, showList && styles.showList)}>
-      <TopBar className={styles.bar}>
+      <TopBar>
         <nav className={classes(tabs.tabs, styles.sections)} aria-label="Engine tuning">
           {SECTIONS.map((item) => (
             <Link
@@ -185,6 +186,7 @@ function TuneWorkspace() {
               catalogue={catalogue}
               steps={steps}
               guide={guide}
+              mine={mine}
               book={book}
               step={currentStep}
               justSaved={justSaved}

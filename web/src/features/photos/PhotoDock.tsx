@@ -65,7 +65,7 @@ export function PhotoDock({ viewpoints, photo, photoCovers, onPhoto, onClose, hi
           <img alt="" src={`${photos}large/${viewpoint.file}`} style={{ opacity: fade / 100, backgroundImage: `url("${photos}thumbs/${viewpoint.file}")` }} />
         </div>
       )}
-      <div className={styles.dock}>
+      <div className={styles.dock} data-strip={available ? '' : undefined}>
         <p className={styles.hint} data-shown={hintOn && (!available || !photo)} data-narrow={hintOnNarrow}>
           <span className={styles.mouse}>{hint.mouse}</span>
           <span className={styles.touch}>{hint.touch}</span>

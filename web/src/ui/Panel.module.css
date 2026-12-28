@@ -1,6 +1,6 @@
 .panel {
   position: fixed;
-  top: calc(var(--top) + var(--control) + 8px);
+  top: calc(var(--head) + 8px);
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -9,7 +9,7 @@
 }
 
 .side {
-  bottom: calc(var(--thumb) + 28px + env(safe-area-inset-bottom));
+  bottom: calc(var(--bottom) + var(--under));
   left: var(--left);
   width: 340px;
   padding: 12px;
@@ -18,7 +18,7 @@
 .card {
   right: var(--right);
   width: 300px;
-  max-height: calc(100vh - var(--control) - var(--thumb) - 110px);
+  max-height: calc(100dvh - var(--head) - var(--bottom) - var(--under) - 16px);
   padding: 14px 16px 16px;
 }
 
@@ -98,21 +98,49 @@
   }
 }
 
+.size {
+  display: none;
+}
+
 @media (max-width: 700px) {
   .side {
     top: auto;
     right: var(--right);
-    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
     width: auto;
-    height: 46vh;
+    height: 46dvh;
+    padding-top: 0;
+  }
+
+  /* All of the window, for something to read */
+  .side[data-size='full'] {
+    top: calc(var(--head) + 8px);
+    height: auto;
   }
 
   .card {
     top: auto;
-    bottom: calc(var(--thumb) + 24px + env(safe-area-inset-bottom));
+    bottom: calc(var(--bottom) + var(--under));
     left: var(--left);
     width: auto;
-    max-height: 44vh;
+    max-height: 46dvh;
+  }
+
+  /* Stays at the upper edge, to give the panel all of the window or half of it */
+  .size {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: calc(100% + 24px);
+    height: 38px;
+    margin: 0 -12px 4px;
+    border-radius: 0;
+    font-size: 12px;
+    color: var(--quiet);
+    background: #202124;
   }
 
   /* Over the panel that it was opened from */

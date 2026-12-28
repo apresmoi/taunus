@@ -1,6 +1,5 @@
 import { type BufferGeometry, Vector3 } from 'three';
 import { createStore } from 'zustand/vanilla';
-import type { Finding, GuidePart } from '../../data/guide';
 import type { Rect } from '../camera/flying';
 import { listen } from '../camera/input';
 import { directionOf, fitPhoto, loadViewpoints, photoSpace, poseInFrame, type PhotoView, type Viewpoint } from '../camera/viewpoints';
@@ -12,8 +11,6 @@ import { BayScene, type Look } from './bay-scene';
 import { Clearance } from './clearance';
 import { type NamedSpot, type Noise, Noises } from './noises';
 import { type Part, Parts } from './parts';
-
-const HIDDEN_PART = 0.16;
 
 interface BayFiles {
   scan: string;
@@ -27,7 +24,6 @@ interface BayState {
   look: Look;
   parts: Part[];
   chosen: Part | null;
-  described: GuidePart | null;
   noises: Noise[];
   viewpoints: Viewpoint[];
   photo: PhotoView | null;
@@ -36,7 +32,7 @@ interface BayState {
 
 export class BayViewer {
   readonly state = createStore<BayState>(() => ({
-    ready: false, failure: '', progress: 0, look: 'color', parts: [], chosen: null, described: null,
+    ready: false, failure: '', progress: 0, look: 'color', parts: [], chosen: null,
     noises: [], viewpoints: [], photo: null, noiseError: '',
   }));
 
@@ -129,16 +125,11 @@ export class BayViewer {
   }
 
   choosePart(part: Part | null, fly = false) {
-    const { chosen, described } = this.state.getState();
-    if (chosen !== part || described) this.state.setState({ chosen: part, described: null });
-    if (chosen !== part) {
+    if (this.state.getState().chosen !== part) {
+      this.state.setState({ chosen: part });
       this.marks?.set('chosen', part ? [markOf(part)] : []);
     }
     if (fly && part) this.camera?.showBall(part.center, part.radius);
-  }
-
-  describePart(part: GuidePart) {
-    this.state.setState({ described: part });
   }
 
   pointAtPart(part: Part | null) {
@@ -148,30 +139,6 @@ export class BayViewer {
   showParts(show: boolean) {
     this.pointing = show;
     this.pointAtPart(null);
-  }
-
-  showSuspects(suspects: GuidePart[], current: GuidePart | null) {
-    const places = suspects.flatMap((part) => {
-      const place = this.placeOf(part);
-      return place ? [{ ...place, kind: part === current ? 'part' as const : 'suspect' as const }] : [];
-    });
-    this.marks?.set('suspects', places);
-    const place = current && this.placeOf(current);
-    if (place) this.camera?.showBall(place.center, place.radius);
-  }
-
-  showFinding(finding?: Finding) {
-    const spot = finding?.spot && new Vector3(...finding.spot);
-    this.marks?.set('finding', finding && spot ? [{ name: finding.title, spot, kind: 'part', parts: [] }] : []);
-    if (spot) this.camera?.showBall(spot, HIDDEN_PART);
-  }
-
-  private placeOf({ name, spot }: GuidePart) {
-    const part = this.parts?.list.find((other) => other.name === name);
-    if (part) return { ...markOf(part), center: part.center, radius: part.radius };
-    if (!spot) return null;
-    const place = new Vector3(...spot);
-    return { name, spot: place, parts: [], center: place, radius: HIDDEN_PART };
   }
 
   async showNoise(noise: Noise | null, microphones: boolean) {

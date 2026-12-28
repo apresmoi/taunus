@@ -1,0 +1,112 @@
+.finder {
+  position: relative;
+  flex: 0 1 300px;
+  margin-left: auto;
+}
+
+.finder .field {
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.results {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 420px;
+  max-width: calc(100vw - 2 * var(--gap));
+  max-height: calc(100dvh - 90px);
+  padding: 4px 4px 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 8px;
+  background: var(--ink);
+  box-shadow: 0 8px 24px #00000059;
+}
+
+.results h3 {
+  margin: 0;
+  padding: 10px 10px 4px;
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+.results button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  height: auto;
+  min-height: 34px;
+  padding: 5px 10px;
+  text-align: left;
+}
+
+.results small {
+  display: block;
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+.results b {
+  flex: none;
+  max-width: 45%;
+  font-size: 11px;
+  font-weight: normal;
+  text-align: right;
+  color: var(--quiet);
+}
+
+.results b[data-figure] {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.results [data-chosen] {
+  background: #ffffff1a;
+}
+
+.results .more {
+  color: var(--quiet);
+}
+
+.results > p {
+  padding: 12px 10px;
+  color: var(--quiet);
+}
+
+@media (hover: hover) {
+  .results button:hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}
+
+@media (pointer: coarse) {
+  .results button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  .finder {
+    flex: 1 0 100%;
+  }
+
+  .open .field {
+    background: var(--ink);
+  }
+
+  /* Over everything, down to the keyboard */
+  .results {
+    position: fixed;
+    top: calc(var(--top) + var(--control) + 6px);
+    left: var(--left);
+    right: var(--right);
+    width: auto;
+    max-height: calc(100dvh - var(--top) - var(--control) - 14px);
+  }
+}

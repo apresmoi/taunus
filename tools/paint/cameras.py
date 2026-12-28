@@ -28,7 +28,7 @@ import car
 
 from photos import Photo, TIMES  # noqa: E402  (car.py puts models/ on the path)
 
-FILE = car.PAINT / "cameras.json"
+FILE = car.PHOTOGRAPHED / "cameras.json"
 FLIP = np.array([[1], [-1], [-1]])  # from right, up, back to right, down, ahead
 FEATURES, FARTHEST = 12000, 6  # per photo; metres
 LENGTH = 512  # of what describes a detail, a list of 128 numbers

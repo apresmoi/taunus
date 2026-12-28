@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import trimesh
 
+from model_meshes import meshes_of
 from places import HERE, MODELS, PRIVATE, PUBLISHED, ROOT
 
 WAYS = 128
@@ -36,7 +37,7 @@ def parts_of(folder):
     listed = json.loads((folder / "models.json").read_text())
     kept = {(part["group"], part["node"]): part for part in listed["parts"] if not part.get("standIn")}
     base = listed.get("base")
-    sources = [(group["id"], next((MODELS / group["id"]).glob("*.glb"))) for group in listed["groups"]]
+    sources = [meshes_of(MODELS, set(kept), folder.parent == PRIVATE)]
     if base:
         fits, no = [[re.compile(pattern) for pattern in base[key]] for key in ("fits", "not")]
         other = ROOT / "cars" / base["car"] / "models"
@@ -45,18 +46,9 @@ def parts_of(folder):
             name = f"{part['group']}/{part['node']}"
             if part["group"] not in own and not part.get("standIn") and any(p.search(name) for p in fits) and not any(p.search(name) for p in no):
                 kept[part["group"], part["node"]] = part
-        sources += [(group, next((other / group).glob("*.glb"))) for group in sorted({group for group, _ in kept} - own)]
-    for group, file in sources:
-        scene = trimesh.load_scene(file, process=False)
-        parents = scene.graph.transforms.parents
-        for node in scene.graph.nodes_geometry:
-            part = node
-            while part is not None and (group, part) not in kept:
-                part = parents.get(part)
-            if part is None:
-                continue
-            place, name = scene.graph[node]
-            mesh = scene.geometry[name]
+        sources.append(meshes_of(other, {key for key in kept if key[0] not in own}))
+    for source in sources:
+        for (group, part), mesh, place in source:
             if CLEAR.search(mesh.visual.material.name) and "mirror" not in mesh.visual.material.name:
                 yield f"{group}:{part}", None, None, None
             else:
@@ -85,8 +77,7 @@ def seen_from(car, owner, many, middle, way):
     return found
 
 
-def main():
-    folder = PUBLISHED / "models"
+def main(folder):
     pieces = list(parts_of(folder))
     clear = {name for name, _, places, _ in pieces if places is None}
     names = sorted({name for name, _, places, _ in pieces if places is not None})
@@ -112,10 +103,10 @@ def main():
     known = {name: f"{value:x}" for name, value in bits.items() if name not in clear and value.bit_count() < WAYS}
     text = json.dumps({"ways": WAYS, "parts": known})
     (folder / "sight.json").write_text(text)
-    if PRIVATE.joinpath("models").exists():
-        (PRIVATE / "models/sight.json").write_text(text)
     print(f"{HERE.name}: {len(known)} of {len(bits)} parts are hidden from somewhere, {sum(value == '0' for value in known.values())} from everywhere")
 
 
 if __name__ == "__main__":
-    main()
+    main(PUBLISHED / "models")
+    if (PRIVATE / "models/models.json").exists():
+        main(PRIVATE / "models")

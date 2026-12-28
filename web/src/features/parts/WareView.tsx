@@ -2,6 +2,7 @@ import type { Ware } from '../../data/shop';
 import { CopyButton } from '../../ui/CopyButton';
 import { OutLink } from '../../ui/OutLink';
 import { longDay } from '../../ui/words';
+import { Remarks } from '../mine/Remarks';
 import { Picture } from '../photos/Picture';
 import styles from './WareView.module.css';
 
@@ -9,7 +10,7 @@ import styles from './WareView.module.css';
 const FITS = { certain: 'Fits', likely: 'Should fit', ask: 'Compare first' };
 
 /** Something that a shop sells, on a line that unfolds. */
-export function WareView({ ware }: { ware: Ware }) {
+export function WareView({ ware, remarks }: { ware: Ware; remarks?: string[] }) {
   const sizes = Object.entries(ware.sizes);
   return (
     <details className={styles.ware}>
@@ -23,6 +24,7 @@ export function WareView({ ware }: { ware: Ware }) {
         <small className={styles[ware.fits]}>{FITS[ware.fits]}</small>
       </summary>
       <p>{ware.why}</p>
+      <Remarks of={remarks} />
       {sizes.length > 0 && (
         <ul>
           {sizes.map(([what, size]) => (

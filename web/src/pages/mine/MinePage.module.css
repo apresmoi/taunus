@@ -1,0 +1,116 @@
+.page {
+  height: 100dvh;
+  padding: calc(var(--head) + var(--gap)) var(--right) var(--bottom) var(--left);
+}
+
+.list {
+  height: 100%;
+  padding: clamp(16px, 2.4vw, 40px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 8px;
+  background: #232528;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.list > * {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.list :where(h1, h2) {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.list h1 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.02em;
+}
+
+.list header p {
+  max-width: 62ch;
+  margin-top: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #2b2d31;
+}
+
+.card h2 {
+  font-size: 17px;
+}
+
+.card a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: #ffffff4d;
+}
+
+.card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card li {
+  position: relative;
+  padding: 6px 0 6px 18px;
+}
+
+.card li::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--depends);
+}
+
+.card .urgent::before {
+  background: #ff5a3c;
+}
+
+.card dl {
+  margin: 0;
+}
+
+.card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.card dd {
+  flex: none;
+  margin: 0;
+  color: var(--quiet);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.card .more {
+  margin-top: auto;
+  padding-top: 4px;
+}

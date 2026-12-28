@@ -1,8 +1,56 @@
+.figures {
+  margin: 10px 0 0;
+}
+
+.figures > div {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+
+.figures dt {
+  color: var(--quiet);
+}
+
+.figures dd {
+  margin: 0;
+}
+
+.figures b {
+  font-weight: 600;
+}
+
+.figures b > span {
+  display: block;
+}
+
+.figures small {
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+.copy {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: normal;
+}
+
+.more {
+  height: 30px;
+  padding: 0;
+  color: var(--quiet);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 8px 0;
+  margin: 12px 0;
 }
 
 .actions button {
@@ -13,7 +61,18 @@
   margin: 0 -8px;
 }
 
+.buy {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.buy summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
 .size {
   margin-top: 12px;
+  font-size: 12px;
   color: var(--quiet);
 }

@@ -34,7 +34,9 @@ const { groups } = JSON.parse(await readFile(listed));
 await mkdir(folder, { recursive: true });
 
 const nodes = [];
+const hinges = new Map();
 const materials = [];
+const finishes = new Map();
 const shapes = [];
 const pieces = [];
 const files = LEVELS.map(() => ({ vertices: [], corners: [], count: 0 }));
@@ -71,22 +73,35 @@ await writeFile(`${folder}/shapes.json`, JSON.stringify({
 for (const { file, vertices, corners, parts } of levels) console.log(`${file}: ${thousands(corners / 3)} triangles, ${thousands(vertices)} corners, ${megabytes(parts)}`);
 console.log(`shadows: ${thousands(shade.length / 3)} triangles, edges: ${thousands(edges.length / 2)}, ${megabytes([drawn])}`);
 
-async function addGroup({ id, model }) {
+async function addGroup({ id, model, omit = [], take }) {
   const { scene, read } = open(await readFile(model));
-  const first = nodes.length;
   const parents = new Map(scene.nodes.flatMap(({ children = [] }, i) => children.map((child) => [child, i])));
   const known = new Map(); // equal parts share their shape
   const grids = scene.meshes.map(({ primitives }) => gridOf(primitives.map(({ attributes }) => read(attributes.POSITION))));
-  scene.nodes.forEach((node, i) => {
-    const { hinge, with: other } = node.extras ?? {};
-    nodes.push({ name: node.name, group: id, ...(parents.has(i) && { parent: first + parents.get(i) }), ...placeOf(node), ...(hinge && { hinge }), ...(other && { with: other }) });
+  // Keep a part's children with it, including when their parent comes later in the file.
+  const included = (i) => !omit.includes(scene.nodes[i].name) && (!parents.has(i) || included(parents.get(i)));
+  const indicesByNode = new Map();
+  scene.nodes.forEach(({ name, extras }, i) => {
+    if (extras?.hinge) hinges.set(name, extras.hinge);
+    if (take ? take[name] : included(i)) indicesByNode.set(i, nodes.length + indicesByNode.size);
+  });
+  for (const [i, index] of indicesByNode) {
+    const node = scene.nodes[i];
+    const part = take?.[node.name];
+    const { hinge = hinges.get(part?.hinge), with: other } = node.extras ?? {};
+    nodes.push({ name: part?.node ?? node.name, group: part?.group ?? id, ...(parents.has(i) && { parent: indicesByNode.get(parents.get(i)) }), ...placeOf(node), ...(hinge && { hinge }), ...(other && { with: other }) });
     for (const { attributes, indices, material } of scene.meshes[node.mesh]?.primitives ?? []) {
-      const about = materialOf(scene.materials[material]);
+      // Comparison meshes are blue. Use the car's finishes when fitting them to the car.
+      const about = part
+        ? (finishes.get(`${part.group}:${part.material}`) ?? materials.findIndex((m) => m.name === part.material))
+        : materialOf(scene.materials[material]);
+      if (!part) finishes.set(`${id}:${materials[about].name}`, about);
+      if (about < 0) throw new Error(`Unknown material for ${node.name}: ${part.material}`);
       const key = JSON.stringify([attributes, indices]);
       if (!known.has(key)) known.set(key, addShape(read(indices), read(attributes.POSITION), read(attributes.NORMAL), 'TEXCOORD_0' in attributes ? read(attributes.TEXCOORD_0) : null, materials[about], grids[node.mesh]));
-      pieces.push([first + i, known.get(key), about]);
+      pieces.push([index, known.get(key), about]);
     }
-  });
+  }
 }
 
 /**

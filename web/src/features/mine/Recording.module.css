@@ -1,0 +1,16 @@
+.recording {
+  display: grid;
+  gap: 6px;
+  margin-block: 10px;
+}
+
+.recording audio {
+  width: 100%;
+  height: 34px;
+}
+
+.recording a {
+  justify-self: start;
+  color: inherit;
+  text-underline-offset: 3px;
+}

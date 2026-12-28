@@ -1,0 +1,814 @@
+{
+  "omit": [
+    "accessories/battery-cable-negative",
+    "accessories/battery-cable-positive",
+    "accessories/battery-clamp-*",
+    "accessories/battery-positive-cover",
+    "accessories/breather-hose",
+    "accessories/exhaust-headers",
+    "accessories/fuel-hose",
+    "body/aerial",
+    "body/exhaust-tip",
+    "body/wheel-nuts-rear-right",
+    "drivetrain/propshaft",
+    "drivetrain/propshaft-joint-front",
+    "drivetrain/propshaft-joint-rear",
+    "drivetrain/propshaft-slip-yoke",
+    "inside/door-speaker-left",
+    "inside/door-speaker-right",
+    "inside/radio",
+    "systems/brake-pipe-adapter",
+    "systems/brake-pipe-rear-circuit",
+    "systems/exhaust-front-bracket",
+    "systems/exhaust-front-flange",
+    "systems/exhaust-front-pipe",
+    "systems/exhaust-front-silencer",
+    "systems/exhaust-middle-*",
+    "systems/exhaust-rear-hanger",
+    "systems/exhaust-rear-pipe",
+    "systems/exhaust-rear-silencer",
+    "systems/fuel-filter",
+    "systems/fuel-hose-pump-to-filter",
+    "systems/fuel-return-line",
+    "systems/fuel-supply-line",
+    "systems/heater-hose-bypass",
+    "systems/heater-hose-clamps",
+    "systems/heater-hose-feed",
+    "systems/heater-hose-return",
+    "wiring/added-*"
+  ],
+  "parts": {
+    "ford-fuel-filter": {
+      "group": "systems",
+      "node": "fuel-inlet-filter",
+      "id": "fuel-filter",
+      "material": "steel",
+      "explode": [
+        0.18,
+        0.22,
+        0.16
+      ],
+      "step": 2,
+      "name": "FG-2 inlet filter",
+      "es": "Filtro de nafta FG-2",
+      "catalogue": [
+        {
+          "page": 261,
+          "fig": "17"
+        }
+      ],
+      "exact": "drawing",
+      "source": "Lower sketch p. 261, can about 25 × 39 mm against the pump flange. Inlet side from the 1982-on parts list. Position estimated."
+    },
+    "ford-filter-pipe": {
+      "group": "systems",
+      "node": "fuel-filter-pipe",
+      "id": "fuel-hoses",
+      "material": "steel pipe",
+      "explode": [
+        0.22,
+        0.1,
+        0.16
+      ],
+      "step": 3,
+      "name": "Filter to pump pipe",
+      "es": "Caño del filtro a la bomba",
+      "catalogue": [
+        {
+          "page": 261,
+          "fig": "19"
+        },
+        {
+          "page": 261,
+          "fig": "18"
+        }
+      ],
+      "exact": "estimated",
+      "source": "BAD9DZ-9B273-A from 1982, p. 262. Loop inferred from p. 261 and pump stub. Joint lengths estimated."
+    },
+    "ford-delivery-hose": {
+      "group": "accessories",
+      "node": "fuel-delivery-hose",
+      "id": "fuel-hoses",
+      "material": "rubber",
+      "explode": [
+        0.26,
+        0.2,
+        0.06
+      ],
+      "step": 4,
+      "name": "Pump to carburettor hose",
+      "es": "Manguera de bomba a carburador",
+      "catalogue": [
+        {
+          "page": 261,
+          "fig": "20"
+        }
+      ],
+      "exact": "estimated",
+      "source": "81BR-9C327-A, cut to 460 ±4 mm, catalogue p. 262. Bends estimated between the pump and carburettor."
+    },
+    "ford-fuel-supply": {
+      "group": "systems",
+      "node": "fuel-supply-pipe",
+      "id": "fuel-hoses",
+      "material": "steel pipe",
+      "explode": [
+        -0.2,
+        -0.34,
+        0.0
+      ],
+      "step": 3,
+      "name": "Supply line with end hoses",
+      "es": "Alimentación de nafta con mangueras",
+      "catalogue": [
+        {
+          "page": 169,
+          "fig": "15"
+        },
+        {
+          "page": 169,
+          "fig": "23"
+        },
+        {
+          "page": 261,
+          "fig": "18"
+        }
+      ],
+      "exact": "estimated",
+      "source": "Catalogue pp. 169–171, 262. Steel beside the surviving clip. End hoses 55 and 230 mm. Bends, diameters and joints estimated."
+    },
+    "ford-fuel-return": {
+      "group": "systems",
+      "node": "fuel-return-pipe",
+      "id": "fuel-hoses",
+      "material": "steel pipe",
+      "explode": [
+        -0.28,
+        -0.34,
+        0.0
+      ],
+      "step": 3,
+      "name": "Return line with end hoses",
+      "es": "Retorno de nafta con mangueras",
+      "catalogue": [
+        {
+          "page": 169,
+          "fig": "27"
+        },
+        {
+          "page": 169,
+          "fig": "28"
+        },
+        {
+          "page": 169,
+          "fig": "22"
+        },
+        {
+          "page": 268,
+          "fig": "35a"
+        }
+      ],
+      "exact": "estimated",
+      "source": "Catalogue pp. 169–171, 262. Steel beside the surviving clip. End hoses 55 and 1016 mm. Bends, diameters and joints estimated. Return via the inferred relief stub, p. 270. Rear section 80BR-9C318-D, p. 171."
+    },
+    "ford-fuel-clips": {
+      "group": "systems",
+      "node": "fuel-pipe-clips",
+      "id": "fuel-hoses",
+      "material": "zinc plated steel",
+      "explode": [
+        -0.2,
+        -0.34,
+        0.0
+      ],
+      "step": 1,
+      "name": "Floor pipe clips",
+      "es": "Grapas de cañerías de nafta",
+      "catalogue": [
+        {
+          "page": 169,
+          "fig": "19"
+        },
+        {
+          "page": 169,
+          "fig": "21"
+        }
+      ],
+      "exact": "estimated",
+      "source": "Rear station from the surviving clip. Others inferred from p. 169 and the floor profile."
+    },
+    "ford-heater-return": {
+      "group": "systems",
+      "node": "heater-hose-outlet",
+      "id": "heater-hoses",
+      "material": "rubber",
+      "explode": [
+        -0.2,
+        0.52,
+        0.3
+      ],
+      "step": 2,
+      "name": "Return hose at heater",
+      "es": "Retorno del calefactor",
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "18"
+        },
+        {
+          "page": 47,
+          "fig": "19"
+        }
+      ],
+      "exact": "scan",
+      "source": "Unbranched hose as on p. 47. Diameter and both ends from the scan, bend across the missing tee inferred."
+    },
+    "ford-heater-feed": {
+      "group": "systems",
+      "node": "heater-hose-inlet",
+      "id": "heater-hoses",
+      "material": "rubber",
+      "explode": [
+        -0.3,
+        0.3,
+        0.3
+      ],
+      "step": 2,
+      "name": "Feed hose at heater",
+      "es": "Entrada del calefactor",
+      "catalogue": [
+        {
+          "page": 47,
+          "fig": "18"
+        },
+        {
+          "page": 47,
+          "fig": "19"
+        }
+      ],
+      "exact": "scan",
+      "source": "Unbranched hose as on p. 47. Diameter and both ends from the scan, bend across the missing tee inferred."
+    },
+    "ford-vent-filter": {
+      "group": "accessories",
+      "node": "breather-filter",
+      "id": "crankcase-breather",
+      "material": "black plastic",
+      "explode": [
+        -0.04,
+        0.3,
+        0.12
+      ],
+      "step": 5,
+      "name": "Filler cap filter and elbow",
+      "es": "Filtro y codo del tapón de aceite",
+      "catalogue": [
+        {
+          "page": 279,
+          "fig": "12"
+        }
+      ],
+      "exact": "estimated",
+      "source": "D9FZ-6768-B, 1982-on inset p. 279. Filter height and elbow estimated on the measured filler cap."
+    },
+    "ford-vent-hose": {
+      "group": "accessories",
+      "node": "breather-inlet-hose",
+      "id": "crankcase-breather",
+      "material": "rubber",
+      "explode": [
+        -0.04,
+        0.3,
+        0.12
+      ],
+      "step": 5,
+      "name": "Breather to air cleaner",
+      "es": "Manguera al filtro de aire",
+      "catalogue": [
+        {
+          "page": 279,
+          "fig": "7"
+        }
+      ],
+      "exact": "estimated",
+      "source": "81BR-6853-A, closed circuit in manual pp. 28 and 116. Bend to the 21.6 mm side hole inferred."
+    },
+    "ford-rear-brake-line": {
+      "group": "systems",
+      "node": "brake-pipe-master-rear",
+      "id": "brake-pipes",
+      "material": "steel pipe",
+      "explode": [
+        0.2,
+        0.3,
+        0.38
+      ],
+      "step": 4,
+      "name": "Rear circuit pipe and flare nuts",
+      "es": "Caño y tuercas del circuito trasero",
+      "catalogue": [
+        {
+          "page": 153,
+          "fig": "3"
+        },
+        {
+          "page": 148,
+          "fig": "1"
+        }
+      ],
+      "exact": "estimated",
+      "source": "80BR-2B253-A. 4.76 mm pipe, manual p. 336. From the bare boss to the measured valve, first bend inferred."
+    },
+    "ford-flexible-coupling": {
+      "group": "drivetrain",
+      "node": "propshaft-coupling",
+      "id": "flexible-coupling",
+      "material": "rubber",
+      "explode": [
+        -0.16,
+        -0.04,
+        -1.24
+      ],
+      "step": 4,
+      "name": "Six-bolt flexible coupling",
+      "es": "Acoplamiento elástico de seis bulones",
+      "catalogue": [
+        {
+          "page": 127,
+          "fig": "6"
+        },
+        {
+          "page": 127,
+          "fig": "7"
+        }
+      ],
+      "exact": "estimated",
+      "source": "72GG-4684-BA, pp. 125, 129. Six bolts. Disc and flanges estimated against the gearbox seal."
+    },
+    "ford-front-shaft": {
+      "group": "drivetrain",
+      "node": "propshaft-front",
+      "id": "propeller-shaft",
+      "material": "painted steel",
+      "explode": [
+        -0.42,
+        -0.05,
+        0.0
+      ],
+      "step": 3,
+      "name": "Front propeller shaft",
+      "es": "Primer tramo del cardán",
+      "catalogue": [
+        {
+          "page": 125,
+          "fig": "3"
+        }
+      ],
+      "exact": "estimated",
+      "source": "83BR-4602-A. 2.6° from the gearbox axis within manual p. 183 limits. Split and diameter estimated."
+    },
+    "ford-rear-shaft": {
+      "group": "drivetrain",
+      "node": "propshaft-rear",
+      "id": "propeller-shaft",
+      "material": "painted steel",
+      "explode": [
+        -0.42,
+        -0.05,
+        0.0
+      ],
+      "step": 2,
+      "name": "Rear propeller shaft",
+      "es": "Segundo tramo del cardán",
+      "catalogue": [
+        {
+          "page": 125,
+          "fig": "3"
+        }
+      ],
+      "exact": "estimated",
+      "source": "Between the inferred middle joint and the measured pinion yoke. Tube size estimated from p. 125."
+    },
+    "ford-middle-joint": {
+      "group": "drivetrain",
+      "node": "propshaft-joint-middle",
+      "id": "universal-joints",
+      "material": "steel",
+      "explode": [
+        -0.28,
+        -0.02,
+        0.02
+      ],
+      "step": 3,
+      "name": "Centre universal joint",
+      "es": "Cruceta central",
+      "catalogue": [
+        {
+          "page": 125,
+          "fig": "3"
+        }
+      ],
+      "exact": "estimated",
+      "source": "1983 manual gearbox, p. 125 fig. 3. Cross sized to the rear yoke. Fork outline estimated."
+    },
+    "ford-rear-joint": {
+      "group": "drivetrain",
+      "node": "propshaft-joint-rear",
+      "id": "universal-joints",
+      "material": "steel",
+      "explode": [
+        -0.28,
+        -0.02,
+        0.0
+      ],
+      "step": 1,
+      "name": "Rear universal joint",
+      "es": "Cruceta trasera",
+      "catalogue": [
+        {
+          "page": 125,
+          "fig": "3"
+        }
+      ],
+      "exact": "estimated",
+      "source": "1983 manual gearbox, p. 125 fig. 3. Cross sized to the rear yoke. Fork outline estimated."
+    },
+    "ford-centre-bearing": {
+      "group": "drivetrain",
+      "node": "propshaft-centre-bearing",
+      "id": "centre-bearing",
+      "material": "bearing steel",
+      "explode": [
+        -0.42,
+        -0.05,
+        0.0
+      ],
+      "step": 2,
+      "name": "Centre bearing, rubber mount and support",
+      "es": "Rulemán central, goma y soporte",
+      "catalogue": [
+        {
+          "page": 127,
+          "fig": "12"
+        },
+        {
+          "page": 127,
+          "fig": "13"
+        }
+      ],
+      "exact": "estimated",
+      "source": "71BG-4812-AA and 74BR-4843-A. Width and mount position estimated from the reference underside and floor."
+    },
+    "ford-headers": {
+      "group": "accessories",
+      "node": "exhaust-manifold",
+      "id": "exhaust-headers",
+      "material": "dark steel",
+      "explode": [
+        -0.42,
+        0.06,
+        0.0
+      ],
+      "step": 6,
+      "name": "Four into two tubular manifold",
+      "es": "Múltiple tubular cuatro a dos",
+      "catalogue": [
+        {
+          "page": 247,
+          "fig": "48"
+        }
+      ],
+      "exact": "estimated",
+      "source": "81BR-9428-A, p. 247 and reference engine. Port centres from the head. Pairing, tube sizes and bends inferred."
+    },
+    "ford-collector": {
+      "group": "systems",
+      "node": "exhaust-front-collector",
+      "id": "exhaust-system",
+      "material": "steel pipe",
+      "explode": [
+        -0.05,
+        -0.42,
+        0.02
+      ],
+      "step": 5,
+      "name": "Twin downpipe and collector",
+      "es": "Bajada doble y colector",
+      "catalogue": [
+        {
+          "page": 247,
+          "fig": "49"
+        },
+        {
+          "page": 172,
+          "fig": "1"
+        }
+      ],
+      "exact": "estimated",
+      "source": "78BR-9A479-A. Twin flange and Y from pp. 247 and 172. Join position adapted to the available space."
+    },
+    "ford-front-silencer": {
+      "group": "systems",
+      "node": "exhaust-front-box",
+      "id": "exhaust-system",
+      "material": "steel",
+      "explode": [
+        0.02,
+        -0.4,
+        -0.08
+      ],
+      "step": 7,
+      "name": "Long front silencer, pipes and hanger",
+      "es": "Silenciador delantero largo, caños y soporte",
+      "catalogue": [
+        {
+          "page": 172,
+          "fig": "1"
+        },
+        {
+          "page": 172,
+          "fig": "8"
+        },
+        {
+          "page": 172,
+          "fig": "10"
+        },
+        {
+          "page": 172,
+          "fig": "11"
+        },
+        {
+          "page": 172,
+          "fig": "15"
+        },
+        {
+          "page": 172,
+          "fig": "18"
+        }
+      ],
+      "exact": "estimated",
+      "source": "78BR-5K214-A. Estimated from p. 172, the reference underside and tunnel. Follows the existing crossing and hanger."
+    },
+    "ford-rear-silencer": {
+      "group": "systems",
+      "node": "exhaust-rear-box",
+      "id": "exhaust-system",
+      "material": "steel",
+      "explode": [
+        0.05,
+        -0.32,
+        -0.55
+      ],
+      "step": 2,
+      "name": "SP rear silencer and plain tailpipe",
+      "es": "Silenciador trasero SP y caño de salida",
+      "catalogue": [
+        {
+          "page": 172,
+          "fig": "12"
+        },
+        {
+          "page": 172,
+          "fig": "18"
+        },
+        {
+          "page": 172,
+          "fig": "21"
+        }
+      ],
+      "exact": "estimated",
+      "source": "78BR-5K244-C, estimated oval from p. 172. Arch over the axle follows the car. Outlet height inferred below skirt."
+    },
+    "ford-fan-shroud": {
+      "group": "accessories",
+      "node": "ac-condenser-shroud",
+      "id": "ac-condenser",
+      "material": "black painted steel",
+      "explode": [
+        0.0,
+        0.06,
+        0.7
+      ],
+      "step": 8,
+      "name": "Fan ring and mounting arms",
+      "es": "Aro y soportes del electroventilador",
+      "catalogue": [
+        {
+          "page": 229,
+          "fig": "19"
+        }
+      ],
+      "exact": "drawing",
+      "source": "80BR-19R924-A. Ring scaled from p. 229 against the measured condenser. Stand-off and screw positions inferred."
+    },
+    "ford-condenser-fan": {
+      "group": "accessories",
+      "node": "ac-condenser-fan",
+      "id": "ac-condenser",
+      "material": "black plastic",
+      "explode": [
+        0.0,
+        0.06,
+        0.7
+      ],
+      "step": 7,
+      "name": "Electric fan and motor",
+      "es": "Electroventilador y motor",
+      "catalogue": [
+        {
+          "page": 229,
+          "fig": "20"
+        },
+        {
+          "page": 229,
+          "fig": "21"
+        }
+      ],
+      "exact": "estimated",
+      "source": "80BR-19S924-A and 80BR-19T924-A. Four blades as drawn on p. 229. Pitch, motor depth and profile estimated."
+    },
+    "ford-battery-negative": {
+      "group": "accessories",
+      "node": "battery-earth-cable",
+      "id": "engine-earth-cable",
+      "material": "rubber",
+      "explode": [
+        -0.3,
+        0.06,
+        0.16
+      ],
+      "step": 2,
+      "name": "Battery earth",
+      "es": "Masa de batería",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "6"
+        }
+      ],
+      "exact": "estimated",
+      "source": "Single lead as on p. 196. Posts and route from this car, concealed bends and factory terminals estimated."
+    },
+    "ford-battery-positive": {
+      "group": "accessories",
+      "node": "battery-starter-cable",
+      "id": "battery-clamps",
+      "material": "rubber",
+      "explode": [
+        -0.3,
+        0.16,
+        0.0
+      ],
+      "step": 2,
+      "name": "Starter cable",
+      "es": "Cable al arranque",
+      "catalogue": [
+        {
+          "page": 196,
+          "fig": "7"
+        }
+      ],
+      "exact": "estimated",
+      "source": "Single lead as on p. 196. Posts and route from this car, concealed bends and factory terminals estimated."
+    },
+    "ford-wheel-nuts": {
+      "group": "body",
+      "node": "wheel-nuts-rear-right",
+      "id": "wheel-nuts",
+      "material": "chrome",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1,
+      "name": "Wide wheel nuts, right rear",
+      "es": "Tuercas anchas, rueda trasera derecha",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "4"
+        }
+      ],
+      "exact": "scan",
+      "source": "75EB-1012-AB. Profile of the other wide nuts, on the 108 mm stud circle."
+    },
+    "ford-centre-cap": {
+      "group": "body",
+      "node": "wheel-cap-rear-right",
+      "id": "wheel-cap",
+      "material": "chrome",
+      "explode": [
+        0.12,
+        0,
+        0
+      ],
+      "step": 1,
+      "name": "Right rear centre cap",
+      "es": "Tapa central trasera derecha",
+      "catalogue": [
+        {
+          "page": 163,
+          "fig": "16"
+        }
+      ],
+      "exact": "estimated",
+      "source": "78BB-1000-AA. Profile estimated as on the other wheels, fitted to the 62 mm centre bore."
+    },
+    "ford-cassette": {
+      "group": "inside",
+      "node": "radio-cassette",
+      "id": "radio",
+      "material": "black plastic",
+      "explode": [
+        -0.02,
+        0.16,
+        -0.8
+      ],
+      "step": 7,
+      "name": "Cassette radio",
+      "es": "Radio pasacasete",
+      "catalogue": [
+        {
+          "page": 209,
+          "fig": "1a"
+        },
+        {
+          "page": 209,
+          "fig": "6"
+        }
+      ],
+      "exact": "drawing",
+      "source": "82BR-18805-A, p. 209 fig. 1a, scaled to the measured opening. Case depth estimated to reach the console plug."
+    },
+    "ford-grille-left": {
+      "group": "inside",
+      "node": "door-speaker-grille-left",
+      "id": "door-speaker",
+      "material": "black plastic",
+      "explode": [
+        0.46,
+        0,
+        0
+      ],
+      "step": 1,
+      "name": "Door speaker grille, left",
+      "es": "Rejilla de parlante, puerta izquierda",
+      "catalogue": [
+        {
+          "page": 210,
+          "fig": "36"
+        }
+      ],
+      "exact": "estimated",
+      "source": "P. 210 fig. 36. Grille scaled to the measured frame. Speaker depth estimated to meet the door wiring.",
+      "hinge": "door-speaker-left"
+    },
+    "ford-grille-right": {
+      "group": "inside",
+      "node": "door-speaker-grille-right",
+      "id": "door-speaker",
+      "material": "black plastic",
+      "explode": [
+        -0.46,
+        0,
+        0
+      ],
+      "step": 1,
+      "name": "Door speaker grille, right",
+      "es": "Rejilla de parlante, puerta derecha",
+      "catalogue": [
+        {
+          "page": 210,
+          "fig": "36"
+        }
+      ],
+      "exact": "estimated",
+      "source": "P. 210 fig. 36. Grille scaled to the measured frame. Speaker depth estimated to meet the door wiring.",
+      "hinge": "door-speaker-right"
+    },
+    "ford-aerial": {
+      "group": "body",
+      "node": "aerial-electric",
+      "id": "aerial",
+      "material": "chrome",
+      "explode": [
+        0.1,
+        0.45,
+        0.2
+      ],
+      "step": 1,
+      "name": "Retracted electric aerial",
+      "es": "Antena eléctrica retraída",
+      "catalogue": [
+        {
+          "page": 214,
+          "fig": "1"
+        }
+      ],
+      "exact": "estimated",
+      "source": "82BR-18828-A, pp. 214–215 and owner's manual p. 61. Measured wing foot. Hidden motor and spool estimated."
+    }
+  }
+}

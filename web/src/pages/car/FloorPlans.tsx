@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useCar } from '../../cars/car';
+import { asShown } from '../../cars/shown';
 import { useCover } from '../../ui/covers';
 import type { Plan, Unit } from '../../viewer/car/apart';
 import { Dock } from './Dock';
@@ -34,7 +35,7 @@ export function FloorPlans() {
 /** Says where one is, and leads back. */
 function Where({ plan, unit }: { plan: Plan | null; unit: Unit | null }) {
   const { id } = useCar();
-  const steps = [{ name: 'Floor plans', path: planPath(null, null) }];
+  const steps = [{ name: 'All parts', path: planPath(null, null) }];
   if (plan) steps.push({ name: plan.name, path: planPath(plan, null) });
   if (unit) steps.push({ name: unit.name, path: planPath(plan, unit) });
   return (
@@ -42,10 +43,10 @@ function Where({ plan, unit }: { plan: Plan | null; unit: Unit | null }) {
       {steps.map(({ name, path }, index) => (
         <Fragment key={path}>
           {index > 0 && '›'}
-          {index === steps.length - 1 ? <b>{name}</b> : <Link to={`/${id}/${path}`}>{name}</Link>}
+          {index === steps.length - 1 ? <b>{name}</b> : <Link to={asShown(`/${id}/${path}`)}>{name}</Link>}
         </Fragment>
       ))}
-      <span>{unit ? 'Point at a part to see what it belongs to, or click it for more.' : plan ? 'Click an assembly to open it. Small ones are drawn larger.' : 'Click a plan to open it.'}</span>
+      <span>{unit ? 'Point at a part to see what it belongs to, or click it for more.' : plan ? 'Click an assembly to open it. Small ones are drawn larger.' : 'Click a system to open it.'}</span>
     </nav>
   );
 }

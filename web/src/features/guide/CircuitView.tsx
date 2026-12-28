@@ -1,8 +1,10 @@
 import type { CSSProperties } from 'react';
 import { type Circuit, nodesOf, type Step } from '../../data/circuits';
 import type { Guide } from '../../data/guide';
+import type { Notes } from '../../data/mine';
 import { Row } from '../../ui/Row';
 import { Sources } from '../books/Sources';
+import { Remarks } from '../mine/Remarks';
 import styles from './CircuitView.module.css';
 
 /** The letters that Ford's drawings use for the colours of wires, and what they look like. */
@@ -24,13 +26,15 @@ const FUSES = 'fuse-box';
 
 interface CircuitViewProps {
   circuit: Circuit;
+  /** Remarks about the owner's own car. */
+  notes?: Notes['circuits'][string];
   guide: Guide;
   /** Shows on the car what a step is about. */
   onStep: (step: Step) => void;
 }
 
 /** A circuit to read, whose steps can be chosen. */
-export function CircuitView({ circuit, guide, onStep }: CircuitViewProps) {
+export function CircuitView({ circuit, notes, guide, onStep }: CircuitViewProps) {
   return (
     <details className={styles.circuit}>
       <summary>
@@ -40,10 +44,11 @@ export function CircuitView({ circuit, guide, onStep }: CircuitViewProps) {
         <b>Measure here first. </b>
         {circuit.measure}
       </p>
-      {circuit.ways.map(({ name, steps }) => (
-        <Way key={name} name={name} steps={steps} guide={guide} onStep={onStep} />
+      {circuit.ways.map(({ name, steps }, way) => (
+        <Way key={name} name={name} steps={steps} remarksOn={(step) => notes?.steps?.[`${way + 1}/${step + 1}`]} guide={guide} onStep={onStep} />
       ))}
       {circuit.notes && <p className="quiet">{circuit.notes}</p>}
+      <Remarks of={notes?.notes} />
       <p className={styles.sources}>
         From <Sources of={circuit.sources} />
       </p>
@@ -51,7 +56,8 @@ export function CircuitView({ circuit, guide, onStep }: CircuitViewProps) {
   );
 }
 
-function Way({ name, steps, guide, onStep }: { name: string; steps: Step[] } & Pick<CircuitViewProps, 'guide' | 'onStep'>) {
+/** `remarksOn` has what is different on the owner's car, by the number of a step. */
+function Way({ name, steps, remarksOn, guide, onStep }: { name: string; steps: Step[]; remarksOn: (step: number) => string[] | undefined } & Pick<CircuitViewProps, 'guide' | 'onStep'>) {
   // The way to the fuses is much the same for every circuit, and a good fuse proves it.
   const fuse = steps.findIndex(({ part }) => part === FUSES);
   const before = fuse > 1 && fuse < steps.length - 1 ? fuse : 0;
@@ -59,7 +65,7 @@ function Way({ name, steps, guide, onStep }: { name: string; steps: Step[] } & P
     <ol>
       {steps.slice(from, to).map((step, index) => (
         <li key={from + index}>
-          <StepView step={step} guide={guide} onStep={onStep} />
+          <StepView step={step} remarks={remarksOn(from + index)} guide={guide} onStep={onStep} />
         </li>
       ))}
     </ol>
@@ -78,7 +84,7 @@ function Way({ name, steps, guide, onStep }: { name: string; steps: Step[] } & P
   );
 }
 
-function StepView({ step, guide, onStep }: { step: Step } & Pick<CircuitViewProps, 'guide' | 'onStep'>) {
+function StepView({ step, remarks, guide, onStep }: { step: Step; remarks?: string[] } & Pick<CircuitViewProps, 'guide' | 'onStep'>) {
   if (step.earth !== undefined) {
     return (
       <p className={styles.earth}>
@@ -102,6 +108,11 @@ function StepView({ step, guide, onStep }: { step: Step } & Pick<CircuitViewProp
         </button>
       )}
       {step.note && <p className={styles.aside}>{step.note}</p>}
+      {remarks?.map((text) => (
+        <p key={text} className={styles.aside}>
+          {text}
+        </p>
+      ))}
     </>
   );
 }

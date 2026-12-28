@@ -27,12 +27,14 @@ export function AboutPart({ onPlans }: { onPlans: boolean }) {
 
   if (!chosen) return null;
   const { part, info } = chosen;
-  const actions = !part ? [] : onPlans ? [{ name: 'Show it in the car', run: () => go(`?part=${keyOf(part)}`) }] : viewer.workbench.actionsFor(part);
+  const unit = part && viewer.plans.unitOf(part);
+  const apart = unit ? [{ name: 'See it taken apart', run: () => go(`${planPath(viewer.plans.planOf(unit), unit)}?part=${keyOf(part)}`) }] : [];
+  const actions = !part ? [] : onPlans ? [{ name: 'Show it in the car', run: () => go(`?part=${keyOf(part)}`) }] : [...viewer.workbench.actionsFor(part), ...apart];
   const connected = !part ? [] : viewer.scene.connectedTo(part).slice(0, CONNECTED).map((other) => ({
     name: other.name,
     run: () => {
-      const unit = onPlans ? viewer.plans.unitOf(other) : null;
-      if (unit) go(`${planPath(viewer.plans.planOf(unit), unit)}?part=${keyOf(other)}`);
+      const there = onPlans ? viewer.plans.unitOf(other) : null;
+      if (there) go(`${planPath(viewer.plans.planOf(there), there)}?part=${keyOf(other)}`);
       else setAddress((now) => withPart(now, keyOf(other)), { replace: true });
     },
   }));

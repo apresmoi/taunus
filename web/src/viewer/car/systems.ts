@@ -22,7 +22,7 @@ export const SYSTEMS: System[] = [
     name: 'Air and vacuum',
     es: 'aire y vacío',
     color: 0x7cc4e8,
-    nodes: /^(air-filter-|intake-manifold|pcv-|breather-hose$|oil-(separator|filler-cap)$|brake-(vacuum-hose|servo-check-valve)$|distributor-vacuum-)/,
+    nodes: /^(air-filter-|intake-manifold|pcv-|breather-(hose|filter|inlet-hose)$|oil-(separator|filler-cap)$|brake-(vacuum-hose|servo-check-valve)$|distributor-vacuum-)/,
   },
   {
     id: 'ignition',
@@ -52,9 +52,9 @@ export const SYSTEMS: System[] = [
     color: 0x9b8cf0,
     nodes: new RegExp(
       '^(loom-|plug-|earth-|added-|fuse-|headlamp-|fog-lamp-|indicator-|tail-lamp-|number-plate-lamp-|interior-lamp-|horn-|battery(?!-tray)|starter-|alternator-|voltage-regulator$|' +
-        'ignition-|distributor-|spark-plug-|coil-lead$|flasher-unit$|wiper-(relay|motor$)|washer-pump$|heater-blower-(motor|resistor)$|ac-(fan-motor|control-.*|clutch-coil|.*pressure-switch)$|' +
-        'heated-window-|hazard-switch$|dash-dimmer$|cigar-lighter$|console-socket$|radio$|door-(speaker|switch)-|light-wiper-stalks$|instrument-(circuit|bulbs|regulator|needles|scales)$|' +
-        'fuel-(gauge|sender)$|(temperature|oil-pressure)-gauge$|oil-pressure-(switch|lamp)$|voltmeter$|tachometer$|high-beam-lamp$|charge-lamp$|brake-(warning-lamp|light-switch)$|reverse-light-switch$|aerial$)',
+        'ignition-|distributor-|spark-plug-|coil-lead$|flasher-unit$|wiper-(relay|motor$)|washer-pump$|heater-blower-(motor|resistor)$|ac-(fan-motor|condenser-fan|control-.*|clutch-coil|.*pressure-switch)$|' +
+        'heated-window-|hazard-switch$|dash-dimmer$|cigar-lighter$|console-socket$|radio(-cassette)?$|door-(speaker|switch)-|light-wiper-stalks$|instrument-(circuit|bulbs|regulator|needles|scales)$|' +
+        'fuel-(gauge|sender)$|(temperature|oil-pressure)-gauge$|oil-pressure-(switch|lamp)$|voltmeter$|tachometer$|high-beam-lamp$|charge-lamp$|brake-(warning-lamp|light-switch)$|reverse-light-switch$|aerial(-electric)?$)',
     ),
   },
   {
@@ -128,7 +128,7 @@ export const SYSTEMS: System[] = [
     name: 'Suspension and wheels',
     es: 'suspensión y ruedas',
     color: 0x8fa83c,
-    nodes: /^(front-(crossmember|.*-arm-.*|.*ball-joint-.*|strut-rod-.*|spring-.*|shock-.*|bump-stop-.*|stabiliser.*|knuckle-.*|hub.*|inner-bearing-.*|outer-bearing-.*|wheel-studs-.*)$|crossmember-|rear-(lower-arm|upper-arm|spring|shock|bump-rubber|anti-roll)|wheel-(front|rear|nuts)-|tyre-)/,
+    nodes: /^(front-(crossmember|.*-arm-.*|.*ball-joint-.*|strut-rod-.*|spring-.*|shock-.*|bump-stop-.*|stabiliser.*|knuckle-.*|hub.*|inner-bearing-.*|outer-bearing-.*|wheel-studs-.*)$|crossmember-|rear-(lower-arm|upper-arm|spring|shock|bump-rubber|anti-roll)|wheel-(front|rear|nuts|cap)-|tyre-)/,
   },
   {
     id: 'climate',

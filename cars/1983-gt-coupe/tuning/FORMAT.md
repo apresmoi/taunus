@@ -1,4 +1,6 @@
-# Taunus SP engine tuning data
+# Taunus engine tuning data
+
+Write for anyone with an Argentine Taunus from 1974 to 1984, with the 2.0 or 2.3 engine. Name the version or optional equipment when it matters. Put observations about the owner's own car in `mine/notes.json` beside these folders.
 
 `program.json` defines the ordered workshop program. `tools.json` is the tool and shopping list. Run `python3 cars/1983-gt-coupe/tuning/check.py` from any working directory before using either file.
 
@@ -11,7 +13,6 @@ Each step has these fields.
 | Field | Type and use |
 | --- | --- |
 | `id`, `title`, `why` | Stable kebab-case id, title and short reason for doing the check at this point. Step ids are unique across stages. |
-| `finding` | Optional. What the photos or recordings of this car already show about it: an id from `cars/1983-gt-coupe/inspection/*.json`. |
 | `engineState` | One engine state from the list below. |
 | `tools` | Tool ids from `tools.json`. Listed tools cover the full procedure. Text identifies optional instruments and approximate methods. |
 | `withVacuumGaugeOnly` | True if ordinary hand tools, the existing dash instruments and the vacuum gauge are enough for the basic procedure. Additional instruments may fill optional readings. The engine still has to be safe to run. |
@@ -36,7 +37,7 @@ Use the stage and step ids as stable screen identifiers. Save observations indep
 
 ### Sources
 
-A source is `manual N` for the workshop scan filename, `owner's manual N` for the owner's manual page, `catalogue N` for the catalogue scan, an HTTPS address, or `general`, `photos` or `noises`. For example `manual 9` links to image `docs/manual/pages/p009.jpg`, whose printed page says 8. Use the owner's SP data where applicable. Show the older manual figures with the conditions and model that limit their use. A product page shows the seller's price and availability at the time checked.
+A source is `manual N` for the workshop scan filename, `owner's manual N` for the owner's manual page, `catalogue N` for the catalogue scan, an HTTPS address, or `general`. For example `manual 9` links to image `docs/manual/pages/p009.jpg`, whose printed page says 8. Label SP figures and state when they apply. Show the older manual figures with the conditions and model that limit their use. A product page shows the seller's price and availability at the time checked.
 
 ### Mixture
 

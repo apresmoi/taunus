@@ -1,11 +1,17 @@
-/* :where, so that the page that it is on can place it otherwise */
-:where(.bar) {
+/* The same on every page, whatever size its texts have */
+.bar,
+.foot {
+  font: 13px/1.35 system-ui, sans-serif;
+}
+
+.bar {
   position: fixed;
   top: var(--top);
   left: var(--left);
   right: var(--right);
-  z-index: 3;
+  z-index: 4;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   pointer-events: none;
 }
@@ -14,17 +20,37 @@
   pointer-events: auto;
 }
 
+.name {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 7px;
+  height: var(--control);
+  padding: 0 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+  background: var(--panel);
+}
+
+.name span {
+  font-weight: normal;
+  color: var(--quiet);
+}
+
 .pages {
   display: flex;
+  height: var(--control);
   padding: 3px;
   border-radius: 8px;
   background: var(--panel);
 }
 
-:where(.pages) a {
+.pages a {
   display: grid;
   align-items: center;
-  height: calc(var(--control) - 6px);
   padding: 0 12px;
   border-radius: 6px;
   white-space: nowrap;
@@ -37,63 +63,122 @@
   background: var(--text);
 }
 
+/* What belongs to the page itself */
+.second {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.second > * {
+  pointer-events: auto;
+}
+
+.foot {
+  display: none;
+}
+
+.group {
+  display: grid;
+}
+
 @media (hover: hover) {
+  .name:hover,
   .pages a:not([aria-current]):hover {
     color: #fff;
-    background: #ffffff1a;
+    background-color: #35373a;
+  }
+}
+
+@media (max-width: 1180px) {
+  .name {
+    display: none;
   }
 }
 
 @media print {
-  .bar {
+  .bar,
+  .foot {
     display: none;
   }
 }
 
-/* The list hangs down over the page, and the row keeps its place. */
 @media (max-width: 700px) {
-  :where(.bar) {
-    flex-wrap: wrap;
-  }
-
-  .place {
-    position: relative;
-    width: 86px;
-    height: var(--control);
-  }
-
   .pages {
-    position: absolute;
-    flex-direction: column;
-    min-width: 100%;
-  }
-
-  .pages a:not([aria-current]) {
     display: none;
   }
 
-  .open {
-    z-index: 1;
+  .second {
+    overflow-x: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+
+  .second > * {
+    flex: none;
+  }
+
+  /* The page's own controls need the room. Its neighbours are under "More" as well. */
+  .second > nav:first-child:not(:only-child) {
+    display: none;
+  }
+
+  .foot {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    height: var(--foot);
+    padding-bottom: env(safe-area-inset-bottom);
     background: var(--ink);
   }
 
-  .open a:not([aria-current]) {
+  .foot > a,
+  .foot > div > button {
     display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 0;
+    font-size: 11px;
+    color: var(--quiet);
+    text-decoration: none;
+    background: none;
   }
 
-  .pages [aria-current] {
+  .foot > [aria-current],
+  .foot > div > button[aria-expanded='true'] {
+    color: #fff;
+  }
+
+  .foot > [aria-current] svg {
+    color: var(--accent);
+  }
+
+  .group a,
+  .foot > div > div a {
     display: flex;
-    justify-content: space-between;
-    gap: 7px;
+    align-items: center;
+    gap: 12px;
+    height: 46px;
+    padding: 0 18px 0 12px;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  .pages [aria-current]::after {
-    content: '';
-    width: 6px;
-    height: 6px;
-    margin-bottom: 3px;
-    border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
-    rotate: 45deg;
+  .group .part {
+    height: 40px;
+    padding-left: 46px;
+    color: var(--quiet);
   }
 }

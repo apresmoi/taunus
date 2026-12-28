@@ -1,41 +1,8 @@
 .page {
   --background: #9aa0a6; /* light enough for a black car. The same in viewer/car/car-scene.ts */
-  --thumb: 42px;
 
   position: fixed;
   inset: 0;
   color: var(--text);
   background: var(--background);
-}
-
-.reset {
-  border-radius: 8px;
-  background: var(--panel);
-}
-
-@media (hover: hover) {
-  .reset:hover {
-    color: #fff;
-    background: #35373a;
-  }
-}
-
-@media (max-width: 700px) {
-  /* Below the rest, over the whole width */
-  .tabs {
-    order: 1;
-    flex: 1 0 100%;
-  }
-
-  .tabs a {
-    flex: auto;
-    justify-content: center;
-    padding-inline: 4px;
-  }
-
-  .reset {
-    width: var(--control);
-    padding: 0;
-    font-size: 18px;
-  }
 }
