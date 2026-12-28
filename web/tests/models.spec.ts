@@ -16,7 +16,7 @@ test('a sister of the car opens in 3D, in the colours that Ford sold', async ({ 
   // The version and the paint stay from page to page.
   await page.getByRole('banner').getByRole('link', { name: 'Diagnose' }).click();
   await expect(page).toHaveURL(/1975-gt-coupe\/diagnose\?as=ar-1975-gt-coupe&colour=ar-N-1974/);
-  await expect(page.getByRole('banner').getByRole('link', { name: /^Taunus GT 1975–80/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Taunus GT, 1975–80/ })).toBeVisible();
 });
 
 test('a visitor’s own Taunus greets them the next time', async ({ page }) => {
@@ -66,4 +66,17 @@ test('nothing is drawn while nothing moves', async ({ page }) => {
   await page.mouse.wheel(0, -200);
   await page.waitForTimeout(300);
   expect(await drawnBy()).toBeGreaterThan(before);
+});
+
+test('the name at the top left changes the model, and the page stays', async ({ page }) => {
+  await openCar(page);
+  await page.goto(`${CAR}/diagnose`);
+  const name = page.getByRole('button', { name: /Change the model/ });
+  await name.click();
+  await page.getByRole('link', { name: /^Ghia 1981/ }).click();
+  await expect(page).toHaveURL(/1981-ghia-saloon\/diagnose\?as=ar-1981-ghia-saloon-4/);
+  await expect(name).toContainText('Ghia');
+  await name.click();
+  await page.getByRole('link', { name: /^(GT SP5, black|My car)/ }).click();
+  await expect(page).toHaveURL(new RegExp(`${CAR}/diagnose$`));
 });

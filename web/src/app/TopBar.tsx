@@ -11,6 +11,7 @@ import { Tabs } from '../ui/Tabs';
 import type { Edge } from '../viewer/covers';
 import { Icon } from './Icon';
 import { type PageEntry, pageAt, pagesOf } from './pages';
+import { Switcher } from './Switcher';
 import styles from './TopBar.module.css';
 
 const IN_REACH = 4; // pages at the foot of a narrow window, before "More"
@@ -23,7 +24,7 @@ interface TopBarProps {
 }
 
 /**
- * The row along the top, which is the same on every page: which car it is, the pages, and the search. On a narrow
+ * The row along the top, which is the same on every page: which Taunus it is, the pages, and the search. On a narrow
  * window the pages are at its foot, where a thumb gets at them.
  */
 export function TopBar({ children, edge }: TopBarProps) {
@@ -34,15 +35,12 @@ export function TopBar({ children, edge }: TopBarProps) {
   const page = pageAt(pages, here);
   const parts = page?.parts ?? [];
   const addressOf = ({ path, at = car.id }: PageEntry) => asShown(`/${at}/${path}`);
-  const sold = useShown((all) => all[car.id]);
+  useShown((all) => all[car.id]); // every address goes along with it
   const rows = parts.length > 1 || children ? 2 : 1;
-  const [name, years] = sold ? [sold.version.name, sold.version.years] : [car.name.replace(/ coupé| saloon| sedán/, ''), car.year];
   return (
     <>
       <header className={styles.bar} ref={useCover(edge ?? (rows > 1 ? 'top' : undefined))} data-rows={rows}>
-        <Link to={asShown(`/${car.id}`)} className={styles.name} title={t('To the whole car')}>
-          {name.startsWith('Taunus') ? name : `Taunus ${name}`} <span>{years}</span>
-        </Link>
+        <Switcher />
         <nav className={styles.pages} aria-label={t('Pages')}>
           {pages.map((one) => (
             <Link key={one.path} to={addressOf(one)} aria-current={one === page ? 'page' : undefined}>

@@ -81,6 +81,14 @@
   translate: none;
 }
 
+.below {
+  top: calc(100% + 8px);
+  bottom: auto;
+  left: 0;
+  max-height: calc(100dvh - 100px);
+  translate: none;
+}
+
 @media (max-width: 700px) {
   /* As wide as they need to be, wherever their button is */
   .menu {

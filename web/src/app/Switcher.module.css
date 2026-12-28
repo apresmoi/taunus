@@ -1,0 +1,141 @@
+.switcher {
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.switcher > div > button {
+  height: var(--control);
+  padding: 0 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.switcher > div > button b,
+.switcher > div > button strong {
+  font-weight: inherit;
+}
+
+.switcher > div > button span {
+  margin-left: 4px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+/* Coupés on the left, saloons on the right */
+.models {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  width: min(540px, calc(100vw - var(--left) - var(--right) - 8px));
+  padding: 6px;
+}
+
+.models h3 {
+  margin: 0;
+  padding: 12px 8px 5px;
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--quiet);
+}
+
+.models > div:nth-child(2) > section:first-child h3 {
+  padding-top: 5px;
+}
+
+.model {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.model svg {
+  flex: none;
+  width: 92px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  background: #9aa0a6;
+}
+
+.model .words {
+  display: grid;
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.model strong {
+  font-weight: 600;
+}
+
+.model .words span {
+  margin: 0;
+}
+
+.model[aria-current] {
+  background: #ffffff24;
+}
+
+.all {
+  grid-column: 1 / -1;
+  padding: 10px 8px 6px;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .model:not([aria-current]):hover {
+    background: #ffffff14;
+  }
+
+  .all:hover {
+    color: #fff;
+  }
+}
+
+/* Beside the names of the pages there is no room for more than what tells it apart. */
+@media (min-width: 701px) and (max-width: 1240px) {
+  .switcher > div > button b,
+  .switcher > div > button span {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .switcher > div > button {
+    padding: 0 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  .switcher > div > button span {
+    display: none;
+  }
+
+  .switcher > div > button::after {
+    content: '';
+  }
+}
+
+@media (max-width: 560px) {
+  .models {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .models > div:nth-child(2) > section:first-child h3 {
+    padding-top: 12px;
+  }
+
+  .model {
+    padding-block: 7px;
+  }
+
+  .all {
+    margin-top: 8px;
+  }
+}

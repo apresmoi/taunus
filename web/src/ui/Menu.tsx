@@ -9,8 +9,19 @@ export function useCloseMenu(): () => void {
   return useContext(CloseContext);
 }
 
-/** A button that opens a short list of choices. `lit` marks it while something in the list is switched on. */
-export function Menu({ name, lit = false, align, children }: { name: ReactNode; lit?: boolean; align?: 'right'; children: ReactNode }) {
+interface MenuProps {
+  name: ReactNode;
+  /** What it says to those who don't see it, if that is more than its name. */
+  label?: string;
+  /** Marks it while something in the list is switched on. */
+  lit?: boolean;
+  /** Where the list goes, if not above the middle of the button. */
+  align?: 'right' | 'below';
+  children: ReactNode;
+}
+
+/** A button that opens a short list of choices. */
+export function Menu({ name, label, lit = false, align, children }: MenuProps) {
   const [open, setOpen] = useState(false);
   const place = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -32,7 +43,7 @@ export function Menu({ name, lit = false, align, children }: { name: ReactNode; 
         button.current!.focus();
       }}
     >
-      <button ref={button} type="button" className={classes(styles.button, lit && styles.lit)} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button ref={button} type="button" className={classes(styles.button, lit && styles.lit)} aria-label={label} title={label} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}>
         {name}
       </button>
       {open && (

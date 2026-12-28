@@ -20,26 +20,6 @@
   pointer-events: auto;
 }
 
-.name {
-  display: grid;
-  grid-auto-flow: column;
-  align-items: center;
-  gap: 7px;
-  height: var(--control);
-  padding: 0 14px;
-  border-radius: 8px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: inherit;
-  text-decoration: none;
-  background: var(--panel);
-}
-
-.name span {
-  font-weight: normal;
-  color: var(--quiet);
-}
-
 .pages {
   display: flex;
   height: var(--control);
@@ -96,17 +76,10 @@
 }
 
 @media (hover: hover) {
-  .name:hover,
   .language:hover,
   .pages a:not([aria-current]):hover {
     color: #fff;
     background-color: #35373a;
-  }
-}
-
-@media (max-width: 1180px) {
-  .name {
-    display: none;
   }
 }
 
