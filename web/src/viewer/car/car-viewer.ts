@@ -25,14 +25,13 @@ import type { Assembly } from './assemblies';
 import { type CarPart, CarScene, type Group } from './car-scene';
 import { Comparison } from './comparison';
 import { Diagnosis, HIDDEN_PART } from './diagnosis';
-import type { Gear } from './drive';
 import { shortName } from './kinds';
 import { Microphones } from './microphones';
 import { OwnCar } from './own-car';
 import { Plans } from './plans';
-import { RunningEngine } from './running-engine';
+import { Running } from './running';
 import { SYSTEMS } from './systems';
-import type { View } from './views';
+import type { Place } from './views';
 import { Workbench } from './workbench';
 
 const { degToRad } = MathUtils;
@@ -55,16 +54,11 @@ export interface CarState {
   off: string[];
   /** Whether that is out of sight. */
   aside: boolean;
-  running: boolean;
-  /** Whether it runs without the car around it. */
-  bare: boolean;
-  /** Null until one is chosen. */
-  gear: Gear | null;
   /** The version and the paint that it is shown in. Null for the one that greets people. */
   sold: Sold | null;
 }
 
-const AT_REST: CarState = { glass: false, open: [], systems: [], named: false, off: [], aside: false, running: false, bare: false, gear: null, sold: null };
+const AT_REST: CarState = { glass: false, open: [], systems: [], named: false, off: [], aside: false, sold: null };
 
 /** What only the page can do. */
 export interface Requests {
@@ -100,7 +94,7 @@ export class CarViewer {
   readonly diagnosis: Diagnosis;
   readonly microphones: Microphones;
   readonly workbench: Workbench;
-  readonly engine: RunningEngine;
+  readonly running: Running;
   readonly own: OwnCar;
 
   private readonly tags: Tags;
@@ -135,7 +129,7 @@ export class CarViewer {
     private readonly covers: Covers,
     alignment: Alignment | null,
     readonly family: Family,
-    private readonly car: Car,
+    readonly car: Car,
     signal: AbortSignal,
   ) {
     const layer = () => addLayer(host, signal);
@@ -149,7 +143,8 @@ export class CarViewer {
     this.diagnosis = new Diagnosis(this);
     this.microphones = new Microphones(this, layer());
     this.workbench = new Workbench(this);
-    this.engine = new RunningEngine(this);
+    this.running = new Running(this);
+    signal.addEventListener('abort', () => this.running.stop());
     this.own = new OwnCar(scene, () => this.redraw());
     this.pointed = new Pointed(canvas, layer(), signal, (x, y) => {
       const part = this.own.isPainting ? null : (scene.pick(x, y)?.part ?? null);
@@ -218,10 +213,10 @@ export class CarViewer {
   private refining = false;
 
   private draw(time: number) {
-    const { scene, camera, plans, comparison, microphones, engine, due } = this;
+    const { scene, camera, plans, comparison, microphones, running, due } = this;
     const seconds = Math.min((time - this.last) / 1000, 0.05);
     this.last = time;
-    const moves = [scene.move(seconds), comparison?.move(seconds), engine.move(seconds)];
+    const moves = [scene.move(seconds), comparison?.move(seconds), running.move(seconds)];
     if (moves.some(Boolean)) this.marks.follow((part) => scene.ballOf(part).center);
     this.pointed.update();
     // Only draw when something changed, to leave the battery alone.
@@ -252,7 +247,7 @@ export class CarViewer {
   }
 
   /** Puts the car together as it stands in the yard, seen from where one sees it first. A tab of the page begins with this. */
-  start(tab: 'car' | 'plans' | 'diagnose' | 'yours' | 'compare' | 'microphones') {
+  start(tab: 'car' | 'plans' | 'diagnose' | 'yours' | 'compare' | 'microphones' | 'run') {
     this.wholeCar = tab === 'car';
     this.nameEverything(this.state.getState().named);
     this.diagnosis.end();
@@ -266,7 +261,7 @@ export class CarViewer {
 
   /** Shuts, puts back and switches off everything. */
   tidyUp() {
-    this.engine.run(false);
+    this.running.stop();
     this.workbench.putBack(true);
     for (const id of this.state.getState().open) this.setOpen(id, false);
     this.setSystems([]);
@@ -338,7 +333,7 @@ export class CarViewer {
     return version && colour ? { version, colour } : null;
   }
 
-  lookFrom({ azimuth, polar, at, open }: View) {
+  lookFrom({ azimuth, polar, at, open }: Place) {
     const side: Side = { azimuth: degToRad(azimuth), polar: degToRad(polar) };
     if (!at) return this.camera.lookFrom(side);
     if (!this.inside.size) this.setGlass(false);

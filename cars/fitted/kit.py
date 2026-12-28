@@ -25,6 +25,7 @@ import measurements as M  # noqa: E402
 from room import CONSOLE, DASH, FACE, skin_x  # noqa: E402, F401
 from shapes import *  # noqa: E402, F401, F403
 from shapes import Mesh, merge  # noqa: E402
+from part import turning  # noqa: E402, F401
 
 # --- The versions ------------------------------------------------------------------------------------------------------
 # A version is "<folder in cars/>/<its name in the body's models>".
@@ -57,6 +58,7 @@ class Part:
     door: str = ""              # "driver-door", "passenger-door", "rear-door-left" or "rear-door-right", for what swings with it
     crease: float = 50          # edges sharper than this are drawn sharp, degrees
     explode: tuple = ()         # metres that it moves when the car is taken apart. Worked out from its place if empty
+    moves: dict = field(default_factory=dict)           # what moves by itself in it, such as a needle: by the mark behind the @ of its material, with turning()
 
 
 # --- Materials ----------------------------------------------------------------------------------------------------------

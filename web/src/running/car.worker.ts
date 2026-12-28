@@ -1,0 +1,202 @@
+// The thread that runs the car, always a little ahead of what is heard.
+
+import { level } from '../sim/car';
+import { Machine, makeVoices } from '../sim/machine';
+import { at, route } from '../sim/road';
+import { AT, Film, look, WIDTH } from '../sim/sight';
+import type { Voices } from '../sim/types';
+import { Driver, LANE, NO_WISHES } from './driver';
+import { type Hunger, type News, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
+
+const CHUNK = 480; // frames that are worked out at a time
+const PICTURES = 60; // a second
+const WITHOUT_SOUND = 8; // milliseconds from one look at the clock to the next, if there is no loudspeaker
+const BANG = 500; // joules of a burn in the pipes from which on one hears it over the engine (bench/bangs.ts)
+const AFTER_A_BANG = 0.7; // turns of the engine that the film goes on after one
+const TRIAL = 4800; // steps that tell how fast this computer is, after as many to warm up
+const COMFORT = 0.55; // of the time may go into the car, or it is worked out in longer steps
+
+const post = (news: News, transfer: Transferable[] = []) => (self as unknown as Worker).postMessage(news, transfer);
+
+let machine: Machine | null = null;
+let driver: Driver | null = null;
+let voices: Voices;
+let film: Film;
+/** What was strongest since the last look and is over too soon to be met by one: sparks, flames, knocks. */
+const PEAKS = [AT.spark, AT.knock].flatMap((first) => [0, 1, 2, 3].map((i) => first + i));
+const strongest = new Float32Array(PEAKS.length);
+let speaker: MessagePort | null = null;
+/** Steps of the car for one frame of sound, in real time. */
+let steps = 1;
+let pace = 1;
+let hold: number | null = null;
+/** How far the pedal is down for that. */
+let pressed = 0;
+let frame = 0;
+let sinceLook = 0;
+/** Sound of the last two steps, between which a frame lies, and how far it is from the first to the second. */
+let [before, after] = [new Float32Array(PLACE_NAMES.length), new Float32Array(PLACE_NAMES.length)];
+let between = 0;
+let isBanging = false;
+let developing: { why: 'backfire' | 'afterfire'; left: number } | null = null;
+let busy = { worked: 0, played: 0 };
+let timer = 0;
+
+self.onmessage = ({ data }: MessageEvent<Order>) => {
+  switch (data.to) {
+    case 'start':
+      start(data);
+      speaker = data.speaker;
+      if (speaker) speaker.onmessage = ({ data: { room } }: MessageEvent<Hunger>) => feed(room);
+      else keepTime();
+      break;
+    case 'set':
+      if (machine) Object.assign(machine.controls, data.controls);
+      break;
+    case 'startUp':
+      driver?.startUp();
+      break;
+    case 'drive':
+      if (driver) driver.wishes = { ...data.wishes };
+      break;
+    case 'go':
+      go(data.road);
+      break;
+    case 'hold':
+      hold = data.rpm;
+      pressed = 0.02;
+      break;
+    case 'break':
+      machine?.change(data.faults);
+      break;
+    case 'pace':
+      pace = Math.min(1, Math.max(0.0005, data.pace));
+      break;
+    case 'film': {
+      const rows = film?.develop(data.cycles);
+      if (rows) post({ about: 'film', rows, why: 'asked' }, [rows.buffer]);
+      break;
+    }
+    case 'rest':
+      clearInterval(timer);
+      if (!data.rests) keepTime();
+      break;
+    case 'stop':
+      clearInterval(timer);
+      speaker?.close();
+      self.close();
+  }
+};
+
+function start({ version, start: heat, faults }: Start) {
+  steps = quickEnough() ? 1 : 0.5;
+  machine = new Machine({ version, start: heat, faults: { ...faults }, rate: RATE * steps });
+  driver = new Driver(machine);
+  driver.wishes = { ...NO_WISHES };
+  voices = makeVoices(1);
+  film = new Film();
+  [frame, sinceLook, between, hold, developing] = [0, 0, 0, null, null];
+  isBanging = false;
+}
+
+/** The workshop has a flat floor without an end. */
+function go(road: number | null) {
+  if (!machine) return;
+  const { car } = machine;
+  car.road = road === null ? level : route;
+  const { x, z, heading } = road === null ? { x: 0, z: 0, heading: 0 } : at(road, LANE);
+  car.put(x, z, heading);
+}
+
+/** Whether this computer can work the car out for every frame of sound. The car behaves the same in steps twice as long, but loses its highest notes. */
+function quickEnough(): boolean {
+  const trial = new Machine({ version: '' });
+  trial.controls.key = 'start';
+  const row = makeVoices(TRIAL);
+  trial.run(TRIAL, row);
+  const from = performance.now();
+  trial.run(TRIAL, row);
+  return (performance.now() - from) / 1000 < (COMFORT * TRIAL) / RATE;
+}
+
+/** Without a loudspeaker the clock on the wall says how far it has to be. */
+function keepTime() {
+  let last = performance.now();
+  timer = setInterval(() => {
+    const now = performance.now();
+    const frames = Math.min(RATE / 10, Math.round(((now - last) / 1000) * RATE));
+    last = now;
+    for (let done = 0; done < frames; done += CHUNK) work(Math.min(CHUNK, frames - done));
+  }, WITHOUT_SOUND) as unknown as number;
+}
+
+function feed(room: number) {
+  for (let left = room; left >= CHUNK; left -= CHUNK) {
+    const sound = work(CHUNK);
+    speaker!.postMessage({ frames: CHUNK, sound } satisfies Sound, [sound.buffer]);
+  }
+}
+
+/** Runs the car on by so many frames, and returns what is heard at each place. */
+function work(frames: number): Float32Array<ArrayBuffer> {
+  const started = performance.now();
+  const sound = new Float32Array(frames * PLACE_NAMES.length);
+  for (let i = 0; i < frames; i++) {
+    between += pace * steps;
+    while (between >= 1) {
+      between -= 1;
+      step();
+    }
+    for (let k = 0; k < PLACE_NAMES.length; k++) sound[k * frames + i] = before[k] + (after[k] - before[k]) * between;
+    frame++;
+    if (++sinceLook >= RATE / PICTURES) {
+      sinceLook = 0;
+      const row = new Float32Array(WIDTH);
+      look(machine!, row);
+      PEAKS.forEach((at, k) => (row[at] = Math.max(row[at], strongest[k])));
+      strongest.fill(0);
+      post({ about: 'look', frame, row }, [row.buffer]);
+    }
+  }
+  busy.worked += performance.now() - started;
+  busy.played += (frames / RATE) * 1000;
+  if (busy.played > 1000) {
+    post({ about: 'load', load: busy.worked / busy.played });
+    busy = { worked: 0, played: 0 };
+  }
+  return sound;
+}
+
+function step() {
+  const car = machine!;
+  if (hold !== null) govern(car, hold);
+  driver!.step(car.dt);
+  car.step(voices, 0);
+  [before, after] = [after, before];
+  for (let k = 0; k < PLACE_NAMES.length; k++) {
+    let sum = 0;
+    for (const voice of PLACES[PLACE_NAMES[k]].voices) sum += voices[voice][0];
+    after[k] = sum;
+  }
+  for (let i = 0; i < 4; i++) {
+    strongest[i] = Math.max(strongest[i], car.ignition.sparking(i));
+    strongest[4 + i] = Math.max(strongest[4 + i], Math.abs(car.engine.cylinders[i].fire.ring));
+  }
+  film.watch(car);
+  const { backfires, afterfires } = car.engine.pipes;
+  const isLoud = backfires.heat > BANG || afterfires.heat > BANG;
+  if (isLoud && !isBanging) developing ??= { why: backfires.heat > BANG ? 'backfire' : 'afterfire', left: AFTER_A_BANG };
+  isBanging = isLoud;
+  if (developing && (developing.left -= (car.engine.motion.speed * car.dt) / (2 * Math.PI)) <= 0) {
+    const rows = film.develop(2);
+    if (rows) post({ about: 'film', rows, why: developing.why }, [rows.buffer]);
+    developing = null;
+  }
+}
+
+/** Holds the engine at so many revolutions, as a foot on the pedal would. */
+function govern({ engine, dt }: Machine, rpm: number) {
+  const error = rpm - (engine.motion.speed * 30) / Math.PI;
+  pressed = Math.max(0, Math.min(1, pressed + error * 0.00025 * dt * (0.4 + rpm / 3000)));
+  driver!.wishes.throttle = Math.max(0, Math.min(1, pressed + error * 0.0001));
+}

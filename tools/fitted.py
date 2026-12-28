@@ -73,6 +73,6 @@ def looks_of(group, name, materials):
     looks = {"*": {"indoors": True}} if group == "inside" else {}
     for pattern, look in LOOKS["looks"].items():
         parts, _, material = pattern.partition(": ")
-        if re.fullmatch(parts, name) and material in materials:
+        if re.fullmatch(parts, name) and material in {one.split(" @")[0] for one in materials}:
             looks[material] = {**looks.get(material, {}), **look}
     return looks

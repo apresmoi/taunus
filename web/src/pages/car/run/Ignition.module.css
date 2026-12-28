@@ -1,0 +1,53 @@
+.lock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 6px;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.lock[data-key='on'],
+.lock[data-key='start'] {
+  color: var(--text);
+  background: #ffffff1f;
+}
+
+.lock svg {
+  width: 26px;
+  height: 26px;
+}
+
+.lock svg > circle {
+  fill: #0000;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.lock g {
+  transform-origin: 20px 20px;
+  rotate: -50deg;
+  transition: rotate 0.12s;
+}
+
+.lock g circle {
+  fill: currentColor;
+}
+
+.lock g rect {
+  fill: var(--accent);
+}
+
+.lock[data-key='on'] g,
+.lock[data-key='start'] g {
+  rotate: 0deg;
+}
+
+.lock[data-key='start'] g {
+  rotate: 40deg;
+}
+
+.lock[data-key='on'] g rect,
+.lock[data-key='start'] g rect {
+  fill: var(--ink);
+}

@@ -3,7 +3,7 @@ and the cable of the speedometer. They are drawn on the grey front plate: u to t
 import numpy as np
 
 import measurements as M
-from part import Part
+from part import Part, sliding, turning
 from room import FACE
 from shapes import (Frame, Manifold, box, cylinder, disc, grown, join, merge, outline, plate, rect, smooth, tube, turned, unit, vec)
 
@@ -192,7 +192,8 @@ def needles():
     u, v, r = MIDDLE
     back = M.SMALL_DIAL["back"]
     small = [plate(rect(*sorted((u + s * 6, u + s * 24)), v - 24.6, v - 23.2), back + .8, back + 1.6) for s in (-1, 1)]          # both at rest, at the lower end of their slots
-    return FACE.put(join(needle(SPEED, *M.NEEDLE_SPEED), needle(TACHO, *M.NEEDLE_TACHO), *small))
+    each = {"speed": needle(SPEED, *M.NEEDLE_SPEED), "revs": needle(TACHO, *M.NEEDLE_TACHO), "petrol": small[0], "water": small[1]}
+    return {f"orange plastic @{mark}": FACE.put(shape) for mark, shape in each.items()}
 
 
 # --- Lamps ---------------------------------------------------------------------------------------------------------------------
@@ -272,7 +273,9 @@ def parts():
     see = "measured in up to nine photos, 1 to 4 mm"
     yield Part("instrument-lens", "Instrument lens", "Cristal del tablero", lens(), "clear plastic", "scan", "its bend and ends seen in three photos, 5 mm", [(59, "3"), (59, "4")])
     yield Part("instrument-housing", "Instrument housing, front", "Carcasa frontal del tablero", merge(housing(), reset_knob()), "dark grey plastic", "scan", see + "; with the reset knob of the trip counter", [(59, "5"), (59, "7")], id="instruments")
-    yield Part("instrument-needles", "Needles of the instruments", "Agujas del tablero", needles(), "orange plastic", "scan", "speed and revs as they stood in the photos; fuel and temperature don't show there and are drawn at rest", [(59, "17"), (59, "22")], id="instruments")
+    yield Part("instrument-needles", "Needles of the instruments", "Agujas del tablero", needles(), "orange plastic", "scan", "speed and revs as they stood in the photos; fuel and temperature don't show there and are drawn at rest", [(59, "17"), (59, "22")], id="instruments",
+               moves={"speed": turning(FACE, SPEED[:2], M.NEEDLE_SPEED[0], M.SPEED_SCALE), "revs": turning(FACE, TACHO[:2], M.NEEDLE_TACHO[0], [(v * 100, a) for v, a in M.REVS_SCALE]),
+                      "petrol": sliding(FACE.way(0, 1, 0), M.SMALL_NEEDLES), "water": sliding(FACE.way(0, 1, 0), M.SMALL_NEEDLES)})
     yield Part("instrument-scales", "Printed scales and signs", "Escalas y símbolos del tablero", scales(), "white print", "scan", "places of the figures from the photos; the counters show what they showed on 24 December 2026", [(59, "14"), (59, "17"), (59, "22")], id="instruments")
     yield Part("speedometer", "Speedometer", "Velocímetro", speedometer(), "black plastic", "scan", see + "; its works from the drawing", [(59, "17"), (59, "18")])
     yield Part("fuel-gauge", "Fuel gauge", "Indicador de nivel de combustible", half_gauge(-1), "black plastic", "scan", see + "; its works from the drawing", [(59, "9")])

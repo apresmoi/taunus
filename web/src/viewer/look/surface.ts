@@ -4,6 +4,7 @@
 import { AddEquation, Color, CustomBlending, DoubleSide, type IUniform, NoBlending, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector2 } from 'three';
 import { CLOTHS, type Covered, numbersOf as numbersOfCloth } from './cloths';
 import { CORNERS } from './corners';
+import { beyond, TIMES } from './sections';
 import type { Finish } from './finishes';
 import { LAMPS } from './lamps';
 import { RELIEFS, STEEPEST } from './relief';
@@ -82,10 +83,10 @@ export function lookOf(finish: Finish, own: { color: Color; opacity: number }, {
   };
 }
 
-/** The numbers of a look, in the order in which the shader reads them. `pass` is where it is drawn, 0 for nowhere. */
-export function numbersOf({ color, opacity, roughness, metalness, coat, glow, photo, relief, zones, indoors, wear, dust, kind: use, cloth, fuzz }: Look, pass: number, edge: number): number[] {
+/** The numbers of a look, in the order in which the shader reads them. `pass` is where it is drawn, 0 for nowhere, and `sawn` what it is painted where a plane saws it open, from 1. */
+export function numbersOf({ color, opacity, roughness, metalness, coat, glow, photo, relief, zones, indoors, wear, dust, kind: use, cloth, fuzz }: Look, pass: number, edge: number, sawn: number): number[] {
   const [kind, perMetre, steepness] = relief ?? [-1, 0, 0];
-  return [color.r, color.g, color.b, opacity, roughness, metalness, ...coat, glow.r, glow.g, glow.b, photo === null ? 0 : photo + 1, kind + 1, perMetre, steepness, Number(indoors) + 2 * zones + 512 * use, wear, dust, pass, edge, ...numbersOfCloth(cloth), fuzz];
+  return [color.r, color.g, color.b, opacity, roughness, metalness, ...coat, glow.r, glow.g, glow.b, photo === null ? 0 : photo + 1, kind + 1, perMetre, steepness, Number(indoors) + 2 * zones + 512 * use, wear, dust, pass + TIMES * sawn, edge, ...numbersOfCloth(cloth), fuzz];
 }
 
 /** Black rubber and plastic have no colour of their own. The plain models give them a tinge of blue. */
@@ -102,8 +103,8 @@ export interface SurfaceOptions {
   painted?: boolean;
 }
 
-/** What only some cars have, and the others need not pay for: what lies over the paint of somebody's own (skin.ts), and cloths with a pattern (cloths.ts). */
-export type Extra = 'OWNED' | 'CLOTHED';
+/** What is only there at times, and need not be paid for at others: what lies over the paint of somebody's own car (skin.ts), cloths with a pattern (cloths.ts), and castings that are sawn open (sections.ts). */
+export type Extra = 'OWNED' | 'CLOTHED' | 'CUT';
 
 /** `before` and `after` are the light on the corners of the level that it is for. */
 export function makeSurface(uniforms: Record<string, IUniform>, { clear = false, painted = false }: SurfaceOptions = {}): ShaderMaterial {
@@ -175,6 +176,9 @@ flat varying int vPiece;
 varying highp vec3 vPlace, vPart;
 varying vec3 vWay;
 varying vec4 vLight;
+#ifdef CUT
+  uniform vec4 cut;
+#endif
 
 vec2 fold(vec3 way) {
   vec2 at = way.xy / (abs(way.x) + abs(way.y) + abs(way.z));
@@ -221,6 +225,10 @@ void main() {
   int bits = int(relief.w + 0.5);
   vec4 age = texelFetch(looks, ivec2(4, vPiece), 0); // wear and dust
 
+  #ifdef CUT
+    vec3 place = vPlace;
+    if (${beyond('vPiece')} > 0.0) discard;
+  #endif
   vec3 toEye = normalize(eye - vPlace);
   float side = gl_FrontFacing ? 1.0 : -1.0;
   vec3 normal = normalize(vWay) * side;
@@ -332,15 +340,17 @@ void main() {
     }
   #endif
 
+  vec3 smooth_ = normalize(vWay) * side; // without its grain
+
   // The other side of a sheet looks where less light comes from.
   if (side < 0.0) open *= 0.5;
   float straight = clamp(dot(normal, toEye), 0.02, 1.0);
   vec3 mirrored = reflect(-toEye, normal);
   // That follows the shape more than its grain, or everything in the dark would look like sand.
-  float ahead = mix(clamp(dot(normalize(vWay) * side, toEye), 0.02, 1.0), straight, 0.35);
+  float ahead = mix(clamp(dot(smooth_, toEye), 0.02, 1.0), straight, 0.35);
   float torch = lamp.x * ahead + lamp.y * ahead * (1.0 - open) * (1.0 - open);
   bool isIndoors = (bits & 1) == 1;
-  float light = open * lightFrom(normalize(from + (normal - normalize(vWay) * side))) + torch + (isIndoors ? ${AMONG_THEMSELVES} * (1.0 - open) : 0.0);
+  float light = open * lightFrom(normalize(from + (normal - smooth_))) + torch + (isIndoors ? ${AMONG_THEMSELVES} * (1.0 - open) : 0.0);
   vec3 base = mix(vec3(0.04), color, metalness);
   vec2 share = mirrors(roughness, straight);
   float gleam = shine.z > 0.0 ? 1.0 : 1.0 + 1.1 * metalness * smoothstep(0.15, 0.4, roughness);
@@ -351,9 +361,8 @@ void main() {
   #endif
   if (shine.z > 0.0) {
     // The clear coat follows the surface, not its flakes or grains.
-    vec3 above = normalize(vWay) * side;
-    float flat_ = clamp(dot(above, toEye), 0.02, 1.0);
-    vec3 off = reflect(-toEye, above);
+    float flat_ = clamp(dot(smooth_, toEye), 0.02, 1.0);
+    vec3 off = reflect(-toEye, smooth_);
     float covered = shine.z * (0.04 + 0.96 * pow(1.0 - flat_, 5.0));
     vec2 coat = mirrors(shine.w, flat_);
     shining = shining * (1.0 - covered) + shine.z * (0.04 * coat.x + coat.y) * (mirroredFrom(off, shine.w) * inSight(from, open, off, shine.w) + torch * 0.3);

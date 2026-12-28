@@ -1,8 +1,8 @@
-import { use, useEffect, useRef } from 'react';
+import { use, useEffect } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { useCar } from '../../cars/car';
 import { type Circuit, loadCircuits } from '../../data/circuits';
-import { type Guide, type GuidePart, loadGuide, type Problem } from '../../data/guide';
+import { type Guide, loadGuide, type Problem } from '../../data/guide';
 import { loadMine, type Notes } from '../../data/mine';
 import { CircuitView } from '../../features/guide/CircuitView';
 import { GuidePanel } from '../../features/guide/GuidePanel';
@@ -10,8 +10,7 @@ import { Recording } from '../../features/mine/Recording';
 import { t } from '../../lang';
 import styles from './Diagnose.module.css';
 import { Dock } from './Dock';
-import { Running } from './Running';
-import { useCarState, useGo, useViewer } from './viewer';
+import { useGo, useViewer } from './viewer';
 
 /** Leads from what one notices to the cause, and shows the suspects on the car. */
 export function Diagnose() {
@@ -23,7 +22,6 @@ export function Diagnose() {
   const mine = use(loadMine(car));
   const params = useParams();
   const [, setAddress] = useSearchParams();
-  const running = useCarState((state) => state.running);
   const problem = guide.problems.find(({ id }) => id === params.problem);
   const finding = mine.findings.find(({ id }) => id === params.finding);
 
@@ -31,18 +29,6 @@ export function Diagnose() {
     viewer.diagnosis.showFinding(finding ?? null);
     if (!finding && !problem) viewer.camera.reset();
   }, [viewer, finding, problem]);
-
-  const suspects = useRef<[GuidePart[], GuidePart | null]>([[], null]);
-  const suspect = (...these: [GuidePart[], GuidePart | null]) => {
-    suspects.current = these;
-    viewer.diagnosis.suspect(...these);
-  };
-  // The running engine is shown on its own. After it the suspects come back.
-  const ran = useRef(false);
-  useEffect(() => {
-    if (ran.current && !running) viewer.diagnosis.suspect(...suspects.current);
-    ran.current = running;
-  }, [viewer, running]);
 
   return (
     <>
@@ -55,34 +41,26 @@ export function Diagnose() {
         onFinding={({ id }) => go(`diagnose/seen/${id}`)}
         onList={() => go('diagnose')}
         onPart={({ id }) => setAddress({ part: id }, { replace: true, state: { stay: true } })}
-        onSuspects={suspect}
+        onSuspects={(...these) => viewer.diagnosis.suspect(...these)}
         extra={
           problem && (
             <>
               <Recording id={problem.id} />
-              {viewer.engine.canRun && problem.turns && <WatchGears />}
+              {viewer.scene.canRun && problem.turns && <WatchGears />}
             </>
           )
         }
         background={problem && <Circuits circuits={circuits} notes={mine.notes.circuits} problem={problem} guide={guide} />}
       />
-      <Dock beside above={running && <Running />} />
+      <Dock beside />
     </>
   );
 }
 
 function WatchGears() {
-  const { diagnosis, engine } = useViewer();
+  const go = useGo();
   return (
-    <button
-      type="button"
-      className={styles.watch}
-      onClick={() => {
-        diagnosis.end();
-        engine.run(true);
-        engine.change('1');
-      }}
-    >
+    <button type="button" className={styles.watch} onClick={() => go('run/gearbox')}>
       {t('Watch what turns in each gear')}
     </button>
   );

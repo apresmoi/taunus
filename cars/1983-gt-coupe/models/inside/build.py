@@ -47,15 +47,17 @@ def all_parts(words=()):
 
 
 def meshes_of(parts):
-    """The mesh of every part; those that the car has several times are made once."""
+    """The meshes of every part by their materials; those that the car has several times are made once."""
+    def made(shape, p):
+        return {m: merge(s, crease=p.crease) for m, s in (shape if isinstance(shape, dict) else {p.material: shape}).items()}
     known, out = {}, {}
     for p in parts:
         if callable(p.shape):
-            if p.shape not in known:
-                known[p.shape] = merge(p.shape(), crease=p.crease)
-            out[p.key] = known[p.shape]
+            if (p.shape, p.material) not in known:
+                known[p.shape, p.material] = made(p.shape(), p)
+            out[p.key] = known[p.shape, p.material]
         else:
-            out[p.key] = merge(p.shape, crease=p.crease)
+            out[p.key] = made(p.shape, p)
     return out
 
 
@@ -70,20 +72,26 @@ def write_glb(path, parts, meshes):
         accessors.append({"bufferView": len(views) - 1, "componentType": {"float32": 5126, "uint16": 5123, "uint32": 5125}[str(array.dtype)], "count": len(array), "type": kind, **more})
         return len(accessors) - 1
 
+    def number(material):
+        if material not in seen:
+            plain = material.split(" @")[0]
+            colour = (np.array(COLOURS[plain]) / 255) ** 2.2
+            clear = SEE_THROUGH.get(plain, 1)
+            materials.append({"name": material, "pbrMetallicRoughness": {"baseColorFactor": [*colour.round(4).tolist(), clear], "metallicFactor": 0, "roughnessFactor": 1}, **({"alphaMode": "BLEND"} if clear < 1 else {})})
+            seen[material] = len(materials) - 1
+        return seen[material]
+
     for p in parts:
-        mesh = meshes[p.key]
-        if p.material not in seen:
-            colour = (np.array(COLOURS[p.material]) / 255) ** 2.2
-            clear = SEE_THROUGH.get(p.material, 1)
-            materials.append({"name": p.material, "pbrMetallicRoughness": {"baseColorFactor": [*colour.round(4).tolist(), clear], "metallicFactor": 0, "roughnessFactor": 1}, **({"alphaMode": "BLEND"} if clear < 1 else {})})
-            seen[p.material] = len(materials) - 1
-        look = (id(mesh), p.material)
+        look = id(meshes[p.key])
         if look not in known:
-            points = (mesh.points / 1000).astype(np.float32)
-            index = mesh.faces.astype(np.uint16 if len(points) < 65536 else np.uint32).ravel()
-            gltf_meshes.append({"name": p.id or p.key, "primitives": [{"attributes": {
-                "POSITION": store(points, 34962, "VEC3", min=points.min(0).tolist(), max=points.max(0).tolist()), "NORMAL": store(mesh.normals.astype(np.float32), 34962, "VEC3")},
-                "indices": store(index, 34963, "SCALAR"), "material": seen[p.material]}]})
+            pieces = []
+            for material, mesh in meshes[p.key].items():
+                points = (mesh.points / 1000).astype(np.float32)
+                index = mesh.faces.astype(np.uint16 if len(points) < 65536 else np.uint32).ravel()
+                pieces.append({"attributes": {
+                    "POSITION": store(points, 34962, "VEC3", min=points.min(0).tolist(), max=points.max(0).tolist()), "NORMAL": store(mesh.normals.astype(np.float32), 34962, "VEC3")},
+                    "indices": store(index, 34963, "SCALAR"), "material": number(material)})
+            gltf_meshes.append({"name": p.id or p.key, "primitives": pieces})
             known[look] = len(gltf_meshes) - 1
         node = {"name": p.key, "mesh": known[look]}
         if p.place is not None:
@@ -100,7 +108,7 @@ def write_glb(path, parts, meshes):
 
 
 def describe(parts):
-    return {"parts": {p.key: {"name": p.name, "es": p.es, "id": p.id or p.key, "catalogue": [{"page": page, "fig": fig} for page, fig in p.catalogue], "material": p.material,
+    return {"parts": {p.key: {**({"moves": p.moves} if p.moves else {}), "name": p.name, "es": p.es, "id": p.id or p.key, "catalogue": [{"page": page, "fig": fig} for page, fig in p.catalogue], "material": p.material,
                               "exact": p.exact, "source": p.source, "explode": list(way_of(p.key)[0]), "step": way_of(p.key)[1]} for p in parts}}
 
 
@@ -113,10 +121,11 @@ def main():
     if twice:
         sys.exit(f"Two parts share a name: {twice}")
     meshes = meshes_of(parts)
-    total = sum(len(meshes[p.key].faces) for p in parts)
+    count = {p.key: sum(len(mesh.faces) for mesh in meshes[p.key].values()) for p in parts}
+    total = sum(count.values())
     if words:
         for p in parts:
-            print(f"{p.key:32} {len(meshes[p.key].faces):6} triangles")
+            print(f"{p.key:32} {count[p.key]:6} triangles")
         return
     write_glb(HERE / "inside.glb", parts, meshes)
     (HERE / "inside.json").write_text(json.dumps(describe(parts), ensure_ascii=False, indent=1))

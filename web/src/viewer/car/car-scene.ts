@@ -1,9 +1,10 @@
 // The whole car as separate parts, which can be lit up, looked through and moved apart. The models
 // are described in cars/<id>/models/FORMAT.md and put together by tools/models.py.
 
-import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, NeutralToneMapping, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, WebGLRenderer } from 'three';
+import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, NeutralToneMapping, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, Vector4, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { beltRunner, place } from './motion.mjs';
+import type { Sight as Moment } from '../../sim/sight';
+import { beltRunner } from './motion.mjs';
 import type { Change, Piece as Crooked } from '../../data/alignment';
 import { loadJson, loadNamed } from '../../data/json';
 import type { Trim } from '../../data/family';
@@ -13,6 +14,7 @@ import { finishOf } from '../look/finishes';
 import { Floor } from '../look/floor';
 import { evenly, Lamps } from '../look/lamps';
 import { Light } from '../look/light';
+import { SAWN, Sections } from '../look/sections';
 import { Reliefs } from '../look/relief';
 import { lay, type LayingOptions } from '../look/laying';
 import { type Arches, KINDS, type PhotoSkin, Skin } from '../look/skin';
@@ -21,9 +23,9 @@ import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
 import { type Connection, Connections } from './connections';
 import { Crowd } from './crowd';
-import { Drive, type DriveFile, type Gear } from './drive';
+import { Drive, type DriveFile, type Gear, type Ratios } from './drive';
 import { inView } from './in-view';
-import { EDGES, makeFords, MARKERS, STROKES, VEILS } from './markers';
+import { EDGES, makeFords, MARKERS, VEILS } from './markers';
 import { type Hinge, type Opening, OPENINGS, type Path } from './openings';
 import type { Shot } from './match';
 import { type Paint, Paintwork, type Zone } from './paintwork';
@@ -33,6 +35,7 @@ import { FAR, MID, Pack, type NodeEntry, type Shape } from './pack';
 import { Rays } from './rays';
 import { Sharpness } from './sharpness';
 import type { System } from './systems';
+import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, Works } from './works';
 
 const { clamp, degToRad } = MathUtils;
 
@@ -50,7 +53,7 @@ interface Models {
   groups: { id: string; title: string; paint?: string }[];
   parts: PartEntry[];
   /** How the engine runs: that entry of cars/<id>/models/engine/engine.json. */
-  motion?: { nodes: Record<string, { move: string; cylinder?: number }>; fires_at: Record<number, number> };
+  motion?: EngineMotion;
   /** How everything behind it turns, and the wheels. */
   drive?: DriveFile;
   /** The same for versions with another gearbox. */
@@ -118,6 +121,8 @@ interface PartEntry {
   versions?: string[];
   /** Metres to move something thin off what it lies on, or the two would show through each other. */
   lift?: [number, number, number];
+  /** What moves by itself in it, such as the needles of the instruments: by the mark behind the @ of its material. */
+  moves?: Record<string, NeedleMove>;
 }
 
 export interface CarPart extends PartEntry {
@@ -180,13 +185,18 @@ interface Patch {
   number: number;
   shape: Shape;
   material: string;
+  /** Which of the things in its part that move by themselves it is. */
+  mark?: string;
   own: Look;
+  /** How it is drawn now, if it is. */
+  shown?: { pass: 'solid' | 'clear'; look: Look };
   /** How it looked when it left the factory: neither the photos nor the years tell anything about that. */
   fresh: Look;
   /** Some move within their part, such as the glass of a window: that hinge is in the part's frame. */
   swinging?: Swinging;
-  /** Where it is in the resting car, and where it is now. */
+  /** Where it is in the resting car, where it is with what stands open or lies beside the car, and where it is now, while that runs. */
   rest: Matrix4;
+  still: Matrix4;
   home: Matrix4;
 }
 
@@ -229,6 +239,19 @@ const LANDMARKS = ['engine', 'drivetrain']; // groups that always show where in 
 const NOWHERE: Place = { shift: new Vector3() };
 const FLOOR = new Plane(new Vector3(0, 1, 0));
 const DENSE = 6000; // ends of edges; more of them, such as those of cooling fins, would only be a dark patch
+
+/** What to show of the running car, by patterns for group/part. Everything else is away. */
+export interface Opened {
+  /** Castings and covers that a plane cuts open, what is shown whole, what is as clear as glass, and what is only a hint of where all this is. */
+  cut: RegExp;
+  whole: RegExp;
+  glass: RegExp;
+  faint?: RegExp;
+  /** The plane, by a spot on it. What lies on the side that it faces is away. */
+  plane: { facing: Vector3; at: Vector3 };
+  /** Whether what carries the engine's power in this gear is lit up. */
+  power?: boolean;
+}
 
 /** What is seen at some place. */
 export interface Seen {
@@ -290,7 +313,8 @@ export class CarScene {
   private looseHidden = false;
   /** Where each assembly goes when it comes off. */
   private readonly ways = new Map<Assembly, Vector3>();
-  private motion: Models['motion'];
+  /** How the engine runs. */
+  motion: Models['motion'];
   private drive: Drive | null = null;
   /** That of the measured car, and those of versions with another gearbox. */
   private drives: { versions: string[] | null; drive: Drive }[] = [];
@@ -306,8 +330,20 @@ export class CarScene {
   private readonly fordsLook = makeFords();
   private doubles: { mesh: Mesh; rest: Matrix4; piece?: Crooked; along: boolean }[] = [];
   private fords: { url: string; parts: FordPart[]; model?: Object3D } | null = null;
-  /** Degrees the crankshaft has turned, while the engine runs. */
-  private angle: number | null = null;
+  /** Moves what turns and slides while the car runs, and what there is to be seen of that now. */
+  private works: Works | null = null;
+  private moment: Moment | null = null;
+  /** The pieces that it moves. */
+  private moving: { piece: Piece; way: Matrix4; patches: Patch[] }[] = [];
+  /** How one looks into what runs, if one does. */
+  private opened: Opened | null = null;
+  /** The plane that cuts castings open: which way it looks, and how far along that it is. Everything lies before the first one. */
+  readonly cut = { value: new Vector4(0, 0, 0, 1) };
+  private sections!: Sections;
+  /** The ground, seen from the car, with the camera that stands on it: the body rises, leans and nods on its springs. */
+  readonly ground = new Object3D();
+  /** What is put in here rocks with the engine in its mounts. */
+  readonly onEngine = new Object3D();
   private readonly lamps: Lamps;
   private readonly reliefs: Reliefs;
   private daylight!: Light;
@@ -332,7 +368,10 @@ export class CarScene {
     this.lamps = new Lamps(this.renderer);
     this.reliefs = new Reliefs(this.renderer);
     this.photos = new Photos(this.renderer);
-    this.scene.add(this.camera, this.over, this.connections.group);
+    this.ground.matrixAutoUpdate = false;
+    this.ground.add(this.camera);
+    this.onEngine.matrixAutoUpdate = false;
+    this.scene.add(this.ground, this.onEngine, this.over, this.connections.group);
   }
 
   /**
@@ -369,11 +408,13 @@ export class CarScene {
       painted: pack.painted,
       errors: pack.errors,
       shadeError: pack.shadeError,
-      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, eye: this.eye },
+      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, eye: this.eye, cut: this.cut },
     });
-    this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, PHONE ? 1 : 2);
+    this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, this.cut, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
-    this.scene.add(this.floor.mesh);
+    this.sections = new Sections(this.crowd.rows, this.cut, { ...this.lamps.uniforms, eye: this.eye });
+    this.scene.add(this.sections.mesh);
+    this.ground.add(this.floor.mesh);
     const ownGroups = new Set(own.groups.map(({ id }) => id));
     // Not every version has all that the other car lends.
     const lent = (other?.parts ?? []).filter(({ group, node }) => isLent(group, node)).map((part) => ({ ...part, versions: base!.versions[`${part.group}/${part.node}`] }));
@@ -385,6 +426,7 @@ export class CarScene {
     }));
     this.findOpenings();
     this.findAssemblies();
+    this.findWorks();
     this.onFiner = onFiner;
     await this.loadLevel(FAR, (loaded) => onProgress(loaded / pack.sizeOf(FAR)));
     signal.throwIfAborted();
@@ -471,17 +513,20 @@ export class CarScene {
       let owner: number | undefined = node;
       while (owner !== undefined && !made.has(owner)) owner = nodes[owner].parent;
       const about = owner === undefined ? undefined : made.get(owner)!.part;
-      const special = { ...about?.looks?.['*'], ...about?.looks?.[name] };
+      const [plainName, mark] = name.split(' @');
+      const special = { ...about?.looks?.['*'], ...about?.looks?.[plainName] };
       const { matrixWorld } = objects[node];
-      const finish = { ...finishOf(special.finish ?? name), ...(special.color && { color: special.color }) };
+      const finish = { ...finishOf(special.finish ?? plainName), ...(special.color && { color: special.color }) };
       const plain = { color: new Color(...color), opacity };
       const patch: Patch = {
         number,
         shape,
-        material: name,
-        own: lookOf(finish, plain, { color: special.color ? undefined : (about?.colors?.[name] ?? about?.color), layer: about?.plain ? undefined : painted.get(nodes[node].group) }, special.indoors),
+        material: plainName,
+        mark,
+        own: lookOf(finish, plain, { color: special.color ? undefined : (about?.colors?.[plainName] ?? about?.color), layer: about?.plain ? undefined : painted.get(nodes[node].group) }, special.indoors),
         fresh: lookOf(asNew(finish), plain, {}, special.indoors),
         rest: matrixWorld.clone(),
+        still: matrixWorld.clone(),
         home: matrixWorld.clone(),
       };
       this.patches.push(patch);
@@ -500,6 +545,19 @@ export class CarScene {
     this.byKey = new Map([...this.pieces.values()].map((piece) => [keyOf(piece.part), piece]));
     const belt = [...this.pieces.values()].find(({ part }) => this.motion?.nodes[part.node]?.move === 'belt');
     if (belt) this.runBelt = this.prepareBelt(belt.patches[0]);
+  }
+
+  /** Finds what moves while the car runs. What hangs on something else goes along with that. */
+  private findWorks() {
+    if (!this.motion) return;
+    const pieces = [...this.pieces.values()];
+    this.works = new Works(pieces.map(({ part, home, facing, holder }) => ({ part, position: home, quaternion: facing, hangs: holder !== undefined })), this.motion, (node) => this.drives.some(({ drive }) => drive.moves(node)), () => this.drive);
+    const wayOf = ({ part, holder }: Piece): Matrix4 | undefined => this.works!.ways.get(part) ?? (holder && wayOf(holder));
+    this.moving = pieces.flatMap((piece) => {
+      const needles = this.works!.needles.get(piece.part) ?? {};
+      const [way, others] = [wayOf(piece), piece.patches.filter(({ mark }) => !mark || !(mark in needles))];
+      return [...(way ? [{ piece, way, patches: others }] : []), ...Object.entries(needles).map(([mark, turned]) => ({ piece, way: turned, patches: piece.patches.filter((patch) => patch.mark === mark) }))];
+    });
   }
 
   /** The room that patches take now. */
@@ -597,7 +655,7 @@ export class CarScene {
   dispose() {
     this.lifetime.abort();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
-    for (const thing of [this.crowd, this.daylight, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
+    for (const thing of [this.crowd, this.daylight, this.sections, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
     this.renderer.forceContextLoss();
   }
 
@@ -701,39 +759,49 @@ export class CarScene {
 
   private dress() {
     const hinting = new Set([...LANDMARKS, ...[...this.lit, ...this.suspects].map(({ group }) => group)]);
-    const looks = new Map<Piece, { special: Look | null; veil: keyof typeof VEILS | null }>();
+    const looks = new Map<Piece, { special: Look | null; veil: keyof typeof VEILS | null; isCut: boolean }>();
+    const { opened } = this;
     for (const piece of this.pieces.values()) {
       const { part, assembly } = piece;
       const suspected = this.lit.length ? MARKERS.suspectAside : MARKERS.suspect;
-      const carries = this.angle !== null && this.drive?.carries(part.node);
+      const carries = opened?.power && this.moment !== null && this.drive?.carries(part.node);
       const special = this.lit.includes(part) ? MARKERS.lit : this.suspects.includes(part) ? suspected : this.tints.get(part) ?? (carries ? MARKERS.powered : null);
       const bodywork = part.group === 'body' || part.id === LINING;
       const foreign = this.focus !== null && this.focus.id !== part.group;
+      const name = `${part.group}/${part.like}`;
+      const isGlass = opened?.glass.test(name) ?? false;
+      const isWhole = opened?.whole.test(name) ?? false;
+      const isCut = this.isSawn(part);
       const aside = foreign || (this.onlyLit && (this.focus !== null || !bodywork));
-      // While the engine runs, what moves is seen through the parts that stand still.
-      const still = this.angle !== null && !bodywork && !this.moves(part);
-      const veil = aside ? 'hint' : still || (bodywork && this.body === 'glass') ? 'glass' : null;
+      const isFaint = !isGlass && !isWhole && !isCut && (opened?.faint?.test(name) ?? false);
+      const veil = aside || isFaint ? 'hint' : isGlass || (bodywork && this.body === 'glass') ? 'glass' : null;
       // Around a group on its own the bodywork is enough of a hint.
       const clutter = aside && !bodywork && (foreign || !hinting.has(part.group) || part.ball.radius < CLUTTER);
       const doubled = part.standIn && this.focus?.id !== part.group;
       const laidAside = this.looseHidden && (this.looseness(part) === 1 || this.looseness(assembly) === 1);
       // The parts diagrams have the car as it stands, whichever version is shown.
       const absent = this.places !== null ? this.places(part) === null : !this.isFitted(part);
-      piece.shown = !doubled && !laidAside && !absent && !(foreign && this.bare) && (special !== null || !((bodywork && this.body === 'off') || clutter));
-      looks.set(piece, { special, veil });
+      const isLeftOut = opened !== null && !isGlass && !isWhole && !isFaint && !opened.cut.test(name);
+      piece.shown = !doubled && !laidAside && !absent && !isLeftOut && !(foreign && this.bare) && (special !== null || !((bodywork && this.body === 'off') || clutter));
+      looks.set(piece, { special, veil, isCut });
     }
     let edged = false;
-    for (const [piece, { special, veil }] of looks) {
+    for (const [piece, { special, veil, isCut }] of looks) {
       const seen = isSeen(piece);
       for (const patch of piece.patches) {
         const { number, shape, own, material } = patch;
-        const look = special ?? this.worn(this.paintwork.lookOf(piece.part, material) ?? this.otherwise.get(patch) ?? own, piece.part.node, material);
+        patch.shown = undefined;
+        // What is sawn open is shown as new, or one would only see dirt.
+        const look = special ?? this.worn(this.paintwork.lookOf(piece.part, material) ?? this.otherwise.get(patch) ?? (opened ? patch.fresh : own), piece.part.node, material);
         if (!seen || this.without.has(patch)) this.crowd.dress(number, 'off', own);
         else if (veil && !special) {
           const dense = this.onlyLit && shape.edges[1] > DENSE;
           this.crowd.dress(number, 'veil', { ...own, opacity: VEILS[veil] }, dense ? 0 : EDGES[veil === 'hint' ? 'hint' : this.onlyLit ? 'faint' : 'plain']);
           edged = true;
-        } else this.crowd.dress(number, look.opacity < 1 ? 'clear' : 'solid', look);
+        } else {
+          patch.shown = { pass: look.opacity < 1 ? 'clear' : 'solid', look };
+          this.crowd.dress(number, patch.shown.pass, look, 0, isCut ? SAWN.findIndex((one) => one.material.test(material)) + 1 : 0);
+        }
       }
     }
     if (edged && !this.edged) {
@@ -956,19 +1024,19 @@ export class CarScene {
     return new Quaternion().setFromAxisAngle(hinge.axis, hinge.open * (path ? path(moment) : MathUtils.smoothstep(moment, 0, 1)));
   }
 
-  /** Whether there is an engine that can run. */
+  /** Whether it is known how the car runs. */
   get canRun(): boolean {
-    return this.motion !== undefined;
-  }
-
-  /** How often the engine turns for one turn of the propeller shaft and of the wheels. Null in neutral. */
-  get ratios(): Drive['ratios'] {
-    return this.drive?.ratios ?? null;
+    return this.works !== null;
   }
 
   /** The gears of the version that is shown. */
   get gears(): Gear[] {
     return this.drive?.gears ?? [];
+  }
+
+  /** What they turn by. Null in neutral. */
+  ratiosIn(gear: Gear): Ratios | null {
+    return this.drive?.ratiosIn(gear) ?? null;
   }
 
   private setDrive(other?: { drive: Drive }) {
@@ -978,37 +1046,89 @@ export class CarScene {
     this.drive.gear = this.drive.gears.includes(gear) ? gear : 'N';
   }
 
-  setGear(gear: Gear) {
-    if (!this.drive) return;
-    this.drive.gear = gear;
-    this.dress();
-    this.arrange();
-  }
-
-  /** Turns the crankshaft to an angle, in degrees, and everything that it drives. Null stops the engine. */
-  setAngle(angle: number | null) {
-    const switched = (angle === null) !== (this.angle === null);
-    this.angle = angle;
+  /** Moves everything to where it is at a moment of the running car. Null puts it to rest. */
+  follow(moment: Moment | null) {
+    const { works, drive } = this;
+    if (!works) return;
+    const switched = (moment === null) !== (this.moment === null);
+    this.moment = moment;
     if (switched) this.dress();
-    this.arrange();
-    this.runBelt?.(angle ?? 0);
-    if (angle !== null) this.colorPistons(angle);
+    if (!moment) {
+      this.switchLamps(null);
+      this.ground.matrix.identity();
+      this.onEngine.matrix.identity();
+      this.onEngine.updateMatrixWorld(true);
+      this.runBelt?.(0);
+      return this.arrange();
+    }
+    const gear = gearOf(moment.get('gear'));
+    if (drive && drive.gear !== gear) {
+      drive.gear = gear;
+      if (this.opened?.power) this.dress();
+    }
+    works.follow(moment);
+    this.moveWorks();
+    this.switchLamps(moment);
+    this.onEngine.matrix.copy(works.rocking);
+    this.onEngine.updateMatrixWorld(true);
+    if (this.opened) this.runBelt?.(moment.get('crank'));
+    this.stand(moment);
   }
 
-  private colorPistons(angle: number) {
-    if (this.focus && this.focus.id !== 'engine') return;
-    const { nodes, fires_at } = this.motion!;
-    for (const { part, patches } of this.pieces.values()) {
-      if (part.id !== 'piston' || this.lit.includes(part)) continue;
-      const stroke = Math.floor((((angle - fires_at[nodes[part.node].cylinder!]) % 720) + 720) % 720 / 180);
-      for (const { number } of patches) this.crowd.dress(number, 'solid', STROKES[stroke].look);
+  private readonly burning = new Map<Lamp, number>();
+
+  /** Lamps burn as bright as their current makes them. */
+  private switchLamps(moment: Moment | null) {
+    for (const lamp of LAMPS) {
+      const now = moment ? Math.round(MathUtils.clamp(lamp.burns(moment), 0, 1) * 8) / 8 : 0;
+      if (now === (this.burning.get(lamp) ?? 0)) continue;
+      this.burning.set(lamp, now);
+      for (const { part, patches } of this.pieces.values()) {
+        if (!lamp.parts.test(`${part.group}/${part.like}`)) continue;
+        for (const { number, material, shown } of patches) {
+          if (shown && lamp.material.test(material)) this.crowd.dress(number, shown.pass, now ? { ...shown.look, glow: new Color(lamp.color).multiplyScalar(lamp.strength * now) } : shown.look);
+        }
+      }
     }
   }
 
-  /** Whether a part belongs to what the engine moves, itself included. */
-  private moves({ group, node }: CarPart): boolean {
-    if (group === 'engine') return this.motion !== undefined && node in this.motion.nodes;
-    return this.drive?.moves(node) ?? false;
+  /** Lays the way that each moving piece has gone over where it stands. */
+  private moveWorks() {
+    for (const { piece, way, patches } of this.moving) {
+      if (!piece.shown) continue;
+      for (const { number, still, home } of patches) {
+        home.multiplyMatrices(way, still);
+        this.crowd.place(number, home);
+      }
+    }
+  }
+
+  /** The car is drawn where it is, so the ground and whoever looks on move the other way under it. */
+  private stand(moment: Moment) {
+    const [up, roll, pitch] = [moment.get('y'), moment.get('roll'), moment.get('pitch')];
+    // The left side rises with the roll, the nose with the pitch. For such small angles that is a shear.
+    this.ground.matrix.set(1, 0, 0, 0, -roll, 1, -pitch, -up, 0, 0, 1, 0, 0, 0, 0, 1);
+    this.ground.updateMatrixWorld(true);
+  }
+
+  /** Whether the plane cuts a part. What moves stays whole. */
+  private isSawn(part: CarPart): boolean {
+    const { opened } = this;
+    if (!opened) return false;
+    const name = `${part.group}/${part.like}`;
+    return opened.cut.test(name) && !opened.whole.test(name) && !opened.glass.test(name) && !this.works?.moves(part);
+  }
+
+  /** Shows what runs without the car around it, sawn open. Null shows the car again. */
+  openUp(opened: Opened | null) {
+    this.opened = opened;
+    const { facing, at } = opened?.plane ?? { facing: new Vector3(), at: new Vector3() };
+    this.cut.value.set(facing.x, facing.y, facing.z, opened ? facing.dot(at) : 1);
+    if (opened) this.sections.put(facing, at);
+    this.sections.mesh.visible = false;
+    this.crowd.setExtra('CUT', opened !== null);
+    this.changed = true;
+    this.dress();
   }
 
   /** Where a spot on a part has gone from its place in the car. */
@@ -1094,15 +1214,6 @@ export class CarScene {
         object.position.copy(home);
         object.quaternion.copy(facing);
         object.scale.setScalar(1);
-        if (this.moves(part)) {
-          const angle = this.angle ?? 0;
-          if (part.group === 'engine') {
-            const now = place({ motion: this.motion }, part.node, { translation: home.toArray(), rotation: facing.toArray() }, angle);
-            object.position.fromArray(now.translation);
-            object.quaternion.fromArray(now.rotation);
-            object.scale.fromArray(now.scale);
-          } else if (this.angle !== null) this.drive!.place(part.node, object, angle / 360);
-        }
         if (swinging) {
           turn.copy(this.turned(swinging));
           object.quaternion.copy(turn).multiply(facing);
@@ -1126,18 +1237,19 @@ export class CarScene {
     }
     this.car.updateMatrixWorld();
     for (const { object, patches } of this.pieces.values()) {
-      for (const { number, home, swinging: own } of patches) {
-        home.copy(object.matrixWorld);
+      for (const { number, still, home, swinging: own } of patches) {
+        still.copy(object.matrixWorld);
         if (own) {
           turn.copy(this.turned(own));
-          home.multiply(new Matrix4().compose(own.hinge.point.clone().applyQuaternion(turn).negate().add(own.hinge.point), turn, ONE));
+          still.multiply(new Matrix4().compose(own.hinge.point.clone().applyQuaternion(turn).negate().add(own.hinge.point), turn, ONE));
         }
+        home.copy(still);
         this.crowd.place(number, home);
       }
     }
+    if (this.moment) this.moveWorks();
     this.connect();
-    // The running engine keeps the shadows that it had when it started.
-    if (this.angle === null) this.changed = true;
+    this.changed = true;
   }
 
   /** Where a part is now, which depends on how far the car is taken apart. */
@@ -1187,6 +1299,7 @@ export class CarScene {
       this.eye.value.setFromMatrixPosition(camera.matrixWorld);
       this.floor.mesh.visible = !this.focus && this.onFloor;
       this.crowd.isShut = this.isShut;
+      if (this.opened) this.sections.look(renderer, camera, (material, picture) => this.crowd.drawSolid(renderer, camera, material, picture, true));
       this.crowd.choose(camera, renderer.domElement.height);
       this.scene.updateMatrixWorld();
       renderer.render(this.scene, camera);
@@ -1198,7 +1311,7 @@ export class CarScene {
 
   /** Whether the car stands there as a whole, with nothing open or see-through. */
   private get isShut(): boolean {
-    return this.body === 'solid' && !this.focus && !this.onlyLit && !this.places && this.arrived === 1 && !this.open.size && !this.loose.size && this.angle === null && this.crookedness <= 1;
+    return this.body === 'solid' && !this.focus && !this.onlyLit && !this.places && this.arrived === 1 && !this.open.size && !this.loose.size && !this.opened && this.crookedness <= 1;
   }
 
   /** The room that everything takes which throws shadows. */
@@ -1288,7 +1401,9 @@ export class CarScene {
 
   private firstSeen(ray: Ray): Seen | null {
     const shown = this.patches.filter(({ number }) => ['solid', 'clear'].includes(this.crowd.passOf(number)));
-    const hit = this.rays.first(ray, shown.map(({ number }) => number));
+    const { value: cut } = this.cut;
+    const isAway = (piece: number, { x, y, z }: Vector3) => cut.x * x + cut.y * y + cut.z * z > cut.w && this.isSawn(this.partOf.get(this.patches[piece])!);
+    const hit = this.rays.first(ray, shown.map(({ number }) => number), isAway);
     return hit && { point: hit.point, facing: hit.facing, part: this.partOf.get(this.patches[hit.piece])! };
   }
 }
@@ -1304,6 +1419,11 @@ const ignore = () => {}; // the page has been left, or a finer look at the car c
 /** Whether neither the part itself nor anything that it hangs on is hidden. */
 function isSeen({ shown, holder }: Piece): boolean {
   return shown && (!holder || isSeen(holder));
+}
+
+/** The simulation counts them, with reverse as -1. */
+function gearOf(number: number): Gear {
+  return number === 0 ? 'N' : number < 0 ? 'R' : (String(number) as Gear);
 }
 
 /** Which bits of a number in base 16 are set. */

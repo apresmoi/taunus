@@ -2,7 +2,7 @@
 import numpy as np
 
 import measurements as M
-from part import Part
+from part import Part, turning
 from room import CONSOLE
 from shapes import (Frame, Mesh, as_solid, box, curve, cylinder, disc, ease, grown, join, loft, merge, outline, plate, rect, resample, round_corners,
                     screw, shrunk, skin, smooth, soft_max, tube, turned, unit, vec)
@@ -52,15 +52,16 @@ def front():
     return CONSOLE.put(join(*plates))
 
 
-def gauge(spot):
-    """A small round gauge at the bottom of its deep hole."""
+def gauge(spot, mark):
+    """A small round gauge at the bottom of its deep hole. Its needle has a mark of its own."""
     u, v = CONSOLE.uv(*spot)
     r = M.CONSOLE_GAUGES[2] - 2.6
     can = join(cylinder(r, -78, -37, 36, 2), turned([(r - 3, -37), (r, -37), (r, -34.4), (r - 3, -34.4)], 36), cylinder(2.4, -88, -77, 10).translate((9, 0, 0)), cylinder(2.4, -88, -77, 10).translate((-9, 0, 0)))
     needle = plate(outline([(-1.4, -8), (1.4, -8), (.5, 14), (-.5, 14)]), -36.4, -35.4).rotate((0, 0, 52))
     marks = [box(-.5, .5, 15.4, 19.4, -37.2, -36.2).rotate((0, 0, a)) for a in range(-60, 61, 20)]
     bracket = plate(rect(-r - 9, r + 9, -7, 7, 2) - disc(r - 6, (0, 0), 24), -80, -78)
-    return CONSOLE.put(join(can, needle, *marks, bracket).translate((u, v, 0)))
+    at = lambda *shapes: CONSOLE.put(join(*shapes).translate((u, v, 0)))
+    return {"black plastic": at(can, *marks, bracket), f"black plastic @{mark}": at(needle)}
 
 
 def socket(contacts=False):
@@ -217,8 +218,10 @@ def parts():
     yield Part("console", "Centre console", "Consola", body(), "dark grey plastic", "scan", see + "3 to 8 mm; its left side is hidden by the seat", [(111, "1")])
     yield Part("console-front", "Front of the console", "Cubierta frontal de consola", front(), "grey plastic", "scan", see + "3 mm; Ford's drawing shows other openings", [(111, "10")])
     a, b = M.CONSOLE_GAUGES[:2]
-    yield Part("oil-pressure-gauge", "Oil pressure gauge", "Manómetro de presión de aceite", gauge(a), "black plastic", "scan", "hole measured, 3 mm. That it is the left one of the two is a guess: neither dial can be read in the photos", [(59, "47"), (59, "50")])
-    yield Part("voltmeter", "Voltmeter", "Voltímetro", gauge(b), "black plastic", "scan", "hole measured, 3 mm. That it is the right one of the two is a guess: neither dial can be read in the photos", [(59, "49"), (59, "50")], id="charge-lamp")
+    yield Part("oil-pressure-gauge", "Oil pressure gauge", "Manómetro de presión de aceite", gauge(a, "oil"), "black plastic", "scan", "hole measured, 3 mm. That it is the left one of the two is a guess: neither dial can be read in the photos", [(59, "47"), (59, "50")],
+               moves={"oil": turning(CONSOLE, CONSOLE.uv(*a), 52, M.CONSOLE_NEEDLES["oil"])})
+    yield Part("voltmeter", "Voltmeter", "Voltímetro", gauge(b, "volts"), "black plastic", "scan", "hole measured, 3 mm. That it is the right one of the two is a guess: neither dial can be read in the photos", [(59, "49"), (59, "50")], id="charge-lamp",
+               moves={"volts": turning(CONSOLE, CONSOLE.uv(*b), 52, M.CONSOLE_NEEDLES["volts"])})
     yield Part("console-socket", "12 V socket with a broken USB charger", "Toma de 12 V con cargador USB roto", socket(), "black plastic", "scan", see + "6 mm; not an original part")
     yield Part("console-socket-contacts", "Exposed USB charger contacts", "Contactos expuestos del cargador USB", socket(True), "steel", "estimated", "two open ports and post in 162322")
     leather, thread = gear_boot()

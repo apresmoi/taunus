@@ -1,0 +1,42 @@
+.dials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0 8px;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 18px;
+  margin: 0 0 12px;
+}
+
+.figures div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.figures dt {
+  color: var(--quiet);
+  white-space: nowrap;
+}
+
+.figures dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.traces {
+  padding: 2px;
+  background: #ffffff0d;
+}
+
+.traces button {
+  flex: 1;
+  height: calc(var(--control) - 8px);
+  padding-inline: 4px;
+}

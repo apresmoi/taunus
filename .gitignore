@@ -41,3 +41,4 @@ __pycache__/
 /web/public/**/*.jpg
 /web/public/**/*.png
 /web/public/**/*.webp
+*.tsbuildinfo

@@ -1,0 +1,120 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 2px 4px;
+}
+
+.head button {
+  width: var(--control);
+  padding: 0;
+  font-size: 20px;
+  color: var(--quiet);
+}
+
+.chosen {
+  margin: 0 0 12px;
+  padding: 4px 0 6px;
+  border-radius: 8px;
+  background: #ffffff0f;
+}
+
+.mend {
+  margin: 4px 8px 2px;
+  height: calc(var(--control) - 4px);
+  background: #ffffff1a;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+}
+
+.name > :last-child {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  height: auto;
+  min-height: var(--control);
+  padding: 6px 8px 6px 2px;
+  text-align: left;
+}
+
+.name small {
+  flex: none;
+  color: var(--accent);
+}
+
+/* A small switch */
+.name > [role='switch'] {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: var(--control);
+  padding: 0;
+}
+
+.name > [role='switch']::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 8px;
+  width: 26px;
+  height: 15px;
+  translate: 0 -50%;
+  border-radius: 8px;
+  background: #ffffff2e;
+  transition: background 0.12s;
+}
+
+.name > [role='switch']::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 10px;
+  width: 11px;
+  height: 11px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--text);
+  transition: translate 0.12s;
+}
+
+.name > [aria-checked='true']::before {
+  background: var(--accent);
+}
+
+.name > [aria-checked='true']::after {
+  translate: 11px -50%;
+}
+
+.about {
+  display: grid;
+  gap: 8px;
+  margin: 0 8px 10px 46px;
+}
+
+.about input {
+  width: 100%;
+  margin: 2px 0;
+}
+
+.about p {
+  color: var(--quiet);
+}
+
+.about [role='group'] {
+  padding: 2px;
+  background: #ffffff0d;
+}
+
+.about [role='group'] button {
+  flex: 1;
+  height: calc(var(--control) - 8px);
+  padding-inline: 4px;
+}
+
+.wheels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}

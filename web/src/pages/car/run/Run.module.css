@@ -1,0 +1,26 @@
+.hint {
+  max-width: 540px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.views {
+  gap: 0;
+  padding: 0 3px 0 0;
+}
+
+.views > [role='group'] {
+  background: none;
+}
+
+.views > div:last-child > button {
+  height: calc(var(--control) - 6px);
+}
+
+@media (max-width: 700px) {
+  .views {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}

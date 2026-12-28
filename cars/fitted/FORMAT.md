@@ -50,6 +50,8 @@ Has a function `parts()` that yields `kit.Part`, one for each thing that a mecha
 
 **Materials.** Those in `kit.TRIMMED` take the colour and the cloth of the chosen upholstery. The website draws pleats, squares, stripes, houndstooth and ribs on `seat cloth` and `panel cloth` as a pattern with relief, so build these surfaces smooth, and build only the welts round them and the larger seams as shape. Everything else is in `kit.PLAIN`. Add a material there if none fits, never a second name for the same look.
 
+**What moves by itself** in a part, such as a needle, has its material marked with an @ behind it: `red plastic @speed`. `moves` of the part says how, as in the measured car's `FORMAT.md`.
+
 **Rules**
 
 - Millimetres in the car's frame, as in the measured car. `M` has its measurements, `skin_x`, `DASH`, `FACE`, `CONSOLE` its planes. Where a part meets a lent one, take its place from there.

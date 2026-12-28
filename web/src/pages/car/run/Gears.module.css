@@ -1,0 +1,32 @@
+.meaning {
+  max-width: 460px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.gears {
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.gears span {
+  margin-right: 4px;
+}
+
+.gears button {
+  min-width: 34px;
+  height: calc(var(--control) - 6px);
+  padding: 0 8px;
+}
+
+.gears [aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--text);
+}
+
+@media (hover: hover) {
+  .gears button:not([aria-pressed='true']):hover {
+    color: #fff;
+    background: #ffffff1a;
+  }
+}

@@ -1,0 +1,36 @@
+.volume {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.volume button {
+  width: var(--control);
+  padding: 0;
+}
+
+.volume svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.volume .body {
+  fill: currentColor;
+  stroke-linejoin: round;
+}
+
+.volume input {
+  width: 64px;
+}
+
+@media (max-width: 700px) {
+  .volume input {
+    display: none;
+  }
+}

@@ -78,7 +78,7 @@ class Cabin(views.Scene):
                 continue
             for material, mesh in shapes(one).items():
                 p = mesh.points if one.place is None else mesh.points @ one.place.axes.T + one.place.origin
-                add(one.key, p / 1000, mesh.faces, colours.get(material, kit.COLOURS[material]), material in kit.SEE_THROUGH)
+                add(one.key, p / 1000, mesh.faces, colours.get(material.split(" @")[0], kit.COLOURS[material.split(" @")[0]]), material in kit.SEE_THROUGH)
         if not alone:
             lent = re.compile("|".join(f"(?:{rule['parts']})" for rule in json.loads((HERE / "equipment.json").read_text())["lent"] if has(rule["in"], version)))
             for group in ("inside", "front", "drivetrain"):

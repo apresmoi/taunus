@@ -1,0 +1,76 @@
+// What the page, the thread that runs the car and the loudspeaker say to each other.
+
+import type { Controls, Faults, Voice } from '../sim/types';
+import type { Wishes } from './driver';
+
+/** The voices that come from about the same place on the car, and that place: metres in the car, as in its models. */
+export const PLACES = {
+  tail: { voices: ['tailpipe'], at: [0.6, 0.33, -2.2] },
+  intake: { voices: ['intake'], at: [0.24, 0.86, 1.3] },
+  engine: { voices: ['engine', 'exhaust', 'starter'], at: [0, 0.62, 1.3] },
+  front: { voices: ['belt'], at: [0, 0.62, 1.68] },
+  gearbox: { voices: ['gearbox'], at: [0, 0.4, 0.55] },
+  axle: { voices: ['axle', 'brakes'], at: [0, 0.32, -1.28] },
+  road: { voices: ['tyres', 'wind'], at: [0, 0.2, 0] },
+} as const satisfies Record<string, { voices: readonly Voice[]; at: readonly [number, number, number] }>;
+export type Place = keyof typeof PLACES;
+export const PLACE_NAMES = Object.keys(PLACES) as Place[];
+
+/** Frames of sound a second. */
+export const RATE = 48000;
+
+export interface Start {
+  /** Its id in docs/family/family.json. */
+  version: string;
+  /** Kelvins that it has stood in, or warm from driving. */
+  start: number | 'warm';
+  faults: Faults;
+}
+
+/** From the page to the car's thread. */
+export type Order =
+  | ({ to: 'start'; speaker: MessagePort | null } & Start)
+  /** Turns the key, pulls the choke, switches lamps. */
+  | { to: 'set'; controls: Partial<Controls> }
+  /** The driver turns the key until it runs. */
+  | { to: 'startUp' }
+  /** What the driver is to do with pedals, wheel and lever. */
+  | { to: 'drive'; wishes: Wishes }
+  /** Puts it into the workshop, or on the road so many metres along it. */
+  | { to: 'go'; road: number | null }
+  /** Keeps the engine at so many revolutions with the pedal. Null gives that back to the driver. */
+  | { to: 'hold'; rpm: number | null }
+  | { to: 'break'; faults: Faults }
+  /** How fast its time runs: 1 as in life. */
+  | { to: 'pace'; pace: number }
+  /** Asks for a film of the last turns of the engine. */
+  | { to: 'film'; cycles: number }
+  /** Lets its time stand still, or go on. A loudspeaker that is silent does that, too. */
+  | { to: 'rest'; rests: boolean }
+  | { to: 'stop' };
+
+/** From the car's thread to the page. */
+export type News =
+  /** What is to be seen when the loudspeaker has come to this frame. */
+  | { about: 'look'; frame: number; row: Float32Array<ArrayBuffer> }
+  | { about: 'film'; rows: Float32Array<ArrayBuffer>; why: 'asked' | 'backfire' | 'afterfire' }
+  /** Which share of the time it needs to keep up. Above 1 it can't. */
+  | { about: 'load'; load: number };
+
+/** From the car's thread to the loudspeaker: sound for each place, one after the other in a row. */
+export interface Sound {
+  frames: number;
+  sound: Float32Array<ArrayBuffer>;
+}
+
+/** From the loudspeaker to the car's thread. */
+export interface Hunger {
+  /** Frames that it could take now. */
+  room: number;
+}
+
+/** From the loudspeaker to the page: which frame is heard at which time of the audio clock. */
+export interface Heard {
+  frame: number;
+  time: number;
+}

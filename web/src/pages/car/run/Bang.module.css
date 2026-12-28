@@ -1,0 +1,19 @@
+.bang {
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.bang strong {
+  color: var(--accent);
+}
+
+.bang button {
+  height: calc(var(--control) - 6px);
+}
+
+.bang .close {
+  width: var(--control);
+  padding: 0;
+  font-size: 18px;
+  color: var(--quiet);
+}

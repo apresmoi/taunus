@@ -2,9 +2,7 @@
 
 import { localised, type Named } from '../../lang';
 
-export interface View extends Named {
-  /** In an address: ?look=engine. */
-  id: string;
+export interface Place {
   /** Degrees: 0 is from the front, 90 from the driver's side. */
   azimuth: number;
   /** Degrees from straight above. */
@@ -13,6 +11,11 @@ export interface View extends Named {
   at?: { center: [number, number, number]; radius: number; farthest?: number };
   /** What has to be open to see it. */
   open?: string;
+}
+
+export interface View extends Named, Place {
+  /** In an address: ?look=engine. */
+  id: string;
 }
 
 export const VIEWS: View[] = localised<View>([

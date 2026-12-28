@@ -1,7 +1,7 @@
 // Finds out what a ray meets on the car. Making the triangles of a piece ready for that takes a moment, so it only
 // happens when a ray first gets to the box around them.
 
-import { Box3, BufferAttribute, BufferGeometry, DoubleSide, Matrix4, type Ray, Vector3 } from 'three';
+import { Box3, BufferAttribute, BufferGeometry, DoubleSide, type Intersection, Matrix4, type Ray, Vector3 } from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { unfold } from '../look/corners';
 import type { Shape, Triangles } from './pack';
@@ -26,8 +26,8 @@ export class Rays {
     private readonly homeOf: (piece: number) => Matrix4,
   ) {}
 
-  /** What a ray meets first of these pieces. */
-  first(ray: Ray, pieces: Iterable<number>): Hit | null {
+  /** What a ray meets first of these pieces. `isAway` tells of a spot on one of them that it isn't there. */
+  first(ray: Ray, pieces: Iterable<number>, isAway: (piece: number, point: Vector3) => boolean = () => false): Hit | null {
     const near: { piece: number; own: Ray; from: number }[] = [];
     for (const piece of pieces) {
       const own = ray.clone().applyMatrix4(new Matrix4().copy(this.homeOf(piece)).invert());
@@ -39,9 +39,13 @@ export class Rays {
     let closest: Hit | null = null;
     for (const { piece, own, from } of near) {
       if (closest && from > closest.distance) break; // nothing behind this can be closer
-      const hit = this.prepared(piece).raycastFirst(own, DoubleSide);
-      if (!hit) continue;
       const home = this.homeOf(piece);
+      let hit: Intersection | null | undefined = this.prepared(piece).raycastFirst(own, DoubleSide);
+      if (hit && isAway(piece, hit.point.clone().applyMatrix4(home))) {
+        const all = this.prepared(piece).raycast(own, DoubleSide).sort((one, other) => one.distance - other.distance);
+        hit = all.find(({ point }) => !isAway(piece, point.clone().applyMatrix4(home)));
+      }
+      if (!hit) continue;
       const point = hit.point.applyMatrix4(home);
       const distance = point.distanceTo(ray.origin);
       if (closest && distance >= closest.distance) continue;

@@ -1,10 +1,10 @@
 # Taunus
 
-The Ford Taunus in 3D, to find out what is wrong with one and to take it apart without getting dirty: every part, symptoms and what to check, wiring, figures from Ford's books, a tune-up step by step, and every version that Ford Argentina sold from 1974 to 1984 with its own cabin, engine bay and gearbox, in its colours and upholsteries.
+The Ford Taunus in 3D, to find out what is wrong with one and to take it apart without getting dirty: an engine that really runs, every part, symptoms and what to check, wiring, figures from Ford's books, a tune-up step by step, and every version that Ford Argentina sold from 1974 to 1984 with its own cabin, engine bay and gearbox, in its colours and upholsteries.
 
 It is at https://apresmoi.github.io/taunus/ in Argentine Spanish and at https://apresmoi.github.io/taunus/en/ in English. GitHub builds that from this repository whenever `main` changes (`.github/workflows/pages.yml`).
 
-*En castellano: el Ford Taunus en 3D, para encontrar qué le pasa y desarmarlo sin ensuciarse. Cada pieza, síntomas y qué revisar, el circuito eléctrico, los datos de los libros de Ford, la puesta a punto paso a paso y todas las versiones que vendió Ford Argentina de 1974 a 1984, cada una con su interior, su vano motor y su caja, en sus colores y tapizados.*
+*En castellano: el Ford Taunus en 3D, para encontrar qué le pasa y desarmarlo sin ensuciarse. Un motor que anda de verdad, cada pieza, síntomas y qué revisar, el circuito eléctrico, los datos de los libros de Ford, la puesta a punto paso a paso y todas las versiones que vendió Ford Argentina de 1974 a 1984, cada una con su interior, su vano motor y su caja, en sus colores y tapizados.*
 
 ## Open it on your computer
 
@@ -16,7 +16,8 @@ Then it is at http://localhost:4180.
 
 | Page | What it does |
 | --- | --- |
-| **3D car** | turn it, open it, look through it, light up a system such as the brakes, run the engine, take parts off, see it as any version that Ford sold, in its paints and upholsteries. The name at the top left changes the model |
+| **3D car** | turn it, open it, look through it, light up a system such as the brakes, take parts off, see it as any version that Ford sold, in its paints and upholsteries. The name at the top left changes the model |
+| **Running** | start the engine and hear it. Nothing in there is a recording or an animation: gas, sparks, petrol, oil, currents and iron are worked out 48,000 times a second, for each version with its own engine, carburettor, exhaust and gears. Look into the cylinders, the gearbox, the pipes and the wires while they work, slow it down, measure it, and break it: some fifty faults, from a plug lead that is off to a timing belt that has jumped, sound and behave as they do because their cause is there |
 | **Parts** | the car taken apart one level at a time: twelve systems, their assemblies, and the parts of these |
 | **Diagnose** | from what you notice to the cause, one check after the other |
 | **Data** | the figures that one looks up again and again: torques, gaps, belts, fuses, wire colours |
@@ -66,7 +67,7 @@ The website shows copies. After changing a source, run its script, then `python3
 | `tuning/` | `python3 tools/tuning.py` (includes the data check) |
 | `search/` | `python3 cars/1983-gt-coupe/search/check.py`, then `python3 tools/search.py` |
 | `shop/` | `python tools/shop.py` |
-| a model in `models/`, or `paint/` | the model's own build script, then `python tools/models.py`, which packs the shapes for the website and finds out from where each part can be seen, `python tools/apart.py` and `python3 tools/search.py`. `models/fit.py` finds parts of different groups that run into each other. For another car put `CAR=1975-gt-coupe` in front |
+| a model in `models/`, or `paint/` | the model's own build script, then `python tools/models.py`, which packs the shapes for the website and finds out from where each part can be seen, `python tools/apart.py` and `python3 tools/search.py`. It also writes the ways of petrol, water, oil, gas and current (`tools/flows.py`). `models/fit.py` finds parts of different groups that run into each other. For another car put `CAR=1975-gt-coupe` in front |
 | anything in `cars/fitted/` | `python cars/fitted/build.py`, which writes `models/fitted/` of all four bodies, then `python tools/models.py` for each of them |
 | `docs/specs.json` | `python3 tools/specs.py` (includes the data check) |
 | `docs/family`, or the body of any car | `python tools/family.py`. `python3 tools/trims.py` checks the upholstery |

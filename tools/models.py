@@ -289,6 +289,7 @@ if OWN in groups or (source / "painted").exists():
 if CAR == fitted.MEASURED and FITTED.exists():
     publish_sold()
 
+subprocess.run([sys.executable, ROOT / "tools/flows.py", CAR], check=True)  # what flows where, while it runs
 subprocess.run([sys.executable, ROOT / "tools/sight.py"], check=True)  # from where each part can be seen
 if not (HERE / "guide").exists():
     sys.exit()

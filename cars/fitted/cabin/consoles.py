@@ -33,6 +33,7 @@ from kit import (
     resample,
     slot,
     turned,
+    turning,
 )
 
 # isort: split
@@ -220,7 +221,7 @@ def dial(oil):
         "bright trim": rim,
         "black plastic": merge(cylinder(24, -2, 1), cylinder(3, 3, 4, 16)),
         "white print": merge(*ticks),
-        "yellow print": needle,
+        f"yellow print @{'oil' if oil else 'volts'}": needle,
     }
 
 
@@ -377,7 +378,9 @@ def parts():
                 source="test-GhiaS82-07 and SP79-5. Measured diameter, order and scales estimated.",
                 catalogue=[(59, "47" if oil else "49")],
                 id=key,
-                place=frame.moved(-41 if oil else 41, 0, 0),
+                place=(at := frame.moved(-41 if oil else 41, 0, 0)),
+                # The outer marks stand at 78 degrees [e].
+                moves={"oil": turning(at, (0, 0), 48, [(0, 78), (6, -78)])} if oil else {"volts": turning(at, (0, 0), -12, [(8, 78), (16, -78)])},
             )
     for suffix, versions, frame in [("l", (L81,), CLOCK.moved(0, 28, 0)), ("ghia", WOOD, CONSOLE.moved(-30, 108, 3))]:
         yield Part(

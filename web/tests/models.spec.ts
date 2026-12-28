@@ -99,9 +99,8 @@ test('each version has its own engine bay and gearbox', async ({ page }) => {
   // The early cars breathe through an oil bath beside the engine.
   await page.goto('1975-gt-coupe?as=ar-1975-gt-coupe&part=accessories:air-filter-housing-bath');
   await expect(page.getByRole('heading', { name: 'Oil bath sump' })).toBeVisible({ timeout: 60_000 });
-  await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Run the engine' }).click();
-  await expect(page.getByRole('button', { name: '4', exact: true })).toBeVisible();
+  await page.goto('1975-gt-coupe/run/gearbox?as=ar-1975-gt-coupe');
+  await expect(page.getByRole('button', { name: '4', exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('button', { name: '5', exact: true })).toBeHidden();
 });
 

@@ -40,6 +40,7 @@ import {
 } from 'three';
 import { ACROSS, CORNERS, FOLDING } from './corners';
 import { evenly } from './lamps';
+import { beyond } from './sections';
 import { Sheet, WHOLE } from './sheet';
 
 const WAYS = 128; // directions, half of them above the horizon
@@ -132,11 +133,15 @@ export class Light {
   private readonly clear: ShaderMaterial;
   private casters: Casters | null = null;
 
-  /** `homes` tells where each piece is, `looks` how it looks. `atOnce` is how many pictures are taken for one of the car. */
+  /**
+   * `homes` tells where each piece is, `looks` how it looks. What lies beyond the plane of `cut` is not there, for pieces
+   * that it cuts. `atOnce` is how many pictures are taken for one of the car.
+   */
   constructor(
     private readonly renderer: WebGLRenderer,
     homes: { value: DataTexture },
     looks: { value: DataTexture },
+    cut: { value: Vector4 },
     private readonly atOnce: number,
   ) {
     this.pixels = atOnce > 1 ? 1024 : 768;
@@ -148,19 +153,28 @@ export class Light {
 
     const plain = { depthTest: false, depthWrite: false, blending: NoBlending } as const;
     this.depth = new ShaderMaterial({
-      uniforms: { homes, ball: this.ball, across: { value: new Vector3() }, up: { value: new Vector3() }, towards: { value: new Vector3() } },
+      uniforms: { homes, looks, cut, ball: this.ball, across: { value: new Vector3() }, up: { value: new Vector3() }, towards: { value: new Vector3() } },
       side: DoubleSide,
       colorWrite: false,
       vertexShader: /* glsl */ `
         ${CORNERS}
-        uniform vec4 ball;
+        uniform highp sampler2D looks;
+        uniform vec4 ball, cut;
         uniform vec3 across, up, towards;
+        varying float vBeyond;
         void main() {
-          vec3 at = (placeIn(homeOf(int(piece)), position) - ball.xyz) / ball.w;
+          vec3 place = placeIn(homeOf(int(piece)), position);
+          vBeyond = ${beyond('int(piece)')};
+          vec3 at = (place - ball.xyz) / ball.w;
           // Whatever stands in front of the ball throws its shadow into it all the same.
           gl_Position = vec4(dot(at, across), dot(at, up), max(-dot(at, towards), -1.0), 1.0);
         }`,
-      fragmentShader: 'void main() { gl_FragColor = vec4(1.0); }',
+      fragmentShader: `
+        varying float vBeyond;
+        void main() {
+          if (vBeyond > 0.0) discard;
+          gl_FragColor = vec4(1.0);
+        }`,
     });
     const pointed = /* glsl */ `
       void put(ivec2 texel) {

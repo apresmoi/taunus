@@ -33,6 +33,7 @@ export const router = createBrowserRouter(
             { path: 'plans/:plan?/:unit?', lazy: async () => ({ Component: (await car()).FloorPlans }) },
             { path: 'diagnose/seen/:finding', lazy: async () => ({ Component: (await car()).Diagnose }) },
             { path: 'diagnose/:problem?', lazy: async () => ({ Component: (await car()).Diagnose }) },
+            { path: 'run/:view?', lazy: async () => ({ Component: (await car()).Run }) },
             { path: 'yours', lazy: async () => ({ Component: (await car()).Yours }) },
             { path: 'compare/:thing?', lazy: async () => ({ Component: (await car()).Compare }) },
             { path: 'microphones/:place?', lazy: async () => ({ Component: (await car()).Microphones }) },

@@ -72,7 +72,7 @@ class Shapes:
         if key not in self.known:
             made = kit.solid_list(part.shape, part.material)
             for material in made:
-                if material not in kit.COLOURS:
+                if material.split(" @")[0] not in kit.COLOURS:
                     sys.exit(f"{part.key}: kit.py does not know the material '{material}'")
             self.known[key] = {material: merge(shape, crease=part.crease) for material, shape in made.items()}
         return self.known[key]
@@ -101,7 +101,8 @@ def write(car, parts, shapes):
 
     def number(material):
         if material not in seen:
-            colour, clear = (np.array(kit.COLOURS[material]) / 255) ** 2.2, kit.SEE_THROUGH.get(material, 1)
+            plain = material.split(" @")[0]
+            colour, clear = (np.array(kit.COLOURS[plain]) / 255) ** 2.2, kit.SEE_THROUGH.get(plain, 1)
             materials.append({"name": material, "pbrMetallicRoughness": {"baseColorFactor": [*colour.round(4).tolist(), clear], "metallicFactor": 0, "roughnessFactor": 1}, **({"alphaMode": "BLEND"} if clear < 1 else {})})
             seen[material] = len(materials) - 1
         return seen[material]
@@ -127,7 +128,7 @@ def write(car, parts, shapes):
         nodes.append(node)
         here = [version.split("/")[1] for version in part.versions if version.startswith(f"{car}/")]
         about[part.key] = {"group": part.group, "name": part.name, "es": part.es, "id": part.id or part.key, "catalogue": [{"page": page, "fig": fig} for page, fig in part.catalogue],
-                           "material": next(iter(made)), "exact": part.exact, "source": part.source, "versions": here, "explode": way_of(part, made), "step": 4}
+                           "material": next(iter(made)), "exact": part.exact, "source": part.source, "versions": here, "explode": way_of(part, made), "step": 4, **({"moves": part.moves} if part.moves else {})}
     document = {"asset": {"version": "2.0", "generator": "cars/fitted/build.py"}, "scene": 0, "scenes": [{"name": "fitted", "nodes": list(range(len(nodes)))}],
                 "nodes": nodes, "meshes": meshes, "materials": materials, "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(blob) + -len(blob) % 4}]}
     text = json.dumps(document, separators=(",", ":")).encode()

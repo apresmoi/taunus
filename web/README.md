@@ -16,9 +16,11 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 | --- | --- |
 | `src/app` | the frame: addresses (`router.tsx`), the list of pages (`pages.ts`), the bar along the top and the one at the foot of a phone, loading and failing |
 | `src/cars` | which cars there are, what there is to show of each, and as which version and in which paint each is shown |
-| `src/pages` | one folder for each page: `car` (3D car, Parts, Diagnose), `data`, `tune`, `models`, and on the owner's computer `books`, `mine`, `engine`, `inside` |
+| `src/pages` | one folder for each page: `car` (3D car, Running, Parts, Diagnose), `data`, `tune`, `models`, and on the owner's computer `books`, `mine`, `engine`, `inside` |
 | `src/features` | what more than one page uses: the search (`find`), the diagnosis, the card of a part, the books on a sheet, photos, and remarks about the owner's car (`mine`) |
 | `src/features/yours`, `src/data/own-taunus.ts` | a visitor's own Taunus, from photos that never leave the browser. `src/viewer/look/skin.ts` lays rust and patches over the paint |
+| `src/sim` | the car as physics: gas, fire, sparks, petrol, oil, water, currents, shafts, tyres and what one hears of all that. It knows neither browser nor 3D. Its own `README.md` says how it is built, checked against Ford's figures and tested |
+| `src/running` | brings it to life in the browser: a thread that runs it ahead of the sound (`car.worker.ts`), the loudspeaker (`speaker.worklet.ts`), what the page gets of it (`running-car.ts`), and a driver who works the clutch, changes gears and starts it (`driver.ts`) |
 | `src/lang` | the two languages: `t('…')`, names, figures |
 | `src/ui` | plain pieces without any knowledge of cars: menus, panels, rows, buttons |
 | `src/data` | the files of a car: their types, and how they are loaded |
@@ -52,6 +54,15 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 - **A slow computer** gets fewer pixels while something moves, and the full picture as soon as it stands still (`car/sharpness.ts`).
 
 `npm test` checks that nothing is drawn while nothing moves.
+
+## How the car runs
+
+- **One clock.** The thread works out sound a little ahead and sends a row of numbers sixty times a second, each with the frame of sound that it belongs to (`sim/sight.ts`). The page shows the row whose frame is heard at that moment, so that one sees the bang when one hears it.
+- **`viewer/car/running.ts`** is what the pages talk to: the key, the pedals, what is wrong with the car, how fast one sees it. Its `show` takes anything that draws something over the running car: the fire in the cylinders (`gases.ts`), what flows (`flows.ts`), smoke (`smoke.ts`).
+- **`viewer/car/works.ts`** says how each part moves by these numbers, and which lamps burn. The engine's own movements are in `motion.mjs`, those of the gearbox in the models (`drive.ts`).
+- **`scene.openUp`** saws castings open with a plane. The faces of the cut are painted where the plane goes through metal (`look/sections.ts`), as on a cutaway engine in a school.
+- **A fault is a cause.** `data/faults.ts` lists what can be switched on. Each changes a size in the simulation, never what one sees or hears.
+- **A slow computer** works the car out in steps twice as long. It behaves the same and only loses its highest notes. When nothing moves, the thread rests.
 
 ## Another car
 

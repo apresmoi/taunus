@@ -1,0 +1,311 @@
+import {
+  BackSide,
+  Matrix4,
+  CanvasTexture,
+  DataTexture,
+  DoubleSide,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  Mesh,
+  RepeatWrapping,
+  ShaderMaterial,
+  SphereGeometry,
+  Vector3,
+  type Texture,
+} from 'three';
+import { bridge, holes, hump, rails, repairs, village, gravel } from '../../sim/road';
+
+// Estimated clear afternoon, 27 degrees elevation. Shading is in display RGB
+// so the painted atlas, aerial perspective and sky use the same colour scale.
+export const sunlight = new Vector3(-0.76, 0.51, 0.65).normalize();
+export function randomSource(seed: number) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+const common = `
+uniform sampler2D grain,panorama;
+uniform vec3 sun,eye;
+varying vec3 place;
+float noiseAt(vec2 p){
+  vec2 f=fract(p);
+  return texture2D(grain,(floor(p)+f*f*(3.-2.*f)+.5)/256.).r;
+}
+vec3 air(vec3 ray){
+  return mix(vec3(.82,.85,.86),vec3(1.,.89,.72),pow(max(0.,dot(ray,sun)),4.));
+}
+`;
+export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTexture) {
+  const random = randomSource(511);
+  const pixels = new Uint8Array(256 * 256 * 4);
+  for (let i = 0; i < pixels.length; i++) pixels[i] = random() * 256;
+  const grain = new DataTexture(pixels, 256, 256);
+  grain.wrapS = grain.wrapT = RepeatWrapping;
+  grain.magFilter = LinearFilter;
+  grain.minFilter = LinearMipmapLinearFilter;
+  grain.generateMipmaps = true;
+  grain.needsUpdate = true;
+  const aggregate = grain.clone();
+  aggregate.needsUpdate = true;
+  const uniforms = {
+    aggregate: { value: aggregate },
+    panorama: { value: null as Texture | null },
+    depthMap: { value: null as Texture | null },
+    sunMatrix: { value: new Matrix4() },
+    carMap: { value: null as Texture | null },
+    carMatrix: { value: new Matrix4() },
+    withCar: { value: false },
+    portraits: { value: null as Texture | null },
+    grain: { value: grain },
+    sun: { value: sunlight },
+    eye: { value: new Vector3() },
+    time: { value: 0 },
+    atlas: { value: atlas },
+    shade: { value: shadow },
+  };
+  const sky = new Mesh(
+    new SphereGeometry(2600, 32, 16),
+    new ShaderMaterial({
+      uniforms,
+      side: BackSide,
+      depthWrite: false,
+      vertexShader: `varying vec3 place;
+    void main(){place=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader:
+        common +
+        `
+    void main(){
+      vec3 ray=normalize(place);
+      vec3 color=texture2D(panorama,vec2(atan(ray.x,ray.z)/6.2831853,asin(max(0.,ray.y))*.63661977)).rgb;
+      if(ray.y>.09){gl_FragColor=vec4(color,1.);return;}
+      float ridge=noiseAt(ray.xz*6.)*.069+noiseAt(ray.xz*23.)*.012+noiseAt(ray.xz*110.)*.003;
+      ridge*=smoothstep(1450.,2200.,eye.z);
+      float trees=.004+.006*noiseAt(ray.xz*91.)+.003*noiseAt(ray.xz*570.);
+      color=mix(vec3(.5,.53,.475)+.09*noiseAt((ray.xz+ray.y)*83.)+.038*noiseAt(ray.xz*324.),color,smoothstep(ridge,ridge+.002,ray.y));
+      color=mix(vec3(.36,.395,.28)+.09*noiseAt(ray.xz*315.),color,smoothstep(trees,trees+.001,ray.y));
+      if(ray.y<0.&&eye.y>-.15){
+        float distanceToField=(-.15-eye.y)/ray.y;
+        vec2 field=eye.xz+ray.xz*distanceToField;
+        float parcel=noiseAt(floor(field*vec2(.007,.011)));
+        vec3 crops=mix(vec3(.25,.34,.145),vec3(.72,.59,.32),smoothstep(.23,.68,parcel));
+        if(parcel>.75)crops=vec3(.39,.30,.21);
+        crops+=.11*(noiseAt(field*.09)-.5);
+        crops+=.09*(noiseAt(field*1.4)-.5)+.04*sin(field.x*6.)*(1.-smoothstep(32.,100.,distanceToField));
+        color=mix(crops,vec3(.58,.59,.49),1.-exp(-distanceToField*.0025));
+      }
+      gl_FragColor=vec4(color,1.);
+    }`,
+    }),
+  );
+  sky.renderOrder = 100;
+  const material = new ShaderMaterial({
+    uniforms,
+    defines: phone ? { PHONE: 1 } : {},
+    side: DoubleSide,
+    alphaToCoverage: true,
+    vertexShader: `
+    uniform float time; uniform vec3 eye;
+    attribute vec3 tint;
+    attribute vec3 detail;
+    varying vec2 coords;
+    varying vec3 place,paint,info;
+    void main(){
+      place=position;
+      #ifdef USE_INSTANCING
+      place=(instanceMatrix*vec4(position,1.)).xyz;
+      #endif
+      if(detail.z==8.){
+        place.x+=position.y*position.y*.31*sin(place.z*2.+time*2.);
+        place.y-=position.y*smoothstep(24.,35.,distance(place,eye));
+      }
+      if(detail.z==3.) place.x+=.045*sin(place.z*1.7+time*1.65+place.y);
+      if(detail.z==2.) place.x+=.061*(.25-uv.y)*sin(position.z*1.7+time*2.1);
+      coords=uv;paint=tint; info=detail;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(place,1.);
+    }`,
+    fragmentShader:
+      common +
+      `
+    varying vec3 paint,info;
+    varying vec2 coords;
+    uniform sampler2D atlas,shade,portraits,aggregate;
+    uniform bool withCar;
+    uniform highp sampler2DShadow depthMap;
+    uniform sampler2D carMap;
+    uniform mat4 sunMatrix,carMatrix;
+    float visibility(vec3 point){
+      vec3 location=(sunMatrix*vec4(point,1.)).xyz;
+      location.z-=.00083;
+      #ifdef PHONE
+      return texture(depthMap,location);
+      #else
+      vec2 shift=vec2(.63/${phone ? 1024 : 2048}.,0.);
+      return .25*(texture(depthMap,location+shift.xyy)+texture(depthMap,location-shift.xyy)+
+        texture(depthMap,location+shift.yxy)+texture(depthMap,location-shift.yxy));
+      #endif
+    }
+    float line(float d,float width){
+      float blur=max(.001,fwidth(d)*.55);
+      return 1.-smoothstep(width-blur,width+blur,abs(d));
+    }
+    void main(){
+      vec3 ray=normalize(place-eye);
+      float depth=distance(place,eye);
+      float station=info.x,left=info.y,side=abs(left);
+      float baked=1.;vec3 color=paint;float coverage=1.;
+      if(info.z>6.5&&info.z<7.5){
+        vec4 tree=texture2D(portraits,coords);
+        if(tree.a<.12)discard;
+        gl_FragColor=vec4(mix(tree.rgb/max(.2,tree.a),air(ray),1.-exp(-depth*.00135)),smoothstep(.12,.65,tree.a));
+        return;
+      }
+      if(info.z>7.5&&info.z<8.5){
+        float light=texture(depthMap,(sunMatrix*vec4(place,1.)).xyz-vec3(0.,0.,.001));
+        gl_FragColor=vec4(paint*mix(vec3(.39,.475,.61),vec3(1.08,1.025,.94),light),1.);
+        return;
+      }
+      if(info.z>2.5&&info.z<3.5){
+        vec4 leaf=texture2D(atlas,coords);
+        if(leaf.a<.14)discard;
+        #ifdef PHONE
+        float light=1.;
+        
+        color*=leaf.rgb*.95;
+        #else
+        float light=depth<39.?mix(visibility(place),1.,smoothstep(28.,39.,depth)):1.;
+        color*=leaf.rgb*(.72+.37*noiseAt(place.xz*.32)+.33*pow(max(0.,dot(ray,sun)),3.));
+        #endif
+        color*=mix(vec3(.59,.625,.69),vec3(1.08,1.025,.94),light);
+        gl_FragColor=vec4(mix(color,air(ray),1.-exp(-depth*.00135)),smoothstep(.14,.68,leaf.a));
+        return;
+      }
+      vec2 ground=place.xz+place.y*vec2(.61,.87);
+      float broad=noiseAt(ground*.32);
+      float mottling=noiseAt(ground*2.7);
+      vec3 grit=texture2D(grain,ground*.41).rgb-.5;
+      if(info.z<.5){
+        float edge=side+(mottling-.5)*.14+(broad-.5)*.17+grit.x*.07;
+        bool village=station>=${village[0]}.&&station<${village[1]}.;
+        bool ripio=station>=${gravel[0]}.&&station<${gravel[1]}.;
+        bool span=station>=${bridge[0]}.&&station<=${bridge[1]}.;
+        float tracks=abs(abs(side-1.825)-.71);
+        float wear=smoothstep(.04,.46,tracks+.056*(broad-.5));
+        float grainSize=texture2D(grain,ground*.168).b-.5;
+        float speck=.034*grainSize+grit.r*.106+grit.g*.075+(mottling-.5)*.031;
+        if(village){
+          bool pavement=side>4.;
+          vec2 block=vec2(left,station)/(pavement?vec2(.32):vec2(.29,.17));
+          float close=1.-smoothstep(9.,29.,depth);
+          if(!pavement){
+            block.y+=.17*noiseAt(ground*1.2)+.06*mottling;
+            block.x+=noiseAt(vec2(floor(block.y),.4))*3.+.12*broad+.11*grit.r;
+          }
+          vec2 local=fract(block)-.5;
+          vec2 joint=abs(local);
+          float stone=noiseAt(floor(block));
+          float rim=pavement?max(joint.x,joint.y):length(max(joint-.28,0.))+.28;
+          float roundness=smoothstep(.31,.51,rim);
+          color=(pavement?vec3(.64,.55,.46):vec3(.52,.506,.485))+.18*(stone-.5)+speck*1.45;
+          color+=close*(roundness*(.16*local.x-.19*local.y)-.21*smoothstep(.43,.51,rim+.044*grit.x));
+          color+=.072*(1.-wear)*(1.-roundness*close)+.068*(broad-.5);
+          if(abs(station-${hump}.)<1.75) color=mix(color,vec3(.91,.69,.23),step(.4,fract(left+abs(station-${hump}.)*.45))*mottling);
+        }else if(edge<3.65&&!ripio || span && side<5.){
+          color=span?vec3(.64,.62,.57):vec3(.425,.422,.414);
+          vec2 road=vec2(left,station);
+          #ifdef PHONE
+          float tar=0.;
+          #else
+          float fines=texture2D(aggregate,road*.69).r-.5;
+          color+=.021*(noiseAt(road*vec2(7.,.08))-.5)+.13*fines;
+          float fault=left+2.31+.27*(noiseAt(road*.31)-.5)+.066*(mottling-.5);
+          float tar=line(fault,.013)*smoothstep(.51,.68,noiseAt(road*.061));
+          color-=.18*tar;
+          float edgeCrack=abs(noiseAt(road*5.7)+.12*grit.g-.48);
+          color-=.13*line(edgeCrack,.028)*smoothstep(2.99,3.62,side)*(1.-smoothstep(4.,14.,depth));
+          if(station>1930.&&station<3020.)color-=.046*(1.-smoothstep(.03,.25,tracks))*smoothstep(.39,.76,noiseAt(road*.033));
+          #endif
+          color+=speck+.056*wear+.023*(broad-.5)-.024*(1.-smoothstep(.02,.27,abs(side-1.825)));
+          float crack=abs(noiseAt(ground*.73)+.12*mottling-.5);
+          color-=.15*(1.-smoothstep(.001,.011,crack))*smoothstep(.58,.81,broad)*(1.-smoothstep(8.,35.,depth));
+          ${repairs.map(([station, left]) => `if(abs(station-${station}.)<1.7&&abs(left-(${left.toFixed(2)}))<1.) color*=.72;`).join('\n')}
+          ${holes.map(([station, left]) => `color*=.46+.54*smoothstep(.46,1.,length(vec2((station-${station}.)/.38,(left-(${left.toFixed(2)}))/.26))+.25*grit.x+.16*(mottling-.5));`).join('\n')}
+          #ifndef PHONE
+          float seam=left-.46-.045*noiseAt(ground*.56)-.008*mottling;
+          color-=.14*line(seam,.012)*smoothstep(.36,.63,noiseAt(ground*.026));
+          #endif
+          float shine=pow(max(0.,dot(reflect(ray,vec3(0.,1.,0.)),sun)),16.);
+          color+=vec3(.24,.195,.14)*shine*(.63+.3*mottling+.32*(1.-wear)+tar)+vec3(.074,.083,.099)*pow(1.-abs(ray.y),6.);
+          bool yellow=station>1860.&&station<3070.||station>4920.||station<65.;
+          float stripe=line(side-3.46,.068);
+          if(yellow) stripe=max(stripe,line(side-.12,.055));
+          else if(mod(station,12.)<4.5) stripe=max(stripe,line(left,.065));
+          color=mix(color,yellow&&side<1.?vec3(.97,.73,.22):vec3(.95,.93,.84),stripe*(.72+.23*grit.r+.2*(broad-.5)));
+          ${[...bridge, ...rails].map((station) => `color=mix(color,vec3(.17,.15,.13),line(station-${station.toFixed(3)},.075));`).join('\n')}
+        }else{
+          vec3 soil=vec3(.69,.56,.425)+speck*1.5+.11*(broad-.5);
+          if(ripio) soil+=.11*wear+.07*(noiseAt(ground*.7)-.5)+.021*cos(station*8.976+left*.4)*(1.-smoothstep(12.,50.,depth));
+          else soil-=.058*line(abs(side-4.76)-.62,.13);
+          float grass=smoothstep(4.8,5.75,edge+.46*broad+.25*mottling);
+          vec3 pasture=mix(vec3(.3,.34,.155),vec3(.78,.68,.365),.5*broad+.3*mottling+.2*noiseAt(ground*.044));
+          #ifndef PHONE
+          pasture+=.23*(noiseAt(ground*16.)-.5)+.14*(noiseAt(ground*5.)-.5);
+          #endif
+          color=mix(soil,pasture+speck,grass);
+        }
+        vec2 tile=vec2(mod(floor(station/100.),8.),floor(station/800.));
+        vec2 local=vec2(left/32.+.5,fract(station/100.));
+        if(side<15.9)baked=texture2D(shade,(tile+local)/8.).r;
+        if(withCar){
+          vec3 car=(carMatrix*vec4(place,1.)).xyz;
+          if(all(lessThan(abs(car-.5),vec3(.5))))color*=mix(vec3(.38,.45,.57),vec3(1.),step(car.z-.001,texture2D(carMap,car.xy).r));
+        }
+      }else if(info.z>8.5){
+        color=texture2D(atlas,coords).rgb*(.94+.11*mottling);
+      }else if(info.z>4.5){
+        float bark=noiseAt(vec2(place.x+place.z,place.y*.36)*8.)+.26*mottling+.13*grit.r;
+        color*=.67+.48*smoothstep(.39,.44,bark)+.23*smoothstep(.71,.74,bark);
+        if(info.z<5.5 && place.y<1.29+.08*mottling)color=vec3(.84,.82,.74)+.13*(bark-.5);
+      }else if(info.z>3.5){
+        vec2 rock=vec2(place.x+place.z,place.y*3.+place.x*.38);
+        float strata=noiseAt(rock*1.7)+.36*noiseAt(rock*5.);
+        float bedding=fract(rock.y*.67+.19*broad+.062*mottling);
+        float fissure=abs(noiseAt(rock*vec2(1.3,.19))-.5);
+        color*=.61+.41*strata+.34*grit.r-.33*smoothstep(.82,.98,bedding)-.29*(1.-smoothstep(.0,.039,fissure));
+      }else if(info.z>1.5){
+        vec4 leaf=texture2D(atlas,coords);
+        coverage=smoothstep(.14,.68,leaf.a);
+        if(coverage<.01) discard;
+        color*=.7+.4*mottling;
+        color*=leaf.rgb;
+      }else{
+        if(info.z<1.1){
+          color*=.76+.24*smoothstep(-.2,1.,place.y);
+          if(station>=4000.&&station<=4300.){
+            float stain=noiseAt(vec2(station*4.,place.y*1.2));
+            color*=.81+.19*smoothstep(.16,1.26,place.y-.51*stain);
+            color-=.14*smoothstep(.66,.82,mottling*.4+stain*.6);
+          }
+          if(station>750.&&station<795.&&left>21.)
+            color*=.89+.11*cos(place.y*38.)*(1.-smoothstep(.04,.14,fwidth(place.y)));
+        }
+        color+=.086*(mottling-.5)+.08*grit.r+.12*(broad-.5);
+      }
+      {
+        float light=baked;
+        if(depth<39.)light=mix(visibility(place),baked,smoothstep(28.,39.,depth));
+
+        if(info.z==0.&&station>=4000.&&station<4300.){
+          float trunk=length(vec2(mod(station-3.5,12.5)-6.25,side-4.86));
+          color*=.56+.44*smoothstep(.23,.93,trunk);
+          color*=1.-.18*exp(-abs(side-4.)*12.);
+        }
+        color*=mix(vec3(.39,.475,.61),vec3(1.08,1.025,.94),light);
+      }
+      if(coverage<.01)discard;
+
+      gl_FragColor=vec4(mix(color,air(ray),1.-exp(-depth*.00135)),coverage);
+    }`,
+  });
+  return { sky, material, grain, aggregate, uniforms };
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "index": 1,
+    "issue": 444,
+    "page": "https://www.testdelayer.com.ar/pruebas/ford-taunus-gxl-2300.htm",
+    "hundred": 12.1,
+    "kilometre": 33.2,
+    "top": 161.663,
+    "stop": 58.6,
+    "litresAt100": 8.33,
+    "gears": [
+      55,
+      102,
+      150,
+      161.663
+    ],
+    "perThousand": [
+      8.76,
+      16.26,
+      23.36,
+      29.43
+    ],
+    "noiseDb": null
+  },
+  {
+    "index": 2,
+    "issue": 467,
+    "page": "https://www.testdelayer.com.ar/pruebas/ford-taunus-cupe-gt.htm",
+    "hundred": 12,
+    "kilometre": 33.4,
+    "top": 173.73,
+    "stop": 58.5,
+    "litresAt100": 8,
+    "gears": [
+      80,
+      110,
+      155,
+      173.73
+    ],
+    "perThousand": [
+      8.76,
+      16.26,
+      23.36,
+      29.43
+    ],
+    "noiseDb": null
+  },
+  {
+    "index": 0,
+    "issue": 586,
+    "page": "https://www.testdelayer.com.ar/pruebas/ford-taunus-2000-l.htm",
+    "hundred": 18.4,
+    "kilometre": 38.2,
+    "top": 147.789,
+    "stop": 58.48,
+    "litresAt100": 10,
+    "gears": [
+      60,
+      100,
+      142,
+      147
+    ],
+    "perThousand": [
+      9.26,
+      17.2,
+      24.68,
+      31.1
+    ],
+    "noiseDb": null
+  },
+  {
+    "index": 3,
+    "issue": 730,
+    "page": "https://www.testdelayer.com.ar/pruebas/ford-taunus-gt-sp/ford-taunus-gt-sp.htm",
+    "hundred": 10.54,
+    "kilometre": 32.67,
+    "top": 175.481,
+    "stop": 55.3,
+    "litresAt100": 9.8,
+    "gears": [
+      60,
+      110,
+      158,
+      175.481
+    ],
+    "perThousand": [
+      8.61,
+      16,
+      22.98,
+      28.95
+    ],
+    "noiseDb": null
+  },
+  {
+    "index": 8,
+    "issue": 841,
+    "page": "https://www.testdelayer.com.ar/taunusghias.htm",
+    "hundred": 12.75,
+    "kilometre": 33.98,
+    "top": 165.5,
+    "stop": 47.9,
+    "litresAt100": 10,
+    "gears": [],
+    "perThousand": [],
+    "noiseDb": null
+  },
+  {
+    "index": 9,
+    "issue": 914,
+    "page": "https://www.testdelayer.com.ar/taunussp5.htm",
+    "hundred": 10.84,
+    "kilometre": 33.36,
+    "top": 164.7,
+    "stop": 45.5,
+    "litresAt100": 8.6,
+    "gears": [
+      52,
+      96,
+      135,
+      164.9,
+      161.4
+    ],
+    "perThousand": [
+      8.94,
+      16.56,
+      23.84,
+      32.63,
+      39.85
+    ],
+    "noiseDb": null
+  }
+]

@@ -1,0 +1,56 @@
+.dial {
+  margin: 0;
+  text-align: center;
+}
+
+.dial svg {
+  display: block;
+  width: 100%;
+}
+
+.dial figcaption {
+  margin-top: -6px;
+  color: var(--quiet);
+}
+
+.dial line {
+  stroke: var(--quiet);
+  stroke-width: 1.2;
+}
+
+.dial text {
+  font-size: 8.5px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--text);
+}
+
+.dial .unit {
+  font-size: 7px;
+  fill: var(--quiet);
+}
+
+.scale {
+  fill: none;
+  stroke: #ffffff33;
+  stroke-width: 1.5;
+}
+
+.green {
+  fill: none;
+  stroke: var(--fits);
+  stroke-width: 2.5;
+}
+
+.needle {
+  transform-origin: 50px 50px;
+  transform: rotate(-130deg);
+}
+
+.needle path {
+  fill: var(--accent);
+}
+
+.needle circle {
+  fill: var(--text);
+}

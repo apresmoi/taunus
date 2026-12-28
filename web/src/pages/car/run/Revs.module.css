@@ -1,0 +1,13 @@
+.revs {
+  flex: none;
+  min-width: 82px;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--quiet);
+}
+
+.revs strong {
+  font-size: 17px;
+  color: var(--text);
+}

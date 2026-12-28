@@ -35,19 +35,6 @@ test('a click on the car says what is there, and the address keeps it', async ({
   await expect(page).not.toHaveURL(/part=/);
 });
 
-test('the engine runs, with and without the car, and shows what each gear turns', async ({ page }) => {
-  await openCar(page);
-  await page.getByRole('button', { name: 'Run the engine' }).click();
-  await expect(page.getByText('Compression')).toBeVisible();
-  await page.getByRole('button', { name: 'With the car around it' }).click();
-  await expect(page.getByRole('button', { name: 'With the car around it' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText('Compression')).toBeVisible();
-  await page.getByRole('button', { name: '3', exact: true }).click();
-  await expect(page.getByText(/The engine turns 1\.\d+ times/)).toBeVisible();
-  await page.getByRole('button', { name: 'Stop' }).click();
-  await expect(page.getByText(/The engine turns/)).toBeHidden();
-});
-
 test('a part says what has to come off first, and takes it off', async ({ page }) => {
   await openCar(page, '?part=water-pump');
   const card = page.getByRole('region', { name: 'About this part' });

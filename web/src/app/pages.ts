@@ -20,6 +20,7 @@ type Say = (text: string) => string;
 /** The most used ones come first: on a narrow window the others wait behind "More". */
 const pagesIn = (t: Say): PageEntry[] => [
   { path: '', name: t('3D car'), needs: 'models' },
+  { path: 'run', name: t('Running|the page'), needs: 'models' },
   { path: 'plans', name: t('Parts|the page'), needs: 'plans' },
   { path: 'diagnose', name: t('Diagnose'), needs: 'guide' },
   {

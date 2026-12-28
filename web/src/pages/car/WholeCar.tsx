@@ -7,7 +7,6 @@ import { SYSTEMS } from '../../viewer/car/systems';
 import { VIEWS } from '../../viewer/car/views';
 import { Colours, ShownAs } from './Colours';
 import { Dock, Hint, Note, Reset } from './Dock';
-import { Running } from './Running';
 import { useCarState, useGo, useViewer } from './viewer';
 import styles from './WholeCar.module.css';
 
@@ -22,7 +21,7 @@ export function WholeCar() {
     const view = VIEWS.find(({ id }) => id === look);
     if (view) viewer.lookFrom(view);
   }, [viewer, look]);
-  const { glass, open, systems, named, off, running, sold } = useCarState((state) => state);
+  const { glass, open, systems, named, off, sold } = useCarState((state) => state);
   const { openings } = viewer.scene;
   const all = openings.map(({ id }) => id);
   const everySystem = SYSTEMS.map(({ id }) => id);
@@ -31,11 +30,10 @@ export function WholeCar() {
     <Dock
       above={
         <>
-          {running ? <Running /> : off.length > 0 && <TakenOff />}
+          {off.length > 0 && <TakenOff />}
           {systems.length > 0 ? (
             <Lit />
           ) : (
-            !running &&
             !off.length &&
             (sold ? (
               <ShownAs />
@@ -86,8 +84,8 @@ export function WholeCar() {
       <button type="button" aria-pressed={named} onClick={() => viewer.nameEverything(!named)}>
         {t('Names')}
       </button>
-      {viewer.engine.canRun && (
-        <button type="button" aria-pressed={running} onClick={() => viewer.engine.run(!running)}>
+      {viewer.scene.canRun && (
+        <button type="button" onClick={() => go('run')}>
           {t('Run the engine')}
         </button>
       )}

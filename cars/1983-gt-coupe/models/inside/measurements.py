@@ -72,6 +72,7 @@ REVS_SCALE = [(0, 216), (5, 205), (10, 188.7), (20, 151.8), (30, 114.6), (40, 77
 COUNTERS = ((-14.3, 24.8, 5.0, 5.2), (12.2, 24.2, 4.6, 6.0))          # [1] total and trip: height over the middle of the dial, width of the window, height and distance of the figures
 NEEDLE_SPEED, NEEDLE_TACHO = (217.0, 44.0), (213.3, 43.0)             # [1] degrees, length
 SMALL_DIAL = dict(plate=12.0, strip=4.5, front=-1.5, back=-9.0)       # [1] fuel and temperature: their plates begin this far from the middle, with a strip between two dark slots; depths
+SMALL_NEEDLES = [(0, 0), (1, 47)]             # [e] from empty or cold to full or hot, millimetres up their slots
 CASE_DEEP = 62.0                              # [d 59] of the rear housing, behind the front plate
 SPEEDO_DRIVE = (83.7, 284.4, 549.1)           # [a] outer end of `speedometer-gear` in ../drivetrain
 # [e] beside the clutch pedal, along the toe board below the pedals, through the hole that ../structure has in it, with the one grommet of Ford's drawing, and back along the gearbox
@@ -139,6 +140,7 @@ AC_HOSE_R = (8.1, 9.6)                        # from ../accessories
 # Console
 CONSOLE_FACE = [(112, 602), (-139, 602), (-118, 456), (88, 456)]               # [p] (x, y) corners of its grey front, 3 mm
 CONSOLE_RIM = 7.0                             # [p] the rim of the console round that front
+CONSOLE_NEEDLES = dict(oil=[(0, 60), (7, -60)], volts=[(8, 60), (16, -60)])      # [e] bar and volts, degrees from upright, anticlockwise
 CONSOLE_GAUGES = ((41.0, 557.0), (-65.0, 556.0), 27.0)                         # [p] x, y; radius
 CONSOLE_RECESS = [(58, 519), (-83, 519), (-78, 462), (46, 462)]                # [p] (x, y)
 CONSOLE_CONTROL = [(26, 513), (-62, 513), (-75, 488), (12, 488)]               # [p] (x, y) window of the cooler's sliders

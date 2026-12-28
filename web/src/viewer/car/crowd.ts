@@ -125,6 +125,7 @@ export class Crowd {
   private readonly looks: DataTexture;
   private readonly passes: Uint8Array;
   private readonly edged: Uint8Array;
+  private readonly sawn: Uint8Array;
   /** From which directions each piece can be seen while nothing is open, if that is known. */
   private sight: { ways: Vector3[]; seen: (Set<number> | null)[] } | null = null;
   /** Whether that counts now. */
@@ -149,6 +150,7 @@ export class Crowd {
     this.rows = { homes: { value: this.homes }, looks: { value: this.looks } };
     this.passes = new Uint8Array(this.many);
     this.edged = new Uint8Array(this.many);
+    this.sawn = new Uint8Array(this.many);
     this.balls = new Float32Array(this.many * 4);
     for (let piece = 0; piece < this.many; piece++) {
       const { step, half } = this.shapeOf(piece);
@@ -266,12 +268,13 @@ export class Crowd {
     this.homes.needsUpdate = true;
   }
 
-  /** Says how a piece looks. `edge` is how strongly its edges are drawn. */
-  dress(piece: number, pass: Pass, look: Look, edge = 0) {
+  /** Says how a piece looks. `edge` is how strongly its edges are drawn, and `sawn` what it is painted where the plane saws it open, from 1. */
+  dress(piece: number, pass: Pass, look: Look, edge = 0, sawn = 0) {
+    this.sawn[piece] = Number(sawn > 0);
     this.passes[piece] = PASSES.indexOf(pass);
     this.edged[piece] = Number(edge > 0);
     const rows = this.looks.image.data as unknown as Uint16Array;
-    numbersOf(look, this.passes[piece], edge).forEach((value, i) => (rows[piece * NUMBERS * 4 + i] = DataUtils.toHalfFloat(value)));
+    numbersOf(look, this.passes[piece], edge, sawn).forEach((value, i) => (rows[piece * NUMBERS * 4 + i] = DataUtils.toHalfFloat(value)));
     this.looks.needsUpdate = true;
   }
 
@@ -332,6 +335,8 @@ export class Crowd {
         const pixel = Math.max(away - ball.radius, camera.near) / focal; // metres
         let level = errors.findIndex((error) => error <= pixel * EXACT);
         if (level < 0) level = errors.length - 1;
+        // The paint on its cut has to fit to it, and is found on this one.
+        if (this.sawn[piece]) level = MID;
         if (!there[level]) this.wanted = Math.max(this.wanted ?? FAR, level);
         while (!there[level]) level--;
         levels[level]!.runs[0].add(piece);
@@ -405,12 +410,12 @@ export class Crowd {
     return pixels;
   }
 
-  /** Draws everything solid with another material into a picture, however far away it is. */
-  drawSolid(renderer: WebGLRenderer, camera: Camera, material: ShaderMaterial, target: WebGLRenderTarget) {
-    const { stage, passes } = this;
-    const [solid] = (this.levels[MID] ?? this.levels[FAR])!.runs;
+  /** Draws everything solid with another material into a picture, however far away it is, or only what is sawn open. */
+  drawSolid(renderer: WebGLRenderer, camera: Camera, material: ShaderMaterial, target: WebGLRenderTarget, onlySawn = false) {
+    const { stage, passes, sawn } = this;
+    const [solid] = (this.has(MID) ? this.levels[MID] : this.levels[FAR])!.runs;
     solid.clear();
-    for (let piece = 0; piece < this.many; piece++) if (passes[piece] === SOLID) solid.add(piece);
+    for (let piece = 0; piece < this.many; piece++) if (passes[piece] === SOLID && (!onlySawn || sawn[piece])) solid.add(piece);
     solid.finish();
     const parent = solid.object.parent!;
     stage.add(solid.object);

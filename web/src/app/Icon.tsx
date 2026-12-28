@@ -10,6 +10,13 @@ const LINES: Record<string, ReactNode> = {
       <circle cx="17.1" cy="16" r="2.4" />
     </>
   ),
+  run: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12.6" r="2.2" />
+      <path d="M3.8 10.4c2.6.4 4.5.9 6.2 1.4M20.2 10.4c-2.6.4-4.5.9-6.2 1.4M12 14.8v5.6" />
+    </>
+  ),
   plans: (
     <>
       <path d="M12 9.2l2.6 1.5v3L12 15.2l-2.6-1.5v-3z" />

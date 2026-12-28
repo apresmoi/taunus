@@ -205,11 +205,20 @@ def combined():
             "red print": place.put(merge(*(plate(s, 0, 1) for s in limits)))}
 
 
+# Degrees of the two tips, and of both scales from empty or cold to full or hot, as in combined().
+TIPS = (109, -116)
+SCALES = ([(0, 114), (1, 66)], [(0, -114), (1, -66)])
+
+
 def pointers():
     # [p comb_L, veloc_L] Only the tips show in the two crescent windows.
-    small = [plate(gauges.tick(gauges.TACHO, a, 30, 42, 2), gauges.DIAL+2, gauges.DIAL+3)
-             for a in (109, -116)]
-    return FACE.put(merge(gauges.needle(gauges.SPEED, *M.NEEDLE_SPEED), *small))
+    petrol, water = (plate(gauges.tick(gauges.TACHO, a, 30, 42, 2), gauges.DIAL+2, gauges.DIAL+3) for a in TIPS)
+    return {"speed": FACE.put(gauges.needle(gauges.SPEED, *M.NEEDLE_SPEED)), "petrol": FACE.put(petrol), "water": FACE.put(water)}
+
+
+def marked(shapes, material):
+    """Each of them moves by itself."""
+    return {f"{material} @{mark}": shape for mark, shape in shapes().items()}
 
 
 def speed_scale():
@@ -267,7 +276,9 @@ def parts():
         yield Part("instrument-housing-"+suffix, (version,), "Instrument housing", "Carcasa del tablero",
                    partial(housing), material, "photo", source, [(59, "2"), (59, "6")], id="instrument-housing")
         yield Part("instrument-needles-"+suffix, (version,), "Instrument needles", "Agujas del tablero",
-                   partial(pointers), colour, "photo", source, id="instrument-needles")
+                   partial(marked, pointers, colour), colour, "photo", source, id="instrument-needles",
+                   moves={"speed": turning(FACE, gauges.SPEED[:2], M.NEEDLE_SPEED[0], M.SPEED_SCALE),
+                          **{mark: turning(FACE, gauges.TACHO[:2], tip, scale) for mark, tip, scale in zip(("petrol", "water"), TIPS, SCALES)}})
     yield Part("instrument-medallion-l", BASE, "Instrument panel medallion", "Escudo del tablero",
                medallion, BLACK, "photo", "Centre relief estimated from TaunusL74-Tablero and tablero_L.", id="instrument-housing")
     yield Part("fuel-gauge-l", BASE, "Combined fuel and temperature gauge", "Indicador de combustible y temperatura",

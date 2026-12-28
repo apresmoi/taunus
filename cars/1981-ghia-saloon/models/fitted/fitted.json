@@ -189,7 +189,7 @@
    "es": "Agujas del tablero",
    "id": "instrument-needles",
    "catalogue": [],
-   "material": "orange plastic",
+   "material": "orange plastic @speed",
    "exact": "photo",
    "source": "Measured window, dial and warning lamp positions. Relief and colours estimated from tablero_L and comb_L.",
    "versions": [
@@ -200,7 +200,114 @@
     0.35,
     -0.15
    ],
-   "step": 4
+   "step": 4,
+   "moves": {
+    "speed": {
+     "point": [
+      0.392,
+      0.8435,
+      0.55643
+     ],
+     "about": [
+      0.0,
+      0.469908,
+      -0.882715
+     ],
+     "drawn": 217.0,
+     "scale": [
+      [
+       0.0,
+       221.0
+      ],
+      [
+       20.0,
+       200.0
+      ],
+      [
+       40.0,
+       172.0
+      ],
+      [
+       60.0,
+       144.5
+      ],
+      [
+       80.0,
+       116.5
+      ],
+      [
+       100.0,
+       88.0
+      ],
+      [
+       120.0,
+       59.5
+      ],
+      [
+       140.0,
+       31.5
+      ],
+      [
+       160.0,
+       3.5
+      ],
+      [
+       180.0,
+       -24.5
+      ],
+      [
+       200.0,
+       -52.5
+      ]
+     ]
+    },
+    "petrol": {
+     "point": [
+      0.202,
+      0.8425,
+      0.5559
+     ],
+     "about": [
+      0.0,
+      0.469908,
+      -0.882715
+     ],
+     "drawn": 109,
+     "scale": [
+      [
+       0.0,
+       114.0
+      ],
+      [
+       1.0,
+       66.0
+      ]
+     ]
+    },
+    "water": {
+     "point": [
+      0.202,
+      0.8425,
+      0.5559
+     ],
+     "about": [
+      0.0,
+      0.469908,
+      -0.882715
+     ],
+     "drawn": -116,
+     "scale": [
+      [
+       0.0,
+       -114.0
+      ],
+      [
+       1.0,
+       -66.0
+      ]
+     ]
+    }
+   }
   },
   "instrument-medallion-l": {
    "group": "inside",
@@ -551,7 +658,32 @@
     0.35,
     -0.15
    ],
-   "step": 4
+   "step": 4,
+   "moves": {
+    "oil": {
+     "point": [
+      0.027,
+      0.49703,
+      0.41365
+     ],
+     "about": [
+      0.0,
+      0.471963,
+      -0.881618
+     ],
+     "drawn": 48,
+     "scale": [
+      [
+       0.0,
+       78.0
+      ],
+      [
+       6.0,
+       -78.0
+      ]
+     ]
+    }
+   }
   },
   "charge-lamp-ghia": {
    "group": "inside",
@@ -576,7 +708,32 @@
     0.35,
     -0.15
    ],
-   "step": 4
+   "step": 4,
+   "moves": {
+    "volts": {
+     "point": [
+      -0.055,
+      0.49703,
+      0.41365
+     ],
+     "about": [
+      0.0,
+      0.471963,
+      -0.881618
+     ],
+     "drawn": -12,
+     "scale": [
+      [
+       8.0,
+       78.0
+      ],
+      [
+       16.0,
+       -78.0
+      ]
+     ]
+    }
+   }
   },
   "clock-l": {
    "group": "inside",
