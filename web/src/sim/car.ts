@@ -8,7 +8,7 @@ import { route } from './road';
 import { Rolling } from './rolling';
 import { nearby } from './scenery';
 import { Shell } from './shell';
-import { type Surface, Tyre } from './tyre';
+import { isLoose, type Surface, Tyre } from './tyre';
 import type { Controls, Faults, Voices } from './types';
 
 const BODY_INTERVAL = 1 / 800; // s, chosen to resolve wheel hop
@@ -200,7 +200,7 @@ export class Car extends Shell {
       const free = wheel.speed + (dt * ((i >= 2 ? this.drive.wheelTorque : 0) - wheel.forward * wheel.radius)) / WHEEL_INERTIA;
       wheel.speed = Math.sign(free) * Math.max(0, Math.abs(free) - (dt * (wheel.brake + wheel.resistance)) / WHEEL_INERTIA);
       wheel.angle += wheel.speed * dt;
-      this.onGravel[i] = wheel.ground.surface === 'gravel';
+      this.onGravel[i] = isLoose(wheel.ground.surface);
     }
     this.rolling.step(dt, wheels, this.air, this.onGravel);
     this.brakes = this.brakeNoise * (random + 0.6 * Math.sin(wheels[0].tone * 3));
@@ -274,7 +274,7 @@ export class Car extends Shell {
       const stop = Math.sign(travel) * Math.max(0, Math.abs(travel) - 0.085) * 140000;
       const suspension = spring + stop + spec.damping * (1 - 0.92 * (faults.wornDampers ?? 0)) * wheel.vertical;
       wheel.lift = this.y + spec.height + x * this.xy + y * this.yy + z * this.zy;
-      const gap = wheel.staticSag + (ground.height - wheel.lift) * ground.ny;
+      const gap = wheel.staticSag + (ground.height - wheel.sink - wheel.lift) * ground.ny;
       const across = this.yawRate * z - this.rollRate * y;
       const rise = wheel.vertical + this.rollRate * x + this.pitchRate * z;
       const along = -this.pitchRate * y - this.yawRate * x;

@@ -7,15 +7,22 @@ const REFERENCE_PRESSURE = 200000; // Pa, middle of the coast tests in bench/tyr
 const COLD = 293.15; // K, assumed inflation temperature
 const HEAT_CAPACITY = 14000; // J/K, estimated
 
-export type Surface = 'asphalt' | 'concrete' | 'cobbles' | 'gravel' | 'wet';
-// Estimated dry peak friction, rolling multiplier and relative texture.
+// Estimated dry peak friction, rolling multiplier, relative texture, and metres that a tyre sinks in under 3 kN.
 const roads = {
-  asphalt: [0.85, 1, 1],
-  concrete: [0.89, 1, 1.15],
-  cobbles: [0.66, 1.45, 2.5],
-  gravel: [0.51, 2.4, 3],
-  wet: [0.55, 1.08, 1.5],
+  asphalt: [0.85, 1, 1, 0],
+  concrete: [0.89, 1, 1.15, 0],
+  cobbles: [0.66, 1.45, 2.5, 0],
+  gravel: [0.51, 2.4, 3, 0.006],
+  wet: [0.55, 1.08, 1.5, 0],
+  earth: [0.6, 1.9, 1.9, 0.004],
+  grass: [0.46, 3.6, 2.2, 0.014],
+  sand: [0.42, 9, 1.5, 0.045],
+  mud: [0.31, 7, 1.7, 0.055],
 };
+export type Surface = keyof typeof roads;
+export const SURFACES = Object.keys(roads) as Surface[];
+/** Whether that gives way under a wheel, which then leaves a rut. */
+export const isLoose = (surface: Surface) => roads[surface][3] > 0;
 
 export class Tyre {
   /** Wheel speed in rad/s. */
@@ -46,6 +53,8 @@ export class Tyre {
   cornering = 0;
   /** Maximum resultant force in N. */
   grip = 0;
+  /** Metres that it has pressed the ground down. */
+  sink = 0;
   /** Fraction of tread life consumed. */
   wear = 0;
   /** Whether the bead has left the rim. */
@@ -150,5 +159,8 @@ export class Tyre {
     this.wear = Math.min(1, this.wear + (dt * heat * (1 + 3 * Math.max(0, this.pressure / REFERENCE_PRESSURE - 1))) / 2e9);
     this.squeal = ((1 - scale) * Math.min(1, sliding / 4) * load) / 3000;
     this.noise = (roads[surface][2] * travel * load) / 3000;
+    // A wheel that spins or slides digs itself in. Estimated, over a third of a metre of way or half a second.
+    const deep = roads[surface][3] * Math.min(2.2, load / 3000) * (1 + 1.6 * Math.min(1, sliding / 3));
+    this.sink += (deep - this.sink) * Math.min(1, dt * (travel / 0.33 + 2));
   }
 }

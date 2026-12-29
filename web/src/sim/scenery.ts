@@ -1,5 +1,6 @@
 // The same seeded layout feeds the drawing tile and a collision index. All scenery dimensions are estimates in metres.
 import { bridge, rails, profile, position, length } from './road';
+import { type Kind, nameOf } from './wreck';
 
 // Surface codes shared with the drawing tile. The collision index ignores them.
 export const scenerySurface = { RAIL: 1.25, ROCK: 4, TIMBER: 11, BANK: 12 };
@@ -9,7 +10,7 @@ interface Tile {
   begin: number;
   phone: boolean;
   random: () => number;
-  trees: { x: number; y: number; z: number; height: number; variety: number; angle: number }[];
+  trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number }[];
   face(points: Point[], color: number, brightness?: number, kind?: number, card?: number): void;
   box(...values: number[]): void;
   rod(from: Point, to: Point, radius: number, color: number): void;
@@ -17,15 +18,17 @@ interface Tile {
   card(...values: number[]): void;
   shadow(...values: number[]): void;
   animal?(station: number, left: number, index: number): void;
-  part?(station?: number, left?: number, span?: number): void;
-  solid?(
+  /** What is drawn from now on belongs to the thing of that name, which stands at `station` and `left`, and reaches from there over a span of so many metres. */
+  part?(kind?: Kind, station?: number, left?: number, span?: number): void;
+  /** Something that a car can run into: metres along the road, across it and up. Trees and poles are as thick as `depth`. */
+  thing?(
+    kind: Kind,
     station: number,
     left: number,
     base: number,
     depth: number,
     width: number,
     height: number,
-    energy?: number,
     turn?: number,
   ): void;
 }
@@ -46,8 +49,8 @@ export function tree(tile: Tile, station: number, left: number, village = false)
   const shelter = !village && random() < 0.24;
   const choice = random();
   const variety = village ? (choice < 0.8 ? 0 : 3) : shelter ? [3, 8, 9][Math.floor(choice * 3)] : gums[Math.floor(choice * 8)];
-  tile.solid?.(station, left, base, height * 0.032, height * 0.032, height);
-  tile.trees.push({ x: point.x, y: base, z: point.z, height, variety, angle: random() * 6.28 });
+  tile.thing?.('tree', station, left, base, height * 0.032, height * 0.032, height);
+  tile.trees.push({ name: nameOf('tree', station, left), x: point.x, y: base, z: point.z, height, variety, angle: random() * 6.28 });
   tile.shadow(station, left, height * 0.64, 0.35);
   for (let i = 0; i < 9; i++)
     tile.shadow(station + random() * 4 - 2, left + random() * 4 - 2, height * (0.55 + 0.4 * random()), 0.08, 3, 0.21);
@@ -60,9 +63,9 @@ export function fences(tile: Tile) {
       if ((station > 3999 && station < 4301) || (station > 3549 && station < 3601)) continue;
       const left = side * 13;
       const base = profile(station, left) - 0.06;
-      tile.part?.(station, left);
+      tile.part?.('post', station, left);
       tile.box(station, left, base, 0.125, 0.13, 1.36, 0x77624c, scenerySurface.TIMBER);
-      tile.part?.(station, left, 5);
+      tile.part?.('wires', station, left, 5);
       if (!tile.phone) {
         const foot = (base + profile(station + 5, left) - 0.06) / 2 - 0.04;
         tile.beam([station + 2.5, left, foot + 0.2], [station + 2.5, left, foot + 1.23], 0.026, 0x746659);
@@ -95,8 +98,8 @@ function shelter(tile: Tile, station: number) {
     const height = stream ? 7 + random() * 5 : 13 + random() * 6;
     const variety = stream ? 1 : windbreak ? 8 + Math.floor(random() * 2) : gums[Math.floor(random() * 8)];
     const base = profile(distance, left) - 0.12;
-    tile.trees.push({ x: point.x, y: base, z: point.z, height, variety, angle: random() * 6.28 });
-    tile.solid?.(distance, left, base, height * 0.032, height * 0.032, height);
+    tile.trees.push({ name: nameOf('tree', distance, left), x: point.x, y: base, z: point.z, height, variety, angle: random() * 6.28 });
+    tile.thing?.('tree', distance, left, base, height * 0.032, height * 0.032, height);
     tile.shadow(distance, left, height * 0.64, 0.48);
     for (let i = 0; i < 5; i++)
       tile.shadow(distance + random() * 4 - 2, left, height * (0.52 + 0.37 * random()), 0.14, 3.4, 0.22);
@@ -118,8 +121,8 @@ export function countryside(tile: Tile, grass?: Tile) {
           const x = station + random(),
             left = side * (5.32 + random() * 1.6);
           const base = profile(x, left);
-          tile.solid?.(x, left, base, 0.3, 0.3, 0.6, 60);
-          grass?.part?.(x, left);
+          tile.thing?.('tuft', x, left, base, 0.3, 0.3, 0.6);
+          grass?.part?.('tuft', x, left);
           if (grass && tile.phone) grass.card(x, left, base - 0.03, 0.71, 0.76, 0.66, 0);
           if (grass && !tile.phone)
             for (let stem = 0; stem < 4; stem++) {
@@ -161,8 +164,8 @@ export function countryside(tile: Tile, grass?: Tile) {
           const point = position(distance, left);
           const base = profile(distance, left) - .21;
           const height = 1.4 + brush() * 2.1;
-          tile.trees.push({ x: point.x, y: base, z: point.z, height, variety: j % 2 ? 2 : 0, angle: brush() * 6.28 });
-          tile.solid?.(distance, left, base, height * .032, height * .032, height);
+          tile.trees.push({ name: nameOf('bush', distance, left), x: point.x, y: base, z: point.z, height, variety: j % 2 ? 2 : 0, angle: brush() * 6.28 });
+          tile.thing?.('bush', distance, left, base, height * .032, height * .032, height);
           tile.shadow(distance, left, height * .55, .31);
         }
       }
@@ -199,23 +202,23 @@ export function countryside(tile: Tile, grass?: Tile) {
         const left = station === 300 ? -26 : 22;
         const point = position(station, left);
         const base = profile(station, left) - .12;
-        tile.trees.push({ x: point.x, y: base, z: point.z, height: 11, variety: 2, angle: 0 });
-        tile.solid?.(station, left, base, .352, .352, 11);
+        tile.trees.push({ name: nameOf('tree', station, left), x: point.x, y: base, z: point.z, height: 11, variety: 2, angle: 0 });
+        tile.thing?.('tree', station, left, base, .352, .352, 11);
         tile.shadow(station, left, 7, .37);
       }
     }
     if (station % 40 === 0) {
       const base = profile(station, -10);
-      tile.part?.(station, -10);
+      tile.part?.('pole', station, -10);
       tile.box(station, -10, base, 0.24, 0.24, 9, 0x775840, scenerySurface.TIMBER);
       tile.box(station, -10, base + 8.55, 0.15, 2.3, 0.15, 0x79583b);
       tile.part?.();
       if (station === 3520 || station === 3960) continue;
       for (const left of [-11, -10, -9]) {
-        tile.part?.(station, -10);
+        tile.part?.('pole', station, -10);
         tile.box(station, left, base + 8.7, 0.072, 0.072, 0.25, 0x526364);
         for (const rise of [8.77, 8.84, 8.91]) tile.box(station, left, base + rise, 0.156, 0.156, 0.038, 0xabbab1);
-        tile.part?.(station, -10, 40);
+        tile.part?.('wires', station, -10, 40);
         const wire = (fraction: number): [number, number, number] => [
           station + 40 * fraction,
           left,
@@ -228,7 +231,7 @@ export function countryside(tile: Tile, grass?: Tile) {
     if (station >= 2030 && station < 3000) {
       if (i % 4 === 0) {
         const base = profile(station, -4.6);
-        tile.part?.(station, -4.6);
+        tile.part?.('rail', station, -4.6);
         tile.box(station, -4.6, base, 0.13, 0.16, 0.81, 0x797c79);
         tile.part?.();
         // The folded edges return behind the two raised ribs of the galvanised sheet.
@@ -248,7 +251,7 @@ export function countryside(tile: Tile, grass?: Tile) {
           -4.6 + fold[index][1],
           profile(station + offset, -4.6) + fold[index][0],
         ];
-        tile.solid?.(station + 2, -4.47, (base + profile(station + 4, -4.6)) / 2 + 0.39, 4, 0.11, 0.37);
+        tile.thing?.('rail', station + 2, -4.47, (base + profile(station + 4, -4.6)) / 2 + 0.39, 4, 0.11, 0.37);
         for (let j = 1; j < fold.length; j++)
           tile.face(
             [corner(0, j - 1), corner(4, j - 1), corner(4, j), corner(0, j)],
@@ -279,7 +282,7 @@ export function countryside(tile: Tile, grass?: Tile) {
         const other = ridge(station + 2, 16, 1);
         tile.face([ridge(station, 9, 0), ridge(station + 2, 9, 0), other, crest], 0x888148, 0.76, scenerySurface.BANK);
         tile.face([crest, other, ridge(station + 2, 25, 0), ridge(station, 25, 0)], 0x97914f, 1, scenerySurface.BANK);
-        if (crest[2] > base + 0.35) tile.solid?.(station + 1, 16, base, 2, 9, crest[2] - base);
+        if (crest[2] > base + 0.35) tile.thing?.('wall', station + 1, 16, base, 2, 9, crest[2] - base);
         // Fractured shelves with tapered ends and loose stone below the cut.
         for (let j = 0; j < 12; j++) {
           const loose = j > 5;
@@ -288,7 +291,7 @@ export function countryside(tile: Tile, grass?: Tile) {
           const x = station + random() * 2;
           const floor = loose ? profile(x, rock) - size * 0.22 : base - 1;
           const top = loose ? floor + size * 0.71 : floor + height * (0.51 + random() * 0.6) + 0.97;
-          if (top - floor > 0.35) tile.solid?.(x, rock, floor, size * 1.7, size, top - floor);
+          if (top - floor > 0.35) tile.thing?.(loose ? 'rock' : 'wall', x, rock, floor, size * 1.7, size, top - floor);
           let last: Point[] = [];
           const tone = 0.64 + random() * 0.39;
           for (let layer = 0; layer <= (loose ? 1 : 3); layer++) {
@@ -333,7 +336,7 @@ export function countryside(tile: Tile, grass?: Tile) {
 // Estimated dimensions of an early eighties three-box saloon. The entire shell is one obstacle.
 function saloon(tile: Tile, station: number, left: number, paint: number) {
   const base = profile(station, left);
-  tile.solid?.(station, left, base, 4.36, 1.66, 1.41);
+  tile.thing?.('car', station, left, base, 4.36, 1.66, 1.41);
   const panel = (x: number, side: number, height: number): Point => [station + x, left + side, base + height];
   const belt = [
     [-2.14, 0.77, 0.77],
@@ -440,7 +443,7 @@ function square(tile: Tile) {
     );
     tile.face([edge(i, 0.37, 6.6), edge(i + 1, 0.37, 6.6), edge(i, 0, 7.17), edge(i, 0, 7.17)], 0xb9a995);
   }
-  tile.solid?.(4237.5, 13, 0.14, 1.44, 1.44, 7);
+  tile.thing?.('wall', 4237.5, 13, 0.14, 1.44, 1.44, 7);
 }
 
 export function village(tile: Tile) {
@@ -592,7 +595,7 @@ export function village(tile: Tile) {
         }
       } else tree(tile, station + 3.5, side * 4.86, true);
       if (i === 6) {
-        tile.part?.(station + 4, side * 5.9);
+        tile.part?.('sign', station + 4, side * 5.9);
         tile.box(station + 4, side * 5.9, 0.1, 0.095, 0.095, 3.85, 0x282921);
         tile.box(station + 4, side * 5.9, 3.87, 0.41, 0.41, 0.51, 0xe5d6b6);
         tile.box(station + 4, side * 5.9, 4.36, 0.54, 0.54, 0.11, 0x2c2c27);
@@ -614,13 +617,13 @@ function ring(tile: Tile, x: number, z: number, y: number, radius: number, width
 function street(tile: Tile) {
   const station = tile.begin + 93;
   const cable = (left: number): Point => [station, left, 5.62 + left * left * 0.016];
-  tile.part?.(station, -8, 16);
+  tile.part?.('wires', station, -8, 16);
   for (let i = -8; i < 8; i++) tile.beam(cable(i), cable(i + 1), 0.034, 0x2d2b25);
   tile.box(station, 0, 5.52, 0.61, 0.61, 0.09, 0x37413d);
   tile.box(station, 0, 5.34, 0.32, 0.32, 0.18, 0xf6e3b8);
   tile.part?.();
   for (const side of [-1, 1]) {
-    tile.part?.(station, side * 8);
+    tile.part?.('pole', station, side * 8);
     tile.box(station, side * 8, 0, 0.135, 0.135, 6.73, 0x544c3e);
     tile.part?.();
   }
@@ -654,7 +657,7 @@ export function landmarks(tile: Tile) {
     tile.box(3575, 0, -2.2, 39, 62, 0.12, 0x52706d);
     tile.box(3575, 0, -0.65, 50, 10, 0.55, 0x8c8775);
     for (const side of [-1, 1]) {
-      tile.solid?.(3575, 4.45 * side, 0, 50, 0.53, 1.19);
+      tile.thing?.('wall', 3575, 4.45 * side, 0, 50, 0.53, 1.19);
       tile.box(3575, 4.45 * side, 0, 50, 0.53, 0.29, 0xc9bba6);
       tile.box(3575, 4.45 * side, 0.96, 50, 0.42, 0.23, 0xd9cdb5);
       for (let joint = 3555; joint < 3600; joint += 10) {
@@ -674,7 +677,7 @@ export function landmarks(tile: Tile) {
       tile.box(station, 0, -0.16, 0.14, 61, 0.032, 0x79503a);
     }
     for (const side of [-1, 1]) {
-      tile.part?.(3919, side * 5);
+      tile.part?.('sign', 3919, side * 5);
       tile.box(3919, side * 5, 0, 0.12, 0.12, 3.1, 0xdddace);
       for (const direction of [-1, 1]) {
         const board = (station: number, span: number, width: number, color: number) => {
@@ -708,7 +711,7 @@ export function landmarks(tile: Tile) {
     tile.box(1167, 80, 11.6, 5, 5, 3.6, 0xada694);
   }
   if (tile.begin === 600) {
-    tile.solid?.(662, -19, -0.2, 3.6, 3.6, 13);
+    tile.thing?.('wall', 662, -19, -0.2, 3.6, 3.6, 13);
     for (const side of [-1, 1])
       for (const end of [-1, 1]) {
         tile.beam([662 + side * 1.8, -19 + end * 1.8, -0.2], [662 + side * 0.32, -19 + end * 0.32, 13], 0.145, 0x625d50);
@@ -736,7 +739,7 @@ export function landmarks(tile: Tile) {
         [767, 28, 6, 17],
         [783, 28, 6, 17],
       ]) {
-        if (!i) tile.solid?.(station, left, -0.2, radius * 2, radius * 2, height);
+        if (!i) tile.thing?.('wall', station, left, -0.2, radius * 2, radius * 2, height);
         const point = (angle: number, y: number): [number, number, number] => [
           station + radius * Math.cos(angle),
           left + radius * Math.sin(angle),
@@ -762,7 +765,7 @@ export function landmarks(tile: Tile) {
   for (const station of [131, 620, 1955, 2380, 2690, 2900, 4970]) {
     if (Math.floor(station / 100) * 100 !== tile.begin) continue;
     const base = profile(station, -5.3);
-    tile.part?.(station, -5.3);
+    tile.part?.('sign', station, -5.3);
     tile.box(station, -5.3, base - 0.3, 0.1, 0.11, 2.52, 0x898880);
     tile.card(station - 0.08, -5.3, base + 1.1, -0.91, 1.07, Math.PI / 2, station < 1000 ? 9 : 10);
     tile.part?.();
@@ -772,7 +775,7 @@ export function landmarks(tile: Tile) {
       const station = tile.begin + tile.random() * 94,
         left = 16 + tile.random() * 35;
       tile.animal?.(station, left, i);
-      tile.solid?.(station, left, profile(station, left), 1.88, 0.82, i % 7 === 2 ? 0.89 : 1.39, Infinity, cattleAngle(i));
+      tile.thing?.('cow', station, left, profile(station, left), 1.88, 0.82, i % 7 === 2 ? 0.89 : 1.39, cattleAngle(i));
     }
 }
 
@@ -782,6 +785,8 @@ export function cattleAngle(index: number) {
 
 // Oriented boxes grouped by five metres of road. Share geometry, keep broken objects local to each car.
 export interface Obstacle {
+  name: string;
+  kind: Kind;
   station: number;
   left: number;
   x: number;
@@ -794,20 +799,15 @@ export interface Obstacle {
   depth: number;
   energy: number;
 }
+// Estimated fracture work in joules. What is not named here never gives way.
+const holds: Partial<Record<Kind, number>> = { tuft: 60, wires: 400, post: 900, sign: 4500, pole: 28000 };
 const bins: Obstacle[][] = [];
-function solid(
-  station: number,
-  left: number,
-  base: number,
-  depth: number,
-  width: number,
-  height: number,
-  energy = Infinity,
-  turn = 0,
-) {
+function thing(kind: Kind, station: number, left: number, base: number, depth: number, width: number, height: number, turn = 0) {
   if (Math.abs(left) > 54 + width / 2) return;
   const point = position(station, left);
   const item = {
+    name: nameOf(kind, station, left),
+    kind,
     station,
     left,
     x: point.x,
@@ -818,7 +818,7 @@ function solid(
     cosine: Math.cos(point.heading + turn),
     width: width / 2,
     depth: depth / 2,
-    energy,
+    energy: holds[kind] ?? Infinity,
   };
   const reach = depth / 2 + 8;
   for (let i = Math.floor((station - reach) / 5); i <= Math.floor((station + reach) / 5); i++)
@@ -829,16 +829,16 @@ export function nearby(station: number) {
   if (!bins.length) {
     for (let i = 0; i < length; i += 5) bins.push([]);
     for (let begin = 0; begin < length; begin += 100) {
-      let breakable = false;
+      let drawn: Kind | undefined;
       const tile: Tile = {
-        part(station, _left, span) {
-          breakable = station !== undefined && !span;
+        part(kind, _station, _left, span) {
+          drawn = span ? undefined : kind;
         },
         begin,
         phone: true,
         random: randomSource(1729 + begin),
         trees: [],
-        solid,
+        thing,
         face: ignore,
         shadow: ignore,
         card: ignore,
@@ -847,13 +847,11 @@ export function nearby(station: number) {
           // The continuous parapet already includes its individual supports.
           if (distance >= bridge[0] && distance <= bridge[1] && Math.abs(left) === 4.45) return;
           if (height < 0.32 || base > profile(distance, left) + 1.4 || Math.abs(left) < 4) return;
-          // Estimated fracture work in joules for fence posts, signs and utility poles.
-          const energy = breakable ? (height > 5 ? 28000 : height > 2 ? 4500 : 900) : Infinity;
-          solid(distance, left, base, depth, width, height, energy);
+          thing(drawn ?? 'wall', distance, left, base, depth, width, height);
         },
         beam(from, _to, width) {
           if (from[0] % 5 === 2.5 && Math.abs(from[1]) === 13 && width === 0.014 && from[2] < profile(from[0], from[1]) + 0.5)
-            solid(from[0] + 2.5, from[1], from[2], 5, width, 0.7, 400);
+            thing('wires', from[0] + 2.5, from[1], from[2], 5, width, 0.7);
         },
       };
       fences(tile);

@@ -5,6 +5,7 @@ import type { Spot } from '../sim/road';
 import type { Dent } from '../sim/shell';
 import { blend, Sight, WIDTH } from '../sim/sight';
 import type { Controls, Faults } from '../sim/types';
+import { type Bent, type Crash, type Hit, Whereabouts } from '../sim/wreck';
 import type { Wishes } from './driver';
 import { type Muffle, NOTHING_BETWEEN } from './muffles';
 import { type Blow, type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RATE, type Start } from './orders';
@@ -35,13 +36,22 @@ export class RunningCar {
   load = 0;
   /** Something beside the road has given way, or for null all of it stands again. */
   onScenery: (blow: Blow | null) => void = () => {};
+  /** The same with what has become of it (sim/wreck.ts). */
+  onHit: (hit: Hit | null) => void = () => {};
+  onCrash: (crash: Crash) => void = () => {};
   onFilm: (film: Film) => void = () => {};
   /** What a crash has bent, as far as one sees it already. */
   dents: Dent[] = [];
+  /** The same as a whole. Null while its body is straight. */
+  bent: Bent | null = null;
+  /** Where the things are that a crash has moved. */
+  readonly whereabouts = new Whereabouts();
+  /** What has happened that is not to be seen yet, the oldest first. */
+  private readonly events: Extract<News, { about: 'hit' | 'bent' | 'crash' }>[] = [];
   private readonly impacts: Extract<News, { about: 'dents' }>[] = [];
   private readonly blows: Extract<News, { about: 'scenery' }>[] = [];
   /** What comes out of the thread, the oldest first. */
-  private readonly looks: { frame: number; row: Float32Array }[] = [];
+  private readonly looks: Extract<News, { about: 'look' }>[] = [];
   private readonly row = new Float32Array(WIDTH);
   private readonly sight = new Sight(this.row);
   private seen = false;
@@ -87,12 +97,33 @@ export class RunningCar {
 
   private hear(news: News) {
     if (news.about === 'look') {
-      this.looks.push(news);
-      if (this.looks.length > MOST) this.looks.splice(0, this.looks.length - MOST);
+      if (this.looks.push(news) === 1) this.reach();
+      while (this.looks.length > MOST) this.pass();
     } else if (news.about === 'dents') this.impacts.push(news);
     else if (news.about === 'film') this.onFilm(news);
     else if (news.about === 'scenery') this.blows.push(news);
-    else this.load = news.load;
+    else if (news.about === 'load') this.load = news.load;
+    else this.events.push(news);
+  }
+
+  /** The oldest look has gone by, and it is the turn of the next one. */
+  private pass() {
+    this.looks.shift();
+    this.reach();
+  }
+
+  private reach() {
+    const { moves } = this.looks[0];
+    if (moves) this.whereabouts.pass(moves);
+  }
+
+  private happen(news: Extract<News, { about: 'hit' | 'bent' | 'crash' }>) {
+    if (news.about === 'bent') this.bent = news.bent;
+    else if (news.about === 'crash') this.onCrash(news.crash);
+    else {
+      if (!news.hit) this.whereabouts.clear();
+      this.onHit(news.hit);
+    }
   }
 
   /** Whether it can be heard at all. */
@@ -169,11 +200,18 @@ export class RunningCar {
     const frame = this.keepUp(time);
     while (this.impacts.length && this.impacts[0].frame <= frame) this.dents = this.impacts.shift()!.dents;
     while (this.blows.length && this.blows[0].frame <= frame) this.onScenery(this.blows.shift()!.blow);
-    while (looks.length > 1 && looks[1].frame <= frame) looks.shift();
+    // The things have to stand again before they are moved anew.
+    while (this.events.length && this.events[0].frame <= frame) {
+      while (looks.length > 1 && looks[1].frame <= this.events[0].frame) this.pass();
+      this.happen(this.events.shift()!);
+    }
+    while (looks.length > 1 && looks[1].frame <= frame) this.pass();
     const [one, two] = looks;
     if (one && one.frame <= frame) {
-      if (two) blend(one.row, two.row, (frame - one.frame) / (two.frame - one.frame), this.row);
+      const share = two ? (frame - one.frame) / (two.frame - one.frame) : 0;
+      if (two) blend(one.row, two.row, share, this.row);
       else this.row.set(one.row);
+      if (two?.moves) this.whereabouts.near(two.moves, share);
       this.seen = true;
     }
     return this.seen ? this.sight : null;

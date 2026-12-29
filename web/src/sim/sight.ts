@@ -4,6 +4,7 @@
 import { wheelbase } from './cars';
 import type { Machine } from './machine';
 import type { Line } from './pipes';
+import { isLoose, SURFACES } from './tyre';
 
 /**
  * The pipes that gas goes through, and at how many places it is looked at along each, evenly from its beginning to its
@@ -43,7 +44,7 @@ const FIELDS = {
   x: 1, y: 1, z: 1, yaw: 1, roll: 1, pitch: 1, roadSpeed: 1, lateral: 1, rack: 1, steeringMoment: 1, crashed: 1, placed: 1, coolantLeak: 1, oilLeak: 1, gear: 1, clutchMoment: 1, clutchHeat: 1, shaftSpeed: 1,
   // At all places along the pipes: Pa, K, shares of petrol and of burnt gas, how far a flame has come, and m/s
   gasPressure: stations, gasTemperature: stations, gasFuel: stations, gasBurnt: stations, gasFlame: stations, gasSpeed: stations,
-  wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, loose: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreLateral: 4, tyreSlip: 4, brakeHeat: 4,
+  wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, loose: 4, soil: 4, sink: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreLateral: 4, tyreSlip: 4, brakeHeat: 4,
 } as const;
 export type Field = keyof typeof FIELDS;
 
@@ -76,7 +77,7 @@ const ROUND: [at: number, turn: number, both: boolean][] = [
   ...every('wheelAngle').map((at): [number, number, boolean] => [at, 2 * Math.PI, true]),
 ];
 /** What has nothing between one number and the next. */
-const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key', 'crashed', 'loose'] as const).flatMap(every);
+const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key', 'crashed', 'loose', 'soil'] as const).flatMap(every);
 const KICKED_BACK = 0.97; // of a turn forwards is a little backwards
 
 /** Writes into `out` what is to be seen between two moments, by so much of the way from the first to the second. */
@@ -238,7 +239,9 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
     set('wheelSpeed', wheel.speed, i);
     set('wheelLift', wheel.lift, i);
     set('wheelTravel', wheel.compression, i);
-    set('loose', Number(wheel.ground.surface === 'gravel'), i);
+    set('loose', Number(isLoose(wheel.ground.surface)), i);
+    set('soil', SURFACES.indexOf(wheel.ground.surface), i);
+    set('sink', wheel.sink, i);
     set('wheelLoad', wheel.load, i);
     set('wheelSteer', wheel.steer, i);
     set('tyreDeflection', wheel.deflection, i);

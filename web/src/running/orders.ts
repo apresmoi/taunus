@@ -3,6 +3,7 @@
 import type { Spot } from '../sim/road';
 import type { Dent } from '../sim/shell';
 import type { Controls, Faults, Voice } from '../sim/types';
+import type { Bent, Crash, Hit, Moves } from '../sim/wreck';
 import type { Wishes } from './driver';
 
 /** The voices that come from about the same place on the car, and that place: metres in the car, as in its models. */
@@ -69,10 +70,16 @@ export interface Blow {
 export type News =
   /** Something beside the road has given way. Null: all of it stands again by this frame. */
   | { about: 'scenery'; frame: number; blow: Blow | null }
-  /** What is to be seen when the loudspeaker has come to this frame. */
-  | { about: 'look'; frame: number; row: Float32Array<ArrayBuffer> }
+  /** What is to be seen when the loudspeaker has come to this frame, and where the things are by then that a crash has moved, as far as they still move. */
+  | { about: 'look'; frame: number; row: Float32Array<ArrayBuffer>; moves?: Moves }
   /** What a crash has bent by then, all of it. */
   | { about: 'dents'; frame: number; dents: Dent[] }
+  /** The same as a whole: how far the body has been pushed out of its shape. Null: it is straight again. */
+  | { about: 'bent'; frame: number; bent: Bent | null }
+  /** Something beside the road has been hit. Null: all of it stands again as it always did. */
+  | { about: 'hit'; frame: number; hit: Hit | null }
+  /** A crash is over. */
+  | { about: 'crash'; frame: number; crash: Crash }
   | { about: 'film'; rows: Float32Array<ArrayBuffer>; why: 'asked' | 'backfire' | 'afterfire' }
   /** Which share of the time it needs to keep up. Above 1 it can't. */
   | { about: 'load'; load: number };

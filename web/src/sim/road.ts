@@ -1,4 +1,5 @@
 import type { Road } from './car';
+import { surfaceAt } from './land';
 
 // Estimated alignment in metres. Two identical half laps rotated by pi close exactly.
 // Integrating a linear curvature ramp gives a clothoid. The last ramp absorbs rounding.
@@ -278,12 +279,5 @@ export const route: Road = (x, z, out) => {
   out.ny = 1 / Math.sqrt(1 + forward * forward + lateral * lateral);
   out.nx = -(forward * sin + lateral * cos) * out.ny;
   out.nz = -(forward * cos - lateral * sin) * out.ny;
-  out.surface =
-    Math.abs(left) > 3.65 || (distance >= gravel[0] && distance < gravel[1])
-      ? 'gravel'
-      : distance >= village[0] && distance < village[1]
-        ? 'cobbles'
-        : distance >= bridge[0] && distance <= bridge[1]
-          ? 'concrete'
-          : 'asphalt';
+  out.surface = surfaceAt(distance, left);
 };

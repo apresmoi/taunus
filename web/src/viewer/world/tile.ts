@@ -3,6 +3,7 @@ import { timber } from './timber';
 import { fences } from '../../sim/scenery';
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 import { position, profile, relief } from '../../sim/road';
+import { type Kind, nameOf } from '../../sim/wreck';
 import { randomSource, sunlight } from './light';
 
 // Local dimensions, colours and placements throughout the scenery are estimates in metres.
@@ -31,13 +32,14 @@ export class Tile {
   animal(station: number, left: number, index: number) {
     this.animals.push({ station, left, index });
   }
-  readonly trees: { x: number; y: number; z: number; height: number; variety: number; angle: number }[] = [];
-  readonly parts: { station: number; left: number; span: number; start: number; end: number }[] = [];
-  part(station?: number, left = 0, span = 0) {
+  readonly trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number }[] = [];
+  /** Which corners belong to which thing (sim/wreck.ts), and over how many metres that reaches. */
+  readonly parts: { name: string; kind: Kind; station: number; left: number; span: number; start: number; end: number }[] = [];
+  part(kind?: Kind, station = 0, left = 0, span = 0) {
     const start = this.positions.length / 3;
     const last = this.parts.at(-1);
     if (last && last.end < 0) last.end = start;
-    if (station !== undefined) this.parts.push({ station, left, span, start, end: -1 });
+    if (kind) this.parts.push({ name: nameOf(kind, station, left), kind, station, left, span, start, end: -1 });
   }
   private positions: number[] = [];
   private colors: number[] = [];

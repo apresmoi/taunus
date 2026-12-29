@@ -4,6 +4,7 @@
 import { Group, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
 import type { Ground } from '../../sim/car';
 import { FIRST, STATIONS, type Sight } from '../../sim/sight';
+import { isLoose } from '../../sim/tyre';
 import { turbulence } from './fire/volume';
 import type { CarScene } from './car-scene';
 import type { Show } from './running';
@@ -228,7 +229,7 @@ class Spills {
         if (scene.road) scene.road(spot.x, spot.z, ground);
         places.setXYZW(index, spot.x, scene.road ? ground.height : 0, spot.z, .035);
         // Earth and grass drink most of it.
-        slope.setXYZW(index, ground.nx / ground.ny, ground.nz / ground.ny, i, ground.surface === 'gravel' ? .3 : 1);
+        slope.setXYZW(index, ground.nx / ground.ny, ground.nz / ground.ny, i, isLoose(ground.surface) ? .3 : 1);
         mesh.geometry.instanceCount = Math.min(this.next, places.count);
       }
       places.setW(index, Math.min(.82, Math.sqrt(places.getW(index) ** 2 + seconds * (i ? .016 : .047))));
