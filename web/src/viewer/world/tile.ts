@@ -52,6 +52,23 @@ export class Tile {
   ) {
     this.random = randomSource(1729 + begin);
   }
+  // Adjacent triangles on the road share every attribute, including station and lateral offset.
+  groundRow(station: number, columns: number[]) {
+    const base = this.positions.length / 3;
+    for (const left of columns) {
+      const point = position(station, left);
+      this.positions.push(point.x, relief(station % 6000, left), point.z);
+      this.colors.push(1, 1, 1);
+      this.details.push(station, left, Surface.GROUND);
+      this.coordinates.push(0, 0);
+    }
+    if (station === this.begin) return;
+    for (let i = 1; i < columns.length; i++) {
+      const next = base + i;
+      const last = next - columns.length;
+      this.indices.push(last - 1, last, next, last - 1, next, next - 1);
+    }
+  }
   face(points: Point[], color: number, brightness = 1, kind = Surface.WALL, card = 0, normals?: Point[]) {
     const base = this.positions.length / 3;
     for (let i = 0; i < 4; i++) {
@@ -214,21 +231,12 @@ export function surface(tile: Tile) {
   const columns = [
     -32, -26, -21, -16, -11, -8, -5.5, -5, -4.15, -4, -3.65, -1.8, 0, 1.8, 3.65, 4, 4.15, 5, 5.5, 8, 11, 16, 21, 26, 32,
   ];
-  function row(station: number) {
-    return columns.map((left): Point => {
-      const height = relief(station % 6000, left);
-      return [station, left, height];
-    });
-  }
-  let last = row(tile.begin);
+  tile.groundRow(tile.begin, columns);
   for (let i = 0; i < 1000; ) {
     const station = tile.begin + i / 10;
     const close = Math.abs(station - 4190) < 3 || Math.abs(station - 3925) < 3;
     i += close ? 1 : tile.phone ? 20 : 10;
-    const next = row(tile.begin + Math.min(1000, i) / 10);
-    for (let column = 1; column < columns.length; column++)
-      tile.face([last[column - 1], last[column], next[column], next[column - 1]], 0xffffff, 1, Surface.GROUND);
-    last = next;
+    tile.groundRow(tile.begin + Math.min(1000, i) / 10, columns);
   }
   fences(tile);
   // A separate seed keeps the collision layout unchanged. Loose stones and dead leaves sit on the shoulder.

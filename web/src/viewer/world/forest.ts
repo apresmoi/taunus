@@ -1,136 +1,116 @@
 import { Surface } from './surfaces';
-import {
-  Color,
-  DoubleSide,
-  ShaderMaterial,
-  Group,
-  InstancedMesh,
-  Matrix4,
-  Mesh,
-  OrthographicCamera,
-  Scene,
-  Vector3,
-  WebGLRenderer,
-  WebGLRenderTarget,
-  LinearMipmapLinearFilter,
-} from 'three';
+import { Group, InstancedMesh, Matrix4, Sphere, Vector3 } from 'three';
 import { crown } from './plants';
 import { Tile } from './tile';
 import type { lighting } from './light';
+import { refineTrees } from './files';
 
-// The last level is an orthographic photograph of each tree, taken once on loading.
+const WIDEST = 1.7; // of the lenses with which one drives
+
 export async function forest(
-  renderer: WebGLRenderer,
   light: ReturnType<typeof lighting>,
   phone: boolean,
   shade: CanvasRenderingContext2D,
   trees: Tile['trees'],
   pause: () => Promise<void>,
+  stems: DataView,
+  signal: AbortSignal,
 ) {
   const group = new Group();
-  const size = phone ? 256 : 512;
-  const portraits = new WebGLRenderTarget(size * 4, size * 3, {
-    generateMipmaps: true,
-    minFilter: LinearMipmapLinearFilter,
-  });
-  const camera = new OrthographicCamera(-8, 8, 14, -2, 0.1, 50);
-  camera.position.z = 20;
-  const scene = new Scene();
-  const portrait = new ShaderMaterial({
-    side: DoubleSide,
-    uniforms: { atlas: light.uniforms.atlas },
-    vertexShader: `
-      attribute vec3 detail,tint;
-      varying vec3 painted,sampleAt;
-      void main(){
-        painted=detail.z==${Surface.LEAF}. ? tint : vec3(.53, .46, .37);
-        sampleAt=vec3(uv,detail.z);
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-      }`,
-    fragmentShader: `
-      uniform sampler2D atlas;
-      varying vec3 painted,sampleAt;
-      void main(){
-        vec4 leaf=texture2D(atlas,sampleAt.xy);
-        if(abs(sampleAt.z-${Surface.LEAF}.)<.1&&leaf.a<.34)discard;
-        gl_FragColor=vec4(painted*(abs(sampleAt.z-${Surface.LEAF}.)<.1?leaf.rgb*.81:vec3(.76)),1.);
-      }`,
-  });
-  portraits.scissorTest = true;
+  group.name = 'Road trees';
   const stands: { individuals: Tile['trees']; levels: InstancedMesh[] }[] = [];
-  for (let i = 0; i < 12; i++) {
-    const near = crown(new Tile(0, phone, shade), i, false);
-    const middle = crown(new Tile(0, phone, shade), i, true);
-    const flat = new Tile(0, phone, shade);
-    flat.face(
-      [
-        [30, -8, -2],
-        [30, 8, -2],
-        [30, 8, 14],
-        [30, -8, 14],
-      ],
-      0xffffff,
-      1,
-      Surface.PORTRAIT,
-    );
-    const far = flat.geometry().translate(0, 0, -30);
-    const uv = far.getAttribute('uv');
-    const x = i % 4,
-      y = Math.floor(i / 4);
-    for (let j = 0; j < 4; j++) uv.setXY(j, (x + Number(j === 1 || j === 2)) / 4, (y + Number(j > 1)) / 3);
-    portraits.viewport.set(x * size, y * size, size, size);
-    portraits.scissor.copy(portraits.viewport);
-
-    scene.add(new Mesh(near, portrait));
-    if (!i) await renderer.compileAsync(scene, camera);
-    const previous = renderer.getRenderTarget();
-    const clear = renderer.getClearAlpha();
-    const background = renderer.getClearColor(new Color());
-    renderer.setClearColor(0, 0);
-    renderer.setRenderTarget(portraits);
-    renderer.clear();
-
-    renderer.render(scene, camera);
-    renderer.setClearColor(background, clear);
-    scene.clear();
-    renderer.setRenderTarget(previous);
+  // All distant trees share one draw, including in the car's reflections.
+  const flat = new Tile(0, phone, shade);
+  flat.face(
+    [
+      [30, -5, 0],
+      [30, 5, 0],
+      [30, 5, 10],
+      [30, -5, 10],
+    ],
+    0xffffff,
+    1,
+    Surface.PORTRAIT,
+  );
+  const far = flat.geometry().translate(0, 0, -30);
+  const uv = far.getAttribute('uv');
+  for (let i = 0; i < 4; i++) uv.setXY(i, Number(i === 1 || i === 2) / 16, Number(i > 1) / 14);
+  const distant = new InstancedMesh(far, light.material, trees.length);
+  distant.frustumCulled = false;
+  group.add(distant);
+  let offset = 32 * 4;
+  for (let i = 0; i < 14; i++) {
+    const length = stems.getUint32(offset, true);
+    const data = new DataView(stems.buffer, offset + 4, length);
+    offset += 4 + length;
+    const near = crown(data, stems, i, false, phone);
+    await pause();
+    const middle = crown(data, stems, i, true, phone);
     const individuals = trees.filter((tree) => tree.variety === i);
-    const levels = [near, middle, far].map((geometry) => {
+    const levels = [near, middle].map((geometry) => {
       const mesh = new InstancedMesh(geometry, light.material, individuals.length);
-      mesh.frustumCulled = false;
+      mesh.boundingSphere = new Sphere();
+      geometry.computeBoundingSphere();
       group.add(mesh);
       return mesh;
     });
     stands.push({ individuals, levels });
     await pause();
   }
-  portrait.dispose();
-  light.uniforms.portraits.value = portraits.texture;
   const matrix = new Matrix4(),
     scale = new Vector3();
-  function update(eye: Vector3) {
+  const bounds = new Sphere();
+  const loading = new AbortController();
+  let refine = !phone;
+  /** `view` is where the camera stands and how it is turned, and `lens` 1 / tan(half the angle of the picture). */
+  function update({ elements: view }: Matrix4, lens: number) {
+    // Through a long lens a far tree is as large as a near one, and there are few of them in the picture.
+    const closer = Math.max(1, lens / WIDEST);
+    if (refine && !signal.aborted) {
+      refine = false;
+      void refineTrees([light.uniforms.bluegum.value, light.uniforms.portraits.value], loading.signal);
+    }
+    distant.count = 0;
     for (const { individuals, levels } of stands) {
-      for (const mesh of levels) mesh.count = 0;
+      for (const mesh of levels) {
+        mesh.count = 0;
+        mesh.boundingSphere!.makeEmpty();
+      }
       for (const tree of individuals) {
-        const x = eye.x - tree.x,
-          z = eye.z - tree.z;
+        const x = view[12] - tree.x,
+          z = view[14] - tree.z;
         const distance = Math.hypot(x, z);
         if (distance > (phone ? 460 : 950)) continue;
-        const near = phone ? 14 : 29,
-          far = phone ? 43 : 104;
-        const distanceToChange = distance < near + 5 ? distance - near : (distance - far) * 0.44;
-        const level = distance < near + 5 ? 0 : 1;
+        // Small shrubs occupy fewer pixels than the avenue at the same distance.
+        const isInView = Math.abs(view[0] * x + view[2] * z) < (view[8] * x + view[10] * z) / lens + tree.height / 2;
+        const range = distance / Math.min(1, Math.max(.52, tree.height / 7)) / (isInView ? closer : 1);
+        const near = phone ? 23 : 35,
+          far = phone ? 80 : 90;
+        const distanceToChange = range < near + 5 ? range - near : (range - far) * 0.44;
+        const level = range < near + 5 ? 0 : 1;
         const fade = Math.min(1, Math.max(0, 0.5 + distanceToChange / 10));
         const width = tree.height / 10;
         for (let i = 0; i < 2; i++) {
           // The next level comes in before the last one goes, or one would see the sky through both of them.
           const share = Math.min(1, 2 * (i ? fade : 1 - fade));
           if (!share) continue;
-          const mesh = levels[level + i];
-          matrix.makeRotationY(level + i === 2 ? Math.atan2(x, z) : tree.angle);
-          matrix.scale(scale.set(width, width, width)).setPosition(tree.x, tree.y, tree.z);
-          // Affine transforms leave the bottom row free. It says how many of its pixels are drawn, and 0 all of them.
+          const portrait = level + i === 2;
+          const mesh = portrait ? distant : levels[level + i];
+          const mirrored = tree.angle > Math.PI;
+          const bearing = Math.atan2(x, z);
+          // The reflection plane contains the vertical and the fixed sun direction.
+          const turn = mirrored ? 2 * Math.atan2(-.67, .025) : 0;
+          const sign = mirrored ? -1 : 1;
+          matrix.makeRotationY(portrait ? bearing : turn);
+          const span = portrait ? width * (tree.variety < 3 ? 2.4 : 1.8) : width;
+          matrix.scale(scale.set(sign * span, span, span)).setPosition(tree.x, tree.y + 5 * (width - span), tree.z);
+          // Compute bounds before filling the last row with shader data.
+          if (!portrait) mesh.boundingSphere!.union(bounds.copy(mesh.geometry.boundingSphere!).applyMatrix4(matrix));
           matrix.elements[3] = share === 1 ? 0 : share;
+          if (portrait) {
+            matrix.elements[7] = 32 + sign * (bearing - turn) * (8 / Math.PI);
+            matrix.elements[11] = tree.variety;
+          }
           mesh.setMatrixAt(mesh.count++, matrix);
         }
       }
@@ -139,9 +119,13 @@ export async function forest(
         mesh.instanceMatrix.needsUpdate = true;
       }
     }
+    distant.visible = distant.count > 0;
+    distant.instanceMatrix.needsUpdate = true;
   }
   function dispose() {
-    portraits.dispose();
+    loading.abort();
+    far.dispose();
+    distant.dispose();
     for (const { levels } of stands)
       for (const mesh of levels) {
         mesh.geometry.dispose();

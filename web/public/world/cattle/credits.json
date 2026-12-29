@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Cow",
+    "by": "Josué Boisvert",
+    "from": "https://sketchfab.com/3d-models/cow-99d333e3b4e4470a8d7d38436489c001",
+    "licence": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "used for": "Rescaled, posed and simplified body, recoloured photographic coat and distant views."
+  },
+  {
+    "name": "Cow+motions",
+    "by": "Kapi777",
+    "from": "https://sketchfab.com/3d-models/cfacf56db7934b6cb7382fd1c3e428f1",
+    "licence": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "used for": "Head and foreleg tracks sampled from Eat and Idle_02_Chew and retargeted to Cow."
+  }
+]

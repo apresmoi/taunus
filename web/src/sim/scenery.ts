@@ -2,7 +2,7 @@
 import { bridge, rails, profile, position, length } from './road';
 
 // Surface codes shared with the drawing tile. The collision index ignores them.
-export const scenerySurface = { RAIL: 1.25, ROCK: 4, TIMBER: 11 };
+export const scenerySurface = { RAIL: 1.25, ROCK: 4, TIMBER: 11, BANK: 12 };
 
 type Point = [number, number, number];
 interface Tile {
@@ -36,12 +36,16 @@ export function randomSource(seed: number) {
     return seed / 4294967296;
   };
 }
+const gums = [4, 5, 6, 7, 10, 11, 12, 13];
+
 export function tree(tile: Tile, station: number, left: number, village = false) {
   const random = tile.random;
   const height = village ? 6 + random() * 3 : 7 + random() * 11;
   const base = profile(station, left) - 0.1;
   const point = position(station, left);
-  const variety = (village ? 0 : random() < 0.24 ? 8 : 4) + Math.floor(random() * 4);
+  const shelter = !village && random() < 0.24;
+  const choice = random();
+  const variety = village ? (choice < 0.8 ? 0 : 3) : shelter ? [3, 8, 9][Math.floor(choice * 3)] : gums[Math.floor(choice * 8)];
   tile.solid?.(station, left, base, height * 0.032, height * 0.032, height);
   tile.trees.push({ x: point.x, y: base, z: point.z, height, variety, angle: random() * 6.28 });
   tile.shadow(station, left, height * 0.64, 0.35);
@@ -71,6 +75,31 @@ export function fences(tile: Tile) {
       }
       tile.part?.();
     }
+  }
+}
+
+// Shelter belts follow the ditch. Their own seed leaves the farm and the breakable objects in place.
+function shelter(tile: Tile, station: number) {
+  const avenue = station >= 658 && station < 907;
+  const gate = station >= 265 && station < 374;
+  const stream = station >= 3480 && station < 3546 || station >= 3606 && station < 3650;
+  const windbreak = station >= 1220 && station < 1338;
+  if (!avenue && !gate && !stream && !windbreak) return;
+  const random = randomSource(5311 * station + 97);
+  for (const side of [-1, 1]) {
+    if (windbreak && side > 0 || stream && side < 0 || gate && side > 0) continue;
+    if (random() < (stream ? 0.28 : 0.09)) continue;
+    const distance = station + random() * 2;
+    const left = side * (windbreak ? 14.9 : 7.4 + random() * 0.92);
+    const point = position(distance, left);
+    const height = stream ? 7 + random() * 5 : 13 + random() * 6;
+    const variety = stream ? 1 : windbreak ? 8 + Math.floor(random() * 2) : gums[Math.floor(random() * 8)];
+    const base = profile(distance, left) - 0.12;
+    tile.trees.push({ x: point.x, y: base, z: point.z, height, variety, angle: random() * 6.28 });
+    tile.solid?.(distance, left, base, height * 0.032, height * 0.032, height);
+    tile.shadow(distance, left, height * 0.64, 0.48);
+    for (let i = 0; i < 5; i++)
+      tile.shadow(distance + random() * 4 - 2, left, height * (0.52 + 0.37 * random()), 0.14, 3.4, 0.22);
   }
 }
 
@@ -121,20 +150,58 @@ export function countryside(tile: Tile, grass?: Tile) {
           }
       }
     }
-    if (station < 1850 && i === 0) {
+    if (station % 8 === 0) shelter(tile, station);
+    if (station % 23 === 0 && station < 1800 && station > 80) {
+      const brush = randomSource(station * 977);
+      if (brush() < .37) {
+        const side = brush() < .5 ? -1 : 1;
+        for (let j = 0; j < 3; j++) {
+          const distance = station + j * 1.48;
+          const left = side * (9.4 + brush() * 1.3);
+          const point = position(distance, left);
+          const base = profile(distance, left) - .21;
+          const height = 1.4 + brush() * 2.1;
+          tile.trees.push({ x: point.x, y: base, z: point.z, height, variety: j % 2 ? 2 : 0, angle: brush() * 6.28 });
+          tile.solid?.(distance, left, base, height * .032, height * .032, height);
+          tile.shadow(distance, left, height * .55, .31);
+        }
+      }
+    }
+    if (i === 0) {
       const grove = randomSource(191 * station + 71);
       const side = grove() > 0.5 ? 1 : -1;
-      const offset = side * (74 + grove() * 205);
-      for (let j = 0; j < 25; j++) {
-        const point = position(station + j * 5, offset + grove() * 10);
-        tile.trees.push({
-          x: point.x,
-          y: -0.18,
-          z: point.z,
-          height: 8 + grove() * 10,
-          variety: 4 + Math.floor(grove() * 8),
-          angle: grove() * 6.28,
-        });
+      const offset = 86 + grove() * 231;
+      const belt = grove() < .46;
+      const count = belt ? 36 : 19;
+      const variety = grove() < .32 ? 8 : 4;
+      if (grove() < .59 && station < 2000) {
+        for (let j = 0; j < count; j++) {
+          const distance = station + (belt ? j * 3.7 : grove() * 51);
+          const left = side * (offset + (belt ? j * .89 + grove() * 5 : grove() * 38));
+          const point = position(distance, left);
+          // Unpruned growth fills the bottom of some belts between the tall trunks.
+          if (j % 4 !== 0) {
+            const scrub = position(distance - 1, left - side * 3);
+            tile.trees.push({
+              x: scrub.x, y: -.32, z: scrub.z, height: 3 + grove() * 5,
+              variety: j % 3 ? 2 : 1, angle: grove() * 6.28,
+            });
+          }
+          tile.trees.push({
+            x: point.x, y: -.18, z: point.z,
+            height: 7 + grove() * 14,
+            variety: belt ? variety + Math.floor(grove() * 2) : gums[Math.floor(grove() * 8)],
+            angle: grove() * 6.28,
+          });
+        }
+      }
+      if (station === 300 || station === 4900) {
+        const left = station === 300 ? -26 : 22;
+        const point = position(station, left);
+        const base = profile(station, left) - .12;
+        tile.trees.push({ x: point.x, y: base, z: point.z, height: 11, variety: 2, angle: 0 });
+        tile.solid?.(station, left, base, .352, .352, 11);
+        tile.shadow(station, left, 7, .37);
       }
     }
     if (station % 40 === 0) {
@@ -210,8 +277,8 @@ export function countryside(tile: Tile, grass?: Tile) {
         };
         const crest = ridge(station, 16, 1);
         const other = ridge(station + 2, 16, 1);
-        tile.face([ridge(station, 9, 0), ridge(station + 2, 9, 0), other, crest], 0x888148, 0.76);
-        tile.face([crest, other, ridge(station + 2, 25, 0), ridge(station, 25, 0)], 0x97914f);
+        tile.face([ridge(station, 9, 0), ridge(station + 2, 9, 0), other, crest], 0x888148, 0.76, scenerySurface.BANK);
+        tile.face([crest, other, ridge(station + 2, 25, 0), ridge(station, 25, 0)], 0x97914f, 1, scenerySurface.BANK);
         if (crest[2] > base + 0.35) tile.solid?.(station + 1, 16, base, 2, 9, crest[2] - base);
         // Fractured shelves with tapered ends and loose stone below the cut.
         for (let j = 0; j < 12; j++) {

@@ -43,6 +43,8 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
         #ifdef USE_INSTANCING
         point=instanceMatrix*point;
         point.w=1.;
+        // Only the fully visible crown casts. Overlapping levels would double the leaf area.
+        if (detail.z==LEAF && instanceMatrix[0].w>0.) point.xyz=vec3(1.e5);
         #endif
         sampleAt=vec3(uv,detail.z);
         gl_Position=projectionMatrix*viewMatrix*point;
@@ -52,7 +54,10 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
       uniform sampler2D atlas;
       varying vec3 sampleAt;
       void main(){
-        if(abs(sampleAt.z-${Surface.LEAF}.)<.1&&texture2D(atlas,sampleAt.xy).a<.38)discard;
+        if (abs(sampleAt.z-${Surface.LEAF}.)<.1) {
+          float cover = texture2D(atlas, sampleAt.xy, -.65).a;
+          if (cover < .31) discard;
+        }
         gl_FragColor=vec4(gl_FragCoord.z,fract(gl_FragCoord.z*255.),0.,1.);
       }`,
   });

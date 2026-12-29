@@ -1,9 +1,9 @@
-import { panorama } from './sky';
+import { branches, photographs, type Photographs } from './files';
 import { shadows } from './shade';
 import { verge } from './verge';
 import { along } from '../../sim/road';
 import { forest } from './forest';
-import { Matrix4, type Texture, CanvasTexture, Color, Group, Mesh, type Vector3, type WebGLRenderer } from 'three';
+import { type Matrix4, type Texture, CanvasTexture, Color, Group, Mesh, Vector3, type WebGLRenderer } from 'three';
 import { canvas, surface, Tile } from './tile';
 import { countryside, foliage } from './plants';
 import { landmarks } from './buildings';
@@ -16,9 +16,9 @@ export class World {
   readonly damage = new Damage(() => this.sunlightMap?.invalidate());
   readonly group = new Group();
   readonly sun = sunlight.clone();
-  // Estimated linear irradiance relative to the sun at the end of the afternoon.
-  readonly sunColor = new Color(1, 0.86, 0.64);
-  readonly skyColor = new Color(0.17, 0.21, 0.28);
+  // Kloofendal daylight, with the same estimated exposure and white balance as the car.
+  readonly sunColor = new Color(1, 0.98, 0.886);
+  readonly skyColor = new Color(0.177, 0.206, 0.302);
   /** What the car hides on the ground: a map of depths from the sun with the way to it from the world, and how much of the sky each spot of the ground under it sees, with the way to the car's ground from the world. */
   carShadow: { map: Texture; matrix: Matrix4; floor: Texture; plane: Matrix4 } | null = null;
   private sunlightMap?: ReturnType<typeof shadows>;
@@ -45,7 +45,8 @@ export class World {
   readonly phone: boolean;
   private readonly tiles: Mesh[] = [];
   private light?: ReturnType<typeof lighting>;
-  private skyMap?: Awaited<ReturnType<typeof panorama>>;
+  private photos?: Photographs;
+  private disposed = false;
   private cattle?: ReturnType<typeof herd>;
   private woods?: Awaited<ReturnType<typeof forest>>;
   private readonly renderer: WebGLRenderer;
@@ -56,36 +57,29 @@ export class World {
   async load(onProgress: (share: number) => void, signal: AbortSignal) {
     const animals: Tile['animals'] = [];
     const trees: Tile['trees'] = [];
-    const scale = this.phone ? 3 : 6;
+    const scale = this.phone ? 2 : 4;
     const shade = canvas(256 * scale, 800 * scale);
     shade.fillStyle = 'white';
     shade.fillRect(0, 0, shade.canvas.width, shade.canvas.height);
     let start = performance.now();
     let share = 0;
+    const { scheduler } = window as Window & { scheduler?: { yield?(): Promise<void> } };
     const pause = async () => {
       if (performance.now() - start < 12) return;
       onProgress(share);
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      if (scheduler?.yield) await scheduler.yield();
+      else await new Promise((resolve) => setTimeout(resolve, 0));
       start = performance.now();
     };
-    const atlas = new CanvasTexture(await foliage(this.phone, pause));
-    atlas.flipY = false;
-    const shadow = new CanvasTexture(shade.canvas);
-    shadow.flipY = false;
-    const light = lighting(this.phone, atlas, shadow);
-    this.light = light;
-    light.aggregate.anisotropy = light.crazed.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
-    this.sunlightMap = shadows(this.renderer, this.phone, atlas);
-    light.uniforms.depthMap.value = this.sunlightMap.depth;
-    light.uniforms.sunMatrix.value = this.sunlightMap.matrix;
-    this.blades = verge(this.phone, shade, light.material);
-    this.group.add(light.sky, this.blades.group);
-    await pause();
+    // Decode the pictures while the CPU is laying out the road. Observe failures immediately, then
+    // propagate them when the tiles are ready for their material.
+    const pending = photographs(this.phone, signal);
+    const stems = branches(signal);
+    void stems.catch(() => {});
+    void pending.catch(() => {});
+    const geometries = [];
     for (let i = 0; i < 60; i++) {
-      if (signal.aborted || this.light !== light) {
-        this.dispose();
-        return;
-      }
+      if (signal.aborted || this.disposed) break;
       share = i / 60;
       const tile = new Tile(i * 100, this.phone, shade);
       const grass = new Tile(i * 100, this.phone, shade);
@@ -97,24 +91,43 @@ export class World {
       animals.push(...tile.animals);
       trees.push(...tile.trees);
       for (const part of [tile, grass]) {
-        const mesh = new Mesh(part.geometry(), light.material);
-        this.damage.register(part, mesh.geometry);
-        this.group.add(mesh);
-        this.tiles.push(mesh);
+        const geometry = part.geometry();
+        this.damage.register(part, geometry);
+        geometries.push(geometry);
+        await pause();
       }
-      await pause();
     }
-    share = 0.986;
     await pause();
-    this.skyMap = await panorama(this.renderer, this.phone, light.uniforms, pause);
-    if (signal.aborted || this.light !== light) {
+    this.photos = await pending;
+    if (signal.aborted || this.disposed) {
       this.dispose();
       return;
     }
-    light.uniforms.panorama.value = this.skyMap.texture;
+    const atlas = new CanvasTexture(foliage(this.phone, this.photos.sprays.image as ImageBitmap));
+    atlas.flipY = false;
+    atlas.premultiplyAlpha = true;
+    const shadow = new CanvasTexture(shade.canvas);
+    shadow.flipY = false;
+    const light = lighting(this.phone, atlas, shadow, this.photos);
+    this.light = light;
+    light.aggregate.anisotropy = light.crazed.anisotropy = this.phone ? 4 : this.renderer.capabilities.getMaxAnisotropy();
+    this.sunlightMap = shadows(this.renderer, this.phone, atlas);
+    light.uniforms.depthMap.value = this.sunlightMap.depth;
+    light.uniforms.sunMatrix.value = this.sunlightMap.matrix;
+    this.blades = verge(this.phone, shade, light.material);
+    this.group.add(light.sky, this.blades.group);
+    for (const geometry of geometries) {
+      const mesh = new Mesh(geometry, light.material);
+      this.group.add(mesh);
+      this.tiles.push(mesh);
+    }
     share = 0.992;
     await pause();
-    this.woods = await forest(this.renderer, light, this.phone, shade, trees, pause);
+    if (signal.aborted || this.disposed) {
+      this.dispose();
+      return;
+    }
+    this.woods = await forest(light, this.phone, shade, trees, pause, await stems, signal);
     if (signal.aborted || this.light !== light) {
       this.dispose();
       return;
@@ -124,10 +137,12 @@ export class World {
     shadow.needsUpdate = true;
     onProgress(1);
   }
-  update(eye: Vector3, seconds: number) {
+  /** `view` is where the camera stands and how it is turned, and `lens` 1 / tan(half the angle of the picture). */
+  update(view: Matrix4, lens: number, seconds: number) {
     if (!this.light) return;
+    const eye = new Vector3().setFromMatrixPosition(view);
     this.cattle?.update(eye, seconds);
-    this.woods?.update(eye);
+    this.woods?.update(view, lens);
     this.blades?.update(along(eye.x, eye.z).metres);
     const { uniforms } = this.light;
     uniforms.withCar.value = this.carShadow !== null;
@@ -143,8 +158,11 @@ export class World {
     for (let i = 0; i < this.tiles.length; i++) {
       const mesh = this.tiles[i];
       const sphere = mesh.geometry.boundingSphere!;
-      mesh.visible =
-        sphere.center.distanceTo(eye) < sphere.radius + (i % 2 ? (this.phone ? 45 : 95) : this.phone ? 370 : 760);
+      const range = i % 2 ? (this.phone ? 45 : 95) : this.phone ? 355 : 750;
+      const visible = sphere.center.distanceTo(eye) < sphere.radius + range;
+      // Keep the CPU copy for the return trip, but release the buffers behind the car.
+      if (mesh.visible && !visible) mesh.geometry.dispose();
+      mesh.visible = visible;
     }
     if (!this.woods) return;
     this.light.sky.visible = false;
@@ -154,13 +172,14 @@ export class World {
     if (this.blades) this.blades.group.visible = true;
   }
   dispose() {
+    this.disposed = true;
     for (const mesh of this.tiles) mesh.geometry.dispose();
     this.sunlightMap?.dispose();
     this.sunlightMap = undefined;
     this.blades?.dispose();
     this.blades = undefined;
-    this.skyMap?.dispose();
-    this.skyMap = undefined;
+    if (this.photos) for (const photo of Object.values(this.photos)) photo.dispose();
+    this.photos = undefined;
     this.cattle?.dispose();
     this.cattle = undefined;
     this.woods?.dispose();
@@ -172,8 +191,6 @@ export class World {
     const { material, grain, sky, uniforms } = this.light;
     material.dispose();
     grain.dispose();
-    this.light.aggregate.dispose();
-    this.light.crazed.dispose();
     sky.material.dispose();
     sky.geometry.dispose();
     uniforms.atlas.value.dispose();

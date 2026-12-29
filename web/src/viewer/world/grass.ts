@@ -14,18 +14,28 @@ float carOnGrass() {
 void blade() {
   float light = texture(depthMap, (sunMatrix * vec4(place, 1.)).xyz - vec3(0., 0., .001));
   light *= carOnGrass();
-  gl_FragColor = vec4(paint * mix(vec3(.39, .475, .61), vec3(1.08, 1.025, .94), light), 1.);
+  gl_FragColor = vec4(paint * mix(vec3(.32, .398, .575), vec3(1.132, 1.075, .985), light), 1.);
 }
 void tuft() {
-  vec4 leaf = texture2D(atlas, coords);
-  coverage = smoothstep(.09, .55, leaf.a);
+  vec4 leaf = texture2D(meadowMap, coords, -.42);
+  coverage = smoothstep(.065, .49, leaf.a);
   if (coverage < .01) discard;
-#ifdef PHONE
-  color *= .7 + .4 * mottling;
-#else
-  float tip = 1. - coords.y * 4.;
-  color *= (.72 + .48 * tip + .34 * mottling) * mix(vec3(.71, .91, .68), vec3(1.1, 1.02, .94), broad);
-#endif
-  color *= leaf.rgb;
+  float tip = 1. - fract(coords.y * (station < 0. ? 8. : 4.));
+  if (station < 0.) {
+    float stalk = leaf.g / max(.25, leaf.a);
+    if (station < -1.5)
+      color = leaf.rgb / max(.25, leaf.a) * (.59 + .34 * tip + .17 * noiseAt(place.xz * .49)) * vec3(.96, .89, .91);
+    else
+      color = cropAt(place.xz) * (.46 + .61 * stalk + .32 * tip);
+    return;
+  }
+  broad = noiseAt(ground * .32);
+  mottling = noiseAt(ground * 2.7);
+  float ditch = 1. - smoothstep(1., 3., abs(side - 8.));
+  float wire = 1. - smoothstep(.4, 2., abs(side - 13.));
+  float drying = smoothstep(.13, .86, .52 * broad + .48 * noiseAt(place.xz * .064) + .24 * wire - .18 * ditch);
+  vec3 stem = leaf.rgb / max(.19, leaf.a);
+  color *= stem * mix(vec3(.74, .87, .57), vec3(1.19, 1.01, .92), drying);
+  color *= .52 + .58 * tip + .21 * mottling;
 }
 `;

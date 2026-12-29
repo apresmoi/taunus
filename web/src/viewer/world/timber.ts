@@ -55,10 +55,8 @@ export function timber(tile: Tile, station: number, left: number, base: number, 
 export const wood = `
 void timber() {
   vec2 grainAt = vec2(station + left * .83, place.y);
-  float split = noiseAt(grainAt * vec2(36., .86));
-  float fibres = noiseAt(grainAt * vec2(142., 3.) + split * .5);
-  color *= .63 + .46 * fibres + .26 * split;
-  color *= 1. - .48 * smoothstep(.77, .86, split + .09 * fibres);
-  color += .063 * grit.r;
+  float fibres = texture2D(masonry, grainAt * vec2(1.46, .43)).r;
+  color *= .26 + 1.82 * fibres;
+  color *= .54 + .46 * smoothstep(.0, .48, place.y + .13 * broad);
 }
 `;

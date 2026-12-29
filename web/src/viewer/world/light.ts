@@ -23,11 +23,12 @@ import { bark } from './bark';
 import { buildings } from './buildings';
 
 import { randomSource } from '../../sim/scenery';
-import { cracks, stones, tarmac } from './tarmac';
+import { tarmac } from './tarmac';
+import type { Photographs } from './files';
 
-// Estimated clear afternoon, 27 degrees elevation. Shading is in display RGB
+// Kloofendal HDR, 48 degrees elevation, rotated to -88 degrees. Shading is in display RGB
 // so the painted atlas, aerial perspective and sky use the same colour scale.
-export const sunlight = new Vector3(-0.76, 0.51, 0.65).normalize();
+export const sunlight = new Vector3(-0.67, 0.742, 0.025).normalize();
 export { randomSource };
 const common = `
 uniform sampler2D grain, panorama;
@@ -37,9 +38,9 @@ float noiseAt(vec2 p) {
   vec2 f = fract(p);
   return texture2D(grain, (floor(p) + f * f * (3. - 2. * f) + .5) / 256.).r;
 }
-vec3 air(vec3 ray) { return mix(vec3(.82, .85, .86), vec3(1., .89, .72), pow(max(0., dot(ray, sun)), 4.)); }
+vec3 air(vec3 ray) { return mix(vec3(.61, .744, .91), vec3(1., .925, .79), pow(max(0., dot(ray, sun)), 3.)); }
 `;
-export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTexture) {
+export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTexture, photos: Photographs) {
   const random = randomSource(511);
   const pixels = new Uint8Array(256 * 256 * 4);
   for (let i = 0; i < pixels.length; i++) pixels[i] = random() * 256;
@@ -49,12 +50,18 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
   grain.minFilter = LinearMipmapLinearFilter;
   grain.generateMipmaps = true;
   grain.needsUpdate = true;
-  const aggregate = stones(phone, random);
-  const crazed = cracks(phone, random);
+  const { aggregate, crazed } = photos;
   const uniforms = {
     aggregate: { value: aggregate },
     crazed: { value: crazed },
-    panorama: { value: null as Texture | null },
+    panorama: { value: photos.sky },
+    windbreak: { value: photos.windbreak },
+    bluegum: { value: photos.bark },
+    gravelMap: { value: photos.gravel },
+    pastureMap: { value: photos.pasture },
+    meadowMap: { value: photos.meadow },
+    cliff: { value: photos.cliff },
+    masonry: { value: photos.village },
     depthMap: { value: null as Texture | null },
     sunMatrix: { value: new Matrix4() },
     carMap: { value: null as Texture | null },
@@ -62,7 +69,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     carFloor: { value: null as Texture | null },
     carPlane: { value: new Matrix4() },
     withCar: { value: false },
-    portraits: { value: null as Texture | null },
+    portraits: { value: photos.portraits },
     grain: { value: grain },
     sun: { value: sunlight },
     eye: { value: new Vector3() },
@@ -89,19 +96,32 @@ void main() {
         common +
         fields +
         `
+uniform sampler2D windbreak;
 void main() {
   vec3 ray = normalize(place);
-  vec3 color = texture2D(panorama, vec2(atan(ray.x, ray.z) / 6.2831853, asin(max(0., ray.y)) * .63661977)).rgb;
+  vec2 sky = vec2(atan(ray.x, ray.z) / 6.2831853, asin(max(0., ray.y)) * .63661977);
+  vec3 color = textureLod(panorama, sky, 0.).rgb;
+  // Retain the bright cloud tops while deepening the blue overhead.
+  color *= mix(vec3(1.), vec3(.81, .92, 1.04), smoothstep(.02, .34, color.b - color.r));
   if (ray.y > .09) {
     gl_FragColor = vec4(color, 1.);
     return;
   }
   float ridge = noiseAt(ray.xz * 6.) * .069 + noiseAt(ray.xz * 23.) * .012 + noiseAt(ray.xz * 110.) * .003;
   ridge *= smoothstep(1450., 2200., eye.z);
-  float trees = .004 + .006 * noiseAt(ray.xz * 91.) + .003 * noiseAt(ray.xz * 570.);
-  color = mix(vec3(.5, .53, .475) + .09 * noiseAt((ray.xz + ray.y) * 83.) + .038 * noiseAt(ray.xz * 324.), color,
-              smoothstep(ridge, ridge + .002, ray.y));
-  color = mix(vec3(.36, .395, .28) + .09 * noiseAt(ray.xz * 315.), color, smoothstep(trees, trees + .001, ray.y));
+
+  float crest = ridge * .64 + .022 * noiseAt(ray.xz * 17. + 9.) * smoothstep(1450., 2200., eye.z);
+  float ravine = noiseAt(ray.xz * 77. + ray.y * 19.);
+  float scree = noiseAt(ray.xz * 390. + ray.y * 231.);
+  vec3 hills = mix(vec3(.32, .346, .272), air(ray), .51) + .074 * (ravine - .5) + .046 * (scree - .5);
+  color = mix(hills, color, smoothstep(ridge, ridge + .0013, ray.y));
+  color = mix(hills * vec3(.83, .88, .84), color, smoothstep(crest, crest + .001, ray.y));
+  if (ray.y >= 0. && ray.y < .028) {
+    float bearing = sky.x * 7. + dot(eye.xz, vec2(ray.z, -ray.x)) * .00087;
+    vec4 trees = textureLod(windbreak, vec2(bearing, ray.y * 36.), 0.);
+    vec3 canopy = mix(trees.rgb, air(ray), .43);
+    color = mix(color, canopy, trees.a * smoothstep(.0, .0008, ray.y));
+  }
   if (ray.y < 0. && eye.y > -.15) {
     float distanceToField = (-.15 - eye.y) / ray.y;
     vec2 field = eye.xz + ray.xz * distanceToField;
@@ -147,11 +167,13 @@ void main() {
   fade = instanceMatrix[0].w;
   place = (instanceMatrix * vec4(position, 1.)).xyz;
   if (kind == BLADE || kind == TUFT) {
-    place.y -= position.y * instanceMatrix[1].y * smoothstep(22., 34., distance(place, eye));
+    float range = distance(instanceMatrix[3].xyz, eye);
+    float fall = instanceMatrix[1].w >= 12. ? smoothstep(98., 149., range) : smoothstep(22., 34., range);
+    place.y -= position.y * instanceMatrix[1].y * fall;
   }
 #endif
   if (kind == BLADE) {
-    place.x += position.y * position.y * .31 * sin(place.z * 2. + time * 2.);
+    place.x += position.y * position.y * .19 * sin(place.z * 1.7 + time * 2.1);
   }
   if (kind == TUFT || kind == BLADE) {
     vec2 away = place.xz - wake.xy;
@@ -160,16 +182,42 @@ void main() {
     place.xz += away * .28 * tip * bend;
     place.y -= tip * .69 * bend;
   }
-  if (kind == LEAF) place.x += .045 * sin(place.z * 1.7 + time * 1.65 + place.y);
-  if (kind == TUFT) place.x += .061 * (.25 - uv.y) * sin(place.z * 1.7 + time * 2.1);
+  if (kind == LEAF) {
+    place.x += .039 * detail.x * sin(place.z * 1.7 + time * 1.65 + place.y);
+    place.xz += vec2(.033, .015) * position.y * .1 * sin(time * .74 + place.z * .2);
+  }
+  if (kind == TUFT) place.x += .061 * (.25 - mod(uv.y, .25)) * sin(place.z * 1.7 + time * 2.1);
   coords = uv;
   paint = tint;
   info = detail;
 #ifdef USE_INSTANCING
+  if (kind == TUFT) {
+    info.y = instanceMatrix[2].w;
+    float variety = instanceMatrix[1].w;
+    if (variety >= 12.) {
+      coords = vec2(uv.x * 4., .75 + .125 * (variety - 12.) + .5 * uv.y);
+      info.x = 11. - variety;
+    } else {
+      coords += .25 * vec2(mod(variety, 4.), floor(variety * .25));
+    }
+  }
+  if (kind == PORTRAIT) {
+    float view = instanceMatrix[1].w;
+#ifdef PHONE
+    view = floor(view + .5);
+#endif
+    float first = mod(floor(view), 16.);
+    coords.x += first / 16.;
+    coords.y += (13. - instanceMatrix[2].w) / 14.;
+    info.xy = vec2(fract(view), first == 15. ? -.9375 : .0625);
+  }
   if (kind == GUM || kind == PLANE || kind == OAK) {
+    // Vary the start of the scan while preserving its vertical scale as the tree grows.
+    coords.y *= instanceMatrix[1].y;
+    coords += fract(instanceMatrix[3].xz * vec2(.236, .791));
+    info.y *= instanceMatrix[1].y;
     vec3 normal = normalize(mat3(instanceMatrix) * tint);
-    paint = vec3(.68 + .44 * dot(normal, sun) + .12 * normal.y);
-    info = position;
+    paint = vec3(.84 + .55 * max(0., dot(normal, sun)) + .1 * normal.y) * length(tint);
   }
 #endif
   gl_Position = projectionMatrix * modelViewMatrix * vec4(place, 1.);
@@ -183,7 +231,8 @@ ${surfaces}
 varying float fade;
 varying vec2 coords;
 flat in float kind;
-uniform sampler2D atlas, shade, portraits, aggregate, crazed;
+uniform sampler2D atlas, shade, portraits, aggregate, crazed, bluegum, gravelMap, pastureMap, cliff, masonry, meadowMap;
+uniform vec3 wake;
 uniform bool withCar;
 uniform highp sampler2DShadow depthMap;
 uniform highp sampler2D carMap;
@@ -196,6 +245,12 @@ float pastCar(vec3 point) {
   vec2 texel = at.xy * vec2(textureSize(carMap, 0)) - .5;
   ivec2 base = ivec2(floor(texel));
   vec2 share = fract(texel);
+#ifdef PHONE
+  vec4 depths = vec4(texelFetch(carMap, base, 0).r, texelFetch(carMap, base + ivec2(1, 0), 0).r,
+                     texelFetch(carMap, base + ivec2(0, 1), 0).r, texelFetch(carMap, base + ivec2(1), 0).r);
+  vec4 light = step(at.z - .0014, depths);
+  return mix(mix(light.x, light.y, share.x), mix(light.z, light.w, share.x), share.y);
+#else
   float open = 0.;
   for (int y = -1; y <= 2; y++)
     for (int x = -1; x <= 2; x++) {
@@ -203,6 +258,7 @@ float pastCar(vec3 point) {
       open += weight.x * weight.y * step(at.z - .0014, texelFetch(carMap, base + ivec2(x, y), 0).r);
     }
   return open / 4.;
+#endif
 }
 // And of the sky, on the ground under it.
 float underCar(vec3 point) {
@@ -232,8 +288,8 @@ vec2 ground;
 float depth, station, left, side, broad, mottling;
 float baked = 1., bump = 1., coverage = 1.;
 ${leaves}
-${grass}
 ${fields}
+${grass}
 ${earth}
 ${bark}
 ${wood}
@@ -243,6 +299,10 @@ void materialAtPoint() {
   left = info.y;
   side = abs(left);
   ground = place.xz + place.y * vec2(.61, .87);
+  if (kind == TUFT) {
+    tuft();
+    return;
+  }
   broad = noiseAt(ground * .32);
   mottling = noiseAt(ground * 2.7);
   grit = texture2D(grain, ground * .41).rgb - .5;
@@ -254,8 +314,8 @@ void materialAtPoint() {
     barkSkin();
   else if (kind == ROCK)
     rock();
-  else if (kind == TUFT)
-    tuft();
+  else if (kind == BANK)
+    bank();
   else if (kind == TIMBER)
     timber();
   else
@@ -263,6 +323,7 @@ void materialAtPoint() {
 }
 
 void illuminate() {
+  if (kind == TUFT && station < 0.) return;
   float light = baked;
   if (depth < 39.) light = mix(visibility(place), baked, smoothstep(28., 39., depth));
   if (kind == TUFT) light *= carOnGrass();
@@ -274,11 +335,11 @@ void illuminate() {
     color *= 1. - .18 * exp(-abs(side - 4.) * 12.);
   }
   float sky = 1.;
-  if (withCar && kind == GROUND && depth < 90.) {
+  if (withCar && kind == GROUND && dot(place.xz - wake.xy, place.xz - wake.xy) < 100.) {
     light *= pastCar(place);
     sky = underCar(place);
   }
-  color *= mix(vec3(.39, .475, .61) * (.1 + .9 * sky), vec3(1.08, 1.025, .94) * (.55 + .45 * sky), light);
+  color *= mix(vec3(.385, .43, .535) * (.1 + .9 * sky), vec3(1.132, 1.075, .985) * (.55 + .45 * sky), light);
 }
 
 void main() {
@@ -286,7 +347,7 @@ void main() {
   depth = distance(place, eye);
   color = paint;
   // Alpha-to-coverage shares samples across levels without a screen-space pattern.
-  coverage = fade == 0. ? 1. : fade;
+  coverage = fade == 0. ? 1. : floor(fade * 4. + .5) * .25;
   if (kind == PORTRAIT) {
     portrait();
     return;
@@ -301,7 +362,11 @@ void main() {
   }
   materialAtPoint();
   illuminate();
-  gl_FragColor = vec4(mix(color, air(ray), 1. - exp(-depth * .00135)), coverage);
+  // The densest haze lies in the hollows below the road.
+  float mist = mix(.00196, .00105, smoothstep(0., 32., place.y + eye.y));
+  mist *= 1. + .7 * pow(max(0., dot(ray, sun)), 3.);
+  color = max(vec3(.025), color * 1.075 - .034);
+  gl_FragColor = vec4(mix(color, air(ray), 1. - exp(-depth * mist)), coverage);
 }
 `,
   });
