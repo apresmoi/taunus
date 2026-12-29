@@ -2,7 +2,8 @@ import { Suspense, use, useState } from 'react';
 import { Link } from 'react-router';
 import { cars } from 'virtual:cars';
 import { useCar } from '../cars/car';
-import { useShown } from '../cars/shown';
+import { asShown, useSold } from '../cars/shown';
+import type { Car } from '../cars/types';
 import { addressOf, type Family, fullName, lineOf, loadFamily, type Version } from '../data/family';
 import { addressOfOwn, MINE, useOwn } from '../data/own-taunus';
 import { SideView } from '../features/family/SideView';
@@ -13,21 +14,48 @@ import styles from './Switcher.module.css';
 
 const BLACK = '#0d0c0d';
 
+/** What a car goes by. */
+interface Title {
+  name: string;
+  /** The same without its line, where there is only room for what tells it apart. */
+  model: string;
+  years: string | number;
+}
+
+function titleOf(name: string, line: string, years: string | number): Title {
+  return { name, model: name.startsWith(`${line} `) ? name.slice(line.length + 1) : name, years };
+}
+
+/** The one that greets people is none of Ford's versions, and has the name of the car itself. */
+function titleOfCar({ name, year }: Car): Title {
+  const short = name.replace(/ coupé| saloon| sedán/, '');
+  return titleOf(short, short.split(' ')[0], year);
+}
+
+function titleOfVersion(family: Family, version: Version): Title {
+  return titleOf(fullName(family, version), lineOf(family, version).name, version.years);
+}
+
 /** Which Ford the pages are about, and all the others to change to. */
 export function Switcher() {
   const car = useCar();
-  const sold = useShown((all) => all[car.id]);
-  const family = sold && use(loadFamily());
-  const name = family ? fullName(family, sold.version) : car.name.replace(/ coupé| saloon| sedán/, '');
-  const years = sold?.version.years ?? car.year;
-  const line = family ? lineOf(family, sold.version).name : name.split(' ')[0];
-  const model = name.startsWith(line + ' ') ? name.slice(line.length + 1) : name;
+  const family = use(loadFamily());
+  const sold = useSold();
+  const { name, model, years } = sold ? titleOfVersion(family, sold.version) : titleOfCar(car);
+  // The button is as wide as the longest of them all, so that nothing beside it moves when another one is chosen.
+  const all = [...cars.map(titleOfCar), ...family.versions.filter((version) => version.car).map((version) => titleOfVersion(family, version))];
+  const lines = (say: (title: Title) => string) => all.map(say).join('\n');
   return (
     <div className={styles.switcher}>
       <Menu
         align="below"
         label={t('{name}, {years}. Change the model', { name, years })}
-        name={<>{model !== name && <b>{line} </b>}<strong>{model}</strong> <span>{years}</span></>}
+        name={
+          <span className={styles.name} data-widest={lines((one) => `${one.name}  ${one.years}`)} data-names={lines((one) => one.name)} data-models={lines((one) => one.model)}>
+            <b>{name.slice(0, name.length - model.length)}</b>
+            {model} <small>{years}</small>
+          </span>
+        }
       >
         <Suspense>
           <Models />
@@ -40,7 +68,7 @@ export function Switcher() {
 function Models() {
   const family = use(loadFamily());
   const car = useCar();
-  const shown = useShown((all) => all[car.id]);
+  const shown = useSold();
   const own = useOwn((state) => state.own);
   const first = cars.find((one) => one.first);
   const real = first && family.versions.find((version) => version.car === first.id);
@@ -138,8 +166,8 @@ function All() {
   const close = useCloseMenu();
   return (
     <p className={styles.all}>
-      <Link to={`/${car.id}/models`} onClick={close}>{t('All of them, in every colour')}</Link>
-      <Link to={`/${car.id}/versus`} onClick={close}>{t('Two side by side')}</Link>
+      <Link to={asShown(`/${car.id}/models`)} onClick={close}>{t('All of them, in every colour')}</Link>
+      <Link to={asShown(`/${car.id}/versus`)} onClick={close}>{t('Two side by side')}</Link>
     </p>
   );
 }

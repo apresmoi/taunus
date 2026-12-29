@@ -15,7 +15,8 @@ export class Covers {
   /** Something without an edge takes no room of its own. Returns what takes the element off again. */
   add(element: Element, edge?: Edge): () => void {
     this.elements.set(element, edge);
-    this.sizes.observe(element); // which also tells of the first size
+    this.sizes.observe(element);
+    this.onChange(); // the observer only tells after the next picture
     return () => {
       this.elements.delete(element);
       this.sizes.unobserve(element);

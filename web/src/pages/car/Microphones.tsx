@@ -63,7 +63,7 @@ function Placing({ places, placed, place }: Loaded) {
         )}
         {failed && <p className={styles.failed}>{t("This could not be saved. Is the website's server running?")}</p>}
       </SidePanel>
-      <Dock above={chosen && <Hint car={chosen.name} mouse={t('Click the car where the microphone sat. Drag to turn, scroll to zoom, Shift-drag to move.')} touch={t('Tap the car where the microphone sat. Drag to turn, pinch to zoom, two fingers to move.')} />}>
+      <Dock above={chosen && <Hint about={chosen.name} mouse={t('Click the car where the microphone sat. Drag to turn, scroll to zoom, Shift-drag to move.')} touch={t('Tap the car where the microphone sat. Drag to turn, pinch to zoom, two fingers to move.')} />}>
         <Menu name={t('Hide')} lit={hidden.length > 0}>
           {viewer.scene.groups.map(({ id, title }) => (
             <Switch key={id} on={hidden.includes(id)} onSwitch={(on) => setHidden(on ? [...hidden, id] : hidden.filter((other) => other !== id))}>

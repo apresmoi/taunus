@@ -66,6 +66,8 @@ export abstract class FlyingCamera {
   protected held: (() => Pose) | null = null;
   protected flight: Flight | null = null;
   protected drawn: Pose;
+  /** Whether there has been a picture from there yet. */
+  protected isSeen = false;
 
   protected size = { width: 1, height: 1 };
   protected area: Rect = { x: 0, y: 0, width: 1, height: 1 };
@@ -117,6 +119,7 @@ export abstract class FlyingCamera {
     const { camera } = this;
     const { width, height } = this.size;
     this.drawn = pose;
+    this.isSeen = true;
     camera.quaternion.copy(pose.rotation);
     camera.position.set(0, 0, pose.distance).applyQuaternion(pose.rotation).add(pose.target);
     camera.fov = radToDeg(2 * Math.atan(height / 2 / pose.focal));
@@ -141,9 +144,14 @@ export abstract class FlyingCamera {
     return Math.max(this.size.width, this.size.height) / 2 / Math.tan(this.field / 2);
   }
 
-  /** Starts a flight from what is on screen now to the held view, or else to the free one. */
+  /** Nobody looks for a while. What comes next is there at once. */
+  leave() {
+    this.isSeen = false;
+  }
+
+  /** Starts a flight from what is on screen now to the held view, or else to the free one. Where there is nothing yet, that is there at once. */
   protected fly(seconds: number, ease: Flight['ease'], steered = false, onArrive?: () => void) {
-    if (reducedMotion.matches) seconds = 0;
+    if (reducedMotion.matches || !this.isSeen) seconds = 0;
     this.flight = { from: this.drawn, to: this.destination(), elapsed: 0, seconds, ease, steered, onArrive };
   }
 

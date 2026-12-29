@@ -75,6 +75,11 @@
   box-sizing: border-box;
 }
 
+/* A page with a car is as light as its studio from the first moment. plugins/static-pages.ts says which ones are. */
+[data-studio] {
+  --background: #9aa0a6; /* light enough for a black car. The same in viewer/car/car-scene.ts */
+}
+
 body {
   margin: 0;
   background: var(--background);
@@ -111,6 +116,16 @@ button {
   input[type='search'] {
     font-size: 16px !important;
   }
+}
+
+/* As wide as the widest of the lines that it could say instead, so that nothing beside it moves when it says another one */
+[data-widest]::before {
+  content: attr(data-widest);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
 }
 
 /* Said in passing */

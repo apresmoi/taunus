@@ -193,17 +193,23 @@
   right: var(--right);
 }
 
+/* The arrows stay under the pointer, however long the name between them is. */
 .heading {
   top: var(--start);
   display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 18px;
+  max-width: 540px;
+  margin-inline: auto;
   color: var(--ink);
 }
 
 .heading h1 {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  min-height: 42px;
   font-size: clamp(21px, 2vw, 32px);
+  line-height: 1.2;
   margin: 0;
   text-align: center;
 }
@@ -214,6 +220,7 @@
 }
 
 .heading button {
+  flex: none;
   font-size: 30px;
   line-height: 1;
   background: #ffffff38;
@@ -226,14 +233,28 @@
   background: #ffffff80;
 }
 
+/* As high for each of them, or the car above it would move with every one */
 .details {
   display: grid;
-  grid-template-columns: 1fr 1.1fr minmax(110px, auto);
+  grid-template: minmax(0, 1fr) / 1fr 1.25fr 120px;
   gap: 22px;
   padding: 16px 20px;
-  max-height: 29vh;
+  height: clamp(200px, 27vh, 232px);
+}
+
+/* What doesn't fit scrolls for itself, and everything beside it stays. The edge is for the ring around what is chosen. */
+.facts, .paint {
+  margin: -4px;
+  padding: 4px;
   overflow: auto;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+/* Where to read more stands at the foot, however much there is to say. */
+.facts {
+  display: grid;
+  align-content: space-between;
 }
 
 .facts strong {
@@ -251,8 +272,26 @@
   font-size: 12px;
 }
 
-.paint {
-  padding-top: 4px;
+/* All upholsteries in one row */
+.paint > div:last-child > [role='group'] {
+  flex-wrap: nowrap;
+}
+
+.paint > div:last-child > [role='group'] > button {
+  flex: 0 1 52px;
+  min-width: 0;
+}
+
+/* Room for two rows, whether a version came in four paints or in twenty */
+.paint > div:first-child {
+  align-content: start;
+  min-height: 53px;
+}
+
+@media (pointer: coarse) {
+  .paint > div:first-child {
+    min-height: 73px;
+  }
 }
 
 .paint > p {
@@ -293,8 +332,9 @@
 @media (max-width: 960px) {
   .details {
     gap: 10px;
+    height: clamp(232px, 36vh, 280px);
     padding: 12px;
-    grid-template-columns: 1fr 1fr;
+    grid-template: auto minmax(0, 1fr) / 1fr 1fr;
   }
 
   .actions {
@@ -339,10 +379,6 @@
     display: block;
   }
 
-  .heading button {
-    flex: none;
-  }
-
   .absent {
     padding: 0 0 34vh;
   }
@@ -379,13 +415,19 @@
     display: none;
   }
 
+  .facts, .paint {
+    flex: none;
+    overflow: visible;
+  }
+
   .room[data-details=true] .details {
     display: flex;
     flex-direction: column;
+    overflow: auto;
     gap: 12px;
     background: transparent;
     top: calc(var(--sheet) + var(--control) + 32px);
-    max-height: none;
+    height: auto;
     padding: 8px 16px 16px;
   }
 

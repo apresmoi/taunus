@@ -45,7 +45,6 @@ import { Sheet, WHOLE } from './sheet';
 
 const WAYS = 128; // directions, half of them above the horizon
 const AT_ONCE = 4; // of them are in one picture, two by two
-const FIRST_LOOK = 16; // directions after which the car is shown in this light for the first time
 const FLOOR = { size: 14, pixels: 384 }; // metres and pixels of the floor under the car
 const BLEND = 0.22; // seconds from the light before to the new one
 
@@ -349,15 +348,21 @@ export class Light {
       this.blend.value = Math.min(1, this.blend.value + seconds / BLEND);
       changed = true;
     }
-    const isFirst = !this.voters.some(({ lit }) => lit);
     for (let i = 0; i < this.atOnce && this.taken < WAYS; i++) {
       this.take();
-      const due = this.taken >= WAYS || (isFirst && this.taken === FIRST_LOOK);
-      if (!due) continue;
+      if (this.taken < WAYS) continue;
       this.show();
       changed = true;
     }
     return changed;
+  }
+
+  /** The same so many times as quickly while nobody sees it, and without fading from one light to the next. */
+  workBehind(haste: number) {
+    for (let i = 0; i < this.atOnce * haste && this.taken < WAYS; i++) this.take();
+    if (this.taken < WAYS) return;
+    this.show();
+    this.blend.value = 1;
   }
 
   /** Takes the pictures from the next directions, and lets all corners vote. */

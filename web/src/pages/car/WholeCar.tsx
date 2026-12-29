@@ -1,19 +1,18 @@
 import { type CSSProperties, useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router';
-import { useCar } from '../../cars/car';
+import { useSearchParams } from 'react-router';
 import { beside, t } from '../../lang';
 import { Choice, Menu, Switch } from '../../ui/Menu';
 import { SYSTEMS } from '../../viewer/car/systems';
 import { VIEWS } from '../../viewer/car/views';
-import { Colours, ShownAs } from './Colours';
-import { Dock, Hint, Note, Reset } from './Dock';
+import { Colours } from './Colours';
+import { Dock, Note, Reset } from './Dock';
 import { useCarState, useGo, useViewer } from './viewer';
+import { WhichCar } from './WhichCar';
 import styles from './WholeCar.module.css';
 
 /** The car as it stands, to open, look through, light up and take parts off. */
 export function WholeCar() {
   const viewer = useViewer();
-  const car = useCar();
   const go = useGo();
   const [address] = useSearchParams();
   const look = address.get('look');
@@ -21,7 +20,7 @@ export function WholeCar() {
     const view = VIEWS.find(({ id }) => id === look);
     if (view) viewer.lookFrom(view);
   }, [viewer, look]);
-  const { glass, open, systems, named, off, sold } = useCarState((state) => state);
+  const { glass, open, systems, named, off } = useCarState((state) => state);
   const { openings } = viewer.scene;
   const all = openings.map(({ id }) => id);
   const everySystem = SYSTEMS.map(({ id }) => id);
@@ -31,22 +30,7 @@ export function WholeCar() {
       above={
         <>
           {off.length > 0 && <TakenOff />}
-          {systems.length > 0 ? (
-            <Lit />
-          ) : (
-            !off.length &&
-            (sold ? (
-              <ShownAs />
-            ) : (
-              <Hint
-                car={`${car.maker} ${car.name}, ${car.year}`}
-                mouse={t('Drag to turn, scroll to zoom, Shift-drag to move. Click a part to see what it is.')}
-                touch={t('Drag to turn, pinch to zoom, two fingers to move. Tap a part to see what it is.')}
-              >
-                {!car.has.mine && <Link to="models">{t('Is yours another one? Choose it')}</Link>}
-              </Hint>
-            ))
-          )}
+          {systems.length > 0 ? <Lit /> : !off.length && <WhichCar />}
         </>
       }
     >

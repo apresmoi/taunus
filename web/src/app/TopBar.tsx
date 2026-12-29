@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router';
-import { useCar } from '../cars/car';
+import { ownCar, useCar } from '../cars/car';
 import { asShown, useShown } from '../cars/shown';
 import { Finder } from '../features/find/Finder';
 import { inOther, LANG, t } from '../lang';
@@ -30,26 +30,33 @@ interface TopBarProps {
 export function TopBar({ children, edge }: TopBarProps) {
   const car = useCar();
   const { pathname } = useLocation();
-  const pages = pagesOf(car, t);
+  const pages = pagesOf(car, t, ownCar);
   const here = pathname.split('/').slice(2).join('/');
   const page = pageAt(pages, here);
   const parts = page?.parts ?? [];
   const addressOf = ({ path, at = car.id }: PageEntry) => asShown(`/${at}/${path}`);
   useShown((all) => all[car.id]); // every address goes along with it
   const rows = parts.length > 1 || children ? 2 : 1;
+  const names = useRef<HTMLElement>(null);
+  // In a narrow window not all of them are in sight.
+  useEffect(() => {
+    names.current!.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [page?.path]);
   return (
     <>
       <header className={styles.bar} ref={useCover(edge ?? (rows > 1 ? 'top' : undefined))} data-rows={rows}>
-        <Switcher />
-        <nav className={styles.pages} aria-label={t('Pages')}>
-          {pages.map((one) => (
-            <Link key={one.path} to={addressOf(one)} aria-current={one === page ? 'page' : undefined}>
-              {one.name}
-            </Link>
-          ))}
-        </nav>
-        <Finder key={car.id} />
-        <OtherLanguage className={styles.language}>{LANG === 'es' ? 'EN' : 'ES'}</OtherLanguage>
+        <div className={styles.first}>
+          <Switcher />
+          <nav className={styles.pages} aria-label={t('Pages')} ref={names}>
+            {pages.map((one) => (
+              <Link key={one.path} to={addressOf(one)} aria-current={one === page ? 'page' : undefined}>
+                {one.name}
+              </Link>
+            ))}
+          </nav>
+          <Finder />
+          <OtherLanguage className={styles.language}>{LANG === 'es' ? 'EN' : 'ES'}</OtherLanguage>
+        </div>
         {rows > 1 && (
           <div className={styles.second}>
             {parts.length > 1 && (

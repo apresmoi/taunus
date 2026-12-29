@@ -1,6 +1,7 @@
 import { use, useEffect } from 'react';
-import { useParams, useSearchParams } from 'react-router';
-import { useCar } from '../../cars/car';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { ownCar, useCar } from '../../cars/car';
+import { asShown } from '../../cars/shown';
 import { type Circuit, loadCircuits } from '../../data/circuits';
 import { type Guide, loadGuide, type Problem } from '../../data/guide';
 import { loadMine, type Notes } from '../../data/mine';
@@ -21,6 +22,10 @@ export function Diagnose() {
   const guide = use(loadGuide(car));
   const circuits = use(loadCircuits(car));
   const mine = use(loadMine(car));
+  // What the owner's own car has shown stays in the list with every other one, and leads back to it.
+  const own = ownCar ?? car;
+  const { findings } = use(loadMine(own));
+  const navigate = useNavigate();
   const params = useParams();
   const [, setAddress] = useSearchParams();
   const problem = guide.problems.find(({ id }) => id === params.problem);
@@ -35,11 +40,11 @@ export function Diagnose() {
     <>
       <GuidePanel
         guide={guide}
-        mine={mine}
+        mine={{ ...mine, findings }}
         problem={problem}
         finding={finding}
         onProblem={({ id }) => go(`diagnose/${id}`)}
-        onFinding={({ id }) => go(`diagnose/seen/${id}`)}
+        onFinding={({ id }) => navigate(asShown(`/${own.id}/diagnose/seen/${id}`))}
         onList={() => go('diagnose')}
         onPart={({ id }) => setAddress({ part: id }, { replace: true, state: { stay: true } })}
         onSuspects={(...these) => viewer.diagnosis.suspect(...these)}

@@ -19,31 +19,7 @@
   font-weight: 400;
 }
 
-.versions a,
-.shown a {
+.versions a {
   color: var(--text);
   text-underline-offset: 3px;
-}
-
-.shown {
-  gap: 12px;
-}
-
-.trim {
-  display: block;
-  color: var(--quiet);
-}
-
-.shown button {
-  height: calc(var(--control) - 6px);
-  background: #ffffff14;
-}
-
-@media (max-width: 700px) {
-  .shown {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 8px 12px;
-    text-align: center;
-  }
 }

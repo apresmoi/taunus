@@ -1,10 +1,16 @@
+/* The bar along the top has it, too, as long as that is in sight. */
 .now {
+  display: none;
   position: fixed;
   top: 24%;
   left: 0;
   right: 0;
   text-align: center;
   pointer-events: none;
+}
+
+:global([data-calm]) .now {
+  display: block;
 }
 
 .now span {

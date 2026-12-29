@@ -57,6 +57,7 @@
   left: 0;
   right: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 8px;
   padding: 0 var(--gap);
@@ -93,14 +94,6 @@
   pointer-events: none;
 }
 
-.hint a {
-  display: block;
-  margin-top: 4px;
-  color: var(--text);
-  text-underline-offset: 2px;
-  pointer-events: auto;
-}
-
 .touch {
   display: none;
 }
@@ -121,7 +114,7 @@
   font-size: 18px;
 }
 
-.car {
+.about {
   display: block;
   margin-bottom: 2px;
   font-weight: 600;

@@ -61,9 +61,12 @@ const pagesIn = (t: Say): PageEntry[] => [
 /** Not in any list, because it is only of use after a new recording. The page with the noises leads there. */
 const HIDDEN: Record<string, string> = { microphones: 'mine' };
 
-export function pagesOf({ has, base }: Pick<Car, 'has' | 'base'>, say: Say): PageEntry[] {
+/** The owner's own car is always at hand: with `own` the others lead to its page, too. */
+export function pagesOf({ has, base }: Pick<Car, 'has' | 'base'>, say: Say, own?: Pick<Car, 'id' | 'has'>): PageEntry[] {
   return pagesIn(say).flatMap((page): PageEntry[] => {
-    if (has[page.needs]) return [{ ...page, parts: page.parts?.filter(({ needs }) => has[needs]) }];
+    const partsOf = (having: Car['has'], at?: string) => page.parts?.filter(({ needs }) => having[needs]).map((part) => ({ ...part, at }));
+    if (has[page.needs]) return [{ ...page, parts: partsOf(has) }];
+    if (page.needs === 'mine' && own?.has.mine) return [{ ...page, at: own.id, parts: partsOf(own.has, own.id) }];
     // The parts are the same as those of the car that it shares them with, and only laid out for that one.
     return page.needs === 'plans' && base ? [{ ...page, at: base }] : [];
   });
@@ -74,6 +77,11 @@ export function pageAt(pages: PageEntry[], path: string): PageEntry | undefined 
   const [first = ''] = path.split('/');
   const isAt = (page: PageEntry) => page.path.split('/')[0] === first;
   return pages.find((page) => (first in HIDDEN ? page.path === HIDDEN[first] : isAt(page) || page.parts?.some(isAt)));
+}
+
+/** Whether a page shows the car in 3D, by what comes after the car in the address. */
+export function isInStudio(path: string): boolean {
+  return ['', 'run', 'plans', 'diagnose', 'yours', 'compare', 'microphones', 'versus', 'models'].includes(path.split('/')[0]);
 }
 
 /** What the website says about itself to search engines, and to those without scripts. */

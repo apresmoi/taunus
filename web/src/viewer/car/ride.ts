@@ -134,8 +134,8 @@ export class Ride {
     this.level = lerp(standing[13], this.level, Math.exp(-seconds / LAGS.level));
     this.slope = lerp(slope, this.slope, Math.exp(-seconds / LAGS.slope));
     wanted.makeRotationY(this.heading).multiply(this.back.makeRotationX(-this.slope)).setPosition(x, this.level, z);
-    // Behind a crest the road would hide everything.
-    const eye = new Vector3().setFromMatrixPosition(scene.camera.matrix).applyMatrix4(wanted);
+    // Behind a crest the road would hide everything. The camera itself may be that of a car which nobody has seen yet.
+    const eye = this.orbit.eye.applyMatrix4(wanted);
     const { metres, left } = along(eye.x, eye.z);
     const lack = relief(metres, left) + LOWEST - eye.y;
     if (lack > 0) wanted.elements[13] += lack;

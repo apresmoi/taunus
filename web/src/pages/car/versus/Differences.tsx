@@ -27,13 +27,16 @@ const FACTS: Fact[] = [
 /** What tells two cars apart, in figures. */
 export function Differences({ family, both }: { family: Family; both: [Version, Version] }) {
   const facts = FACTS.filter(({ say }) => both.some(say));
+  // Each column is as wide as for any other two.
+  const all = family.versions.filter(({ car }) => car);
+  const widest = (say: Fact['say']) => all.map(say).join('\n');
   return (
     <div className={styles.differences} ref={useCover('bottom')} title={t('Horsepower as Ford gave it at the time. Speeds come from the simulation of this website, which agrees with the road tests of those years.')}>
       <table>
         <thead>
           <tr>
-            <th scope="col" aria-label={t('Model')} />
-            {facts.map(({ name }) => <th key={name} scope="col">{name}</th>)}
+            <th scope="col" aria-label={t('Model')} data-widest={widest((version) => fullName(family, version))} />
+            {facts.map(({ name, say }) => <th key={name} scope="col" data-widest={widest(say)}>{name}</th>)}
           </tr>
         </thead>
         <tbody>

@@ -115,11 +115,13 @@ test('the car changes under whoever drives it, on the same road and as fast', as
   await page.getByRole('button', { name: /Change the model/ }).click();
   await page.getByRole('link', { name: /^Ghia 1981/ }).click();
   await expect(page).toHaveURL(/1981-ghia-saloon\/run\?as=ar-1981-ghia-saloon-4/);
-  await expect(page.getByRole('status').getByText('Taunus Ghia')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('button', { name: /^Taunus Ghia, 1981–84/ })).toBeVisible({ timeout: 10_000 });
   expect(await speed(page)).toBeGreaterThan(60);
-  // And the next one with a key
+  // And the next one with a key. By then the bar with its name is out of sight, so that comes up over the road.
+  await expect(page.locator('html')).toHaveAttribute('data-calm', '', { timeout: 10_000 });
   await page.keyboard.press('n');
   await expect(page).toHaveURL(/run\?as=(?!ar-1981-ghia-saloon-4)/);
+  await expect(page.getByRole('status').getByText(/^Taunus/)).toBeVisible({ timeout: 10_000 });
   await page.waitForTimeout(1500);
   expect(await speed(page)).toBeGreaterThan(60);
   await expect(instruments).toBeVisible();

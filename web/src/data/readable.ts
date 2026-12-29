@@ -3,10 +3,11 @@
  * knows after it has waited for it, and hides the page for that moment.
  */
 export function readable<T>(promise: Promise<T>): Promise<T> {
-  Object.assign(promise, { status: 'pending' });
+  const say = (what: object) => void Object.assign(promise, what); // and returns nothing: what waits for a failed promise fails, too
+  say({ status: 'pending' });
   promise.then(
-    (value) => Object.assign(promise, { status: 'fulfilled', value }),
-    (reason) => Object.assign(promise, { status: 'rejected', reason }),
+    (value) => say({ status: 'fulfilled', value }),
+    (reason) => say({ status: 'rejected', reason }),
   );
   return promise;
 }

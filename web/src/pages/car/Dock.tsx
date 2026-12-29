@@ -38,24 +38,28 @@ export function Reset({ label = t('Reset view'), onReset }: { label?: string; on
 /** Whether somebody takes hold of the car itself, and not of something that lies over it. */
 export const isStage = (target: EventTarget | null) => target instanceof HTMLElement && 'stage' in target.dataset;
 
-/** Which car this is, and how to move about with a mouse and with fingers, until one does. */
-export function Hint({ car, mouse, touch, children }: { car: string; mouse: string; touch: string; children?: ReactNode }) {
-  const [done, setDone] = useState(false);
+/** Whether somebody has taken hold of the car since then. */
+export function useHeld(): boolean {
+  const [isHeld, setIsHeld] = useState(false);
   useEffect(() => {
-    if (done) return;
+    if (isHeld) return;
     const stop = new AbortController();
-    const finish = (event: Event) => isStage(event.target) && setDone(true);
-    for (const kind of ['pointerdown', 'wheel']) document.addEventListener(kind, finish, { passive: true, signal: stop.signal });
+    const hold = (event: Event) => isStage(event.target) && setIsHeld(true);
+    for (const kind of ['pointerdown', 'wheel']) document.addEventListener(kind, hold, { passive: true, signal: stop.signal });
     return () => stop.abort();
-  }, [done]);
-  if (done) return null;
+  }, [isHeld]);
+  return isHeld;
+}
+
+/** What to do with something, with a mouse and with fingers, until one does. */
+export function Hint({ about, mouse, touch }: { about: string; mouse: string; touch: string }) {
+  if (useHeld()) return null;
   return (
     <Note className={styles.hint}>
       <p>
-        <strong className={styles.car}>{car}</strong>
+        <strong className={styles.about}>{about}</strong>
         <span className={styles.mouse}>{mouse}</span>
         <span className={styles.touch}>{touch}</span>
-        {children}
       </p>
     </Note>
   );

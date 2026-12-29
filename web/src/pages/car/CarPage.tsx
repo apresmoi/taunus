@@ -1,12 +1,11 @@
-import { Suspense, use, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, use, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { Outlet, useLocation, useSearchParams } from 'react-router';
 import { useStore } from 'zustand';
 import { Loading } from '../../app/Loading';
 import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { useCar } from '../../cars/car';
-import { setShown } from '../../cars/shown';
-import { soldAs } from '../../data/family';
+import { useSold } from '../../cars/shown';
 import { t } from '../../lang';
 import { CoversContext } from '../../ui/covers';
 import { keyOf } from '../../viewer/car/apart';
@@ -27,11 +26,13 @@ export function CarPage() {
     cast.open(host.current!, covers);
     return () => cast.close();
   }, [cast, covers]);
+  const [, drawAnew] = useReducer((times: number) => times + 1, 0);
   return (
     <div className={styles.page}>
       <div ref={host} />
       <CoversContext value={covers}>
-        <Suspense fallback={<Coming />}>
+        <TopBar />
+        <Suspense fallback={<Coming onThere={drawAnew} />}>
           <OnStage />
         </Suspense>
         <Next />
@@ -40,9 +41,16 @@ export function CarPage() {
   );
 }
 
-/** Instead of the first car, until that is there. */
-function Coming() {
-  const share = useStore(getCast().state, ({ coming }) => coming?.share ?? 0);
+/**
+ * Instead of the first car, until that is there. Whoever has seen one before finds that one meanwhile. By itself React
+ * would hold the car back for a while, so that this doesn't flash. It does not when the page is drawn anew `onThere`.
+ */
+function Coming({ onThere }: { onThere: () => void }) {
+  const { state } = getCast();
+  const coming = useStore(state, (now) => now.coming);
+  useEffect(() => state.subscribe((now, before) => before.coming && !now.coming && onThere()), [state, onThere]);
+  if (!coming || coming.isNext) return null;
+  const { share } = coming;
   return <Loading progress={share}>{share < 1 ? t('Loading the car… {share}%', { share: Math.round(share * 100) }) : t('Preparing the model…')}</Loading>;
 }
 
@@ -60,10 +68,9 @@ function Next() {
 /** The car in the address. React keeps the page as it is until that can be shown. */
 function OnStage() {
   const car = useCar();
-  const [address] = useSearchParams();
-  const showroom = useLocation().pathname.split('/')[2] === 'models';
+  const sold = useSold();
   // The cabins that Ford fitted to this body are only loaded once somebody wants to see one of its versions.
-  const viewer = use(getCast().bring('first', car, showroom || !car.first || address.has('as'), address));
+  const viewer = use(getCast().bring('first', car, !car.first || sold !== null, sold));
   return (
     <ViewerContext value={viewer}>
       <Entrance viewer={viewer} />
@@ -83,11 +90,7 @@ function Entrance({ viewer }: { viewer: CarViewer }) {
 
 const TABS = ['', 'plans', 'diagnose', 'yours', 'compare', 'microphones', 'run', 'versus'] as const;
 
-/** These show the owner's own car, whatever it is shown as elsewhere. */
-const AS_IT_IS = ['compare', 'microphones'];
-
 function Controls() {
-  const car = useCar();
   const viewer = useViewer();
   const go = useGo();
   const [address, setAddress] = useSearchParams();
@@ -97,13 +100,8 @@ function Controls() {
   // Before the effects of what is on the tab, which show their own things on the car
   useLayoutEffect(() => viewer.start(tab || 'car'), [viewer, tab]);
 
-  const sold = AS_IT_IS.includes(tab) ? null : soldAs(viewer.family, car, address);
-  const [version, colour, trim] = [sold?.version, sold?.colour, sold?.trim];
-  useLayoutEffect(() => {
-    const now = version && colour ? { version, colour, trim } : null;
-    viewer.showAs(now);
-    if (!AS_IT_IS.includes(tab)) setShown(car.id, now);
-  }, [viewer, car, tab, version, colour, trim]);
+  const { version, colour, trim } = useSold() ?? {};
+  useLayoutEffect(() => viewer.showAs(version && colour ? { version, colour, trim } : null), [viewer, version, colour, trim]);
 
   useEffect(() => {
     viewer.answer({
@@ -119,18 +117,15 @@ function Controls() {
     });
   });
 
+  // While these load, the car stays in sight.
   return (
-    <>
-      <TopBar />
-      {/* While these load, the car stays in sight. */}
-      <main>
-        <Suspense>
-          <Outlet />
-        </Suspense>
-        <Suspense>
-          <AboutPart onPlans={tab === 'plans'} />
-        </Suspense>
-      </main>
-    </>
+    <main>
+      <Suspense>
+        <Outlet />
+      </Suspense>
+      <Suspense>
+        <AboutPart onPlans={tab === 'plans'} />
+      </Suspense>
+    </main>
   );
 }

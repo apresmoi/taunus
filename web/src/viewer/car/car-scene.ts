@@ -945,6 +945,9 @@ export class CarScene {
       this.edged = true;
       this.loadEdges().catch(ignore);
     }
+    // Everything looks as if nothing burned.
+    this.burning.clear();
+    this.switchLamps(this.moment);
     this.changed = true;
   }
 
@@ -1343,10 +1346,11 @@ export class CarScene {
     toWorld.copy(group.matrixWorld).invert();
     this.clock += seconds;
     world.update(this.view.multiplyMatrices(toWorld, camera.matrixWorld), camera.projectionMatrix.elements[0], this.clock);
-    outdoors!.prepare({ body: toWorld, world: group, sun: world.sun, trees: world.treeShade }, AROUND, this.crowd.casters(), this.sitsInside.value > 0);
+    outdoors!.prepare({ body: toWorld, sun: world.sun, trees: world.treeShade }, AROUND, this.crowd.casters());
     const { map, matrix } = outdoors!.ownShadow;
     this.plane.copy(group.matrix);
-    world.carShadow = { map, matrix: this.shadowOnRoad.multiplyMatrices(matrix, group.matrixWorld), floor: daylight.floor.after.value!, plane: this.plane };
+    world.shade({ map, matrix: this.shadowOnRoad.multiplyMatrices(matrix, group.matrixWorld), floor: daylight.floor.after.value!, plane: this.plane });
+    outdoors!.lookAround(group, AROUND.center, this.sitsInside.value > 0);
   }
 
 
@@ -1512,17 +1516,25 @@ export class CarScene {
 
   /** Works out for a moment how the light falls on it, if something has moved. Returns whether it looks different now. */
   shine(seconds: number): boolean {
-    const { daylight } = this;
-    if (this.changed && daylight.isDone) {
-      this.changed = false;
-      daylight.begin(this.roomShown().getBoundingSphere(new Sphere()), this.crowd.casters());
-    }
-    return !daylight.isDone && daylight.work(seconds);
+    this.beginLight();
+    return !this.daylight.isDone && this.daylight.work(seconds);
   }
 
-  /** Whether that has been worked out once. */
+  /** The same while nobody sees the car, so many times as quickly. */
+  shineBehind(haste: number) {
+    this.beginLight();
+    if (!this.daylight.isDone) this.daylight.workBehind(haste);
+  }
+
+  private beginLight() {
+    if (!this.changed || !this.daylight.isDone) return;
+    this.changed = false;
+    this.daylight.begin(this.roomShown().getBoundingSphere(new Sphere()), this.crowd.casters());
+  }
+
+  /** Whether that has been worked out once, to the end. */
   get isLit(): boolean {
-    return this.daylight.isLit(0);
+    return this.daylight.isLit(0) && this.daylight.isDone;
   }
 
   /** Draws the car, in as many pixels from top to bottom. So many seconds have gone by. */

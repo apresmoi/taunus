@@ -1,0 +1,95 @@
+/* As large for every car */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0 16px;
+  width: 760px;
+  padding: 6px 14px;
+}
+
+.card strong,
+.card small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card small {
+  font-size: inherit;
+  color: var(--quiet);
+}
+
+.card small span + span::before {
+  content: ' · ';
+}
+
+.card a,
+.card button {
+  height: auto;
+  padding: 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.others {
+  text-align: right;
+}
+
+.how {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--quiet);
+}
+
+.touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .mouse {
+    display: none;
+  }
+
+  .touch {
+    display: inline;
+  }
+}
+
+/* A line for each, and the links under them */
+@media (max-width: 700px) {
+  .card {
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+  }
+
+  .card > p {
+    grid-column: 1 / -1;
+  }
+
+  .card small {
+    min-height: 2lh;
+  }
+
+  .card small span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card small span + span::before {
+    content: none;
+  }
+
+  .others {
+    text-align: left;
+  }
+}

@@ -48,6 +48,11 @@ export class Orbit extends FlyingCamera implements Steerable {
   }
 
   override resize(width: number, height: number, area: Rect) {
+    // What was seen in a window of another shape is no place to fly from.
+    if (width !== this.size.width || height !== this.size.height) {
+      this.leave();
+      this.flight = null;
+    }
     super.resize(width, height, area);
     if (this.atHome) this.jump(this.openingView());
     else if (this.frame) this.jump(this.frame());
@@ -55,8 +60,8 @@ export class Orbit extends FlyingCamera implements Steerable {
 
   /** Looks from where another one does, with the same lens, and flies on where that does. */
   take(other: Orbit) {
-    const { goal, now, drawn, flight, field, atHome, flat, seated } = other;
-    Object.assign(this, { goal: copyOf(goal), now: copyOf(now), drawn, flight: flight && { ...flight }, field, atHome, flat, seated, frame: null, changed: true });
+    const { goal, now, drawn, isSeen, flight, field, atHome, flat, seated } = other;
+    Object.assign(this, { goal: copyOf(goal), now: copyOf(now), drawn, isSeen, flight: flight && { ...flight }, field, atHome, flat, seated, frame: null, changed: true });
   }
 
   /** Whose view it had last. */

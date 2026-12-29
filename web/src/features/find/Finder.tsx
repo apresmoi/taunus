@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { useCar } from '../../cars/car';
 import { asShown } from '../../cars/shown';
+import type { Car } from '../../cars/types';
 import { classes } from '../../ui/classes';
 import { t } from '../../lang';
 import { useCover } from '../../ui/covers';
@@ -20,11 +21,12 @@ export function Finder() {
   const onPlans = pathname.split('/')[2] === 'plans';
   const place = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
-  const [hits, setHits] = useState<Hit[] | null>(null);
+  const [found, setFound] = useState<{ car: Car; hits: Hit[] } | null>(null);
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
   const [whole, setWhole] = useState<Kind | null>(null); // the kind of which all hits are shown
   const [chosen, setChosen] = useState(0);
+  const hits = found?.car === car ? found.hits : null;
   const groups = useMemo(
     () => find(hits ?? [], text).map((group, index) => ({ ...group, shown: group.hits.slice(0, whole === group.kind ? undefined : index ? SHOWN.others : SHOWN.first) })),
     [hits, text, whole],
@@ -49,11 +51,17 @@ export function Finder() {
     return () => stop.abort();
   }, []);
 
-  const begin = () => {
-    setOpen(true);
-    // Everything with a name is only fetched for somebody who looks for something.
-    if (!hits) loadHits(car).then(setHits, console.error);
-  };
+  // Everything with a name is only fetched for somebody who looks for something, and anew when the car changes meanwhile.
+  useEffect(() => {
+    if (!open || hits) return;
+    let isWanted = true;
+    loadHits(car).then((all) => isWanted && setFound({ car, hits: all }), console.error);
+    return () => {
+      isWanted = false;
+    };
+  }, [open, hits, car]);
+
+  const begin = () => setOpen(true);
   const shut = () => {
     setOpen(false);
     setText('');

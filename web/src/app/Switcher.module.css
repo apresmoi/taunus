@@ -7,16 +7,21 @@
   height: var(--control);
   padding: 0 14px;
   border-radius: 8px;
-  font-weight: 600;
 }
 
-.switcher > div > button b,
-.switcher > div > button strong {
+.name {
+  display: inline-block;
+  font-weight: 600;
+  text-align: left;
+}
+
+.name b {
   font-weight: inherit;
 }
 
-.switcher > div > button span {
+.name small {
   margin-left: 4px;
+  font-size: inherit;
   font-weight: normal;
   color: var(--quiet);
 }
@@ -116,9 +121,13 @@
 
 /* Beside the names of the pages there is no room for more than what tells it apart. */
 @media (min-width: 701px) and (max-width: 1240px) {
-  .switcher > div > button b,
-  .switcher > div > button span {
+  .name b,
+  .name small {
     display: none;
+  }
+
+  .name[data-models]::before {
+    content: attr(data-models);
   }
 }
 
@@ -129,8 +138,12 @@
 }
 
 @media (max-width: 700px) {
-  .switcher > div > button span {
+  .name small {
     display: none;
+  }
+
+  .name[data-names]::before {
+    content: attr(data-names);
   }
 
   .switcher > div > button::after {

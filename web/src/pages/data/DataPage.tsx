@@ -1,12 +1,12 @@
-import { Fragment, use, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, use, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Lost } from '../../app/Lost';
 import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { useCar } from '../../cars/car';
-import { setShown, useShown } from '../../cars/shown';
+import { useSold } from '../../cars/shown';
 import { type Answer, type AnswerLine, loadAnswers } from '../../data/answers';
-import { loadFamily, soldAs, type Version } from '../../data/family';
+import { loadFamily, type Version } from '../../data/family';
 import { Sources } from '../../features/books/Sources';
 import { beside, t } from '../../lang';
 import { CopyButton } from '../../ui/CopyButton';
@@ -17,41 +17,42 @@ import styles from './DataPage.module.css';
 const OFTEN = ['spark-plugs', 'firing-order', 'timing', 'oil-capacity', 'coolant', 'pressures', 'nuts', 'head-bolts', 'points', 'valve-clearance'];
 
 export function DataPage() {
-  const car = useCar();
-  const shown = useShown((all) => all[car.id]);
-  const { search } = useLocation();
-  const version = new URLSearchParams(search).get('as') ?? shown?.version.id;
-  return car.has.answers ? <Quick key={version ?? car.id} initial={version} /> : <Lost />;
+  return useCar().has.answers ? <Quick /> : <Lost />;
 }
 
 function label(version: Version) {
   return [version.engine.split(',')[0], version.name, version.years].join(' · ');
 }
 
-function Quick({ initial }: { initial?: string }) {
+function Quick() {
   const car = useCar();
   const { about, groups, specs: original } = use(loadAnswers(true));
   const family = use(loadFamily());
   const versions = family.versions.filter(({ id }) => id.startsWith('ar-'));
-  const [version, setVersion] = useState(versions.find(({ id }) => id === initial) ?? versions.find((one) => one.car === car.id) ?? versions[0]);
+  const sold = useSold();
+  const asked = new URLSearchParams(useLocation().search).get('as') ?? sold?.version.id; // which can be one of another body
+  const own = versions.find(({ id }) => id === asked) ?? versions.find((one) => one.car === car.id) ?? versions[0];
+  const [version, setVersion] = useState(own);
+  const [automatic, setAutomatic] = useState(false);
+  // Another car in the bar along the top brings its figures, and everything else stays as it is. One that is chosen beside the search stays on this page.
+  const [last, setLast] = useState(own);
+  if (own !== last) {
+    setLast(own);
+    setVersion(own);
+    setAutomatic(false);
+  }
   // Ford prints both displacements in one cell, 2.0 first.
   const specs = useMemo(() => original.map((entry) => entry.id !== 'antifreeze' ? entry : {
     ...entry, say: undefined, lines: entry.lines.map((line) => ({
       ...line, value: line.value.replace(/^([\d.,]+) \/ ([\d.,]+) L$/, version.engine.startsWith('2.0') ? '$1 L' : '$2 L'),
     })),
   }), [original, version]);
-  const [automatic, setAutomatic] = useState(false);
   const gearbox = automatic ? 'automatic' : version.id.includes('sp5') ? 'five' : 'four';
   const gearName = automatic ? t('Automatic') : gearbox === 'five' ? t('5-speed') : t('4-speed');
   const fits = useMemo(() => forCar(version, gearbox), [version, gearbox]);
   const { answer } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  // A change in the top bar travels in the address. Comparisons below stay on this page.
-  useLayoutEffect(() => {
-    const asked = new URLSearchParams(location.search);
-    if (asked.has('as')) setShown(car.id, soldAs(family, car, asked));
-  }, [car, family, location.search]);
   const field = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
@@ -160,7 +161,7 @@ function Quick({ initial }: { initial?: string }) {
           }}>
             {versions.map((one) => <option key={one.id} value={one.id}>{label(one)}</option>)}
           </select>
-          <select aria-label={t('Gearbox')} value={gearbox} onChange={(event) => setAutomatic(event.target.value === 'automatic')}>
+          <select className={styles.gearbox} aria-label={t('Gearbox')} value={gearbox} onChange={(event) => setAutomatic(event.target.value === 'automatic')}>
             {gearbox === 'five' ? <option value="five">{t('5-speed')}</option> : <option value="four">{t('4-speed')}</option>}
             {version.engine.startsWith('2.3,') && <option value="automatic">{t('Automatic')}</option>}
           </select>

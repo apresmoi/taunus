@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useCar } from '../../../cars/car';
-import { askFor, type Family, fullName, lineOf, meaningOf, nameOf, type Sold, soldAs, trimOf, trimsOf, type Version } from '../../../data/family';
+import { useSold } from '../../../cars/shown';
+import { askFor, type Family, fullName, lineOf, meaningOf, nameOf, type Sold, trimOf, trimsOf, type Version } from '../../../data/family';
 import { addressOfOwn, keep, MINE, newOwn, useOwn } from '../../../data/own-taunus';
 import { SideView } from '../../../features/family/SideView';
 import { Swatches } from '../../../features/family/Swatches';
@@ -26,7 +27,7 @@ export function Showroom() {
   const [view, setView] = useState<typeof initial>(location.state?.showroom ?? initial);
   const change = (patch: Partial<typeof initial>) => setView({ ...view, ...patch });
   const { lines, groups, versions } = family;
-  const sold = soldAs(family, car, address);
+  const sold = useSold();
   const version = versions.find((one) => !one.car && one.id === address.get('catalogue')) ?? sold?.version ?? versions.find((one) => one.car === car.id)!;
   const title = fullName(family, version);
   useEffect(() => {
@@ -34,6 +35,11 @@ export function Showroom() {
     return () => { document.title = car.name; };
   }, [car, title, version]);
   const colour = sold?.colour ?? version.first!;
+  const isSaid = !version.car || (address.get('as') === version.id && address.get('colour') === colour);
+  const say = useEffectEvent(() => navigate(`/${car.id}/models?${new URLSearchParams(askFor(sold ?? { version, colour }))}`, { replace: true, state: location.state }));
+  useEffect(() => {
+    if (!isSaid) say();
+  }, [isSaid]);
   const word = plain(view.word.trim());
   const visible = lines.flatMap((line) => {
     const shapes = groups.filter((group) => group.line === line.id);
@@ -78,9 +84,6 @@ export function Showroom() {
   const left = useCover('left');
   const bottom = useCover('bottom');
   const top = useCover('top');
-  if (version.car && (!sold || address.get('as') !== version.id || address.get('colour') !== colour)) {
-    return <Navigate replace to={`/${car.id}/models?${new URLSearchParams(askFor(sold ?? { version, colour }))}`} />;
-  }
   const years = Array.from(new Set(versions.flatMap((one) => Array.from({ length: one.end - one.start + 1 }, (_, i) => one.start + i)))).sort();
   const bodies = new Map(groups.map((group) => [group.body, group.title.split(',')[0]]));
   const motors = [...new Set(versions.map(engine))];
@@ -105,7 +108,7 @@ export function Showroom() {
       {!version.car && <div className={styles.absent}>{t('Not modelled yet')}</div>}
       <div className={styles.heading} ref={top}>
         <button aria-label={t('Previous model')} disabled={!visible.length} onClick={() => step(-1)}>‹</button>
-        <h1>{title} <small>{[version.market, version.years].filter(Boolean).join(' · ')}</small></h1>
+        <h1><span>{title} <small>{[version.market, version.years].filter(Boolean).join(' · ')}</small></span></h1>
         <button aria-label={t('Next model')} disabled={!visible.length} onClick={() => step(1)}>›</button>
       </div>
       <aside className={styles.range} ref={left}>
@@ -152,9 +155,9 @@ export function Showroom() {
           })}
         </div>
       </aside>
-      <div className={styles.details} ref={bottom} key={version.id}>
+      <div className={styles.details} ref={bottom}>
         <Facts version={version} />
-        {!version.car && version.colours.length > 0 && <PaintSamples family={family} version={version} />}
+        {!version.car && version.colours.length > 0 && <PaintSamples key={version.id} family={family} version={version} />}
         {version.car && sold && <Finish family={family} sold={sold} choose={(next) => choose(version, next)} />}
       </div>
     </div>
@@ -168,13 +171,17 @@ function Facts({ version }: { version: Version }) {
     return box.endsWith('A') ? t('{count}-speed automatic', { count }) : t('{count}-speed manual', { count });
   });
   return <div className={styles.facts}>
-    <strong>{version.engine.split(', ').slice(0, 2).join(', ')}</strong>
-    <p>{[boxes?.join(' / '), spec && t('{mass} kg, estimated', { mass: figure(spec.mass) })].filter(Boolean).join(' · ')}</p>
-    <p>{version.signs}</p>
-    {version.built && <p>{t('{count} built, including derivatives', { count: figure(version.built) })}</p>}
-    {version.like && <p>{t('Shown with the Argentine body. Lamps, badges and trim differ a little.')}</p>}
-    {version.reference && <a href={version.reference} target="_blank" rel="noreferrer">{t('Sources')}</a>}
-    {version.sources?.map((source, i) => <a key={source} href={source} target="_blank" rel="noreferrer">{[t('Technical sheet'), t('History'), t('Production'), t('Colours')][i]}</a>)}
+    <div>
+      <strong>{version.engine.split(', ').slice(0, 2).join(', ')}</strong>
+      <p>{[boxes?.join(' / '), spec && t('{mass} kg, estimated', { mass: figure(spec.mass) })].filter(Boolean).join(' · ')}</p>
+      <p>{version.signs}</p>
+      {version.built && <p>{t('{count} built, including derivatives', { count: figure(version.built) })}</p>}
+      {version.like && <p>{t('Shown with the Argentine body. Lamps, badges and trim differ a little.')}</p>}
+    </div>
+    <div>
+      {version.reference && <a href={version.reference} target="_blank" rel="noreferrer">{t('Sources')}</a>}
+      {version.sources?.map((source, i) => <a key={source} href={source} target="_blank" rel="noreferrer">{[t('Technical sheet'), t('History'), t('Production'), t('Colours')][i]}</a>)}
+    </div>
   </div>;
 }
 

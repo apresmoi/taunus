@@ -114,6 +114,8 @@ export class Running {
   isOutside = false;
   /** What there is to be seen of a car on the road that nobody has started yet. */
   private parked: Sight | null = null;
+  /** How often it had been put down somewhere when it came out here. As long as it says so, its thread hasn't heard of the road yet. */
+  private arrives = 0;
   /** What was seen last. */
   last: Sight | null = null;
   private readonly shows = new Set<Show>();
@@ -286,6 +288,7 @@ export class Running {
     // Another car may have taken its place meanwhile.
     if (scene !== this.viewer.scene) return this.goOut(station);
     if (isThere && this.isOutside && station === undefined) return;
+    if (!isThere) this.arrives = this.car && this.last ? this.last.get('placed') : 0;
     scene.road = ride.road;
     scene.goOut(ride.world);
     this.isOutside = true;
@@ -555,7 +558,8 @@ export class Running {
     }
     for (const watcher of this.watchers) watcher(sight);
     const { pace } = this.state.getState();
-    const shown = pace === 'strobe' || pace === 'again' ? (this.flash(STROBE[pace] * seconds) ?? sight) : sight;
+    const isComing = this.isOutside && this.parked !== null && sight.get('placed') <= this.arrives;
+    const shown = isComing ? this.parked! : pace === 'strobe' || pace === 'again' ? (this.flash(STROBE[pace] * seconds) ?? sight) : sight;
     this.viewer.scene.follow(shown);
     this.last = sight;
     if (this.isOutside) this.ride!.follow(shown, seconds);

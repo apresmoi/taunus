@@ -1,4 +1,4 @@
-import { use, useLayoutEffect, useMemo, useState } from 'react';
+import { use, useEffect, useLayoutEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { cars } from 'virtual:cars';
 import { useCar } from '../../../cars/car';
@@ -34,8 +34,7 @@ export function Versus() {
   const asSold = soldAs(family, car, address);
   const here = asSold ?? firstOf(family, viewer);
   const beside = besideIt(family, here, address);
-  const asked = useMemo(() => new URLSearchParams(askFor(beside)), [beside.version, beside.colour]); // oxlint-disable-line react/exhaustive-deps
-  const second = use(cast.bring('second', cars.find(({ id }) => id === beside.version.car)!, true, asked));
+  const second = use(cast.bring('second', cars.find(({ id }) => id === beside.version.car)!, true, beside));
   const [layout, setLayout] = useState<Layout>('beside');
   const [isTold, setIsTold] = useState(() => window.innerWidth > 900);
 
@@ -50,6 +49,11 @@ export function Versus() {
   const both = [viewer, second];
   const { glass, open } = useCarState((state) => state);
   const openings = new Map(both.flatMap(({ scene }) => scene.openings.map((one) => [one.id, one])));
+
+  // The address says which one it is from the beginning, so that it stays when somebody changes the first.
+  useEffect(() => {
+    if (!address.has('with')) setAddress({ ...Object.fromEntries(address), with: beside.version.id, paint: beside.colour }, { replace: true });
+  }, [address, setAddress, beside.version, beside.colour]);
 
   /** Puts other cars into the address: on the left, on the right, or both. */
   const change = (left: Sold | null, right: Sold) => {

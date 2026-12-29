@@ -5,6 +5,7 @@ import { cars } from 'virtual:cars';
 import { createStore } from 'zustand/vanilla';
 import { fileOf } from '../../cars/car';
 import type { Car } from '../../cars/types';
+import type { Sold } from '../../data/family';
 import { fetchLater } from '../../data/files';
 import { modelsOf } from '../../data/parts';
 import { readable } from '../../data/readable';
@@ -46,21 +47,22 @@ export class Cast {
 
   /**
    * A car, once it can be shown: at once if it is there already. `asSold` also loads the cabins that Ford fitted to its
-   * versions, and `asked` is what the address says about its version and its paint.
+   * versions, and `sold` is the one that it is shown as first.
    */
-  bring(slot: Slot, car: Car, asSold: boolean, asked: URLSearchParams): Promise<CarViewer> {
+  bring(slot: Slot, car: Car, asSold: boolean, sold: Sold | null): Promise<CarViewer> {
     // What has been loaded with these cabins can do without them, too.
     const fits = (role?: Role) => role?.car === car && (role.asSold || !asSold);
     const [here, next] = [this.on.get(slot), this.next.get(slot)];
     if (slot === 'second' && !here && fits(this.parting?.role)) return this.part(this.parting!.role).coming;
     if (fits(next)) return next!.coming;
+    // While the next one is loaded, the page may be drawn once more with the one that is there. That must not stop it.
+    if (fits(here)) return here!.coming;
     next?.stop.abort();
     this.next.delete(slot);
-    if (fits(here)) return here!.coming;
     const stop = new AbortController();
     const onProgress = (share: number) => stop.signal.aborted || role.viewer || this.state.setState({ coming: { car, share, isNext: this.on.size > 0 } });
     queueMicrotask(() => onProgress(0)); // not at once: the page asks for the car while it is being drawn
-    const coming = readable(CarViewer.load({ stage: this.stage, car, asSold: asSold || Boolean(here?.car === car && here.asSold), asked, before: here?.viewer ?? null, onProgress, signal: stop.signal }));
+    const coming = readable(CarViewer.load({ stage: this.stage, car, asSold: asSold || Boolean(here?.car === car && here.asSold), sold, before: here?.viewer ?? null, onProgress, signal: stop.signal }));
     const role: Role = { car, asSold, coming, viewer: null, stop };
     this.next.set(slot, role);
     const done = () => {

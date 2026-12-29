@@ -1,23 +1,27 @@
 .page {
-  --background: #9aa0a6; /* light enough for a black car. The same in viewer/car/car-scene.ts */
-
   position: fixed;
   inset: 0;
   color: var(--text);
-  background: var(--background);
 }
 
 :global([data-calm]) .page > div:first-child * {
   cursor: none;
 }
 
-/* Something is under way, but not in anybody's way. */
+/* Something is under way, but not in anybody's way. Most of the time it is there before this can be seen. */
 .next {
   position: fixed;
   z-index: 3;
   inset: 0 0 auto;
   height: 3px;
   pointer-events: none;
+  animation: appear 0.2s 0.4s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
 .next div {

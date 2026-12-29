@@ -1,6 +1,7 @@
 // The car that the pages are about, and its files.
 
 import { createContext, useContext } from 'react';
+import { cars } from 'virtual:cars';
 import { readable } from '../data/readable';
 import { FILES } from '../lang';
 import type { Car } from './types';
@@ -13,6 +14,9 @@ export function useCar(): Car {
   if (!car) throw new Error('There is no car around this component');
   return car;
 }
+
+/** The owner's own car. Only the website on the owner's computer has anything about that. */
+export const ownCar = cars.find(({ has }) => has.mine);
 
 /** The folders with what a car shares with its base: see LENT in types.ts. */
 const SHARED = /^(guide|circuits|search|shop|tuning|private\/books)\//;

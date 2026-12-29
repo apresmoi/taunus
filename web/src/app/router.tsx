@@ -2,6 +2,7 @@
 
 import { Suspense } from 'react';
 import { createBrowserRouter } from 'react-router';
+import { loadFamily } from '../data/family';
 import { AboutCar } from './AboutCar';
 import { Cars } from './Cars';
 import { Failed } from './Failed';
@@ -23,6 +24,12 @@ export const router = createBrowserRouter(
     {
       path: '/:car',
       element: <AboutCar />,
+      // The bar along the top needs it on every page.
+      loader: async () => {
+        await loadFamily();
+        return null;
+      },
+      shouldRevalidate: () => false,
       hydrateFallbackElement: <Loading />,
       errorElement: <Failed />,
       children: [

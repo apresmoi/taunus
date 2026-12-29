@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
-import { MOVED, pagesOf, wordsOutside } from '../src/app/pages.ts';
+import { isInStudio, MOVED, pagesOf, wordsOutside } from '../src/app/pages.ts';
 import { type Car, CONTENTS } from '../src/cars/types.ts';
 import type { Family } from '../src/data/family.ts';
 import { listCars } from './cars.ts';
@@ -52,7 +52,7 @@ export function staticPages(lang: Lang): Plugin {
         const { path, title, about = '', text = [], same = path } = page;
         return shell
           .replace(`${base}icon.svg`, `${root}icon.svg`)
-          .replace(/<html[^>]*>/, `<html lang="${lang === 'es' ? 'es-AR' : 'en'}">`)
+          .replace(/<html[^>]*>/, `<html lang="${lang === 'es' ? 'es-AR' : 'en'}"${page.shows ? ' data-studio' : ''}>`)
           .replace(/<title>.*?<\/title>/, () =>
             [
               `<title>${plain(title)}</title>`,
@@ -81,9 +81,6 @@ export function staticPages(lang: Lang): Plugin {
   };
 }
 
-/** The pages that show the car in 3D, by what comes after it in their addresses. */
-const IN_3D = ['', 'run', 'plans', 'diagnose', 'yours', 'compare', 'microphones', 'versus', 'models'];
-
 /** The code of a page, beside what every page has. */
 function codeFor({ path, shows }: Page, bundle: Record<string, { type: string }>): string[] {
   const chunks = Object.values(bundle).filter(({ type }) => type === 'chunk') as unknown as { fileName: string; facadeModuleId: string | null; imports: string[]; isEntry: boolean }[];
@@ -101,14 +98,15 @@ function codeFor({ path, shows }: Page, bundle: Record<string, { type: string }>
   return wanted;
 }
 
-/** The files without which one can't see the car. */
+/** The files without which one can't see the page, or the car in it. */
 function filesFor({ path, shows: car }: Page, web: string, lang: Lang): string[] {
-  if (!car) return [];
+  const family = lang === 'es' ? 'family.es.json' : 'family.json';
+  if (!car) return [family];
   const folder = `cars/${car.id}/${car.has.ownModels ? 'private/models' : 'models'}`;
   const isShowroom = path.split('/')[1] === 'models';
   const folders = [folder, ...(car.base ? [`cars/${car.base}/models`] : []), ...(isShowroom && car.first ? [`cars/${car.id}/models/sold`] : [])];
   return [
-    lang === 'es' ? 'family.es.json' : 'family.json',
+    family,
     ...folders.flatMap((one) => ['models.json', 'shapes.json', 'far-first.mesh'].map((file) => `${one}/${file}`)),
     `${folder}/sight.json`,
     ...(car.has.plans ? [`${folder}/apart.json`] : []),
@@ -176,7 +174,7 @@ function pagesAbout(web: string, car: Car, lang: Lang, say: (text: string) => st
     const { lines, changes } = read(CONTENTS.alignment);
     for (const thing of [...lines, ...changes]) add(`compare/${thing.id}`, thing.title ?? thing.name);
   }
-  return pages.map((page) => ({ ...page, path: [id, page.path].filter(Boolean).join('/'), ...(IN_3D.includes(page.path.split('/')[0]) && { shows: car }) }));
+  return pages.map((page) => ({ ...page, path: [id, page.path].filter(Boolean).join('/'), ...(isInStudio(page.path) && { shows: car }) }));
 }
 
 function shortened(text: string): string {

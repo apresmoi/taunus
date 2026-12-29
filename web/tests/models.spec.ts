@@ -79,7 +79,7 @@ test('the name at the top left changes the model, and the page stays', async ({ 
   await expect(page).toHaveURL(/1981-ghia-saloon\/diagnose\?as=ar-1981-ghia-saloon-4/);
   await expect(name).toContainText('Ghia');
   await name.click();
-  await page.getByRole('link', { name: /^(GT SP5, black|My car)/ }).click();
+  await page.getByRole('link', { name: /^(GT SP5, black|My car Taunus)/ }).click();
   await expect(page).toHaveURL(new RegExp(`${CAR}/diagnose$`));
 });
 

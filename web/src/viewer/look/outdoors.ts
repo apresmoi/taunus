@@ -112,8 +112,6 @@ float glint(vec3 facing, vec3 toEye, float roughness) {
 export interface Place {
   /** From the car to the world, with how the body leans. */
   body: Matrix4;
-  /** Everything around the car, where the car sees it. */
-  world: Object3D;
   /** The way to the sun in the world. */
   sun: Vector3;
   /** Where the trees let the sun through: a map of depths, and the way to it from the world. */
@@ -197,8 +195,8 @@ export class Outdoors {
   private readonly back = new Matrix4();
   private readonly turn = new Matrix4();
 
-  /** Before each picture: `ball` is around everything of the car, `casters` what of it throws shadows. Whoever sits inside sees little of what the paint mirrors. */
-  prepare({ body, world, sun, trees }: Place, ball: Sphere, casters: Casters, isInside: boolean) {
+  /** Before each picture: `ball` is around everything of the car, `casters` what of it throws shadows. */
+  prepare({ body, sun, trees }: Place, ball: Sphere, casters: Casters) {
     const { uniforms } = this;
     this.skies ??= [0, 1, 2].map((i) => skyMatrix(brightness(SKY.toArray()[i], GROUND.toArray()[i], sun, [1.6, 1.3, 0.9][i]))) as [Matrix4, Matrix4, Matrix4];
     this.turn.extractRotation(body);
@@ -212,7 +210,6 @@ export class Outdoors {
       uniforms.toTreeShade.value.multiplyMatrices(trees.matrix, body);
     }
     this.throwShadow(ball, casters);
-    this.lookAround(world, ball.center, isInside || this.phone ? 1 : 2);
   }
 
   private throwShadow({ center, radius }: Sphere, { meshes }: Casters) {
@@ -237,9 +234,13 @@ export class Outdoors {
     set.clear();
   }
 
-  /** Takes the next pictures around the car, and works out anew what some of its surfaces mirror. */
-  private lookAround(world: Object3D, center: Vector3, many: number) {
+  /**
+   * And then, once everything around the car lies in its shadow: takes the next pictures from there, and works out anew
+   * what some of its surfaces mirror. Whoever sits inside sees little of that.
+   */
+  lookAround(world: Object3D, center: Vector3, isInside: boolean) {
     const { renderer, stage, sides, eyes, picture, blur } = this;
+    const many = isInside || this.phone ? 1 : 2;
     stage.children = [world]; // which stays where it is
     const before = renderer.getRenderTarget();
     const cameras = eyes.children as PerspectiveCamera[];

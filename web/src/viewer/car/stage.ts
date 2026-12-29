@@ -40,6 +40,8 @@ export interface Act {
 export type Layout = 'whole' | 'beside' | 'curtain';
 
 const LONGEST = 0.05; // seconds that a movement goes on by from one picture to the next, at most
+const SMOOTH = 0.021; // seconds from one picture to the next, as long as nothing is late
+const HASTE = 8; // times as quickly as in sight is the light worked out of a car that nobody sees yet
 
 export class Stage {
   readonly canvas = document.createElement('canvas');
@@ -50,8 +52,11 @@ export class Stage {
   covers: Covers | null = null;
   private readonly sharpness = new Sharpness();
   private acts: Act[] = [];
-  /** Cars that get their light before anybody sees them. */
+  /** Cars that get their light before anybody sees them, and how many times as quickly as in sight. */
   private readonly behind = new Set<CarScene>();
+  private haste = 1;
+  /** Whether something moved in the last picture. */
+  private isMoving = false;
   private layout: Layout = 'whole';
   /** Where the curtain hangs, as a share of the width. */
   private curtain = 0.5;
@@ -60,10 +65,16 @@ export class Stage {
   private last = 0;
   private frame = 0;
   private due = true;
-  private readonly sizes = new ResizeObserver(() => this.measure());
+  /**
+   * Whether it knows how large everything is that lies over it. That is measured right before a picture and not at once:
+   * where one panel takes the place of another there is none for a moment, and the car would be drawn for that window.
+   */
+  private isMeasured = true;
+  private readonly sizes = new ResizeObserver(() => (this.isMeasured = false));
 
   constructor() {
     this.canvas.className = styles.canvas;
+    this.canvas.style.visibility = 'hidden'; // black until something has been drawn
     this.canvas.setAttribute('role', 'img');
     this.canvas.setAttribute('aria-label', t('3D model of the car'));
     try {
@@ -92,7 +103,7 @@ export class Stage {
   enter(host: HTMLElement, covers: Covers) {
     host.prepend(this.canvas);
     this.covers = covers;
-    covers.onChange = () => this.measure();
+    covers.onChange = () => (this.isMeasured = false);
     this.sizes.observe(this.canvas);
     this.last = performance.now();
     const draw = (time: number) => {
@@ -129,7 +140,7 @@ export class Stage {
     this.redraw();
   }
 
-  /** Lights a car that nobody sees yet. Resolves once it can be shown. */
+  /** Lights a car that nobody sees yet. Resolves once that is done, so that it doesn't change any more under the eyes of whoever looks at it. */
   async warmUp(scene: CarScene, signal: AbortSignal) {
     this.behind.add(scene);
     signal.addEventListener('abort', () => this.behind.delete(scene));
@@ -141,6 +152,7 @@ export class Stage {
   }
 
   private measure() {
+    this.isMeasured = true;
     const { clientWidth: width, clientHeight: height } = this.canvas;
     if (!width || !height) return; // hidden for a moment
     this.size = { width, height };
@@ -181,15 +193,21 @@ export class Stage {
   }
 
   private draw(time: number) {
-    const { acts } = this;
+    const { acts, behind } = this;
+    if (!this.isMeasured) this.measure();
     const seconds = Math.min((time - this.last) / 1000, LONGEST);
     this.last = time;
-    for (const scene of this.behind) scene.shine(seconds);
+    // As much of it at once as doesn't hold up what one sees moving meanwhile
+    if (!this.isMoving) this.haste = HASTE;
+    else this.haste = !behind.size || seconds > SMOOTH ? 1 : Math.min(this.haste * 2, HASTE);
+    for (const scene of behind) scene.shineBehind(this.haste);
     const moved = acts.map((act) => act.move(seconds, time));
     // Only draw when something changed, to leave the battery alone.
-    const isMoving = moved.some(Boolean);
+    const [wasMoving, isMoving] = [this.isMoving, moved.some(Boolean)];
+    this.isMoving = isMoving;
     const isLit = acts.map(({ scene }) => scene.shine(seconds)).some(Boolean);
-    const sharp = isMoving ? this.sharpness.moving() : 1;
+    // A single new picture is sharp at once. Only what goes on moving may have to be coarser.
+    const sharp = isMoving && wasMoving ? this.sharpness.moving() : 1;
     if (isMoving || isLit || this.due || (sharp !== this.share && acts.length)) {
       this.due = false;
       this.setShare(sharp);
@@ -200,6 +218,7 @@ export class Stage {
         this.renderer.setScissor(...flipped(this.clipOf(i)));
         scene.draw(seconds, this.windowOf(i).height * this.renderer.getPixelRatio());
       });
+      if (acts.length) this.canvas.style.visibility = '';
     }
     acts.forEach((act, i) => act.settle(moved[i], time));
   }

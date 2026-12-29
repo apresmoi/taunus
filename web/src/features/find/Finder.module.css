@@ -1,6 +1,6 @@
 .finder {
   position: relative;
-  flex: 1 1 110px;
+  flex: 1 0 110px;
   max-width: 300px;
   margin-left: auto;
 }

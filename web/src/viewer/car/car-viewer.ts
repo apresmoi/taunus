@@ -6,7 +6,7 @@ import { createStore } from 'zustand/vanilla';
 import { fileOf } from '../../cars/car';
 import type { Car } from '../../cars/types';
 import { type Alignment, loadAlignment } from '../../data/alignment';
-import { type Family, loadFamily, type Sold, soldAs, trimOf } from '../../data/family';
+import { type Family, loadFamily, type Sold, trimOf } from '../../data/family';
 import { MINE, type OwnTaunus, useOwn } from '../../data/own-taunus';
 import { modelsOf } from '../../data/parts';
 import { beside } from '../../lang';
@@ -77,8 +77,8 @@ export interface CarViewerOptions {
   car: Car;
   /** Whether it is shown as Ford sold one of its versions, and not as it stands. */
   asSold: boolean;
-  /** What the address says about its version, its paint and so on. */
-  asked: URLSearchParams;
+  /** The version and the paint that it is shown in first. */
+  sold: Sold | null;
   /** The car whose place it is going to take. */
   before: CarViewer | null;
   /** Gets a share from 0 to 1. */
@@ -115,7 +115,7 @@ export class CarViewer implements Act {
   private window: Window = { x: 0, y: 0, width: 1, height: 1 };
 
   /** Loads the car, until it can be shown. Rejects if the signal stops it on the way. */
-  static async load({ stage, car, asSold, asked, before, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
+  static async load({ stage, car, asSold, sold, before, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
     const scene = new CarScene(stage);
     signal.addEventListener('abort', () => scene.dispose());
     const [alignment, family] = await Promise.all([
@@ -126,7 +126,7 @@ export class CarViewer implements Act {
     signal.throwIfAborted();
     const viewer = new CarViewer(stage, scene, alignment, family, car, before, signal);
     // Its light is worked out as it will stand there.
-    viewer.showAs(soldAs(family, car, asked));
+    viewer.showAs(sold);
     if (before) viewer.openAs(before);
     await Promise.all([stage.warmUp(scene, signal), scene.learn(before?.running.world ?? null)]);
     signal.throwIfAborted();
@@ -301,6 +301,7 @@ export class CarViewer implements Act {
   rest() {
     if (this.running.isWith(this)) this.running.stop();
     this.tab = null;
+    this.camera.leave();
   }
 
   /** Shuts, puts back and switches off everything. */

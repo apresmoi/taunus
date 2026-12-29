@@ -40,6 +40,11 @@
   background: #232528;
 }
 
+/* The same for every car, whichever gearboxes that came with */
+.tools .gearbox {
+  width: 120px;
+}
+
 .groups, .list, .detail {
   overflow: auto;
   scrollbar-width: thin;
