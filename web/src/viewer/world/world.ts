@@ -141,16 +141,19 @@ export class World {
     shadow.needsUpdate = true;
     onProgress(1);
   }
-  /** `view` is where the camera stands and how it is turned, and `lens` 1 / tan(half the angle of the picture). */
+  /** For wind and cattle. It goes on while one car takes the place of another. */
+  private clock = 0;
+  /** `view` is where the camera stands and how it is turned, and `lens` 1 / tan(half the angle of the picture). So many seconds have gone by. */
   update(view: Matrix4, lens: number, seconds: number) {
     if (!this.light) return;
+    this.clock += seconds;
     const eye = new Vector3().setFromMatrixPosition(view);
-    this.cattle?.update(eye, seconds);
+    this.cattle?.update(eye, this.clock);
     this.woods?.update(view, lens);
     this.blades?.update(along(eye.x, eye.z).metres);
     this.light.sky.position.copy(eye);
     this.light.uniforms.eye.value.copy(eye);
-    this.light.uniforms.time.value = seconds;
+    this.light.uniforms.time.value = this.clock;
     for (let i = 0; i < this.tiles.length; i++) {
       const mesh = this.tiles[i];
       const sphere = mesh.geometry.boundingSphere!;

@@ -106,7 +106,7 @@ test('the road stands still under a car that changes', async ({ page }) => {
   }
   const { brightness, change } = await page.evaluate(() => (window as unknown as { seen: { brightness: number; change: number } }).seen);
   expect(brightness).toBeGreaterThan(60);
-  expect(change).toBeLessThan(3); // of 255. A camera that hops by a hand's breadth makes it 13.
+  expect(change).toBeLessThan(1.5); // of 255. A camera that hops by a hand's breadth makes it 13, and a wind that begins anew 2.
 });
 
 test('the other one of two stays when the first changes', async ({ page }) => {

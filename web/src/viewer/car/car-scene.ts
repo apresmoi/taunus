@@ -1337,15 +1337,13 @@ export class CarScene {
   private readonly view = new Matrix4();
   private readonly plane = new Matrix4();
   private readonly shadowOnRoad = new Matrix4();
-  private clock = 0;
 
   /** Before a picture outside: the shadows of this moment, and what the car mirrors. */
   private lightOutside(world: World, seconds: number) {
     const { outdoors, toWorld, daylight, camera } = this;
     const { group } = world;
     toWorld.copy(group.matrixWorld).invert();
-    this.clock += seconds;
-    world.update(this.view.multiplyMatrices(toWorld, camera.matrixWorld), camera.projectionMatrix.elements[0], this.clock);
+    world.update(this.view.multiplyMatrices(toWorld, camera.matrixWorld), camera.projectionMatrix.elements[0], seconds);
     outdoors!.prepare({ body: toWorld, sun: world.sun, trees: world.treeShade }, AROUND, this.crowd.casters());
     const { map, matrix } = outdoors!.ownShadow;
     this.plane.copy(group.matrix);
