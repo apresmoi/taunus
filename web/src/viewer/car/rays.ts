@@ -4,7 +4,7 @@
 import { Box3, BufferAttribute, BufferGeometry, DoubleSide, type Intersection, Matrix4, type Ray, Vector3 } from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { unfold } from '../look/corners';
-import type { Shape, Triangles } from './pack';
+import type { Batch, Shape } from './pack';
 
 export interface Hit {
   /** The number of the piece. */
@@ -15,13 +15,15 @@ export interface Hit {
   facing: Vector3;
 }
 
+const NOTHING = { values: new Int16Array(), corners: new Uint32Array(), firstPlace: new Int32Array(2), first: new Int32Array(2) };
+
 export class Rays {
   private readonly ready = new Map<number, MeshBVH>();
   private readonly boxes = new Map<number, Box3>();
 
-  /** `homeOf` tells where a piece is now. */
+  /** `batchOf` has the triangles of a piece, once they are loaded, and its number there. `homeOf` tells where it is now. */
   constructor(
-    private readonly triangles: Triangles,
+    private readonly batchOf: (piece: number) => { batch: Batch; own: number } | undefined,
     private readonly shapeOf: (piece: number) => Shape,
     private readonly homeOf: (piece: number) => Matrix4,
   ) {}
@@ -30,6 +32,7 @@ export class Rays {
   first(ray: Ray, pieces: Iterable<number>, isAway: (piece: number, point: Vector3) => boolean = () => false): Hit | null {
     const near: { piece: number; own: Ray; from: number }[] = [];
     for (const piece of pieces) {
+      if (!this.batchOf(piece)) continue;
       const own = ray.clone().applyMatrix4(new Matrix4().copy(this.homeOf(piece)).invert());
       const box = this.boxOf(piece);
       const entry = box.containsPoint(own.origin) ? own.origin : own.intersectBox(box, new Vector3());
@@ -78,16 +81,18 @@ export class Rays {
 
   /** A piece as a geometry of its own, in metres in its part. */
   geometryOf(piece: number): BufferGeometry {
-    const { values, width, corners, firstPlace, firstCorner } = this.triangles;
     const { middle, step } = this.shapeOf(piece);
-    const [from, many] = [firstPlace[piece], Math.max(firstPlace[piece + 1] - firstPlace[piece], 1)];
+    const there = this.batchOf(piece);
+    const { width, triangles: { values, corners, firstPlace, first } } = there?.batch ?? { width: 1, triangles: NOTHING };
+    const own = there?.own ?? 0;
+    const [from, many] = [firstPlace[own], Math.max(firstPlace[own + 1] - firstPlace[own], 1)];
     const [places, ways] = [new Float32Array(many * 3), new Float32Array(many * 3)];
     for (let i = 0; i < many; i++) {
       const at = (from + i) * width;
       for (let k = 0; k < 3; k++) places[i * 3 + k] = middle[k] + (values[at + k] ?? 0) * step;
       unfold((values[at + 4] ?? 0) / 32767, (values[at + 5] ?? 0) / 32767).toArray(ways, i * 3);
     }
-    const index = corners.slice(firstCorner[piece], firstCorner[piece + 1]).map((corner) => corner - from);
+    const index = corners.slice(first[own], first[own + 1]).map((corner) => corner - from);
     return new BufferGeometry()
       .setAttribute('position', new BufferAttribute(places, 3))
       .setAttribute('normal', new BufferAttribute(ways, 3))

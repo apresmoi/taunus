@@ -21,7 +21,9 @@ const NO_LIGHT_YET = 0.55; // how much of the light reaches something of which t
 /** The numbers for a piece: six times four. */
 export const NUMBERS = 6;
 /** How many areas of the bodywork can have a colour of their own. */
-export const ZONES = 8;
+export const ZONES = 7;
+/** Beside these, as one more of them: whether what of it faces a wheel lies under tar. */
+export const TARRED = 2 ** ZONES;
 
 export interface Look {
   color: Color;
@@ -36,7 +38,7 @@ export interface Look {
   photo: number | null;
   /** Which relief it has, how often that fits into a metre, and how steep it is. */
   relief: [kind: number, perMetre: number, steepness: number] | null;
-  /** Which of these areas show on it, as a sum of powers of two. */
+  /** Which of these areas show on it, as a sum of powers of two, and TARRED. */
   zones: number;
   /** Whether it is in the cabin, where the eye gets used to the dark. */
   indoors: boolean;
@@ -140,13 +142,13 @@ export function makeSurface(uniforms: Record<string, IUniform>, { clear = false,
         return light.w == 0.0 && light.x == 0.0 ? vec4(facing, ${NO_LIGHT_YET}) : vec4(normalize(light.xyz - 0.5), light.w * light.w);
       }
       void main() {
-        vPiece = int(piece);
+        vPiece = NUMBER;
         mat3x4 home = homeOf(vPiece);
         vec3 facing = unfold(way);
         vPlace = placeIn(home, position);
         vWay = turnIn(home, facing);
         vec4 inPart = texelFetch(homes, ivec2(3, vPiece), 0);
-        vPart = position * (inPart.w < 0.0 ? length(homeOf(int(piece))[0].xyz) : inPart.w) + inPart.xyz;
+        vPart = position * (inPart.w < 0.0 ? length(homeOf(NUMBER)[0].xyz) : inPart.w) + inPart.xyz;
         ivec2 texel = texelOf(gl_VertexID);
         vec4 light = mix(known(texelFetch(before, texel, 0), facing), known(texelFetch(after, texel, 0), facing), blend);
         vLight = vec4(turnIn(home, light.xyz), light.w);
@@ -296,7 +298,26 @@ void main() {
       metalness = mix(metalness, min(metalness, ${PHOTO_METAL}), photo.a);
     }
   #endif
-  int zones = (bits >> 1) & 255;
+  int zones = (bits >> 1) & ${2 ** ZONES - 1};
+  bool isTarred = ((bits >> 1) & ${2 ** ZONES}) != 0;
+  if (isTarred) {
+    // The wheel houses, and of other sheets the side that a wheel throws its stones at. The fold around the arch stays in paint.
+    vec3 towards = vec3(sign(vPart.x) * 0.72, 0.28, sign(vPart.z) * 1.289) - vPart; // the middle of the wheel
+    vec3 facing = normalize(vWay) * side;
+    float under = (1.0 - smoothstep(0.47, 0.5, length(towards.yz))) * step(0.36, abs(vPart.x)) * (1.0 - smoothstep(0.772, 0.782, abs(vPart.x))) * smoothstep(-0.02, 0.02, dot(facing, towards));
+    if (under > 0.0) {
+      vec3 share = facing * facing;
+      share *= share;
+      share /= share.x + share.y + share.z;
+      vec4 coat = laidOver(0.0, vPart * 9.0, share, dx * 9.0, dy * 9.0);
+      float dirt = smoothstep(0.35, 0.8, laidOver(0.0, vPart * 1.7, share, dx * 1.7, dy * 1.7).w);
+      color = mix(color, mix(vec3(0.0135, 0.0132, 0.0128), vec3(0.052, 0.045, 0.036), 0.5 * dirt) * (0.75 + 0.5 * coat.w), under);
+      roughness = mix(roughness, 0.8, under);
+      metalness *= 1.0 - under;
+      shine.z *= 1.0 - under;
+      normal = normalize(normal - coat.xyz * 0.45 * under * smoothstep(0.06, 0.02, pixel * 9.0));
+    }
+  }
   for (int i = 0; zones > 0 && i < ${ZONES}; i++, zones >>= 1) {
     vec4 room = zoneRooms[i]; // metres above the road, and forwards from the middle between the wheels
     if ((zones & 1) == 1 && vPart.y > room.x && vPart.y < room.y && vPart.z > room.z && vPart.z < room.w && abs(vPart.x) >= zoneSides[i]) color = zoneColors[i];

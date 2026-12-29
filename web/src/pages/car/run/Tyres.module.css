@@ -1,0 +1,130 @@
+.tyres {
+  display: grid;
+  gap: 10px;
+  width: 300px;
+  max-width: 100%;
+  padding: 10px;
+}
+
+/* The car from above, with a number at each wheel */
+.plan {
+  display: grid;
+  grid-template: repeat(2, auto) / 1fr 66px 1fr;
+  gap: 14px 6px;
+  align-items: center;
+}
+
+.plan svg {
+  grid-area: 1 / 2 / 3 / 3;
+  height: 128px;
+  margin: auto;
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 1.5;
+}
+
+.plan button {
+  display: grid;
+  gap: 0;
+  height: auto;
+  padding: 6px 8px;
+  border: 1.5px solid var(--line);
+  text-align: center;
+}
+
+.plan button:nth-of-type(odd) {
+  grid-column: 1;
+}
+
+.plan button:nth-of-type(even) {
+  grid-column: 3;
+}
+
+.plan button::before {
+  display: none;
+}
+
+.plan [aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.plan strong {
+  font-size: 20px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan small {
+  font-size: 11px;
+  color: var(--quiet);
+}
+
+.gauge {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+}
+
+.gauge span {
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.gauge output {
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 4px 0;
+}
+
+/* Where Ford would have it */
+.gauge::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(8px + (100% - 16px) * var(--ford));
+  width: 2px;
+  height: 5px;
+  background: var(--quiet);
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.presets button {
+  justify-content: center;
+  height: 28px;
+  padding: 0 6px;
+  background: #ffffff14;
+}
+
+.presets button[data-on],
+.presets button[data-on]:hover {
+  color: var(--ink);
+  background: var(--text);
+}
+
+.tyres p {
+  min-height: 2.7em;
+  color: var(--quiet);
+}
+
+.look {
+  justify-content: center;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .presets button {
+    height: 36px;
+  }
+}

@@ -117,9 +117,9 @@ for trim in ["gt-sp", "gxl"]:
 extra("tail-blackout", blackout(), ["gt", "gt-sp"], "Satin black tail panel", "Panel negro satinado", "boot-lid")
 table["boot-badges"]["versions"] = ["gt", "gt-sp"]
 # [p] AR71 wing script and bright sports wheel finish
-p = Part()
-F.letters(p, "chrome", "SP", lambda uv: F.beside(uv * [-1, 1] + [0.786, 0.667]), 0.067, 0.028, 0.003, 0.002)
-for hand in ("left", "right"):
+for hand, way in (("left", -1), ("right", 1)):  # written backwards for the right, before it is mirrored
+    p = Part()
+    F.letters(p, "chrome", "SP", lambda uv: F.beside(uv * [way, 1] + [0.786, 0.667]), 0.067, 0.028, 0.003, 0.002)
     extra("sp-" + hand, p if hand == "left" else p.mirrored(), ["gt-sp"], "SP emblem", "Emblema SP")
 for k in list(nodes):
     if k.startswith("wheel-") and "nuts" not in k:

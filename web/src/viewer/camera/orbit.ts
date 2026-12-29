@@ -1,7 +1,7 @@
 // The camera of the whole-car page: it turns around whatever was grabbed, above the car or underneath.
 
 import { Box3, MathUtils, type PerspectiveCamera, Vector3 } from 'three';
-import { axes, easeInOut, FlyingCamera, type Rect, upright, type View } from './flying';
+import { axes, copyOf, easeInOut, FlyingCamera, middleOf, type Pose, type Rect, upright, type View } from './flying';
 import type { Steerable } from './input';
 
 const { clamp, degToRad } = MathUtils;
@@ -51,6 +51,24 @@ export class Orbit extends FlyingCamera implements Steerable {
     super.resize(width, height, area);
     if (this.atHome) this.jump(this.openingView());
     else if (this.frame) this.jump(this.frame());
+  }
+
+  /** Looks from where another one does, with the same lens, and flies on where that does. */
+  take(other: Orbit) {
+    const { goal, now, drawn, flight, field, atHome, flat, seated } = other;
+    Object.assign(this, { goal: copyOf(goal), now: copyOf(now), drawn, flight: flight && { ...flight }, field, atHome, flat, seated, frame: null, changed: true });
+  }
+
+  /** Whose view it had last. */
+  private seen: Pose | null = null;
+
+  /** Looks from where another one does, on a window of the same size, in the middle of what is free there. Returns whether that has moved. */
+  goWith({ drawn, area }: Orbit): boolean {
+    if (this.seen === drawn && !this.changed) return false;
+    this.seen = drawn;
+    this.changed = false;
+    this.apply({ ...drawn, center: middleOf(this.area).sub(middleOf(area)).add(drawn.center) });
+    return true;
   }
 
   /** Flies back to the opening view. */
@@ -132,6 +150,13 @@ export class Orbit extends FlyingCamera implements Steerable {
     this.jump(view);
   }
 
+  /** Stands beside a ball that moves along with it, at once, and keeps that as large as what is free allows. */
+  standAt(target: Vector3, radius: number, side: Side, field: number) {
+    this.standBeside({ ...side, target, distance: 1 }, field);
+    this.frame = () => ({ ...this.goal, target, distance: this.distanceFor(radius, 1) });
+    this.jump(this.frame());
+  }
+
   /** How much is in view, as an angle across the longer side of the window. */
   setField(field: number) {
     this.field = clamp(field, NARROWEST, WIDEST);
@@ -158,6 +183,13 @@ export class Orbit extends FlyingCamera implements Steerable {
     this.frame = null;
     this.jump({ ...this.goal, ...side, target: center, distance: Math.min(this.distanceFor(radius, share), farthest) });
     this.fly(0.8, easeInOut);
+  }
+
+  /** The same for as much as fits into what is free, also after that has changed. */
+  keepBall(target: Vector3, radius: number, side: Side) {
+    this.leaveMap();
+    this.goal = { ...this.goal, ...side };
+    this.show(() => ({ ...this.goal, target, distance: this.distanceFor(radius, 1) }));
   }
 
   /** Where the camera is once it has arrived. */

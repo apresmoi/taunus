@@ -125,4 +125,4 @@ export const loadTuning = perCar(async (car): Promise<Tuning> => {
     catalogue,
     steps: program.stages.flatMap((stage) => stage.steps),
   };
-});
+}, { isShared: true });

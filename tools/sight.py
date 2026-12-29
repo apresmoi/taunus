@@ -7,6 +7,9 @@ on the car close beside each other, for each direction from a few places near it
 from there. Glass lets them through. Writes sight.json beside the car's models.json: how many directions, as in evenly()
 of web/src/viewer/look/lamps.ts, and for each part the numbers of those from which it is seen, as bits of a number in base
 16. Parts that are seen from everywhere are left out.
+
+What somebody sees who stands beside the car comes first when the website loads it: web/pack.mjs packs that apart, and is
+told how much of the picture each part takes.
 """
 import json
 import re
@@ -23,6 +26,7 @@ CLOSE = 0.0055  # metres between the rays
 # Where to look from around each direction: so many degrees beside it, turned around it by so many, from so many metres
 PLACES = [(0, 0, 60), (8, 20, 4), (8, 110, 7), (8, 200, 4), (8, 290, 7)]
 CLEAR = re.compile(r"glass|clear")  # materials that one sees through, unless it is a mirror's
+BESIDE = -0.05, 0.75  # heights of the directions from which somebody looks who stands beside the car
 
 
 def ways():
@@ -57,8 +61,8 @@ def parts_of(folder):
 
 
 def seen_from(car, owner, many, middle, way):
-    """Which parts are seen from around a direction."""
-    found = np.zeros(many, bool)
+    """How many rays each part stops at most of those from around a direction."""
+    found = np.zeros(many, int)
     side = np.cross([0, 1, 0] if abs(way[1]) < 0.9 else [0, 0, 1], way)
     side /= np.linalg.norm(side)
     above = np.cross(way, side)
@@ -74,17 +78,18 @@ def seen_from(car, owner, many, middle, way):
         rays = middle + u.reshape(-1, 1) * across + v.reshape(-1, 1) * up - eye
         rays /= np.linalg.norm(rays, axis=1, keepdims=True)
         hit = car.ray.intersects_first(np.broadcast_to(eye, rays.shape).copy(), rays)
-        found[np.unique(owner[hit[hit >= 0]])] = True
+        found = np.maximum(found, np.bincount(owner[hit[hit >= 0]], minlength=many))
     return found
 
 
 def main(folder):
+    """Writes sight.json. Returns how many rays from beside the car end at each part."""
     pieces = list(parts_of(folder))
     clear = {name for name, _, places, _ in pieces if places is None}
     names = sorted({name for name, _, places, _ in pieces if places is not None})
     number = {name: i for i, name in enumerate(names)}
     versions = sorted({version for _, only, _, _ in pieces for version in only or ()}) or [None]
-    seen = np.zeros((len(names), WAYS), bool)
+    seen = np.zeros((len(names), WAYS), int)
     for version in versions:  # what one of them has could hide what is open to view on another
         points, faces, owner, count = [], [], [], 0
         for name, only, places, triangles in pieces:
@@ -99,12 +104,15 @@ def main(folder):
         car.ray.intersects_first(np.array([[0.0, 9, 0]]), np.array([[0.0, -1, 0]]))  # makes it ready
         with ThreadPoolExecutor(6) as workers:
             for i, found in enumerate(workers.map(lambda way: seen_from(car, owner, len(names), car.bounds.mean(0), way), ways())):
-                seen[found, i] = True
+                seen[:, i] = np.maximum(seen[:, i], found)
     bits = {name: sum(1 << int(i) for i in np.flatnonzero(row)) for name, row in zip(names, seen)}
     known = {name: f"{value:x}" for name, value in bits.items() if name not in clear and value.bit_count() < WAYS}
     text = json.dumps({"ways": WAYS, "parts": known})
     (folder / "sight.json").write_text(text)
     print(f"{HERE.name}: {len(known)} of {len(bits)} parts are hidden from somewhere, {sum(value == '0' for value in known.values())} from everywhere")
+    height = ways()[:, 1]
+    beside = seen[:, (height > BESIDE[0]) & (height < BESIDE[1])].sum(1)
+    return {name: int(rays) for name, rays in zip(names, beside)}
 
 
 if __name__ == "__main__":

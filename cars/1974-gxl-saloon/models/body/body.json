@@ -1566,6 +1566,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-front-left",
       "versions": [
         "l"
       ]
@@ -1603,6 +1604,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-front-right",
       "versions": [
         "l"
       ]
@@ -1640,6 +1642,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-rear-left",
       "versions": [
         "l"
       ]
@@ -1677,6 +1680,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-rear-right",
       "versions": [
         "l"
       ]

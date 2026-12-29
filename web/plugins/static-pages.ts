@@ -1,13 +1,16 @@
 // GitHub Pages only hands out files. So every address of the website gets one, in each language: the app's own
-// index.html, with what a search engine and those without scripts want to know about that address. 404.html is the same
-// again, for the few addresses that are not known here.
+// index.html, with what a search engine and those without scripts want to know about that address, and with all that the
+// page is going to need, so that a browser fetches it at once and not one after the other. 404.html is the same again, for
+// the few addresses that are not known here.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { MOVED, pagesOf, wordsOutside } from '../src/app/pages.ts';
 import { type Car, CONTENTS } from '../src/cars/types.ts';
+import type { Family } from '../src/data/family.ts';
 import { listCars } from './cars.ts';
+import { marksOf } from './marks.ts';
 import { type Lang, readWords } from './words.ts';
 
 interface Page {
@@ -19,6 +22,8 @@ interface Page {
   text?: string[];
   /** Where the same is said, if that is the address to remember. */
   same?: string;
+  /** The car that it shows in 3D, if it does. */
+  shows?: Car;
 }
 
 const LONGEST = 300; // letters of a description
@@ -41,8 +46,11 @@ export function staticPages(lang: Lang): Plugin {
       const { about: general, needsScripts } = wordsOutside(say);
       const root = lang === 'es' ? base : base.replace(/en\/$/, '');
       const addressOf = (path: string, one: Lang) => `${process.env.SITE ?? ''}${root}${one === 'en' ? 'en/' : ''}${path && `${path}/`}`;
-      const draw = ({ path, title, about = '', text = [], same = path }: Page) =>
-        shell
+      const marks = marksOf(join(web, 'public'));
+      const needs = (page: Page) => [...codeFor(page, bundle).map((file) => `<link rel="modulepreload" crossorigin href="${base}${file}">`), ...filesFor(page, web, lang).map((file) => `<link rel="preload" as="fetch" crossorigin href="${root}${file}${marks[file] ? `?${marks[file]}` : ''}">`)];
+      const draw = (page: Page) => {
+        const { path, title, about = '', text = [], same = path } = page;
+        return shell
           .replace(`${base}icon.svg`, `${root}icon.svg`)
           .replace(/<html[^>]*>/, `<html lang="${lang === 'es' ? 'es-AR' : 'en'}">`)
           .replace(/<title>.*?<\/title>/, () =>
@@ -56,10 +64,14 @@ export function staticPages(lang: Lang): Plugin {
           .replace('<div id="app"></div>', () => {
             const read = [`<h1>${plain(title)}</h1>`, ...[about, ...text].filter(Boolean).map((one) => `<p>${plain(one)}</p>`)].join('');
             return `<div id="app"></div>\n    <noscript>${read}<p>${plain(needsScripts)}</p></noscript>`;
-          });
+          })
+          .replace(/\n\s*<\/head>/, (end) => needs(page).map((one) => `\n    ${one}`).join('') + end);
+      };
       const cars = listCars(web, lang);
-      const pages = cars.flatMap((car) => pagesAbout(web, car, lang, say));
-      const home: Page = { path: '', title: `Ford Taunus · ${say('3D car')}`, about: general };
+      const family: Family = JSON.parse(readFileSync(join(web, 'public/family.json'), 'utf8'));
+      const names = family.lines.map((line) => line.name).join(', ');
+      const pages = cars.flatMap((car) => pagesAbout(web, car, lang, say, family));
+      const home: Page = { path: '', title: `Ford ${names} · ${say('3D car')}`, about: general, shows: cars.length === 1 || cars[0].first ? cars[0] : undefined };
       app.source = draw(home);
       for (const page of new Map(pages.map((one) => [one.path, one])).values()) {
         this.emitFile({ type: 'asset', fileName: `${page.path}/index.html`, source: draw(page) });
@@ -69,13 +81,47 @@ export function staticPages(lang: Lang): Plugin {
   };
 }
 
+/** The pages that show the car in 3D, by what comes after it in their addresses. */
+const IN_3D = ['', 'run', 'plans', 'diagnose', 'yours', 'compare', 'microphones', 'versus', 'models'];
+
+/** The code of a page, beside what every page has. */
+function codeFor({ path, shows }: Page, bundle: Record<string, { type: string }>): string[] {
+  const chunks = Object.values(bundle).filter(({ type }) => type === 'chunk') as unknown as { fileName: string; facadeModuleId: string | null; imports: string[]; isEntry: boolean }[];
+  const [, about = ''] = path.split('/');
+  const own = shows ? ['src/pages/car/index.ts', ...(about === 'models' ? ['src/pages/car/showroom/Showroom.tsx'] : []), ...(about === 'versus' ? ['src/pages/car/versus/Versus.tsx'] : [])] : [`src/pages/${about}/index.ts`];
+  const known = new Set<string>(chunks.filter(({ isEntry }) => isEntry).flatMap(({ fileName, imports }) => [fileName, ...imports]));
+  const wanted: string[] = [];
+  const take = (name: string) => {
+    if (known.has(name)) return;
+    known.add(name);
+    wanted.push(name);
+    chunks.find(({ fileName }) => fileName === name)?.imports.forEach(take);
+  };
+  chunks.filter(({ facadeModuleId }) => own.some((file) => facadeModuleId?.endsWith(file))).forEach(({ fileName }) => take(fileName));
+  return wanted;
+}
+
+/** The files without which one can't see the car. */
+function filesFor({ path, shows: car }: Page, web: string, lang: Lang): string[] {
+  if (!car) return [];
+  const folder = `cars/${car.id}/${car.has.ownModels ? 'private/models' : 'models'}`;
+  const isShowroom = path.split('/')[1] === 'models';
+  const folders = [folder, ...(car.base ? [`cars/${car.base}/models`] : []), ...(isShowroom && car.first ? [`cars/${car.id}/models/sold`] : [])];
+  return [
+    lang === 'es' ? 'family.es.json' : 'family.json',
+    ...folders.flatMap((one) => ['models.json', 'shapes.json', 'far-first.mesh'].map((file) => `${one}/${file}`)),
+    `${folder}/sight.json`,
+    ...(car.has.plans ? [`${folder}/apart.json`] : []),
+  ].filter((file) => existsSync(join(web, 'public', file)));
+}
+
 function sayIn(web: string, lang: Lang): (text: string) => string {
   const words = lang === 'es' ? readWords(web) : {};
   return (text) => words[text] ?? text.split('|')[0];
 }
 
 /** Every address about a car: its pages, and what has an address of its own within them, such as a plan, a problem or a figure. */
-function pagesAbout(web: string, car: Car, lang: Lang, say: (text: string) => string): Page[] {
+function pagesAbout(web: string, car: Car, lang: Lang, say: (text: string) => string, family: Family): Page[] {
   const { id, base, has } = car;
   const spanish = lang === 'es';
   const read = (file: string, of = id) => {
@@ -84,13 +130,26 @@ function pagesAbout(web: string, car: Car, lang: Lang, say: (text: string) => st
     return JSON.parse(readFileSync(spanish && existsSync(translated) ? translated : place, 'utf8'));
   };
   const named = ({ name, es }: { name: string; es?: string }) => (spanish && es ? es : name);
+  const group = family.versions.find((one) => one.car === id)?.group;
+  const line = family.lines.find((one) => one.id === family.groups.find((entry) => entry.id === group)?.line);
+  const aboutCar = line ? (spanish ? line.text_es : line.text) : wordsOutside(say).about;
   const whose = `${car.name}, ${car.year}`;
+  const range = family.lines.map((one) => `${one.name} ${one.years}. ${spanish ? one.text_es : one.text}`).join(' ');
   const pages: Page[] = pagesOf(car, say)
     .filter(({ at }) => !at)
     .flatMap(({ path, name, parts = [] }) => [{ path, name }, ...parts])
-    .map(({ path, name }) => ({ path, title: path ? `${name} · ${whose}` : `${whose} · ${name}`, about: wordsOutside(say).about, same: base && [base, path].filter(Boolean).join('/') }));
-  const add = (path: string, title: string, about?: string, text?: string[]) => pages.push({ path, title: `${title} · Ford Taunus`, about, text, same: base && `${base}/${path}` });
+    .map(({ path, name }) => ({
+      path,
+      title: path === 'models' ? `${say('Models')} · Ford ${family.lines.map((one) => one.name).join(', ')}` : path ? `${name} · ${whose}` : `${whose} · ${name}`,
+      about: path === 'models' ? range : aboutCar,
+      same: base && [base, path].filter(Boolean).join('/'),
+    }));
+  const add = (path: string, title: string, about?: string, text?: string[]) => pages.push({ path, title: `${title} · Ford ${line?.name ?? car.name}`, about, text, same: base && `${base}/${path}` });
 
+  if (has.tuning) {
+    const program = read(CONTENTS.tuning, base);
+    add('tune', `${say('Tune-up')} · ${say('2.3 SP · Two-barrel Solex')}`, program.intro[0], program.stages.map((stage: { title: string }) => stage.title));
+  }
   if (has.plans) {
     const { plans, units, parts } = read(has.ownModels ? 'private/models/apart.json' : CONTENTS.plans);
     const names = new Map<string, string>(read(has.ownModels ? CONTENTS.ownModels : CONTENTS.models).parts.map((part: { group: string; node: string; name: string }) => [`${part.group}:${part.node}`, named(part)]));
@@ -117,7 +176,7 @@ function pagesAbout(web: string, car: Car, lang: Lang, say: (text: string) => st
     const { lines, changes } = read(CONTENTS.alignment);
     for (const thing of [...lines, ...changes]) add(`compare/${thing.id}`, thing.title ?? thing.name);
   }
-  return pages.map((page) => ({ ...page, path: [id, page.path].filter(Boolean).join('/') }));
+  return pages.map((page) => ({ ...page, path: [id, page.path].filter(Boolean).join('/'), ...(IN_3D.includes(page.path.split('/')[0]) && { shows: car }) }));
 }
 
 function shortened(text: string): string {

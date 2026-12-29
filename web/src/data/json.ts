@@ -1,7 +1,8 @@
 import { LANG, speak } from '../lang';
+import { fetchFile } from './files';
 
 export async function loadJson<T>(url: string): Promise<T> {
-  const response = await fetch(url);
+  const response = await fetchFile(url);
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
   return response.json();
 }

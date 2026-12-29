@@ -41,7 +41,7 @@ export interface SearchWords {
   parts: Record<string, number>;
 }
 
-export const loadSearchWords = perCar(async (car): Promise<SearchWords> => (car.has.search ? loadTexts(fileOf(car, 'search/search.json')) : { entries: [], parts: {} }));
+export const loadSearchWords = perCar(async (car): Promise<SearchWords> => (car.has.search ? loadTexts(fileOf(car, 'search/search.json')) : { entries: [], parts: {} }), { isShared: true });
 
 /** `node` is the part's in the 3D models, if it has one. A part without words is searched by its Spanish name. */
 export function wordsFor({ entries, parts }: SearchWords, { group, node, id, ...named }: { group?: string; node?: string; id: string } & Named): SearchEntry {

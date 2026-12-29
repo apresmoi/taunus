@@ -1,0 +1,40 @@
+.now {
+  position: fixed;
+  top: 24%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.now span {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 18px;
+  background: var(--panel);
+  animation: now 2.6s both;
+}
+
+.now strong {
+  margin-right: 6px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+@keyframes now {
+  0% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  8%,
+  80% {
+    opacity: 1;
+    translate: none;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

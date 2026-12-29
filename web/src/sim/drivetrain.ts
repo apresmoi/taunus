@@ -79,6 +79,17 @@ export class Drivetrain {
     for (const shaft of [this.mesh, this.propellerShaft, this.crown, this.halves]) shaft.twist = shaft.torque = shaft.impact = 0;
   }
 
+  /** Turns along with wheels that are turning already, in this gear, or in the highest one if it has not so many. */
+  goAlong(wheelSpeed: number, gear: number) {
+    const { ratios, axle } = this.spec;
+    this.stop();
+    this.gear = this.target = Math.min(gear, ratios.length - 2);
+    this.delay = 0;
+    this.carrier = wheelSpeed;
+    this.pinion = this.output = wheelSpeed * axle;
+    this.input = this.output * ratios[this.gear + 1];
+  }
+
   get wheelTorque() {
     return this.halves.torque * 0.5;
   }

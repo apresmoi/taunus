@@ -7,6 +7,22 @@
   background: var(--background);
 }
 
-:global([data-calm]) .page canvas {
+:global([data-calm]) .page > div:first-child * {
   cursor: none;
+}
+
+/* Something is under way, but not in anybody's way. */
+.next {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+}
+
+.next div {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: scale 0.15s;
 }

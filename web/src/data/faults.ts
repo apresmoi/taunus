@@ -47,7 +47,7 @@ const lost = (value: number) => percent(1 - value);
 /** What is right at 0, and off to either side of it by an amount that is said without its sign. */
 const sideOf = (value: number, above: (amount: string) => string, below: (amount: string) => string, right: string) => (value ? (value > 0 ? above : below)(figure(Math.abs(value), Number.isInteger(value) ? 0 : 2)) : right);
 const millimetres = (decimals: number) => (value: number) => `${figure(value, decimals)} mm`;
-const four = (value: number, which: number, sound = 0) => [0, 1, 2, 3].map((i) => (i === which ? value : sound)) as [number, number, number, number];
+const four = <Sound = number>(value: number, which: number, sound = 0 as Sound) => [0, 1, 2, 3].map((i) => (i === which ? value : sound)) as [number | Sound, number | Sound, number | Sound, number | Sound];
 const share = { from: 0, to: 1, step: 0.05, sound: 0, say: percent };
 const left = { from: 0, to: 1, step: 0.05, sound: 1, say: lost };
 
@@ -313,7 +313,7 @@ const KINDS = localised<FaultKind>([
     id: 'tyre', area: AREAS.running, name: 'Pressure in a tyre', es: 'presión de una cubierta', problem: 'pulls-to-side', one: 'wheel',
     signs: t('It sinks onto its shoulders, gets hot, drags to its side and floats in bends.'),
     amount: { from: 0, to: 3.5, step: 0.05, sound: 1.8, begin: 0.7, say: (value) => t('{n} bar ({psi} psi)', { n: figure(value, 2), psi: figure(value * 14.504) }) },
-    put: (faults, value, which) => (faults.tyrePressure = four(value * 1e5, which, 1.8e5)),
+    put: (faults, value, which) => (faults.tyrePressure = four(value * 1e5, which, null)),
   },
   {
     id: 'clutch', area: AREAS.running, name: 'Worn clutch', es: 'embrague gastado', problem: 'clutch-slips',

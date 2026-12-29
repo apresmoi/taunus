@@ -1,5 +1,5 @@
-// All pieces of the car as one mesh for each level of detail, so that a thousand of them are drawn as fast as one.
-// Where each piece is and how it looks are rows in two pictures, which the shaders read.
+// All pieces of the car as a handful of meshes, a few for each level of detail, so that a thousand of them are drawn as
+// fast as one. Where each piece is and how it looks are rows in two pictures, which the shaders read.
 
 import {
   BufferAttribute,
@@ -12,8 +12,7 @@ import {
   FloatType,
   Frustum,
   HalfFloatType,
-  InterleavedBuffer,
-  InterleavedBufferAttribute,
+  InstancedBufferAttribute,
   type IUniform,
   LineSegments,
   Matrix4,
@@ -33,7 +32,8 @@ import { MAX_DENTS, type Dent } from '../../sim/shell';
 import { CORNERS, fold, unfold } from '../look/corners';
 import type { Casters, Light } from '../look/light';
 import { type Extra, type Look, makeSurface, NUMBERS, numbersOf, PLAIN } from '../look/surface';
-import { type Corners, FAR, MID, type Shape, type Triangles } from './pack';
+import { type Batch, FAR, MID, type Shape } from './pack';
+import type { Corners } from './unpack';
 
 /** Where a piece is drawn: not at all, solid, as clear as glass, or only as a veil. */
 export type Pass = 'off' | 'solid' | 'clear' | 'veil';
@@ -95,21 +95,28 @@ class Stretches<Thing extends Mesh<BufferGeometry, ShaderMaterial> | LineSegment
 }
 
 type Meshes = Stretches<Mesh<BufferGeometry, ShaderMaterial>>;
+type Lines = Stretches<LineSegments<BufferGeometry, ShaderMaterial>>;
 
-interface Level {
-  triangles: Triangles;
-  /** All of its triangles. What is drawn of them shares this. */
+/** Pieces of this car that come from one file. */
+interface Bunch {
+  batch: Batch;
+  /** The number of its first piece. The file counts them from 0. */
+  start: number;
+  /** Its corners for the light, and all of its triangles. What is drawn of them shares these. */
+  places: BufferGeometry;
   geometry: BufferGeometry;
   /** The number that the light knows it by. */
   number: number;
   /** In the order of the passes, from solid on. */
   runs: [solid: Meshes, clear: Meshes, veil: Meshes];
+  /** What of it throws shadows, and its edges. */
+  casting: Meshes | null;
+  edges: Lines | null;
 }
 
 export interface CrowdOptions {
   /** Of each piece. */
   shapes: Shape[];
-  painted: boolean;
   /** How far each level, and what throws shadows, may be from the real shapes, in metres. */
   errors: number[];
   shadeError: number;
@@ -118,8 +125,8 @@ export interface CrowdOptions {
 }
 
 export class Crowd {
-  /** The level that the last picture would have liked for something in it, if that is not there yet. */
-  wanted: number | null = null;
+  /** The levels that the last picture would have liked for something in it but that are not there yet, each with the share that it is in. */
+  readonly wanted = new Set<string>();
   readonly rows: { homes: { value: DataTexture }; looks: { value: DataTexture } };
 
   private readonly many: number;
@@ -137,9 +144,9 @@ export class Crowd {
   private readonly extras = new Set<Extra>();
   /** Where the middles of the pieces are, and how far they reach. */
   private readonly balls: Float32Array;
-  private readonly levels: (Level | undefined)[] = [];
-  private casting: Meshes | null = null;
-  private edges: Stretches<LineSegments<BufferGeometry, ShaderMaterial>> | null = null;
+  private readonly bunches: Bunch[] = [];
+  /** At each level the bunch that a piece is in, once that is loaded. */
+  private readonly where: (Bunch | undefined)[][];
   private readonly veil: ShaderMaterial;
   private readonly edge: ShaderMaterial;
   private readonly number: ShaderMaterial;
@@ -158,6 +165,7 @@ export class Crowd {
     this.edged = new Uint8Array(this.many);
     this.sawn = new Uint8Array(this.many);
     this.balls = new Float32Array(this.many * 4);
+    this.where = options.errors.map(() => new Array(this.many));
     for (let piece = 0; piece < this.many; piece++) {
       const { step, half } = this.shapeOf(piece);
       this.homes.image.data![piece * 16 + 15] = step;
@@ -181,7 +189,7 @@ export class Crowd {
         ${passed}
         ${CORNERS}
         void main() {
-          vPiece = int(piece);
+          vPiece = NUMBER;
           vColor = texelFetch(looks, ivec2(0, vPiece), 0);
           vEdge = texelFetch(looks, ivec2(4, vPiece), 0).w;
           gl_Position = projectionMatrix * viewMatrix * vec4(placeIn(homeOf(vPiece), position), 1.0);
@@ -195,28 +203,28 @@ export class Crowd {
     return this.options.shapes[piece];
   }
 
-  /** Takes in the triangles of one more level. Returns what the scene has to draw from now on. */
-  add(level: number, triangles: Triangles, shade: Corners): Object3D[] {
-    const { painted, uniforms } = this.options;
-    const { values, width, corners, firstCorner } = triangles;
-    const buffer = new InterleavedBuffer(values, width);
+  /** Takes in some more pieces at a level. `start` is the number of the first one of their file. Returns what the scene has to draw from now on. */
+  add(batch: Batch, start: number): Object3D[] {
+    const { attributes, triangles: { firstPlace, first }, painted, level } = batch;
     const places = new BufferGeometry();
-    places.setAttribute('position', new InterleavedBufferAttribute(buffer, 3, 0));
-    places.setAttribute('piece', new InterleavedBufferAttribute(buffer, 1, 3));
-    places.setAttribute('way', new InterleavedBufferAttribute(buffer, 2, 4, true));
-    if (painted) places.setAttribute('spot', new InterleavedBufferAttribute(buffer, 2, 6, true));
-    const geometry = sharing(places).setIndex(new BufferAttribute(corners, 1));
+    Object.entries(attributes).forEach(([name, attribute]) => places.setAttribute(name, attribute));
+    // The same for all of its corners
+    places.setAttribute('start', new InstancedBufferAttribute(new Float32Array([start]), 1));
+    const geometry = sharing(places).setIndex(batch.index);
     const light = this.light();
-    const lit = { ...uniforms, ...this.rows, ...light.add(places, values.length / width), blend: light.blend };
-    const run = (material: ShaderMaterial, renderOrder: number) => new Stretches(Object.assign(new Mesh(sharing(geometry), material), { renderOrder }), firstCorner);
-    const runs: Level['runs'] = [run(makeSurface(lit, { painted }), 0), run(makeSurface(lit, { painted, clear: true }), 1), run(this.veil, 2)];
-    this.levels[level] = { triangles, geometry, number: this.levels.filter(Boolean).length, runs };
-    this.extras.forEach((extra) => this.define(extra, true, this.levels[level]!));
-    if (level === FAR) {
-      const all = sharing(places).setIndex(new BufferAttribute(shade.corners, 1));
-      this.casting = new Stretches(new Mesh(all, this.veil), shade.first);
-    }
+    const lit = { ...this.options.uniforms, ...this.rows, ...light.add(places, firstPlace.at(-1)!), blend: light.blend };
+    const run = (material: ShaderMaterial, renderOrder: number) => new Stretches(Object.assign(new Mesh(sharing(geometry), material), { renderOrder }), first);
+    const runs: Bunch['runs'] = [run(makeSurface(lit, { painted }), 0), run(makeSurface(lit, { painted, clear: true }), 1), run(this.veil, 2)];
+    const casting = batch.shade && new Stretches(new Mesh(sharing(places).setIndex(batch.shade.index), this.veil), batch.shade.first);
+    const bunch: Bunch = { batch, start, places, geometry, number: this.bunches.length, runs, casting, edges: null };
+    this.bunches.push(bunch);
+    for (let piece = 0; piece < firstPlace.length - 1; piece++) if (batch.has(piece)) this.where[level][start + piece] = bunch;
+    this.extras.forEach((extra) => this.define(extra, true, bunch));
     return runs.map(({ object }) => object);
+  }
+
+  has(extra: Extra): boolean {
+    return this.extras.has(extra);
   }
 
   /** Whether to read what only some cars have. */
@@ -224,10 +232,10 @@ export class Crowd {
     if (on === this.extras.has(extra)) return;
     if (on) this.extras.add(extra);
     else this.extras.delete(extra);
-    for (const level of this.levels) if (level) this.define(extra, on, level);
+    for (const bunch of this.bunches) this.define(extra, on, bunch);
   }
 
-  private define(extra: Extra, on: boolean, { runs }: Level) {
+  private define(extra: Extra, on: boolean, { runs }: Bunch) {
     for (const { object: { material } } of runs.slice(0, 2)) {
       if (on) material.defines[extra] = '';
       else delete material.defines[extra];
@@ -235,22 +243,25 @@ export class Crowd {
     }
   }
 
-  /** Takes in the edges, whose ends are corners of the middle level. */
-  addEdges({ corners, first }: Corners): Object3D {
-    const lines = new LineSegments(sharing(this.levels[MID]!.geometry).setIndex(new BufferAttribute(corners, 1)), this.edge);
+  /** Takes in the edges of a batch of the middle level, whose ends are corners of that. */
+  addEdges(batch: Batch, start: number, { corners, first }: Corners): Object3D {
+    const bunch = this.bunches.find((one) => one.batch === batch && one.start === start)!;
+    const lines = new LineSegments(sharing(bunch.geometry).setIndex(new BufferAttribute(corners, 1)), this.edge);
     lines.renderOrder = 3;
-    this.edges = new Stretches(lines, first);
+    bunch.edges = new Stretches(lines, first);
     return lines;
   }
 
-  trianglesOf(level: number): Triangles | undefined {
-    return this.levels[level]?.triangles;
+  /** The batch that a piece is in at a level, and its number there. */
+  batchOf(level: number, piece: number): { batch: Batch; own: number } | undefined {
+    const bunch = this.where[level][piece];
+    return bunch && { batch: bunch.batch, own: piece - bunch.start };
   }
 
-  /** Whether a level is there, with light on it. */
-  has(level: number): boolean {
-    const there = this.levels[level];
-    return there !== undefined && this.light().isLit(there.number);
+  /** The bunch that a piece can be drawn from at a level. Without light only the first one can be shown. */
+  private readyAt(level: number, piece: number): Bunch | undefined {
+    const bunch = this.where[level][piece];
+    return bunch && (level === FAR || this.light().isLit(bunch.number)) ? bunch : undefined;
   }
 
   setDents(dents: Dent[], front: number) {
@@ -335,23 +346,20 @@ export class Crowd {
     return PASSES[this.passes[piece]];
   }
 
-  private readonly solids: { piece: number; level: number; away: number }[] = [];
+  private readonly solids: { piece: number; bunch: Bunch; away: number }[] = [];
   private readonly frustum = new Frustum();
   private readonly ball = new Sphere();
 
   /** Picks what to draw for a camera, and how finely. `high` is how many pixels the picture has from top to bottom. */
   choose(camera: PerspectiveCamera, high: number) {
-    const { frustum, ball, balls, passes, levels, edges, options: { errors } } = this;
+    const { frustum, ball, balls, passes, bunches, options: { errors, shapes } } = this;
     frustum.setFromProjectionMatrix(new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     const eye = camera.matrixWorld.elements;
     const focal = (camera.projectionMatrix.elements[5] * high) / 2;
-    const lists = [...levels.flatMap((level) => level?.runs ?? []), ...(edges ? [edges] : [])];
-    for (const list of lists) list.clear();
-    this.wanted = null;
-    // Without light a level can't be shown, except for the first.
-    const there = errors.map((_, level) => level === FAR || this.has(level));
-    const [, clear, veil] = levels[there[MID] ? MID : FAR]!.runs;
-    const seenThrough: { piece: number; away: number }[] = [];
+    const all = bunches.flatMap(({ runs, edges }): (Meshes | Lines)[] => (edges ? [...runs, edges] : runs));
+    for (const run of all) run.clear();
+    this.wanted.clear();
+    const seenThrough: { piece: number; bunch: Bunch; away: number }[] = [];
     const isHidden = this.hiding(new Vector3().setFromMatrixPosition(camera.matrixWorld));
     this.solids.length = 0;
     for (let piece = 0; piece < this.many; piece++) {
@@ -363,36 +371,46 @@ export class Crowd {
       if (!frustum.intersectsSphere(ball)) continue;
       const away = Math.hypot(balls[at] - eye[12], balls[at + 1] - eye[13], balls[at + 2] - eye[14]);
       if (away > NEAR + ball.radius && isHidden(piece, ball.center)) continue;
-      if (this.edged[piece]) edges?.add(piece);
-      if (pass === VEIL) veil.add(piece);
-      else if (pass === CLEAR) seenThrough.push({ piece, away });
-      else {
+      const middle = this.readyAt(MID, piece) ?? this.readyAt(FAR, piece);
+      if (this.edged[piece]) this.where[MID][piece]?.edges?.add(piece - this.where[MID][piece]!.start);
+      if (pass === VEIL) middle?.runs[2].add(piece - middle.start);
+      else if (pass === CLEAR) {
+        if (middle) seenThrough.push({ piece, bunch: middle, away });
+      } else {
         const pixel = Math.max(away - ball.radius, camera.near) / focal; // metres
         let level = errors.findIndex((error) => error <= pixel * EXACT);
         if (level < 0) level = errors.length - 1;
         // The paint on its cut has to fit to it, and is found on this one.
         if (this.sawn[piece]) level = MID;
-        if (!there[level]) this.wanted = Math.max(this.wanted ?? FAR, level);
-        while (!there[level]) level--;
-        this.solids.push({ piece, level, away: away - ball.radius });
+        if (!this.where[level][piece]) this.wanted.add(`${level} ${shapes[piece].share}`);
+        let bunch = this.readyAt(level, piece);
+        while (!bunch && level > FAR) bunch = this.readyAt(--level, piece);
+        if (bunch) this.solids.push({ piece, bunch, away: away - ball.radius });
       }
     }
     // What is nearer hides more, so it comes first: nothing is painted twice. Beside each other they are drawn in one go.
     this.solids.sort((one, other) => Math.floor(one.away / BAND) - Math.floor(other.away / BAND) || one.piece - other.piece);
-    for (const { piece, level } of this.solids) levels[level]!.runs[0].add(piece);
-    // One sees through what is nearer, so it comes last.
+    for (const { piece, bunch } of this.solids) bunch.runs[0].add(piece - bunch.start);
+    // One sees through what is nearer, so it comes last, and the bunch that reaches nearest after the others.
     seenThrough.sort((one, other) => other.away - one.away);
-    for (const { piece } of seenThrough) clear.add(piece);
-    for (const list of lists) list.finish();
+    seenThrough.forEach(({ piece, bunch }, i) => {
+      bunch.runs[1].add(piece - bunch.start);
+      bunch.runs[1].object.renderOrder = 1 + i / this.many;
+    });
+    for (const run of all) run.finish();
   }
 
   /** What throws shadows now: everything that is solid. */
   casters(): Casters {
-    const { passes, casting } = this;
-    casting!.clear();
-    for (let piece = 0; piece < this.many; piece++) if (passes[piece] === SOLID) casting!.add(piece);
-    casting!.finish();
-    return { mesh: casting!.object, error: this.options.shadeError };
+    const { passes } = this;
+    const meshes = this.bunches.flatMap(({ casting, start, batch }) => {
+      if (!casting) return [];
+      casting.clear();
+      for (let own = 0; own < batch.triangles.firstPlace.length - 1; own++) if (passes[start + own] === SOLID) casting.add(own);
+      casting.finish();
+      return casting.many ? [casting.object] : [];
+    });
+    return { meshes, error: this.options.shadeError };
   }
 
   /**
@@ -400,17 +418,20 @@ export class Crowd {
    * each, and gives a function that writes new ones. What comes back does that for an angle, and shows them.
    */
   bend(level: number, piece: number, prepare: (places: Float32Array, ways: Float32Array) => (angle: number, places: Float32Array, ways: Float32Array) => void): (angle: number) => void {
-    const { geometry, triangles: { values, width, firstPlace } } = this.levels[level]!;
+    const { batch, own } = this.batchOf(level, piece)!;
+    const { data, width, unbent, triangles: { values, firstPlace } } = batch;
     const { middle, step } = this.shapeOf(piece);
-    const [from, many] = [firstPlace[piece], firstPlace[piece + 1] - firstPlace[piece]];
+    const [from, many] = [firstPlace[own], firstPlace[own + 1] - firstPlace[own]];
+    // Another car may have bent it before.
+    const straight = unbent.get(own) ?? values.slice(from * width, (from + many) * width);
+    unbent.set(own, straight);
     const [places, ways] = [new Float32Array(many * 3), new Float32Array(many * 3)];
     for (let i = 0; i < many; i++) {
-      const at = (from + i) * width;
-      for (let k = 0; k < 3; k++) places[i * 3 + k] = middle[k] + values[at + k] * step;
-      unfold(values[at + 4] / 32767, values[at + 5] / 32767).toArray(ways, i * 3);
+      const at = i * width;
+      for (let k = 0; k < 3; k++) places[i * 3 + k] = middle[k] + straight[at + k] * step;
+      unfold(straight[at + 4] / 32767, straight[at + 5] / 32767).toArray(ways, i * 3);
     }
     const run = prepare(places.slice(), ways.slice());
-    const { data } = geometry.getAttribute('position') as InterleavedBufferAttribute;
     const way = new Vector3();
     return (angle) => {
       run(angle, places, ways);
@@ -432,9 +453,9 @@ export class Crowd {
     const { picture, stage, number } = this;
     picture.setSize(width, height);
     this.choose(camera, fine);
-    const shown = this.levels.flatMap((level) => (level?.runs[0].many ? [level.runs[0].object] : []));
+    const shown = this.bunches.flatMap(({ runs: [solid] }) => (solid.many ? [solid.object] : []));
     const parents = shown.map(({ parent }) => parent!);
-    stage.add(...shown);
+    for (const mesh of shown) stage.add(mesh);
     stage.overrideMaterial = number;
     const [color, alpha] = [renderer.getClearColor(new Color()), renderer.getClearAlpha()];
     renderer.setClearColor(0x000000, 0);
@@ -451,12 +472,18 @@ export class Crowd {
   /** Draws everything solid with another material into a picture, however far away it is, or only what is sawn open. */
   drawSolid(renderer: WebGLRenderer, camera: Camera, material: ShaderMaterial, target: WebGLRenderTarget, onlySawn = false) {
     const { stage, passes, sawn } = this;
-    const [solid] = (this.has(MID) ? this.levels[MID] : this.levels[FAR])!.runs;
-    solid.clear();
-    for (let piece = 0; piece < this.many; piece++) if (passes[piece] === SOLID && (!onlySawn || sawn[piece])) solid.add(piece);
-    solid.finish();
-    const parent = solid.object.parent!;
-    stage.add(solid.object);
+    const drawn = new Set<Bunch>();
+    for (const { runs: [solid] } of this.bunches) solid.clear();
+    for (let piece = 0; piece < this.many; piece++) {
+      const bunch = passes[piece] === SOLID && (!onlySawn || sawn[piece]) ? (this.readyAt(MID, piece) ?? this.readyAt(FAR, piece)) : undefined;
+      if (!bunch) continue;
+      bunch.runs[0].add(piece - bunch.start);
+      drawn.add(bunch);
+    }
+    const shown = [...drawn].map(({ runs: [solid] }) => solid);
+    for (const run of shown) run.finish();
+    const parents = shown.map(({ object }) => object.parent!);
+    for (const { object } of shown) stage.add(object);
     stage.overrideMaterial = material;
     const [color, alpha] = [renderer.getClearColor(new Color()), renderer.getClearAlpha()];
     renderer.setClearColor(0x000000, 0);
@@ -465,14 +492,23 @@ export class Crowd {
     renderer.render(stage, camera);
     renderer.setRenderTarget(null);
     renderer.setClearColor(color, alpha);
-    parent.add(solid.object);
+    shown.forEach(({ object }, i) => parents[i].add(object));
   }
 
   dispose() {
-    for (const level of this.levels) level?.geometry.dispose();
-    this.casting?.object.geometry.dispose();
+    for (const { places, geometry, runs, casting, edges } of this.bunches) {
+      for (const one of [places, geometry, ...[...runs, casting, edges].flatMap((run) => (run ? [run.object.geometry] : []))]) giveUp(one);
+      for (const run of runs) run.object.material.dispose();
+    }
     for (const thing of [this.homes, this.looks, this.picture, this.veil, this.edge, this.number]) thing.dispose();
   }
+}
+
+/** Forgets a geometry, but not its corners: other cars are drawn from these, too. */
+function giveUp(geometry: BufferGeometry) {
+  geometry.attributes = { start: geometry.attributes.start };
+  geometry.setIndex(null);
+  geometry.dispose();
 }
 
 /** Another geometry with the same corners, for a mesh that draws others of them. */

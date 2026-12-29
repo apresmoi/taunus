@@ -146,7 +146,7 @@ export class CabinViewer {
     if (!width || !height) return;
     this.photoArea = photoSpace(this.photoCovers, width, height);
     this.setSharp(this.sharp);
-    this.roam.resize(width, height, this.covers.freeOf(width, height));
+    this.roam.resize(width, height, this.covers.freeOf({ x: 0, y: 0, width, height }));
     const { photo, viewpoints } = this.state.getState();
     if (photo) this.state.setState({ photo: { ...photo, frame: this.fit(viewpoints[photo.index]) } });
     this.redraw = true;

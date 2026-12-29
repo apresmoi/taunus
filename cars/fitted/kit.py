@@ -6,6 +6,7 @@ side, y up, z forward, origin on the road midway between the wheels. `from kit i
 measurements of ../1983-gt-coupe/models/inside.
 """
 import json
+import re
 import struct
 import sys
 from dataclasses import dataclass, field
@@ -126,6 +127,53 @@ def body_mesh(car, *nodes, materials=()):
         faces.append(np.asarray(mesh.faces) + count)
         count += len(mesh.vertices)
     return Mesh(np.vstack(points), np.vstack(faces))
+
+
+BEHIND = 4          # mm that a panel stays behind the outer sheet
+SPLIT = 30          # and the longest side of its triangles where that has to be made sure
+
+
+@lru_cache
+def outside_of(car):
+    """What one sees of a car's doors and wings from outside, for rays."""
+    import trimesh
+    scene = scene_of(car)
+    names = {name for name in scene.graph.nodes if re.match(r"(driver|passenger|rear)-(door|fender)", name) and "window" not in name}
+    mesh = body_mesh(car, *names)
+    return trimesh.Trimesh(mesh.points, mesh.faces, process=False)
+
+
+def cut_small(points, faces):
+    """Triangles cut in two across their longest side until that is short enough, each with the number of the one that it was part of."""
+    origin = np.arange(len(faces))
+    while True:
+        corners = points[faces]
+        sides = np.linalg.norm(corners - np.roll(corners, -1, 1), axis=2)
+        if not (cut := sides.max(1) > SPLIT).any():
+            return points, faces, origin
+        a, b, c = np.take_along_axis(faces[cut], (sides[cut].argmax(1)[:, None] + (0, 1, 2)) % 3, 1).T
+        middle = len(points) + np.arange(len(a))
+        points = np.vstack([points, (points[a] + points[b]) / 2])
+        faces = np.vstack([faces[~cut], np.stack([a, middle, c], 1), np.stack([middle, b, c], 1)])
+        origin = np.concatenate([origin[~cut], origin[cut], origin[cut]])
+
+
+def kept_inside(car, mesh):
+    """A panel that does not come through the door of this car: those have a bowl for the handle and creases, and are not all as wide."""
+    points, faces, origin = cut_small(mesh.points, mesh.faces)
+    sides = np.sign(points[:, 0])
+    starts, ways = points * (0, 1, 1), np.zeros_like(points)
+    starts[:, 0], ways[:, 0] = sides * 1500, -sides
+    hits, rays, _ = outside_of(car).ray.intersects_location(starts, ways, multiple_hits=False)
+    most = np.full(len(points), np.inf)
+    most[rays] = np.abs(hits[:, 0]) - BEHIND
+    if not (beyond := np.abs(points[:, 0]) > most).any():
+        return mesh
+    points[beyond, 0] = (sides * most)[beyond]
+    split = np.isin(origin, origin[beyond[faces].any(1)])
+    a, b, c = points[faces[split]].transpose(1, 0, 2)
+    return Mesh(np.vstack([mesh.points, a, b, c]), np.vstack([mesh.faces[~np.isin(np.arange(len(mesh.faces)), origin[split])], np.arange(3 * len(a)).reshape(3, -1).T + len(mesh.points)]),
+                np.vstack([mesh.normals, *[unit(np.cross(b - a, c - a))] * 3]))
 
 
 def solid_list(shape, material):

@@ -41,7 +41,7 @@ export interface Circuit {
   sources: string[];
 }
 
-export const loadCircuits = perCar(async (car) => (car.has.circuits ? (await loadTexts<{ circuits: Circuit[] }>(fileOf(car, 'circuits/circuits.json'))).circuits : []));
+export const loadCircuits = perCar(async (car) => (car.has.circuits ? (await loadTexts<{ circuits: Circuit[] }>(fileOf(car, 'circuits/circuits.json'))).circuits : []), { isShared: true });
 
 /** The nodes of the 3D models that a step names itself. */
 export function nodesOf({ node, loom = [], nodes = [] }: Step): string[] {

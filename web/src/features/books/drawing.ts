@@ -220,7 +220,7 @@ export class Drawing implements Steerable {
   // Gestures, from input.ts
 
   grab(x: number, y: number) {
-    this.anchor = this.local(x, y);
+    this.anchor = { x, y };
     this.pinching = false;
     this.drags = [];
   }
@@ -231,7 +231,7 @@ export class Drawing implements Steerable {
   }
 
   pan(fromX: number, fromY: number, toX: number, toY: number) {
-    this.anchor = this.local(toX, toY);
+    this.anchor = { x: toX, y: toY };
     this.pinching = true;
     this.drag(toX - fromX, toY - fromY);
   }
@@ -248,7 +248,7 @@ export class Drawing implements Steerable {
   }
 
   private zoomInAt(x: number, y: number) {
-    this.anchor = this.local(x, y);
+    this.anchor = { x, y };
     this.follow = FLIGHT;
     if (this.goal.scale > CLOSEST * 0.7) this.reset();
     else this.zoomBy(2.2);
@@ -414,9 +414,9 @@ export class Drawing implements Steerable {
     this.canvas.style.cursor = spot ? 'pointer' : '';
   }
 
-  /** The number nearest to a point of the window, if one is close enough. */
-  private spotAt(clientX: number, clientY: number): Spot | null {
-    const point = this.local(clientX, clientY);
+  /** The number nearest to a point of the drawing, if one is close enough. */
+  private spotAt(atX: number, atY: number): Spot | null {
+    const point = { x: atX, y: atY };
     const { x, y, scale } = this.now;
     let nearest: Spot | null = null;
     let least = (RING / 2) * scale + (this.touched ? FINGER : 4);
@@ -430,11 +430,6 @@ export class Drawing implements Steerable {
       if (distance < least) [nearest, least] = [spot, distance];
     }
     return nearest;
-  }
-
-  private local(clientX: number, clientY: number): { x: number; y: number } {
-    const { left, top } = this.canvas.getBoundingClientRect();
-    return { x: clientX - left, y: clientY - top };
   }
 }
 

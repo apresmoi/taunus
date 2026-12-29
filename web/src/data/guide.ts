@@ -123,4 +123,4 @@ export class Guide {
 
 const NOTHING = { note: '', parts: [], problems: [] };
 
-export const loadGuide = perCar(async (car) => new Guide(car.has.guide ? await loadTexts(fileOf(car, 'guide/guide.json')) : NOTHING));
+export const loadGuide = perCar(async (car) => new Guide(car.has.guide ? await loadTexts(fileOf(car, 'guide/guide.json')) : NOTHING), { isShared: true });

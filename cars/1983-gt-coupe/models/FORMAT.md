@@ -66,7 +66,7 @@ The old source notes in the published drivetrain call this car's `shop` folder `
 - `id` is the same for equal parts on different corners or cylinders. Where the diagnosis guide has the part, use the guide's `id`: then a problem there lights the part up.
 - `catalogue` gives the page of the drawing (`docs/catalogue/pages`) and the number on it.
 - `exact` says where the size comes from: `manual`, `catalogue`, `scan` (measured in the photos or the scan), `drawing` (proportions of a drawing with a known size in it) or `estimated`.
-- `versions` names the versions of the car that have the part, if not all do. `lift` moves something thin off what it lies on, in metres, or the two show through each other.
+- `versions` names the versions of the car that have the part, if not all do. `like` is the part in whose place it is then, if its name does not begin with that one's: a `steel-wheel-front-left` turns and steers as the `wheel-front-left` does. `lift` moves something thin off what it lies on, in metres, or the two show through each other.
 - `moves` is what moves by itself within a part while the car runs, such as the needles of the instruments. In the model file the material of what moves has a mark behind an @, such as `orange plastic @speed`, and here that mark says how it moves: it turns `about` a line through `point`, right-handed, or goes `along` a way. `scale` has pairs of a reading and the angle or the way that belongs to it, and `drawn` is where it stands in the model. `web/src/viewer/car/works.ts` knows which reading belongs to which mark.
 - `explode` is how far the part moves, in metres, when the car is taken apart. `step` is the order in which it comes off, 1 first.
 - Left and right are the car's own: the driver sits on the left.

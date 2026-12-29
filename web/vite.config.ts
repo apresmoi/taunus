@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { cars } from './plugins/cars.ts';
+import { marks } from './plugins/marks.ts';
 import { staticPages } from './plugins/static-pages.ts';
 import { words } from './plugins/words.ts';
 
@@ -10,7 +11,7 @@ export default defineConfig(({ mode }) => {
   const lang = mode === 'en' ? 'en' : 'es';
   return {
     base: process.env.BASE ?? '/',
-    plugins: [react(), words(lang), cars(lang), staticPages(lang)],
+    plugins: [react(), words(lang), cars(lang), marks(), staticPages(lang)],
     // three.js alone is larger than Vite's default warning limit.
     build: { chunkSizeWarningLimit: 900 },
   };

@@ -43,6 +43,8 @@ export type Order =
   | { to: 'drive'; wishes: Wishes }
   /** Puts it down on the road, or for null in the workshop, whole again and with its engine running if it has run before. */
   | { to: 'go'; spot: Spot | null }
+  /** It becomes another version, wherever it is and while it runs. */
+  | { to: 'become'; version: string }
   /** Keeps the engine at so many revolutions with the pedal. Null gives that back to the driver. */
   | { to: 'hold'; rpm: number | null }
   | { to: 'break'; faults: Faults }

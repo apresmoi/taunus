@@ -24,6 +24,11 @@
   pointer-events: auto;
 }
 
+/* A list that is open lies over the wheel and the pedals for fingers. */
+.dock:has([aria-haspopup][aria-expanded='true']) {
+  z-index: 3;
+}
+
 .bar {
   display: flex;
   align-items: center;

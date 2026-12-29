@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { Running } from '../../../viewer/car/running';
+import { isStage } from '../Dock';
 
 const STILL = 2500; // milliseconds without the mouse
 const GOES = 1.5; // m/s
@@ -23,7 +24,7 @@ export function useCalm(running: Running, isWanted: boolean) {
       // With a button down it looks around. And a browser also tells of a mouse that rests, when something changes under it.
       if (pointerType === 'mouse' && !buttons && (movementX || movementY)) show();
     }, { signal });
-    window.addEventListener('pointerdown', ({ target }) => target instanceof HTMLCanvasElement && show(), { signal });
+    window.addEventListener('pointerdown', ({ target }) => isStage(target) && show(), { signal });
     window.addEventListener('keydown', ({ key }) => (key === 'Tab' || key === 'Escape') && show(), { signal });
     const unwatch = running.watch((sight) => {
       if ('calm' in dataset || performance.now() - last < STILL) return;

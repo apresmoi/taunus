@@ -35,8 +35,12 @@ export interface Taps {
   onHover: (x: number, y: number) => void;
 }
 
-/** Until the signal says stop. */
-export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, onDoubleTap, onHover }: Taps, signal: AbortSignal) {
+/** Until the signal says stop. All places are counted from the corner of `canvas`. */
+export function listen(canvas: HTMLElement, camera: Steerable, { onTap, onDoubleTap, onHover }: Taps, signal: AbortSignal) {
+  const at = ({ clientX, clientY }: MouseEvent): Point => {
+    const { left, top } = canvas.getBoundingClientRect();
+    return { x: clientX - left, y: clientY - top };
+  };
   const pointers = new Map<number, Point>();
   let gesture: 'press' | 'turn' | 'pan' | 'pinch' | null = null;
   let press = { x: 0, y: 0, time: 0, pans: false };
@@ -52,7 +56,7 @@ export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, on
   canvas.addEventListener('pointerdown', (event) => {
     if (pointers.size === 2) return;
     canvas.setPointerCapture(event.pointerId);
-    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    pointers.set(event.pointerId, at(event));
     if (event.pointerType !== 'mouse') lastTouch = event.timeStamp;
     if (pointers.size === 2) {
       const { x, y } = pinch();
@@ -60,7 +64,7 @@ export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, on
       gesture = 'pinch';
     } else {
       const pans = event.button !== 0 || event.shiftKey || event.ctrlKey || event.metaKey;
-      press = { x: event.clientX, y: event.clientY, time: event.timeStamp, pans };
+      press = { ...at(event), time: event.timeStamp, pans };
       gesture = 'press';
     }
   }, { signal });
@@ -68,10 +72,11 @@ export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, on
   canvas.addEventListener('pointermove', (event) => {
     const last = pointers.get(event.pointerId);
     if (!last) {
-      if (event.pointerType === 'mouse') onHover(event.clientX, event.clientY);
+      const { x, y } = at(event);
+      if (event.pointerType === 'mouse') onHover(x, y);
       return;
     }
-    const point = { x: event.clientX, y: event.clientY };
+    const point = at(event);
 
     if (gesture === 'pinch') {
       const before = pinch();
@@ -106,7 +111,8 @@ export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, on
     const tapped = gesture === 'press' && event.type === 'pointerup' && event.timeStamp - press.time < DOUBLE_TAP;
     gesture = null;
     if (!tapped) return;
-    const { clientX: x, clientY: y, timeStamp: time } = event;
+    const { x, y } = at(event);
+    const { timeStamp: time } = event;
     if (!press.pans) onTap(x, y);
     if (event.pointerType === 'mouse') return;
     if (time - lastTap.time < DOUBLE_TAP && Math.hypot(x - lastTap.x, y - lastTap.y) < 40) {
@@ -122,7 +128,8 @@ export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, on
   // Mouse double clicks follow the system's timing. Some browsers also send
   // this event after a double tap, which is already handled above.
   canvas.addEventListener('dblclick', (event) => {
-    if (event.timeStamp - lastTouch > 1000) onDoubleTap(event.clientX, event.clientY);
+    const { x, y } = at(event);
+    if (event.timeStamp - lastTouch > 1000) onDoubleTap(x, y);
   }, { signal });
 
   let scroll = { x: 0, y: 0, time: -Infinity };
@@ -134,7 +141,8 @@ export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, on
         camera.scroll(event.deltaX, event.deltaY);
         return;
       }
-      const { clientX: x, clientY: y, timeStamp: time } = event;
+      const { x, y } = at(event);
+      const { timeStamp: time } = event;
       const moved = Math.hypot(x - scroll.x, y - scroll.y) > 6;
       if (moved || time - scroll.time > SCROLL_PAUSE) {
         camera.grab(x, y);
@@ -155,7 +163,8 @@ export function listen(canvas: HTMLCanvasElement, camera: Steerable, { onTap, on
     event.preventDefault();
     if (pointers.size > 0) return; // fingers on a touch screen, already handled above
     const pinched = event as GestureEvent;
-    if (event.type === 'gesturestart') camera.grab(pinched.clientX, pinched.clientY);
+    const { x, y } = at(pinched);
+    if (event.type === 'gesturestart') camera.grab(x, y);
     else camera.zoom(scale / pinched.scale);
     scale = pinched.scale;
   };

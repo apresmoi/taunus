@@ -7,6 +7,7 @@ import { t } from '../../lang';
 import { Choice, Menu } from '../../ui/Menu';
 import styles from './Colours.module.css';
 import { Note } from './Dock';
+import { versusAddress } from './versus/address';
 import { useCarState, useViewer } from './viewer';
 
 /** What the address says about the version and the paint, and how to change that. The part that is chosen stays. */
@@ -79,6 +80,7 @@ export function ShownAs() {
         {nameOf(paint)} <span className="quiet">{meaningOf(paint)}</span>
         {trim && <span className={styles.trim}>{t('Upholstery: {name} ({code})', { name: trim.name, code: trim.code })}</span>}
       </p>
+      <Link to={versusAddress(sold)}>{t('Compare')}</Link>
       {first ? (
         <button type="button" onClick={() => change(null)}>
           {has.mine ? t('Back to yours') : t('Back to black')}

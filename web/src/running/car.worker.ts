@@ -1,8 +1,10 @@
 // The thread that runs the car, always a little ahead of what is heard.
 
+import type { Car } from '../sim/car';
 import { Machine, makeVoices } from '../sim/machine';
 import type { Spot } from '../sim/road';
 import { AT, Film, look, WIDTH } from '../sim/sight';
+import { succeed } from '../sim/succession';
 import type { Faults, Voices } from '../sim/types';
 import { Driver, NO_WISHES } from './driver';
 import { type Hunger, type News, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
@@ -32,8 +34,8 @@ let steps = 1;
 let pace = 1;
 /** What the page has made wrong with it. A crash adds to that. */
 let chosen: Faults = {};
-/** Where it is to be put down, once the sound has faded. */
-let next: { spot: Spot | null } | null = null;
+/** What is to happen to it once the sound has faded: another version takes its place, or it is put down somewhere. */
+let next: { version?: string; spot?: Spot | null } | null = null;
 let hold: number | null = null;
 /** How far the pedal is down for that. */
 let pressed = 0;
@@ -68,7 +70,10 @@ self.onmessage = ({ data }: MessageEvent<Order>) => {
       if (driver) driver.wishes = { ...data.wishes };
       break;
     case 'go':
-      next = data;
+      next = { ...next, spot: data.spot };
+      break;
+    case 'become':
+      next = { ...next, version: data.version };
       break;
     case 'hold':
       hold = data.rpm;
@@ -112,12 +117,24 @@ function start({ version, start: heat, faults }: Start) {
 
 /** Puts the car down somewhere, where nothing is left of a crash. */
 function go(spot: Spot | null) {
-  const { car } = machine!;
   rescue.put(spot, { ...chosen });
   driver = driver!.relieve();
   post({ about: 'scenery', frame: frame + RATE / PICTURES - sinceLook, blow: null });
-  car.onBreak = ({ station, left }, vx, vz) =>
-    post({ about: 'scenery', frame, blow: { station, left, vx, vz, time: machine!.time } });
+  machine!.car.onBreak = tellOfBlows;
+}
+
+const tellOfBlows: Car['onBreak'] = ({ station, left }, vx, vz) => post({ about: 'scenery', frame, blow: { station, left, vx, vz, time: machine!.time } });
+
+/** Another version goes on in its place. */
+function become(version: string) {
+  const { onBreak, dents } = machine!.car;
+  machine = succeed(machine!, version, { ...chosen });
+  machine.car.onBreak = onBreak;
+  machine.car.dentsChanged = dents.length > 0; // it has none
+  driver = driver!.relieve(machine);
+  rescue = new Rescue(machine);
+  film = new Film();
+  developing = null;
 }
 
 /** Whether this computer can work the car out for every frame of sound. The car behaves the same in steps twice as long, but loses its highest notes. */
@@ -184,7 +201,9 @@ function work(frames: number): Float32Array<ArrayBuffer> {
   hasArrived = next !== null;
   if (next) {
     fade(sound, frames, (i) => 1 - i / frames);
-    go(next.spot);
+    const { version, spot } = next;
+    if (version !== undefined) become(version);
+    if (spot !== undefined) go(spot);
     next = null;
   }
   busy.worked += performance.now() - started;

@@ -4,6 +4,7 @@
 import { MathUtils, Sphere, Vector3 } from 'three';
 import type { Alignment, Change, Line, Reading } from '../../data/alignment';
 import { t } from '../../lang';
+import { keyOf } from './apart';
 import type { CarPart, CarScene, FordPart } from './car-scene';
 import type { CarViewer } from './car-viewer';
 import { type Measure, Rulers } from './rulers';
@@ -30,9 +31,9 @@ export class Comparison {
   private fords: ReturnType<CarScene['setFords']> = [];
   /** Whether Ford's parts are loaded, or on their way. */
   private complete = false;
-  /** How crooked the car stands now, and how crooked it is to stand. */
-  private amount = 1;
-  private goal = 1;
+  /** How crooked the car stands now, and how crooked it is to stand. Everywhere else one sees it as it should be. */
+  private amount = 0;
+  private goal = 0;
 
   /** The words on the car go on `layer`. */
   constructor(
@@ -63,7 +64,7 @@ export class Comparison {
   }
 
   end() {
-    this.goal = 1;
+    this.goal = 0;
     this.shown = null;
     this.viewer.showAs(null);
     this.scene.setFords([], []);
@@ -77,9 +78,10 @@ export class Comparison {
   }
 
   /** The line or the change that a part is about, if it is out of line or not Ford's. */
-  about({ node }: CarPart): Line | Change | undefined {
+  about(part: CarPart): Line | Change | undefined {
+    const { node } = part;
     const { pieces, lines, changes } = this.alignment;
-    const holds = ({ piece, nodes = [] }: Line) => nodes.includes(node) || pieces.some((other) => other.id === piece && !other.still && other.nodes.includes(node));
+    const holds = ({ piece, nodes = [] }: Line) => nodes.includes(node) || pieces.some((other) => other.id === piece && !other.still && other.nodes.includes(keyOf(part)));
     return changes.find(({ nodes, asNew }) => !asNew && nodes.includes(node)) ?? lines.find(holds);
   }
 

@@ -1,23 +1,28 @@
 // Packs the 3D models of a car for the website: node pack.mjs <models.json> <folder>
 //
-// `models.json` is what tools/models.py knows about the car; its `groups` say in `model` which .glb file each has.
+// `models.json` is what tools/models.py knows about the car: its `groups` say in `model` which .glb file each has, and
+// `seen` how much one sees of each part on the car as it stands there. What makes up nearly all of that comes first.
 // Into `folder` go the triangles of all parts at three levels of detail, for a viewer who is far away, nearer or
-// close (far.mesh, mid.mesh, near.mesh), the edges to draw while the car is see-through (edges.mesh), and shapes.json,
-// which tells web/src/viewer/car/pack.ts where in these files everything is.
+// close (far, mid, near), the edges to draw while the car is see-through (edges), each in a file for what comes first and
+// one for what comes later, and shapes.json, which tells web/src/viewer/car/pack.ts where in these files everything is.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
 /**
  * `error` is how far a level may be from the model, in metres, and `smooth` how much its directions count beside that.
  * `longest` is the longest side of a triangle: light and shadow are worked out at its corners. `coarse` is how many
- * steps of a place are too fine for the level.
+ * steps of a place are too fine for the level, and `bits` how many a direction has for each of its two numbers.
  */
 const LEVELS = [
-  { name: 'far', error: 0.002, smooth: 0.05, longest: 0.15, coarse: 8, loose: true },
-  { name: 'mid', error: 0.0006, smooth: 0.1, longest: 0.09, coarse: 4, loose: true },
-  { name: 'near', error: 0.0001, smooth: 0.1, longest: 0.07, coarse: 1, loose: false },
+  { name: 'far', error: 0.002, smooth: 0.05, longest: 0.15, coarse: 8, bits: 10, loose: true },
+  { name: 'mid', error: 0.0006, smooth: 0.1, longest: 0.09, coarse: 4, bits: 10, loose: true },
+  { name: 'near', error: 0.0001, smooth: 0.1, longest: 0.07, coarse: 1, bits: 11, loose: false },
 ];
+const SHARES = ['first', 'later'];
+const ENOUGH = 0.985; // of what one sees at once, that comes first: with as few corners as possible
+const SMOOTHEST = 13; // bits of a direction on what shines
 const SHINY = /^(paint|glass|chrome|mirror)/; // here one sees every dent in what they mirror
 const CAREFUL = { smooth: 0.6, most: 0.0005 }; // so directions count for more there, and it is off by less, also at the gaps beside it
 const LETTERING = { strokes: 0.003, error: 0.15 }; // with strokes narrower than this, in metres, a shape may only be off by that share of them, or one can't read it
@@ -30,7 +35,7 @@ const [FIXED, SEAM] = [1, 2]; // tell the simplifier that a corner has to stay, 
 
 await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 const [listed, folder] = process.argv.slice(2);
-const { groups } = JSON.parse(await readFile(listed));
+const { groups, seen } = JSON.parse(await readFile(listed));
 await mkdir(folder, { recursive: true });
 
 const nodes = [];
@@ -38,40 +43,43 @@ const hinges = new Map();
 const materials = [];
 const finishes = new Map();
 const shapes = [];
+const drafts = []; // what goes into the files of each shape, by its level
 const pieces = [];
-const files = LEVELS.map(() => ({ vertices: [], corners: [], count: 0 }));
-const shade = [];
-const edges = [];
+const files = LEVELS.map(() => SHARES.map(() => ({ vertices: [], corners: [], count: 0 })));
+const shade = SHARES.map(() => []);
+const edges = SHARES.map(() => []);
 let painted = false;
 
 for (const group of groups) await addGroup(group);
+const early = whatComesFirst();
+shapes.forEach((shape, number) => putAway(shape, drafts[number], Number(!early.has(number))));
 
-const levels = LEVELS.map(({ name, error }, level) => {
-  const { vertices, corners, count } = files[level];
-  const width = painted ? 8 : 6; // whole numbers of two bytes for each corner
-  const all = new Int16Array(count * width);
-  vertices.forEach(({ values, first }) => {
-    for (let i = 0; i < values.length / 8; i++) for (let k = 0; k < width; k++) all[(first + i) * width + k] = values[i * 8 + k];
-  });
-  const parts = [MeshoptEncoder.encodeVertexBuffer(bytes(all), count, width * 2), packCorners(corners)];
-  if (name === 'far') parts.push(packCorners(shade));
-  return { file: `${name}.mesh`, error, vertices: count, corners: corners.length, parts };
-});
-for (const { file, parts } of levels) await writeFile(`${folder}/${file}`, Buffer.concat(parts));
-const drawn = MeshoptEncoder.encodeIndexSequence(bytes(Uint32Array.from(edges)), edges.length, 4);
-await writeFile(`${folder}/edges.mesh`, drawn);
-await writeFile(`${folder}/shapes.json`, JSON.stringify({
-  painted,
-  levels: levels.map(({ parts, ...level }) => ({ ...level, bytes: parts.map(({ length }) => length) })),
-  shade: { error: SHADE, corners: shade.length },
-  edges: { file: 'edges.mesh', ends: edges.length, bytes: drawn.length },
-  materials,
-  nodes,
-  shapes,
-  pieces,
+const width = painted ? 8 : 6; // whole numbers of two bytes for each corner
+const levels = LEVELS.map(({ name, error }, level) => ({
+  error,
+  files: files[level].map(({ vertices, corners, count }, share) => {
+    const all = new Int16Array(count * width);
+    vertices.forEach(({ values, first }) => {
+      for (let i = 0; i < values.length / 8; i++) for (let k = 0; k < width; k++) all[(first + i) * width + k] = values[i * 8 + k];
+    });
+    const parts = [MeshoptEncoder.encodeVertexBuffer(bytes(all), count, width * 2), packCorners(corners)];
+    if (name === 'far') parts.push(packCorners(shade[share]));
+    return { file: `${name}-${SHARES[share]}.mesh`, vertices: count, corners: corners.length, parts };
+  }),
 }));
-for (const { file, vertices, corners, parts } of levels) console.log(`${file}: ${thousands(corners / 3)} triangles, ${thousands(vertices)} corners, ${megabytes(parts)}`);
-console.log(`shadows: ${thousands(shade.length / 3)} triangles, edges: ${thousands(edges.length / 2)}, ${megabytes([drawn])}`);
+const drawn = edges.map((ends, share) => ({ file: `edges-${SHARES[share]}.mesh`, ends: ends.length, parts: [MeshoptEncoder.encodeIndexSequence(bytes(Uint32Array.from(ends)), ends.length, 4)] }));
+const written = [];
+for (const file of [...levels.flatMap((level) => level.files), ...drawn]) {
+  const packed = gzipSync(Buffer.concat(file.parts), { level: 9 });
+  await writeFile(`${folder}/${file.file}`, packed);
+  written.push(`${file.file} ${(packed.length / 1e6).toFixed(2)} MB`);
+  file.size = packed.length; // as it is loaded, and then as it is unpacked
+  file.bytes = file.parts.map(({ length }) => length);
+  delete file.parts;
+}
+await writeFile(`${folder}/shapes.json`, JSON.stringify({ painted, levels, shade: { error: SHADE, corners: shade.map(({ length }) => length) }, edges: drawn, materials, nodes, shapes, pieces }));
+for (const { files } of levels) console.log(files.map(({ file, vertices, corners }) => `${file}: ${thousands(corners / 3)} triangles, ${thousands(vertices)} corners`).join(', '));
+console.log(written.join(', '));
 
 /** `omit` leaves parts out, `take` takes only some and says what each of them is, and `belong` says which group a part is in, where a file has parts of several. */
 async function addGroup({ id, model, omit = [], take, belong = {} }) {
@@ -123,7 +131,7 @@ function gridOf(all) {
   return { step, isShared: (x, y, z) => owners.get(`${x} ${y} ${z}`) === -1 };
 }
 
-/** Takes in one shape at every level, and returns its number. */
+/** Works out one shape at every level, and returns its number. */
 function addShape(corners, places, directions, spots, { name, opacity }, { step, isShared }) {
   painted ||= spots !== null;
   const { middle: exact, half } = roomOf(places);
@@ -132,24 +140,67 @@ function addShape(corners, places, directions, spots, { name, opacity }, { step,
   const scale = MeshoptSimplifier.getScale(places, 3) || 1;
   const indices = Uint32Array.from(corners);
   const short = (value) => Number(value.toFixed(7));
-  const shape = { middle: middle.map(short), half: half.map((value) => short(value + 8 * step)), step, levels: [] };
+  const shape = { middle: middle.map(short), half: half.map((value) => short(value + 8 * step)), step };
   const shiny = SHINY.test(name);
   const wide = strokesOf(places, indices);
-  LEVELS.forEach(({ error, smooth, longest, coarse, loose }, level) => {
+  drafts.push(LEVELS.map(({ error, smooth, longest, coarse, bits, loose }, level) => {
     const most = Math.min(error, wide < LETTERING.strokes ? wide * LETTERING.error : Infinity, shiny ? CAREFUL.most : Infinity);
     const thin = simplify({ indices, places, directions, spots, fixed }, most / scale, shiny ? CAREFUL.smooth : smooth, loose && !shiny);
     const fine = split(thin, longest, error * BEND);
-    const { values, order, count } = quantize(fine, middle, step, coarse);
-    const file = files[level];
-    shape.levels.push([file.count, count, file.corners.length, order.length]);
+    const { values, order, count } = quantize(fine, middle, step, coarse, shiny ? SMOOTHEST : bits);
+    return {
+      values,
+      order,
+      count,
+      // What throws shadows is thinned once more, but keeps corners that the far level has.
+      shade: level === 0 && opacity >= 1 ? shadeOf(values, order, step, scale) : [],
+      edges: level === 1 ? edgesOf((i) => [values[i * 8], values[i * 8 + 1], values[i * 8 + 2]], count, order) : [],
+    };
+  }));
+  return shapes.push(shape) - 1;
+}
+
+/**
+ * The shapes that one can't do without at the first sight: those of the parts that take the most room in the picture for
+ * their corners, until these make up nearly all of it. What is as clear as glass is all together, because of that what is
+ * nearer has to be drawn later.
+ */
+function whatComesFirst() {
+  const parts = new Map(); // by their names: how much one sees of each, its shapes, and how many corners these have
+  const clear = new Set();
+  for (const [node, shape, material] of pieces) {
+    let owner = node; // what hangs on a part comes along with it
+    while (seen && !(nameOf(owner) in seen) && nodes[owner].parent !== undefined) owner = nodes[owner].parent;
+    const name = nameOf(owner);
+    const part = parts.get(name) ?? parts.set(name, { room: seen?.[name] ?? 0, shapes: new Set(), corners: 0 }).get(name);
+    part.shapes.add(shape);
+    part.corners += drafts[shape][0].count;
+    if (materials[material].opacity < 1) clear.add(shape);
+  }
+  if (!seen) return new Set(shapes.keys());
+  const all = [...parts.values()].filter(({ room }) => room).sort((one, other) => other.room / other.corners - one.room / one.corners);
+  const enough = ENOUGH * all.reduce((sum, { room }) => sum + room, 0);
+  let sum = 0;
+  return new Set([...clear, ...all.flatMap(({ room, shapes: own }) => ((sum += room) - room < enough ? [...own] : []))]);
+}
+
+function nameOf(node) {
+  return `${nodes[node].group}:${nodes[node].name}`;
+}
+
+/** Puts a shape into the files, and says in it where it is there. */
+function putAway(shape, draft, share) {
+  shape.share = share;
+  shape.levels = draft.map(({ values, order, count, shade: casting, edges: ends }, level) => {
+    const file = files[level][share];
+    const place = [file.count, count, file.corners.length, order.length];
     append(file.corners, order, file.count);
     file.vertices.push({ values, first: file.count });
-    // What throws shadows is thinned once more, but keeps corners that the far level has.
-    if (level === 0) shape.shade = append(shade, opacity < 1 ? [] : shadeOf(values, order, step, scale), file.count);
-    if (level === 1) shape.edges = append(edges, edgesOf((i) => [values[i * 8], values[i * 8 + 1], values[i * 8 + 2]], count, order), file.count);
+    if (level === 0) shape.shade = append(shade[share], casting, file.count);
+    if (level === 1) shape.edges = append(edges[share], ends, file.count);
     file.count += count;
+    return place;
   });
-  return shapes.push(shape) - 1;
 }
 
 /** Puts corners at the end of a list, counted from `first`, and returns where they are in it. */
@@ -322,11 +373,11 @@ function split({ indices, places, directions, spots }, longest, bend) {
 }
 
 /** Rounds everything to whole numbers of two bytes: the place, room for the number of the piece, the direction and the spot in the picture. */
-function quantize({ list, triangles }, middle, step, coarse) {
+function quantize({ list, triangles }, middle, step, coarse, bits) {
   const known = new Map();
   const values = [];
   const number = list.map(({ place, way, spot }) => {
-    const row = [...place.map((value, k) => Math.round((value - middle[k]) / step / coarse) * coarse), 0, ...fold(way), ...spot.map((value) => Math.round(value * 32767))];
+    const row = [...place.map((value, k) => Math.round((value - middle[k]) / step / coarse) * coarse), 0, ...fold(way, bits), ...spot.map((value) => Math.round(value * 32767))];
     const key = row.join();
     if (!known.has(key)) {
       known.set(key, known.size);
@@ -344,11 +395,13 @@ function quantize({ list, triangles }, middle, step, coarse) {
 }
 
 /** A direction as a spot on a square, which is folded from an octahedron. */
-function fold([x, y, z]) {
+function fold([x, y, z], bits) {
   const size = Math.abs(x) + Math.abs(y) + Math.abs(z) || 1;
   let [u, v] = [x / size, y / size];
   if (z < 0) [u, v] = [(1 - Math.abs(v)) * (u < 0 ? -1 : 1), (1 - Math.abs(u)) * (v < 0 ? -1 : 1)];
-  return [u, v].map((value) => Math.round(value * 4095) * 8); // the last three bits are not worth their room
+  const step = 2 ** (16 - bits);
+  // Straight up is 1, and one step more would be straight down.
+  return [u, v].map((value) => Math.max(-32767, Math.min(32767, Math.round((value * 32767) / step) * step)));
 }
 
 /** The triangles that throw shadows, as corners of these. */
@@ -457,8 +510,4 @@ function bytes({ buffer, byteOffset, byteLength }) {
 
 function thousands(count) {
   return `${Math.round(count / 1000)}k`;
-}
-
-function megabytes(parts) {
-  return `${(parts.reduce((sum, { length }) => sum + length, 0) / 1e6).toFixed(1)} MB`;
 }

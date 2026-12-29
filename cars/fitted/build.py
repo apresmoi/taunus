@@ -26,6 +26,7 @@ from shapes import merge  # noqa: E402
 
 MODULES = ("fascia", "wheels", "consoles", "chairs", "benches", "panels", "panels_saloon", "linings", "headliner",
            "intake", "exhausts", "covers", "ignition", "belts_and_bottles", "gearbox", "underneath")
+PANELS = ("door-trim", "rear-side-trim")        # lie on the inside of what one sees from outside
 MOST = 320_000                  # triangles for one body
 
 
@@ -107,9 +108,12 @@ def write(car, parts, shapes):
             seen[material] = len(materials) - 1
         return seen[material]
 
-    total, about = 0, {}
+    total, about, panels = 0, {}, []        # these are kept, or another shape could get the id of one
     for part in parts:
         made = shapes(part)
+        if part.id in PANELS and part.place is None:
+            made = {material: kit.kept_inside(car, mesh) for material, mesh in made.items()}
+            panels.append(made)
         if id(made) not in known:
             pieces = []
             for material, mesh in made.items():

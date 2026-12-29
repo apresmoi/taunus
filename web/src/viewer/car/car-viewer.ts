@@ -6,16 +6,14 @@ import { createStore } from 'zustand/vanilla';
 import { fileOf } from '../../cars/car';
 import type { Car } from '../../cars/types';
 import { type Alignment, loadAlignment } from '../../data/alignment';
-import { type Family, loadFamily, type Sold, trimOf } from '../../data/family';
-import { Failing } from '../../data/failing';
+import { type Family, loadFamily, type Sold, soldAs, trimOf } from '../../data/family';
 import { MINE, type OwnTaunus, useOwn } from '../../data/own-taunus';
 import { modelsOf } from '../../data/parts';
-import { beside, t } from '../../lang';
+import { beside } from '../../lang';
 import { listen } from '../camera/input';
 import { Orbit, type Side } from '../camera/orbit';
-import { addCanvas } from '../canvas';
-import type { Covers } from '../covers';
-import { addLayer } from '../names/elements';
+import canvas from '../canvas.module.css';
+import { addLayer, make } from '../names/elements';
 import { Labels } from '../names/labels';
 import { type Mark, Marks } from '../names/marks';
 import { Pointed } from '../names/pointed';
@@ -30,6 +28,7 @@ import { Microphones } from './microphones';
 import { OwnCar } from './own-car';
 import { Plans } from './plans';
 import { Running } from './running';
+import type { Act, Stage, Window } from './stage';
 import { SYSTEMS } from './systems';
 import type { Place } from './views';
 import { Workbench } from './workbench';
@@ -70,23 +69,29 @@ export interface Requests {
   onCompared: (id: string) => void;
 }
 
+/** What the page with the car is about. */
+export type Tab = 'car' | 'plans' | 'diagnose' | 'yours' | 'compare' | 'microphones' | 'run' | 'versus';
+
 export interface CarViewerOptions {
-  /** Gets the canvas and the names. */
-  host: HTMLElement;
+  stage: Stage;
   car: Car;
   /** Whether it is shown as Ford sold one of its versions, and not as it stands. */
   asSold: boolean;
-  covers: Covers;
+  /** What the address says about its version, its paint and so on. */
+  asked: URLSearchParams;
+  /** The car whose place it is going to take. */
+  before: CarViewer | null;
   /** Gets a share from 0 to 1. */
   onProgress: (share: number) => void;
   /** Takes everything down again. */
   signal: AbortSignal;
 }
 
-export class CarViewer {
+export class CarViewer implements Act {
   readonly state = createStore<CarState>()(() => AT_REST);
   requests: Requests = { onPart: () => {}, onPlan: () => {}, onCompared: () => {} };
 
+  readonly pane = make('div', canvas.pane);
   readonly camera: Orbit;
   readonly marks: Marks<CarPart>;
   readonly plans: Plans;
@@ -94,45 +99,55 @@ export class CarViewer {
   readonly diagnosis: Diagnosis;
   readonly microphones: Microphones;
   readonly workbench: Workbench;
+  /** Stays the same when one car takes the place of another, so that what runs goes on. */
   readonly running: Running;
   readonly own: OwnCar;
+  /** Another car that stands on the stage, too, and is seen from the same place. That one has the camera. */
+  private lead: CarViewer | null = null;
 
   private readonly tags: Tags;
   private readonly labels: Labels<CarPart>;
   private readonly pointed: Pointed;
-  /** Whether names on everything are possible: they are for the whole car, the other tabs name what they are about. */
-  private wholeCar = true;
+  private tab: Tab | null = null;
   /** What there is to see inside the car. As long as there is something, everything around it is glass. */
   private readonly inside = new Set<'part' | 'systems'>();
   private due = { picture: true, names: false };
+  private window: Window = { x: 0, y: 0, width: 1, height: 1 };
 
-  /** Loads the car. Rejects if the signal stops it on the way. */
-  static async load({ host, car, asSold, covers, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
-    const canvas = addCanvas(host, t('3D model of the car'), signal);
-    const scene = makeScene(canvas);
+  /** Loads the car, until it can be shown. Rejects if the signal stops it on the way. */
+  static async load({ stage, car, asSold, asked, before, onProgress, signal }: CarViewerOptions): Promise<CarViewer> {
+    const scene = new CarScene(stage);
     signal.addEventListener('abort', () => scene.dispose());
-    let viewer: CarViewer | null = null;
     const [alignment, family] = await Promise.all([
       loadAlignment(car),
       loadFamily(),
-      scene.load(fileOf(car, ''), `${modelsOf(car)}/models.json`, { hasPlans: car.has.plans, asSold }, onProgress, () => viewer?.redraw(), signal),
+      scene.load(fileOf(car, ''), `${modelsOf(car)}/models.json`, { hasPlans: car.has.plans, asSold }, onProgress, signal),
     ]);
     signal.throwIfAborted();
-    viewer = new CarViewer(scene, canvas, host, covers, alignment, family, car, signal);
+    const viewer = new CarViewer(stage, scene, alignment, family, car, before, signal);
+    // Its light is worked out as it will stand there.
+    viewer.showAs(soldAs(family, car, asked));
+    if (before) viewer.openAs(before);
+    await Promise.all([stage.warmUp(scene, signal), scene.learn(before?.running.world ?? null)]);
+    signal.throwIfAborted();
     return viewer;
   }
 
   private constructor(
+    private readonly stage: Stage,
     readonly scene: CarScene,
-    private readonly canvas: HTMLCanvasElement,
-    host: HTMLElement,
-    private readonly covers: Covers,
     alignment: Alignment | null,
     readonly family: Family,
     readonly car: Car,
+    before: CarViewer | null,
     signal: AbortSignal,
   ) {
-    const layer = () => addLayer(host, signal);
+    const surface = make('div', canvas.surface);
+    surface.dataset.stage = '';
+    this.pane.append(surface);
+    signal.addEventListener('abort', () => this.pane.remove());
+    const layer = () => addLayer(this.pane, signal);
+    scene.onFiner = () => this.redraw();
     this.camera = new Orbit(scene.camera, (x, y) => scene.pick(x, y)?.point ?? null, HOME);
     this.tags = new Tags(layer(), scene.camera, scene);
     this.marks = new Marks<CarPart>(scene, this.tags, () => this.redraw());
@@ -143,24 +158,32 @@ export class CarViewer {
     this.diagnosis = new Diagnosis(this);
     this.microphones = new Microphones(this, layer());
     this.workbench = new Workbench(this);
-    this.running = new Running(this);
-    signal.addEventListener('abort', () => this.running.stop());
+    this.running = before?.running ?? new Running(this);
     this.own = new OwnCar(scene, () => this.redraw());
-    this.pointed = new Pointed(canvas, layer(), signal, (x, y) => {
+    this.pointed = new Pointed(surface, layer(), signal, (x, y) => {
       const part = this.own.isPainting ? null : (scene.pick(x, y)?.part ?? null);
       if (this.plans.isOpen && scene.point(part)) this.redraw();
       return part ? [part.name, beside(part.other) ?? ''] : null;
     });
-    this.own.listen(canvas, signal); // before the camera
-    this.listen(signal);
-    this.resize();
-    // The pictures are large, so the car does not wait for them.
-    scene.loadPhotos().catch((error) => signal.aborted || console.error(error));
+    this.own.listen(surface, signal); // before the camera
+    this.listen(surface, signal);
+    scene.loadPhotos(); // which are large, so the car does not wait for them
   }
 
-  private listen(signal: AbortSignal) {
-    const { plans, microphones, scene, canvas, covers, running } = this;
-    listen(canvas, this.camera, {
+  /** The camera that is turned when somebody drags on this car. */
+  private get steering(): Orbit {
+    return (this.lead ?? this).camera;
+  }
+
+  private listen(surface: HTMLElement, signal: AbortSignal) {
+    const { plans, microphones, scene, running } = this;
+    const camera = {
+      grab: (x: number, y: number) => this.steering.grab(x, y),
+      turn: (dx: number, dy: number) => this.steering.turn(dx, dy),
+      pan: (fromX: number, fromY: number, toX: number, toY: number) => this.steering.pan(fromX, fromY, toX, toY),
+      zoom: (scale: number) => this.steering.zoom(scale),
+    };
+    listen(surface, camera, {
       onTap: (x, y) => {
         if (plans.isOpen) plans.tap(x, y);
         // Whoever drives has no time for a part and its number.
@@ -168,79 +191,89 @@ export class CarViewer {
       },
       onDoubleTap: (x, y) => {
         const seen = plans.isOpen || running.isOutside ? null : scene.pick(x, y);
-        if (seen) this.camera.showBall(...this.ballAround([seen.part]));
+        if (seen) this.steering.showBall(...this.ballAround([seen.part]));
       },
       onHover: (x, y) => {
         if (plans.isOpen && !plans.showsParts) plans.point(x, y);
         else if (!running.isOutside) this.pointed.moveTo(x, y);
       },
     }, signal);
-    canvas.addEventListener('webglcontextrestored', () => {
-      scene.restore();
-      this.redraw();
-    }, { signal });
-    const size = new ResizeObserver(() => this.resize());
-    size.observe(canvas);
-    covers.onChange = () => this.resize();
-    let frame = 0;
-    const draw = (time: number) => {
-      this.draw(time);
-      frame = requestAnimationFrame(draw);
-    };
-    draw(performance.now());
-    signal.addEventListener('abort', () => {
-      cancelAnimationFrame(frame);
-      size.disconnect();
-      covers.onChange = () => {};
-    });
   }
 
-  // Drawing
+  // On the stage
 
   redraw() {
     this.due.picture = true;
   }
 
-  private resize() {
-    const { clientWidth, clientHeight } = this.canvas;
-    if (!clientWidth || !clientHeight) return; // hidden for a moment
-    const free = this.covers.freeOf(clientWidth, clientHeight);
-    this.scene.resize(clientWidth, clientHeight);
-    this.camera.resize(clientWidth, clientHeight, free);
+  resize(window: Window, free: Window) {
+    this.window = window;
+    this.scene.resize(window.width, window.height);
+    this.camera.resize(window.width, window.height, free);
     this.plans.turn(free.height > free.width);
     this.redraw();
   }
 
-  private last = 0;
   /** When the picture last changed. */
   private moved = 0;
-  private refining = false;
 
-  private draw(time: number) {
-    const { scene, camera, plans, comparison, microphones, running, due } = this;
-    const seconds = Math.min((time - this.last) / 1000, 0.05);
-    this.last = time;
-    const moves = [scene.move(seconds), comparison?.move(seconds), running.move(seconds, time)];
+  move(seconds: number, time: number): boolean {
+    const { scene, camera, comparison, running, due, lead } = this;
+    const moves = [scene.move(seconds), comparison?.move(seconds), running.isWith(this) && running.move(seconds, time)];
     if (moves.some(Boolean)) this.marks.follow((part) => scene.ballOf(part).center);
     this.pointed.update();
-    // Only draw when something changed, to leave the battery alone.
-    const changed = camera.update(seconds) || due.picture;
-    if (changed || this.refining) {
-      due.picture = false;
-      this.refining = scene.render(changed, seconds);
-    }
+    // The one that has the camera has been asked before.
+    const changed = (lead ? camera.goWith(lead.camera) : camera.update(seconds)) || due.picture;
+    due.picture = false;
+    return changed;
+  }
+
+  settle(changed: boolean, time: number) {
+    const { due } = this;
     if (changed) {
       this.tags.update();
-      comparison?.update();
-      plans.update();
-      microphones.update();
+      this.comparison?.update();
+      this.plans.update();
+      this.microphones.update();
       this.labels.follow();
       this.moved = time;
-      due.names = this.wholeCar && this.state.getState().named;
+      due.names = this.showsNames;
     } else if (due.names && time - this.moved > CALM) {
       due.names = false;
-      this.labels.show(scene.inView().map((seen) => ({ ...seen, name: shortName(seen.part.name) })), this.covers.boxes);
+      const { x, y } = this.window;
+      const covers = this.stage.covers!.boxes.map((box) => new DOMRect(box.x - x, box.y - y, box.width, box.height));
+      this.labels.show(this.scene.inView().map((seen) => ({ ...seen, name: shortName(seen.part.name) })), covers);
     }
+  }
+
+  /** Whether names on everything are possible, and wanted: they are for the whole car, the other tabs name what they are about. */
+  private get showsNames(): boolean {
+    return (this.tab === 'car' || this.tab === 'versus') && this.state.getState().named;
+  }
+
+  /** Has the same things open, and is as clear, as another car. */
+  openAs({ state }: CarViewer) {
+    const { glass, open, systems, named } = state.getState();
+    if (glass !== this.state.getState().glass) this.setGlass(glass);
+    for (const { id } of this.scene.openings) if (open.includes(id) !== this.scene.isOpen(id)) this.setOpen(id, open.includes(id));
+    this.scene.move(Infinity);
+    this.setSystems(systems);
+    this.state.setState({ named });
+  }
+
+  /** Takes the place of another car on the stage: it is seen from where that was, with the same things open, and on the road if that was there. */
+  takeOver(before: CarViewer) {
+    this.tab = before.tab;
+    this.openAs(before);
+    this.camera.take(before.camera);
+    this.running.moveTo(this);
+    this.redraw();
+  }
+
+  /** Is seen from wherever another car is looked at, which stands on the stage as well. Null goes its own way again. */
+  goAlong(lead: CarViewer | null) {
+    this.lead = lead;
+    this.redraw();
   }
 
   // What the page can ask for
@@ -251,8 +284,9 @@ export class CarViewer {
   }
 
   /** Puts the car together as it stands in the yard, seen from where one sees it first. A tab of the page begins with this. */
-  start(tab: 'car' | 'plans' | 'diagnose' | 'yours' | 'compare' | 'microphones' | 'run') {
-    this.wholeCar = tab === 'car';
+  start(tab: Tab) {
+    if (tab === this.tab) return;
+    this.tab = tab;
     this.nameEverything(this.state.getState().named);
     this.diagnosis.end();
     this.comparison?.end();
@@ -263,9 +297,15 @@ export class CarViewer {
     this.camera.reset();
   }
 
+  /** Nobody looks at it for a while. It begins anew when somebody comes back. */
+  rest() {
+    if (this.running.isWith(this)) this.running.stop();
+    this.tab = null;
+  }
+
   /** Shuts, puts back and switches off everything. */
   tidyUp() {
-    this.running.stop();
+    if (this.running.isWith(this)) this.running.stop();
     this.workbench.putBack(true);
     for (const id of this.state.getState().open) this.setOpen(id, false);
     this.setSystems([]);
@@ -296,7 +336,7 @@ export class CarViewer {
 
   nameEverything(named: boolean) {
     this.state.setState({ named });
-    this.due.names = named && this.wholeCar;
+    this.due.names = this.showsNames;
     if (!this.due.names) this.labels.clear();
     this.redraw();
   }
@@ -309,6 +349,7 @@ export class CarViewer {
     this.repaint();
     const isMine = sold?.colour === MINE;
     if (isMine || before?.colour === MINE) this.own.show(isMine ? useOwn.getState().own : null);
+    if (this.running.isWith(this)) this.running.fit();
   }
 
   /** Shows the visitor's own car after something about it has changed. */
@@ -396,13 +437,5 @@ export class CarViewer {
     if (before === now) return;
     this.setGlass(now);
     this.scene.setOnlyLit(now);
-  }
-}
-
-function makeScene(canvas: HTMLCanvasElement): CarScene {
-  try {
-    return new CarScene(canvas);
-  } catch (error) {
-    throw new Failing(t('This browser could not start 3D graphics (WebGL).'), { cause: error });
   }
 }

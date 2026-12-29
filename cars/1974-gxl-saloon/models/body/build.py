@@ -58,8 +58,6 @@ for key, info in table.items():
     info.update(
         exact="estimated", source="[d] Ford AR06, [p] EU03–05, [g] adapted shared skin. See measurements.py."
     )
-    if key.startswith("steel-wheel-"):
-        info["id"] = "hubcap" if key.endswith("-cap") else "wheel"
     if key.startswith("boot-badge-"):
         info["id"] = "boot-badge"
     if "moulding" in key:

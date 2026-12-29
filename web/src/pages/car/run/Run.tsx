@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { useStore } from 'zustand';
+import { useNextCar } from '../../../app/same-page';
 import { t } from '../../../lang';
 import { Choice, Menu } from '../../../ui/Menu';
 import { isNarrow } from '../../../ui/narrow';
@@ -16,6 +17,7 @@ import { Gears } from './Gears';
 import { useHands } from './hands';
 import { Ignition } from './Ignition';
 import { Instruments } from './Instruments';
+import { NowIn } from './NowIn';
 import { Pace } from './Pace';
 import { Places } from './Places';
 import { Prompt } from './Prompt';
@@ -25,6 +27,7 @@ import styles from './Run.module.css';
 import { Switches } from './Switches';
 import { SYSTEMS } from './systems';
 import { Thumbs } from './Thumbs';
+import { Tyres } from './Tyres';
 import { SYSTEM_VIEWS, VIEWS } from './views';
 import { Volume } from './Volume';
 
@@ -106,6 +109,7 @@ export function Run() {
           <>
             <Driving />
             <Switches />
+            <Tyres />
             <Menu name={t('Look inside')}>
               <Views of={[...VIEWS.slice(1), ...SYSTEM_VIEWS]} onLook={look} />
             </Menu>
@@ -115,6 +119,7 @@ export function Run() {
             <Accelerator />
             {place === 'workshop' && <Revs />}
             <Switches />
+            <Tyres />
             <Pace />
           </>
         )}
@@ -141,14 +146,15 @@ function Views({ of, onLook }: { of: typeof VIEWS; onLook: (id: string) => void 
 
 /** What lies over the road: the instruments, what there is to do before one can go on, and a wheel and pedals for fingers. */
 function OnTheRoad({ beside, busy }: { beside: boolean; busy: boolean }) {
-  const { running } = useViewer();
+  const { running, family } = useViewer();
   const { place } = useStore(running.state);
-  const hands = useHands();
+  const hands = useHands(useNextCar(family));
   useCalm(running, !busy);
   return (
     <>
       {place === 'road' && <Instruments hands={hands} beside={beside} />}
       <Prompt />
+      <NowIn />
       {place === 'road' && !(busy && isNarrow()) && <Thumbs hands={hands} />}
     </>
   );

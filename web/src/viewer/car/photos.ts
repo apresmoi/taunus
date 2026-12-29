@@ -10,16 +10,36 @@ const BLOCK = 16; // bytes for four by four pixels
 export class Photos {
   /** The pictures, and how many of them are there already. */
   readonly uniforms: { photos: { value: DataArrayTexture | CompressedArrayTexture }; photosShown: { value: number } };
+  /** Called for each picture that has arrived. */
+  readonly watchers = new Set<() => void>();
+  /** How many cars on the page show them. */
+  users = 0;
+  private readonly lifetime = new AbortController();
+  private loading: Promise<void> | null = null;
 
-  constructor(private readonly renderer: WebGLRenderer) {
+  /** `urls` has a picture for each group that has one. */
+  constructor(private readonly renderer: WebGLRenderer, private readonly urls: string[]) {
     const none = new DataArrayTexture(new Uint8Array(4), 1, 1, 1);
     none.needsUpdate = true;
     this.uniforms = { photos: { value: none }, photosShown: { value: 0 } };
   }
 
-  /** Loads them one after the other. Without a graphics card that can read them the parts stay plain. */
-  async load(urls: string[], signal: AbortSignal, onLoaded: () => void) {
-    const { renderer, uniforms } = this;
+  /** Loads them, unless that has been done. Without a graphics card that can read them the parts stay plain. */
+  load(): Promise<void> {
+    this.loading ??= this.fetchAll(this.lifetime.signal);
+    this.loading.catch(() => (this.loading = null));
+    return this.loading;
+  }
+
+  /** The graphics card has lost them. */
+  forget() {
+    this.uniforms.photosShown.value = 0;
+    this.loading = null;
+  }
+
+  /** One after the other. */
+  private async fetchAll(signal: AbortSignal) {
+    const { renderer, uniforms, urls } = this;
     if (!urls.length || !renderer.extensions.get('EXT_texture_compression_bptc')) return;
     const sides = Array.from({ length: Math.log2(SIZE) + 1 }, (_, level) => SIZE >> level);
     const empty = sides.map((side) => ({ width: side, height: side, data: null }) as unknown as CompressedTextureMipmap);
@@ -44,11 +64,12 @@ export class Photos {
       renderer.state.unbindTexture();
       uniforms.photos.value = texture;
       uniforms.photosShown.value = layer + 1;
-      onLoaded();
+      for (const tell of this.watchers) tell();
     }
   }
 
   dispose() {
+    this.lifetime.abort();
     this.uniforms.photos.value.dispose();
   }
 }

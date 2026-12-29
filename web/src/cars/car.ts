@@ -1,6 +1,7 @@
 // The car that the pages are about, and its files.
 
 import { createContext, useContext } from 'react';
+import { readable } from '../data/readable';
 import { FILES } from '../lang';
 import type { Car } from './types';
 
@@ -21,15 +22,16 @@ export function fileOf({ id, base }: Car, file: string): string {
   return `${FILES}cars/${base && SHARED.test(file) ? base : id}/${file}`;
 }
 
-/** Makes something out of a car's files, once for each car. After a failure it can be tried again. */
-export function perCar<T>(make: (car: Car) => Promise<T>): (car: Car) => Promise<T> {
+/** Makes something out of a car's files, once for each car, or once for all that share these files. After a failure it can be tried again. */
+export function perCar<T>(make: (car: Car) => Promise<T>, { isShared = false } = {}): (car: Car) => Promise<T> {
   const made = new Map<string, Promise<T>>();
   return (car) => {
-    const before = made.get(car.id);
+    const id = (isShared && car.base) || car.id;
+    const before = made.get(id);
     if (before) return before;
-    const promise = make(car);
-    made.set(car.id, promise);
-    promise.catch(() => made.delete(car.id));
+    const promise = readable(make(car));
+    made.set(id, promise);
+    promise.catch(() => made.delete(id));
     return promise;
   };
 }

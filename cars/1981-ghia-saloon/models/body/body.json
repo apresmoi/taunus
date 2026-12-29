@@ -1463,13 +1463,13 @@
         0
       ],
       "step": 2,
-      "versions": [
-        "vinyl"
-      ],
       "lift": [
         0,
         0.003,
         0
+      ],
+      "versions": [
+        "vinyl"
       ]
     },
     "rear-door-left": {
@@ -1729,7 +1729,7 @@
     "steel-wheel-front-left": {
       "name": "Steel wheel front left",
       "es": "Llanta de acero",
-      "id": null,
+      "id": "wheel",
       "catalogue": [],
       "material": "steel",
       "exact": "estimated",
@@ -1740,6 +1740,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-front-left",
       "versions": [
         "l"
       ]
@@ -1747,7 +1748,7 @@
     "steel-wheel-front-left-cap": {
       "name": "Steel wheel front left cap",
       "es": "Taza de rueda",
-      "id": null,
+      "id": "hubcap",
       "catalogue": [],
       "material": "chrome",
       "exact": "estimated",
@@ -1766,7 +1767,7 @@
     "steel-wheel-front-right": {
       "name": "Steel wheel front right",
       "es": "Llanta de acero",
-      "id": null,
+      "id": "wheel",
       "catalogue": [],
       "material": "steel",
       "exact": "estimated",
@@ -1777,6 +1778,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-front-right",
       "versions": [
         "l"
       ]
@@ -1784,7 +1786,7 @@
     "steel-wheel-front-right-cap": {
       "name": "Steel wheel front right cap",
       "es": "Taza de rueda",
-      "id": null,
+      "id": "hubcap",
       "catalogue": [],
       "material": "chrome",
       "exact": "estimated",
@@ -1803,7 +1805,7 @@
     "steel-wheel-rear-left": {
       "name": "Steel wheel rear left",
       "es": "Llanta de acero",
-      "id": null,
+      "id": "wheel",
       "catalogue": [],
       "material": "steel",
       "exact": "estimated",
@@ -1814,6 +1816,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-rear-left",
       "versions": [
         "l"
       ]
@@ -1821,7 +1824,7 @@
     "steel-wheel-rear-left-cap": {
       "name": "Steel wheel rear left cap",
       "es": "Taza de rueda",
-      "id": null,
+      "id": "hubcap",
       "catalogue": [],
       "material": "chrome",
       "exact": "estimated",
@@ -1840,7 +1843,7 @@
     "steel-wheel-rear-right": {
       "name": "Steel wheel rear right",
       "es": "Llanta de acero",
-      "id": null,
+      "id": "wheel",
       "catalogue": [],
       "material": "steel",
       "exact": "estimated",
@@ -1851,6 +1854,7 @@
         0
       ],
       "step": 2,
+      "like": "wheel-rear-right",
       "versions": [
         "l"
       ]
@@ -1858,7 +1862,7 @@
     "steel-wheel-rear-right-cap": {
       "name": "Steel wheel rear right cap",
       "es": "Taza de rueda",
-      "id": null,
+      "id": "hubcap",
       "catalogue": [],
       "material": "chrome",
       "exact": "estimated",

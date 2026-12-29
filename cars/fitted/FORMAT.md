@@ -56,7 +56,7 @@ Has a function `parts()` that yields `kit.Part`, one for each thing that a mecha
 
 - Millimetres in the car's frame, as in the measured car. `M` has its measurements, `skin_x`, `DASH`, `FACE`, `CONSOLE` its planes. Where a part meets a lent one, take its place from there.
 - Look at the picture first, then draw, then hold `look.py` next to the picture and say what differs. Correct that, at least twice. Proportions come before detail.
-- Parts must not run into each other, nor lie in the same plane: 1 mm apart at least, or they flicker.
+- Parts must not run into each other, nor lie in the same plane: 1 mm apart at least, or they flicker. `build.py` keeps door and side panels 4 mm behind what one sees from outside on each body (`kept_inside` in `kit.py`).
 - Every surface that one sees from a seat or through an open door is closed. No holes, no floating things.
 - Round what is round: seats, armrests and rims have soft edges. Use `skin()` with a distance field for these, as `seats.py` of the measured car does.
 - Triangles: a seat's backrest or cushion up to 7,000, a steering wheel 9,000, a console 6,000, a door panel 4,000, a small part 300 to 1,500.

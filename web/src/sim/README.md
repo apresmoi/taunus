@@ -26,6 +26,7 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `flasher.ts`, `dash.ts` | the can with the hot wire that makes the turn signals flash, and what one hears from behind the dashboard: its contact and the wipers |
 | `rolling.ts` | the sound of rubber on the road, of a sliding or flat tyre, of stones, and of the air around the body |
 | `memory.ts` | keeps what parts of the machine are like at a moment, to make them so again |
+| `succession.ts` | puts another version in the place of one that is under way: where that is, as fast, in the same gear, with an engine that has been turning at that speed for a quarter of a second already |
 | `bench/` | scripts that run it without a browser and print what it does: `node run.mjs src/sim/bench/<name>.ts` in `web/` |
 
 ## Running a car

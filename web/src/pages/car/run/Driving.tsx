@@ -5,6 +5,7 @@ import { Choice, Menu } from '../../../ui/Menu';
 import { Segments } from '../../../ui/Segments';
 import { Note } from '../Dock';
 import { useViewer } from '../viewer';
+import { Credits } from './Credits';
 import styles from './Driving.module.css';
 import { BY_HAND, BY_ITSELF, SEATS } from './hands';
 
@@ -24,6 +25,7 @@ export function Driving() {
   const { running } = useViewer();
   const { seat, wishes, controls: { key } } = useStore(running.state);
   const drivesItself = wishes.steers && wishes.pace !== null;
+  const [isAsked, setIsAsked] = useState(false);
   return (
     <>
       <Segments label={t('Where you look from')} options={SEATS} value={seat} onChange={(next) => running.sit(next)} />
@@ -43,7 +45,11 @@ export function Driving() {
             {name}
           </Choice>
         ))}
+        <Choice onChoose={() => setIsAsked(true)}>
+          <small className="quiet">{t('Who made the countryside')}</small>
+        </Choice>
       </Menu>
+      {isAsked && <Credits onClose={() => setIsAsked(false)} />}
     </>
   );
 }
@@ -55,6 +61,7 @@ const KEYS = [
   { keys: [t('Space')], name: t('handbrake') },
   { keys: ['Q', 'E'], name: t('gears') },
   { keys: ['C'], name: t('camera') },
+  { keys: ['N'], name: t('another car') },
   { keys: ['R'], name: t('back on the road') },
 ];
 

@@ -1,0 +1,48 @@
+.credits {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  overflow: auto;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text);
+  background: #232528;
+}
+
+.credits::backdrop {
+  background: #000000a6;
+}
+
+.credits header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.credits h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.credits header button {
+  width: var(--control);
+  padding: 0;
+  font-size: 20px;
+  color: var(--quiet);
+}
+
+.credits ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits li {
+  padding: 4px 0;
+  color: var(--quiet);
+}
+
+.credits a {
+  color: var(--text);
+  text-underline-offset: 2px;
+}

@@ -56,6 +56,7 @@ export interface Line {
 export interface Piece {
   id: string;
   name: string;
+  /** The parts, by keyOf in viewer/car/apart.ts: a gauge on the dashboard has the name of its sender on the engine. */
   nodes: string[];
   /** Which of the two places the 3D models show. */
   modelled: 'is' | 'should';

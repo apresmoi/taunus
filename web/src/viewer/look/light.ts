@@ -52,7 +52,7 @@ const BLEND = 0.22; // seconds from the light before to the new one
 const SMOOTH = { minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false, depthBuffer: false } as const;
 const LATER = { minFilter: NearestFilter, magFilter: NearestFilter, generateMipmaps: false, depthBuffer: false } as const;
 
-/** What is known about the corners of one level. */
+/** What is known about the corners of some pieces at one level. */
 class Corners {
   private readonly size: [width: number, height: number];
   /** Where they are and which way they face. */
@@ -97,8 +97,8 @@ class Corners {
 }
 
 export interface Casters {
-  /** Everything that throws shadows, where \`homes\` has it now. */
-  mesh: Mesh<BufferGeometry, ShaderMaterial>;
+  /** Everything that throws shadows, where `homes` has it now. */
+  meshes: Mesh<BufferGeometry, ShaderMaterial>[];
   /** How far it may be from the real shapes, in metres. */
   error: number;
 }
@@ -113,7 +113,7 @@ export class Light {
   readonly blend = { value: 1 };
 
   private readonly corners: Corners[] = [];
-  /** Those that were there when it began. A level that arrives later has to wait for the next beginning. */
+  /** Those that were there when it began. What arrives later has to wait for the next beginning. */
   private voters: Corners[] = [];
   private readonly ways = shuffled();
   private taken = WAYS;
@@ -163,8 +163,8 @@ export class Light {
         uniform vec3 across, up, towards;
         varying float vBeyond;
         void main() {
-          vec3 place = placeIn(homeOf(int(piece)), position);
-          vBeyond = ${beyond('int(piece)')};
+          vec3 place = placeIn(homeOf(NUMBER), position);
+          vBeyond = ${beyond('NUMBER')};
           vec3 at = (place - ball.xyz) / ball.w;
           // Whatever stands in front of the ball throws its shadow into it all the same.
           gl_Position = vec4(dot(at, across), dot(at, up), max(-dot(at, towards), -1.0), 1.0);
@@ -193,7 +193,7 @@ export class Light {
         ${CORNERS}
         ${pointed}
         void main() {
-          int number = int(piece);
+          int number = NUMBER;
           mat3x4 home = homeOf(number);
           vec3 at = (placeIn(home, position) - ball.xyz) / ball.w * 0.5 + 0.5;
           vec2 facing = fold(turnIn(home, unfold(way))) * 127.0 + 128.0;
@@ -265,7 +265,7 @@ export class Light {
         void main() {
           ivec2 texel = texelOf(gl_VertexID);
           vec4 sum = texelFetch(votes, texel, 0);
-          mat3x4 home = homeOf(int(piece));
+          mat3x4 home = homeOf(NUMBER);
           // In the part itself, so that it goes along when that moves
           vec3 from = sum.w > 0.0 ? turnBack(home, sum.xyz) : unfold(way);
           vLight = vec4(from * 0.498 + 0.5, sqrt(min(sum.w * 4.0 / many, 1.0)));
@@ -309,7 +309,7 @@ export class Light {
     [this.floor.before.value, this.floor.after.value] = this.floors.map(({ texture }) => texture);
   }
 
-  /** Takes in the corners of one more level. They stay in a plain light until the next beginning. */
+  /** Takes in some more corners. They stay in a plain light until the next beginning. */
   add(places: BufferGeometry, count: number): Corners['uniforms'] {
     const corners = new Corners(places, count);
     this.corners.push(corners);
@@ -322,9 +322,9 @@ export class Light {
     return this.taken >= WAYS && this.blend.value >= 1;
   }
 
-  /** Whether every level has light of its own. */
-  isLit(level: number): boolean {
-    return this.corners[level]?.lit ?? false;
+  /** Whether there is light on the corners that it was given as this number, from 0. */
+  isLit(number: number): boolean {
+    return this.corners[number]?.lit ?? false;
   }
 
   /** Something has moved: begins anew. The ball is around everything that is shown. */
@@ -363,13 +363,15 @@ export class Light {
   /** Takes the pictures from the next directions, and lets all corners vote. */
   private take() {
     const { renderer, picture, depth, casters, taken, pixels } = this;
-    const { mesh } = casters!;
+    const { meshes } = casters!;
     const [before, autoClear] = [renderer.getRenderTarget(), renderer.autoClear];
     renderer.autoClear = false;
     renderer.setRenderTarget(picture);
     renderer.clear(false, true, false);
-    mesh.material = depth;
-    this.stage.add(mesh);
+    for (const mesh of meshes) {
+      mesh.material = depth;
+      this.stage.add(mesh);
+    }
     for (let i = 0; i < AT_ONCE; i++) {
       const way = this.ways[taken + i];
       const across = new Vector3().crossVectors(Math.abs(way.y) < 0.9 ? UP : AHEAD, way).normalize();

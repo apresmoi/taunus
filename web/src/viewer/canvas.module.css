@@ -11,3 +11,19 @@
 .canvas:active {
   cursor: grabbing;
 }
+
+/* What belongs to one of the cars on it: its names, and where one gets hold of it. The stage says how large that is. */
+.pane {
+  position: fixed;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.surface:active {
+  cursor: grabbing;
+}

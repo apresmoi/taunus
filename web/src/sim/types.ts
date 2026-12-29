@@ -104,8 +104,8 @@ export interface Faults {
   badEarth?: number;
   /** Brush wear from zero to one. */
   wornStarter?: number;
-  /** Pascals above the air outside in each tyre: front left, front right, rear left, rear right. */
-  tyrePressure?: [number, number, number, number];
+  /** Pascals above the air outside in each cold tyre: front left, front right, rear left, rear right. Null is what Ford says. */
+  tyrePressure?: [number | null, number | null, number | null, number | null];
   /** Loss of clamping force, scaled from zero to one. */
   wornClutch?: number;
   /** Damper wear from zero to one. */

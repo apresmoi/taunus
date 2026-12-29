@@ -1,11 +1,10 @@
 // What somebody does to drive, with keys, fingers or a gamepad. The driver in the car works clutch and gears.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { t } from '../../../lang';
 import { NO_WISHES, type Wishes } from '../../../running/driver';
 import type { Sight } from '../../../sim/sight';
 import type { Controls } from '../../../sim/types';
-import type { CarViewer } from '../../../viewer/car/car-viewer';
 import type { Gear } from '../../../viewer/car/drive';
 import type { Seat } from '../../../viewer/car/ride';
 import type { Running } from '../../../viewer/car/running';
@@ -42,7 +41,7 @@ export class Hands {
   private last = '';
   private pressed = false;
 
-  constructor(private readonly viewer: CarViewer) {}
+  constructor(private readonly running: Running) {}
 
   /** A finger does something. */
   press(what: keyof Touch, share: number) {
@@ -59,7 +58,7 @@ export class Hands {
   /** Chooses a gear, or leaves that to the driver. */
   choose(gear: Gear | null) {
     this.gear = gear;
-    const { running } = this.viewer;
+    const { running } = this;
     const { wishes } = running.state.getState();
     if (wishes.pace !== null) running.drive({ steers: false, pace: null });
     running.drive({ gear });
@@ -67,9 +66,9 @@ export class Hands {
 
   /** One gear up or down from the one that is in. */
   shift(by: 1 | -1) {
-    const { gears } = this.viewer.scene;
+    const { gears } = this.running;
     const order = ['R', ...gears.filter((gear) => gear !== 'R')] as Gear[];
-    const now = this.gear ?? gearIn(this.viewer.running.last);
+    const now = this.gear ?? gearIn(this.running.last);
     this.choose(order[Math.max(0, Math.min(order.length - 1, order.indexOf(now) + by))]);
   }
 
@@ -78,7 +77,7 @@ export class Hands {
 
   /** Whoever comes out of a corner has the stalk put back. */
   private cancel(sight: Sight) {
-    const { running } = this.viewer;
+    const { running } = this;
     const { indicators } = running.state.getState().controls;
     const side = indicators === 'left' ? 1 : indicators === 'right' ? -1 : 0;
     const turned = side * sight.get('rack');
@@ -88,7 +87,7 @@ export class Hands {
 
   /** Looks at everything once for each picture. */
   look(sight: Sight, seconds: number) {
-    const { held, touch, viewer: { running } } = this;
+    const { held, touch, running } = this;
     this.cancel(sight);
     const pad = this.pad();
     const gas = Math.max(Number(held.has('gas')), touch.gas, pad.gas);
@@ -115,11 +114,11 @@ export class Hands {
   }
 }
 
-/** Lets somebody drive as long as it is on the page. */
-export function useHands(): Hands {
-  const viewer = useViewer();
-  const { running } = viewer;
-  const [hands] = useState(() => new Hands(viewer));
+/** Lets somebody drive as long as it is on the page. `onNext` puts them into another car. */
+export function useHands(onNext: () => void): Hands {
+  const { running } = useViewer();
+  const [hands] = useState(() => new Hands(running));
+  const change = useEffectEvent(onNext);
   useEffect(() => {
     const stop = new AbortController();
     const { signal } = stop;
@@ -134,6 +133,7 @@ export function useHands(): Hands {
       } else if (event.repeat) return;
       else if (event.code === 'Space') running.set({ handbrake: 1 });
       else if (event.code === 'KeyC') running.sit(SEATS[(SEATS.findIndex(({ value }) => value === seat) + 1) % SEATS.length].value);
+      else if (event.code === 'KeyN') change();
       else if (event.code === 'KeyR' || (event.code === 'Enter' && trouble)) running.putBack();
       else if (event.code === 'KeyE') hands.shift(1);
       else if (event.code === 'KeyQ') hands.shift(-1);

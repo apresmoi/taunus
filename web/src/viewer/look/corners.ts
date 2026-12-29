@@ -39,8 +39,9 @@ vec2 fold(vec3 way) {
 /** For vertex shaders. The place of a corner is \`position\`, in steps from the middle of its piece. */
 export const CORNERS = /* glsl */ `
 uniform highp sampler2D homes; // for each piece three rows with where it is, then how its steps become metres in the part
-attribute float piece;
+attribute float piece, start;
 attribute vec2 way;
+#define NUMBER int(piece + start) // of the piece among all of the car. The file that it is in counts from 0
 ${FOLDING}
 mat3x4 homeOf(int number) {
   return mat3x4(texelFetch(homes, ivec2(0, number), 0), texelFetch(homes, ivec2(1, number), 0), texelFetch(homes, ivec2(2, number), 0));
@@ -129,7 +130,7 @@ mat3 facingChange;
 bool bent = false;
 vec3 placeIn(mat3x4 home, vec3 at) {
   vec3 point = vec4(at, 1.0) * home;
-  float stepOrRow = texelFetch(homes, ivec2(3, int(piece)), 0).w;
+  float stepOrRow = texelFetch(homes, ivec2(3, NUMBER), 0).w;
   int row = -int(stepOrRow);
   #ifndef UNDAMAGED
   if (stepOrRow < 0. && row == 0) {

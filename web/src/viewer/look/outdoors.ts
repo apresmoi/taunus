@@ -36,9 +36,9 @@ import { MIRRORED, mirrorUniforms } from './mirror';
 import { Sheet } from './sheet';
 
 /** A white sheet that faces the sun is so bright, and one in the shade that faces the sky. The world is painted to match (world/light.ts). */
-const [SUN, SKY] = [new Color(1.32, 1.14, 0.86), new Color(0.26, 0.32, 0.42)];
-/** What the ground throws back, as a share of the same white: dry grass and tar in the sun. */
-const GROUND = new Color(0.2, 0.18, 0.13);
+const [SUN, SKY] = [new Color(1.48, 1.37, 1.19), new Color(0.232, 0.262, 0.35)];
+/** What the ground throws back, as a share of the same white: tar in the sun, and some dry grass. */
+const GROUND = new Color(0.185, 0.172, 0.142);
 /** The shadow that the car throws reaches so far behind it, in radii of the ball around it. */
 const BEHIND = 2.2;
 const NEAREST = 0.3; // metres from the middle of the car, from which on it mirrors things
@@ -184,7 +184,7 @@ export class Outdoors {
       uniforms: { homes },
       side: DoubleSide,
       colorWrite: false,
-      vertexShader: `${CORNERS}\nvoid main() { gl_Position = projectionMatrix * viewMatrix * vec4(placeIn(homeOf(int(piece)), position), 1.0); }`,
+      vertexShader: `${CORNERS}\nvoid main() { gl_Position = projectionMatrix * viewMatrix * vec4(placeIn(homeOf(NUMBER), position), 1.0); }`,
       fragmentShader: 'void main() { gl_FragColor = vec4(1.0); }',
     });
   }
@@ -215,7 +215,7 @@ export class Outdoors {
     this.lookAround(world, ball.center, isInside || this.phone ? 1 : 2);
   }
 
-  private throwShadow({ center, radius }: Sphere, { mesh }: Casters) {
+  private throwShadow({ center, radius }: Sphere, { meshes }: Casters) {
     const { renderer, sun, uniforms, set } = this;
     sun.left = sun.bottom = -radius;
     sun.right = sun.top = radius;
@@ -227,8 +227,8 @@ export class Outdoors {
     sun.updateProjectionMatrix();
     sun.updateMatrixWorld(true);
     uniforms.toOwnShade.value.makeScale(0.5, 0.5, 0.5).setPosition(0.5, 0.5, 0.5).multiply(sun.projectionMatrix).multiply(sun.matrixWorldInverse);
-    mesh.material = this.depth;
-    set.add(mesh);
+    for (const mesh of meshes) mesh.material = this.depth;
+    for (const mesh of meshes) set.add(mesh);
     const before = renderer.getRenderTarget();
     renderer.setRenderTarget(this.shade);
     renderer.clear(false, true, false);

@@ -3,7 +3,7 @@
 
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import type { Sight } from '../../sim/sight';
-import type { Triangles } from './pack';
+import type { Unpacked } from './unpack';
 import { ACROSS, ALONG_ENGINE, FORWARD, GEARBOX, normal, RADIANS, THROTTLE_ARC, type Triple } from './works';
 
 /** What moves in a piece. Places are from the scripts that built the parts, in metres in the car, and the ways are estimated. */
@@ -111,8 +111,8 @@ export function jointOf(node: string, material: string, single: () => boolean): 
   }
 }
 
-/** Prepares one level of detail. What comes back moves the corners by a value from 0 to 1. The piece as a whole moves with its part. */
-export function flex(joint: Joint, rest: Matrix4, places: Float32Array, ways: Float32Array, triangles: Triangles, number: number) {
+/** Prepares one level of detail, where the piece has this number. What comes back moves the corners by a value from 0 to 1. The piece as a whole moves with its part. */
+export function flex(joint: Joint, rest: Matrix4, places: Float32Array, ways: Float32Array, triangles: Unpacked, number: number) {
   const centres = joint.solids && solidCentres(places, triangles, number);
   const back = rest.clone().invert();
   const point = new Vector3();
@@ -154,7 +154,7 @@ export function flex(joint: Joint, rest: Matrix4, places: Float32Array, ways: Fl
 }
 
 /** The middle of the solid that each corner belongs to. Told apart one by one, the teeth of two sectors that mesh would be torn. */
-function solidCentres(places: Float32Array, { firstPlace, firstCorner, corners }: Triangles, number: number) {
+function solidCentres(places: Float32Array, { firstPlace, first: firstCorner, corners }: Unpacked, number: number) {
   const start = firstPlace[number];
   const parent = new Int32Array(places.length / 3);
   const seen = new Map<string, number>();

@@ -1,36 +1,33 @@
-import { Suspense, use } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Suspense, use, useState } from 'react';
+import { Link } from 'react-router';
 import { cars } from 'virtual:cars';
 import { useCar } from '../cars/car';
 import { useShown } from '../cars/shown';
-import type { Car } from '../cars/types';
-import { addressOf, type Family, loadFamily, type Version } from '../data/family';
+import { addressOf, type Family, fullName, lineOf, loadFamily, type Version } from '../data/family';
 import { addressOfOwn, MINE, useOwn } from '../data/own-taunus';
 import { SideView } from '../features/family/SideView';
 import { t } from '../lang';
 import { Menu, useCloseMenu } from '../ui/Menu';
-import { pageAt, pagesOf } from './pages';
+import { useSamePage } from './same-page';
 import styles from './Switcher.module.css';
 
-/** These say as much about another car. From everywhere else one goes to that car itself. */
-const STAYS = /^(diagnose|data|tune|books)(\/|$)/;
 const BLACK = '#0d0c0d';
-/** The groups of family.json that there are 3D bodies for, as the two columns of the list. */
-const COUPES = ['coupe-1981', 'coupe-1975'];
-const SALOONS = ['saloon-1981', 'saloon-1974'];
 
-/** Which Taunus the pages are about, and all the others to change to. */
+/** Which Ford the pages are about, and all the others to change to. */
 export function Switcher() {
   const car = useCar();
   const sold = useShown((all) => all[car.id]);
-  const [name, years] = sold ? [sold.version.name, sold.version.years] : [car.name.replace(/ coupé| saloon| sedán/, ''), car.year];
-  const [, model] = /^(?:Taunus )?(.*)$/.exec(name)!;
+  const family = sold && use(loadFamily());
+  const name = family ? fullName(family, sold.version) : car.name.replace(/ coupé| saloon| sedán/, '');
+  const years = sold?.version.years ?? car.year;
+  const line = family ? lineOf(family, sold.version).name : name.split(' ')[0];
+  const model = name.startsWith(line + ' ') ? name.slice(line.length + 1) : name;
   return (
     <div className={styles.switcher}>
       <Menu
         align="below"
-        label={t('Taunus {model}, {years}. Change the model', { model, years })}
-        name={<><b>Taunus </b><strong>{model}</strong> <span>{years}</span></>}
+        label={t('{name}, {years}. Change the model', { name, years })}
+        name={<>{model !== name && <b>{line} </b>}<strong>{model}</strong> <span>{years}</span></>}
       >
         <Suspense>
           <Models />
@@ -50,13 +47,17 @@ function Models() {
   const mine = own && family.versions.find(({ id }) => id === own.version);
   const to = useSamePage();
   const isOwn = shown?.colour === MINE;
+  const current = shown?.version ?? family.versions.find((one) => one.car === car.id);
+  const [line, setLine] = useState(current ? lineOf(family, current) : family.lines[0]);
+  const groups = family.groups.filter((one) => one.line === line.id && family.versions.some((version) => version.group === one.id && version.car));
+  const middle = Math.ceil(groups.length / 2);
   const group = (id: string) => {
     const { title } = family.groups.find((one) => one.id === id)!;
     return (
       <section key={id} aria-label={title}>
         <h3>{title}</h3>
         {family.versions
-          .filter((version) => version.group === id)
+          .filter((version) => version.group === id && version.car)
           .map((version) => (
             <Model
               key={version.id}
@@ -73,19 +74,22 @@ function Models() {
   };
   return (
     <div className={styles.models}>
+      {family.lines.length > 1 && <nav className={styles.lines}>
+        {family.lines.map((one) => <button key={one.id} aria-pressed={one === line} onClick={() => setLine(one)}>{one.name}</button>)}
+      </nav>}
       <div>
-        {first && real && (
+        {first && real && lineOf(family, real) === line && (
           <Model
             family={family}
             version={real}
             hex={BLACK}
             to={to(`/${first.id}`, first)}
             on={car === first && !shown}
-            name={first.has.mine ? t('My car') : t('GT SP5, black')}
+            name={first.has.mine ? t('My car') : t('{model}, black', { model: real.name })}
             note={first.has.mine ? `${first.name}, ${first.year}` : t('the real one that is modelled here')}
           />
         )}
-        {own && mine && (
+        {own && mine && lineOf(family, mine) === line && (
           <Model
             family={family}
             version={mine}
@@ -96,26 +100,12 @@ function Models() {
             note={`${mine.name}, ${mine.years}`}
           />
         )}
-        {COUPES.map(group)}
+        {groups.slice(0, middle).map(({ id }) => group(id))}
       </div>
-      <div>{SALOONS.map(group)}</div>
+      <div>{groups.slice(middle).map(({ id }) => group(id))}</div>
       <All />
     </div>
   );
-}
-
-/** Makes the address of a car into that of the page that is open now, if this car has it too. */
-function useSamePage(): (address: string, car: Car) => string {
-  const { pathname, search } = useLocation();
-  const here = pathname.split('/').slice(2).filter(Boolean).join('/');
-  const look = here ? null : new URLSearchParams(search).get('look');
-  return (address, car) => {
-    const [path, asked] = address.split('?');
-    const page = STAYS.test(here) && pageAt(pagesOf(car, t), here) ? `/${here}` : '';
-    const all = new URLSearchParams(asked);
-    if (look) all.set('look', look);
-    return `${path}${page}${all.size ? `?${all}` : ''}`;
-  };
 }
 
 interface ModelProps {
@@ -147,8 +137,9 @@ function All() {
   const car = useCar();
   const close = useCloseMenu();
   return (
-    <Link to={`/${car.id}/models`} onClick={close} className={styles.all}>
-      {t('Compare them all, in every colour')}
-    </Link>
+    <p className={styles.all}>
+      <Link to={`/${car.id}/models`} onClick={close}>{t('All of them, in every colour')}</Link>
+      <Link to={`/${car.id}/versus`} onClick={close}>{t('Two side by side')}</Link>
+    </p>
   );
 }

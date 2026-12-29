@@ -24,7 +24,7 @@ export interface Ware {
   places: string[];
 }
 
-export const loadShop = perCar(async (car) => (car.has.shop ? loadTexts<Ware[]>(fileOf(car, 'shop/shop.json')) : []));
+export const loadShop = perCar(async (car) => (car.has.shop ? loadTexts<Ware[]>(fileOf(car, 'shop/shop.json')) : []), { isShared: true });
 
 /** Everything that replaces a part, the surest first. It is known by its id in the guide or by its places in Ford's catalogue. */
 export function waresFor(wares: Ware[], { id = '', catalogue = [] }: { id?: string; catalogue?: { page: number; fig: string }[] }): Ware[] {

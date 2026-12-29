@@ -1,7 +1,7 @@
 // The bodywork in a colour that Ford sold, with the bands and panels in other colours that some versions had.
 
 import { Color, Vector3, Vector4 } from 'three';
-import { type Look, PLAIN, ZONES } from '../look/surface';
+import { type Look, PLAIN, TARRED, ZONES } from '../look/surface';
 
 /** An area of the bodywork with a colour of its own. */
 export interface Zone {
@@ -61,9 +61,9 @@ export class Paintwork {
     if (material === 'yellow') return LAMP; // the driving lamps were clear
     const surface = `${group}/${node}: ${material}`;
     if (UNDERNEATH.test(surface)) return TAR;
-    if (INSIDE.test(surface)) return { ...this.look, roughness: 0.5, coat: [0.5, 0.22] };
+    if (INSIDE.test(surface)) return { ...this.look, roughness: 0.5, coat: [0.5, 0.22], zones: TARRED };
     if (material !== 'paint') return null;
     const zones = this.zones.reduce((sum, { place }, i) => sum + (place === node || place === 'side' || place === 'around' ? 2 ** i : 0), 0);
-    return { ...this.look, zones };
+    return { ...this.look, zones: zones + (group === 'body' ? TARRED : 0) };
   }
 }

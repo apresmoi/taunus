@@ -43,7 +43,7 @@ export interface PhotoView {
 }
 
 export function photoSpace(covers: Covers, width: number, height: number): Rect {
-  const area = covers.freeOf(width, height);
+  const area = covers.freeOf({ x: 0, y: 0, width, height });
   return { ...area, y: area.y + 8, height: Math.max(area.height - 16, 50) };
 }
 

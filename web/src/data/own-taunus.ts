@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import type { PhotoSkin } from '../viewer/look/skin';
 import type { Colour, Family } from './family';
 import { t } from '../lang';
+import { readable } from './readable';
 
 /** What is on the seats or the door panels: a square picture that repeats, in bytes of red, green, blue and one more. */
 export interface CoverPicture {
@@ -108,12 +109,12 @@ let loading: Promise<OwnTaunus | null> | undefined;
 
 /** What was kept the last time, once. */
 export function loadOwn(): Promise<OwnTaunus | null> {
-  loading ??= ask<OwnTaunus | undefined>('readonly', (table) => table.get(MINE)).then(
+  loading ??= readable(ask<OwnTaunus | undefined>('readonly', (table) => table.get(MINE)).then(
     (own = undefined) => {
       if (own) useOwn.setState({ own });
       return own ?? null;
     },
     () => null, // without storage nobody has one
-  );
+  ));
   return loading;
 }

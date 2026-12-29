@@ -219,6 +219,10 @@ def metadata():
             info.update(name="Optional vinyl roof covering", lift=[0, 0.003, 0], es="Cubierta de techo de vinilo opcional")
         if name.startswith("boot-badge-"):
             info.update(name="Trim emblem", es="Emblema de versión")
+        if name.startswith("steel-wheel-"):
+            info["id"] = "hubcap" if name.endswith("-cap") else "wheel"
+            if not node.parent:
+                info["like"] = name.removeprefix("steel-")
         if node.parent:
             info["parent"] = node.parent
         if name in TAGS:

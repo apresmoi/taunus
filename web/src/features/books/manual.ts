@@ -243,7 +243,7 @@ export class Manual {
 }
 
 function loadManual(name: Manual['name']) {
-  return perCar(async (car) => new Manual(await loadTexts(fileOf(car, `private/books/${name}.json`)), name));
+  return perCar(async (car) => new Manual(await loadTexts(fileOf(car, `private/books/${name}.json`)), name), { isShared: true });
 }
 
 export const manuals = { workshop: loadManual('workshop'), owner: loadManual('owner') };

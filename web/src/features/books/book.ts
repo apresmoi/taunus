@@ -176,4 +176,4 @@ export function firstPage({ drawings, lists }: Section): number {
   return drawings[0] ?? lists[0];
 }
 
-export const loadCatalogue = perCar(async (car) => new Book(await loadTexts(fileOf(car, 'private/books/parts.json'))));
+export const loadCatalogue = perCar(async (car) => new Book(await loadTexts(fileOf(car, 'private/books/parts.json'))), { isShared: true });

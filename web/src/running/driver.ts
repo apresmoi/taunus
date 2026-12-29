@@ -73,9 +73,9 @@ export class Driver {
 
   constructor(private readonly machine: Machine) {}
 
-  /** Somebody who takes over with the same wishes. What the one before them remembers of the road is wrong anywhere else. */
-  relieve(): Driver {
-    const next = new Driver(this.machine);
+  /** Somebody who takes over with the same wishes, in this car or in another. What the one before them remembers of the road is wrong anywhere else. */
+  relieve(machine = this.machine): Driver {
+    const next = new Driver(machine);
     next.wishes = this.wishes;
     if (this.starting !== null) next.startUp();
     return next;

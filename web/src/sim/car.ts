@@ -156,6 +156,23 @@ export class Car extends Shell {
     this.placed++;
   }
 
+  /** Stands where another car is, and moves as that does. Nobody shall see it being put down. */
+  takePlaceOf(other: Car) {
+    const { wheels, drive } = this;
+    const { x, y, z, yaw, pitch, roll, yawRate, pitchRate, rollRate, speed, lateral, vertical, rack, placed } = other;
+    Object.assign(this, { x, y, z, yaw, pitch, roll, yawRate, pitchRate, rollRate, speed, lateral, vertical, rack: Math.min(this.lock, Math.max(-this.lock, rack)), placed });
+    this.orient();
+    this.elapsed = BODY_INTERVAL;
+    this.rackSpeed = this.steeringMoment = 0;
+    wheels.forEach((wheel, i) => {
+      const { radius, speed: turns, angle, lift, compression, vertical: rises, ground, brakeHeat } = other.wheels[i];
+      wheel.release();
+      wheel.load = wheel.weight;
+      Object.assign(wheel, { speed: (turns * radius) / wheel.radius, angle, lift, compression, vertical: rises, ground: { ...ground }, brakeHeat });
+    });
+    drive.goAlong((wheels[2].speed + wheels[3].speed) / 2, other.drive.gear);
+  }
+
   /** Straightens what a crash has bent, and sets up again what it has knocked over. */
   repair() {
     Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });

@@ -117,6 +117,11 @@ export class RunningCar {
     this.tell({ to: 'go', spot });
   }
 
+  /** Is another version from now on, whose id that is, where it is and while it runs. */
+  become(version: string) {
+    this.tell({ to: 'become', version });
+  }
+
   hold(rpm: number | null) {
     this.tell({ to: 'hold', rpm });
   }

@@ -38,10 +38,12 @@ models = {part["node"]: part for part in published_parts}
 guide = {part["id"]: part for file in (HERE / "guide").glob("*.json") for part in json.loads(file.read_text())["parts"]}
 
 
-def nodes_of(choice):
-    """The nodes of the 3D models that a piece in lines.json is made of."""
-    wanted = [node for node, part in models.items() if part["group"] in choice.get("groups", []) or any(fnmatch(node, name) for name in choice.get("nodes", []))]
-    return [node for node in wanted if not any(fnmatch(node, name) for name in choice.get("except", []))]
+def parts_of(choice):
+    """The parts that a piece or a line in lines.json is about. A pattern there may have the group before it: "inside/*"."""
+    def is_among(part, patterns):
+        return any(fnmatch(name, pattern) for pattern in patterns for name in (part["node"], f"{part['group']}/{part['node']}"))
+    wanted = [part for part in published_parts if part["group"] in choice.get("groups", []) or is_among(part, choice.get("nodes", []))]
+    return [part for part in wanted if not is_among(part, choice.get("except", []))]
 
 
 def nodes_named(name):
@@ -123,13 +125,13 @@ told = {name for line in words["lines"] for name in line["values"]}
 shutil.rmtree(target, ignore_errors=True)
 target.mkdir(parents=True)
 
-pieces = [{key: piece[key] for key in ("id", "name", "modelled", "still", "pivot", "turn", "shift") if key in piece} | {"nodes": nodes_of(piece)} for piece in words["pieces"]]
+pieces = [{key: piece[key] for key in ("id", "name", "modelled", "still", "pivot", "turn", "shift") if key in piece} | {"nodes": [f"{part['group']}:{part['node']}" for part in parts_of(piece)]} for piece in words["pieces"]]
 lines = []
 for line in words["lines"]:
     entry = {key: line[key] for key in ("id", "short", "title", "far", "level", "means", "check")}
     entry |= {key: line[key] for key in ("piece", "look") if key in line}
     if "nodes" in line:
-        entry["nodes"] = nodes_of(line)
+        entry["nodes"] = list(dict.fromkeys(part["node"] for part in parts_of(line)))
     drawn = [ruler(name) for name in line.get("rulers", line["values"])]
     lines.append(entry | {"readings": [reading(name) for name in line["values"]], "rulers": [entry for entry in drawn if entry]})
 changes = []

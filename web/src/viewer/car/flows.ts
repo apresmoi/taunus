@@ -5,6 +5,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { loadJson } from '../../data/json';
 import { CAPACITY, DEPTH, PETROL } from '../../sim/petrol';
 import { FIRST, type Sight } from '../../sim/sight';
 import type { Faults } from '../../sim/types';
@@ -382,9 +383,8 @@ class Bundle {
 
 export class Flows implements Show {
   static async load(folder: string, signal: AbortSignal) {
-    const response = await fetch(folder + 'models/flows.json', { signal });
-    if (!response.ok) throw new Error(response.statusText);
-    const systems: Record<Kind, Passage[]> = await response.json();
+    const systems = await loadJson<Record<Kind, Passage[]>>(folder + 'models/flows.json');
+    signal.throwIfAborted();
     const lines = (Object.keys(systems) as Kind[]).flatMap((kind) => systems[kind].map((line) => ({ ...line, kind })));
     return new Flows(lines.flatMap((line) => {
       if (!line.repeat) return line;

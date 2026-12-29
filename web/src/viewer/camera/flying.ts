@@ -133,7 +133,7 @@ export abstract class FlyingCamera {
       rotation: upright(view.azimuth, view.polar),
       distance: view.distance,
       focal: this.focal(),
-      center: new Vector2(this.area.x + this.area.width / 2, this.area.y + this.area.height / 2),
+      center: middleOf(this.area),
     };
   }
 
@@ -170,6 +170,10 @@ export abstract class FlyingCamera {
     if (step === 1) this.now = copyOf(goal);
     return true;
   }
+}
+
+export function middleOf({ x, y, width, height }: Rect): Vector2 {
+  return new Vector2(x + width / 2, y + height / 2);
 }
 
 export function copyOf(view: View): View {

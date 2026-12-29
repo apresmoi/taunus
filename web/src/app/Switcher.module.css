@@ -21,7 +21,17 @@
   color: var(--quiet);
 }
 
-/* Coupés on the left, saloons on the right */
+.lines {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lines button[aria-pressed='true'] {
+  background: #ffffff24;
+}
+
 .models {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -80,9 +90,16 @@
 }
 
 .all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
   grid-column: 1 / -1;
+  margin: 0;
   padding: 10px 8px 6px;
   border-top: 1px solid var(--line);
+}
+
+.all a {
   color: inherit;
   text-underline-offset: 3px;
 }
@@ -92,7 +109,7 @@
     background: #ffffff14;
   }
 
-  .all:hover {
+  .all a:hover {
     color: #fff;
   }
 }

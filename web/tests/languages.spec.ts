@@ -45,7 +45,7 @@ test('no English is left on the Spanish pages', async ({ page }) => {
 
 test('a search in Spanish finds what one means', async ({ page }) => {
   await page.goto(`${SPANISH}/data`);
-  const field = page.getByRole('searchbox');
+  const field = page.getByRole('banner').getByRole('searchbox');
   const first = page.locator('section[aria-label] button[data-chosen]');
   for (const [words, found] of [
     ['torque tuercas de rueda', /^Torque de las tuercas de rueda.*75–102 Nm/],

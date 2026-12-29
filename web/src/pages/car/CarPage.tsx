@@ -1,17 +1,17 @@
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, use, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useSearchParams } from 'react-router';
-import { Failure } from '../../app/Failed';
+import { useStore } from 'zustand';
 import { Loading } from '../../app/Loading';
 import { useTitle } from '../../app/title';
 import { TopBar } from '../../app/TopBar';
 import { useCar } from '../../cars/car';
 import { setShown } from '../../cars/shown';
-import { Failing } from '../../data/failing';
 import { soldAs } from '../../data/family';
 import { t } from '../../lang';
 import { CoversContext } from '../../ui/covers';
 import { keyOf } from '../../viewer/car/apart';
-import { CarViewer } from '../../viewer/car/car-viewer';
+import type { CarViewer } from '../../viewer/car/car-viewer';
+import { getCast } from '../../viewer/car/cast';
 import { Covers } from '../../viewer/covers';
 import { AboutPart } from './AboutPart';
 import styles from './CarPage.module.css';
@@ -19,51 +19,69 @@ import { planPath, useGo, useViewer, ViewerContext, withPart } from './viewer';
 
 /** The whole car in 3D, for the pages that show it: to look at, taken apart, for a diagnosis, and against Ford's. */
 export function CarPage() {
-  const car = useCar();
   useTitle();
   const host = useRef<HTMLDivElement>(null);
   const [covers] = useState(() => new Covers());
-  const [viewer, setViewer] = useState<CarViewer | null>(null);
-  const [progress, setProgress] = useState(0);
-  const [failure, setFailure] = useState<string | null>(null);
-  // The cabins that Ford fitted to this body are only loaded once somebody wants to see one of its versions.
-  const [address] = useSearchParams();
-  const wanted = !car.first || address.has('as');
-  const [asSold, setAsSold] = useState(wanted);
-  if (wanted && !asSold) setAsSold(true);
-  useEffect(() => {
-    const stop = new AbortController();
-    CarViewer.load({ host: host.current!, car, asSold, covers, onProgress: setProgress, signal: stop.signal }).then((loaded) => {
-      setViewer(loaded);
-      if (import.meta.env.DEV) Object.assign(window, { viewer: loaded }); // to try things out
-    }, (error) => {
-      if (stop.signal.aborted) return;
-      console.error(error);
-      setFailure(error instanceof Failing ? error.message : t('The car could not be loaded.'));
-    });
-    return () => {
-      stop.abort();
-      setViewer(null);
-    };
-  }, [car, asSold, covers]);
-
+  const [cast] = useState(getCast);
+  useLayoutEffect(() => {
+    cast.open(host.current!, covers);
+    return () => cast.close();
+  }, [cast, covers]);
   return (
     <div className={styles.page}>
       <div ref={host} />
-      {failure && <Failure>{failure}</Failure>}
-      {!viewer && !failure && <Loading progress={progress}>{progress < 1 ? t('Loading the car… {share}%', { share: Math.round(progress * 100) }) : t('Preparing the model…')}</Loading>}
-      {viewer && (
-        <CoversContext value={covers}>
-          <ViewerContext value={viewer}>
-            <Controls />
-          </ViewerContext>
-        </CoversContext>
-      )}
+      <CoversContext value={covers}>
+        <Suspense fallback={<Coming />}>
+          <OnStage />
+        </Suspense>
+        <Next />
+      </CoversContext>
     </div>
   );
 }
 
-const TABS = ['', 'plans', 'diagnose', 'yours', 'compare', 'microphones', 'run'] as const;
+/** Instead of the first car, until that is there. */
+function Coming() {
+  const share = useStore(getCast().state, ({ coming }) => coming?.share ?? 0);
+  return <Loading progress={share}>{share < 1 ? t('Loading the car… {share}%', { share: Math.round(share * 100) }) : t('Preparing the model…')}</Loading>;
+}
+
+/** While the next car comes, the one before stays in sight. A line along the top says that something is under way. */
+function Next() {
+  const coming = useStore(getCast().state, (state) => state.coming);
+  if (!coming?.isNext) return null;
+  return (
+    <div className={styles.next} role="progressbar" aria-label={t('Loading the car… {share}%', { share: Math.round(coming.share * 100) })} aria-valuenow={Math.round(coming.share * 100)}>
+      <div style={{ scale: `${(0.08 + 0.92 * coming.share).toFixed(3)} 1` }} />
+    </div>
+  );
+}
+
+/** The car in the address. React keeps the page as it is until that can be shown. */
+function OnStage() {
+  const car = useCar();
+  const [address] = useSearchParams();
+  const showroom = useLocation().pathname.split('/')[2] === 'models';
+  // The cabins that Ford fitted to this body are only loaded once somebody wants to see one of its versions.
+  const viewer = use(getCast().bring('first', car, showroom || !car.first || address.has('as'), address));
+  return (
+    <ViewerContext value={viewer}>
+      <Entrance viewer={viewer} />
+      <Controls />
+    </ViewerContext>
+  );
+}
+
+/** Comes before everything else that has to do with a new car. */
+function Entrance({ viewer }: { viewer: CarViewer }) {
+  useLayoutEffect(() => {
+    getCast().enter('first', viewer);
+    if (import.meta.env.DEV) Object.assign(window, { viewer }); // to try things out
+  }, [viewer]);
+  return null;
+}
+
+const TABS = ['', 'plans', 'diagnose', 'yours', 'compare', 'microphones', 'run', 'versus'] as const;
 
 /** These show the owner's own car, whatever it is shown as elsewhere. */
 const AS_IT_IS = ['compare', 'microphones'];
@@ -90,6 +108,7 @@ function Controls() {
   useEffect(() => {
     viewer.answer({
       onPart: (part) => {
+        if (here === 'models') return;
         const compared = tab === 'compare' && part && viewer.comparison?.about(part);
         if (compared) return go(`compare/${compared.id}`);
         // It was clicked, so the camera stays where it is.

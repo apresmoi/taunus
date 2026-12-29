@@ -45,7 +45,7 @@ export const VIEWS: RunView[] = localised<RunView>([
       viewer.scene.openUp(null);
       viewer.setOpen('hood', false);
       viewer.running.goOut();
-      return () => viewer.running.lookInside();
+      return () => viewer.running.lookInside(viewer);
     },
   },
   {

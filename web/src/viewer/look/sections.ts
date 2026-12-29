@@ -44,7 +44,7 @@ export class Sections {
         flat varying int vPaint;
         varying float vBeyond;
         void main() {
-          int number = int(piece);
+          int number = NUMBER;
           vec3 place = placeIn(homeOf(number), position);
           vPaint = int(texelFetch(looks, ivec2(4, number), 0).z) / ${TIMES} - 1;
           vBeyond = dot(cut.xyz, place) - cut.w;

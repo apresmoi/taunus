@@ -1,7 +1,7 @@
 // The whole car as separate parts, which can be lit up, looked through and moved apart. The models
 // are described in cars/<id>/models/FORMAT.md and put together by tools/models.py.
 
-import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, NeutralToneMapping, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, Vector4, WebGLRenderer } from 'three';
+import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, Vector4, type WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Road } from '../../sim/car';
 import type { Dent } from '../../sim/shell';
@@ -15,14 +15,13 @@ import { type Borrowed, borrows } from '../../data/parts';
 import { easeInOut } from '../camera/flying';
 import { beforeRust, finishOf } from '../look/finishes';
 import { Floor } from '../look/floor';
-import { evenly, Lamps } from '../look/lamps';
+import { evenly } from '../look/lamps';
 import { Light } from '../look/light';
 import { Outdoors, outdoorUniforms } from '../look/outdoors';
 import { SAWN, Sections } from '../look/sections';
-import { Reliefs } from '../look/relief';
 import { lay, type LayingOptions } from '../look/laying';
 import { type Arches, KINDS, type PhotoSkin, Skin } from '../look/skin';
-import { asNew, type Look, lookOf, PLAIN } from '../look/surface';
+import { asNew, type Extra, type Look, lookOf, PLAIN } from '../look/surface';
 import { Apart, keyOf } from './apart';
 import { ASSEMBLIES, type Assembly } from './assemblies';
 import { isInCabin } from './cabin';
@@ -35,11 +34,11 @@ import { type Hinge, type Opening, OPENINGS, type Path } from './openings';
 import type { Shot } from './match';
 import { type Paint, Paintwork, type Zone } from './paintwork';
 import { Trimwork } from './trimwork';
-import { Photos } from './photos';
-import { FAR, MID, Pack, type NodeEntry, type Shape } from './pack';
+import type { Photos } from './photos';
+import { type Batch, FAR, FIRST, LATER, MID, type NodeEntry, Pack, type Shape, type Share, type Shelf } from './pack';
 import { Rays } from './rays';
 import { GLASS_OF, type Hanging, Seat } from './seat';
-import { Sharpness } from './sharpness';
+import type { Stage } from './stage';
 import type { System } from './systems';
 import { flex, jointOf } from './joints';
 import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, ON_ENGINE, WHEELS, Works } from './works';
@@ -119,6 +118,8 @@ interface PartEntry {
   /** What colour it has in the photos, or each of its materials if it has several. */
   color?: string;
   colors?: Record<string, string>;
+  /** The part of the measured car that it stands in for, where its name doesn't tell that. */
+  like?: string;
   /** Whether the photos are not shown on it. */
   plain?: boolean;
   /** For its materials, or for all of them under a star, another finish or colour, or no photos on them, from cars/<id>/paint/looks.json. */
@@ -277,6 +278,8 @@ export class CarScene {
 
   private readonly renderer: WebGLRenderer;
   private readonly scene = new Scene();
+  /** What of the shapes it has taken, to give back. */
+  private readonly taken: { shelf: Shelf; level: number; share: Share }[] = [];
   /** The frames of all parts. Only their places count: the crowd draws them. */
   private readonly car = new Object3D();
   private readonly raycaster = new Raycaster();
@@ -285,7 +288,8 @@ export class CarScene {
   private readonly partOf = new Map<Patch, CarPart>();
   private pack!: Pack;
   private crowd!: Crowd;
-  private rays!: Rays;
+  /** The coarsest shapes are exact enough for clicks. */
+  private readonly rays = new Rays((number) => this.crowd.batchOf(FAR, number), (number) => this.patches[number].shape, (number) => this.patches[number].home);
   private body: BodyLook = 'solid';
   private focus: Group | null = null;
   private onlyLit = false;
@@ -330,7 +334,7 @@ export class CarScene {
   private runBelt: ((angle: number) => void) | null = null;
   /** What is out of line with a part. */
   private readonly crooked = new Map<CarPart, Crooked>();
-  private crookedness = 1;
+  private crookedness = 0;
   /** Where each piece that is out of line goes, seen from where the models have it. */
   private displaced = new Map<Crooked, Matrix4>();
   /** What Ford built, over what is there now. `along` goes wherever that piece goes. */
@@ -346,8 +350,8 @@ export class CarScene {
   /** Move what is within a piece, and bend the tyres, for a moment or back to rest. */
   private readonly joints: ((moment: Moment | null) => void)[] = [];
   private readonly tyres: ((moment: Moment | null) => void)[] = [];
-  /** The ground under the wheels, as the car sees it. */
-  private readonly roadPlane = FLOOR.clone();
+  /** The ground under each wheel, as the car sees it. */
+  private readonly under = WHEELS.map(() => FLOOR.clone());
   /** How one looks into what runs, if one does. */
   private opened: Opened | null = null;
   /** The plane that cuts castings open: which way it looks, and how far along that it is. Everything lies before the first one. */
@@ -363,32 +367,23 @@ export class CarScene {
   private seat: Seat | null = null;
   /** What is put in here rocks with the engine in its mounts. */
   readonly onEngine = new Object3D();
-  private readonly lamps: Lamps;
-  private readonly reliefs: Reliefs;
   private daylight!: Light;
   private floor!: Floor;
   private readonly eye = { value: new Vector3() };
   /** Whether that is in the cabin: then one looks out through the glass, and is used to the dark. */
   private readonly sitsInside = { value: 0 };
-  private readonly photos: Photos;
-  private readonly sharpness = new Sharpness();
+  private photos!: Photos;
   /** Whether something has moved or changed its look since the light was last worked out. */
   private changed = true;
-  /** What is loaded or on its way, by the level of detail. */
-  private readonly loads = new Map<number, Promise<void>>();
-  /** The last of them. They come one after the other. */
-  private loading = Promise.resolve();
+  /** What is loaded or on its way, by the level of detail and the share of it. */
+  private readonly loads = new Map<string, Promise<void>>();
   /** Ends whatever is still loading. */
   private readonly lifetime = new AbortController();
 
-  constructor(canvas: HTMLCanvasElement) {
-    this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.toneMapping = NeutralToneMapping;
+  constructor(private readonly stage: Stage) {
+    this.renderer = stage.renderer;
     this.scene.background = new Color(BACKGROUND);
     this.scene.matrixWorldAutoUpdate = false;
-    this.lamps = new Lamps(this.renderer);
-    this.reliefs = new Reliefs(this.renderer);
-    this.photos = new Photos(this.renderer);
     this.ground.matrixAutoUpdate = this.rig.matrixAutoUpdate = false;
     this.ground.add(this.rig);
     this.rig.add(this.camera);
@@ -399,16 +394,17 @@ export class CarScene {
   /**
    * `folder` has the files of the car, and `list` is the one among them that names its parts. The files with their
    * shapes are beside that, and so are the parts diagrams if it has any. `asSold` also loads the cabins that Ford fitted
-   * to its versions, if they are apart. `onProgress` gets a share from 0 to 1. The car can be drawn after this, and gets
-   * finer while more is loading: `onFiner` is called then.
+   * to its versions, if they are apart. `onProgress` gets a share from 0 to 1. After this one can see the car from outside.
+   * All that is under the bodywork comes next, and what is finer once somebody goes closer.
    */
-  async load(folder: string, list: string, { hasPlans, asSold }: { hasPlans: boolean; asSold: boolean }, onProgress: (share: number) => void, onFiner: () => void, signal: AbortSignal) {
+  async load(folder: string, list: string, { hasPlans, asSold }: { hasPlans: boolean; asSold: boolean }, onProgress: (share: number) => void, signal: AbortSignal) {
+    const { lamps, reliefs } = this.stage;
     const beside = `${folder}${list.slice(0, list.lastIndexOf('/') + 1)}`;
     const own = await loadNamed<Models>(`${folder}${list}`);
     const { base } = own;
     const sold = asSold ? own.sold : undefined;
-    // What it shares with another car comes from there.
-    const theirs = `${folder}../${base?.car}/models/`;
+    // What it shares with another car comes from there, by the same address as when that one is shown.
+    const theirs = folder.replace(/[^/]+\/$/, `${base?.car}/models/`);
     const isLent = base ? borrows(base) : () => false;
     const shared = ({ group, name }: NodeEntry) => isLent(group, name);
     const [pack, layout, other, sight, cabins] = await Promise.all([
@@ -424,24 +420,25 @@ export class CarScene {
     this.drives = [...((cabins ?? own).drives ?? []).map((one) => ({ versions: one.versions, drive: new Drive(one.drive) })), ...(drive ? [{ versions: null, drive: new Drive(drive) }] : [])];
     this.drive = this.drives.find(({ versions }) => !versions)?.drive ?? null;
     if (own.fords) this.fords = { url: `${folder}${own.fords.file}`, parts: own.fords.parts };
-    this.photoFiles = own.groups.flatMap(({ paint }) => (paint ? [`${folder}${paint}`] : []));
+    this.trimwork.cloths.onMore = this.tellFiner;
+    this.photos = this.stage.photosIn(own.groups.flatMap(({ paint }) => (paint ? [`${folder}${paint}`] : [])), this.lifetime.signal);
     this.crowd = new Crowd(() => this.daylight, {
       shapes: pack.pieces.map(({ shape }) => shape),
-      painted: pack.painted,
       errors: pack.errors,
       shadeError: pack.shadeError,
-      uniforms: { ...this.lamps.uniforms, ...this.reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, ...this.outdoorLight, sitsInside: this.sitsInside, eye: this.eye, cut: this.cut },
+      uniforms: { ...lamps.uniforms, ...reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, ...this.outdoorLight, sitsInside: this.sitsInside, eye: this.eye, cut: this.cut },
     });
     this.seat = new Seat(this.renderer, this.scene, this.crowd, this.outdoorLight);
     this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, this.cut, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
-    this.sections = new Sections(this.crowd.rows, this.cut, { ...this.lamps.uniforms, eye: this.eye });
+    this.sections = new Sections(this.crowd.rows, this.cut, { ...lamps.uniforms, eye: this.eye });
     this.scene.add(this.sections.mesh);
     this.ground.add(this.floor.mesh);
     const ownGroups = new Set(own.groups.map(({ id }) => id));
     // Not every version has all that the other car lends.
     const lent = (other?.parts ?? []).filter(({ group, node }) => isLent(group, node)).map((part) => ({ ...part, versions: base!.versions[`${part.group}/${part.node}`] }));
-    this.addParts([...own.groups, ...(other?.groups ?? []).filter(({ id }) => !ownGroups.has(id))], [...own.parts, ...lent, ...(cabins?.parts ?? [])]);
+    const entries = [...own.parts, ...lent, ...(cabins?.parts ?? [])];
+    this.addParts([...own.groups, ...(other?.groups ?? []).filter(({ id }) => !ownGroups.has(id))], entries, other?.parts ?? entries);
     this.crowd.setSight(Array.from({ length: sight.ways }, (_, i) => evenly(i, sight.ways)), this.patches.map((patch) => {
       const part = this.partOf.get(patch);
       const seen = part && sight.parts[keyOf(part)];
@@ -450,40 +447,49 @@ export class CarScene {
     this.findOpenings();
     this.findAssemblies();
     this.findWorks();
-    this.onFiner = onFiner;
-    await this.loadLevel(FAR, (loaded) => onProgress(loaded / pack.sizeOf(FAR)));
+    const loaded = pack.shelves.map(() => 0);
+    const all = pack.shelves.reduce((sum, { about }) => sum + about.levels[FAR].files[FIRST].size, 0);
+    await this.loadShare(FAR, FIRST, (shelf, bytes) => {
+      loaded[shelf] = bytes;
+      onProgress(loaded.reduce((sum, one) => sum + one, 0) / all);
+    });
     signal.throwIfAborted();
     this.arrange();
     this.dress();
+    this.loadShare(FAR, LATER).catch(ignore);
   }
 
-  private onFiner: () => void = () => {};
-  private photoFiles: string[] = [];
+  /** Called when there is more to be seen of it, or finer. */
+  onFiner: () => void = () => {};
+  private readonly tellFiner = () => this.onFiner();
 
-  /** Loads the car at one more level of detail, once. */
-  private loadLevel(level: number, onProgress?: (loaded: number) => void): Promise<void> {
-    let load = this.loads.get(level);
+  /** Loads what is seen at once of the car at a level, or the rest of it, one time. */
+  private loadShare(level: number, share: Share, onProgress: (shelf: number, loaded: number) => void = () => {}): Promise<void> {
+    const key = `${level} ${share}`;
+    let load = this.loads.get(key);
     if (!load) {
-      load = this.loading.then(() => this.fetchLevel(level, onProgress));
-      this.loads.set(level, load);
-      this.loading = load.catch(ignore);
+      const { pack, stage, taken, lifetime: { signal } } = this;
+      load = Promise.all(pack.shelves.map(async (shelf, i) => {
+        const batch = await stage.store.take(shelf, level, share, (loaded) => onProgress(i, loaded));
+        if (signal.aborted) return stage.store.giveBack(shelf, level, share);
+        taken.push({ shelf, level, share });
+        this.takeIn(batch, shelf);
+      })).then(() => {});
+      load.catch(() => this.loads.delete(key));
+      this.loads.set(key, load);
     }
     return load;
   }
 
-  private async fetchLevel(level: number, onProgress?: (loaded: number) => void) {
-    const { signal } = this.lifetime;
-    const { triangles, shade } = await this.pack.load(level, signal, onProgress);
-    signal.throwIfAborted();
-    this.scene.add(...this.crowd.add(level, triangles, shade));
-    // That is exact enough for clicks.
-    if (level === FAR) this.rays = new Rays(triangles, (number) => this.patches[number].shape, (number) => this.patches[number].home);
+  /** Puts a batch into the picture. */
+  private takeIn(batch: Batch, { start }: Shelf) {
+    this.scene.add(...this.crowd.add(batch, start));
     this.changed = true;
     this.onFiner();
   }
 
-  /** Makes a frame for each node, and puts together what the list says about its part with how that looks. */
-  private addParts(groups: Models['groups'], entries: PartEntry[]) {
+  /** Makes a frame for each node, and puts together what the list says about its part with how that looks. `measured` are the parts of the measured car. */
+  private addParts(groups: Models['groups'], entries: PartEntry[], measured: PartEntry[]) {
     const { nodes, pieces } = this.pack;
     const objects = nodes.map(({ at = [0, 0, 0], turn = [0, 0, 0, 1], size = [1, 1, 1] }) => {
       const object = new Object3D();
@@ -498,8 +504,9 @@ export class CarScene {
     this.car.updateMatrixWorld(true);
 
     // Only the measured car's parts have plain names. What stands in for one has something behind that.
-    const plain = new Set(entries.filter(({ versions }) => !versions || versions.includes(OWN) || versions.length === 0).map(({ node }) => node));
-    const likenessOf = ({ node, id }: PartEntry) => {
+    const plain = new Set([...entries, ...measured].filter(({ versions }) => !versions || versions.includes(OWN) || versions.length === 0).map(({ node }) => node));
+    const likenessOf = ({ node, id, like }: PartEntry) => {
+      if (like) return like;
       for (let name = node; name.includes('-'); name = name.slice(0, name.lastIndexOf('-'))) if (plain.has(name)) return name;
       return id;
     };
@@ -531,9 +538,9 @@ export class CarScene {
       this.groups.find(({ id }) => id === entry.group)!.parts.push(part);
     });
     const painted = new Map(groups.filter(({ paint }) => paint).map(({ id }, layer) => [id, layer]));
-    pieces.forEach(({ node, shape, material: { name, color, opacity } }, number) => {
+    pieces.forEach(({ node, shape, material: { name, color, opacity }, kept }, number) => {
       // Some parts hang on others, such as the mirror on the door. They are pieces of their own.
-      let owner: number | undefined = node;
+      let owner: number | undefined = kept ? node : undefined;
       while (owner !== undefined && !made.has(owner)) owner = nodes[owner].parent;
       const about = owner === undefined ? undefined : made.get(owner)!.part;
       const [plainName, mark] = name.split(' @');
@@ -600,9 +607,9 @@ export class CarScene {
           for (const level of [0, 1, 2]) {
             let bend = levels.get(level);
             if (!bend && value) {
-              const triangles = this.crowd.trianglesOf(level);
-              if (!triangles || triangles.firstPlace[number] === triangles.firstPlace[number + 1]) continue;
-              bend = { last: 0, run: this.crowd.bend(level, number, (places, ways) => flex(joint, rest, places, ways, triangles, number)) };
+              const there = this.crowd.batchOf(level, number);
+              if (!there) continue;
+              bend = { last: 0, run: this.crowd.bend(level, number, (places, ways) => flex(joint, rest, places, ways, there.batch.triangles, there.own)) };
               levels.set(level, bend);
             }
             if (!bend || bend.last === value) continue;
@@ -678,8 +685,8 @@ export class CarScene {
           row[7] = moment.get('tyreLateral', i) / (45000 + 55000 * Math.min(1.35, full));
           direction.set(0, -1, 0).transformDirection(way).toArray(row, 8);
           row[11] = moment.get('tyreBulge', i);
-          this.roadPlane.normal.toArray(row, 12);
-          row[15] = this.roadPlane.constant;
+          this.under[i].normal.toArray(row, 12);
+          row[15] = this.under[i].constant;
         }
         for (const { number } of piece.patches) this.crowd.setTyre(number, i, moment ? row : null);
       });
@@ -702,7 +709,7 @@ export class CarScene {
     const running = new Map<number, (angle: number) => void>();
     return (angle) => {
       for (const level of [0, 1, 2]) {
-        if (!running.has(level) && this.crowd.trianglesOf(level)) {
+        if (!running.has(level) && this.crowd.batchOf(level, number)) {
           running.set(level, this.crowd.bend(level, number, (places, ways) => beltRunner({ motion: this.motion }, places, ways)));
         }
         running.get(level)?.(angle);
@@ -712,16 +719,16 @@ export class CarScene {
 
   /** Draws anew what only the graphics card had, after it has forgotten everything. */
   restore() {
-    this.lamps.draw();
-    this.reliefs.draw();
-    this.photos.uniforms.photosShown.value = 0;
-    this.loadPhotos().catch(ignore);
+    this.loadPhotos();
     this.changed = true;
   }
 
   /** Loads what the photos show of the surfaces, one group after the other. */
-  async loadPhotos() {
-    await this.photos.load(this.photoFiles, this.lifetime.signal, this.onFiner);
+  loadPhotos() {
+    const { photos, tellFiner, lifetime: { signal } } = this;
+    photos.watchers.add(tellFiner);
+    signal.addEventListener('abort', () => photos.watchers.delete(tellFiner));
+    photos.load().catch((error) => signal.aborted || console.error(error));
   }
 
   /** Finds what moves when something is opened. */
@@ -777,12 +784,15 @@ export class CarScene {
     this.scene.add(object);
   }
 
-  /** Stops what is still loading, and gives the graphics card its memory back. The scene is of no use after that. */
+  /** Gives the graphics card its memory back, and the shapes to the next car. The scene is of no use after that. */
   dispose() {
+    if (this.lifetime.signal.aborted) return;
+    this.follow(null);
     this.lifetime.abort();
+    this.goOut(null);
+    for (const thing of [this.outdoors, this.seat, this.crowd, this.daylight, this.sections, this.skin, this.trimwork.cloths]) thing?.dispose();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
-    for (const thing of [this.outdoors, this.seat, this.crowd, this.daylight, this.sections, this.lamps, this.reliefs, this.photos, this.skin, this.trimwork.cloths, this.renderer]) thing?.dispose();
-    this.renderer.forceContextLoss();
+    for (const { shelf, level, share } of this.taken) this.stage.store.giveBack(shelf, level, share);
   }
 
   // How it looks
@@ -944,24 +954,30 @@ export class CarScene {
 
   /** The edges of see-through things are only loaded once there are any. They hang on the middle level. */
   private async loadEdges() {
-    await this.loadLevel(MID);
-    const { firstPlace } = this.crowd.trianglesOf(MID)!;
-    this.scene.add(this.crowd.addEdges(await this.pack.loadEdges(this.lifetime.signal, firstPlace)));
-    this.onFiner();
+    const { crowd, pack, scene, stage: { store }, lifetime: { signal } } = this;
+    await Promise.all([FIRST, LATER].map(async (share) => {
+      await this.loadShare(MID, share);
+      await Promise.all(pack.shelves.map(async (shelf) => {
+        const [batch, edges] = await Promise.all([store.take(shelf, MID, share), store.takeEdges(shelf, share)]);
+        store.giveBack(shelf, MID, share); // it has that one already
+        if (!signal.aborted) scene.add(crowd.addEdges(batch, shelf.start, edges));
+      }));
+      this.onFiner();
+    }));
   }
 
   // Straight or crooked
 
-  /** Says which parts are out of line. From now on the car stands as it really does. */
+  /** Says which parts are out of line. They are shown straight all the same, until somebody wants to see how crooked they are. */
   setPieces(pieces: Crooked[]) {
     const objects = new Set([...this.pieces.values()].map(({ object }) => object));
     for (const piece of pieces.filter(({ still }) => !still)) {
       for (const { part, object } of this.pieces.values()) {
         // What hangs on another part moves with that one.
-        if (piece.nodes.includes(part.node) && !objects.has(object.parent!)) this.crooked.set(part, piece);
+        if (piece.nodes.includes(keyOf(part)) && !objects.has(object.parent!)) this.crooked.set(part, piece);
       }
     }
-    this.setCrookedness(1);
+    this.setCrookedness(0);
   }
 
   /** 0 shows the car as it should be, 1 as it is, and more exaggerates the difference. */
@@ -1011,7 +1027,7 @@ export class CarScene {
     };
     for (const piece of pieces) {
       for (const { part, patches } of this.pieces.values()) {
-        if (piece.still ? !piece.nodes.includes(part.node) : this.crooked.get(part) !== piece) continue;
+        if (piece.still ? !piece.nodes.includes(keyOf(part)) : this.crooked.get(part) !== piece) continue;
         for (const { number, rest } of patches) add(this.rays.geometryOf(number), rest, false, piece);
       }
     }
@@ -1202,7 +1218,6 @@ export class CarScene {
     this.onEngine.updateMatrixWorld(true);
     if (this.opened) this.runBelt?.(moment.get('crank'));
     this.stand(moment);
-    this.roadPlane.copy(FLOOR).applyMatrix4(this.ground.matrix);
     for (const tyre of this.tyres) tyre(moment);
   }
 
@@ -1243,17 +1258,22 @@ export class CarScene {
 
   /** The car is drawn where it is, so the ground and whoever looks on move the other way under it. */
   private stand(moment: Moment) {
-    const { ground, standing, pose, road, outside } = this;
+    const { ground, standing, pose, road, outside, under } = this;
     const [x, y, z, yaw] = [moment.get('x'), moment.get('y'), moment.get('z'), moment.get('yaw')];
     if (road) {
-      const [frontLeft, frontRight, rearLeft, rearRight] = CONTACTS.map(([left, ahead]) => heightAt(road, x + left * Math.cos(yaw) + ahead * Math.sin(yaw), z - left * Math.sin(yaw) + ahead * Math.cos(yaw)));
+      const [frontLeft, frontRight, rearLeft, rearRight] = CONTACTS.map(([left, ahead], i) => roadAt(road, x + left * Math.cos(yaw) + ahead * Math.sin(yaw), z - left * Math.sin(yaw) + ahead * Math.cos(yaw), under[i]));
       const [front, rear] = [frontLeft + frontRight, rearLeft + rearRight];
       const bank = (frontLeft + rearLeft - frontRight - rearRight) / (4 * HALF_TRACK);
       leaning(standing, x, (front + rear) / 4, z, yaw, (front - rear) / (4 * HALF_BASE), bank);
-    } else leaning(standing, x, 0, z, yaw, 0, 0);
+    } else {
+      leaning(standing, x, 0, z, yaw, 0, 0);
+      for (const plane of under) plane.copy(FLOOR);
+    }
     leaning(pose, x, y, z, yaw, moment.get('pitch'), moment.get('roll'));
     outside?.group.matrix.copy(standing).invert();
-    ground.matrix.copy(pose).invert().multiply(standing);
+    const toCar = ground.matrix.copy(pose).invert();
+    for (const plane of under) plane.applyMatrix4(toCar);
+    ground.matrix.multiply(standing);
     ground.updateMatrixWorld(true);
   }
 
@@ -1269,6 +1289,22 @@ export class CarScene {
       this.ground.add(world.group);
     }
     this.changed = true;
+  }
+
+  /**
+   * Has the graphics card learn how to draw the car, in the studio or in a world outside, and also with what else it may
+   * need there. That takes up to a second the first time, and nothing stands still meanwhile.
+   */
+  async learn(world: World | null, more: Extra[] = []) {
+    const { crowd, renderer, scene, camera, outside, lifetime: { signal } } = this;
+    const others = more.filter((extra) => !crowd.has(extra));
+    crowd.setExtra('OUTSIDE', world !== null);
+    for (const extra of others) crowd.setExtra(extra, true);
+    const materials = [...renderer.compile(scene, camera), ...(world ? renderer.compile(world.group, camera, scene) : [])];
+    const programs = materials.map((material) => (renderer.properties.get(material) as { currentProgram: { isReady: () => boolean } }).currentProgram);
+    crowd.setExtra('OUTSIDE', outside !== null);
+    for (const extra of others) crowd.setExtra(extra, false);
+    while (!signal.aborted && programs.some((program) => !program.isReady())) await new Promise((resolve) => setTimeout(resolve, 10));
   }
 
   /** Makes a world that this scene can go out into. It has to be loaded. */
@@ -1295,17 +1331,18 @@ export class CarScene {
   }
 
   private readonly toWorld = new Matrix4();
+  private readonly view = new Matrix4();
   private readonly plane = new Matrix4();
   private readonly shadowOnRoad = new Matrix4();
   private clock = 0;
 
   /** Before a picture outside: the shadows of this moment, and what the car mirrors. */
   private lightOutside(world: World, seconds: number) {
-    const { outdoors, toWorld, daylight } = this;
+    const { outdoors, toWorld, daylight, camera } = this;
     const { group } = world;
     toWorld.copy(group.matrixWorld).invert();
     this.clock += seconds;
-    world.update(new Vector3().setFromMatrixPosition(this.camera.matrixWorld).applyMatrix4(toWorld), this.clock);
+    world.update(this.view.multiplyMatrices(toWorld, camera.matrixWorld), camera.projectionMatrix.elements[0], this.clock);
     outdoors!.prepare({ body: toWorld, world: group, sun: world.sun, trees: world.treeShade }, AROUND, this.crowd.casters(), this.sitsInside.value > 0);
     const { map, matrix } = outdoors!.ownShadow;
     this.plane.copy(group.matrix);
@@ -1463,7 +1500,6 @@ export class CarScene {
   // Seeing and pointing
 
   private size = { width: 1, height: 1 };
-  private share = 0;
 
   /** Of the window that it is drawn in, in pixels. */
   get screen(): { width: number; height: number } {
@@ -1472,51 +1508,48 @@ export class CarScene {
 
   resize(width: number, height: number) {
     this.size = { width, height };
-    this.share = 0;
   }
 
-  /** Draws this share of the pixels across that a sharp picture has. */
-  private setShare(share: number) {
-    if (share === this.share) return;
-    this.share = share;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2) * share);
-    this.renderer.setSize(this.size.width, this.size.height, false);
-  }
-
-  /**
-   * Draws the car. `moved` says whether anything has changed since the last time, which was so many seconds ago. Returns
-   * whether to go on although nothing changes, because the light has not settled yet.
-   */
-  render(moved: boolean, seconds: number): boolean {
-    const { daylight, renderer, camera } = this;
+  /** Works out for a moment how the light falls on it, if something has moved. Returns whether it looks different now. */
+  shine(seconds: number): boolean {
+    const { daylight } = this;
     if (this.changed && daylight.isDone) {
       this.changed = false;
       daylight.begin(this.roomShown().getBoundingSphere(new Sphere()), this.crowd.casters());
     }
-    const lit = daylight.work(seconds);
-    const sharp = moved ? this.sharpness.moving() : 1;
-    if (moved || lit || sharp !== this.share) {
-      this.setShare(sharp);
-      const { elements } = camera.matrixWorld; // its third column points back at the viewer
-      this.lamps.follow(Math.atan2(elements[8], elements[10]), Math.asin(clamp(elements[9], -1, 1)));
-      this.eye.value.setFromMatrixPosition(camera.matrixWorld);
-      this.sitsInside.value = Number(isInCabin(this.eye.value));
-      this.floor.mesh.visible = !this.outside && !this.focus && this.onFloor;
-      this.crowd.isShut = this.isShut;
-      if (this.opened) this.sections.look(renderer, camera, (material, picture) => this.crowd.drawSolid(renderer, camera, material, picture, true));
-      this.scene.updateMatrixWorld();
-      if (this.outside) {
-        [camera.near, camera.far] = OUTSIDE;
-        camera.updateProjectionMatrix();
-        this.lightOutside(this.outside, seconds);
-        this.lookFromSeat();
-      }
-      this.crowd.choose(camera, renderer.domElement.height);
-      renderer.render(this.scene, camera);
-      const { wanted } = this.crowd;
-      if (wanted !== null) this.loadLevel(this.crowd.trianglesOf(MID) ? wanted : MID).catch(ignore);
+    return !daylight.isDone && daylight.work(seconds);
+  }
+
+  /** Whether that has been worked out once. */
+  get isLit(): boolean {
+    return this.daylight.isLit(0);
+  }
+
+  /** Draws the car, in as many pixels from top to bottom. So many seconds have gone by. */
+  draw(seconds: number, high: number) {
+    const { renderer, camera, stage: { lamps } } = this;
+    const { elements } = camera.matrixWorld; // its third column points back at the viewer
+    lamps.follow(Math.atan2(elements[8], elements[10]), Math.asin(clamp(elements[9], -1, 1)));
+    this.eye.value.setFromMatrixPosition(camera.matrixWorld);
+    this.sitsInside.value = Number(isInCabin(this.eye.value));
+    this.floor.mesh.visible = !this.outside && !this.focus && this.onFloor;
+    this.crowd.isShut = this.isShut;
+    if (this.opened) this.sections.look(renderer, camera, (material, picture) => this.crowd.drawSolid(renderer, camera, material, picture, true));
+    this.scene.updateMatrixWorld();
+    if (this.outside) {
+      [camera.near, camera.far] = OUTSIDE;
+      camera.updateProjectionMatrix();
+      this.lightOutside(this.outside, seconds);
+      this.lookFromSeat();
     }
-    return moved || this.changed || !daylight.isDone;
+    this.crowd.choose(camera, high);
+    renderer.render(this.scene, camera);
+    // What is coarser and what is in sight comes first.
+    const [wanted] = [...this.crowd.wanted].sort();
+    if (wanted) {
+      const [level, share] = wanted.split(' ').map(Number);
+      this.loadShare(level, share as Share).catch(ignore);
+    }
   }
 
   /** Whether the car stands there as a whole, with nothing open or see-through. */
@@ -1626,10 +1659,13 @@ const [HALF_BASE, HALF_TRACK] = [wheelbase / 2, halfTrack];
 /** Metres to the left and ahead of the middle between them. */
 const CONTACTS = [[HALF_TRACK, HALF_BASE], [-HALF_TRACK, HALF_BASE], [HALF_TRACK, -HALF_BASE], [-HALF_TRACK, -HALF_BASE]];
 
-const under: Parameters<Road>[2] = { height: 0, nx: 0, ny: 1, nz: 0, surface: 'asphalt' };
-function heightAt(road: Road, x: number, z: number): number {
-  road(x, z, under);
-  return under.height;
+const spot: Parameters<Road>[2] = { height: 0, nx: 0, ny: 1, nz: 0, surface: 'asphalt' };
+const [upwards, there] = [new Vector3(), new Vector3()];
+/** How high the road is at a place, and as which plane it lies there. */
+function roadAt(road: Road, x: number, z: number, plane: Plane): number {
+  road(x, z, spot);
+  plane.setFromNormalAndCoplanarPoint(upwards.set(spot.nx, spot.ny, spot.nz), there.set(x, spot.height, z));
+  return spot.height;
 }
 
 const turnAcross = new Matrix4();

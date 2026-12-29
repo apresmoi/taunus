@@ -28,17 +28,18 @@ export class Covers {
     return [...this.elements.keys()].map((element) => element.getBoundingClientRect()).filter(({ width }) => width > 0);
   }
 
-  /** What they leave free of a window. */
-  freeOf(width: number, height: number): Rect {
-    let [left, top, bottom] = [0, 0, height];
+  /** What they leave free of a part of the window, counted from its corner. */
+  freeOf({ x, y, width, height }: Rect): Rect {
+    let [left, top, bottom] = [x, y, y + height];
     for (const [element, edge] of this.elements) {
       const box = element.getBoundingClientRect();
-      if (!edge || !box.width) continue;
+      const isBeside = box.left >= x + width || box.right <= x || box.top >= y + height || box.bottom <= y;
+      if (!edge || !box.width || isBeside) continue;
       if (edge === 'top') top = Math.max(top, box.bottom);
       // On a narrow window what is on the left elsewhere comes up from below.
-      else if (edge === 'bottom' || box.width > width / 2) bottom = Math.min(bottom, box.top);
+      else if (edge === 'bottom' || box.width > innerWidth / 2) bottom = Math.min(bottom, box.top);
       else left = Math.max(left, box.right);
     }
-    return { x: left, y: top, width: width - left, height: Math.max(bottom - top, 1) };
+    return { x: left - x, y: top - y, width: x + width - left, height: Math.max(bottom - top, 1) };
   }
 }

@@ -1,6 +1,8 @@
+import { fetchFile } from '../../data/files';
+
 /** A model file with download progress, until its page is left. */
 export async function download(url: string, signal: AbortSignal, onProgress: (loaded: number, total: number) => void): Promise<ArrayBuffer> {
-  const response = await fetch(url, { signal });
+  const response = await fetchFile(url, { signal });
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
   const total = Number(response.headers.get('Content-Length'));
   if (!response.body || !total) return response.arrayBuffer();

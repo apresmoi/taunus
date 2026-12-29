@@ -41,6 +41,7 @@ const pagesIn = (t: Say): PageEntry[] => [
     needs: 'models',
     parts: [
       { path: 'models', name: t('All of them'), needs: 'models' },
+      { path: 'versus', name: t('Two side by side'), needs: 'models' },
       { path: 'yours', name: t('Yours, as it is'), needs: 'models' },
     ],
   },
@@ -77,7 +78,7 @@ export function pageAt(pages: PageEntry[], path: string): PageEntry | undefined 
 
 /** What the website says about itself to search engines, and to those without scripts. */
 export const wordsOutside = (t: Say) => ({
-  about: t('The Ford Taunus made in Argentina in 3D: every part with its number, what can be wrong and how to find it, the wiring, the tune-up, and the figures from Ford’s books.'),
+  about: t('Classic Fords in 3D, with their parts, wiring and workshop figures.'),
   needsScripts: t('This website needs JavaScript to show the car.'),
 });
 

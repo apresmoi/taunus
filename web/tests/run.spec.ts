@@ -101,6 +101,47 @@ test('one click leads to the road, one drives with the keys, and sees speed and 
   await expect(page.getByText('It is out on the road, and drives by itself.')).toBeHidden();
 });
 
+test('the car changes under whoever drives it, on the same road and as fast', async ({ page }) => {
+  await openCar(page, '/run');
+  const instruments = page.getByRole('group', { name: 'Speed, gear and revs' });
+  await expect(instruments).toBeVisible({ timeout: 60_000 });
+  await page.evaluate(() => Object.assign(window, { isSame: true }));
+  await page.keyboard.press('ArrowUp'); // which starts it, too
+  await expect(page.getByRole('button', { name: 'Switch the engine off' })).toBeVisible();
+  await moveMouse(page);
+  await page.getByRole('button', { name: 'Drives by itself' }).click();
+  await expect.poll(() => speed(page), { timeout: 30_000 }).toBeGreaterThan(70);
+  await moveMouse(page);
+  await page.getByRole('button', { name: /Change the model/ }).click();
+  await page.getByRole('link', { name: /^Ghia 1981/ }).click();
+  await expect(page).toHaveURL(/1981-ghia-saloon\/run\?as=ar-1981-ghia-saloon-4/);
+  await expect(page.getByRole('status').getByText('Taunus Ghia')).toBeVisible({ timeout: 10_000 });
+  expect(await speed(page)).toBeGreaterThan(60);
+  // And the next one with a key
+  await page.keyboard.press('n');
+  await expect(page).toHaveURL(/run\?as=(?!ar-1981-ghia-saloon-4)/);
+  await page.waitForTimeout(1500);
+  expect(await speed(page)).toBeGreaterThan(60);
+  await expect(instruments).toBeVisible();
+  expect(await page.evaluate(() => 'isSame' in window)).toBe(true);
+});
+
+test('the tyres sink as far as the air in them lets the car', async ({ page }) => {
+  await openCar(page, '/run/workshop');
+  await page.getByRole('button', { name: 'Tyres' }).click();
+  await page.getByRole('button', { name: 'Soft' }).click();
+  const front = page.getByRole('button', { name: 'Front left tyre' });
+  const sinks = async () => Number(/sinks (\d+) mm/.exec(await front.innerText())?.[1]);
+  await expect.poll(sinks).toBeGreaterThan(30);
+  await page.getByRole('button', { name: 'Hard' }).click();
+  await expect.poll(sinks).toBeLessThan(18);
+  await front.click();
+  await page.getByRole('slider', { name: 'Front left tyre' }).fill('0');
+  await expect.poll(sinks).toBeGreaterThan(80);
+  await expect(page.getByText(/^A flat one rolls on its sidewalls/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Front right tyre' })).toHaveText(/^42/);
+});
+
 test('after a crash the gas puts it back on the road at once, and it drives on', async ({ page }) => {
   await openCar(page);
   await page.getByRole('button', { name: 'Drive it' }).click();

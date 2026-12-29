@@ -24,6 +24,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 import fitted
+import sight
 from places import ABOUT, CAR, HERE, MINE, MODELS, PAINT, PUBLISHED, ROOT
 
 parser = argparse.ArgumentParser(description="Put the 3D models of the car's parts on the website.")
@@ -145,8 +146,16 @@ def split_shaft(drive):
     turns["propshaft"]["axis"] = "propshaft-rear"
 
 
+def pack(models, folder, seen=None):
+    """Packs the shapes of these models. `seen` says how much one sees of each part: most of that is loaded before the rest."""
+    with tempfile.NamedTemporaryFile("w", suffix=".json") as listed:
+        json.dump({"groups": models, **({"seen": seen} if seen else {})}, listed)
+        listed.flush()
+        subprocess.run(["node", ROOT / "web/pack.mjs", listed.name, target / folder], check=True)
+
+
 def publish(folder, groups):
-    """Writes the list of these groups and parts, and packs their shapes."""
+    """Writes the list of these groups and parts. Returns it, and what there is to pack."""
     plans = target / folder / "apart.json"
     kept = plans.read_bytes() if plans.exists() else None
     shutil.rmtree(target / folder, ignore_errors=True)
@@ -220,11 +229,7 @@ def publish(folder, groups):
     for part in found["parts"]:
         part.pop("source", None)  # that is for who works on the models. The website only says how exact a part is
     (target / folder / "models.json").write_text(json.dumps(found, ensure_ascii=False))
-    with tempfile.NamedTemporaryFile("w", suffix=".json") as listed:
-        json.dump({"groups": models}, listed)
-        listed.flush()
-        subprocess.run(["node", ROOT / "web/pack.mjs", listed.name, target / folder], check=True)
-    return found
+    return found, models
 
 
 def measured_parts(base):
@@ -256,10 +261,7 @@ def publish_sold():
     for part in parts:
         part.pop("source", None)
     (folder / "models.json").write_text(json.dumps({"parts": parts, "drives": drives_of(CAR)}, ensure_ascii=False))
-    with tempfile.NamedTemporaryFile("w", suffix=".json") as listed:
-        json.dump({"groups": [entry]}, listed)
-        listed.flush()
-        subprocess.run(["node", ROOT / "web/pack.mjs", listed.name, folder], check=True)
+    pack([entry], "models/sold")
 
 
 groups = {}
@@ -283,14 +285,16 @@ for group, title in {**GROUPS, OWN: "Alarm"}.items():
     groups[group] = title, models[0], described
     print(f"{group}: {len(described['parts'])} parts, {triangles} triangles, {models[0].stat().st_size / 1e6:.1f} MB")
 
-found = publish("models", {group: described for group, described in groups.items() if group != OWN})
+found, models = publish("models", {group: described for group, described in groups.items() if group != OWN})
+lists = {"models": models}
 if OWN in groups or (source / "painted").exists():
-    publish(PRIVATE, groups)
+    _, lists[PRIVATE] = publish(PRIVATE, groups)
+for folder, models in lists.items():
+    pack(models, folder, sight.main(target / folder))  # from where each part can be seen, and what one sees at once
 if CAR == fitted.MEASURED and FITTED.exists():
     publish_sold()
 
 subprocess.run([sys.executable, ROOT / "tools/flows.py", CAR], check=True)  # what flows where, while it runs
-subprocess.run([sys.executable, ROOT / "tools/sight.py"], check=True)  # from where each part can be seen
 if not (HERE / "guide").exists():
     sys.exit()
 # What the guide cannot light up, by the rule of isSame in web/src/viewer/car/diagnosis.ts

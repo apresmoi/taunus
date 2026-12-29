@@ -35,13 +35,16 @@ export function Reset({ label = t('Reset view'), onReset }: { label?: string; on
   );
 }
 
+/** Whether somebody takes hold of the car itself, and not of something that lies over it. */
+export const isStage = (target: EventTarget | null) => target instanceof HTMLElement && 'stage' in target.dataset;
+
 /** Which car this is, and how to move about with a mouse and with fingers, until one does. */
 export function Hint({ car, mouse, touch, children }: { car: string; mouse: string; touch: string; children?: ReactNode }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     if (done) return;
     const stop = new AbortController();
-    const finish = (event: Event) => event.target instanceof HTMLCanvasElement && setDone(true);
+    const finish = (event: Event) => isStage(event.target) && setDone(true);
     for (const kind of ['pointerdown', 'wheel']) document.addEventListener(kind, finish, { passive: true, signal: stop.signal });
     return () => stop.abort();
   }, [done]);

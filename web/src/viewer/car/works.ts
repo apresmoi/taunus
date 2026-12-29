@@ -79,8 +79,8 @@ const TRACK = 0.711; // half of it
 
 /** What goes round with a wheel, what a front wheel takes with it when it is steered, and what the rear axle is. */
 const ROUND: Record<'front' | 'rear', string> = {
-  front: 'tyre-front-SIDE|wheel-front-SIDE|wheel-cap-front-SIDE|front-(hub|hub-nut|wheel-studs|brake-disc)-SIDE',
-  rear: 'tyre-rear-SIDE|wheel-rear-SIDE|wheel-cap-rear-SIDE|rear-brake-drum-SIDE|half-shaft-SIDE|side-gear-SIDE',
+  front: 'tyre-front-SIDE|wheel-(cap-|nuts-)?front-SIDE|front-(hub|hub-nut|wheel-studs|brake-disc)-SIDE',
+  rear: 'tyre-rear-SIDE|wheel-(cap-|nuts-)?rear-SIDE|rear-brake-drum-SIDE|half-shaft-SIDE|side-gear-SIDE',
 };
 const STEERED = 'front-(knuckle|brake-caliper|caliper-pistons|brake-pads|splash-shield|brake-hose-bracket|caliper-pipe|inner-bearing|outer-bearing|upper-ball-joint|lower-ball-joint)-SIDE';
 const ON_AXLE = /^(rear-axle-(housing|cover)|pinion.*|crown-wheel|differential-.*|cross-pin|spider-gear-.*|side-gear-.*|half-shaft-.*|wheel-bearing-.*|rear-(brake|wheel-cylinder|anti-roll).*|brake-pipe-axle-.*)$/;
@@ -309,7 +309,7 @@ export class Works {
       const move = this.engineMover(one, way) ?? (gears(part.node) && !/^gear-(lever|knob)/.test(part.node) ? this.driveMover(one, way) : null) ?? listedMover(part, way);
       const mounted = ON_ENGINE[part.group]?.test(part.like) ?? false;
       if (mounted) this.onEngine.push(part);
-      if (ON_AXLE.test(part.like) || /^(tyre|wheel|wheel-cap)-rear-/.test(part.like)) this.onAxle.push(part);
+      if (ON_AXLE.test(part.like) || /^(tyre|wheel(-cap|-nuts)?)-rear-/.test(part.like)) this.onAxle.push(part);
       for (const { parts, link } of SHAFTS) if (parts.test(part.like)) this.shafts.push({ part, link });
       if (move) this.own.set(part, move);
       if (move || mounted) this.ways.set(part, way);

@@ -9,6 +9,7 @@ import { nearby } from '../src/sim/scenery';
 import { AT, WIDTH, blend, look } from '../src/sim/sight';
 import { Driver, NO_WISHES } from '../src/running/driver';
 import { Rescue } from '../src/running/rescue';
+import { succeed } from '../src/sim/succession';
 import { crankingPressure, simple, test as measure } from '../src/sim/bench/simple';
 import { cars, pressures } from '../src/sim/cars';
 import { AIR_OUTSIDE } from '../src/sim/gas';
@@ -76,6 +77,33 @@ test('every version pulls away with the pedal on the floor', () => {
     driver.wishes = { ...NO_WISHES, gear: null, throttle: 1 };
     run(6);
     expect(machine.car.speed * 3.6, version).toBeGreaterThan(48);
+  }
+});
+
+test('another version drives on where the one before was, as fast and with its engine running', () => {
+  const { machine, driver, run } = startCar();
+  machine.car.road = route;
+  machine.controls.handbrake = 0;
+  driver.wishes = { ...NO_WISHES, gear: null, steers: true, pace: 22 };
+  run(12);
+  const { car } = machine;
+  expect(car.speed).toBeGreaterThan(18);
+  for (const version of each.slice(1)) {
+    const next = succeed(machine, version, {});
+    for (const what of ['x', 'z', 'yaw', 'speed'] as const) expect(next.car[what], `${version} ${what}`).toBeCloseTo(car[what], 6);
+    expect(next.controls.key).toBe('on');
+    const relief = driver.relieve(next);
+    const voices = makeVoices(1);
+    let [slowest, revs] = [Infinity, Infinity];
+    for (let i = 0; i < rate * 3; i++) {
+      relief.step(next.dt);
+      next.step(voices, 0);
+      slowest = Math.min(slowest, next.car.speed);
+      revs = Math.min(revs, next.engine.motion.speed);
+    }
+    expect(slowest, version).toBeGreaterThan(car.speed * 0.9);
+    expect((revs * 30) / Math.PI, version).toBeGreaterThan(500);
+    expect(Math.abs(along(next.car.x, next.car.z).left - lane), version).toBeLessThan(1.5);
   }
 });
 

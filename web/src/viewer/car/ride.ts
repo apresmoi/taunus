@@ -7,7 +7,7 @@ import { halfTrack, wheelbase } from '../../sim/cars';
 import { along, position, relief, route, type Spot, standing } from '../../sim/road';
 import { nearby } from '../../sim/scenery';
 import { AT, type Field, Sight, WIDTH } from '../../sim/sight';
-import type { Orbit } from '../camera/orbit';
+import type { Orbit, Side } from '../camera/orbit';
 import { Traces } from './traces';
 import { World } from '../world/world';
 import type { CarScene } from './car-scene';
@@ -15,12 +15,13 @@ import type { CarScene } from './car-scene';
 const { clamp, degToRad, lerp } = MathUtils;
 const TURN = 2 * Math.PI;
 
-export type Seat = 'behind' | 'wheel' | 'roadside';
+/** `tyre` is close to one of the wheels, and goes along with the car. */
+export type Seat = 'behind' | 'wheel' | 'roadside' | 'tyre';
 
 /** Where somebody of middle height has their eyes. The headrest and the steering wheel say where the head is. */
 const EYES = new Vector3(0.365, 1.115, -0.2);
 const FROM_BEHIND = { target: new Vector3(0, 0.5, 0.2), azimuth: Math.PI, polar: degToRad(80), distance: 7 };
-const FIELDS = { behind: degToRad(62), wheel: degToRad(74) };
+const FIELDS = { behind: degToRad(62), wheel: degToRad(74), tyre: degToRad(50) };
 /** Seconds in which the camera behind the car comes round after it, rises with it, and leans after the road. */
 const LAGS = { heading: 0.28, level: 0.16, slope: 0.6 };
 /** Of the nodding and swaying of the body the driver's neck takes this share, and gives it up in so many seconds. */
@@ -43,7 +44,7 @@ export class Ride {
   private readonly neck = { pitch: 0, roll: 0 };
 
   readonly traces: Traces;
-  private constructor(private readonly scene: CarScene, private readonly orbit: Orbit, readonly world: World) {
+  private constructor(private scene: CarScene, private orbit: Orbit, readonly world: World) {
     this.traces = new Traces(world);
     world.group.add(this.traces.group);
   }
@@ -53,6 +54,13 @@ export class Ride {
     await world.load(onProgress, signal);
     signal.throwIfAborted();
     return new Ride(scene, orbit, world);
+  }
+
+  /** Goes on with another car, seen by another camera from the same place. */
+  moveTo(scene: CarScene, orbit: Orbit) {
+    this.scene.rig.matrix.identity();
+    this.scene = scene;
+    this.orbit = orbit;
   }
 
   readonly road = route;
@@ -81,9 +89,18 @@ export class Ride {
     this.seat = seat;
     this.isNew = true;
     if (seat === 'behind') this.orbit.standBeside(FROM_BEHIND, FIELDS.behind);
+    else if (seat === 'tyre') this.orbit.standAt(this.beside.at, this.beside.radius, this.beside.side, FIELDS.tyre);
     else if (seat === 'wheel') this.orbit.sit(EYES, { azimuth: Math.PI, polar: degToRad(85) }, FIELDS.wheel);
     else this.orbit.sit(new Vector3(), { azimuth: 0, polar: Math.PI / 2 }, degToRad(40));
   }
+
+  /** Goes along beside a wheel, and looks at so many metres around `at`. */
+  sitBeside(at: Vector3, radius: number, side: Side) {
+    this.beside = { at, radius, side };
+    this.sit('tyre');
+  }
+
+  private beside = { at: new Vector3(), radius: 1, side: { azimuth: 0, polar: 0 } };
 
   private readonly wanted = new Matrix4();
   private readonly back = new Matrix4();
@@ -101,7 +118,8 @@ export class Ride {
     this.placed = sight.get('placed');
     if (this.seat === 'behind') this.goBehind(sight, seconds);
     else if (this.seat === 'roadside') this.watchFrom(sight);
-    else return this.look(seconds);
+    else if (this.seat === 'wheel') return this.look(seconds);
+    else wanted.copy(scene.standing);
     scene.rig.matrix.copy(this.back.copy(scene.standing).invert()).multiply(wanted);
     scene.rig.updateMatrixWorld(true);
   }

@@ -88,7 +88,7 @@ export class OwnCar {
   }
 
   /** Lets the brush have what happens on the canvas before the camera gets it. */
-  listen(canvas: HTMLCanvasElement, signal: AbortSignal) {
+  listen(canvas: HTMLElement, signal: AbortSignal) {
     const around = canvas.parentElement!;
     let painting: { id: number; x: number; y: number } | null = null;
     const options = { capture: true, signal };
