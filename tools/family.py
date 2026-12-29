@@ -1,4 +1,4 @@
-"""Put every Taunus of the family on the website.
+"""Put every Ford on the website.
 
 Usage: python tools/family.py
 
@@ -130,19 +130,41 @@ def outline(mask):
 
 def main():
     family = json.loads((FAMILY / "family.json").read_text())
+    lines = {line["id"] for line in family["lines"]}
+    groups = {group["id"] for group in family["groups"]}
+    if len(lines) != len(family["lines"]) or len(groups) != len(family["groups"]):
+        raise ValueError("Duplicate line or group")
+    for group in family["groups"]:
+        if group["line"] not in lines:
+            raise ValueError(f"Unknown line for {group['id']}")
+    if len({version["id"] for version in family["versions"]}) != len(family["versions"]):
+        raise ValueError("Duplicate version")
+    facts = {entry["id"]: entry for entry in json.loads((FAMILY / "argentina.json").read_text())["versions"]}
     paints = colours()
     drawings = {}
     for version in family["versions"]:
+        if version["group"] not in groups:
+            raise ValueError(f"Unknown group for {version['id']}")
+        start, _, end = version["years"].partition("–")
+        last = int(start[:-len(end)] + end) if end else int(start)
+        version.update(start=int(start), end=last + 100 if last < int(start) else last)
+        if entry := facts.get(version["id"]):
+            version["sources"] = entry["sources"][:4]
+            version["gears"] = [box.split()[0] for box in entry["gearboxes"] if not re.search("unverified|tentative", box)]
+            if built := entry.get("production_group_including_derivatives"):
+                version["built"] = built
         version.update(paints_of(version, paints))
         if "car" not in version:
             continue
+        if not version["first"] or not version.get("version"):
+            raise ValueError(f"Missing paint or body version for {version['id']}")
         key = f"{version['car']}/{version['version']}"
         if key not in drawings:
             print(key, flush=True)
             drawings[key] = drawing(version["car"], version["version"])
     used = {key for version in family["versions"] for key in version["colours"]}
     kept = {key: {k: v for k, v in paint.items() if k not in ("versions", "market")} for key, paint in paints.items() if key in used}
-    result = {"groups": family["groups"], "versions": family["versions"], "colours": kept, "drawings": drawings, "trims": trims()}
+    result = {"lines": family["lines"], "groups": family["groups"], "versions": family["versions"], "colours": kept, "drawings": drawings, "trims": trims()}
     target = ROOT / "web/public/family.json"
     target.write_text(json.dumps(result, ensure_ascii=False) + "\n")
     print(f"{len(result['versions'])} versions, {len(kept)} colours, {len(drawings)} drawings, {target.stat().st_size / 1000:.0f} kB")

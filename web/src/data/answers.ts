@@ -3,8 +3,10 @@
 
 import { FILES } from '../lang';
 import { loadTexts } from './json';
+import { readable } from './readable';
 
 export interface AnswerLine {
+  fits?: { engines?: string[]; models?: string[]; since?: number; until?: number; gearbox?: string };
   what: string;
   value: string;
   /** Which cars or engines it is for, unless it holds for all. */
@@ -41,13 +43,13 @@ export interface Answers {
   specs: Answer[];
 }
 
-const NONE: Answers = { about: '', groups: [], specs: [] };
+const NONE = readable(Promise.resolve<Answers>({ about: '', groups: [], specs: [] }));
 
 let loading: Promise<Answers> | null = null;
 
 export function loadAnswers(there: boolean): Promise<Answers> {
-  if (!there) return Promise.resolve(NONE);
-  loading ??= loadTexts<Answers>(`${FILES}specs.json`);
+  if (!there) return NONE;
+  loading ??= readable(loadTexts<Answers>(`${FILES}specs.json`));
   loading.catch(() => (loading = null));
   return loading;
 }

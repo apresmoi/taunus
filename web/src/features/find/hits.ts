@@ -3,7 +3,7 @@
 import { fileOf, perCar } from '../../cars/car';
 import type { Car } from '../../cars/types';
 import { type Answer, loadAnswers } from '../../data/answers';
-import { addressOf as addressOfSold, loadFamily } from '../../data/family';
+import { addressOf as addressOfSold, lineOf, loadFamily } from '../../data/family';
 import { loadGuide } from '../../data/guide';
 import { loadTexts } from '../../data/json';
 import { loadMine } from '../../data/mine';
@@ -100,11 +100,18 @@ export const loadHits = perCar(async (car): Promise<Hit[]> => {
       ),
     ...parts.units.map(({ id, name, other, plan }) => hit({ kind: 'unit', name, other, to: `${plans}/${plan}/${id}` })),
     ...VIEWS.filter(({ at: part }) => part).map(({ id, name, other }) => hit({ kind: 'view', name, other, to: `${at}/?look=${id}` })),
-    ...family.versions
-      .filter(({ car: shown }) => shown)
-      .map((version) =>
-        hit({ kind: 'model', name: version.name, more: [version.market, version.years].filter(Boolean).join(', '), note: version.engine.split(',')[0], to: addressOfSold({ version, colour: version.first! }), also: [version.engine, 'taunus', version.group.replace('-', ' '), version.group.startsWith('saloon') ? 'sedan cuatro puertas' : 'dos puertas'] }),
-      ),
+    ...family.versions.map((version) => {
+      const line = lineOf(family, version);
+      const group = family.groups.find((one) => one.id === version.group)!;
+      return hit({
+        kind: 'model',
+        name: version.name,
+        more: [line.name, version.market, version.years].filter(Boolean).join(', '),
+        note: version.engine.split(',')[0],
+        to: version.car ? addressOfSold({ version, colour: version.first! }) : `${at}/models?catalogue=${version.id}`,
+        also: [version.engine, line.name, group.title, group.body],
+      });
+    }),
     ...books,
   ];
 });

@@ -227,15 +227,20 @@ export function pendingRequirements(book: Book, steps: Step[], step: Step): Step
   return steps.filter((candidate) => required.has(candidate.id) && stepState(book, candidate) !== 'Good');
 }
 
-export function nextStep(book: Book, steps: Step[]): Step | undefined {
-  const stopped = steps.find((step) => stopOutcome(book, step));
-  if (stopped) return stopped;
-  const ready = steps.filter(
+export function readySteps(book: Book, steps: Step[]): Step[] {
+  if (steps.some((step) => stopOutcome(book, step))) return [];
+  return steps.filter(
     (step) =>
       !missingTools(book, step).length &&
       !pendingRequirements(book, steps, step).length &&
       ['To do', 'Needs work'].includes(stepState(book, step)),
   );
+}
+
+export function nextStep(book: Book, steps: Step[]): Step | undefined {
+  const stopped = steps.find((step) => stopOutcome(book, step));
+  if (stopped) return stopped;
+  const ready = readySteps(book, steps);
   return ready.find((step) => !step.optional) ?? ready[0];
 }
 

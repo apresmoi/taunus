@@ -37,8 +37,11 @@ __pycache__/
 /cars/*/circuits/sources/
 /web/public/books/
 
-# No pictures at all from the site's folder, whatever they show
+# No pictures at all from the site's folder, whatever they show, but those of the world outside, which may be passed on
+# (web/public/world/credits.json says whose they are), and those drawn from the car's own model
 /web/public/**/*.jpg
 /web/public/**/*.png
 /web/public/**/*.webp
+!/web/public/world/**
+!/web/public/pictures/**
 *.tsbuildinfo

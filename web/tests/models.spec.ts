@@ -2,10 +2,11 @@ import { CAR, expect, openCar, test } from './site';
 
 test('a sister of the car opens in 3D, in the colours that Ford sold', async ({ page }) => {
   await page.goto(`${CAR}/models`);
-  await expect(page.getByRole('heading', { name: 'Every Taunus of the family' })).toBeVisible();
-  await page.getByRole('link', { name: 'GT, 1975–80, in 3D' }).click();
-  await expect(page).toHaveURL(/1975-gt-coupe\?as=ar-1975-gt-coupe/);
+  await expect(page.getByRole('heading', { name: /Taunus GT SP5/ })).toBeVisible();
+  await page.getByRole('button', { name: 'GT 1975–80', exact: true }).click();
+  await expect(page).toHaveURL(/1975-gt-coupe\/models\?as=ar-1975-gt-coupe/);
   await expect(page.getByText('Naranja Estival (L)')).toBeVisible({ timeout: 60_000 });
+  await page.getByRole('link', { name: 'Look at it' }).click();
   await page.getByRole('button', { name: 'Colours' }).click();
   await page.getByRole('group', { name: 'Colours of the GT', exact: true }).getByRole('button', { name: /^Verde Jungla/ }).click();
   await expect(page).toHaveURL(/colour=ar-N-1974/);
@@ -21,10 +22,11 @@ test('a sister of the car opens in 3D, in the colours that Ford sold', async ({ 
 
 test('a visitor’s own Taunus greets them the next time', async ({ page }) => {
   await page.goto(`${CAR}/models`);
-  const own = page.getByRole('button', { name: 'This is my Taunus' });
-  await page.getByRole('heading', { name: 'Every Taunus of the family' }).waitFor();
+  const own = page.getByRole('button', { name: 'This is mine' });
+  await page.getByRole('button', { name: 'L 1981–84', exact: true }).click();
+  await page.getByRole('heading', { name: /Taunus L/ }).waitFor();
   test.skip(!(await own.count()), 'On the owner’s computer that is known.');
-  await own.nth(8).click();
+  await own.click();
   await page.waitForTimeout(500); // until it is kept
   await page.goto('./');
   await expect(page).toHaveURL(/1981-ghia-saloon\?as=ar-1981-l-saloon-4/);
@@ -108,4 +110,32 @@ test('the car that greets people keeps its own cabin', async ({ page }) => {
   await openCar(page, '?part=inside:front-seat-backrest-left');
   await expect(page.getByRole('heading', { name: /^Backrest of the driver/ })).toBeVisible();
   await expect(page).not.toHaveURL(/as=/);
+});
+
+test('the showroom follows the range, timeline and finish in the address', async ({ page }) => {
+  await page.goto(`${CAR}/models`);
+  await expect(page).toHaveURL(/models\?as=ar-1983-gt-sp5-coupe&colour=ar-7A/);
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/as=ar-1981-gt-sp-coupe/);
+  await page.getByRole('searchbox', { name: 'Find a model' }).fill('ghia');
+  await expect(page.locator('aside section button')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Timeline' }).click();
+  await page.getByRole('button', { name: 'GT 1975–80', exact: true }).click();
+  await page.getByRole('button', { name: /^Verde Jungla/ }).click();
+  await page.getByRole('button', { name: /^Azul \(C1\)/ }).click();
+  await expect(page.getByRole('link', { name: 'Drive it' })).toHaveAttribute('href', /run\?as=ar-1975-gt-coupe&colour=ar-N-1974&trim=C1/);
+  await expect(page.getByRole('link', { name: 'Compare', exact: true })).toHaveAttribute('href', /versus\?with=ar-1975-gt-coupe/);
+});
+
+test('on a phone the sheet opens and an unmodelled version has no driving link', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${CAR}/models`);
+  const handle = page.getByRole('button', { name: 'Expand or lower' });
+  await handle.click();
+  await expect(handle).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('button', { name: /Otosan/ }).click();
+  await expect(page).toHaveURL(/catalogue=tr-otosan/);
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Drive it' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Sources' })).toBeVisible();
 });

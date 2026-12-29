@@ -1,0 +1,287 @@
+.overview {
+  max-width: 1160px;
+  margin: auto;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr min(44%, 480px);
+  align-items: center;
+  gap: 4%;
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+.intro h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  margin: 8px 0 14px;
+}
+
+.engine,
+.overview small,
+.path p,
+.tools p {
+  font-size: 15px;
+  color: var(--quiet);
+  font-weight: 400;
+}
+
+.overview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro .start {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 22px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--ink);
+  padding: 12px 20px;
+  font-size: 17px;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.intro .start:hover {
+  background: #ff996b;
+  color: var(--ink);
+}
+
+.repairs {
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+.safety {
+  margin: 26px 0 32px;
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.safety strong,
+.repairs strong {
+  color: var(--depends);
+  margin-right: 8px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 6%;
+}
+
+.overview h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 23px;
+}
+
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.path a {
+  display: grid;
+  align-items: center;
+  position: relative;
+  grid-template-columns: 34px min(25%, 168px) 1fr;
+  gap: 16px;
+  text-decoration: none;
+  padding: 16px 0;
+}
+
+.path li:not(:last-child) a::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  height: 100%;
+  border-left: 2px solid var(--line);
+}
+
+.number {
+  display: grid;
+  place-content: center;
+  position: relative;
+  aspect-ratio: 1;
+  background: #333538;
+  border-radius: 50%;
+  font-weight: 650;
+}
+
+.path [aria-current] .number {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.path h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.path a:hover h3 {
+  color: var(--accent);
+}
+
+.path p {
+  margin: 5px 0;
+}
+
+.path small {
+  font-size: 14px;
+}
+
+.tools > a {
+  display: block;
+  padding-block: 6px;
+}
+
+.tools h2:not(:first-child) {
+  margin-top: 30px;
+}
+
+.tools p {
+  margin-bottom: 14px;
+}
+
+.tools label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  min-height: 49px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.tools small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 950px) {
+  .columns {
+    display: block;
+  }
+
+  .tools {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 680px) {
+  .intro {
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+  }
+
+  .intro img {
+    order: -1;
+    width: min(76%, 260px);
+    margin-bottom: 14px;
+  }
+
+  .intro h1 {
+    margin: 5px 0 10px;
+  }
+
+  .safety {
+    margin: 20px 0;
+  }
+
+  .path a {
+    grid-template-columns: 34px 1fr 92px;
+    gap: 8px;
+  }
+
+  .number {
+    grid-row: 1 / 3;
+  }
+
+  .path img {
+    grid-area: 1 / 3;
+  }
+
+  .path div {
+    grid-area: 1 / 2 / 3 / 4;
+  }
+
+  .path h3 {
+    display: flex;
+    align-items: center;
+    min-height: 62px;
+    padding-right: 98px;
+    font-size: 17px;
+  }
+
+  .path p,
+  .tools p {
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .intro,
+  .columns {
+    display: block;
+  }
+
+  .overview img,
+  .intro .start,
+  .path li a::before {
+    display: none;
+  }
+
+  .overview :is(h1, h2, h3, p, small) {
+    font-size: 10pt;
+    margin: 0;
+  }
+
+  .overview :is(h1, h2) {
+    font-size: 14pt;
+    margin: 8pt 0;
+  }
+
+  .safety {
+    padding: 6pt 0;
+  }
+
+  .path a {
+    display: flex;
+    padding: 5pt 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .path h3 {
+    padding: 0;
+    min-height: 0;
+  }
+
+  .path .number,
+  .path [aria-current] .number {
+    color: black;
+    background: white;
+  }
+
+  .path li,
+  .tools label {
+    break-inside: avoid;
+  }
+
+  .tools {
+    break-before: page;
+  }
+
+  .tools label {
+    min-height: 0;
+    padding-block: 4pt;
+  }
+}

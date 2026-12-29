@@ -1,8 +1,9 @@
-// Every Taunus of the family that the owner's car belongs to, as tools/family.py prepared it.
+// Ford model lines, as tools/family.py prepared it.
 
 import type { Car } from '../cars/types';
 import { FILES, LANG, t } from '../lang';
 import { loadTexts } from './json';
+import { readable } from './readable';
 import { loadOwn, MINE, type OwnTaunus, paintOf, useOwn } from './own-taunus';
 
 export interface Version {
@@ -13,6 +14,12 @@ export interface Version {
   /** Where it was sold, if that isn't Argentina. */
   market?: string;
   years: string;
+  start: number;
+  end: number;
+  sources?: string[];
+  reference?: string;
+  gears?: string[];
+  built?: number;
   engine: string;
   /** What to know it by. */
   signs: string;
@@ -77,7 +84,8 @@ export interface Drawing {
 }
 
 export interface Family {
-  groups: { id: string; title: string; text: string }[];
+  lines: { id: string; name: string; years: string; text: string; text_es: string }[];
+  groups: { id: string; line: string; body: string; title: string; text: string }[];
   versions: Version[];
   colours: Record<string, Colour>;
   /** By the car and its version, as "1975-gt-coupe/gt". */
@@ -90,7 +98,7 @@ let loading: Promise<Family> | null = null;
 
 /** The same for every car. */
 export function loadFamily(): Promise<Family> {
-  loading ??= Promise.all([loadTexts<Family>(`${FILES}family.json`), loadOwn()]).then(([family, own]) => {
+  loading ??= readable(Promise.all([loadTexts<Family>(`${FILES}family.json`), loadOwn()]).then(([family, own]) => {
     // The visitor's own paint is among the others, so that everything that names a paint can name it.
     const add = (mine: OwnTaunus | null) => {
       if (mine) family.colours[MINE] = paintOf(mine, family);
@@ -98,7 +106,7 @@ export function loadFamily(): Promise<Family> {
     add(own);
     useOwn.subscribe((state) => add(state.own));
     return family;
-  });
+  }));
   loading.catch(() => (loading = null));
   return loading;
 }
@@ -153,4 +161,14 @@ export function nameOf({ name, code }: Colour): string {
 export function meaningOf({ name, en: meaning, kind, guessed }: Colour): string {
   const known = LANG === 'es' && meaning.toLowerCase() === name.toLowerCase(); // Ford Argentina's own names
   return [!known && meaning, kind === 'metallic' && !/metallic|metalizad/i.test(meaning) && t('metallic'), guessed && t('tone estimated')].filter(Boolean).join(', ');
+}
+
+export function lineOf(family: Family, version: Version) {
+  const group = family.groups.find(({ id }) => id === version.group)!;
+  return family.lines.find(({ id }) => id === group.line)!;
+}
+
+export function fullName(family: Family, version: Version) {
+  const line = lineOf(family, version);
+  return version.name.includes(line.name) ? version.name : `${line.name} ${version.name}`;
 }

@@ -11,6 +11,7 @@ import { loadTuning, type Step } from '../../data/tuning';
 import { classes } from '../../ui/classes';
 import tabs from '../../ui/Tabs.module.css';
 import { nextStep, openTuningLog, useTuningLog } from './log';
+import { Overview } from './Overview';
 import { LogView } from './LogView';
 import { MixtureView } from './MixtureView';
 import { StepIndex } from './StepIndex';
@@ -22,6 +23,7 @@ import { Worksheet } from './Worksheet';
 const NARROW_WORKSHOP = '(max-width: 850px)';
 
 const SECTIONS = [
+  { id: '', label: t('Home|tune-up') },
   { id: 'steps', label: t('Steps') },
   { id: 'tools-owned', label: t('What I have') },
   { id: 'mixture', label: t('Mixture') },
@@ -80,9 +82,9 @@ function TuneWorkspace() {
   const [saved, setSaved] = useState<{ stepId: string; beforeKey: string; token: number } | null>(null);
 
   const id = rawSection ?? '';
-  const showList = narrow && (id === 'steps' || id === '');
+  const showList = narrow && id === 'steps';
   const activeSection =
-    id === 'tools-owned' || id === 'mixture' || id === 'log' ? id : id === 'calculator' ? 'mixture' : 'steps';
+    id === '' || id === 'tools-owned' || id === 'mixture' || id === 'log' ? id : id === 'calculator' ? 'mixture' : 'steps';
   const isPendingSave = saved !== null && location.key === saved.beforeKey;
   const isCommittedSave = saved !== null && readSaveToken(location.state) === saved.token;
   const justSaved = isPendingSave || isCommittedSave;
@@ -138,7 +140,7 @@ function TuneWorkspace() {
     }
 
     // Whoever has only just arrived keeps the focus where the browser puts it.
-    const opened = showList ? asideRef.current?.querySelector('a') : id ? mainRef.current : null;
+    const opened = showList ? asideRef.current?.querySelector('a') : mainRef.current;
     if (!arriving) opened?.focus({ preventScroll: true });
     if (mainRef.current) mainRef.current.scrollTop = 0;
     asideRef.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
@@ -161,7 +163,7 @@ function TuneWorkspace() {
           {SECTIONS.map((item) => (
             <Link
               key={item.id}
-              to={`/${car.id}/tune/${item.id}`}
+              to={`/${car.id}/tune${item.id && '/' + item.id}`}
               aria-current={activeSection === item.id ? 'page' : undefined}
             >
               {item.label}
@@ -169,7 +171,7 @@ function TuneWorkspace() {
           ))}
         </nav>
         <button type="button" className={styles.print} onClick={() => window.print()}>
-          {t('Print steps')}
+          {id ? t('Print steps') : t('Print overview')}
         </button>
       </TopBar>
 
@@ -177,34 +179,42 @@ function TuneWorkspace() {
         {warning}
       </p>
 
-      <div className={styles.workshop}>
-        <StepIndex program={program} steps={steps} book={book} current={currentStep} asideRef={asideRef} />
-        <main ref={mainRef} className={styles.main} tabIndex={-1}>
-          {currentStep && (
-            <StepView
-              program={program}
-              catalogue={catalogue}
-              steps={steps}
-              guide={guide}
-              mine={mine}
-              book={book}
-              step={currentStep}
-              justSaved={justSaved}
-              onRecord={record}
-              onSaved={() => handleSaved(currentStep)}
-            />
-          )}
-          {activeSection === 'tools-owned' && (
-            <ToolsView catalogue={catalogue} steps={steps} book={book} onOwnedChange={setOwned} />
-          )}
-          {activeSection === 'mixture' && <MixtureView mixture={program.mixture} calculatorRef={calculatorRef} />}
-          {activeSection === 'log' && (
-            <LogView steps={steps} tools={catalogue.tools} book={book} onRestore={restore} />
-          )}
+      {!id ? (
+        <main ref={mainRef} className={classes(styles.main, styles.overview)} tabIndex={-1}>
+          <Overview tuning={tuning} book={book} onOwnedChange={setOwned} />
         </main>
-      </div>
+      ) : (
+        <>
+          <div className={styles.workshop}>
+            <StepIndex program={program} steps={steps} book={book} current={currentStep} asideRef={asideRef} />
+            <main ref={mainRef} className={styles.main} tabIndex={-1}>
+              {currentStep && (
+                <StepView
+                  program={program}
+                  catalogue={catalogue}
+                  steps={steps}
+                  guide={guide}
+                  mine={mine}
+                  book={book}
+                  step={currentStep}
+                  justSaved={justSaved}
+                  onRecord={record}
+                  onSaved={() => handleSaved(currentStep)}
+                />
+              )}
+              {activeSection === 'tools-owned' && (
+                <ToolsView catalogue={catalogue} steps={steps} book={book} onOwnedChange={setOwned} />
+              )}
+              {activeSection === 'mixture' && <MixtureView mixture={program.mixture} calculatorRef={calculatorRef} />}
+              {activeSection === 'log' && (
+                <LogView steps={steps} tools={catalogue.tools} book={book} onRestore={restore} />
+              )}
+            </main>
+          </div>
 
-      <Worksheet program={program} catalogue={catalogue} steps={steps} book={book} />
+          <Worksheet program={program} catalogue={catalogue} steps={steps} book={book} />
+        </>
+      )}
     </div>
   );
 }

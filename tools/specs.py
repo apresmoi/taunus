@@ -8,6 +8,77 @@ CAR = ROOT / "cars/1983-gt-coupe"
 SOURCE = re.compile(r"(?:owner's manual|manual|catalogue) [1-9][0-9]*")
 
 
+# Keep equipment and dates as printed, even when a version narrows the choice.
+CONDITIONS = {
+    **dict.fromkeys(("", "Galileo", "Solex", "points distributor", "points ignition",
+                     "standard axle", "two-piece shaft", "up to 2 people", "up to 5 people"), {}),
+    "1974–75": dict(until=1975),
+    "1974–June 1975": dict(until=1975),
+    "1974–80": dict(until=1980),
+    "1974–80 Motorcraft kit": dict(until=1980),
+    "1974–80 four gears": dict(until=1980, gearbox="four"),
+    "1974–81": dict(until=1981),
+    "1978–81 factory A/C": dict(since=1978, until=1981),
+    "1981 onwards": dict(since=1981),
+    "1981 onwards without power steering": dict(since=1981),
+    "1981 to March 1983": dict(since=1981, until=1983),
+    "1981–85": dict(since=1981),
+    "1981–85 four gears": dict(since=1981, gearbox="four"),
+    "1982 onwards": dict(since=1982),
+    "1982 onwards with power steering": dict(since=1982),
+    "1983 onwards": dict(since=1983),
+    "2.0": dict(engines=["2.0"]),
+    "2.0 1974–80": dict(engines=["2.0"], until=1980),
+    "2.0 1981–85": dict(engines=["2.0"], since=1981),
+    "2.0 and 2.3": dict(engines=["2.0", "2.3"]),
+    "2.3": dict(engines=["2.3"]),
+    "2.3 1974–81": dict(engines=["2.3"], until=1981),
+    "2.3 SP": dict(engines=["2.3 SP"]),
+    "2.3 and SP": dict(engines=["2.3", "2.3 SP"]),
+    "2.3 from 1982": dict(engines=["2.3"], since=1982),
+    "SP 1979–81": dict(engines=["2.3 SP"], since=1979, until=1981),
+    "SP from 1982": dict(engines=["2.3 SP"], since=1982),
+    "early 2.0": dict(engines=["2.0"], until=1980),
+    "early 2.3": dict(engines=["2.3"], until=1980),
+    "C-3": dict(gearbox="automatic"),
+    "automatic": dict(gearbox="automatic"),
+    "GT": dict(models=["GT", "GT SP"]),
+    "L": dict(models=["L"]),
+    "L and Ghia": dict(models=["L", "Ghia"]),
+    "Ghia": dict(models=["Ghia"]),
+    "Ghia and GT": dict(models=["Ghia", "GT"]),
+    "GT SP": dict(models=["GT SP"]),
+}
+GEARBOX = {"four": "four", "auto": "automatic", "clutch": "manual",
+           "clutch-bolts": "manual", "clutch-service": "manual"}
+
+
+def applicability(key, line):
+    label = line.get("for", "")
+    what = line["what"]
+    if key in ("power", "torque", "ratio", "coolant", "petrol", "tyres", "weight"):
+        if what not in CONDITIONS or not ("engines" in CONDITIONS[what] or "models" in CONDITIONS[what]):
+            raise ValueError(f"{key}: unknown variant {what}")
+    else:
+        if re.match(r"^\d+\.\d+($| )", what):
+            raise ValueError(f"{key}: check engine {what}")
+        what = ""
+    if label not in CONDITIONS:
+        raise ValueError(f"{key}: unknown condition {label}")
+    result = {**CONDITIONS[label], **CONDITIONS[what]}
+    if key in ("coolant", "towing", "vacuum") and result.get("engines") == ["2.3"]:
+        result.update(CONDITIONS["2.3 and SP"])
+    if key == "weight" and what == "GT":
+        result["models"] = ["GT"]
+    if key in GEARBOX:
+        result["gearbox"] = GEARBOX[key]
+    if key == "axle":
+        result["since"] = 1981
+    if key == "timing" and label != "1974–80":
+        result.update(since=1981, gearbox={"Manual": "manual", "Automatic": "automatic"}[line["what"].split()[0]])
+    return result
+
+
 def part_ids():
     ids = set()
     for name in ("engine", "chassis", "body"):
@@ -50,6 +121,8 @@ def check(data):
                 raise ValueError(f"{key}: no lines")
             for line in row["lines"]:
                 required(line, ("what", "value", "source"), key)
+                if fits := applicability(key, line):
+                    line["fits"] = fits
                 if not SOURCE.fullmatch(line["source"]):
                     raise ValueError(f"{key}: bad source {line['source']}")
 
