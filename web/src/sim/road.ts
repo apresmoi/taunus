@@ -190,6 +190,16 @@ export function at(metres: number, left = 0) {
 }
 /** Metres to the left of the middle of the road where one drives: on the right. */
 export const lane = -1.825;
+/** Metres along the road, and whether somebody comes back along it there, on the other side. */
+export interface Spot {
+  metres: number;
+  back: boolean;
+}
+/** Where a car stands in its lane at a spot, and which way it faces. */
+export function standing({ metres, back }: Spot) {
+  const { x, z, heading } = position(metres, back ? -lane : lane);
+  return { x, z, heading: back ? heading + Math.PI : heading };
+}
 export const start = at(places[0].at, lane);
 
 // Seed the closest-point iteration from a sparse grid. Outside it search every eighth metre.

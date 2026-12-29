@@ -9,6 +9,17 @@
   pointer-events: none;
 }
 
+/* Somebody drives, and looks at the road (run/calm.ts). */
+.dock {
+  transition: opacity 0.15s;
+}
+
+:global([data-calm]) .dock {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.6s, visibility 0s 0.6s;
+}
+
 .dock > * {
   pointer-events: auto;
 }
@@ -28,7 +39,9 @@
   flex: none;
 }
 
-.bar > button[aria-pressed='true'] {
+/* What is on, and what most people come for */
+.bar > button[aria-pressed='true'],
+.bar > button[data-main] {
   color: var(--ink);
   background: var(--accent);
 }
@@ -111,7 +124,7 @@
 }
 
 @media (hover: hover) {
-  .bar > button:not([aria-pressed='true']):hover {
+  .bar > button:not([aria-pressed='true'], [data-main]):hover {
     color: #fff;
     background: #ffffff1a;
   }

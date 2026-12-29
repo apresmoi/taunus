@@ -10,15 +10,19 @@ async function revs(page: Page): Promise<number> {
 
 async function start(page: Page) {
   await page.getByRole('button', { name: 'Start the engine' }).click();
+  await runs(page);
+}
+
+async function runs(page: Page) {
   await expect(page.getByRole('button', { name: 'Switch the engine off' })).toBeVisible();
   await expect.poll(() => revs(page)).toBeGreaterThan(600);
 }
 
-test('a click starts the engine, the pedal makes it rev, and the key stops it', async ({ page }) => {
+test('one click runs the engine, the pedal makes it rev, and the key stops it', async ({ page }) => {
   await openCar(page);
   await page.getByRole('button', { name: 'Run the engine' }).click();
-  await expect(page).toHaveURL(new RegExp(`${CAR}/run`));
-  await start(page);
+  await expect(page).toHaveURL(new RegExp(`${CAR}/run/workshop`));
+  await runs(page);
   const pedal = page.getByRole('slider', { name: 'Accelerator' });
   await pedal.focus();
   for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
@@ -49,7 +53,7 @@ test('each gear says how often the engine turns for one turn of the wheels', asy
 });
 
 test('one can measure it, and look at its systems at work', async ({ page }) => {
-  await openCar(page, '/run');
+  await openCar(page, '/run/workshop');
   await start(page);
   await page.getByRole('button', { name: 'Measure' }).click();
   const readings = page.getByRole('region', { name: 'Measuring' });
@@ -60,29 +64,62 @@ test('one can measure it, and look at its systems at work', async ({ page }) => 
   await expect(page).toHaveURL(new RegExp(`${CAR}/run/water`));
 });
 
-/** Kilometres an hour, beside the gear that is in. */
+/** Kilometres an hour, above the gear that is in. */
 async function speed(page: Page): Promise<number> {
   return Number((await page.getByText(/^\d+ km\/h/).innerText()).replace(/\D.*$/s, ''));
 }
 
-test('one drives it with the keys, lets it drive by itself, and looks into it meanwhile', async ({ page }) => {
-  await openCar(page, '/run/road');
-  await expect(page.getByText('handbrake')).toBeVisible({ timeout: 60_000 });
-  await page.getByRole('button', { name: 'Start the engine' }).click();
-  await page.waitForTimeout(3000);
+/** The bars are gone while somebody drives, until they move the mouse. */
+async function moveMouse(page: Page) {
+  await page.mouse.move(300, 300);
+  await page.mouse.move(320, 310);
+}
+
+test('one click leads to the road, one drives with the keys, and sees speed and gear', async ({ page }) => {
+  await openCar(page);
+  await page.getByRole('navigation').getByRole('link', { name: 'Running' }).first().click();
+  const instruments = page.getByRole('group', { name: 'Speed, gear and revs' });
+  await expect(instruments).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('button', { name: 'Switch the engine off' })).toBeVisible();
   await page.keyboard.down('ArrowUp');
-  await expect.poll(() => speed(page)).toBeGreaterThan(25);
+  await expect.poll(() => speed(page)).toBeGreaterThan(40);
+  await expect(instruments.getByRole('button', { name: 'Gear' })).toHaveText(/^[23]$/);
+  await expect(page.getByRole('button', { name: 'Drives by itself' })).toBeHidden();
   await page.keyboard.up('ArrowUp');
   await page.keyboard.down('ArrowDown');
   await expect.poll(() => speed(page)).toBeLessThan(8);
   await page.keyboard.up('ArrowDown');
+  await moveMouse(page);
   await page.getByRole('button', { name: 'Drives by itself' }).click();
   await page.getByRole('button', { name: 'At the wheel' }).click();
   await expect.poll(() => speed(page)).toBeGreaterThan(30);
+  await moveMouse(page);
+  await page.getByRole('button', { name: 'Look inside' }).click();
   await page.getByRole('button', { name: 'Gearbox' }).click();
   await expect(page.getByText('It is out on the road, and drives by itself.')).toBeVisible();
   await page.getByRole('button', { name: 'Back to the workshop' }).click();
   await expect(page.getByText('It is out on the road, and drives by itself.')).toBeHidden();
+});
+
+test('after a crash the gas puts it back on the road at once, and it drives on', async ({ page }) => {
+  await openCar(page);
+  await page.getByRole('button', { name: 'Drive it' }).click();
+  await expect(page.getByRole('group', { name: 'Speed, gear and revs' })).toBeVisible({ timeout: 60_000 });
+  await page.keyboard.down('ArrowUp');
+  await expect.poll(() => speed(page)).toBeGreaterThan(60);
+  await page.keyboard.down('ArrowRight');
+  await expect(page.getByText(/You crashed!|Mend it and go on/)).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.up('ArrowRight');
+  await page.keyboard.up('ArrowUp');
+  // The handbrake stops what still rolls.
+  await page.keyboard.down('Space');
+  await expect(page.getByText('You crashed!')).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.up('Space');
+  await page.keyboard.down('ArrowUp');
+  await expect(page.getByText('You crashed!')).toBeHidden({ timeout: 2000 });
+  await expect.poll(() => speed(page), { timeout: 8000 }).toBeGreaterThan(40);
+  await page.waitForTimeout(2000);
+  await expect(page.getByText(/You crashed!|Mend it and go on|Back on the road/)).toBeHidden();
 });
 
 test('a problem of the guide can be heard on the running car', async ({ page }) => {

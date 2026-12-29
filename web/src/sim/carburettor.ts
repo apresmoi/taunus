@@ -119,8 +119,10 @@ export class Carb implements Carburettor {
     const knob = this.faults.stuckChoke ?? now.choke;
     this.choke = knob * (1 - this.relief);
     const chokeArea = this.bore * (1.4 - 1.3 * Math.sin((this.choke * Math.PI) / 2));
-    // 0.8 to 1.5 ml for a full stroke (Ford pp.133–134, 139–141), which the spring in the linkage spreads.
-    const stroke = this.faults.deadAcceleratorPump ? 0 : wet * Math.max(0, throttle - this.previous) * (progressive ? 8e-7 : 1.5e-6) * PETROL;
+    // 0.8 to 1.5 ml for a full stroke (Ford pp.133–134, 139–141), which the spring in the linkage spreads. When the pedal
+    // comes up, the lever takes its diaphragm along, and what has not been pressed out by then stays in it.
+    const push = this.faults.deadAcceleratorPump ? 0 : (throttle - this.previous) * (progressive ? 8e-7 : 1.5e-6) * PETROL;
+    const stroke = push > 0 ? wet * push : -Math.min(this.pump, -push);
     this.previous = throttle;
     this.pump += stroke;
     const squirt = this.pump / (SQUIRT + dt);

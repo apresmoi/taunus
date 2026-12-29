@@ -1,5 +1,6 @@
 // What the page, the thread that runs the car and the loudspeaker say to each other.
 
+import type { Spot } from '../sim/road';
 import type { Dent } from '../sim/shell';
 import type { Controls, Faults, Voice } from '../sim/types';
 import type { Wishes } from './driver';
@@ -40,8 +41,8 @@ export type Order =
   | { to: 'startUp' }
   /** What the driver is to do with pedals, wheel and lever. */
   | { to: 'drive'; wishes: Wishes }
-  /** Puts it into the workshop, or on the road so many metres along it. */
-  | { to: 'go'; road: number | null }
+  /** Puts it down on the road, or for null in the workshop, whole again and with its engine running if it has run before. */
+  | { to: 'go'; spot: Spot | null }
   /** Keeps the engine at so many revolutions with the pedal. Null gives that back to the driver. */
   | { to: 'hold'; rpm: number | null }
   | { to: 'break'; faults: Faults }
@@ -64,8 +65,8 @@ export interface Blow {
 
 /** From the car's thread to the page. */
 export type News =
-  /** Something beside the road has given way. Null: all of it stands again. */
-  | { about: 'scenery'; blow: Blow | null }
+  /** Something beside the road has given way. Null: all of it stands again by this frame. */
+  | { about: 'scenery'; frame: number; blow: Blow | null }
   /** What is to be seen when the loudspeaker has come to this frame. */
   | { about: 'look'; frame: number; row: Float32Array<ArrayBuffer> }
   /** What a crash has bent by then, all of it. */

@@ -1,12 +1,12 @@
 // The thread that runs the car, always a little ahead of what is heard.
 
-import { level } from '../sim/car';
 import { Machine, makeVoices } from '../sim/machine';
-import { at, lane, route } from '../sim/road';
+import type { Spot } from '../sim/road';
 import { AT, Film, look, WIDTH } from '../sim/sight';
 import type { Faults, Voices } from '../sim/types';
 import { Driver, NO_WISHES } from './driver';
 import { type Hunger, type News, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
+import { Rescue } from './rescue';
 
 const CHUNK = 480; // frames that are worked out at a time
 const PICTURES = 60; // a second
@@ -20,6 +20,7 @@ const post = (news: News, transfer: Transferable[] = []) => (self as unknown as 
 
 let machine: Machine | null = null;
 let driver: Driver | null = null;
+let rescue: Rescue;
 let voices: Voices;
 let film: Film;
 /** What was strongest since the last look and is over too soon to be met by one: sparks, flames, knocks. */
@@ -31,15 +32,20 @@ let steps = 1;
 let pace = 1;
 /** What the page has made wrong with it. A crash adds to that. */
 let chosen: Faults = {};
+/** Where it is to be put down, once the sound has faded. */
+let next: { spot: Spot | null } | null = null;
 let hold: number | null = null;
 /** How far the pedal is down for that. */
 let pressed = 0;
 let frame = 0;
 let sinceLook = 0;
+let sinceKept = 0;
 /** Sound of the last two steps, between which a frame lies, and how far it is from the first to the second. */
 let [before, after] = [new Float32Array(PLACE_NAMES.length), new Float32Array(PLACE_NAMES.length)];
 let between = 0;
 let isBanging = false;
+/** Whether it has been put down somewhere since the last sound. */
+let hasArrived = false;
 let developing: { why: 'backfire' | 'afterfire'; left: number } | null = null;
 let busy = { worked: 0, played: 0 };
 let timer = 0;
@@ -62,7 +68,7 @@ self.onmessage = ({ data }: MessageEvent<Order>) => {
       if (driver) driver.wishes = { ...data.wishes };
       break;
     case 'go':
-      go(data.road);
+      next = data;
       break;
     case 'hold':
       hold = data.rpm;
@@ -97,24 +103,21 @@ function start({ version, start: heat, faults }: Start) {
   machine = new Machine({ version, start: heat, faults: { ...faults }, rate: RATE * steps });
   driver = new Driver(machine);
   driver.wishes = { ...NO_WISHES };
+  rescue = new Rescue(machine);
   voices = makeVoices(1);
   film = new Film();
-  [frame, sinceLook, between, hold, developing] = [0, 0, 0, null, null];
+  [frame, sinceLook, sinceKept, between, hold, developing, next] = [0, 0, 0, 0, null, null, null];
   isBanging = false;
 }
 
-/** Puts the car down somewhere, whole again. The workshop has a flat floor without an end. */
-function go(road: number | null) {
-  if (!machine) return;
-  const { car } = machine;
-  car.repair();
-  post({ about: 'scenery', blow: null });
+/** Puts the car down somewhere, where nothing is left of a crash. */
+function go(spot: Spot | null) {
+  const { car } = machine!;
+  rescue.put(spot, { ...chosen });
+  driver = driver!.relieve();
+  post({ about: 'scenery', frame: frame + RATE / PICTURES - sinceLook, blow: null });
   car.onBreak = ({ station, left }, vx, vz) =>
-    post({ about: 'scenery', blow: { station, left, vx, vz, time: machine!.time } });
-  machine.change({ ...chosen });
-  car.road = road === null ? level : route;
-  const { x, z, heading } = road === null ? { x: 0, z: 0, heading: 0 } : at(road, lane);
-  car.put(x, z, heading);
+    post({ about: 'scenery', frame, blow: { station, left, vx, vz, time: machine!.time } });
 }
 
 /** Whether this computer can work the car out for every frame of sound. The car behaves the same in steps twice as long, but loses its highest notes. */
@@ -172,6 +175,18 @@ function work(frames: number): Float32Array<ArrayBuffer> {
       post({ about: 'look', frame, row }, [row.buffer]);
     }
   }
+  if ((sinceKept += frames) >= RATE) {
+    sinceKept = 0;
+    rescue.keep();
+  }
+  // Between two places it is silent for a moment, or it would crack.
+  if (hasArrived) fade(sound, frames, (i) => i / frames);
+  hasArrived = next !== null;
+  if (next) {
+    fade(sound, frames, (i) => 1 - i / frames);
+    go(next.spot);
+    next = null;
+  }
   busy.worked += performance.now() - started;
   busy.played += (frames / RATE) * 1000;
   if (busy.played > 1000) {
@@ -179,6 +194,10 @@ function work(frames: number): Float32Array<ArrayBuffer> {
     busy = { worked: 0, played: 0 };
   }
   return sound;
+}
+
+function fade(sound: Float32Array, frames: number, share: (frame: number) => number) {
+  for (let i = 0; i < sound.length; i++) sound[i] *= share(i % frames);
 }
 
 function step() {

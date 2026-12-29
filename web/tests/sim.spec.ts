@@ -4,10 +4,11 @@
 import { expect, test } from '@playwright/test';
 import { manoeuvre } from '../src/sim/bench/body';
 import { dt, pedals, rolling } from '../src/sim/bench/driving';
-import { route } from '../src/sim/road';
+import { along, lane, route } from '../src/sim/road';
 import { nearby } from '../src/sim/scenery';
 import { AT, WIDTH, blend, look } from '../src/sim/sight';
-import { Driver } from '../src/running/driver';
+import { Driver, NO_WISHES } from '../src/running/driver';
+import { Rescue } from '../src/running/rescue';
 import { crankingPressure, simple, test as measure } from '../src/sim/bench/simple';
 import { cars, pressures } from '../src/sim/cars';
 import { AIR_OUTSIDE } from '../src/sim/gas';
@@ -15,8 +16,8 @@ import { Machine, makeVoices } from '../src/sim/machine';
 import { Tyre } from '../src/sim/tyre';
 
 const rate = 24000;
-function startCar(start: number | 'warm' = 'warm') {
-  const machine = new Machine({ version: 'ar-1983-gt-sp5-coupe', rate, start });
+function startCar(start: number | 'warm' = 'warm', version = 'ar-1983-gt-sp5-coupe') {
+  const machine = new Machine({ version, rate, start });
   const driver = new Driver(machine);
   const voices = makeVoices(1);
   const { motion, pipes } = machine.engine;
@@ -38,8 +39,10 @@ function startCar(start: number | 'warm' = 'warm') {
   const idle = run(1);
   expect(machine.controls.key).toBe('on');
   expect(idle.rpm).toBeGreaterThan(480); // The driver lets go of the starter at this speed.
-  return { machine, run, idle };
+  return { machine, driver, run, idle };
 }
+/** One version with each engine. */
+const each = ['ar-1983-gt-sp5-coupe', 'ar-1981-gt-coupe', 'ar-1981-l-saloon-4'];
 
 test('a warm engine settles to a steady idle with manifold vacuum', () => {
   const { idle } = startCar();
@@ -53,6 +56,69 @@ test('at 10 °C the automatic choke holds a fast idle after starting', () => {
   const { machine, idle } = startCar(283);
   expect(machine.carburettor.choke).toBeGreaterThan(0);
   expect(idle.rpm).toBeGreaterThan(1000);
+});
+
+test('every engine comes back to idling after a quick push on the pedal', () => {
+  for (const version of each) {
+    const { driver, run } = startCar('warm', version);
+    driver.wishes = { ...NO_WISHES, throttle: 1 };
+    run(0.3);
+    driver.wishes = NO_WISHES;
+    run(3);
+    expect(run(1).rpm, version).toBeGreaterThan(600);
+  }
+});
+
+test('every version pulls away with the pedal on the floor', () => {
+  for (const version of each) {
+    const { machine, driver, run } = startCar('warm', version);
+    machine.controls.handbrake = 0;
+    driver.wishes = { ...NO_WISHES, gear: null, throttle: 1 };
+    run(6);
+    expect(machine.car.speed * 3.6, version).toBeGreaterThan(48);
+  }
+});
+
+test('after a crash the engine runs on, and the car goes straight on in its lane, either way', () => {
+  const machine = new Machine({ version: 'ar-1983-gt-sp5-coupe', rate });
+  const { car, controls, engine } = machine;
+  const rescue = new Rescue(machine);
+  const voices = makeVoices(1);
+  let driver = new Driver(machine);
+  let least = Infinity;
+  function run(seconds: number, isOver = () => false) {
+    least = Infinity;
+    for (let i = 0; i < seconds * rate && !isOver(); i++) {
+      driver.step(machine.dt);
+      machine.step(voices, 0);
+      if (i % rate === rate - 1) rescue.keep();
+      least = Math.min(least, (engine.motion.speed * 30) / Math.PI);
+    }
+  }
+  rescue.put({ metres: 100, back: false }, {});
+  controls.handbrake = 0;
+  driver.startUp();
+  run(4);
+  for (const back of [false, true]) {
+    driver.wishes = { ...NO_WISHES, gear: null, throttle: 1 };
+    run(5);
+    driver.wishes = { ...driver.wishes, steering: 0.9 };
+    run(8, () => car.crashed);
+    expect(car.crashed).toBe(true);
+    driver.wishes = { ...NO_WISHES, gear: null, brake: 1 };
+    run(8);
+    rescue.put({ metres: along(car.x, car.z).metres, back }, {});
+    driver = driver.relieve();
+    driver.wishes = { ...NO_WISHES, gear: null, throttle: 1 };
+    expect(car.dents).toHaveLength(0);
+    run(6);
+    expect(least).toBeGreaterThan(400);
+    expect(car.crashed).toBe(false);
+    expect(car.speed * 3.6).toBeGreaterThan(45);
+    const { left, heading } = along(car.x, car.z);
+    expect(Math.abs(left - (back ? -lane : lane))).toBeLessThan(0.4);
+    expect(Math.cos(car.yaw - heading) * (back ? -1 : 1)).toBeGreaterThan(0.999);
+  }
 });
 
 // Baseline readings in src/sim/README.md. Ford gives no separate SP cranking pressure.
@@ -212,6 +278,7 @@ test('the roof supports the car, the driver cuts ignition and put restores the a
   expect(car.yy).toBe(1);
   const one = new Float32Array(WIDTH), two = new Float32Array(WIDTH), out = new Float32Array(WIDTH);
   look(machine, one);
+  look(machine, two);
   expect(one[AT.z]).toBeCloseTo(-0.103, 3);
   for (const index of [AT.roll, AT.pitch, AT.yaw]) {
     one[index] = Math.PI - 0.1;

@@ -9,6 +9,7 @@ import { NO_WISHES, type Wishes } from '../../running/driver';
 import { type Muffle, NOTHING_BETWEEN, SHUT_IN, SHUT_OUT } from '../../running/muffles';
 import type { Place } from '../../running/orders';
 import { blend, Film as Pictures, KEYS, Sight, WIDTH } from '../../sim/sight';
+import type { Spot } from '../../sim/road';
 import { fileOf } from '../../cars/car';
 import type { Sold } from '../../data/family';
 import { type FaultsChosen, faultsFrom, shownWith } from '../../data/faults';
@@ -33,6 +34,9 @@ const PHONE = window.matchMedia('(pointer: coarse)').matches;
 const ENGINE = new Vector3(0, 0.6, 0.6); // about where the sound comes from
 const VISOR = 'sun-visor'; // in openings.ts
 const START = 20; // metres along the road where one begins
+/** When a drive has gone wrong: slower than so many m/s for so many seconds after a crash, until somebody really drives off with it, or for how long how many metres from the middle of the road. */
+const WRONG = { slower: 0.7, stands: 0.9, drives: 4, away: 1.5, metres: 9 };
+const GOES = 3; // m/s from which on the way that it faces is the one that somebody goes
 const CRUISE = 22; // m/s of the driver when nobody looks at the road
 const BETWEEN_FILMS = 0.25; // seconds
 const REST_AFTER = { off: 2.5, on: 25, start: 25 }; // seconds without a movement after which the car's thread may rest, by the key: with that on, needles creep
@@ -58,11 +62,11 @@ export interface RunningState {
   place: 'workshop' | 'road';
   loading: number | null;
   seat: Seat;
-  /** Whether it has run into something, or lies on its roof. */
-  crashed: boolean;
+  /** What has become of the drive: it has hit something and still goes, or stands or lies there, or it is somewhere in the fields. */
+  trouble: null | 'bent' | 'stuck' | 'astray';
 }
 
-const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off', wipers: false, horn: false, indicators: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null, place: 'workshop', loading: null, seat: 'behind', crashed: false };
+const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off', wipers: false, horn: false, indicators: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, bang: null, place: 'workshop', loading: null, seat: 'behind', trouble: null };
 
 /** Something that is drawn over the running car, such as the gas in its cylinders. */
 export interface Show {
@@ -90,12 +94,14 @@ export class Running {
   private isLeftToDriver = false;
   /** Where the driver has turned the key to. */
   private key: Controls['key'] = 'off';
-  /** The world outside, once somebody has been there, and where on the road the car was put last, in metres along it. */
+  /** The world outside, once somebody has been there, and where on the road the car was put last. */
   private ride: Ride | null = null;
   private loads: AbortController | null = null;
-  private station = 0;
+  private spot: Spot = { metres: START, back: false };
+  /** Seconds that it has stood after a crash, and that it has been off the road. */
+  private readonly wrong = { stands: 0, away: 0 };
   /** Whether one sees the world, or only that the car is out there. */
-  private isOutside = false;
+  isOutside = false;
   /** What there is to be seen of a car on the road that nobody has started yet. */
   private parked: Sight | null = null;
   /** What was seen last. */
@@ -222,23 +228,38 @@ export class Running {
     this.isOutside = true;
     ride.sit(state.getState().seat);
     this.foldVisor();
-    if (station !== undefined || !isThere) this.put(station ?? START);
+    if (station !== undefined || !isThere) this.put({ metres: station ?? START, back: false });
     state.setState({ place: 'road' });
     this.viewer.redraw();
   }
 
-  /** Puts it down on the road, so many metres along it, standing still. */
-  private put(station: number) {
-    this.station = station;
-    this.parked = this.ride!.parked(station);
-    this.awake?.go(station);
+  /** Puts it down on the road, standing still, with nothing left of a crash. An engine that has run before runs on. */
+  private put(spot: Spot) {
+    this.spot = spot;
+    this.parked = this.ride!.parked(spot);
+    this.awake?.go(spot);
     this.set({ handbrake: 0 });
     this.viewer.redraw();
   }
 
-  /** Puts it back on the road where it is, for whoever has left that. */
+  /** Puts it back in its lane beside where it is, facing the way that somebody was going, for whoever has crashed or left the road. */
   putBack() {
-    if (this.ride && this.last) this.put(this.ride.stationOf(this.last));
+    if (this.ride && this.last) this.put({ metres: this.ride.location(this.last).metres, back: this.spot.back });
+  }
+
+  /** Looks at how the drive goes, so many seconds after the last time. */
+  private judge(sight: Sight, seconds: number) {
+    const { ride, wrong, spot } = this;
+    const { place, trouble: before } = this.state.getState();
+    if (!ride || place !== 'road') return;
+    const { left, heading } = ride.location(sight);
+    const [speed, hasCrashed] = [sight.get('roadSpeed'), sight.get('crashed') > 0];
+    wrong.stands = hasCrashed && Math.abs(speed) < WRONG.slower ? wrong.stands + seconds : 0;
+    wrong.away = Math.abs(left) > WRONG.metres ? wrong.away + seconds : 0;
+    if (!hasCrashed && !wrong.away && speed > GOES) spot.back = Math.cos(sight.get('yaw') - heading) < 0;
+    const isStuck = wrong.stands > WRONG.stands || (before === 'stuck' && Math.abs(speed) < WRONG.drives);
+    const trouble = hasCrashed ? (isStuck ? 'stuck' : 'bent') : wrong.away > WRONG.away ? 'astray' : null;
+    if (trouble !== before) this.state.setState({ trouble });
   }
 
   /** Looks at the car itself again. It stays on the road, where the driver goes on without the person. */
@@ -259,7 +280,7 @@ export class Running {
     this.lookInside();
     this.viewer.scene.road = null;
     this.awake?.go(null);
-    this.state.setState({ place: 'workshop' });
+    this.state.setState({ place: 'workshop', trouble: null });
     this.drive(NO_WISHES);
     this.set({ handbrake: 1 });
     if (!this.car) this.viewer.scene.follow(null);
@@ -307,7 +328,7 @@ export class Running {
     const { controls, wishes, place } = this.state.getState();
     car.set(controls);
     car.drive(wishes);
-    if (place === 'road') car.go(this.station);
+    if (place === 'road') car.go(this.spot);
     if (this.isLeftToDriver) car.startUp();
     this.showSmoke();
     document.addEventListener('visibilitychange', this.hide);
@@ -425,8 +446,7 @@ export class Running {
     this.viewer.scene.setDents(car.dents);
     const key = KEYS[sight.get('key')];
     if (key !== this.key) this.state.setState(({ controls }) => ({ controls: { ...controls, key: (this.key = key) } }));
-    const crashed = sight.get('crashed') > 0;
-    if (crashed !== this.state.getState().crashed) this.state.setState({ crashed });
+    this.judge(sight, seconds);
     this.hear(seconds);
     if (this.isOutside && this.ride) {
       const { metres, left } = this.ride.location(sight);

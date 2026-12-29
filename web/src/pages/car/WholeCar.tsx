@@ -85,12 +85,12 @@ export function WholeCar() {
         {t('Names')}
       </button>
       {viewer.scene.canRun && (
-        <button type="button" onClick={() => go('run')}>
+        <button type="button" onClick={() => go('run/workshop', { state: { start: true } })}>
           {t('Run the engine')}
         </button>
       )}
       {viewer.scene.canRun && (
-        <button type="button" onClick={() => go('run/road')}>
+        <button type="button" data-main onClick={() => go('run')}>
           {t('Drive it')}
         </button>
       )}

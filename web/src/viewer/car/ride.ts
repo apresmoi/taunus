@@ -4,7 +4,7 @@
 import { MathUtils, Matrix4, Quaternion, Vector3 } from 'three';
 import type { Ground } from '../../sim/car';
 import { halfTrack, wheelbase } from '../../sim/cars';
-import { along, lane, position, relief, route } from '../../sim/road';
+import { along, position, relief, route, type Spot, standing } from '../../sim/road';
 import { nearby } from '../../sim/scenery';
 import { AT, type Field, Sight, WIDTH } from '../../sim/sight';
 import type { Orbit } from '../camera/orbit';
@@ -25,7 +25,6 @@ const FIELDS = { behind: degToRad(62), wheel: degToRad(74) };
 const LAGS = { heading: 0.28, level: 0.16, slope: 0.6 };
 /** Of the nodding and swaying of the body the driver's neck takes this share, and gives it up in so many seconds. */
 const NECK = { share: 0.7, seconds: 0.45 };
-const JUMP = 15; // metres from one picture to the next
 const LOWEST = 0.35; // metres of the camera above the ground
 /** Beside the road: metres from its middle, above the ground, and ahead of the car, more so when that is fast. */
 const BESIDE = { left: 5.6, up: [0.55, 1.75], ahead: 26, seconds: 2.1, gone: 75 };
@@ -58,9 +57,9 @@ export class Ride {
 
   readonly road = route;
 
-  /** What is to be seen of a car that stands so many metres along the road with nobody in it. */
-  parked(metres: number): Sight {
-    const { x, z, heading } = position(metres, lane);
+  /** What is to be seen of a car that stands somewhere on the road with nobody in it. */
+  parked(spot: Spot): Sight {
+    const { x, z, heading } = standing(spot);
     const [one, two, three, four] = [1, -1].flatMap((front) => [halfTrack, -halfTrack].map((left) => {
       const under: Ground = { height: 0, nx: 0, ny: 1, nz: 0, surface: 'asphalt' };
       const ahead = (front * wheelbase) / 2;
@@ -68,16 +67,12 @@ export class Ride {
       return under.height;
     }));
     const row = new Float32Array(WIDTH);
-    const known: Partial<Record<Field, number>> = { x, z, yaw: heading, y: (one + two + three + four) / 4, pitch: (one + two - three - four) / (2 * wheelbase), roll: (one + three - two - four) / (4 * halfTrack), handbrake: 1 };
+    const known: Partial<Record<Field, number>> = { placed: 1, x, z, yaw: heading, y: (one + two + three + four) / 4, pitch: (one + two - three - four) / (2 * wheelbase), roll: (one + three - two - four) / (4 * halfTrack), handbrake: 1 };
     for (const [field, value] of Object.entries(known) as [Field, number][]) row[AT[field]] = value;
     return new Sight(row);
   }
 
-  /** How far along the road the car is. */
-  stationOf(sight: Sight): number {
-    return this.location(sight).metres;
-  }
-
+  /** Where the car is along the road and beside it, and which way that goes there. */
   location(sight: Sight) {
     return along(sight.get('x'), sight.get('z'));
   }
@@ -93,19 +88,19 @@ export class Ride {
   private readonly wanted = new Matrix4();
   private readonly back = new Matrix4();
 
-  private readonly last = new Vector3();
+  /** How often the car has been put down somewhere. */
+  private placed = -1;
 
   /** Puts the camera where it belongs at this moment, after the scene has moved. */
   follow(sight: Sight, seconds: number) {
-    const { scene, seat, wanted, last } = this;
+    const { scene, wanted } = this;
     this.world.setCar(sight.get('x'), sight.get('z'), sight.get('roadSpeed'));
     this.traces.follow(sight);
     this.world.damage.update(sight.get('time'));
-    // Somebody has put the car somewhere else.
-    if (Math.hypot(sight.get('x') - last.x, sight.get('z') - last.z) > JUMP) this.isNew = true;
-    last.set(sight.get('x'), 0, sight.get('z'));
-    if (seat === 'behind') this.goBehind(sight, seconds);
-    else if (seat === 'roadside') this.watchFrom(sight);
+    if (sight.get('placed') !== this.placed) this.sit(this.seat);
+    this.placed = sight.get('placed');
+    if (this.seat === 'behind') this.goBehind(sight, seconds);
+    else if (this.seat === 'roadside') this.watchFrom(sight);
     else return this.look(seconds);
     scene.rig.matrix.copy(this.back.copy(scene.standing).invert()).multiply(wanted);
     scene.rig.updateMatrixWorld(true);

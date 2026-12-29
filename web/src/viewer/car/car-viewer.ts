@@ -159,17 +159,21 @@ export class CarViewer {
   }
 
   private listen(signal: AbortSignal) {
-    const { plans, microphones, scene, canvas, covers } = this;
+    const { plans, microphones, scene, canvas, covers, running } = this;
     listen(canvas, this.camera, {
       onTap: (x, y) => {
         if (plans.isOpen) plans.tap(x, y);
-        else if (!microphones.tap(x, y)) this.requests.onPart(scene.pick(x, y)?.part ?? null);
+        // Whoever drives has no time for a part and its number.
+        else if (!running.isOutside && !microphones.tap(x, y)) this.requests.onPart(scene.pick(x, y)?.part ?? null);
       },
       onDoubleTap: (x, y) => {
-        const seen = plans.isOpen ? null : scene.pick(x, y);
+        const seen = plans.isOpen || running.isOutside ? null : scene.pick(x, y);
         if (seen) this.camera.showBall(...this.ballAround([seen.part]));
       },
-      onHover: (x, y) => (plans.isOpen && !plans.showsParts ? plans.point(x, y) : this.pointed.moveTo(x, y)),
+      onHover: (x, y) => {
+        if (plans.isOpen && !plans.showsParts) plans.point(x, y);
+        else if (!running.isOutside) this.pointed.moveTo(x, y);
+      },
     }, signal);
     canvas.addEventListener('webglcontextrestored', () => {
       scene.restore();

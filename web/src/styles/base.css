@@ -20,6 +20,7 @@
   --bottom: max(var(--gap), env(safe-area-inset-bottom));
   --head: calc(var(--top) + var(--control)); /* down to where the bar along the top reaches */
   --under: 0px; /* how much of the window a page's own bar along the bottom takes, with the gap above it */
+  --instruments: clamp(200px, 25vh, 280px); /* the width of what one sees of speed, gear and revs on the road */
   --top: max(var(--gap), env(safe-area-inset-top));
   --left: max(var(--gap), env(safe-area-inset-left));
   --right: max(var(--gap), env(safe-area-inset-right));
@@ -27,6 +28,12 @@
   accent-color: var(--accent);
   font: 13px/1.35 system-ui, sans-serif;
   color: var(--text);
+}
+
+@media (pointer: coarse), (max-width: 700px) {
+  :root {
+    --instruments: 148px;
+  }
 }
 
 @media (pointer: coarse) {

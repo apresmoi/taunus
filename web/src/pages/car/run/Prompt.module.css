@@ -1,0 +1,145 @@
+.prompt {
+  position: fixed;
+  top: 13%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 14px #000c;
+  pointer-events: none;
+  animation: appear 0.18s ease-out;
+}
+
+.prompt strong {
+  font-size: 40px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.prompt button {
+  height: 56px;
+  padding: 0 28px;
+  font-size: 18px;
+}
+
+.prompt .fine {
+  font-size: 15px;
+}
+
+.prompt button,
+.aside button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 12px;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--accent);
+  box-shadow: 0 6px 24px #00000059;
+  pointer-events: auto;
+}
+
+.prompt kbd,
+.aside kbd {
+  min-width: 26px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.82em;
+  background: #00000024;
+}
+
+/* The car still goes, and somebody may want to drive on as it is. */
+.aside {
+  position: fixed;
+  bottom: calc(var(--bottom) + var(--under) + 8px);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  animation: appear 0.18s ease-out;
+}
+
+.aside button {
+  height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.laying {
+  position: fixed;
+  top: 13%;
+  left: 50%;
+  z-index: 1;
+  width: 260px;
+  padding: 12px 16px 14px;
+  border-radius: 10px;
+  translate: -50% 0;
+  font-size: 15px;
+  text-align: center;
+  background: var(--panel);
+}
+
+.laying > div {
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@media (hover: hover) {
+  .prompt button:hover,
+  .aside button:hover {
+    background: #ff935f;
+  }
+}
+
+/* No keyboard, no keys */
+@media (pointer: coarse) {
+  .prompt kbd,
+  .aside kbd {
+    display: none;
+  }
+
+  .aside {
+    bottom: calc(var(--bottom) + var(--under) + 152px);
+  }
+}
+
+/* Under the instruments */
+@media (max-width: 700px) {
+  .prompt,
+  .laying {
+    top: 24%;
+  }
+}
+
+@media (max-height: 500px) {
+  .prompt {
+    top: 60px;
+    gap: 8px;
+  }
+
+  .prompt strong {
+    font-size: 28px;
+  }
+
+  .aside {
+    bottom: calc(var(--bottom) + var(--under) + 8px);
+  }
+}

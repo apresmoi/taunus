@@ -26,10 +26,10 @@ export function Note({ className, children }: { className?: string; children: Re
   );
 }
 
-/** Shows the whole car again, as it was at first. */
-export function Reset({ onReset }: { onReset: () => void }) {
+/** Shows the whole car again, as it was at first, or does what else `label` says. */
+export function Reset({ label = t('Reset view'), onReset }: { label?: string; onReset: () => void }) {
   return (
-    <button type="button" className={styles.reset} aria-label={t('Reset view')} title={t('Reset view')} onClick={onReset}>
+    <button type="button" className={styles.reset} aria-label={label} title={label} onClick={onReset}>
       ↺
     </button>
   );

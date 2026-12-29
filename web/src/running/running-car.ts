@@ -1,6 +1,7 @@
 // A running car for the page: it starts the thread that runs it and the loudspeaker, passes on what the driver does, and
 // tells what is to be seen at the very moment at which something is heard.
 
+import type { Spot } from '../sim/road';
 import type { Dent } from '../sim/shell';
 import { blend, Sight, WIDTH } from '../sim/sight';
 import type { Controls, Faults } from '../sim/types';
@@ -38,6 +39,7 @@ export class RunningCar {
   /** What a crash has bent, as far as one sees it already. */
   dents: Dent[] = [];
   private readonly impacts: Extract<News, { about: 'dents' }>[] = [];
+  private readonly blows: Extract<News, { about: 'scenery' }>[] = [];
   /** What comes out of the thread, the oldest first. */
   private readonly looks: { frame: number; row: Float32Array }[] = [];
   private readonly row = new Float32Array(WIDTH);
@@ -89,7 +91,7 @@ export class RunningCar {
       if (this.looks.length > MOST) this.looks.splice(0, this.looks.length - MOST);
     } else if (news.about === 'dents') this.impacts.push(news);
     else if (news.about === 'film') this.onFilm(news);
-    else if (news.about === 'scenery') this.onScenery(news.blow);
+    else if (news.about === 'scenery') this.blows.push(news);
     else this.load = news.load;
   }
 
@@ -110,9 +112,9 @@ export class RunningCar {
     this.tell({ to: 'drive', wishes });
   }
 
-  /** Puts it on the road, so many metres along it, or back into the workshop. */
-  go(road: number | null) {
-    this.tell({ to: 'go', road });
+  /** Puts it down on the road, or back into the workshop. */
+  go(spot: Spot | null) {
+    this.tell({ to: 'go', spot });
   }
 
   hold(rpm: number | null) {
@@ -161,6 +163,7 @@ export class RunningCar {
     const { looks } = this;
     const frame = this.keepUp(time);
     while (this.impacts.length && this.impacts[0].frame <= frame) this.dents = this.impacts.shift()!.dents;
+    while (this.blows.length && this.blows[0].frame <= frame) this.onScenery(this.blows.shift()!.blow);
     while (looks.length > 1 && looks[1].frame <= frame) looks.shift();
     const [one, two] = looks;
     if (one && one.frame <= frame) {

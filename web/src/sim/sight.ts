@@ -40,7 +40,7 @@ const FIELDS = {
   water: 1, head: 1, waterNeedle: 1, thermostat: 1, steam: 1, oilPressure: 1, oilTemperature: 1, oilLamp: 1,
   beltSwing: 1, beltJumps: 1,
   key: 1, wiper: 1, rocking: 1, acceleratorPedal: 1, clutchPedal: 1, brakePedal: 1, handbrake: 1, inputAngle: 1, outputAngle: 1,
-  x: 1, y: 1, z: 1, yaw: 1, roll: 1, pitch: 1, roadSpeed: 1, lateral: 1, rack: 1, steeringMoment: 1, crashed: 1, coolantLeak: 1, oilLeak: 1, gear: 1, clutchMoment: 1, clutchHeat: 1, shaftSpeed: 1,
+  x: 1, y: 1, z: 1, yaw: 1, roll: 1, pitch: 1, roadSpeed: 1, lateral: 1, rack: 1, steeringMoment: 1, crashed: 1, placed: 1, coolantLeak: 1, oilLeak: 1, gear: 1, clutchMoment: 1, clutchHeat: 1, shaftSpeed: 1,
   // At all places along the pipes: Pa, K, shares of petrol and of burnt gas, how far a flame has come, and m/s
   gasPressure: stations, gasTemperature: stations, gasFuel: stations, gasBurnt: stations, gasFlame: stations, gasSpeed: stations,
   wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, loose: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreLateral: 4, tyreSlip: 4, brakeHeat: 4,
@@ -81,6 +81,8 @@ const KICKED_BACK = 0.97; // of a turn forwards is a little backwards
 
 /** Writes into `out` what is to be seen between two moments, by so much of the way from the first to the second. */
 export function blend(one: Float32Array, two: Float32Array, share: number, out: Float32Array) {
+  // Between two places where it has been put down there is no way.
+  if (one[AT.placed] !== two[AT.placed]) return out.set(share < 1 ? one : two);
   for (let i = 0; i < WIDTH; i++) out[i] = one[i] + (two[i] - one[i]) * share;
   for (const at of STEPS) out[at] = share < 1 ? one[at] : two[at];
   for (const [at, turn, both] of ROUND) {
@@ -217,6 +219,7 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('coolantLeak', car.crushed.front > 0.23 ? (machine.faults.coolant ?? 1) : 0);
   set('oilLeak', car.sumpSplit ? (machine.faults.oilLevel ?? 1) : 0);
   set('crashed', Number(car.crashed || car.yy < 0));
+  set('placed', car.placed);
   set('gear', car.drive.gear);
   set('clutchMoment', car.drive.clutch);
   set('clutchHeat', car.drive.temperature);

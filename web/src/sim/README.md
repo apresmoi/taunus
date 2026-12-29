@@ -25,6 +25,7 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `horns.ts` | the two horns behind the grille |
 | `flasher.ts`, `dash.ts` | the can with the hot wire that makes the turn signals flash, and what one hears from behind the dashboard: its contact and the wipers |
 | `rolling.ts` | the sound of rubber on the road, of a sliding or flat tyre, of stones, and of the air around the body |
+| `memory.ts` | keeps what parts of the machine are like at a moment, to make them so again |
 | `bench/` | scripts that run it without a browser and print what it does: `node run.mjs src/sim/bench/<name>.ts` in `web/` |
 
 ## Running a car
@@ -58,7 +59,7 @@ Run `node run.mjs src/sim/bench/<name>.ts`. Optional arguments are in the file h
 
 | Question | Benches |
 | --- | --- |
-| Does it take the pedal without a hole, and what goes bang? | `pedal` steps through the way of the pedal for every carburettor. `bangs` tells how strong and how loud each burn in the pipes is. |
+| Does it take the pedal without a hole, and what goes bang? | `pedal` steps through the way of the pedal for every carburettor. `pedal-up` lets go of it, after a push, in neutral and at a hard stop. `bangs` tells how strong and how loud each burn in the pipes is. |
 | How does an engine behave at a prescribed speed? | `dyno`, `cranking`, `idle`, `faults`, `speed` use the fixtures in `simple.ts`. |
 | Does the car start, idle and recover from faults? | `starting` isolates the choke. `cold`, `idle-stop`, `machine`, `change` and `half-rate` use the complete car. |
 | Does a part agree with its reference? | `flow`, `belt`, `carburettor`, `petrol`, `ignition`, `electrics`, `flasher`, `oil`, `cooling` and `tyre`. |
@@ -156,6 +157,7 @@ The following are engineering estimates and sensitivity ranges, without flow-ben
 - For lift near zero the discharge coefficients are 0.70 inlet and 0.71 exhaust (roughly 0.60–0.75). A falling coefficient accounts for port limitation at greater lift. The stand-in carburettors have effective full-open areas of 350, 770 and 970 mm² before the idle bypass.
 - The SP cam has 3.2% more duration (tried 2–6%) and an exhaust centre 6 crank degrees earlier. The photographed collector joins four tubes directly. The estimated production SP pairs 1 with 4 and 2 with 3, with secondary lengths tried between 0.17 and 0.32 m. The current model uses 0.39 and 0.423 m from `cars/fitted/engine/exhausts.json`. The short cast branches, baffle losses, free volumes, wall temperatures and heat conductances are estimated. The remote filter uses a longer, lossier inlet.
 - The turbulence multiplier grows from about 3 at idle to 25 at 5000 rpm, with ±13% cycle variation. This substitutes for measured charge motion. The end-gas exponent is 0.218 (roughly 0.20–0.25). The flame is a single advancing front with an approximate chamber shape. Bulk mixing, a hot-gas threshold and an estimated turbulent speed govern pipe combustion.
+- The accelerator pump squirts for about half a second (estimated). Its diaphragm goes back with the pedal, so a short push squirts only a part of the stroke. As long as it went on squirting, a quick push drowned every one of the engines.
 - Friction includes a 75 kPa constant term (50–90 kPa), a quadratic piston-speed coefficient of 155 Pa/(m/s)² (150–210), and a fan taking about 1.15 kW at 5000 rpm. The effective ring gap is 0.34 mm² (tried 0.13–0.34). An earlier fit used 0.125 s at 320 K and an estimated 8 K temperature scale. The current wall film in `petrol.ts` takes 3 s at 283 K and about 0.66 s at 320 K, halving every 17 K (estimated).
 
 ## Limits of the comparison

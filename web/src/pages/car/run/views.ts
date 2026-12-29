@@ -9,7 +9,7 @@ import { isNarrow } from '../../../ui/narrow';
 import { SYSTEMS } from './systems';
 
 interface RunView extends Named {
-  /** In the address: run/engine. */
+  /** In the address: run/engine. The road is what one gets without any. */
   id: string;
   /** Returns how to end it, if there is something to end. */
   show: (viewer: CarViewer) => (() => void) | void;
@@ -39,21 +39,23 @@ const place = (id: string) => PLACES.find((one) => one.id === id)!;
 export const VIEWS: RunView[] = localised<RunView>([
   {
     id: '',
-    name: 'The car',
-    es: 'el auto',
-    show: (viewer) => {
-      viewer.scene.openUp(null);
-      viewer.camera.reset();
-    },
-  },
-  {
-    id: 'road',
     name: 'On the road',
     es: 'en la ruta',
     show: (viewer) => {
       viewer.scene.openUp(null);
+      viewer.setOpen('hood', false);
       viewer.running.goOut();
       return () => viewer.running.lookInside();
+    },
+  },
+  {
+    id: 'workshop',
+    name: 'In the workshop',
+    es: 'en el taller',
+    show: (viewer) => {
+      viewer.scene.openUp(null);
+      viewer.running.comeBack();
+      viewer.camera.reset();
     },
   },
   {

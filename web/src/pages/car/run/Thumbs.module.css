@@ -1,0 +1,71 @@
+/* Only for fingers */
+.thumbs {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .thumbs {
+    position: fixed;
+    inset: auto 0 calc(var(--bottom) + var(--under) + 6px);
+    z-index: 1;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    padding: 0 calc(var(--right) + 8px) 0 calc(var(--left) + 8px);
+    pointer-events: none;
+  }
+
+  .thumbs > * {
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .wheel {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    opacity: 0.8;
+    rotate: var(--turn, 0deg);
+  }
+
+  .wheel svg {
+    fill: #0004;
+    stroke: #fff;
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+
+  .pedals {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .pedals button {
+    width: 68px;
+    height: 104px;
+    border-radius: 14px;
+    color: #fff;
+    background: #0009;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .pedals .gas {
+    height: 128px;
+    background: #ff7f45b0;
+  }
+}
+
+/* A phone on its side */
+@media (pointer: coarse) and (max-height: 500px) {
+  .wheel {
+    width: 108px;
+    height: 108px;
+  }
+
+  .pedals button,
+  .pedals .gas {
+    height: 96px;
+  }
+}

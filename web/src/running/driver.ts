@@ -43,6 +43,9 @@ const DEAD = 60; // rpm below which it has stalled, and they turn the key again
 /** An engine that dies again so soon has drowned, or is too cold. They go on where the pedal is down. */
 const DROWNED = { within: 2, below: 300, from: { warm: 4.2, cold: 5 } };
 
+/** An engine that idles chokes on all of the pedal at once: they push it down as the revs rise, so far at least, and all the way from so many rpm on. */
+const TAKES = { atLeast: 0.25, all: 1900 };
+
 type Doing = 'drive' | 'change' | 'bite';
 
 export class Driver {
@@ -69,6 +72,14 @@ export class Driver {
   private gaveUp = false;
 
   constructor(private readonly machine: Machine) {}
+
+  /** Somebody who takes over with the same wishes. What the one before them remembers of the road is wrong anywhere else. */
+  relieve(): Driver {
+    const next = new Driver(this.machine);
+    next.wishes = this.wishes;
+    if (this.starting !== null) next.startUp();
+    return next;
+  }
 
   /** Turns the key until the engine runs. */
   startUp() {
@@ -112,7 +123,8 @@ export class Driver {
     const revsIn = (gear: Controls['gear']) => Math.abs(car.drive.output * spec.ratios[numberOf(gear) + 1]) * RPM;
     // They ease off while the rear wheels spin.
     const spin = ((car.wheels[2].speed + car.wheels[3].speed) / 2) * car.wheels[2].radius - car.speed;
-    const throttle = wanted * clamp(1.25 - 0.25 * Math.abs(spin), 0.25, 1);
+    const takes = clamp(TAKES.atLeast + ((1 - TAKES.atLeast) * (rpm - IDLE)) / (TAKES.all - IDLE), TAKES.atLeast, 1);
+    const throttle = Math.min(wanted * clamp(1.25 - 0.25 * Math.abs(spin), 0.25, 1), takes);
     controls.brake = towards(controls.brake, brake, PRESS * time);
 
     if (brake > 0.6 && wishes.gear === null) {

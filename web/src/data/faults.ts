@@ -304,7 +304,7 @@ const KINDS = localised<FaultKind>([
     put: (faults, value) => (faults.wornStarter = value),
   },
   {
-    id: 'dead-indicator', area: AREAS.current, name: 'A burnt-out turn signal bulb', es: 'una lámpara de guiño quemada', problem: 'indicators', shows: { indicators: 'left' }, view: '',
+    id: 'dead-indicator', area: AREAS.current, name: 'A burnt-out turn signal bulb', es: 'una lámpara de guiño quemada', problem: 'indicators', shows: { indicators: 'left' }, view: 'workshop',
     signs: t('The front left one stays dark, and that side flashes twice as fast: with half the current the flasher lets go early. The green arrow and the ticking tell it from the driver’s seat.'),
     put: (faults) => (faults.deadIndicator = true),
   },
@@ -368,7 +368,7 @@ export function faultsFor(problem: string, car: { hasPoints: boolean }): FaultKi
 /** Where one sees best what it does, among the views of the running car (pages/car/run/views.ts). */
 export function viewOf({ area, view }: FaultKind): string {
   if (view !== undefined) return view;
-  const views = { [AREAS.ignition]: 'ignition', [AREAS.mixture]: 'mixture', [AREAS.exhaust]: 'exhaust', [AREAS.heat]: 'water', [AREAS.current]: 'current', [AREAS.running]: 'road' };
+  const views = { [AREAS.ignition]: 'ignition', [AREAS.mixture]: 'mixture', [AREAS.exhaust]: 'exhaust', [AREAS.heat]: 'water', [AREAS.current]: 'current', [AREAS.running]: '' };
   return views[area] ?? 'engine';
 }
 

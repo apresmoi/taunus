@@ -20,7 +20,7 @@ A React app (TypeScript, Vite, React Router) around 3D scenes in three.js. It is
 | `src/features` | what more than one page uses: the search (`find`), the diagnosis, the card of a part, the books on a sheet, photos, and remarks about the owner's car (`mine`) |
 | `src/features/yours`, `src/data/own-taunus.ts` | a visitor's own Taunus, from photos that never leave the browser. `src/viewer/look/skin.ts` lays rust and patches over the paint |
 | `src/sim` | the car as physics: gas, fire, sparks, petrol, oil, water, currents, shafts, tyres and what one hears of all that. It knows neither browser nor 3D. Its own `README.md` says how it is built, checked against Ford's figures and tested |
-| `src/running` | brings it to life in the browser: a thread that runs it ahead of the sound (`car.worker.ts`), the loudspeaker (`speaker.worklet.ts`), what the page gets of it (`running-car.ts`), and a driver who works the clutch, changes gears and starts it (`driver.ts`) |
+| `src/running` | brings it to life in the browser: a thread that runs it ahead of the sound (`car.worker.ts`), the loudspeaker (`speaker.worklet.ts`), what the page gets of it (`running-car.ts`), a driver who works the clutch, changes gears and starts it (`driver.ts`), and what puts it back on the road after a crash with its engine running (`rescue.ts`) |
 | `src/lang` | the two languages: `t('…')`, names, figures |
 | `src/ui` | plain pieces without any knowledge of cars: menus, panels, rows, buttons |
 | `src/data` | the files of a car: their types, and how they are loaded |

@@ -1,0 +1,157 @@
+/* All of it grows with its width. */
+.instruments {
+  --size: var(--instruments);
+
+  position: fixed;
+  right: var(--right);
+  bottom: calc(var(--bottom) + var(--under));
+  z-index: 1;
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+}
+
+.instruments > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.face {
+  fill: #121315c7;
+  stroke: #ffffff1f;
+}
+
+.instruments line {
+  stroke: #ffffffb0;
+  stroke-width: 2;
+}
+
+.instruments text {
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #ffffffb0;
+}
+
+.scale,
+.yellow,
+.red {
+  fill: none;
+  stroke: #ffffff3d;
+  stroke-width: 3;
+}
+
+.yellow {
+  stroke: var(--depends);
+  stroke-width: 6;
+}
+
+.red {
+  stroke: #ec4a3b;
+  stroke-width: 6;
+}
+
+.instruments .hot text {
+  fill: #ff7466;
+}
+
+.needle {
+  fill: var(--accent);
+  transform: rotate(-132deg);
+  transform-origin: 100px 100px;
+}
+
+.speed {
+  position: absolute;
+  top: 27%;
+  left: 0;
+  right: 0;
+  font-size: calc(var(--size) * 0.07);
+  line-height: 1;
+  text-align: center;
+  color: #ffffffb0;
+}
+
+.speed strong {
+  display: block;
+  font-size: calc(var(--size) * 0.3);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.gear {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--size) * 0.25);
+  height: calc(var(--size) * 0.25);
+  border-radius: 22%;
+  translate: -50% 0;
+  font-size: calc(var(--size) * 0.18);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  background: #fff;
+}
+
+.byHand .gear {
+  background: var(--accent);
+}
+
+.lever {
+  position: absolute;
+  inset: 0;
+}
+
+.lever > div {
+  position: static;
+}
+
+@media (min-width: 701px) {
+  .beside {
+    right: calc(var(--right) + 308px);
+  }
+}
+
+/* The button is the gear itself, without the sign of a list. */
+.lever > div > button {
+  position: absolute;
+  inset: auto 0 0;
+  width: 40%;
+  height: 34%;
+  margin: auto;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.lever > div > button::after {
+  content: none;
+}
+
+.lever > div > button .gear {
+  bottom: 15%;
+}
+
+.lever > div > div {
+  right: 0;
+  left: auto;
+  translate: none;
+  pointer-events: auto;
+}
+
+/* Between the thumbs, or beside the keys, there is no room for them. */
+@media (pointer: coarse), (max-width: 700px) {
+  .instruments {
+    top: calc(var(--head) + 8px);
+    bottom: auto;
+  }
+
+  .lever > div > div {
+    top: calc(100% + 6px);
+    bottom: auto;
+  }
+}

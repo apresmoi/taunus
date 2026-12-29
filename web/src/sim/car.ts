@@ -90,6 +90,8 @@ export class Car extends Shell {
   brakePressure = 0;
   /** Brake sound pressure in Pa. */
   brakes = 0;
+  /** How often it has been put down somewhere. */
+  placed = 0;
 
   private elapsed = BODY_INTERVAL;
   private seed = 2731;
@@ -151,6 +153,7 @@ export class Car extends Shell {
     this.y -= (this.pitch * (wheels[0].z + wheels[2].z)) / 2;
     this.orient();
     this.crashed = this.touching = false;
+    this.placed++;
   }
 
   /** Straightens what a crash has bent, and sets up again what it has knocked over. */
