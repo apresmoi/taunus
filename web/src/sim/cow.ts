@@ -186,7 +186,8 @@ export class Cow extends Struck {
       const local = (place: readonly number[]) => place.map((value, axis) => (value - middle[axis]) * size) as [number, number, number];
       this.shapes[i] = { ...FLESH, solid, from: local(at), to: local(end), radius: radius * size };
     });
-    this.news = true;
+    // A fast approach readies the joints before contact. Only a real blow should alert the picture.
+    if (this.pushed) this.news = true;
   }
 
   before(dt: number, road: Road, contacts: { solve(): void }[]) {

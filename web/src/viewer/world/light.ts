@@ -14,6 +14,7 @@ import {
   Vector3,
   type Texture,
 } from 'three';
+import { bendTree } from './fallen';
 import { fields } from './fields';
 import { wood } from './timber';
 import { surfaces } from './surfaces';
@@ -21,6 +22,7 @@ import { leaves } from './leaves';
 import { grass } from './grass';
 import { earth } from './earth';
 import { bark } from './bark';
+import { parked } from './saloon';
 import { buildings } from './buildings';
 
 import { randomSource } from '../../sim/scenery';
@@ -126,6 +128,7 @@ varying float fade;
 flat out float kind;
 attribute vec3 tint;
 attribute vec3 detail;
+${bendTree}
 varying vec2 coords;
 varying vec3 place, paint, info;
 ${readRoad}
@@ -141,6 +144,7 @@ void main() {
 #ifdef USE_INSTANCING
   fade = instanceMatrix[0].w;
   place = (instanceMatrix * vec4(position, 1.)).xyz;
+  bendTree(place);
 ${foldStems}
   if (kind == BLADE || kind == TUFT) {
     float range = distance(instanceMatrix[3].xyz, eye);
@@ -195,9 +199,10 @@ ${foldStems}
   }
   if (kind == GUM || kind == PLANE || kind == OAK) {
     // Vary the start of the scan while preserving its vertical scale as the tree grows.
-    coords.y *= instanceMatrix[1].y;
+    float size = length(instanceMatrix[1].xyz);
+    coords.y *= size;
     coords += fract(instanceMatrix[3].xz * vec2(.236, .791));
-    info.y *= instanceMatrix[1].y;
+    info.y *= size;
     vec3 normal = normalize(mat3(instanceMatrix) * tint);
     paint = vec3(.84 + .55 * max(0., dot(normal, sun)) + .1 * normal.y) * length(tint);
   }
@@ -279,6 +284,7 @@ ${earth}
 ${bark}
 ${wood}
 ${buildings}
+${parked}
 void materialAtPoint() {
   station = info.x;
   left = info.y;
@@ -307,6 +313,8 @@ void materialAtPoint() {
     rock();
   else if (kind == BANK)
     bank();
+  else if (kind == WINDOW || kind == ENAMEL || kind == LAMP || kind == CHROME || kind == TYRE)
+    parkedCar();
   else if (kind == TIMBER)
     timber();
   else

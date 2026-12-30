@@ -2,11 +2,15 @@
 // wheel, or beside the road, where it waits for the car to pass.
 
 import { MathUtils, Matrix4, Quaternion, Vector3 } from 'three';
+import type { Around } from '../../running/place';
 import type { Ground } from '../../sim/car';
 import { halfTrack, wheelbase } from '../../sim/cars';
+import { landAt } from '../../sim/land';
 import { along, bridge, lane, position, relief, route, type Spot, standing, village } from '../../sim/road';
 import { nearby } from '../../sim/scenery';
 import { AT, type Field, Sight, WIDTH } from '../../sim/sight';
+import { stage } from '../../sim/stage';
+import type { Trial } from '../../sim/trial';
 import type { Orbit, Side } from '../camera/orbit';
 import { Traces } from './traces';
 import { World } from '../world/world';
@@ -95,6 +99,13 @@ export class Ride {
     return along(sight.get('x'), sight.get('z'));
   }
 
+  /** What lies beside it there, for whoever listens. */
+  around(sight: Sight): Around {
+    const { metres, left } = this.location(sight);
+    const sides = [landAt(metres).left, landAt(metres).right];
+    return { left, hasHouses: sides[0].verge === 'yard', hasRock: sides.some(({ verge }) => verge === 'rock'), hasWoods: sides.some(({ field }) => field === 'woods') };
+  }
+
   sit(seat: Seat) {
     this.seat = seat;
     this.isNew = true;
@@ -117,13 +128,22 @@ export class Ride {
   /** Where the blow comes, which way the road goes there, and how far past that the look has gone. */
   private readonly blow = { x: 0, y: 0, z: 0, heading: 0, along: 0 };
 
-  /** Looks at a station of the road, where something stands in the way of the car. */
-  watchBlow(angle: Angle, station?: number) {
+  /** Puts what a crash test is made with at a station of the road, or takes it away. */
+  stage(trial: Trial | null, station = 0) {
+    this.world.stage(trial && stage(trial, station).things);
+    if (!trial) return;
+    const { x, z, heading, metres } = position(station, lane);
+    Object.assign(this.blow, { x, y: relief(metres, lane), z, heading, along: 0 });
+  }
+
+  /** Metres from the car's bumper to that. */
+  toBlow(sight: Sight): number {
+    return Math.max(0, Math.hypot(sight.get('x') - this.blow.x, sight.get('z') - this.blow.z) - 2.5);
+  }
+
+  /** Looks at where that stands. */
+  watchBlow(angle: Angle) {
     this.angle = angle;
-    if (station !== undefined) {
-      const { x, z, heading, metres } = position(station, lane);
-      Object.assign(this.blow, { x, y: relief(metres, lane), z, heading, along: 0 });
-    }
     const { azimuth, polar, distance } = ANGLES[angle];
     const { heading } = this.blow;
     const isLitFromLeft = this.world.sun.dot(new Vector3(Math.cos(heading), 0, -Math.sin(heading))) > 0;

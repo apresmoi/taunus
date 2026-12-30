@@ -14,6 +14,7 @@ import {
   WebGLRenderTarget,
   type Texture,
 } from 'three';
+import { bendTree } from './fallen';
 import { along } from '../../sim/road';
 import { sunlight } from './light';
 import { Surface, surfaces } from './surfaces';
@@ -37,12 +38,14 @@ export function shadows(renderer: WebGLRenderer, phone: boolean, atlas: Texture)
     vertexShader: `
       ${surfaces}
       attribute vec3 detail;
+      ${bendTree}
       varying vec3 sampleAt;
       void main(){
         vec4 point=vec4(position,1.);
         #ifdef USE_INSTANCING
         point=instanceMatrix*point;
         point.w=1.;
+        bendTree(point.xyz);
         // Only the fully visible crown casts. Overlapping levels would double the leaf area.
         if (detail.z==LEAF && instanceMatrix[0].w>0.) point.xyz=vec3(1.e5);
         #endif

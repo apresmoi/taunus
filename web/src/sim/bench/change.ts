@@ -1,7 +1,8 @@
 // Breaks the idling car in every way that the website offers, for some seconds each, and mends it again: whether it still
 // runs in the end, and what happened meanwhile. node run.mjs src/sim/bench/change.ts [version]
 
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import type { Faults } from '../types';
 import { Machine, makeVoices } from '../machine';
 

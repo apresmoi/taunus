@@ -1,7 +1,8 @@
 // The driver of the website takes the car out: from standing to 100 km/h, and once round the road by themselves.
 // node run.mjs src/sim/bench/driver.ts [version] [seconds]
 
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import { Machine, makeVoices } from '../machine';
 import { along, route, start } from '../road';
 

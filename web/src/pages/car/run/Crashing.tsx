@@ -97,7 +97,7 @@ export function Outcome() {
   const { trial: { into, speed }, end } = trial;
   const title = t('{what} at {n} km/h', { what: NAMES[into], n: toKmh(speed) });
   return (
-    <Card label={title} onClose={() => setClosed(trial.end)}>
+    <Card label={title} className={styles.outcome} onClose={() => setClosed(trial.end)}>
       <h2>{title}</h2>
       {'left' in end ? <p className={styles.stopped}>{t('It stopped {n} m before.', { n: figure(end.left, 1) })}</p> : <Figures crash={end} />}
       {into === 'cow' ? <Cow hit={!('left' in end)} speed={speed} /> : 'left' in end || <Fall crash={end} />}
@@ -126,6 +126,7 @@ function Figures({ crash: { speed, lost, lasted, peak, crush } }: { crash: Crash
 
 /** What stops one is the same as at the foot of a cliff. */
 function Fall({ crash: { lost } }: { crash: Crash }) {
+  if (lost < 3) return <p>{t('It gives way, and the car goes on almost as fast.')}</p>;
   return (
     <>
       <p>{t('That is like falling from {n} m.', { n: figure((lost * lost) / 2 / 9.81, lost < 8 ? 1 : 0) })}</p>

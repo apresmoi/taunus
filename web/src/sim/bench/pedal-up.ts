@@ -2,7 +2,8 @@
 // neutral and at a hard stop on the road: the least and the last revs.
 // node run.mjs src/sim/bench/pedal-up.ts [version]
 
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import { Machine, makeVoices } from '../machine';
 import { route, start } from '../road';
 

@@ -45,6 +45,7 @@ const FIELDS = {
   // At all places along the pipes: Pa, K, shares of petrol and of burnt gas, how far a flame has come, and m/s
   gasPressure: stations, gasTemperature: stations, gasFuel: stations, gasBurnt: stations, gasFlame: stations, gasSpeed: stations,
   wheelAngle: 4, wheelSpeed: 4, wheelLift: 4, wheelTravel: 4, wheelLoad: 4, loose: 4, soil: 4, sink: 4, wheelSteer: 4, tyreDeflection: 4, tyreBulge: 4, tyrePressure: 4, tyreLateral: 4, tyreSlip: 4, brakeHeat: 4,
+  wheelBack: 4, wheelIn: 4, glassBroken: 1,
 } as const;
 export type Field = keyof typeof FIELDS;
 
@@ -77,7 +78,7 @@ const ROUND: [at: number, turn: number, both: boolean][] = [
   ...every('wheelAngle').map((at): [number, number, boolean] => [at, 2 * Math.PI, true]),
 ];
 /** What has nothing between one number and the next. */
-const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key', 'crashed', 'loose', 'soil'] as const).flatMap(every);
+const STEPS = (['spark', 'backfires', 'afterfires', 'pointsClosed', 'starterEngaged', 'oilLamp', 'beltJumps', 'gear', 'key', 'crashed', 'glassBroken', 'loose', 'soil'] as const).flatMap(every);
 const KICKED_BACK = 0.97; // of a turn forwards is a little backwards
 
 /** Writes into `out` what is to be seen between two moments, by so much of the way from the first to the second. */
@@ -220,6 +221,7 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
   set('coolantLeak', car.crushed.front > 0.23 ? (machine.faults.coolant ?? 1) : 0);
   set('oilLeak', car.sumpSplit ? (machine.faults.oilLevel ?? 1) : 0);
   set('crashed', Number(car.crashed || car.yy < 0));
+  set('glassBroken', Number(car.glassBroken));
   set('placed', car.placed);
   set('gear', car.drive.gear);
   set('clutchMoment', car.drive.clutch);
@@ -244,6 +246,8 @@ export function look(machine: Machine, row: Float32Array, at = 0) {
     set('sink', wheel.sink, i);
     set('wheelLoad', wheel.load, i);
     set('wheelSteer', wheel.steer, i);
+    set('wheelBack', car.knocked[i].back, i);
+    set('wheelIn', car.knocked[i].in, i);
     set('tyreDeflection', wheel.deflection, i);
     set('tyreBulge', wheel.bulge, i);
     set('tyrePressure', wheel.pressure, i);

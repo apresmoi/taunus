@@ -1,11 +1,18 @@
 // What one hears of the place beside the car: wind in the leaves, insects, birds, dogs in the village, and the car itself
 // thrown back by house fronts and rock. All levels, calls and distances are estimated, in metres and seconds.
 
-import { landAt } from '../sim/land';
-
 const turn = 2 * Math.PI;
 const rate = 16000;
 const speedOfSound = 343;
+
+/** What lies beside the car, as far as one hears it. */
+export interface Around {
+  /** Metres to the left of the middle of the road. */
+  left: number;
+  hasHouses: boolean;
+  hasRock: boolean;
+  hasWoods: boolean;
+}
 
 export class Countryside {
   private readonly leaves: GainNode;
@@ -93,14 +100,11 @@ export class Countryside {
     this.play(sound, this.calls);
   }
 
-  hear(station: number | null, left: number, speed: number, cabin: boolean) {
+  /** Null is the workshop, where it falls silent. */
+  hear(around: Around | null, speed: number, cabin: boolean) {
     const now = this.context.currentTime;
-    const here = station ?? 0;
-    const { left: east, right: west } = landAt(here);
-    const street = east.verge === 'yard';
-    const cut = east.verge === 'rock' || west.verge === 'rock';
-    const grove = east.field === 'woods' || west.field === 'woods';
-    const level = station === null ? 0 : cabin ? 0.034 : 1;
+    const { left, hasHouses: street, hasRock: cut, hasWoods: grove } = around ?? { left: 0, hasHouses: false, hasRock: false, hasWoods: false };
+    const level = around === null ? 0 : cabin ? 0.034 : 1;
     this.leaves.gain.setTargetAtTime(level * (0.004 + 0.00016 * Math.min(38, Math.abs(speed))) * (grove ? 1.6 : 1), now, 0.22);
     this.insects.gain.setTargetAtTime(level * (street ? 0.00021 : 0.0013), now, 0.31);
     this.calls.gain.setTargetAtTime(level * 0.004, now, 0.08);

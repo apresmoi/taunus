@@ -1,4 +1,4 @@
-import { BufferAttribute, Float16BufferAttribute, BufferGeometry, DataTexture, HalfFloatType, LinearFilter, RGBAFormat, Texture } from 'three';
+import { BufferAttribute, BufferGeometry, DataUtils, DataTexture, HalfFloatType, LinearFilter, RGBAFormat, Texture } from 'three';
 import { fetchFile } from '../../../data/files';
 import { FILES } from '../../../lang';
 
@@ -30,9 +30,15 @@ export async function loadCattle(signal: AbortSignal) {
       directions[pixel + axis] = normals[i * 3 + axis];
     }
   }
+  // The file contains the bits of half floats. A typed array constructor would convert those integers as numbers.
+  const standing = new BufferAttribute(new Float32Array(count * 3), 3);
+  for (let i = 0; i < count; i++) {
+    const pixel = i * 4;
+    standing.setXYZ(i, DataUtils.fromHalfFloat(places[pixel]), DataUtils.fromHalfFloat(places[pixel + 1]), DataUtils.fromHalfFloat(places[pixel + 2]));
+  }
   function geometry(first: number, length: number) {
     const shape = new BufferGeometry();
-    shape.setAttribute('position', new Float16BufferAttribute(places.subarray(0, count * 4), 4));
+    shape.setAttribute('position', standing);
     shape.setAttribute('uv', uv);
     shape.setIndex(new BufferAttribute(new Uint16Array(data, first, length), 1));
     return shape;

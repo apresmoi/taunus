@@ -26,7 +26,9 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `solid.ts` | stiff bodies and how they push, hold and rub on each other. All pushes of a step are solved together |
 | `struck.ts`, `cow.ts`, `wreckage.ts` | what becomes of posts, trees, wires, guard rails, stones, parked cars and a cow of twelve pieces, and which of them are close enough to matter |
 | `wreck.ts` | what the picture is told about a crash: names, places, displacements, and what it was like |
-| `trial.ts` | the crash tests: what stands where, from where the car is let go, and how fast one still is at a cow that one sees too late |
+| `furrows.ts` | what the body digs into soft ground where it lands and slides, as strokes for the picture |
+| `trial.ts`, `stage.ts` | the crash tests: which there are, and how fast one still is at a cow that one sees too late; what stands where, and from where the car is let go |
+| `places.ts` | where one can go along the road, for the page, which doesn't load the road before |
 | `clatter.ts` | glass, wood, wires and heavy bodies, each of which rings once |
 | `horns.ts` | the two horns behind the grille |
 | `flasher.ts`, `dash.ts` | the can with the hot wire that makes the turn signals flash, and what one hears from behind the dashboard: its contact and the wipers |
@@ -158,6 +160,9 @@ A point holds so many newtons, then gives way for good and springs back by 11 mm
 | Pole into the door at 29 km/h | 0.42 m | |
 | Guard rail at 100 km/h and 25° | goes on at 72 km/h, away from it at 9° | Rails have to lead a car back at less than about 14° |
 | Tree of 0.15 m at 80 km/h | breaks, 5 km/h lost | |
+| Tree of 0.40 m at 60 km/h | 0.66 m, and it stands | |
+| Wire fence at 30 and at 80 km/h | is held at 30, goes through at 80 and is 14 km/h slower | |
+| 40 % of the nose against a wall at 56 km/h | 0.82 m on that side, turns by 40° | |
 | Cow of 500 kg at 100 km/h | a quarter of the speed lost, windscreen burst, over the roof | Momentum gives 29 % if she went along. The road safety agency of Argentina [describes the same course](https://argentina.gob.ar/sites/default/files/2021/05/ansv_ov_investigacion_aplicada_atropello_animales.pdf): legs first, then the body on the hood and against the windscreen |
 
 Strengths of posts, trunks, wires, soil and joints are estimates from their size and the usual figures for their material, and so are those of the sides and the roof. No crash test of a Taunus was found. The model cannot predict injury or reconstruct a real crash.

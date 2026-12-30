@@ -4,7 +4,21 @@ import type { Spot } from '../sim/road';
 import type { Trial } from '../sim/trial';
 import type { Controls, Faults, Voice } from '../sim/types';
 import type { Bent, Crash, Hit, Moves } from '../sim/wreck';
-import type { Wishes } from './driver';
+
+/** What somebody asks of whoever drives (driver.ts). */
+export interface Wishes {
+  /** From 0 to 1, and from -1 to the left to 1. */
+  throttle: number;
+  brake: number;
+  steering: number;
+  /** Null leaves it to the driver which one is best. */
+  gear: Controls['gear'] | null;
+  /** Whether they keep the car in its lane by themselves. */
+  steers: boolean;
+  /** They go so many metres a second, or slower where the bends ask for it, and stay where they are at 0. Null leaves that to the person. */
+  pace: number | null;
+}
+export const NO_WISHES: Wishes = { throttle: 0, brake: 0, steering: 0, gear: 'N', steers: false, pace: null };
 
 /** The voices that come from about the same place on the car, and that place: metres in the car, as in its models. */
 export const PLACES = {
@@ -65,6 +79,8 @@ export type News =
   | { about: 'look'; frame: number; row: Float32Array<ArrayBuffer>; moves?: Moves }
   /** How far crashes have pushed the body out of its shape by then. All zeros: it is straight again. */
   | { about: 'bent'; frame: number; bent: Bent }
+  /** The body has dug furrows into soft ground (sim/furrows.ts). */
+  | { about: 'dug'; frame: number; dug: Float32Array<ArrayBuffer> }
   /** Something beside the road has been hit. Null: all of it stands again as it always did. */
   | { about: 'hit'; frame: number; hit: Hit | null }
   /** A crash is over. */

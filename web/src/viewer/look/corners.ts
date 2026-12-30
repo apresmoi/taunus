@@ -1,7 +1,7 @@
 // What the shaders of everything that is drawn from the car's triangles have in common.
 
 import { Vector3 } from 'three';
-import { KNOTS } from '../../sim/wreck';
+import { DAMAGE, DIVISOR, FOLDS } from './folds';
 
 /** How many corners stand side by side in a picture that holds something about each of them. */
 export const ACROSS = 2048;
@@ -89,11 +89,7 @@ vec3 loaded(vec3 point, vec4 hub, vec4 axle, vec4 down, vec4 road) {
   return point - road.xyz * min(0.0, dot(point, road.xyz) + road.w);
 }
 #ifndef UNDAMAGED
-uniform highp sampler3D bend; // how far crashes have pushed what is at a place in the car, in metres
-vec3 crushed(vec3 point) {
-  vec3 knot = (point - vec3(${KNOTS.from.map((metres) => metres.toFixed(2)).join()})) / ${KNOTS.step.toFixed(2)};
-  return point + textureLod(bend, (knot + .5) / vec3(${KNOTS.across}., ${KNOTS.up}., ${KNOTS.along}.), 0.).xyz;
-}
+${FOLDS}
 #endif
 mat3 facingChange;
 bool bent = false;
@@ -103,13 +99,15 @@ vec3 placeIn(mat3x4 home, vec3 at) {
   int row = -int(stepOrRow);
   #ifndef UNDAMAGED
   if (stepOrRow < 0. && row == 0) {
-    // The engine goes back as a whole.
-    if (int(-8. * stepOrRow) == 7) return point - vec3(0., 0., texelFetch(homes, ivec2(0, textureSize(homes, 0).y - 1), 0).x);
-    vec3 placed = crushed(point);
-    const float delta = .003;
-    vec3 x = crushed(point + vec3(delta,0,0)) - placed;
-    vec3 y = crushed(point + vec3(0,delta,0)) - placed;
-    vec3 z = crushed(point + vec3(0,0,delta)) - placed;
+    int kind = int(-${DIVISOR}. * stepOrRow);
+    vec4 mounts = texelFetch(homes, ivec2(0, textureSize(homes, 0).y - 1), 0);
+    if (kind == ${DAMAGE.engine}) return point - vec3(0., 0., mounts.x);
+    vec3 placed = crushed(point, kind, mounts);
+    if (all(equal(placed,point))) return point;
+    const float delta = .004;
+    vec3 x = crushed(point + vec3(delta,0,0), kind, mounts) - placed;
+    vec3 y = crushed(point + vec3(0,delta,0), kind, mounts) - placed;
+    vec3 z = crushed(point + vec3(0,0,delta), kind, mounts) - placed;
     facingChange = mat3(cross(y,z), cross(z,x), cross(x,y));
     bent = true;
     return placed;

@@ -60,6 +60,13 @@ void building() {
     return;
   }
   if (kind == RAIL) {
+    if (coords.x < 0.) {
+      float rub = noiseAt(vec2(station * 1.7, coords.y * 123.));
+      float nick = noiseAt(vec2(station * 3.4, coords.y * 258.));
+      float contact = smoothstep(.04,.48,-coords.x);
+      color = mix(vec3(.65,.67,.66),paint,contact*smoothstep(.46,.74,rub));
+      color += contact*(.28*smoothstep(.65,.77,nick)-.22*smoothstep(.71,.84,rub));
+    }
     float scratch = noiseAt(vec2(station * .85, place.y * 163.));
     color -= vec3(.22, .26, .28) * smoothstep(.73, .86, scratch) * smoothstep(.57, .82, mottling);
     color += .055 * (noiseAt(place.xy * 91.) - .5);

@@ -45,10 +45,10 @@ export function Back({ onClick, children }: { onClick: () => void; children: Rea
 }
 
 /** A card on the right side, about one thing. `over` puts it over the side panel on a narrow window. */
-export function Card({ label, over = false, onClose, children }: { label: string; over?: boolean; onClose?: () => void; children: ReactNode }) {
+export function Card({ label, over = false, className, onClose, children }: { label: string; over?: boolean; className?: string; onClose?: () => void; children: ReactNode }) {
   return (
     // On a narrow window it lies at the bottom, and what it is about has to show above it.
-    <section ref={useCover(isNarrow() ? 'bottom' : undefined)} className={classes(styles.panel, styles.card, over && styles.over)} aria-label={label}>
+    <section ref={useCover(isNarrow() ? 'bottom' : undefined)} className={classes(styles.panel, styles.card, over && styles.over, className)} aria-label={label}>
       {onClose && (
         <button type="button" className={styles.close} aria-label={t('Close')} onClick={onClose}>
           ×

@@ -1,7 +1,8 @@
 // How far the engine revs without a load, and how rich it runs, for every little way of the pedal: it has to rise without a hole.
 // node run.mjs src/sim/bench/pedal.ts [version]
 
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import { Machine, makeVoices } from '../machine';
 
 const RATE = 24000;

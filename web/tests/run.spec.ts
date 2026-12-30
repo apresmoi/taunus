@@ -172,3 +172,53 @@ test('a problem of the guide can be heard on the running car', async ({ page }) 
   await expect(page.getByRole('button', { name: 'Faults: 1' })).toBeVisible();
   await expect.poll(() => revs(page)).toBeGreaterThan(300);
 });
+
+test('a crash test sweeps the cow onto the hood and putting the car back clears the scene', async ({ page }, info) => {
+  // Only a development page exposes the viewer. Keep the test controls out of the public build.
+  const { createServer } = await import('vite');
+  const server = await createServer({
+    mode: 'en', cacheDir: info.outputPath('vite'),
+    server: { host: '127.0.0.1', port: 0, hmr: false },
+  });
+  try {
+    await server.listen();
+    await page.goto(server.resolvedUrls!.local[0] + CAR + '/run');
+    type Viewer = typeof window & { viewer: import('../src/viewer/car/car-viewer').CarViewer };
+    await page.waitForFunction(() => (window as Viewer).viewer?.running.world != null, null, { timeout: 60_000 });
+    await moveMouse(page);
+    await page.getByRole('button', { name: 'Crash test' }).click();
+    await page.getByRole('button', { name: 'Let it go' }).click();
+    await page.waitForFunction(() => {
+      const world = (window as Viewer).viewer.running.world!;
+      const rump = world.damage.places.get('cow/trial#0');
+      const base = world.damage.hits.get('cow/trial')?.base;
+      if (!rump || !base || Math.hypot(rump[0] - base[0], rump[2] - base[2]) < 0.5 || !world.damage.places.has('cow/trial#11')) return false;
+      // Check what is sent to the graphics card as well as what came from the worker.
+      let follows = false;
+      world.group.traverse(node => {
+        const mesh = node as import('three').InstancedMesh;
+        const body = mesh.geometry?.getAttribute('body');
+        if (!body || !mesh.visible) return;
+        for (let i = 0; i < mesh.count; i++) {
+          if (!body.getX(i) || body.getY(i) < 0.5 || Math.abs(mesh.instanceMatrix.array[i * 16 + 14] - rump[2]) >= 0.05) continue;
+          // Misreading the half floats of the coat can leave a whole, apparently moving cow attached to just her head.
+          const joints = mesh.geometry.getAttribute('joints').array;
+          const weights = mesh.geometry.getAttribute('weights').array;
+          const skin = new Set<number>();
+          for (let j = 0; j < joints.length; j++) if (weights[j] > 0.5) skin.add(joints[j]);
+          follows = skin.size === 12;
+        }
+      });
+      return follows;
+    });
+    await moveMouse(page);
+    await page.getByRole('button', { name: 'Back to driving' }).click();
+    await page.waitForFunction(() => {
+      const { damage } = (window as Viewer).viewer.running.world!;
+      return !damage.hits.size && !damage.places.size;
+    });
+  } finally {
+    await page.close();
+    await server.close();
+  }
+});

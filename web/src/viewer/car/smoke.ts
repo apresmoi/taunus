@@ -132,14 +132,14 @@ export class Smoke implements Show {
     const flash = limit(90 * (sight.get('gasFlame', FIRST.snorkel + 1) + sight.get('manifoldFlame') * spit));
     plume(filter, flash + spit, rubber, 2, .57, .5);
     plume(filter, flash, white, 19, 1, .018, true);
-    plume(cap, limit(sight.get('steam') * 1000) * limit((sight.get('water') - 389) / 2), white, 0, .82, .77);
     const { scene } = this.options;
+    scene.radiator(this.radiator.copy(cap));
+    plume(this.radiator, limit(sight.get('steam') * 1000) * limit((sight.get('water') - 389) / 2), white, 0, .82, .77);
     const coolant = sight.get('coolantLeak');
     if (coolant > 0) {
-      this.radiator.z = cap.z - scene.frontSet * .75;
       plume(this.radiator, limit(coolant * 12) * limit((sight.get('water') - 323) / 46), white, 0, 1.24, 1.5);
     }
-    this.spills.follow(scene, time, coolant, sight.get('oilLeak'), this.radiator.z);
+    this.spills.follow(scene, time, coolant, sight.get('oilLeak'), this.radiator);
     this.geometry.instanceCount = used;
     this.group.visible = used > 0 || this.spills.mesh.visible;
     this.centres.needsUpdate = this.colours.needsUpdate = true;
@@ -207,7 +207,7 @@ class Spills {
     this.mesh.frustumCulled = this.mesh.matrixAutoUpdate = this.mesh.visible = false;
   }
 
-  follow(scene: CarScene, time: number, coolant: number, oil: number, radiator: number) {
+  follow(scene: CarScene, time: number, coolant: number, oil: number, radiator: Vector3) {
     const { mesh, places, slope, ground, spot } = this;
     if (!scene.damaged) {
       mesh.visible = false;
@@ -220,7 +220,7 @@ class Spills {
     this.time = time;
     for (let i = 0; i < 2; i++) {
       if ((i ? oil : coolant) <= 0 || !seconds) continue;
-      spot.set(i ? 0 : cap.x, 0, i ? 1.3 : radiator).applyMatrix4(scene.standing);
+      spot.set(i ? 0 : radiator.x, 0, i ? 1.3 - scene.mounts.engine : radiator.z).applyMatrix4(scene.standing);
       let index = this.last[i];
       if (index < 0 || Math.hypot(places.getX(index) - spot.x, places.getZ(index) - spot.z) > .11) {
         index = this.next++ % places.count;

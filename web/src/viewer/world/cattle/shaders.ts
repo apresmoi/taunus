@@ -1,3 +1,5 @@
+import { skinning } from './joints';
+
 const varying = `
 varying vec3 place, facing, markings;
 varying vec2 hide;
@@ -9,6 +11,9 @@ ${varying}
 uniform sampler2D poses, directions;
 attribute vec4 movement;
 attribute vec4 variety;
+#ifndef DISTANT
+${skinning}
+#endif
 void main() {
   breed = variety.x;
   tint = variety.y;
@@ -28,15 +33,24 @@ void main() {
       point = mix(point,rest,variety.z);
       direction = mix(direction,texture2D(directions,vec2(column,.5/48.)).xyz*2.-1.,variety.z);
     }
+    vec3 standing = rest;
     if (variety.w!=0.) {
       float udder = (1.-smoothstep(.09,.18,abs(rest.z)))*(1.-smoothstep(.46,.65,rest.y))*smoothstep(-.68,-.48,rest.x);
-      point.y += udder*.16*(1.-smoothstep(-.25,-.09,rest.x));
+      float lift = udder*.16*(1.-smoothstep(-.25,-.09,rest.x));
+      point.y += lift;
+      standing.y += lift;
       if (variety.w>0.) {
         float shoulder = smoothstep(.05,.67,rest.x)*(1.-smoothstep(.94,1.44,rest.x));
         point.z *= 1.+.27*shoulder;
-        point.y += .105*shoulder*smoothstep(.92,1.33,rest.y);
+        standing.z *= 1.+.27*shoulder;
+        float rise = .105*shoulder*smoothstep(.92,1.33,rest.y);
+        point.y += rise;
+        standing.y += rise;
       } else {
-        point.y += .11*smoothstep(.1,.61,rest.y);
+        float rise = .11*smoothstep(.1,.61,rest.y);
+        point.y += rise;
+        standing.y += rise;
+        standing.z *= .87;
         point.z *= .87;
       }
     }
@@ -48,6 +62,13 @@ void main() {
     direction.xz = twist*direction.xz;
     float stepAt = clamp(2.*variety.z - step(0.,rest.z*rest.x),0.,1.);
     float hoof = 1.-smoothstep(.1,.53,rest.y);
+    if (movement.w<0.) {
+      // The trial animal takes short alternating steps across the lane. The last stride eases to a stop.
+      float stride = movement.w*5.7 + (rest.z>0. ? 3.14159 : 0.) + (rest.x>0. ? 1.87 : 0.);
+      float weight = hoof*smoothstep(0.,.31,-movement.w);
+      point.x += .18*weight*sin(stride);
+      point.y += .088*weight*max(0.,cos(stride));
+    }
     point.y += hoof*.094*sin(3.14159*stepAt);
     point.z += hoof*.21*(stepAt-variety.z);
     float tail = smoothstep(.84,1.16,-rest.x);
@@ -60,6 +81,13 @@ void main() {
       float fold = 1.-smoothstep(.1,.57,rest.y);
       point.x += fold*(rest.x>0. ? -.33 : .42);
       point.y = max(.025,point.y-.49)+fold*.055;
+    }
+    if (body.x>0.) {
+      point = mix(point,standing,body.y);
+      direction = mix(direction,texture2D(directions,vec2(column,.5/48.)).xyz*2.-1.,body.y);
+      // Keep the tail alongside the rump when the animation gives way to the joints.
+      point.xy += body.y*tail*vec2(.16,-.17);
+      bend(point,direction);
     }
     facing = normalize(mat3(instanceMatrix)*direction);
     markings = rest;

@@ -23,17 +23,17 @@ export const soil = profile;
 
 export class Tile {
   readonly animals: import('./herd').Animal[] = [];
-  animal(station: number, left: number, index: number) {
-    this.animals.push({ station, left, index });
+  animal(station: number, left: number, index: number, size: number) {
+    this.animals.push({ station, left, index, size });
   }
   readonly trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number }[] = [];
   /** Which corners belong to which thing (sim/wreck.ts), and over how many metres that reaches. */
-  readonly parts: { name: string; kind: Kind; station: number; left: number; span: number; start: number; end: number }[] = [];
-  part(kind?: Kind, station = 0, left = 0, span = 0) {
+  readonly parts: { name: string; kind: Kind; station: number; left: number; span: number; attachment?: number | 'gate'; start: number; end: number }[] = [];
+  part(kind?: Kind, station = 0, left = 0, span = 0, attachment?: number | 'gate') {
     const start = this.positions.length / 3;
     const last = this.parts.at(-1);
     if (last && last.end < 0) last.end = start;
-    if (kind) this.parts.push({ name: nameOf(kind, station, left), kind, station, left, span, start, end: -1 });
+    if (kind) this.parts.push({ name: nameOf(kind, station, left), kind, station, left, span, attachment, start, end: -1 });
   }
   // Mapped structures have their own straight axes even when the car is turning past them.
   frame?: { x: number; z: number; heading: number; station: number; left: number };
@@ -149,16 +149,21 @@ export class Tile {
     ];
     const upper: Point[] = lower.map(([x, z]) => [x, z, top]);
     const heading = this.frame?.heading ?? position(station).heading;
+    const part = this.parts.at(-1);
+    const bends = part?.kind === 'sign' && part.end < 0 && height > 1;
+    const elbow: Point[] = bends ? lower.map(([x, z]) => [x, z, profile(station, left) + 0.17]) : [];
     for (let i = 0; i < 4; i++) {
       const next = (i + 1) % 4;
       const normal = heading + Math.PI - (i * Math.PI) / 2;
+      if (bends) this.face([lower[i], lower[next], elbow[next], elbow[i]], color, 0.72);
       this.face(
-        [lower[i], lower[next], upper[next], upper[i]],
+        [elbow[i] ?? lower[i], elbow[next] ?? lower[next], upper[next], upper[i]],
         color,
         0.62 + 0.45 * Math.max(0, Math.sin(normal) * sunlight.x + Math.cos(normal) * sunlight.z),
+        kind,
       );
     }
-    this.face(upper, color, 1.12);
+    this.face(upper, color, 1.12, kind);
   }
   rod(from: Point, to: Point, radius: number, color: number) {
     const point = (base: Point, i: number): Point => [

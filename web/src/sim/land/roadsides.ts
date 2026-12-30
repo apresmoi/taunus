@@ -19,7 +19,7 @@ export function gate(tile: Tile, key: number, s: number, left: number, next: num
     roll(tile, x, offset - sign * .85, foot + .14, .54, .25, 0xddd7bf, true);
   }
   tile.part?.();
-  tile.part?.('wires', s, left, width);
+  tile.part?.('wires', s, left, width, 'gate');
   tile.thing?.('wires', s + width / 2, left, (y + other) / 2 + .19, width, .13, 1.21, 0, s);
   const point = (t: number, height: number): Point =>
     [s + t * width, left + t * (far - left), y + t * (other - y) + height];
@@ -62,7 +62,9 @@ function power(tile: Tile) {
         tile.rod([s, left + offset, y + top - .3], [s, left + offset, y + top], .09, 0x48403b);
         if (s + span > last) continue;
         const p = (t: number): Point => [s + t * span, left + offset, y + top + (next - y) * t - t * (1 - t) * span * .064];
+        tile.part?.('wires', s, left, span, top);
         for (let i = 0; i < 7; i++) tile.beam(p(i / 7), p((i + 1) / 7), .024, 0x332e27);
+        tile.part?.('pole', s, left);
       }
       tile.part?.();
     }
@@ -80,8 +82,10 @@ function guards(tile: Tile) {
         tile.thing?.('rail', s + 1.5, left, profile(s + 1.5, left) + .49, 3, .21, .36, 0, s);
         tile.beam([s, left + .09 * side, base - .21], [s, left + .09 * side, base + .81], .19, 0x675847);
         const edge = (x: number, i: number): Point => [x, left - (i % 2) * .081 * side, profile(x, left) + .5 + .08 * i];
-        for (let i = 0; i < 4; i++) tile.face([edge(s, i), edge(s + 3, i), edge(s + 3, i + 1), edge(s, i + 1)],
-          i % 2 ? 0xbcb6a8 : 0x87847b, 1, scenerySurface.RAIL);
+        // Enough sections to follow the bend between the posts.
+        for (let i = 0; i < 4; i++) for (let x = s; x < s + 3; x += .5)
+          tile.face([edge(x, i), edge(x + .5, i), edge(x + .5, i + 1), edge(x, i + 1)],
+            i % 2 ? 0xbcb6a8 : 0x87847b, 1, scenerySurface.RAIL);
         if ((s - start) % 9 === 0) tile.box(s, left, base + .81, .08, .08, .1, 0xe1c686);
         tile.part?.();
       }
@@ -107,6 +111,29 @@ function shrine(tile: Tile, x: number, left: number) {
         point(i / 6, .53)], j % 2 ? 0xd92a19 : paint, i % 2 ? 1 : .82);
     }
   }
+}
+
+// The large outcrops are fixed. Smaller blocks of the same stone can roll free.
+// Dimensions and the shallow seating of each loose block are estimated in metres.
+function looseStone(tile: Tile, station: number, left: number) {
+  const ground = profile(station, left);
+  const size = .19 + .044 * Math.sin(station);
+  const corner = (i: number, high: boolean): Point => {
+    const angle = i * Math.PI / 4;
+    const r = size * (1 + .18 * Math.cos(angle * 3)) * (high ? .75 : 1);
+    return [station + r * Math.cos(angle), left + r * Math.sin(angle),
+      ground + size * (high ? 1.31 + .25 * Math.sin(angle * 2) : -.18)];
+  };
+  tile.part?.('rock', station, left);
+  tile.thing?.('rock', station, left, ground - .18 * size, 2 * size, 2 * size, 1.94 * size);
+  for (let i = 0; i < 8; i++) {
+    const a = corner(i, false), b = corner(i + 1, false), c = corner(i + 1, true), d = corner(i, true);
+    const top: Point = [station, left, ground + size * 1.76], bottom: Point = [station, left, ground - .28 * size];
+    tile.face([a, b, c, d], 0x917a63, .85 + .14 * Math.sin(i), scenerySurface.ROCK);
+    tile.face([d, c, top, top], 0xa68f73, 1, scenerySurface.ROCK);
+    tile.face([a, b, bottom, bottom], 0x695541, .82, scenerySurface.ROCK);
+  }
+  tile.part?.();
 }
 
 export function roadsides(tile: Tile) {
@@ -158,6 +185,7 @@ export function roadsides(tile: Tile) {
   for (const [s, d] of [[598, 8], [706, -6], [1741, -9], [1939, -11], [2174, 7], [11513, 7], [13841, -6]]) {
     if (!within(tile, s)) continue;
     const y = profile(s, d);
+    looseStone(tile, s - 2.6, d - Math.sign(d) * 1.24);
     tile.part?.('rock', s, d);
     tile.thing?.('rock', s, d, y - .45, 2.54, 1.82, 1.61);
     for (let k = 0; k < 9; k++) {

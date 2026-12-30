@@ -3,11 +3,12 @@
 import { Machine, makeVoices } from '../sim/machine';
 import type { Spot } from '../sim/road';
 import { AT, Film, look, WIDTH } from '../sim/sight';
+import { stage } from '../sim/stage';
 import { succeed } from '../sim/succession';
-import { APPROACH, coasts, REACTS, stage, type Trial } from '../sim/trial';
+import { APPROACH, coasts, REACTS, type Trial } from '../sim/trial';
 import type { Faults, Voices } from '../sim/types';
-import { Driver, NO_WISHES } from './driver';
-import { type Hunger, type News, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
+import { Driver } from './driver';
+import { type Hunger, type News, NO_WISHES, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
 import { Rescue } from './rescue';
 
 const CHUNK = 480; // frames that are worked out at a time
@@ -215,9 +216,10 @@ function work(frames: number): Float32Array<ArrayBuffer> {
       look(machine!, row);
       PEAKS.forEach((at, k) => (row[at] = Math.max(row[at], strongest[k])));
       strongest.fill(0);
-      const { hits, moves, bent, crash } = machine!.car.tell(machine!.time);
+      const { hits, moves, bent, dug, crash } = machine!.car.tell(machine!.time);
       for (const hit of hits) post({ about: 'hit', frame, hit });
       if (bent) post({ about: 'bent', frame, bent }, [bent.buffer]);
+      if (dug) post({ about: 'dug', frame, dug }, [dug.buffer]);
       if (crash) post({ about: 'crash', frame, crash });
       post({ about: 'look', frame, row, moves }, moves ? [row.buffer, moves.places.buffer] : [row.buffer]);
     }

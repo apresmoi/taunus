@@ -10,7 +10,7 @@ import { village } from './land/town';
 import { type Kind, nameOf } from './wreck';
 
 // Surface codes shared with the drawing tile. The collision index ignores them.
-export const scenerySurface = { RAIL: 1.25, ROCK: 4, TIMBER: 11, BANK: 12, TIN: 13, TILES: 14 };
+export const scenerySurface = { RAIL: 1.25, ROCK: 4, TIMBER: 11, BANK: 12, TIN: 13, TILES: 14, ENAMEL: 15, WINDOW: 16, LAMP: 17, CHROME: 18, TYRE: 19 };
 
 export type Point = [number, number, number];
 export interface Tile {
@@ -24,9 +24,9 @@ export interface Tile {
   beam(from: Point, to: Point, width: number, color: number): void;
   card(...values: number[]): void;
   shadow(...values: number[]): void;
-  animal?(station: number, left: number, index: number): void;
+  animal?(station: number, left: number, index: number, size: number): void;
   /** What is drawn from now on belongs to the thing of that name, which stands at `station` and `left`, and reaches from there over a span of so many metres. */
-  part?(kind?: Kind, station?: number, left?: number, span?: number): void;
+  part?(kind?: Kind, station?: number, left?: number, span?: number, attachment?: number | 'gate'): void;
   /** Something that a car can run into: metres along the road, across it and up. Trees and poles are as thick as `depth`. */
   thing?(
     kind: Kind,
@@ -38,6 +38,7 @@ export interface Tile {
     height: number,
     turn?: number,
     from?: number,
+    size?: number,
   ): void;
 }
 
@@ -143,9 +144,17 @@ export function planting(tile: Tile) {
       if (random() < .42) tree(station + 2, sign * (offset + 1.5), 1.3 + random() * 2, 2);
     }
   }
+  const adults: { x: number; z: number }[] = [];
   function cow(station: number, left: number, index: number) {
-    tile.animal?.(station, left, index);
-    tile.thing?.('cow', station, left, profile(station, left), 1.88, .82, index % 7 === 2 ? .89 : 1.39, cattleAngle(index));
+    const here = position(station, left);
+    const down = index % 7 === 2;
+    const fixed = index === 6 || index === 4;
+    let size = fixed ? 1 : 0.96 + 0.07 * Math.sin(station * 3.7);
+    // A calf stands beside a grown animal. Both the coat and the mass follow this estimate.
+    if (!fixed && !down && adults.some(({ x, z }) => Math.hypot(x - here.x, z - here.z) < 3.8)) size *= 0.69;
+    if (!down && size > 0.8) adults.push(here);
+    tile.animal?.(station, left, index, size);
+    tile.thing?.('cow', station, left, profile(station, left), 1.88 * size, .82 * size, (down ? .89 : 1.39) * size, cattleAngle(index), station, size);
   }
   for (const [begin, sign, count] of [[4000, -1, 13], [4600, 1, 22], [9900, 1, 16], [12700, -1, 9]])
     if (begin === tile.begin) for (let i = 0; i < count; i++) {
@@ -303,15 +312,17 @@ export interface Obstacle {
   width: number;
   depth: number;
   foot?: number;
+  size?: number;
   posts?: [string, string];
 }
 const bins: Obstacle[][] = Array.from({ length: length / 5 }, () => []);
 const built = new Uint8Array(Math.ceil(length / 100));
-function thing(kind: Kind, station: number, left: number, base: number, depth: number, width: number, height: number, turn = 0, from = station) {
+function thing(kind: Kind, station: number, left: number, base: number, depth: number, width: number, height: number, turn = 0, from = station, size?: number) {
   if (Math.abs(left) > 54 + width / 2) return;
   const point = position(station, left);
   const item: Obstacle = {
     name: nameOf(kind, from, left),
+    size,
     kind,
     station,
     left,

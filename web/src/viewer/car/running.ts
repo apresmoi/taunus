@@ -5,12 +5,11 @@ import { MathUtils, type Object3D, Vector3 } from 'three';
 import { createStore } from 'zustand/vanilla';
 import type { Film } from '../../running/running-car';
 import { RunningCar } from '../../running/running-car';
-import { NO_WISHES, type Wishes } from '../../running/driver';
 import { type Muffle, NOTHING_BETWEEN, SHUT_IN, SHUT_OUT } from '../../running/muffles';
-import type { Place } from '../../running/orders';
+import { NO_WISHES, type Place, type Wishes } from '../../running/orders';
 import { blend, Film as Pictures, KEYS, Sight, WIDTH } from '../../sim/sight';
 import { pressures } from '../../sim/cars';
-import { at, lane, type Spot } from '../../sim/road';
+import type { Spot } from '../../sim/road';
 import { STATION, type Trial } from '../../sim/trial';
 import type { Crash } from '../../sim/wreck';
 import { fileOf } from '../../cars/car';
@@ -27,7 +26,7 @@ import type { Angle, Ride, Seat } from './ride';
 const { clamp } = MathUtils;
 
 /** How fast what one sees goes: with the sound, all of it slower, or slowly while the engine runs on, as under a stroboscope. `again` shows once what has just banged. */
-export type Pace = 'life' | 'slow' | 'strobe' | 'again';
+export type Pace = 'life' | 'slow' | 'tenth' | 'strobe' | 'again';
 /** How much slower than in life. */
 export const SLOWLY = 1 / 50;
 /** Degrees of the crankshaft a second in the light of the stroboscope. */
@@ -312,6 +311,7 @@ export class Running {
 
   /** Puts it down on the road, standing still, with nothing left of a crash. An engine that has run before runs on. */
   private put(spot: Spot) {
+    this.ride?.stage(null);
     if (this.state.getState().trial) this.state.setState(({ seat }) => ({ trial: null, seat: seat === 'blow' ? 'behind' : seat }));
     this.ride!.sit(this.state.getState().seat);
     this.spot = spot;
@@ -333,6 +333,7 @@ export class Running {
     this.set({ handbrake: 0 });
     this.tries = { since: this.last?.get('placed') ?? 0, stands: 0 };
     this.state.setState({ trial: { trial, end: null }, trouble: null });
+    this.ride.stage(trial, STATION);
     this.awake!.try(trial, STATION);
     if (this.state.getState().seat !== 'wheel') this.watchBlow(this.state.getState().angle);
   }
@@ -340,7 +341,7 @@ export class Running {
   /** Looks at the blow of a crash test from one side. Whoever is at the wheel stays there. */
   watchBlow(angle: Angle) {
     this.state.setState({ angle });
-    this.ride?.watchBlow(angle, STATION);
+    this.ride?.watchBlow(angle);
     this.sit('blow');
   }
 
@@ -354,10 +355,7 @@ export class Running {
     if (!trial || trial.end || sight.get('placed') <= tries.since) return;
     tries.stands = Math.abs(sight.get('roadSpeed')) < 0.15 ? tries.stands + seconds : 0;
     if (tries.stands < 0.6 || sight.get('crashed')) return;
-    const { x, z } = at(STATION, lane);
-    // From its bumper
-    const left = Math.max(0, Math.hypot(sight.get('x') - x, sight.get('z') - z) - 2.5);
-    this.state.setState({ trial: { ...trial, end: { left } } });
+    this.state.setState({ trial: { ...trial, end: { left: this.ride!.toBlow(sight) } } });
   }
 
   /** Puts it back in its lane beside where it is, facing the way that somebody was going, for whoever has crashed or left the road. */
@@ -399,6 +397,7 @@ export class Running {
     if (this.state.getState().place === 'workshop') return;
     this.lookInside();
     this.viewer.scene.road = null;
+    this.ride?.stage(null);
     this.awake?.go(null);
     this.state.setState({ place: 'workshop', trouble: null });
     this.drive(NO_WISHES);
@@ -441,9 +440,14 @@ export class Running {
     if (this.version !== version) car.become(this.version);
     car.onHit = (hit) => {
       if (!hit) this.ride?.traces.reset();
-      this.ride?.world.damage.receive(hit);
+      const { sold } = this.viewer.state.getState();
+      const colour = sold?.colour ?? this.viewer.car.factory?.colour;
+      this.viewer.scene.hit(hit);
+      this.ride?.world.damage.receive(hit, colour && this.viewer.family.colours[colour]?.hex);
     };
-    car.onCrash = (crash) => this.state.setState(({ trial }) => ({ trial: trial && { ...trial, end: crash } }));
+    car.onDug = (strokes) => this.ride?.traces.dig(strokes);
+    // What it runs into may be hit twice. The worst of that is what counts.
+    car.onCrash = (crash) => this.state.setState(({ trial }) => ({ trial: trial && { ...trial, end: trial.end && 'lost' in trial.end && trial.end.lost > crash.lost ? trial.end : crash } }));
     car.onFilm = (film) => this.develop(film);
     car.setVolume(volume);
     this.state.setState({ life: 'awake', hasSound: car.hasSound });
@@ -530,7 +534,7 @@ export class Running {
 
   setPace(pace: Pace) {
     this.state.setState({ pace });
-    this.car?.setPace(pace === 'slow' ? SLOWLY : 1);
+    this.car?.setPace(pace === 'slow' ? SLOWLY : pace === 'tenth' ? 0.1 : 1);
     this.strip = pace === 'again' && this.banged ? { rows: this.banged, at: 0 } : null;
     this.wantsStrip = pace === 'strobe';
   }
@@ -552,6 +556,7 @@ export class Running {
   stop() {
     document.removeEventListener('visibilitychange', this.hide);
     this.ride?.traces.reset();
+    this.ride?.stage(null);
     this.ride?.world.damage.receive(null);
     this.endSmoke();
     this.car?.stop();
@@ -592,19 +597,16 @@ export class Running {
     const { car } = this;
     const sight = car?.now(time);
     if (!car || !sight) return this.waitOutside(seconds);
-    this.viewer.scene.setBent(car.bent);
-    this.ride?.world.damage.follow(car.whereabouts);
+    this.viewer.scene.setBent(car.bent, sight);
+    this.ride?.world.damage.follow(car.whereabouts, sight.get('time'));
     const key = KEYS[sight.get('key')];
     if (key !== this.key) this.state.setState(({ controls }) => ({ controls: { ...controls, key: (this.key = key) } }));
     this.judge(sight, seconds);
     this.hear(seconds);
-    if (this.isOutside && this.ride) {
-      const { metres, left } = this.ride.location(sight);
-      car.surroundings(metres, left, sight.get('roadSpeed'), this.ride.seat === 'wheel');
-    }
+    if (this.isOutside && this.ride) car.surroundings(this.ride.around(sight), sight.get('roadSpeed'), this.ride.seat === 'wheel');
     const moves = sight.get('speed') > 0 || sight.get('starterEngaged') > 0 || Math.abs(sight.get('roadSpeed')) > 0.01;
     const leaking = sight.get('coolantLeak') > 0 || sight.get('oilLeak') > 0;
-    this.still = moves || leaking ? 0 : this.still + seconds;
+    this.still = moves || leaking || this.ride?.world.damage.moving ? 0 : this.still + seconds;
     if (this.still > REST_AFTER[key]) car.rest(true);
     this.sinceFilm += seconds;
     if (moves && (this.wantsStrip || this.filmed.size) && this.sinceFilm > BETWEEN_FILMS) {

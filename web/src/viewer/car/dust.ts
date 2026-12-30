@@ -79,7 +79,8 @@ export class Dust {
   private readonly material: ShaderMaterial;
   readonly mesh: Mesh;
   private readonly count: number;
-  private readonly emission = [0, 0, 0, 0];
+  /** What each wheel still has to throw, and then the body, clods and dust. */
+  private readonly emission = [0, 0, 0, 0, 0, 0];
   private particle = 0;
   private last = -Infinity;
 
@@ -108,6 +109,7 @@ export class Dust {
     this.mesh.visible = false;
   }
 
+  /** Each wheel in its order, and the body as 4 for its clods and 5 for its dust. A spin below nothing throws ahead. */
   throwFrom(wheel: number, time: number, elapsed: number, x: number, y: number, z: number,
     yaw: number, speed: number, loose: boolean, strength: number, spin: number, clods: boolean) {
     const random = this.random;

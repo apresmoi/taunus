@@ -1,6 +1,8 @@
-import { treeSpread } from '../../sim/scenery';
+import { fallen } from './fallen';
+import type { Damage } from './damage';
+import { treeSpread, type Obstacle } from '../../sim/scenery';
 import { Surface } from './surfaces';
-import { Group, InstancedMesh, Matrix4, Sphere, Vector3 } from 'three';
+import { Group, InstancedMesh, Matrix3, Matrix4, Sphere, Vector3 } from 'three';
 import { crown } from './plants';
 import { Tile } from './tile';
 import type { lighting } from './light';
@@ -16,6 +18,7 @@ export async function forest(
   pause: () => Promise<void>,
   stems: DataView,
   signal: AbortSignal,
+  damage: Damage,
 ) {
   const group = new Group();
   group.name = 'Road trees';
@@ -36,7 +39,7 @@ export async function forest(
   const far = flat.geometry().translate(0, 0, -30);
   const uv = far.getAttribute('uv');
   for (let i = 0; i < 4; i++) uv.setXY(i, Number(i === 1 || i === 2) / 16, Number(i > 1) / 14);
-  const distant = new InstancedMesh(far, light.material, trees.length);
+  const distant = new InstancedMesh(far, light.material, trees.length + 1);
   distant.frustumCulled = false;
   group.add(distant);
   let offset = 32 * 4;
@@ -49,7 +52,7 @@ export async function forest(
     const middle = crown(data, stems, i, true, phone);
     const individuals = trees.filter((tree) => tree.variety === i);
     const levels = [near, middle].map((geometry) => {
-      const mesh = new InstancedMesh(geometry, light.material, individuals.length);
+      const mesh = new InstancedMesh(geometry, light.material, individuals.length + 1);
       mesh.boundingSphere = new Sphere();
       geometry.computeBoundingSphere();
       group.add(mesh);
@@ -60,7 +63,7 @@ export async function forest(
   }
   const matrix = new Matrix4(),
     scale = new Vector3();
-  const bounds = new Sphere();
+  const bounds = new Sphere(), linear = new Matrix3(), translation = new Vector3();
   const loading = new AbortController();
   let refine = !phone;
   /** `view` is where the camera stands and how it is turned, and `lens` 1 / tan(half the angle of the picture). */
@@ -85,7 +88,8 @@ export async function forest(
         const distance = Math.sqrt(square);
         // Small shrubs occupy fewer pixels than the avenue at the same distance.
         const isInView = Math.abs(view[0] * x + view[2] * z) < (view[8] * x + view[10] * z) / lens + tree.height / 2;
-        const range = distance / Math.min(1, Math.max(.52, tree.height / 7)) / (isInView ? closer : 1);
+        const hit = tree.name && damage.hits.has(tree.name);
+        const range = hit ? Math.min(distance, 70) : distance / Math.min(1, Math.max(.52, tree.height / 7)) / (isInView ? closer : 1);
         const near = phone ? 23 : 35,
           far = phone ? 80 : 90;
         const distanceToChange = range < near + 5 ? range - near : (range - far) * 0.44;
@@ -110,8 +114,15 @@ export async function forest(
           const lean = .061 * Math.sin(tree.angle * 3);
           matrix.elements[4] = lean * span;
           matrix.elements[12] -= 5 * lean * (span - width);
+          if (hit) fallen(matrix, tree, damage);
           // Compute bounds before filling the last row with shader data.
-          if (!portrait) mesh.boundingSphere!.union(bounds.copy(mesh.geometry.boundingSphere!).applyMatrix4(matrix));
+          if (!portrait) {
+            bounds.copy(mesh.geometry.boundingSphere!);
+            // Only the first three rows are affine once the tree has broken.
+            bounds.center.applyMatrix3(linear.setFromMatrix4(matrix)).add(translation.setFromMatrixPosition(matrix));
+            bounds.radius *= span * Math.max(1, spread) + Math.abs(lean * span * 5);
+            mesh.boundingSphere!.union(bounds);
+          }
           matrix.elements[3] = share === 1 ? 0 : share;
           if (portrait) {
             matrix.elements[7] = 32 + sign * (bearing - turn) * (8 / Math.PI);
@@ -120,13 +131,18 @@ export async function forest(
           mesh.setMatrixAt(mesh.count++, matrix);
         }
       }
-      for (const mesh of levels) {
-        mesh.visible = mesh.count > 0;
-        mesh.instanceMatrix.needsUpdate = true;
-      }
+      levels.forEach(send);
     }
-    distant.visible = distant.count > 0;
-    distant.instanceMatrix.needsUpdate = true;
+    send(distant);
+  }
+  /** The graphics card only gets the trees that are to be seen, which are few of the thousands along the road. */
+  function send(mesh: InstancedMesh) {
+    const { count, instanceMatrix } = mesh;
+    mesh.visible = count > 0;
+    if (!count) return;
+    instanceMatrix.clearUpdateRanges();
+    instanceMatrix.addUpdateRange(0, count * 16);
+    instanceMatrix.needsUpdate = true;
   }
   function dispose() {
     loading.abort();
@@ -138,5 +154,14 @@ export async function forest(
         mesh.dispose();
       }
   }
-  return { group, update, dispose };
+  function stage(thing?: Obstacle) {
+    const variety = 6;
+    const { individuals } = stands[variety];
+    if (individuals.at(-1)?.name === 'tree/trial') individuals.pop();
+    if (thing) {
+      const { name, x, z, bottom, top } = thing;
+      individuals.push({ name, x, y: bottom, z, height: top - bottom, variety, angle: 0 });
+    }
+  }
+  return { group, update, dispose, stage };
 }

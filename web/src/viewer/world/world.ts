@@ -3,7 +3,7 @@ import { shadows } from './shade';
 import { verge } from './verge';
 import { along, length } from '../../sim/road';
 import { forest } from './forest';
-import { type Matrix4, type Texture, CanvasTexture, Color, Group, Vector3, type WebGLRenderer } from 'three';
+import { type Matrix4, type Texture, CanvasTexture, Color, Group, Mesh, Vector3, type WebGLRenderer } from 'three';
 import { canvas, Tile } from './tile';
 import { foliage } from './plants';
 import { planting } from '../../sim/scenery';
@@ -12,6 +12,8 @@ import { stream } from './land/stream';
 import { lighting, sunlight } from './light';
 import { herd } from './herd';
 import { Damage } from './damage';
+import type { Obstacle } from '../../sim/scenery';
+import { props } from './props';
 
 export class World {
   /** What the car has knocked over. */
@@ -46,6 +48,12 @@ export class World {
   /** Says where the car is, for the wind that it makes. */
   setCar(x: number, z: number, speed: number) {
     this.light?.uniforms.wake.value.set(x, z, Math.abs(speed));
+  }
+  /** Draws the world for the paint and the chrome of the car, in which nobody can tell one blade of grass from the next. */
+  mirrored(draw: () => void) {
+    if (this.blades) this.blades.group.visible = false;
+    draw();
+    if (this.blades) this.blades.group.visible = true;
   }
   sunAt(x: number, z: number) {
     return this.sunlightMap?.sunAt(x, z) ?? 1;
@@ -124,7 +132,7 @@ export class World {
     light.uniforms.depthMap.value = this.sunlightMap.depth;
     light.uniforms.sunMatrix.value = this.sunlightMap.matrix;
     this.blades = verge(this.phone, shade, light.material);
-    this.group.add(light.sky, this.blades.group);
+    this.group.add(light.sky, this.blades.group, this.damage.prepare(light.material));
     this.tiles.attach(light.material);
     this.terrain = this.map.attach(light);
     this.group.add(this.terrain);
@@ -134,15 +142,37 @@ export class World {
       this.dispose();
       return;
     }
-    this.woods = await forest(light, this.phone, shade, trees, pause, await stems, signal);
+    this.woods = await forest(light, this.phone, shade, trees, pause, await stems, signal, this.damage);
     if (signal.aborted || this.light !== light) {
       this.dispose();
       return;
     }
-    this.cattle = herd(animals, this.phone);
+    this.cattle = herd(animals, this.phone, this.damage);
     this.group.add(this.woods.group, this.cattle.group);
+    await this.cattle.ready;
     shadow.needsUpdate = true;
     onProgress(1);
+  }
+  private targets?: Mesh;
+  stage(things: Obstacle[] | null) {
+    if (this.targets) {
+      this.damage.unregister(this.targets.geometry);
+      this.targets.removeFromParent();
+      this.targets.geometry.dispose();
+      this.targets = undefined;
+    }
+    this.cattle?.stage(things?.find(thing => thing.kind === 'cow'));
+    this.woods?.stage(things?.find(thing => thing.kind === 'tree'));
+    this.sunlightMap?.invalidate();
+    if (!this.light || !things?.some(thing => thing.kind !== 'cow' && thing.kind !== 'tree')) return;
+    const tile = props(things, this.phone);
+    const geometry = tile.geometry();
+    this.damage.register(tile, geometry);
+    this.targets = new Mesh(geometry, this.light.material);
+    this.targets.name = 'Crash test';
+    // A moving target can leave its original bounds entirely.
+    this.targets.frustumCulled = false;
+    this.group.add(this.targets);
   }
   prepare(station: number) {
     return this.tiles?.prepare(station);
@@ -175,6 +205,7 @@ export class World {
   }
   dispose() {
     this.disposed = true;
+    this.stage(null);
     this.tiles?.dispose();
     this.tiles = undefined;
     this.map?.dispose();

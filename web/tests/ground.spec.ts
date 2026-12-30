@@ -1,6 +1,7 @@
 // Read the same two levels of the height map that the ground and blades sample in the shader.
 import { expect, test } from '@playwright/test';
-import { at, places } from '../src/sim/road';
+import { places } from '../src/sim/places';
+import { at } from '../src/sim/road';
 import { AT, Sight, WIDTH } from '../src/sim/sight';
 import { SURFACES } from '../src/sim/tyre';
 import { Traces } from '../src/viewer/car/traces';
@@ -74,7 +75,8 @@ test('only the loaded wheel presses the sand, the body can plough it and replace
   row[AT.wheelLoad] = 3000;
   traces.follow(sight);
   expect(pixels.some((value, i) => i % 4 === 0 && value === 45)).toBe(true);
-  traces.furrow(road.x, road.z, 0.55, 0.072, road.heading);
+  const [ahead, aside] = [0.24 * Math.cos(road.heading), 0.24 * Math.sin(road.heading)];
+  traces.dig(Float32Array.of(road.x - aside, road.z - ahead, road.x + aside, road.z + ahead, 0.55, 0.072));
   expect(pixels.some((value, i) => i % 4 === 0 && value >= 60 && value <= 72)).toBe(true);
   row[AT.placed]++;
   row[AT.wheelLoad] = 0;

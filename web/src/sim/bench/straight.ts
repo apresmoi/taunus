@@ -1,7 +1,8 @@
 // Whether the car goes straight on when nobody steers, on a road that slopes to its edges, and after a push of the wheel.
 // node run.mjs src/sim/bench/straight.ts [version]
 
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import { Machine, makeVoices } from '../machine';
 import { along, route, start } from '../road';
 

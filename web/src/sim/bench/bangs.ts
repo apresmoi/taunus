@@ -2,7 +2,8 @@
 // pascals at one metre from the tailpipe and from the air filter.
 // node run.mjs src/sim/bench/bangs.ts [pedal]
 
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import { Machine, makeVoices } from '../machine';
 import type { Faults } from '../types';
 

@@ -6,11 +6,13 @@ import { manoeuvre } from '../src/sim/bench/body';
 import { crash, stray, thing } from '../src/sim/bench/crash';
 import { dt, pedals, rolling } from '../src/sim/bench/driving';
 import { landAt } from '../src/sim/land';
-import { along, at, bridge, crossings, ford, hump, lane, length, nearest, position, profile, route, start } from '../src/sim/road';
+import { places } from '../src/sim/places';
+import { along, at, bridge, crossings, ford, gravel, hump, lane, length, nearest, position, profile, route, start, village } from '../src/sim/road';
 import { nearby } from '../src/sim/scenery';
 import { STATION } from '../src/sim/trial';
 import { AT, WIDTH, blend, look } from '../src/sim/sight';
-import { Driver, NO_WISHES } from '../src/running/driver';
+import { Driver } from '../src/running/driver';
+import { NO_WISHES } from '../src/running/orders';
 import { Rescue } from '../src/running/rescue';
 import { succeed } from '../src/sim/succession';
 import { crankingPressure, simple, test as measure } from '../src/sim/bench/simple';
@@ -413,6 +415,18 @@ test('The two ends of the road share the collision index, with cattle on both si
   expect(inside).toBe(1);
   expect(outside).toBeGreaterThan(40);
   expect([...kinds].sort()).toEqual(['bush', 'car', 'cow', 'pole', 'post', 'rail', 'rock', 'sign', 'tree', 'tuft', 'wall', 'wires']);
+});
+
+test('The places that one can go to are where the survey has them', () => {
+  const [bridgeAt, railAt, villageAt, gravelAt] = ['bridge', 'rail', 'village', 'gravel'].map((wanted) => places.find(({ id }) => id === wanted)!.at);
+  expect(bridge[0] - bridgeAt).toBeGreaterThan(30);
+  expect(bridge[0] - bridgeAt).toBeLessThan(80);
+  expect(crossings[0] - railAt).toBeGreaterThan(30);
+  expect(crossings[0] - railAt).toBeLessThan(80);
+  expect(villageAt).toBeGreaterThan(village[0]);
+  expect(villageAt).toBeLessThan(village[1]);
+  expect(gravelAt).toBeGreaterThan(gravel[0]);
+  expect(gravelAt).toBeLessThan(gravel[1]);
 });
 
 test('The fence spans reach their posts and the straight on RP 72 stays open for crash trials', () => {

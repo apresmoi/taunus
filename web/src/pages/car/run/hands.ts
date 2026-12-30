@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useState } from 'react';
 import { t } from '../../../lang';
-import { NO_WISHES, type Wishes } from '../../../running/driver';
+import { NO_WISHES, type Wishes } from '../../../running/orders';
 import type { Sight } from '../../../sim/sight';
 import type { Controls } from '../../../sim/types';
 import type { Gear } from '../../../viewer/car/drive';

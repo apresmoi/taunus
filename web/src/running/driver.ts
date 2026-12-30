@@ -4,20 +4,7 @@
 import { type Machine, neededChoke } from '../sim/machine';
 import { along, at, lane, length, route } from '../sim/road';
 import type { Controls } from '../sim/types';
-
-export interface Wishes {
-  /** From 0 to 1, and from -1 to the left to 1. */
-  throttle: number;
-  brake: number;
-  steering: number;
-  /** Null leaves it to the driver which one is best. */
-  gear: Controls['gear'] | null;
-  /** Whether they keep the car in its lane by themselves. */
-  steers: boolean;
-  /** They go so many metres a second, or slower where the bends ask for it, and stay where they are at 0. Null leaves that to the person. */
-  pace: number | null;
-}
-export const NO_WISHES: Wishes = { throttle: 0, brake: 0, steering: 0, gear: 'N', steers: false, pace: null };
+import { NO_WISHES, type Wishes } from './orders';
 
 const RPM = 30 / Math.PI;
 const EVERY = 1 / 200; // seconds from one look to the next

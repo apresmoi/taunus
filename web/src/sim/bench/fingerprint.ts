@@ -3,7 +3,8 @@
 // The bytes retain even signed zero and the low bits lost when printing decimal readings.
 
 import { createHash } from 'node:crypto';
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import { Machine, makeVoices } from '../machine';
 import { route, start } from '../road';
 import { look, WIDTH } from '../sight';

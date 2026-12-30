@@ -1,22 +1,12 @@
 import { dirt, surveyBends, unpaved } from './dirt';
 import type { Road } from './car';
 import { landAt, surfaceAt } from './land';
+import { places } from './places';
 import survey from './land/survey.json' with { type: 'json' };
 import { angle, bridge, crossings, ease, elevation, ford, gravel, hump, length, nearest, offset, position,
   rails, unpack, village, windowAt, wrap } from './land/alignment';
 
 export { bridge, crossings, ford, gravel, hump, length, nearest, position, rails, village };
-
-export const places = [
-  { id: 'ruta', name: 'Provincial Route 72', es: 'Ruta Provincial 72', at: 20 },
-  { id: 'mill', name: 'Windmill', es: 'Molino', at: 1017 },
-  { id: 'hills', name: 'The climb', es: 'La subida', at: 648 },
-  { id: 'crest', name: 'The crest', es: 'La lomada', at: 1750 },
-  { id: 'bridge', name: 'San Teófilo bridge', es: 'Puente San Teófilo', at: bridge[0] - 48 },
-  { id: 'rail', name: 'Railway crossing', es: 'Paso a nivel', at: Math.round(crossings[0]) - 52 },
-  { id: 'village', name: 'Saldungaray', es: 'Saldungaray', at: 6205 },
-  { id: 'gravel', name: 'Dirt road 106-10', es: 'Camino de tierra 106-10', at: 9550 },
-];
 
 // Estimated station, left offset and depth in metres. The shader reads the same repairs.
 export const repairs = [

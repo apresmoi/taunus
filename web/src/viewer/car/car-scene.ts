@@ -4,7 +4,7 @@
 import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, Vector4, type WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Road } from '../../sim/car';
-import { type Bent, bentAt } from '../../sim/wreck';
+import type { Bent, Hit } from '../../sim/wreck';
 import { halfTrack, wheelbase } from '../../sim/cars';
 import type { Sight as Moment } from '../../sim/sight';
 import { beltRunner } from './motion.mjs';
@@ -27,6 +27,10 @@ import { ASSEMBLIES, type Assembly } from './assemblies';
 import { isInCabin } from './cabin';
 import { type Connection, Connections } from './connections';
 import { Crowd } from './crowd';
+import { Breakage } from './breakage';
+import { Shards } from './shards';
+import { Mounts, wheelOf, yields } from './crush';
+import { DAMAGE } from '../look/folds';
 import { Drive, type DriveFile, type Gear, type Ratios } from './drive';
 import { inView } from './in-view';
 import { EDGES, makeFords, MARKERS, VEILS } from './markers';
@@ -41,7 +45,7 @@ import { GLASS_OF, type Hanging, Seat } from './seat';
 import type { Stage } from './stage';
 import type { System } from './systems';
 import { flex, jointOf } from './joints';
-import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, ON_ENGINE, WHEELS, Works } from './works';
+import { type EngineMotion, type Lamp, LAMPS, type NeedleMove, WHEELS, Works } from './works';
 import type { World } from '../world/world';
 
 const { clamp, degToRad } = MathUtils;
@@ -193,6 +197,7 @@ interface Patch {
   /** Its number in the crowd. */
   number: number;
   shape: Shape;
+  damage: number;
   material: string;
   /** Which of the things in its part that move by themselves it is. */
   mark?: string;
@@ -346,7 +351,7 @@ export class CarScene {
   private works: Works | null = null;
   private moment: Moment | null = null;
   /** The pieces that it moves. */
-  private moving: { piece: Piece; way: Matrix4; patches: Patch[] }[] = [];
+  private moving: { piece: Piece; way: Matrix4; patches: Patch[]; wheel: number }[] = [];
   /** Move what is within a piece, and bend the tyres, for a moment or back to rest. */
   private readonly joints: ((moment: Moment | null) => void)[] = [];
   private readonly tyres: ((moment: Moment | null) => void)[] = [];
@@ -426,8 +431,10 @@ export class CarScene {
       shapes: pack.pieces.map(({ shape }) => shape),
       errors: pack.errors,
       shadeError: pack.shadeError,
-      uniforms: { ...lamps.uniforms, ...reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, ...this.outdoorLight, sitsInside: this.sitsInside, eye: this.eye, cut: this.cut },
+      uniforms: { contacts: this.breakage.contacts, crashClock: this.breakage.clock, ...lamps.uniforms, ...reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, ...this.outdoorLight, sitsInside: this.sitsInside, eye: this.eye, cut: this.cut },
     });
+    this.shards = new Shards(this.outdoorLight, this.crowd.rows.bend);
+    this.scene.add(this.shards.mesh);
     this.seat = new Seat(this.renderer, this.scene, this.crowd, this.outdoorLight);
     this.daylight = new Light(this.renderer, this.crowd.rows, this.cut, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
@@ -551,6 +558,7 @@ export class CarScene {
       const patch: Patch = {
         number,
         shape,
+        damage: about ? yields(about.group, about.group === 'body' ? about.node : about.like, plainName) : DAMAGE.fixed,
         material: plainName,
         mark,
         own: lookOf(finish, plain, { color: special.color ? undefined : (about?.colors?.[plainName] ?? about?.color), layer: about?.plain || special.bare ? undefined : painted.get(nodes[node].group) }, special.indoors),
@@ -565,6 +573,10 @@ export class CarScene {
       const piece = made.get(owner)!;
       piece.patches.push(patch);
       this.partOf.set(patch, piece.part);
+      if (piece.part.group === 'body') {
+        const middle = new Vector3(...shape.middle).applyMatrix4(matrixWorld);
+        this.breakage.add(number, patch.damage, piece.part.node, plainName, middle, shape.half);
+      }
       for (let above: number | undefined = owner; above !== undefined; above = nodes[above].parent) made.get(above)?.family.push(patch);
     });
     for (const piece of made.values()) {
@@ -584,9 +596,10 @@ export class CarScene {
     this.works = new Works(pieces.map(({ part, home, facing, holder }) => ({ part, position: home, quaternion: facing, hangs: holder !== undefined })), this.motion, (node) => this.drives.some(({ drive }) => drive.moves(node)), () => this.drive);
     const wayOf = ({ part, holder }: Piece): Matrix4 | undefined => this.works!.ways.get(part) ?? (holder && wayOf(holder));
     this.moving = pieces.flatMap((piece) => {
+      const wheel = wheelOf(piece.holder?.part.like ?? piece.part.like);
       const needles = this.works!.needles.get(piece.part) ?? {};
       const [way, others] = [wayOf(piece), piece.patches.filter(({ mark }) => !mark || !(mark in needles))];
-      return [...(way ? [{ piece, way, patches: others }] : []), ...Object.entries(needles).map(([mark, turned]) => ({ piece, way: turned, patches: piece.patches.filter((patch) => patch.mark === mark) }))];
+      return [...(way ? [{ piece, wheel, way, patches: others }] : []), ...Object.entries(needles).map(([mark, turned]) => ({ piece, wheel, way: turned, patches: piece.patches.filter((patch) => patch.mark === mark) }))];
     });
     this.findJoints();
     this.findTyres();
@@ -623,47 +636,46 @@ export class CarScene {
 
   /** How crashes have bent the body, or null while it is straight. */
   private bent: Bent | null = null;
+  private glassBroken?: boolean;
 
-  /** Metres that the front has been pushed back for good. */
-  get frontSet() {
-    return this.bent ? Math.max(0, -bentAt(this.bent, 0, 0.5, 1.85)[2]) : 0;
+  readonly mounts = new Mounts();
+  private readonly breakage = new Breakage();
+  private shards!: Shards;
+
+  hit(hit: Hit | null) {
+    if (hit) this.breakage.hit(hit, this.pose);
+    else if (this.damaged) this.setBent(null);
+    else this.breakage.reset(this.crowd);
   }
 
   get damaged() {
     return this.bent !== null;
   }
 
-  /** Bends the sheets, and breaks what is brittle. The shaders do it: `crushed` in look/corners.ts, and look/surface.ts for cracks. */
-  setBent(bent: Bent | null) {
-    if (this.bent === bent) return;
+  radiator(at: Vector3) {
+    return this.mounts.radiator(this.bent, at);
+  }
+
+  /** The kind of a part is known before the blow. Only fragile pieces need individual tests. */
+  setBent(bent: Bent | null, sight?: Moment) {
+    const glass = sight && !!sight.get('glassBroken');
+    if (this.bent === bent && (!bent || glass === this.glassBroken)) return;
+    this.glassBroken = glass;
+    const switched = (this.bent === null) !== (bent === null);
+    if (sight) this.breakage.clock.value = sight.get('time');
     this.bent = bent;
-    // Estimated travel after the radiator has reached the fan and the mounts give.
-    this.crowd.setBent(bent, Math.max(0, this.frontSet - 0.24) * 0.94);
+    this.mounts.update(bent);
+    this.crowd.setBent(bent, this.mounts);
+    this.settling = bent !== null;
     this.seat?.forget();
     this.changed = true;
-    for (const { part: { group, like }, patches } of this.pieces.values()) {
-      const mounted = ON_ENGINE[group]?.test(like);
-      if (!mounted && (group === 'drivetrain' || /^(tyre-|wheel-|front-(hub|brake|wheel|knuckle)|.*shaft)/.test(like))) continue;
-      for (const patch of patches) {
-        const { number, material } = patch;
-        const name = this.pack.nodes[this.pack.pieces[number].node].name;
-        let kind = mounted ? 7 : like === 'hood' ? 2 : 1;
-        const window = material === 'glass' && name.includes('window');
-        const lamp = /^(headlamp|tail-lamp|fog-lamp|indicator)-/.test(name);
-        const isScreen = material === 'glass' && name.startsWith('windscreen');
-        if (bent && (window || lamp || isScreen || like === 'grille')) {
-          // Glass breaks when its frame does not keep its shape, a lens when it is hit.
-          const { middle, half } = roomOf(patch);
-          const corners = [-1, 0, 1].flatMap((i) => [-1, 1].map((j) => bentAt(bent, middle.x + i * half[0], middle.y + j * half[1], middle.z + ((i + j) / 2) * half[2])));
-          const spread = Math.max(...[0, 1, 2].map((axis) => Math.max(...corners.map((at) => at[axis])) - Math.min(...corners.map((at) => at[axis]))));
-          const most = Math.max(...corners.map((at) => Math.hypot(...at)));
-          if (isScreen && spread > 0.02) kind = 3;
-          else if (window && spread > 0.035) kind = 4;
-          else if (lamp && most > 0.045) kind = 5;
-          else if (like === 'grille' && most > 0.05) kind = 6;
-        }
-        this.crowd.setDamage(number, bent ? kind : 0);
-      }
+    if (switched) for (const { number, damage } of this.patches) {
+      if (damage) this.crowd.setDamage(number, bent ? damage : 0);
+    }
+    if (bent) this.breakage.update(bent, this.crowd, glass);
+    else {
+      this.breakage.reset(this.crowd);
+      this.shards.clear();
     }
   }
 
@@ -676,9 +688,11 @@ export class CarScene {
       const hub = new Vector3(x + Math.sign(x) * (end === 'front' ? 0.008 : 0.023), 0.28, z);
       const row = new Float32Array(16);
       const direction = new Vector3();
+      const pushed = new Matrix4();
       this.tyres.push((moment) => {
         if (moment) {
-          const way = this.works!.ways.get(piece.part)!;
+          const moving = this.works!.ways.get(piece.part)!;
+          const way = this.damaged ? pushed.multiplyMatrices(this.mounts.wheels[i], moving) : moving;
           const full = moment.get('tyrePressure', i) / 200000; // 1 at 2 bar
           direction.copy(hub).applyMatrix4(way).toArray(row);
           row[3] = full;
@@ -792,7 +806,7 @@ export class CarScene {
     this.follow(null);
     this.lifetime.abort();
     this.goOut(null);
-    for (const thing of [this.outdoors, this.seat, this.crowd, this.daylight, this.sections, this.skin, this.trimwork.cloths]) thing?.dispose();
+    for (const thing of [this.shards, this.outdoors, this.seat, this.crowd, this.daylight, this.sections, this.skin, this.trimwork.cloths]) thing?.dispose();
     this.scene.traverse((object) => (object as Partial<Mesh>).geometry?.dispose());
     for (const { shelf, level, share } of this.taken) this.stage.store.giveBack(shelf, level, share);
   }
@@ -1211,18 +1225,21 @@ export class CarScene {
       this.runBelt?.(0);
       return this.arrange();
     }
+    this.breakage.clock.value = moment.get('time');
     const gear = gearOf(moment.get('gear'));
     if (drive && drive.gear !== gear) {
       drive.gear = gear;
       if (this.opened?.power) this.dress();
     }
     works.follow(moment);
+    if (this.damaged) this.mounts.knocked(moment);
     this.moveWorks();
     this.switchLamps(moment);
     this.onEngine.matrix.copy(works.rocking);
     this.onEngine.updateMatrixWorld(true);
     if (this.opened) this.runBelt?.(moment.get('crank'));
     this.stand(moment);
+    this.shards.follow(this.breakage.bursts, this.pose, this.road, moment);
     for (const tyre of this.tyres) tyre(moment);
   }
 
@@ -1245,10 +1262,11 @@ export class CarScene {
 
   /** Lays the way that each moving piece has gone over where it stands. */
   private moveWorks() {
-    for (const { piece, way, patches } of this.moving) {
+    for (const { piece, way, patches, wheel } of this.moving) {
       if (!piece.shown) continue;
       for (const { number, still, home } of patches) {
         home.multiplyMatrices(way, still);
+        if (wheel >= 0 && this.damaged) home.premultiply(this.mounts.wheels[wheel]);
         this.crowd.place(number, home);
       }
     }
@@ -1321,7 +1339,7 @@ export class CarScene {
   private lookFromSeat() {
     const { seat, camera, eye: { value: eye } } = this;
     if (!this.sitsInside.value) return seat?.leave();
-    if (this.isShut) seat?.lookAround(eye, this.patches);
+    if (this.isShut && !this.damaged) seat?.lookAround(eye, this.patches);
     else seat?.forget();
     if (!PHONE) seat?.lookInMirrors(eye, camera, this.glasses());
   }
@@ -1331,7 +1349,7 @@ export class CarScene {
     return [...this.pieces.values()].flatMap(({ part, shown, patches }) => {
       const name = GLASS_OF[part.node];
       const glass = name && shown && patches.find(({ material }) => material.startsWith('mirror'));
-      return glass ? [{ name, number: glass.number, middle: this.boxOf([glass]).getCenter(new Vector3()) }] : [];
+      return glass && this.crowd.passOf(glass.number) !== 'off' ? [{ name, number: glass.number, middle: this.boxOf([glass]).getCenter(new Vector3()) }] : [];
     });
   }
 
@@ -1350,7 +1368,7 @@ export class CarScene {
     const { map, matrix } = outdoors!.ownShadow;
     this.plane.copy(group.matrix);
     world.shade({ map, matrix: this.shadowOnRoad.multiplyMatrices(matrix, group.matrixWorld), floor: daylight.floor.after.value!, plane: this.plane });
-    outdoors!.lookAround(group, AROUND.center, this.sitsInside.value > 0);
+    world.mirrored(() => outdoors!.lookAround(group, AROUND.center, this.sitsInside.value > 0));
   }
 
 
@@ -1526,7 +1544,14 @@ export class CarScene {
     if (!this.daylight.isDone) this.daylight.workBehind(haste);
   }
 
+  private settling = false;
+
   private beginLight() {
+    // The sun follows the moving sheet immediately. Collect the sky light only once the new knots have settled.
+    if (this.settling) {
+      this.settling = false;
+      return;
+    }
     if (!this.changed || !this.daylight.isDone) return;
     this.changed = false;
     this.daylight.begin(this.roomShown().getBoundingSphere(new Sphere()), this.crowd.casters());

@@ -23,6 +23,10 @@ export interface Hit {
   push: [x: number, y: number, z: number];
   /** Which of its wires are cut, a bit for each from the lowest. */
   strands?: number;
+  /** Permanent crush of a parked car in metres, front, rear, left and right. */
+  dents?: number[];
+  /** Footing, radius and height in metres, including for targets placed off the usual route. */
+  base?: [x: number, y: number, z: number, radius: number, height: number];
   /** Of the simulation, in seconds. */
   time: number;
 }
@@ -63,7 +67,10 @@ export class Whereabouts {
   near({ names, places }: Moves, share: number) {
     names.forEach((name, i) => {
       const to = places.subarray(PLACE * i, PLACE * (i + 1));
-      const from = this.before.get(name) ?? to;
+      const previous = this.before.get(name);
+      // A wire that was slack has no contact point yet. Never draw a strand from the world origin.
+      const slack = previous && name.startsWith('wires/') && !previous[0] && !previous[1] && !previous[2];
+      const from = !previous || slack ? to : previous;
       let out = this.now.get(name);
       if (!out) this.now.set(name, (out = new Float32Array(PLACE)));
       // A quaternion and its opposite are the same turn. The shorter way is meant.
@@ -119,21 +126,36 @@ export const COW: readonly Limb[] = [
  */
 export const KNOTS = { across: 13, up: 10, along: 30, step: 0.16, from: [-0.96, 0, -2.4] } as const;
 
-/** Three numbers for each knot, in millimetres: across, up and along. They run across first, then up, then along. */
+/**
+ * Three numbers for each knot, in millimetres: across, up and along. They run across first, then up, then along. After
+ * those of all knots there are two more for each, in thousandths: how much earth has stuck there, and how much it has been
+ * scratched by the road.
+ */
 export type Bent = Int16Array<ArrayBuffer>;
+const MANY = KNOTS.across * KNOTS.up * KNOTS.along;
 
 /** Metres by which what was at a place in the car has been pushed: across, up and along. */
-export function bentAt(bent: Bent, x: number, y: number, z: number): [number, number, number] {
+export function bentAt(bent: Bent, x: number, y: number, z: number): [across: number, up: number, along: number] {
+  return between(bent, 0, 3, x, y, z) as [number, number, number];
+}
+
+/** How much earth has stuck to a place of the car, and how much the road has scratched it, from 0 to 1. */
+export function rubbedAt(bent: Bent, x: number, y: number, z: number): [earth: number, scratches: number] {
+  return between(bent, 3 * MANY, 2, x, y, z) as [number, number];
+}
+
+/** So many numbers of the knots around a place, by how close those are. */
+function between(bent: Bent, first: number, many: number, x: number, y: number, z: number): number[] {
   const { across, up, along, step, from } = KNOTS;
   const clamp = (value: number, most: number) => Math.max(0, Math.min(most - 1.001, value));
   const [i, j, k] = [clamp((x - from[0]) / step, across), clamp((y - from[1]) / step, up), clamp((z - from[2]) / step, along)];
   const [a, b, c] = [Math.floor(i), Math.floor(j), Math.floor(k)];
-  const out: [number, number, number] = [0, 0, 0];
+  const out = Array.from({ length: many }, () => 0);
   for (let corner = 0; corner < 8; corner++) {
     const [one, two, three] = [corner & 1, (corner >> 1) & 1, corner >> 2];
     const share = (one ? i - a : 1 - i + a) * (two ? j - b : 1 - j + b) * (three ? k - c : 1 - k + c);
-    const at = 3 * (((c + three) * up + b + two) * across + a + one);
-    for (let axis = 0; axis < 3; axis++) out[axis] += (share * bent[at + axis]) / 1000;
+    const at = first + many * (((c + three) * up + b + two) * across + a + one);
+    for (let i = 0; i < many; i++) out[i] += (share * bent[at + i]) / 1000;
   }
   return out;
 }

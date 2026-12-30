@@ -4,6 +4,7 @@
 import { AddEquation, Color, CustomBlending, DoubleSide, type IUniform, NoBlending, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector2 } from 'three';
 import { CLOTHS, type Covered, numbersOf as numbersOfCloth } from './cloths';
 import { CORNERS } from './corners';
+import { SCARS, SCUFF } from './scars';
 import { beyond, TIMES } from './sections';
 import type { Finish } from './finishes';
 import { LAMPS } from './lamps';
@@ -132,6 +133,9 @@ export function makeSurface(uniforms: Record<string, IUniform>, { clear = false,
       varying vec4 vLight;
       #ifndef DAMAGED
         #define UNDAMAGED
+      #else
+        varying vec4 vStress;
+        varying vec2 vRubbed;
       #endif
       ${CORNERS}
       #ifdef PAINTED
@@ -151,7 +155,15 @@ export function makeSurface(uniforms: Record<string, IUniform>, { clear = false,
         vPart = position * (inPart.w < 0.0 ? length(homeOf(NUMBER)[0].xyz) : inPart.w) + inPart.xyz;
         ivec2 texel = texelOf(gl_VertexID);
         vec4 light = mix(known(texelFetch(before, texel, 0), facing), known(texelFetch(after, texel, 0), facing), blend);
-        vLight = vec4(turnIn(home, light.xyz), light.w);
+        // The new light was measured on the folded surface. Do not bend that direction twice.
+        #ifdef DAMAGED
+          vLight = vec4(normalize(vec4(light.xyz, 0.) * home), light.w);
+          bool yields = inPart.w < 0. && inPart.w > -1.;
+          vStress = yields ? pushed(vPart) : vec4(0.);
+          vRubbed = yields ? rubbed(vPart) : vec2(0.);
+        #else
+          vLight = vec4(turnIn(home, light.xyz), light.w);
+        #endif
         #ifdef PAINTED
           vSpot = spot;
         #endif
@@ -168,6 +180,10 @@ uniform sampler2DArray reliefs;
   uniform sampler2DArray photos;
   uniform float photosShown; // how many of them are there already
   varying highp vec2 vSpot;
+#endif
+#ifdef DAMAGED
+  varying vec4 vStress;
+  ${SCARS}
 #endif
 uniform vec3 eye;
 uniform vec4 zoneRooms[${ZONES}];
@@ -383,43 +399,10 @@ void main() {
     }
   #endif
 
+  vec3 smooth_ = normalize(vWay) * side;
   #ifdef DAMAGED
-    // Estimated transfer, scratches and stress whitening, all in the original panel coordinates.
-    int damage = int(-8. * texelFetch(homes, ivec2(3,vPiece), 0).w);
-    float milk = 0.;
-    if (damage > 0 && damage < 7) {
-      if (damage == 3) {
-        vec2 at = vPart.xy - vec2(.2, 1.1);
-        at.y *= 1.45;
-        float distanceToHit = length(at);
-        float angle = atan(at.y,at.x);
-        float spoke = angle * 9. + .72*sin(5.*angle) + .11*sin(62.*distanceToHit+angle*3.) + .045*sin(181.*distanceToHit);
-        float ray = abs(sin(spoke)) * distanceToHit / 9.;
-        float ring = abs(fract(distanceToHit * 21. + .22*sin(7.*angle) + .11*sin(21.*angle)) - .5) / 21.;
-        float crack = min(ray, ring + max(0.,distanceToHit-.16));
-        float edge = 1. - smoothstep(.00025,.0008 + pixel,crack);
-        milk = max(milk,(.68 * edge + .6 * exp(-22.*distanceToHit)) * (1.-smoothstep(.10,.9,distanceToHit)));
-      }
-      if (damage == 4) {
-        // Only a few granules stay in the channel at the foot of the window.
-        float chip = fract(sin(dot(floor(vPart*170.),vec3(17.,51.,29.))) * 419.);
-        if (vPart.y > .89 + chip*.045 || chip < .32) discard;
-        milk = .25 + chip*.5;
-      }
-      if (damage == 5 || damage == 6) {
-        float fracture = 4. * (laidOver(0.,vPart*3.,normal*normal,dx*3.,dy*3.).w - .5)
-                       + .45*sin(vPart.x*128.-vPart.y*56.);
-        if (fracture > (damage == 5 ? .1 : .88)) discard;
-        glow.rgb = vec3(0.);
-        color *= .065;
-        roughness = .8;
-        metalness = .05;
-        shine.z = 0.;
-        colored.a = .87;
-      }
-    }
+    ${SCUFF}
   #endif
-  vec3 smooth_ = normalize(vWay) * side; // without its grain
 
   // The other side of a sheet looks where less light comes from.
   if (side < 0.0) open *= 0.5;
@@ -474,7 +457,7 @@ void main() {
     #endif
     gl_FragColor = vec4(matt * colored.a + shining, colored.a);
     #ifdef DAMAGED
-      gl_FragColor = mix(gl_FragColor,vec4(.75,.82,.84,1.),min(1.,milk));
+      gl_FragColor = mix(gl_FragColor,vec4(vec3(.66,.78,.77)*(.39+.61*open)+shining*.34,1.),milk);
     #endif
   #else
     gl_FragColor = vec4(matt + shining, 1.0);

@@ -130,7 +130,13 @@ export class Wreckage {
     for (const one of this.struck) {
       if (!one.news) continue;
       one.news = false;
-      hits.push({ name: one.name, how: one.how, at: [...one.at], push: [...one.push], strands: one.strands || undefined, time });
+      const { x, z, width, depth, top, foot, station, left } = one.thing;
+      const ground = foot ?? profile(station, left);
+      hits.push({
+        name: one.name, how: one.how, at: [...one.at], push: [...one.push], strands: one.strands || undefined, time,
+        base: [x, ground, z, Math.min(width, depth), top - ground],
+        dents: one instanceof Parked ? [...one.dented] : undefined,
+      });
     }
     return hits;
   }
@@ -170,7 +176,7 @@ function bodyOf(thing: Obstacle, closing: number): Struck {
   const foot = thing.foot ?? profile(thing.station, thing.left);
   switch (thing.kind) {
     case 'cow':
-      return new Cow(thing, foot, closing);
+      return new Cow(thing, foot, closing, thing.size);
     case 'rock':
       return new Stone(thing, foot);
     case 'car':

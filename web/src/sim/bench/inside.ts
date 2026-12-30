@@ -2,7 +2,8 @@
 // gear that a driver would take. The distances and what the sheets let through are those of the page (viewer/car/running.ts).
 // node run.mjs src/sim/bench/inside.ts [version]
 
-import { Driver, NO_WISHES } from '../../running/driver';
+import { Driver } from '../../running/driver';
+import { NO_WISHES } from '../../running/orders';
 import { PLACE_NAMES, PLACES, type Place } from '../../running/orders';
 import { SHUT_IN } from '../../running/muffles';
 import { Machine, makeVoices } from '../machine';

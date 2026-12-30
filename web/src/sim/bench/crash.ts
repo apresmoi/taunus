@@ -36,8 +36,8 @@ export interface Run {
   frames: { time: number; speed: number; x: number; z: number; g: number }[];
 }
 
-/** Lets a car go at so many km/h, turned by so many radians, with nobody at the pedals. */
-export function crash(kmh: number, things: Obstacle[], { turn = 0, x = 0, z = 0, seconds = 3, road = level, sideways = 0, version = 9, brake = 0 }: { turn?: number; x?: number; z?: number; seconds?: number; road?: Road; sideways?: number; version?: number; brake?: number } = {}): Run {
+/** Lets a car go at so many km/h, turned by so many radians, with nobody at the pedals. One that tumbles flies a metre above the ground, and rolls by so many radians a second. */
+export function crash(kmh: number, things: Obstacle[], { turn = 0, x = 0, z = 0, seconds = 3, road = level, sideways = 0, version = 9, brake = 0, tumbles = 0 }: { turn?: number; x?: number; z?: number; seconds?: number; road?: Road; sideways?: number; version?: number; brake?: number; tumbles?: number } = {}): Run {
   const spec = cars[version];
   const car = new Car(spec, road, 95);
   car.put(x, z, turn);
@@ -46,6 +46,10 @@ export function crash(kmh: number, things: Obstacle[], { turn = 0, x = 0, z = 0,
   car.lateral = speed * Math.sin(sideways);
   for (const wheel of car.wheels) wheel.speed = car.speed / wheel.radius;
   car.drive.goAlong(car.speed / car.wheels[2].radius, 0);
+  if (tumbles) {
+    car.y += 1;
+    car.rollRate = tumbles;
+  }
   car.wreckage.extra.push(...things);
   const controls = { ...pedals(), throttle: 0, gear: 'N' as const, brake };
   const faults: Faults = {};

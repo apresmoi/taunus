@@ -64,6 +64,8 @@ const SPRINGS = 0.011;
 /** From so many metres on a point has nothing left that could give way. */
 const FARTHEST = 1.35;
 const REACH = 0.36; // metres from a point to the knots that go along with it
+/** After so many metres on soft ground or on a hard one a point is all earth, or all scratches, and a blow of so many newton seconds does the same. */
+const STAINS = { soft: 0.9, hard: 1.4, blow: 700 };
 
 export class Skin {
   readonly count: number;
@@ -75,6 +77,8 @@ export class Skin {
   readonly crush: Float64Array;
   /** Metres that the ground has given way under each. */
   readonly sunk: Float64Array;
+  /** Two numbers for each: how much earth has stuck to it, and how much it has been scratched by tarmac, from 0 to 1. */
+  readonly rubbed: Float64Array;
   /**
    * What presses on a point takes along what is around it, and has to do the work for that, too. This says how much harder
    * the point pushes back for that: as much as lets the work that is done be the work that it takes.
@@ -122,6 +126,7 @@ export class Skin {
     this.pushed = new Float64Array(3 * this.count);
     this.crush = new Float64Array(this.count);
     this.sunk = new Float64Array(this.count);
+    this.rubbed = new Float64Array(2 * this.count);
     this.factor = new Float64Array(this.count).fill(1);
     this.needed = new Float64Array(this.count);
     this.done = new Float64Array(this.count);
@@ -246,6 +251,16 @@ export class Skin {
     this.done[i] += done;
   }
 
+  /** A point has slid so many metres over the ground, on which it pressed with so many newton seconds. */
+  rub(i: number, isSoft: boolean, metres: number, push: number) {
+    const { rubbed } = this;
+    const at = 2 * i + Number(!isSoft);
+    const before = rubbed[at];
+    rubbed[at] += (1 - before) * Math.min(1, metres / (isSoft ? STAINS.soft : STAINS.hard) + push / STAINS.blow);
+    // The picture hears of it now and then.
+    if (Math.floor(16 * rubbed[at]) > Math.floor(16 * before)) this.hasChanged = true;
+  }
+
   settle() {
     const { factor, needed, done, count } = this;
     for (let i = 0; i < count; i++) {
@@ -266,6 +281,7 @@ export class Skin {
     this.pushed.fill(0);
     this.crush.fill(0);
     this.sunk.fill(0);
+    this.rubbed.fill(0);
     this.factor.fill(1);
     this.field.fill(0);
     this.hasChanged = true;
@@ -274,7 +290,7 @@ export class Skin {
   // The shape as a whole, for the picture
 
   private readonly field = new Float32Array(3 * KNOTS.across * KNOTS.up * KNOTS.along);
-  private knots: { points: number[]; weights: number[] }[] | null = null;
+  private knots: { points: number[]; weights: number[]; near: number[] }[] | null = null;
 
   /** How far each knot of the grid (wreck.ts) goes along: with the skin where that is close, and between what is around it elsewhere. */
   bend(): Bent {
@@ -308,12 +324,22 @@ export class Skin {
           }
     }
     this.hasChanged = false;
-    return Int16Array.from(field, (metres) => Math.round(1000 * metres));
+    const bent = new Int16Array(5 * this.knots.length);
+    for (let i = 0; i < field.length; i++) bent[i] = Math.round(1000 * field[i]);
+    // Earth and scratches are where the closest point has them, and fade away from there.
+    this.knots.forEach(({ points, near }, knot) => {
+      for (const of of [0, 1]) {
+        let most = 0;
+        for (let n = 0; n < points.length; n++) most = Math.max(most, near[n] * this.rubbed[2 * points[n] + of]);
+        bent[field.length + 2 * knot + of] = Math.round(1000 * most);
+      }
+    });
+    return bent;
   }
 
   private reach() {
     const { across, up, along, from, step } = KNOTS;
-    const found: { points: number[]; weights: number[] }[] = [];
+    const found: { points: number[]; weights: number[]; near: number[] }[] = [];
     for (let k = 0; k < along; k++)
       for (let j = 0; j < up; j++)
         for (let i = 0; i < across; i++) {
@@ -322,6 +348,7 @@ export class Skin {
             z = from[2] + k * step - this.ahead;
           const points: number[] = [];
           const weights: number[] = [];
+          const near: number[] = [];
           let total = 0,
             nearest = Infinity;
           for (let n = 0; n < this.count; n++) {
@@ -337,9 +364,10 @@ export class Skin {
             const weight = Math.exp(-((away / 0.13) ** 2));
             points.push(n);
             weights.push(weight);
+            near.push(Math.exp(-((away / 0.19) ** 2)));
             total += weight;
           }
-          found.push(nearest < 0.2 ? { points, weights: weights.map((weight) => weight / total) } : { points: [], weights: [] });
+          found.push(nearest < 0.2 ? { points, weights: weights.map((weight) => weight / total), near } : { points: [], weights: [], near: [] });
         }
     return found;
   }

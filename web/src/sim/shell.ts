@@ -4,6 +4,7 @@
 
 import type { Ground, Road } from './car';
 import { Clatter } from './clatter';
+import { Furrows } from './furrows';
 import { nearest } from './road';
 import { Rigid } from './rigid';
 import type { Obstacle } from './scenery';
@@ -28,8 +29,9 @@ const SETTLES = { speed: 0.6, spin: 0.9, seconds: 0.12 };
 const CRACKS = 0.016; // pascals that a joule of folding sheet makes, times its root, tried out by ear
 const FLAT = 1.4; // metres from which on there is nothing left of it to be crushed
 const TOUCHES = 0.004; // metres from which on something is as good as touched
-/** m/s² that a passenger feels as a crash, and seconds of quiet after which it is over. */
-const CRASH = { from: 3 * 9.81, quiet: 0.25, longest: 6 };
+const STANDS = 0.8; // cosine of how far the ground may lean from the car's own way up for a wheel to stand on it
+/** m/s² that a passenger feels as a crash, and as a blow of something that it runs into, and seconds of quiet after which it is over. */
+const CRASH = { from: 3 * 9.81, blow: 0.4 * 9.81, quiet: 0.25, longest: 6 };
 const FRONT: PartName[] = ['bumper', 'valance', 'grille', 'lip'];
 const REAR: PartName[] = ['tail', 'apron', 'panel'];
 const SIDES: PartName[] = ['sill', 'wheel', 'door', 'belt'];
@@ -58,6 +60,7 @@ interface Touch {
 export class Shell extends Rigid {
   readonly skin: Skin;
   wreckage = new Wreckage();
+  private furrows: Furrows;
   private readonly clatter = new Clatter();
   sumpSplit = false;
   /** Whether the windscreen has burst. */
@@ -67,6 +70,8 @@ export class Shell extends Rigid {
   /** Metres that the place of each wheel has been pushed back and in, front left, front right, rear left and rear right. */
   readonly knocked = [0, 1, 2, 3].map(() => ({ back: 0, in: 0 }));
   touching = false;
+  /** Whether the wires of a fence hold it. */
+  private isCaught = false;
   crashed = false;
   /** The last crash, once it is over. */
   crash: Crash | null = null;
@@ -102,6 +107,7 @@ export class Shell extends Rigid {
     super();
     this.skin = new Skin(body, heightAboveRoad, ahead);
     this.places = new Float64Array(3 * this.skin.count);
+    this.furrows = new Furrows(this.skin.count);
   }
 
   // Estimated damped panel modes at 68, 420 and 3100 Hz. Excite them with changes in load and sliding work.
@@ -128,24 +134,30 @@ export class Shell extends Rigid {
     this.enter();
     this.impact = bump;
     this.scrape = 0;
-    this.touching = false;
+    this.touching = this.isCaught = false;
     solving.length = touches.length = 0;
     this.turn = 0;
     const [vx, vy, vz] = [self.vx, self.vy, self.vz];
     this.reachGround(road);
-    if (isRoute || this.wreckage.extra.length) this.reachThings(road, isRoute, dt);
+    const isOutside = isRoute || wreckage.extra.length > 0;
+    const onGround = touches.length;
+    if (isOutside) this.reachThings(road, isRoute, dt);
+    const meets = touches.length > onGround || this.isCaught;
     if (touches.length || solving.length) {
       this.bear(dt);
       for (const { contact } of touches) solving.push(contact);
       for (let round = 0; round < ROUNDS; round++) for (let i = 0; i < solving.length; i++) solving[i].solve();
       this.giveWay(dt);
+    }
+    // What it has thrown into the air falls down even if the car touches nothing any more.
+    if (isOutside && wreckage.struck.length) {
       wreckage.after(dt);
       this.listen();
-      if (this.touching) this.settle(dt);
     }
+    if (this.touching) this.settle(dt);
     this.knock = (self.vx - vx) * this.yx + (self.vy - vy) * this.yy + (self.vz - vz) * this.yz;
     this.leave();
-    this.write(Math.hypot(self.vx - vx, self.vy - vy, self.vz - vz) / dt, vx, vz, dt);
+    this.write(Math.hypot(self.vx - vx, self.vy - vy, self.vz - vz) / dt, meets, vx, vz, dt);
     this.drain(faults, dt);
     this.steps++;
   }
@@ -263,6 +275,8 @@ export class Shell extends Rigid {
       const wx = self.x + x * self.xx + y * self.yx + z * self.zx,
         wz = self.z + x * self.xz + y * self.yz + z * self.zz;
       road(wx, wz, ground);
+      // What pushes a wheel up is the business of its tyre, however flat that is.
+      if (skin.part[i] === 'wheel' && ground.nx * self.yx + ground.ny * self.yy + ground.nz * self.yz > STANDS) continue;
       const bears = BEARS[ground.surface];
       const depth = (ground.height - sunk[i] - wy) * ground.ny + radius[i];
       if (depth < -this.margin) {
@@ -525,7 +539,7 @@ export class Shell extends Rigid {
       this.solving.push(hold);
       fence.drag(strand, px, y, pz);
       if (!fence.push[0]) fence.hit(px, y, pz, -nx, 0, -nz);
-      this.touching = true;
+      this.touching = this.isCaught = true;
       this.scrape += 0.4;
     }
   }
@@ -562,6 +576,11 @@ export class Shell extends Rigid {
         skin.sunk[point] = Math.max(0, skin.sunk[point] - 0.25 * contact.slip * dt * (1 - Math.min(1, force / other)));
       }
       if (force <= 0) continue;
+      if (isGround) {
+        const isSoft = other < Infinity;
+        skin.rub(point, isSoft, contact.slip * dt, force * dt);
+        if (isSoft) this.furrows.dig(point, contact.x, contact.z, skin.radius[point], skin.sunk[point], this.steps);
+      }
       this.touching = true;
       if (force > 25000 || (this.record && force > 6000)) this.crashed = true;
       this.impact += force / 110000;
@@ -663,18 +682,20 @@ export class Shell extends Rigid {
 
   // What it was like
 
-  /** Keeps a record of a crash from the first blow until nothing more happens. `vx` and `vz` are how fast it was before this step. */
-  private write(felt: number, vx: number, vz: number, dt: number) {
+  /** Keeps a record of a crash from the first blow until nothing more happens. `vx` and `vz` are how fast it was before this step, and `meets` whether anything but the ground was in its way. */
+  private write(felt: number, meets: boolean, vx: number, vz: number, dt: number) {
     let { record } = this;
     if (!record) {
-      if (felt < CRASH.from || Math.hypot(vx, vz) < 1.5) return;
+      if (felt < (meets ? CRASH.blow : CRASH.from) || Math.hypot(vx, vz) < 1.5) return;
       record = this.record = { into: this.into, speed: Math.hypot(vx, vz), lost: 0, lasted: 0, peak: 0, crush: 0, roof: 0, glass: false, rolled: 0, time: 0, quiet: 0, vx, vz, felt: [0, 0, 0], turned: this.roll };
     }
     record.felt[this.steps % 3] = felt;
     record.peak = Math.max(record.peak, Math.min(...record.felt) / 9.81);
     record.time += dt;
-    record.quiet = felt > 9.81 ? 0 : record.quiet + dt;
-    if (felt > 9.81) {
+    // After a hard blow it doesn't matter any more how something drags along.
+    const isBlow = felt > (record.peak * 9.81 > CRASH.from ? 9.81 : CRASH.blow);
+    record.quiet = isBlow ? 0 : record.quiet + dt;
+    if (isBlow) {
       record.lasted = record.time;
       record.lost = record.speed - (this.vx * record.vx + this.vz * record.vz) / record.speed;
     }
@@ -689,9 +710,9 @@ export class Shell extends Rigid {
   /** What it pushes the hardest. */
   private get into(): Kind | 'ground' {
     let most = 0;
-    let into: Kind | 'ground' = 'ground';
+    let into: Kind | 'ground' = this.isCaught ? 'wires' : 'ground';
     for (const { contact, struck, isGround } of this.touches) {
-      if (contact.normal.sum <= most) continue;
+      if (contact.normal.sum <= most || (isGround && this.isCaught)) continue;
       most = contact.normal.sum;
       into = struck ? struck.thing.kind : isGround ? 'ground' : 'wall';
     }
@@ -705,11 +726,11 @@ export class Shell extends Rigid {
 
   // For the picture
 
-  /** What has happened to things since this was asked last, where those are that move, and how the body is bent now. */
-  tell(time: number): { hits: Hit[]; moves?: Moves; bent?: Bent; crash: Crash | null } {
+  /** What has happened to things since this was asked last, where those are that move, how the body is bent now, and what it has dug (furrows.ts). */
+  tell(time: number): { hits: Hit[]; moves?: Moves; bent?: Bent; dug?: Float32Array<ArrayBuffer>; crash: Crash | null } {
     const { crash, skin } = this;
     this.crash = null;
-    return { hits: this.wreckage.news(time), moves: this.wreckage.moves(), bent: skin.hasChanged ? skin.bend() : undefined, crash: crash && { ...crash, time } };
+    return { hits: this.wreckage.news(time), moves: this.wreckage.moves(), bent: skin.hasChanged ? skin.bend() : undefined, dug: this.furrows.news(), crash: crash && { ...crash, time } };
   }
 
   /** Goes on where another car has left all this behind. */
@@ -723,6 +744,7 @@ export class Shell extends Rigid {
     this.skin.repair();
     this.wreckage.clear();
     this.clatter.hush();
+    this.furrows = new Furrows(this.skin.count);
     this.sumpSplit = this.glassBroken = this.crashed = false;
     this.record = this.crash = null;
     Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });

@@ -6,10 +6,9 @@ import { blend, Sight, WIDTH } from '../sim/sight';
 import type { Trial } from '../sim/trial';
 import type { Controls, Faults } from '../sim/types';
 import { type Bent, type Crash, type Hit, Whereabouts } from '../sim/wreck';
-import type { Wishes } from './driver';
 import { type Muffle, NOTHING_BETWEEN } from './muffles';
-import { type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RATE, type Start } from './orders';
-import { Countryside } from './place';
+import { type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RATE, type Start, type Wishes } from './orders';
+import { type Around, Countryside } from './place';
 // oxlint-disable-next-line import/default
 import speakerModule from './speaker.worklet.ts?worker&url';
 
@@ -37,13 +36,15 @@ export class RunningCar {
   /** Something beside the road has been hit (sim/wreck.ts), or for null all of it stands again. */
   onHit: (hit: Hit | null) => void = () => {};
   onCrash: (crash: Crash) => void = () => {};
+  /** The body has dug into soft ground (sim/furrows.ts). */
+  onDug: (strokes: Float32Array) => void = () => {};
   onFilm: (film: Film) => void = () => {};
   /** How far crashes have pushed the body out of its shape, as far as one sees it already. Null while it is straight. */
   bent: Bent | null = null;
   /** Where the things are that a crash has moved. */
   readonly whereabouts = new Whereabouts();
   /** What has happened that is not to be seen yet, the oldest first. */
-  private readonly events: Extract<News, { about: 'hit' | 'bent' | 'crash' }>[] = [];
+  private readonly events: Extract<News, { about: 'hit' | 'bent' | 'dug' | 'crash' }>[] = [];
   /** What comes out of the thread, the oldest first. */
   private readonly looks: Extract<News, { about: 'look' }>[] = [];
   private readonly row = new Float32Array(WIDTH);
@@ -109,9 +110,10 @@ export class RunningCar {
     if (moves) this.whereabouts.pass(moves);
   }
 
-  private happen(news: Extract<News, { about: 'hit' | 'bent' | 'crash' }>) {
+  private happen(news: Extract<News, { about: 'hit' | 'bent' | 'dug' | 'crash' }>) {
     if (news.about === 'bent') this.bent = news.bent.some(Boolean) ? news.bent : null;
     else if (news.about === 'crash') this.onCrash(news.crash);
+    else if (news.about === 'dug') this.onDug(news.dug);
     else {
       if (!news.hit) this.whereabouts.clear();
       this.onHit(news.hit);
@@ -172,9 +174,9 @@ export class RunningCar {
     this.ears?.setVolume(volume);
   }
 
-  /** Where on the road the car is, for what else one hears there. Null is the workshop. */
-  surroundings(station: number | null, left = 0, speed = 0, cabin = false) {
-    this.ears?.place.hear(station, left, speed, cabin);
+  /** What lies beside the car, for what else one hears there. Null is the workshop. */
+  surroundings(around: Around | null, speed = 0, cabin = false) {
+    this.ears?.place.hear(around, speed, cabin);
   }
 
   /** Where the ears are in the car, and which way they face. */

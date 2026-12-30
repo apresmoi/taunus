@@ -32,6 +32,8 @@ import {
 } from 'three';
 import { type Bent, KNOTS } from '../../sim/wreck';
 import { CORNERS, fold, unfold } from '../look/corners';
+import { DAMAGE, DIVISOR } from '../look/folds';
+import type { Mounts } from './crush';
 import type { Casters, Light } from '../look/light';
 import { type Extra, type Look, makeSurface, NUMBERS, numbersOf, PLAIN } from '../look/surface';
 import { type Batch, FAR, MID, type Shape } from './pack';
@@ -42,6 +44,7 @@ export type Pass = 'off' | 'solid' | 'clear' | 'veil';
 const PASSES = ['off', 'solid', 'clear', 'veil'] as const;
 const [OFF, SOLID, CLEAR, VEIL] = [0, 1, 2, 3];
 
+const STRIDE = 20; // four texels for the placement and a fifth for the dimensions and fracture of the piece
 const EXACT = 1.4; // pixels by which a shape may be off on the screen
 const BAND = 0.35; // metres of depth within which the order does not matter
 const NEAR = 1.5; // metres from the eye within which everything is drawn, also what should be hidden
@@ -134,7 +137,12 @@ export class Crowd {
   private readonly many: number;
   private readonly homes: DataTexture;
   private readonly looks: DataTexture;
-  private readonly crumpled = new Data3DTexture(new Uint16Array(4 * KNOTS.across * KNOTS.up * KNOTS.along), KNOTS.across, KNOTS.up, KNOTS.along);
+  /** How far each knot has been pushed and how much shorter that makes the sheets, and behind all of them the earth and the scratches there. */
+  private readonly crumpled = new Data3DTexture(new Uint16Array(4 * KNOTS.across * KNOTS.up * 2 * KNOTS.along), KNOTS.across, KNOTS.up, 2 * KNOTS.along);
+  private readonly low = new Vector3();
+  private readonly high = new Vector3();
+  private readonly missing: Uint8Array;
+  private readonly kinds: Uint8Array;
   private readonly passes: Uint8Array;
   private readonly edged: Uint8Array;
   private readonly sawn: Uint8Array;
@@ -161,10 +169,12 @@ export class Crowd {
     this.many = options.shapes.length;
     // Four rows for the tyres, and one that says how far a crash has pushed the engine back.
     const rows = this.many + 4 + 1;
-    this.homes = new DataTexture(new Float32Array(rows * 16), 4, rows, RGBAFormat, FloatType);
+    this.homes = new DataTexture(new Float32Array(rows * STRIDE), STRIDE / 4, rows, RGBAFormat, FloatType);
     this.looks = new DataTexture(new Uint16Array(this.many * NUMBERS * 4), NUMBERS, this.many, RGBAFormat, HalfFloatType);
     Object.assign(this.crumpled, { format: RGBAFormat, type: HalfFloatType, minFilter: LinearFilter, magFilter: LinearFilter, needsUpdate: true });
     this.rows = { homes: { value: this.homes }, looks: { value: this.looks }, bend: { value: this.crumpled } };
+    this.missing = new Uint8Array(this.many);
+    this.kinds = new Uint8Array(this.many);
     this.passes = new Uint8Array(this.many);
     this.edged = new Uint8Array(this.many);
     this.sawn = new Uint8Array(this.many);
@@ -172,7 +182,9 @@ export class Crowd {
     this.where = options.errors.map(() => new Array(this.many));
     for (let piece = 0; piece < this.many; piece++) {
       const { step, half } = this.shapeOf(piece);
-      this.homes.image.data![piece * 16 + 15] = step;
+      this.homes.image.data![piece * STRIDE + 15] = step;
+      this.homes.image.data![piece * STRIDE + 16] = Math.max(half[0], half[2]);
+      this.homes.image.data![piece * STRIDE + 17] = half[1];
       this.balls[piece * 4 + 3] = Math.hypot(...half);
       this.dress(piece, 'off', PLAIN);
     }
@@ -269,20 +281,31 @@ export class Crowd {
   }
 
   /** Bends the body as a crash has left it, and puts the engine so many metres back. Null is straight. */
-  setBent(bent: Bent | null, engine: number) {
+  setBent(bent: Bent | null, mounts: Mounts) {
     const knots = this.crumpled.image.data as Uint16Array;
-    knots.fill(0);
-    if (bent) for (let i = 0; i < bent.length; i++) knots[4 * Math.floor(i / 3) + (i % 3)] = DataUtils.toHalfFloat(bent[i] / 1000);
+    if (bent) fillKnots(knots, bent, this.low, this.high);
+    else knots.fill(0);
     this.crumpled.needsUpdate = true;
     const rows = this.homes.image.data as Float32Array;
-    rows[rows.length - 16] = engine;
+    rows[rows.length - STRIDE] = mounts.engine;
+    rows[rows.length - STRIDE + 1] = mounts.front;
+    rows[rows.length - STRIDE + 2] = mounts.rear;
     this.homes.needsUpdate = true;
     this.setExtra('DAMAGED', bent !== null);
   }
 
+  fracture(piece: number, depth: number, time: number, missing: boolean) {
+    const rows = this.homes.image.data!;
+    rows[piece * STRIDE + 18] = depth;
+    rows[piece * STRIDE + 19] = time;
+    this.missing[piece] = Number(missing);
+    this.homes.needsUpdate = true;
+  }
+
   // Negative fractions leave the tyre row numbers free. As on a tyre the matrix gives the step.
   setDamage(piece: number, kind: number) {
-    this.homes.image.data![piece * 16 + 15] = kind ? -kind / 8 : this.shapeOf(piece).step;
+    this.kinds[piece] = kind;
+    this.homes.image.data![piece * STRIDE + 15] = kind ? -kind / DIVISOR : this.shapeOf(piece).step;
   }
 
   /** Says how the tyre of a wheel stands on the road, in 16 numbers that the shaders read. Null is a round one again. */
@@ -290,8 +313,8 @@ export class Crowd {
     const rows = this.homes.image.data as Float32Array;
     // They are in one of the last four rows. A negative step says in which.
     const row = this.many + wheel;
-    rows[piece * 16 + 15] = numbers ? -row : this.shapeOf(piece).step;
-    if (numbers) rows.set(numbers, row * 16);
+    rows[piece * STRIDE + 15] = numbers ? -row : this.shapeOf(piece).step;
+    if (numbers) rows.set(numbers, row * STRIDE);
     this.homes.needsUpdate = true;
   }
 
@@ -299,7 +322,7 @@ export class Crowd {
   place(piece: number, { elements: m }: Matrix4) {
     const { middle: [x, y, z], step } = this.shapeOf(piece);
     const rows = this.homes.image.data as Float32Array;
-    const at = piece * 16;
+    const at = piece * STRIDE;
     for (let row = 0; row < 3; row++) {
       rows[at + row * 4] = m[row] * step;
       rows[at + row * 4 + 1] = m[row + 4] * step;
@@ -312,7 +335,7 @@ export class Crowd {
   /** Says where in the resting car the frame of a piece begins, so that its relief and its stripes know. */
   setRest(piece: number, at: Vector3) {
     const { middle: [x, y, z] } = this.shapeOf(piece);
-    (this.homes.image.data as Float32Array).set([x + at.x, y + at.y, z + at.z], piece * 16 + 12);
+    (this.homes.image.data as Float32Array).set([x + at.x, y + at.y, z + at.z], piece * STRIDE + 12);
     this.homes.needsUpdate = true;
   }
 
@@ -347,7 +370,7 @@ export class Crowd {
   }
 
   passOf(piece: number): Pass {
-    return PASSES[this.passes[piece]];
+    return this.missing[piece] ? 'off' : PASSES[this.passes[piece]];
   }
 
   private readonly solids: { piece: number; bunch: Bunch; away: number }[] = [];
@@ -365,31 +388,42 @@ export class Crowd {
     this.wanted.clear();
     const seenThrough: { piece: number; bunch: Bunch; away: number }[] = [];
     const isHidden = this.hiding(new Vector3().setFromMatrixPosition(camera.matrixWorld));
+    const damaged = this.has('DAMAGED');
     this.solids.length = 0;
     for (let piece = 0; piece < this.many; piece++) {
       const pass = passes[piece];
-      if (pass === OFF || (pass === SOLID && this.fromSeat && !this.fromSeat[piece])) continue;
+      if (this.missing[piece] || pass === OFF || (pass === SOLID && this.fromSeat && !this.fromSeat[piece])) continue;
       const at = piece * 4;
       ball.center.fromArray(balls, at);
-      ball.radius = balls[at + 3];
+      const kind = this.kinds[piece];
+      const radius = balls[at + 3];
+      // Only open up what a displaced sheet may have uncovered. Keep the other end at its usual detail.
+      const near = damaged && balls[at] + radius >= this.low.x && balls[at] - radius <= this.high.x
+        && balls[at + 1] + radius >= this.low.y && balls[at + 1] - radius <= this.high.y
+        && balls[at + 2] + radius >= this.low.z && balls[at + 2] - radius <= this.high.z;
+      const sheet = near && shapes[piece].share === 0 && kind > 0 && kind !== DAMAGE.engine && kind !== DAMAGE.inside;
+      ball.radius = radius + (near ? .95 : 0);
       if (!frustum.intersectsSphere(ball)) continue;
       const away = Math.hypot(balls[at] - eye[12], balls[at + 1] - eye[13], balls[at + 2] - eye[14]);
-      if (away > NEAR + ball.radius && isHidden(piece, ball.center)) continue;
+      if (!near && away > NEAR + ball.radius && isHidden(piece, ball.center)) continue;
       const middle = this.readyAt(MID, piece) ?? this.readyAt(FAR, piece);
       if (this.edged[piece]) this.where[MID][piece]?.edges?.add(piece - this.where[MID][piece]!.start);
+      const finest = errors.length - 1;
+      if (sheet && !this.where[finest][piece]) this.wanted.add(`${finest} ${shapes[piece].share}`);
       if (pass === VEIL) middle?.runs[2].add(piece - middle.start);
       else if (pass === CLEAR) {
-        if (middle) seenThrough.push({ piece, bunch: middle, away });
+        const glass = (sheet && this.readyAt(finest, piece)) || middle;
+        if (glass) seenThrough.push({ piece, bunch: glass, away });
       } else {
-        const pixel = Math.max(away - ball.radius, camera.near) / focal; // metres
+        const pixel = Math.max(away - radius, camera.near) / focal; // metres
         let level = errors.findIndex((error) => error <= pixel * EXACT);
-        if (level < 0) level = errors.length - 1;
+        if (level < 0 || sheet) level = finest;
         // The paint on its cut has to fit to it, and is found on this one.
         if (this.sawn[piece]) level = MID;
         if (!this.where[level][piece]) this.wanted.add(`${level} ${shapes[piece].share}`);
         let bunch = this.readyAt(level, piece);
         while (!bunch && level > FAR) bunch = this.readyAt(--level, piece);
-        if (bunch) this.solids.push({ piece, bunch, away: away - ball.radius });
+        if (bunch) this.solids.push({ piece, bunch, away: away - radius });
       }
     }
     // What is nearer hides more, so it comes first: nothing is painted twice. Beside each other they are drawn in one go.
@@ -410,7 +444,7 @@ export class Crowd {
     const meshes = this.bunches.flatMap(({ casting, start, batch }) => {
       if (!casting) return [];
       casting.clear();
-      for (let own = 0; own < batch.triangles.firstPlace.length - 1; own++) if (passes[start + own] === SOLID) casting.add(own);
+      for (let own = 0; own < batch.triangles.firstPlace.length - 1; own++) if (!this.missing[start + own] && passes[start + own] === SOLID) casting.add(own);
       casting.finish();
       return casting.many ? [casting.object] : [];
     });
@@ -479,7 +513,7 @@ export class Crowd {
     const drawn = new Set<Bunch>();
     for (const { runs: [solid] } of this.bunches) solid.clear();
     for (let piece = 0; piece < this.many; piece++) {
-      const bunch = passes[piece] === SOLID && (!onlySawn || sawn[piece]) ? (this.readyAt(MID, piece) ?? this.readyAt(FAR, piece)) : undefined;
+      const bunch = !this.missing[piece] && passes[piece] === SOLID && (!onlySawn || sawn[piece]) ? (this.readyAt(MID, piece) ?? this.readyAt(FAR, piece)) : undefined;
       if (!bunch) continue;
       bunch.runs[0].add(piece - bunch.start);
       drawn.add(bunch);
@@ -521,4 +555,37 @@ function sharing({ attributes, index }: BufferGeometry): BufferGeometry {
   Object.assign(other.attributes, attributes);
   other.boundingSphere = new Sphere(new Vector3(), Infinity);
   return index ? other.setIndex(index) : other;
+}
+
+// The diagonal strains in the material axes pick up a buckle even just outside the contact patch.
+// At the edge of the lattice take a one-sided difference. Travel is stored in millimetres.
+function fillKnots(knots: Uint16Array, bent: Bent, low: Vector3, high: Vector3) {
+  const { across, up, along, step } = KNOTS;
+  low.set(across, up, along);
+  high.set(0, 0, 0);
+  knots.fill(0);
+  const row = across * 3, layer = up * row;
+  for (let z = 0, at = 0, out = 0; z < along; z++)
+    for (let y = 0; y < up; y++)
+      for (let x = 0; x < across; x++, at += 3, out += 4) {
+        const travel = Math.abs(bent[at]) + Math.abs(bent[at + 1]) + Math.abs(bent[at + 2]);
+        if (!travel) continue;
+        if (travel > 6) {
+          low.set(Math.min(low.x, x), Math.min(low.y, y), Math.min(low.z, z));
+          high.set(Math.max(high.x, x), Math.max(high.y, y), Math.max(high.z, z));
+        }
+        const width = bent[at - (x ? 3 : 0)] - bent[at + (x < across - 1 ? 3 : 0)];
+        const height = bent[at + 1 - (y ? row : 0)] - bent[at + 1 + (y < up - 1 ? row : 0)];
+        const length = bent[at + 2 - (z ? layer : 0)] - bent[at + 2 + (z < along - 1 ? layer : 0)];
+        knots[out] = DataUtils.toHalfFloat(bent[at] * .001);
+        knots[out + 1] = DataUtils.toHalfFloat(bent[at + 1] * .001);
+        knots[out + 2] = DataUtils.toHalfFloat(bent[at + 2] * .001);
+        knots[out + 3] = DataUtils.toHalfFloat(Math.max(0, width, height, length) / (2000 * step));
+      }
+  const many = across * up * along;
+  for (let knot = 0; knot < many; knot++)
+    for (const of of [0, 1]) knots[4 * (many + knot) + of] = DataUtils.toHalfFloat(bent[3 * many + 2 * knot + of] / 1000);
+  const origin = new Vector3(...KNOTS.from);
+  low.multiplyScalar(step).add(origin).addScalar(-step);
+  high.multiplyScalar(step).add(origin).addScalar(step);
 }

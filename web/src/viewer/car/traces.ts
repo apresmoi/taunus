@@ -2,7 +2,8 @@
 // fixed in world space even if the car slides sideways, turns back or changes camera.
 import { Euler, Group, Vector3 } from 'three';
 import { halfTrack, wheelbase } from '../../sim/cars';
-import { landAt, surfaceAt } from '../../sim/land';
+import { STROKE } from '../../sim/furrows';
+import { landAt } from '../../sim/land';
 import { along } from '../../sim/road';
 import type { Sight } from '../../sim/sight';
 import { isLoose, SURFACES } from '../../sim/tyre';
@@ -20,6 +21,10 @@ export class Traces {
   private readonly previous = Array.from({ length: 4 }, () => ({
     x: 0, z: 0, travel: 0, carried: 0, depth: 0, loaded: false, spinning: false,
   }));
+  /** Where the body has dug the deepest since the last picture. */
+  private readonly dug = { x: 0, z: 0, depth: 0 };
+  /** Where the body was in the last picture. */
+  private readonly body = { x: 0, z: 0 };
   private time = -1;
   private placed = -1;
 
@@ -39,13 +44,13 @@ export class Traces {
     }
   }
 
-  /** World coordinates in metres, heading in radians from +Z towards +X. */
-  furrow(x: number, z: number, width: number, depth: number, heading: number, length = 0.48) {
-    if (width <= 0 || depth <= 0 || length <= 0) return;
-    const here = along(x, z);
-    if (!isLoose(surfaceAt(here.metres, here.left))) return;
-    const dx = Math.sin(heading) * length / 2, dz = Math.cos(heading) * length / 2;
-    this.world.prints.add({ x: x - dx, z: z - dz, endX: x + dx, endZ: z + dz, width, depth, slip: 1, travel: 0, body: true });
+  /** What the body has dug into soft ground by now (sim/furrows.ts). Earth flies where that is the deepest. */
+  dig(strokes: Float32Array) {
+    for (let i = 0; i < strokes.length; i += STROKE) {
+      const [x, z, endX, endZ, width, depth] = strokes.subarray(i, i + STROKE);
+      this.world.prints.add({ x, z, endX, endZ, width, depth, slip: 1, travel: 0, body: true });
+      if (depth > this.dug.depth) Object.assign(this.dug, { x: endX, z: endZ, depth });
+    }
   }
 
   follow(sight: Sight) {
@@ -58,6 +63,7 @@ export class Traces {
     const bodyX = sight.get('x'), bodyZ = sight.get('z');
     const { prints } = this.world;
     prints.move(bodyX, bodyZ);
+    this.throwEarth(time, elapsed, bodyX, bodyZ);
     this.orientation.set(-sight.get('pitch'), yaw, sight.get('roll'));
     for (let i = 0; i < 4; i++) {
       const last = this.previous[i];
@@ -66,8 +72,9 @@ export class Traces {
         last.loaded = last.spinning = false;
         continue;
       }
-      const left = i % 2 ? -halfTrack : halfTrack;
-      const ahead = (i < 2 ? 0.5 : -0.5) * wheelbase;
+      // A crash may have pushed the wheel back and in.
+      const left = (i % 2 ? -1 : 1) * (halfTrack - sight.get('wheelIn', i));
+      const ahead = (i < 2 ? 0.5 : -0.5) * wheelbase - sight.get('wheelBack', i);
       this.point.set(left, sight.get('wheelTravel', i), ahead).applyEuler(this.orientation);
       const x = bodyX + this.point.x, z = bodyZ + this.point.z;
       const length = Math.hypot(x - last.x, z - last.z);
@@ -120,6 +127,23 @@ export class Traces {
     }
     this.dust.update(time);
     this.time = time;
+  }
+
+  /** The body flings up the earth that it ploughs through, and dust where that is dry. */
+  private throwEarth(time: number, elapsed: number, x: number, z: number) {
+    const { body, dug, dust } = this;
+    const speed = elapsed <= .3 ? Math.hypot(x - body.x, z - body.z) / elapsed : 0;
+    if (dug.depth && speed > 1.2 && speed < 90) {
+      const heading = Math.atan2(x - body.x, z - body.z);
+      const here = along(dug.x, dug.z);
+      const strength = Math.min(1, speed / 9) * Math.min(1, dug.depth / .05);
+      dust.throwFrom(4, time, elapsed, dug.x, here.y, dug.z, heading, speed, true, strength, -.62, true);
+      const dry = Math.min(1, Math.max(0, (.42 - landAt(here.metres).damp) / .26));
+      if (dry * strength > .045) dust.throwFrom(5, time, elapsed, dug.x, here.y, dug.z, heading, speed, true, dry * strength, 0, false);
+    }
+    body.x = x;
+    body.z = z;
+    dug.depth = 0;
   }
 
   dispose() {

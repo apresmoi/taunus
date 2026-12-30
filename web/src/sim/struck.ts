@@ -334,7 +334,9 @@ export class Parked extends Struck {
     const [width, , depth] = this.half;
     const isEnd = Math.abs(lz) / depth > Math.abs(lx) / width;
     const side = isEnd ? (lz > 0 ? 0 : 1) : lx > 0 ? 2 : 3;
-    this.dented[side] = Math.min(isEnd ? 0.7 : 0.45, this.dented[side] + deeper);
+    const before = this.dented[side];
+    this.dented[side] = Math.min(isEnd ? 0.7 : 0.45, before + deeper);
+    if (this.dented[side] !== before) this.news = true;
     const [front, back, left, right] = this.dented;
     const { from, to } = this.shapes[0];
     from[0] = width - (left + right) / 2;

@@ -9,8 +9,11 @@ import {
   ShaderMaterial,
   Vector3,
 } from 'three';
-import { position, profile } from '../../sim/road';
-import { cattleAngle } from '../../sim/scenery';
+import { along, position, profile } from '../../sim/road';
+import { cattleAngle, type Obstacle } from '../../sim/scenery';
+import { nameOf } from '../../sim/wreck';
+import type { Damage } from './damage';
+import { fit, skeletons } from './cattle/joints';
 import { contactShadow, pasture } from './cattle/pasture';
 import { loadCattle } from './cattle/load';
 import { fragmentShader, vertexShader } from './cattle/shaders';
@@ -19,19 +22,22 @@ export interface Animal {
   station: number;
   left: number;
   index: number;
+  size: number;
 }
 
 // Sizes, temperaments and reaction distances are estimates. Positions and resting poses
 // must agree with the collision boxes in scenery.ts.
-export function herd(animals: Animal[], phone: boolean) {
+export function herd(animals: Animal[], phone: boolean, damage: Damage) {
   const group = new Group();
   const controller = new AbortController();
   const meshes: InstancedMesh<BufferGeometry, ShaderMaterial>[] = [];
-  const shade = contactShadow(animals.length);
+  const capacity = animals.length + 1;
+  const bones = skeletons(capacity);
+  const shade = contactShadow(capacity);
   group.add(shade);
   const matrix = new Matrix4();
   const scale = new Vector3();
-  const cattle = animals.map(({ station, left, index }) => {
+  const cattle = animals.map(({ station, left, index, size }) => {
     const { x, z, heading } = position(station, left);
     const foot = new Vector3(x, profile(station, left) - 0.025, z);
     const angle = heading - Math.PI / 2 + cattleAngle(index);
@@ -39,15 +45,16 @@ export function herd(animals: Animal[], phone: boolean) {
     const seed = station * 3.7;
     // Black Angus, careta, red Angus, Hereford, pied red and Holando.
     const breed = station > 1000 && index % 4 === 1 ? 5 : [0, 3, 1, 2, 0, 4, 3][index % 7];
-    return { foot, angle, index, down, seed, breed, heading, size: index === 6 || index === 4 ? 1 : 0.96 + 0.07 * Math.sin(seed) };
+    return { name: nameOf('cow', station, left), foot, angle, index, down, seed, breed, heading, size };
   });
-  // Keep calves with the closest standing adults, on the same collision sites.
-  for (const animal of cattle) {
-    if (animal.index === 6 || animal.index === 4 || animal.down) continue;
-    const mother = cattle.find(other =>
-      other.index < animal.index && !other.down && other.size > 0.8 && other.foot.distanceTo(animal.foot) < 3.8,
-    );
-    if (mother) animal.size *= 0.69;
+  let crossing = 0;
+  function stage(thing?: Obstacle) {
+    crossing = 1.6;
+    cattle.length = animals.length;
+    if (!thing) return;
+    const { name, x, z, bottom, sine, cosine } = thing;
+    const angle = Math.atan2(-cosine, sine);
+    cattle.push({ name, foot: new Vector3(x, bottom, z), angle, heading: angle, index: 5, down: false, seed: 17, breed: 3, size: 1 });
   }
   let car: Vector3;
   let fittings: BufferGeometry | undefined;
@@ -75,6 +82,7 @@ export function herd(animals: Animal[], phone: boolean) {
         vertexShader, fragmentShader,
         defines: distant ? { DISTANT: 1 } : {},
         uniforms: {
+          bones: { value: bones.texture },
           sun: light.sun, eye: light.eye, panorama: light.panorama, sunMatrix: light.sunMatrix,
           depthMap: { value: null }, casting: { value: false },
           ...Object.fromEntries(Object.entries(assets.textures).map(([name, value]) => [name, { value }])),
@@ -82,7 +90,11 @@ export function herd(animals: Animal[], phone: boolean) {
       });
       // The rigid terrain caster cannot read the pose texture.
       material.allowOverride = false;
-      const mesh = new InstancedMesh(shape, material, animals.length);
+      if (!distant) {
+        fit(shape);
+        shape.setAttribute('body', new InstancedBufferAttribute(new Float32Array(capacity * 4), 4));
+      }
+      const mesh = new InstancedMesh(shape, material, capacity);
       mesh.onBeforeRender = (_, scene) => {
         const casting = !!scene.overrideMaterial;
         material.uniforms.casting.value = casting;
@@ -90,13 +102,13 @@ export function herd(animals: Animal[], phone: boolean) {
       };
       mesh.frustumCulled = false;
       mesh.visible = false;
-      shape.setAttribute('movement', new InstancedBufferAttribute(new Float32Array(animals.length * 4), 4));
-      shape.setAttribute('variety', new InstancedBufferAttribute(new Float32Array(animals.length * 4), 4));
+      shape.setAttribute('movement', new InstancedBufferAttribute(new Float32Array(capacity * 4), 4));
+      shape.setAttribute('variety', new InstancedBufferAttribute(new Float32Array(capacity * 4), 4));
       meshes.push(mesh);
       group.add(mesh);
     }
   }
-  void prepare().catch(error => {
+  const ready = prepare().catch(error => {
     if (!controller.signal.aborted) console.warn(error);
   });
 
@@ -104,12 +116,19 @@ export function herd(animals: Animal[], phone: boolean) {
     if (!loaded) return;
     shade.count = 0;
     for (const mesh of meshes) mesh.count = 0;
-    for (const { foot, angle, index, down, seed, breed, heading, size } of cattle) {
-      const distance = foot.distanceTo(eye);
+    for (let row = 0; row < cattle.length; row++) {
+      const { name, foot, angle, index, down, seed, breed, heading, size } = cattle[row];
+      const hit = damage.hits.get(name);
+      const rump = hit && damage.places.get(name + '#0');
+      const elapsed = hit ? Math.max(0, damage.time - hit.time) : 0;
+      const settle = Math.min(1, elapsed / (down ? 0.16 : 0.085));
+      const trial = row === animals.length;
+      const centre = rump ? new Vector3().fromArray(rump) : foot;
+      const distance = centre.distanceTo(eye);
       if (distance > 395) continue;
-      const distant = distance > (phone ? 65 : 105);
+      const distant = !rump && distance > (phone ? 65 : 105);
       const mesh = meshes[distant ? 2 : distance < (phone ? 13 : 32) ? 0 : 1];
-      const phase = seconds * (1 + 0.13 * Math.cos(seed)) + seed;
+      const phase = (trial ? damage.time : seconds) * (1 + 0.13 * Math.cos(seed)) + seed;
       const bearing = Math.atan2(eye.x - foot.x, eye.z - foot.z);
       const proximity = Math.hypot(car.x - foot.x, car.y - foot.z);
       const alert = Math.max(0, Math.min(1, (24 + 3 * Math.sin(seed) - proximity) / 9));
@@ -121,28 +140,46 @@ export function herd(animals: Animal[], phone: boolean) {
       const cycle = moment < 6 ? moment : moment < 42 ? 6 + (moment - 6) * 20 / 36 : moment - 16;
       let turn = alert * 0.73 * Math.cos(towards - angle);
       let frame = grazing ? cycle : 39.5 - 7.5 * Math.cos(phase * 0.18);
-      if (drinking) {
+      if (trial) {
+        frame = 3.6 * (1 - alert);
+        turn = -0.62 * alert;
+      } else if (drinking) {
         frame = 3.61 + 0.11 * Math.sin(phase * 2);
         turn = 0;
       } else if (rubbing) {
         frame = 33 + 1.3 * Math.sin(phase * 3);
         turn = 0.26 + 0.15 * Math.cos(phase * 3);
       }
+      // Stop at the collision body's stance, without backing up when the car passes by.
+      if (trial) crossing = Math.min(crossing, Math.max(0, (proximity - 4) * 0.048));
       const movement = mesh.geometry.attributes.movement;
       if (distant) {
         const view = Math.round((bearing - angle) * 8 / Math.PI + 32) % 16;
         movement.setXYZW(mesh.count, view, down ? 2 : frame > 5 && frame < 26 ? 1 : 0, 0, 0);
-      } else movement.setXYZW(mesh.count, frame, phase, turn, Number(down));
-      const step = down || rubbing || drinking ? 0 : alert;
+      } else movement.setXYZW(mesh.count, frame, phase, turn, trial ? -crossing : Number(down));
+      const step = trial || down || rubbing || drinking ? 0 : alert;
       mesh.geometry.attributes.variety.setXYZW(mesh.count, breed, 1 + 0.16 * Math.sin(seed * 2), step, index === 0 ? 1 : size < 0.8 ? -1 : 0);
-      const retreat = 0.35 * step;
-      matrix.makeRotationY(distant ? bearing : angle)
-        .scale(scale.set(size, size * (1 + 0.035 * Math.cos(seed)), size * (index === 0 ? 1.28 : 1)))
-        .setPosition(foot.x + retreat * Math.cos(heading), foot.y, foot.z - retreat * Math.sin(heading));
+      const retreat = trial ? -crossing : 0.35 * step;
+      const dx = retreat * Math.cos(heading), dz = -retreat * Math.sin(heading);
+      const body = mesh.geometry.attributes.body;
+      const ground = rump ? along(centre.x, centre.z).y : foot.y + 0.025;
+      if (rump) {
+        if (centre.y - ground < size * 0.45 && elapsed > 0.14) damage.land(hit, centre);
+        bones.set(row, name, size, centre, damage.places);
+        body.setXYZW(mesh.count, row + 1, settle, size, ground - centre.y);
+        matrix.makeTranslation(centre.x + dx * (1 - settle), centre.y, centre.z + dz * (1 - settle));
+      } else {
+        body?.setXYZW(mesh.count, 0, 0, 0, 0);
+        matrix.makeRotationY(distant ? bearing : angle)
+          .scale(scale.set(size, size * (trial ? 1 : 1 + 0.035 * Math.cos(seed)), size * (index === 0 ? 1.28 : 1)))
+          .setPosition(foot.x + dx, foot.y, foot.z + dz);
+      }
       mesh.setMatrixAt(mesh.count++, matrix);
-      if (distance < 155) {
-        matrix.makeRotationY(angle).scale(scale.setScalar(size))
-          .setPosition(foot.x + retreat * Math.cos(heading), foot.y + 0.043, foot.z - retreat * Math.sin(heading));
+      if (distance < 155 && (!rump || centre.y - ground < size * 1.22)) {
+        const chest = rump && damage.places.get(name + '#2');
+        const direction = chest ? Math.atan2(centre.z - chest[2], chest[0] - centre.x) : angle;
+        matrix.makeRotationY(direction).scale(scale.setScalar(size))
+          .setPosition(centre.x + (rump ? 0 : dx), ground + 0.018, centre.z + (rump ? 0 : dz));
         shade.setMatrixAt(shade.count++, matrix);
       }
     }
@@ -152,12 +189,14 @@ export function herd(animals: Animal[], phone: boolean) {
       mesh.instanceMatrix.needsUpdate = true;
       mesh.geometry.attributes.movement.needsUpdate = true;
       mesh.geometry.attributes.variety.needsUpdate = true;
+      if (mesh.geometry.attributes.body) mesh.geometry.attributes.body.needsUpdate = true;
     }
   }
   return {
-    group, update,
+    group, update, stage, ready,
     dispose() {
       controller.abort();
+      bones.texture.dispose();
       loaded?.dispose();
       fittings?.dispose();
       shade.dispose();

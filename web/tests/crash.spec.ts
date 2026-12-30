@@ -3,7 +3,9 @@
 
 import { expect, test } from '@playwright/test';
 import { crash, type Run, stray, thing } from '../src/sim/bench/crash';
-import { nameOf } from '../src/sim/wreck';
+import { level, type Road } from '../src/sim/car';
+import { STROKE } from '../src/sim/furrows';
+import { nameOf, rubbedAt } from '../src/sim/wreck';
 
 const wall = (across = 0, width = 8) => thing('wall', 6, across, 1, width, 2.5);
 const cow = (turn = Math.PI / 2) => thing('cow', 6, 0, 1.88, 0.82, 1.39, turn);
@@ -62,11 +64,44 @@ test('a thin tree breaks, and a thick one stops the car', () => {
   const thin = crash(80, [thing('tree', 6, 0, 0.15, 0.15, 7)]);
   expect(thin.car.wreckage.struck[0].how).toBe('broken');
   expect(thin.after).toBeGreaterThan(0.8 * thin.before);
+  // The trunk comes down although the car is far away by then.
+  expect(thin.car.wreckage.struck[0].pieces[0].solid.y).toBeLessThan(0.8);
   const thick = crash(60, [thing('tree', 6, 0, 0.4, 0.4, 13)]);
   expect(thick.car.wreckage.struck[0].how).toBe('shaken');
-  expect(thick.after).toBeLessThan(0);
+  expect(thick.crash!.lost).toBeGreaterThan(thick.before);
+  expect(Math.abs(thick.after)).toBeLessThan(1);
   isCalm(thin);
   isCalm(thick);
+});
+
+test('the body draws furrows through earth, which stays on it, and tarmac scratches it', () => {
+  const slide = (surface: 'grass' | 'asphalt') => {
+    const road: Road = (x, z, ground) => {
+      level(x, z, ground);
+      ground.surface = surface;
+    };
+    const { car } = crash(50, [], { road, seconds: 3, tumbles: 8 });
+    const { dug = new Float32Array(), bent } = car.tell(3);
+    return { car, dug, roof: rubbedAt(bent!, 0.45, 1.35, 0.1) };
+  };
+  const { car, dug, roof } = slide('grass');
+  expect(dug.length).toBeGreaterThan(20 * STROKE);
+  let farthest = 0;
+  for (let i = 0; i < dug.length; i += STROKE) {
+    const [x, z, endX, endZ, width, depth] = dug.subarray(i, i + STROKE);
+    expect(Math.hypot(endX - x, endZ - z)).toBeLessThan(0.7);
+    expect(width).toBeLessThan(0.35);
+    expect(depth).toBeLessThan(0.3);
+    farthest = Math.max(farthest, endZ);
+  }
+  // It has dug up to where it lies now.
+  expect(Math.abs(farthest - car.z)).toBeLessThan(2.8);
+  expect(roof[0]).toBeGreaterThan(0.2);
+  expect(roof[1]).toBe(0);
+  const hard = slide('asphalt');
+  expect(hard.dug).toHaveLength(0);
+  expect(hard.roof[0]).toBe(0);
+  expect(hard.roof[1]).toBeGreaterThan(0.2);
 });
 
 test('a cow at 100 km/h is swept off her legs onto the hood and into the windscreen', () => {
@@ -123,6 +158,11 @@ test('wires and posts of a fence hold a slow car, and tear for a fast one', () =
   expect(fast.after).toBeGreaterThan(0.6 * fast.before);
   expect(fast.car.wreckage.struck.some(({ how }) => how === 'cut')).toBe(true);
   expect(fast.car.wreckage.struck.some(({ how }) => how === 'uprooted')).toBe(true);
+  // Between two posts the wires hardly slow it down, which is a crash all the same.
+  const { crash: through } = crash(90, fence(), { x: 2.5 });
+  expect(through!.into).toBe('wires');
+  expect(through!.lost).toBeGreaterThan(0.5);
+  expect(through!.lost).toBeLessThan(4);
 });
 
 test('whoever drives off the road blindly gains nothing from it', () => {

@@ -1,4 +1,4 @@
-import { places } from '../../../sim/road';
+import { places } from '../../../sim/places';
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { localised, type Named, t } from '../../../lang';
@@ -10,7 +10,7 @@ import { Credits } from './Credits';
 import styles from './Driving.module.css';
 import { BY_HAND, BY_ITSELF, SEATS } from './hands';
 
-/** The places along the road, by their names in sim/road.ts. */
+/** The places along the road, by their names in sim/places.ts. */
 const PLACES = localised<Named & { id: string; at: number }>(places);
 
 /** In the bar while the car is on the road: from where one sees it, who drives it, and where to. */

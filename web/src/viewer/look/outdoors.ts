@@ -246,7 +246,10 @@ export class Outdoors {
     const cameras = eyes.children as PerspectiveCamera[];
     // The cameras face along the axes of the world, wherever the car points to.
     const at = new Matrix4().copy(this.back).setPosition(center);
-    for (let i = 0; i < (this.isFirst ? 6 : many); i++) {
+    const last = (this.isFirst ? 6 : many) - 1;
+    for (let i = 0; i <= last; i++) {
+      // The smaller copies are made of all six sides at once, so that is only worth it after the last new one.
+      sides.texture.generateMipmaps = i === last;
       const eye = cameras[this.side];
       eye.matrixAutoUpdate = eye.matrixWorldAutoUpdate = false;
       eye.matrixWorld.multiplyMatrices(at, eye.matrix);
