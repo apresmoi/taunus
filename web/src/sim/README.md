@@ -151,14 +151,14 @@ A point holds so many newtons, then gives way for good and springs back by 11 mm
 
 | Crash | Reading | Comparison |
 | --- | --- | --- |
-| Wall at 48 km/h | 0.6 m, 31 g, comes back with a tenth of its speed | Barrier tests of cars of that time, about 0.5 to 0.65 m and 25 to 35 g |
+| Wall at 50 km/h | 0.64 m after 72 ms, comes back with a tenth of its speed | 23 inches (0.58 m) on average for mid-size cars at 31 mph, section 1.9.5 of the same book |
 | Pole of 0.28 m at 48 km/h | 0.67 m | A little more than against a wall |
-| Pole into the door at 29 km/h | 0.42 m | 0.4 to 0.5 m in cars without door beams |
+| Pole into the door at 29 km/h | 0.42 m | |
 | Guard rail at 100 km/h and 25° | goes on at 72 km/h, away from it at 9° | Rails have to lead a car back at less than about 14° |
 | Tree of 0.15 m at 80 km/h | breaks, 5 km/h lost | |
 | Cow of 500 kg at 100 km/h | a quarter of the speed lost, windscreen burst, over the roof | Momentum gives 29 % if she went along. The road safety agency of Argentina [describes the same course](https://argentina.gob.ar/sites/default/files/2021/05/ansv_ov_investigacion_aplicada_atropello_animales.pdf): legs first, then the body on the hood and against the windscreen |
 
-Strengths of posts, trunks, wires, soil and joints are estimates from their size and the usual figures for their material. The comparisons are typical values from memory of the literature on cars of that size, not tests of a Taunus. The model cannot predict injury or reconstruct a real crash.
+Strengths of posts, trunks, wires, soil and joints are estimates from their size and the usual figures for their material, and so are those of the sides and the roof. No crash test of a Taunus was found. The model cannot predict injury or reconstruct a real crash.
 
 The viewer and collision index call the same layout functions. Desktop and phone geometry hashes before and after the extraction matched across all 60 tiles, including vertex positions, indices, colours, texture coordinates, detail attributes and tree records. This checks the drawing inputs without measuring final pixels. Both sound and position have a shared contract with the worker. The body voice plays at the existing road source and the angles interpolate on their shortest arc.
 
