@@ -15,11 +15,12 @@ import {
   type Texture,
 } from 'three';
 import { bendTree } from './fallen';
-import { fields } from './fields';
+import { fields, survey } from './fields';
 import { wood } from './timber';
 import { surfaces } from './surfaces';
 import { leaves } from './leaves';
 import { grass } from './grass';
+import { streets } from './land/streets';
 import { earth } from './earth';
 import { bark } from './bark';
 import { parked } from './saloon';
@@ -43,6 +44,10 @@ float noiseAt(vec2 p) {
   vec2 f = fract(p);
   return texture2D(grain, (floor(p) + f * f * (3. - 2. * f) + .5) / 256.).r;
 }
+float grainAt(vec2 p, vec2 dx, vec2 dy) {
+  vec2 f = fract(p);
+  return textureGrad(grain, (floor(p) + f * f * (3. - 2. * f) + .5) / 256., dx / 256., dy / 256.).r;
+}
 vec3 air(vec3 ray) { return mix(vec3(.61, .744, .91), vec3(1., .925, .79), pow(max(0., dot(ray, sun)), 3.)); }
 `;
 export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTexture, photos: Photographs) {
@@ -58,6 +63,7 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
   const prints = new Prints(phone);
   const uniforms = {
     prints: { value: prints.map },
+    marked: { get value() { return prints.marked; } },
     printCentre: { value: prints.centre },
     roadMap: { value: photos.roadTexture },
     panorama: { value: photos.sky },
@@ -85,16 +91,18 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
     shade: { value: shadow },
   };
   const sky = new Mesh(
-    new SphereGeometry(2600, 32, 16),
+    new SphereGeometry(2600, 96, 48),
     new ShaderMaterial({
       uniforms,
       defines: phone ? { PHONE: 1 } : {},
       side: BackSide,
       depthWrite: false,
       vertexShader: `
-varying vec3 place;
+varying vec2 sky;
 void main() {
-  place = position;
+  // The sphere already carries longitude and latitude, with the seam
+  // a quarter turn from the panorama and its equator halfway up.
+  sky = vec2(uv.x - .25, uv.y * 2. - 1.);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
 }
 `,
@@ -102,10 +110,9 @@ void main() {
         common +
         `
 
+varying vec2 sky;
 void main() {
-  vec3 ray = normalize(place);
-  vec2 sky = vec2(atan(ray.x, ray.z) / 6.2831853, asin(max(0., ray.y)) * .63661977);
-  vec3 color = textureLod(panorama, sky, 0.).rgb;
+  vec3 color = textureLod(panorama, vec2(sky.x, max(0., sky.y)), 0.).rgb;
   // Retain the bright cloud tops while deepening the blue overhead.
   color *= mix(vec3(1.), vec3(.81, .92, 1.04), smoothstep(.02, .34, color.b - color.r));
   gl_FragColor = vec4(color, 1.);
@@ -129,16 +136,29 @@ flat out float kind;
 attribute vec3 tint;
 attribute vec3 detail;
 ${bendTree}
+${survey}
+uniform bool withCar;
+uniform mat4 carPlane;
 varying vec2 coords;
 varying vec3 place, paint, info;
 ${readRoad}
 ${samplePrints}
 void main() {
+#ifdef ROAD_ONLY
+  kind = GROUND;
+#else
   kind = detail.z;
+#endif
   place = position;
-  if (kind == GROUND) readRoad(detail.xy);
+  if (kind == GROUND) {
+    readRoad(detail.xy);
+    if (abs(detail.y) > 5. && uv.y > 1.5) entrance = uv;
+  }
 #ifndef USE_INSTANCING
-  if (kind == TUFT) readRoad(detail.xy);
+  if (kind == TUFT) {
+    readRoad(detail.xy);
+    place.y -= 2.4 * (.25 - uv.y) * smoothstep(26., 49., distance(place, eye));
+  }
 #endif
   fade = 0.;
 #ifdef USE_INSTANCING
@@ -148,39 +168,89 @@ void main() {
 ${foldStems}
   if (kind == BLADE || kind == TUFT) {
     float range = distance(instanceMatrix[3].xyz, eye);
-    float fall = instanceMatrix[1].w >= 12. ? smoothstep(98., 149., range) : smoothstep(22., 34., range);
+    float spread = fract(dot(instanceMatrix[3].xz, vec2(.273, .681)));
+    float fall;
+    // Around the eye the pieces of a crop change places with the patches that stand for it farther off.
+    if (instanceMatrix[1].w >= 20.) fall = smoothstep(13. + 3. * spread, 16. + 3. * spread, range);
+    else if (instanceMatrix[1].w >= 12.) fall = max(smoothstep(98., 149., range), 1. - smoothstep(11., 15., distance(place.xz, eye.xz)));
+    else fall = smoothstep(12. + 10. * spread, 34. + 5. * spread, range);
     place.y -= position.y * instanceMatrix[1].y * fall;
+    if (kind == BLADE && uv.x > .25) {
+      // The two flowering stems in a clump seldom ripen together.
+      float growth = fract(spread * 7. + floor(uv.x * 4.) * .46);
+      place.y = mix(instanceMatrix[3].y, place.y, .43 + .73 * growth);
+    }
   }
 #endif
   if (kind == BLADE) {
     place.x += position.y * position.y * .19 * sin(place.z * 1.7 + time * 2.1);
   }
-  if (kind == TUFT || kind == BLADE) {
+  if (kind == HERB) {
+    // Move a spray as one piece. The shared distance above its foot keeps each head on its stalk.
+    place.x += .053 * uv.x * uv.x * sin(place.z * 1.7 + time * 2.1);
+    place.y -= (uv.x + .12) * smoothstep(33., 59., distance(place, eye));
+  }
+  if (kind == TUFT || kind == BLADE || kind == HERB) {
     vec2 away = place.xz - wake.xy;
     float bend = (1. - smoothstep(1., 4.9, length(away))) * min(1., wake.z * .055);
-    float tip = kind == BLADE ? position.y : max(0., .25 - uv.y);
+    float tip = kind == HERB ? uv.x : kind == BLADE ? position.y : max(0., .25 - uv.y);
     place.xz += away * .28 * tip * bend;
     place.y -= tip * .69 * bend;
+#ifdef USE_INSTANCING
+    // Nothing comes up through the floor of the car. It lies down under the bumper.
+    if (withCar && dot(away, away) < 9.) {
+      vec3 under = (carPlane * vec4(place, 1.)).xyz;
+      float down = (1. - smoothstep(.78, 1.06, abs(under.x))) * (1. - smoothstep(2.12, 2.6, abs(under.z)));
+      place.y = mix(place.y, min(place.y, instanceMatrix[3].y + .11), down);
+    }
+#endif
   }
   if (kind == LEAF) {
+#ifdef USE_INSTANCING
     place.x += .039 * detail.x * sin(place.z * 1.7 + time * 1.65 + place.y);
     place.xz += vec2(.033, .015) * position.y * .1 * sin(time * .74 + place.z * .2);
+#else
+    place.xz += vec2(.012, .009) * sin(time * 1.74 + place.z * 2.1 + place.y);
+#endif
   }
   if (kind == TUFT) place.x += .061 * (.25 - mod(uv.y, .25)) * sin(place.z * 1.7 + time * 2.1);
   coords = uv;
   paint = tint;
   info = detail;
+  if (kind == TUFT) {
+    // The height within the plant, which the packed rows of the picture no longer tell.
+    info.z = 1. - 4. * uv.y;
+    coords.y *= ${(2 / 3).toFixed(5)};
+  }
+#ifndef USE_INSTANCING
+  if (kind == LEAF) info.y = .42;
+#endif
 #ifdef USE_INSTANCING
   if (kind == TUFT) {
-    info.y = instanceMatrix[2].w;
-    readRoad(vec2(instanceMatrix[0].w, info.y));
-    fade = 0.;
     float variety = instanceMatrix[1].w;
-    if (variety >= 12.) {
-      coords = vec2(uv.x * 4., .75 + .125 * (variety - 12.) + .5 * uv.y);
-      info.x = 11. - variety;
+    fade = 0.;
+    if (variety < 12.) {
+      info.y = instanceMatrix[2].w;
+      readRoad(vec2(instanceMatrix[0].w, info.y));
     } else {
-      coords += .25 * vec2(mod(variety, 4.), floor(variety * .25));
+      // In a field the satellite says how green or dry it is. Above 20 the plant stands near the eye, in the shade of the car and the trees.
+      float near = step(20., variety);
+      info.y = detail.x + 4. * near;
+      variety -= 20. * near;
+      info.x = variety < 12. ? -1. : 11. - variety;
+      paint = toned(textureLod(crops, surveyed(instanceMatrix[3].xz), 1.54).rgb);
+      bed = surfaceType = lines = border = traffic = vec4(0.);
+      entrance = vec2(15., 0.);
+    }
+    if (variety >= 12.) {
+      // Pasture, stubble, maize, wheat and soy: where each row lies in the picture, how high it is there, and how many metres it shows.
+      const vec3 rows[5] = vec3[5](vec3(.5, .08333, 6.5), vec3(.58333, .08333, 2.24), vec3(.66667, .16667, 9.2),
+        vec3(.83333, .08333, 7.36), vec3(.91667, .08333, 5.12));
+      vec3 row = rows[int(variety) - 12];
+      float from = 37. * fract(dot(instanceMatrix[3].xz, vec2(.273, .681)));
+      coords = vec2((uv.x + from) / row.z, row.x + row.y * (.012 + 3.95 * uv.y));
+    } else {
+      coords += vec2(.25, .16667) * vec2(mod(variety, 4.), floor(variety * .25));
     }
   }
   if (kind == LEAF || kind == PORTRAIT) {
@@ -188,6 +258,19 @@ ${foldStems}
     paint *= 1. + vec3(.37, .18, -.19) * warmth;
   }
   if (kind == PORTRAIT) {
+    // Envelopes of all sixteen views at both atlas resolutions, measured
+    // at alpha 5/255 and padded for the mip filter. Move the four corners
+    // with the UVs to avoid shading the transparent air around each tree.
+    const vec2 bounds[14] = vec2[14](
+      vec2(.54,.73), vec2(.52,.68), vec2(.73,.92), vec2(.53,.72),
+      vec2(.23,.64), vec2(.19,.66), vec2(.55,.64), vec2(.60,.69),
+      vec2(.71,.73), vec2(.73,.69), vec2(.35,.68), vec2(.86,.59),
+      vec2(.63,.55), vec2(.69,.66));
+    vec2 fraction = bounds[int(instanceMatrix[2].w)];
+    vec2 centre = .5 / vec2(16.,14.);
+    coords = centre + (coords - centre) * fraction;
+    vec3 corner = vec3(position.x * fraction.x, 5. + (position.y - 5.) * fraction.y, 0.);
+    place = (instanceMatrix * vec4(corner, 1.)).xyz;
     float view = instanceMatrix[1].w;
 #ifdef PHONE
     view = floor(view + .5);
@@ -207,6 +290,10 @@ ${foldStems}
     paint = vec3(.84 + .55 * max(0., dot(normal, sun)) + .1 * normal.y) * length(tint);
   }
 #endif
+  if (kind == TUFT && entrance.y > 3.5) {
+    float rut = abs(entrance.x - .71);
+    place.y -= (1. - smoothstep(.14, .56, rut)) * 2.9;
+  }
   gl_Position = projectionMatrix * modelViewMatrix * vec4(place, 1.);
 }
 `,
@@ -217,8 +304,12 @@ varying vec3 paint, info;
 ${surfaces}
 varying float fade;
 varying vec2 coords;
+#ifdef ROAD_ONLY
+const float kind = GROUND;
+#else
 flat in float kind;
-uniform sampler2D atlas, shade, portraits, bluegum, gravelMap, pastureMap, cliff, masonry, meadowMap;
+#endif
+uniform sampler2D atlas, shade, portraits, bluegum, gravelMap, cliff, masonry, meadowMap;
 uniform vec3 wake;
 uniform bool withCar;
 uniform highp sampler2DShadow depthMap;
@@ -230,21 +321,27 @@ float pastCar(vec3 point) {
   vec3 at = (carMatrix * vec4(point, 1.)).xyz;
   if (any(greaterThan(abs(at - .5), vec3(.5)))) return 1.;
   vec2 texel = at.xy * vec2(textureSize(carMap, 0)) - .5;
+#ifdef PHONE
   ivec2 base = ivec2(floor(texel));
   vec2 share = fract(texel);
-#ifdef PHONE
   vec4 depths = vec4(texelFetch(carMap, base, 0).r, texelFetch(carMap, base + ivec2(1, 0), 0).r,
                      texelFetch(carMap, base + ivec2(0, 1), 0).r, texelFetch(carMap, base + ivec2(1), 0).r);
   vec4 light = step(at.z - .0014, depths);
   return mix(mix(light.x, light.y, share.x), mix(light.z, light.w, share.x), share.y);
 #else
-  float open = 0.;
-  for (int y = -1; y <= 2; y++)
-    for (int x = -1; x <= 2; x++) {
-      vec2 weight = clamp(vec2(1.5) - abs(vec2(x, y) - share), 0., 1.);
-      open += weight.x * weight.y * step(at.z - .0014, texelFetch(carMap, base + ivec2(x, y), 0).r);
-    }
-  return open / 4.;
+  // The two-texel footprint straddles at most three rows and columns. The central
+  // texel is always entirely inside, with the other half split between its neighbours.
+  ivec2 base = ivec2(floor(texel + .5));
+  vec2 offset = texel - vec2(base);
+  vec3 across = vec3(.5 - offset.x, 1., .5 + offset.x);
+  vec3 rows;
+  for (int y = -1; y <= 1; y++) {
+    vec3 depths = vec3(texelFetch(carMap, base + ivec2(-1, y), 0).r,
+                       texelFetch(carMap, base + ivec2(0, y), 0).r,
+                       texelFetch(carMap, base + ivec2(1, y), 0).r);
+    rows[y + 1] = dot(across, step(at.z - .0014, depths));
+  }
+  return .25 * dot(rows, vec3(.5 - offset.y, 1., .5 + offset.y));
 #endif
 }
 // And of the sky, on the ground under it.
@@ -252,21 +349,37 @@ float underCar(vec3 point) {
   vec3 at = (carPlane * vec4(point, 1.)).xyz;
   vec2 spot = vec2(at.x, -at.z) / 14. + .5;
   float far = length(spot - .5) * 2.;
-  return mix(texture2D(carFloor, spot).r, 1., smoothstep(.5, .95, far));
+  if (far >= .95) return 1.;
+  return mix(textureLod(carFloor, spot, 0.).r, 1., smoothstep(.5, .95, far));
 }
-float visibility(vec3 point) {
+float visibility(vec3 point, float distanceToEye) {
   vec3 location = (sunMatrix * vec4(point, 1.)).xyz;
   location.z -= .00083;
 #ifdef PHONE
   return texture(depthMap, location);
 #else
+  if (distanceToEye > 22.) return texture(depthMap, location);
+#ifdef ROAD_ONLY
+  // The diagonal pair covers the same radius. Only resolve the other diagonal
+  // at a boundary, where part of a leaf or a branch can cover the paving.
+  vec3 step = vec3(.445 / 2048., .445 / 2048., 0.);
+  float light = texture(depthMap, location + step) + texture(depthMap, location - step);
+  if (light == 2. || light == .0) return light * .5;
+  step.y = -step.y;
+  return .25 * (light + texture(depthMap, location + step) + texture(depthMap, location - step));
+#else
   vec2 shift = vec2(.63 / ${phone ? 1024 : 2048}., 0.);
   return .25 * (texture(depthMap, location + shift.xyy) + texture(depthMap, location - shift.xyy) +
                 texture(depthMap, location + shift.yxy) + texture(depthMap, location - shift.yxy));
 #endif
+#endif
 }
-float line(float d, float width) {
-  float blur = max(.001, fwidth(d) * .55);
+// World and road distances covered by a pixel, before choosing a material.
+vec3 pixelX, pixelY;
+vec2 roadWidth, roadX, roadY;
+float footprint;
+float line(float d, float width, float span) {
+  float blur = max(.001, span * .55);
   return 1. - smoothstep(width - blur, width + blur, abs(d));
 }
 ${roadVaryings}
@@ -281,6 +394,7 @@ ${grass}
 ${samplePrints}
 ${wheelPrints}
 ${earth}
+${streets}
 ${bark}
 ${wood}
 ${buildings}
@@ -289,23 +403,34 @@ void materialAtPoint() {
   station = info.x;
   left = info.y;
   side = abs(left);
-  ground = place.xz + place.y * vec2(.61, .87);
+  ground = place.xz;
+#if defined(ROAD_ONLY) && !defined(PAVED)
+  if (surfaceType.w > .5 && side < border.x + .96) ground += place.y * vec2(.61, .87);
+#elif !defined(ROAD_ONLY)
+  if (kind != TUFT) ground += place.y * vec2(.61, .87);
+#endif
   if (kind == TUFT) {
     tuft();
     return;
   }
+#ifdef ROAD_ONLY
+  broad = closeNoise(ground * .32);
+  mottling = depth > 96. ? .5 : closeNoise(ground * 2.7);
+  grit = depth > 38. ? vec3(0.) : textureGrad(grain, ground * .41, pixelX.xz * .41, pixelY.xz * .41).rgb - .5;
+#ifdef PAVED
+  earth();
+#else
+  // The yards of the village begin at the fences, and the side streets where the kerb gives way.
+  bool plot = station >= ${village[0]}. && station < ${village[1]}. && side > border.x - 1.6;
+  bool bare = plot && side > border.x + 1.1 && station < ${village[1] - 13}.;
+  if (!bare) earth();
+  if (plot || (entrance.x < 6.8 && side > bed.x - 1.97)) street(bare);
+#endif
+#else
   broad = noiseAt(ground * .32);
   mottling = noiseAt(ground * 2.7);
   grit = texture2D(grain, ground * .41).rgb - .5;
-  if (kind == GROUND) {
-    earth();
-    if (station > 3590. && station < 3730. && left < -5.) {
-      float charcoal = length(vec2((station - 3660.) * .015, (left + 12.) * .14));
-      float ash = smoothstep(.57, .82, .59 * mottling + .41 * noiseAt(ground * 6.) + .24 * grit.r);
-      vec3 burnt = vec3(.149, .122, .097) + .12 * (broad - .5) + .29 * ash + .09 * grit.g;
-      color = mix(burnt, color, smoothstep(.57, 1., charcoal + .46 * (broad - .5)));
-    }
-  } else if (kind == SIGN)
+  if (kind == SIGN)
     signPaint();
   else if (kind == OAK || kind == PLANE || kind == GUM)
     barkSkin();
@@ -319,17 +444,34 @@ void materialAtPoint() {
     timber();
   else
     building();
+#endif
 }
 
 void illuminate() {
-  if (kind == TUFT && station < 0.) return;
   float light = baked;
-  if (depth < 39.) light = mix(visibility(place), baked, smoothstep(28., 39., depth));
+  if (kind == TUFT && station < 0.) {
+    if (left > 2. && depth < 20.) color *= mix(vec3(.4, .46, .59), vec3(1.), visibility(place, 30.) * carOnGrass());
+    return;
+  }
+  if (depth < 39.) {
+    vec3 point = place;
+    float diffuse = 1.;
+    if (kind == WALL || kind == PLASTER || kind == BRICK || kind == SHEET) {
+      // At a glancing angle a single texel of the sun map spans several
+      // courses of brick. Offset by its width along the receiving normal and
+      // let the indirect light take over on the unlit side of the corner.
+      vec3 normal = normalize(cross(dFdx(place), dFdy(place)));
+      float sunward = dot(normal, sun);
+      point += normal * (${phone ? .095 : .056} * (1. - abs(sunward)));
+      diffuse = smoothstep(-.015, .29, sunward);
+    }
+    light = mix(mix(.38, visibility(point, depth), diffuse), baked, smoothstep(28., 39., depth));
+  }
   if (kind == TUFT) light *= carOnGrass();
   light *= bump;
 
   if (kind == GROUND && station >= ${village[0]}. && station < ${village[1]}.) {
-    color *= 1. - .18 * exp(-abs(side - bed.x) * 12.);
+    color *= 1. - .18 * smoothstep(5.1, 6.8, entrance.x) * exp(-abs(side - bed.x) * 12.);
   }
   float sky = 1.;
   if (withCar && (kind == GROUND || kind == RAIL) && dot(place.xz - wake.xy, place.xz - wake.xy) < 100.) {
@@ -342,6 +484,12 @@ void illuminate() {
 void main() {
   ray = normalize(place - eye);
   depth = distance(place, eye);
+  pixelX = dFdx(place);
+  pixelY = dFdy(place);
+  roadX = dFdx(info.yx);
+  roadY = dFdy(info.yx);
+  roadWidth = abs(roadX) + abs(roadY);
+  footprint = max(roadWidth.x, roadWidth.y);
   color = paint;
   // Alpha-to-coverage shares samples across levels without a screen-space pattern.
   coverage = fade == 0. ? 1. : floor(fade * 4. + .5) * .25;
@@ -349,7 +497,7 @@ void main() {
     portrait();
     return;
   }
-  if (kind == BLADE) {
+  if (kind == BLADE || kind == HERB) {
     blade();
     return;
   }
@@ -365,5 +513,19 @@ void main() {
 `,
   });
   material.addEventListener('dispose', () => prints.map.dispose());
-  return { sky, material, grain, uniforms, prints };
+  function pavement(defines: Record<string, number>) {
+    return new ShaderMaterial({
+      uniforms,
+      defines: { ...material.defines, ROAD_ONLY: 1, ...defines },
+      side: DoubleSide,
+      vertexShader: material.vertexShader,
+      fragmentShader: material.fragmentShader,
+    });
+  }
+  return {
+    sky, material, grain, uniforms, prints,
+    road: pavement({}),
+    middle: pavement({ PAVED: 1, MIDDLE: 1 }),
+    verge: pavement({ PAVED: 1 }),
+  };
 }

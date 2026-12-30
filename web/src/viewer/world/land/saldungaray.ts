@@ -1,14 +1,18 @@
-import map from '../../../sim/land/groves.json' with { type: 'json' };
-import { corners, elevation, streets } from '../../../sim/land/alignment';
+import { crossings, portalFrame, tracks } from '../../../sim/land/streets';
+import { Surface } from '../surfaces';
+import { type Arm, exits } from '../../../sim/land/corners';
+import { elevation, nearest, offset } from '../../../sim/land/alignment';
 import { endWall, roof, rooftop } from '../../../sim/land/yards';
-import { profile } from '../../../sim/road';
+import { position, profile } from '../../../sim/road';
 import { randomSource, within } from '../../../sim/scenery';
+import { rearHouses } from '../../../sim/land/delegation';
+import { delegation } from './delegation';
 import type { Point, Tile } from '../tile';
 
 // Estimated proportions of Salamone's portal, with the front on the diagonal of the mapped corner.
 function portal(tile: Tile) {
-  const station = 7755, left = -16.4;
-  tile.frame = { station, left, x: -1962.6, z: -2780.5, heading: -.77 };
+  const { station, left } = portalFrame;
+  tile.frame = portalFrame;
   const base = profile(station, left) - .18;
   const limestone = 0xd7cbb2, granite = 0x826e57, plaster = 0xb3a995;
   const block = (x: number, z: number, y: number, width: number, depth: number, height: number, color = limestone) =>
@@ -67,9 +71,9 @@ function station(tile: Tile) {
 }
 
 // A short-haired dog lying in the shade beside the bench, head up.
-function dog(tile: Tile) {
-  const x = 6382.9, d = -9.55, base = profile(x, d) + .058;
-  const coat = 0xb47941, bib = 0xe1cbaa, ears = 0x63391d;
+function dog(tile: Tile, x: number, d: number, coat: number) {
+  const base = profile(x, d) + .058;
+  const bib = 0xe1cbaa, ears = 0x63391d;
   function shape(s: number, z: number, y: number, length: number, width: number, height: number, colour: number) {
     const point = (i: number, j: number): Point => {
       const a = i * Math.PI / 4, b = j * Math.PI / 6;
@@ -94,7 +98,7 @@ function dog(tile: Tile) {
 }
 
 function square(tile: Tile) {
-  dog(tile);
+  dog(tile, 6382.9, -9.55, 0xb47941);
   for (let x = 6353; x < 6424; x += 2) {
     const point = (s: number, z: number): Point => [s, z, profile(s, z) + .05];
     for (const [a, b, colour] of [[-7, -11, 0xaaa18c], [-11, -29, 0x68713b], [-29, -33, 0xb29270], [-33, -51, 0x748141]])
@@ -120,35 +124,93 @@ function square(tile: Tile) {
   }
 }
 
+function continuation(tile: Tile, s: number, sign: number, arm?: Arm) {
+  // Continue across the coarser terrain to the next block. At the five
+  // rounded junctions take each arm from its original survey point.
+  const start = arm ? 13 : 27;
+  const origin = arm ? { x: arm.x, z: arm.z, heading: Math.atan2(-sign * arm.dz, sign * arm.dx) } : position(s);
+  tile.frame = { ...origin, station: s, left: arm ? 9 * sign : 0, paving: arm?.paving };
+  const end = s === 7771 ? 83 : 150;
+  for (let d = start; d < end; d += 6) {
+    const point = (x: number, z: number): Point => {
+      const sink = .32 * Math.max(0, Math.abs(x) - 5) + .08 * Math.max(0, z - end + 7);
+      const west = origin.x + x * Math.sin(origin.heading) + sign * z * Math.cos(origin.heading);
+      const north = origin.z + x * Math.cos(origin.heading) - sign * z * Math.sin(origin.heading);
+      return [x, sign * z, elevation(west, north) + .104 - sink];
+    };
+    for (const [a, b] of [[-7, -5], [-5, -3], [-3, 0], [0, 3], [3, 5], [5, 7]])
+      tile.face([point(a, d), point(b, d), point(b, d + 6), point(a, d + 6)], 0xffffff, 1, Surface.GROUND);
+  }
+  tile.frame = undefined;
+}
+
 export function landmarks(tile: Tile) {
+  for (const { centre, side } of tracks) if (within(tile, centre)) continuation(tile, centre, side);
   if (tile.begin < 5600 || tile.begin > 9400) return;
-  for (const station of [...streets, ...corners]) {
-    if (!within(tile, station)) continue;
+  for (const [s, , left, right] of crossings) {
+    if (!within(tile, s)) continue;
     for (const sign of [-1, 1]) {
-      for (let i = 4; i < 31; i++) {
-        const corner = (x: number, d: number): Point => [station + x, sign * d, profile(station + x, sign * d) + .038];
-        tile.face([corner(-4, i), corner(-4, i + 1), corner(4, i + 1), corner(4, i)], 0xad9574);
+      if (!(sign > 0 ? left : right)) continue;
+      const scatter = randomSource(25271 * s + sign);
+      const arms = exits.get(s);
+      if (arms) {
+        for (const arm of arms) {
+          continuation(tile, s, sign, arm);
+          for (let j = 0; j < (tile.phone ? 35 : 92); j++) {
+            const d = 6 + 22 * scatter(), across = (j % 2 ? -1 : 1) * (3.67 + 1.05 * scatter());
+            const west = arm.x + arm.dx * d - arm.dz * across, north = arm.z + arm.dz * d + arm.dx * across;
+            const station = nearest(west, north), left = offset(west, north, station);
+            tile.card(station, left, profile(station, left) - .05, .27 + .31 * scatter(), .18 + .25 * scatter(), scatter() * 3.14, 0);
+          }
+        }
+        continue;
       }
+      for (let j = 0; j < (tile.phone ? 38 : 95); j++) {
+        const z = (5.1 + 24 * scatter()) * sign;
+        const verge = 3.55 + scatter() ** 2 * 1.65 + Math.max(0, 8 - Math.abs(z)) * .54;
+        const x = s + (j % 2 ? verge : -verge);
+        tile.card(x, z, profile(x, z) - .044, .42 + scatter() * .76, .16 + scatter() * .39, scatter() * 3.14, 0);
+      }
+      continuation(tile, s, sign);
     }
   }
+  if (within(tile, 6854)) dog(tile, 6854, -6.77, 0x635044);
+  if (within(tile, 8409)) dog(tile, 8409, -6.65, 0xd5c39b);
   if (within(tile, 6040)) station(tile);
   if (within(tile, 6389)) square(tile);
+  if (within(tile, 6448)) delegation(tile);
   if (within(tile, 7755)) portal(tile);
-  const random = randomSource(172 + tile.begin);
-  for (const [x, z, station, left, heading] of map.lots) {
-    if (!within(tile, station)) continue;
+  for (const { x, z, station, left, heading, y, height, paint, style } of rearHouses(tile)) {
     tile.frame = { x, z, heading, station, left };
-    const y = elevation(x, z), height = 2.8 + random() * 1.83;
-    tile.box(0, 0, y - 1, 11, 10, height + 1, [0xdac39e, 0xab704f, 0xebdcb9, 0xb2a089][Math.floor(random() * 4)]);
-    const style = random();
+    tile.backHouse(x, z, y + height + (Math.abs(left) < 85 ? 4.31 : 1.38));
+    const tone = [0xdac39e, 0xab704f, 0xebdcb9, 0xb2a089, 0x998769, 0xa7b5a7, 0xd0c2a7, 0xb6babb][paint];
+    tile.box(0, 0, y - 1, 11, 10, height + 1, tone, tone === 0xab704f ? Surface.BRICK : Surface.PLASTER);
     if (style < .76) roof(tile, 0, 0, y + height, style > .47, 5.78);
     else tile.box(0, 0, y + height, 11.4, 10.25, .26, 0x856452);
     if (Math.abs(left) < 85) {
       rooftop(tile, -3.3, 1.31, y + height + (style < .76 ? 1 : .26), style < .42);
       for (const sign of [-1, 1]) endWall(tile, 5.5 * sign, sign, 0, y, height, style < .47 ? 0x23463b : 0x68402a);
     }
-    for (const sign of [-1, 1]) for (let j = -1; j <= 1; j++)
-      tile.box(j * 3, sign * 5, y + .97, 1.6, .3, 1.47, 0x474038);
+    // Flat reveals use a single quad each and keep the window frames
+    // legible down a block, whichever side faces the cross street.
+    for (const sign of [-1, 1]) {
+      const panel = (a: number, base: number, width: number, high: number, out: number, paint: number) => {
+        const vertex = (u: number, v: number): Point => [a + width * u, sign * (5 + out), y + base + v * high];
+        tile.face([vertex(-.5, 0), vertex(.5, 0), vertex(.5, 1), vertex(-.5, 1)], paint, .81);
+      };
+      panel(0, -.26, 11, .73, .034, 0x867465);
+      const timber = style < .33 ? 0x5c4830 : style < .61 ? 0x42665b : 0x783b2c;
+      const door = style < .45 ? -1 : 0;
+      for (let j = -1; j <= 1; j++) {
+        const base = j === door ? -.09 : .94, width = j === door ? 1.16 : 1.57;
+        panel(j * 3.41, base - .13, width + .31, 2.63 - base, .063, 0xdbcbae);
+        panel(j * 3.41, base, width, 2.35 - base, .106, j === door ? timber : 0x334849);
+        if (j === door || Math.abs(left) > 88) continue;
+        panel(j * 3.41, base, .092, 2.35 - base, .14, 0xe9dcc5);
+        if (style < .66) for (const edge of [-1, 1]) panel(j * 3.41 + edge * 1.16, base, .61, 1.45, .12, timber);
+      }
+      if (style > .54) panel(0, height - .25, 11, .21, .088, 0xead9b6);
+    }
   }
   tile.frame = undefined;
 }

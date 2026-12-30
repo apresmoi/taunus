@@ -23,7 +23,12 @@ export function unpack(encoded: string) {
   for (let i = 0; i < bytes.length; i++) data[i] = bytes.charCodeAt(i);
   return data;
 }
-const grid = new Int16Array(unpack(terrain.grid).buffer);
+// Centimetres. Each number in the file is by how much a height differs from the slope of its neighbours, which makes it short.
+const grid = new Int32Array(terrain.changes);
+for (let i = 0; i < grid.length; i++) {
+  const [west, south] = [i % 221 > 0, i >= 221];
+  grid[i] += (west ? grid[i - 1] : 0) + (south ? grid[i - 221] : 0) - (west && south ? grid[i - 222] : 0);
+}
 export function elevation(x: number, z: number) {
   const across = Math.max(0, Math.min(219.9999, (x + 2600) / 20));
   const up = Math.max(0, Math.min(349.9999, (z + 3600) / 20));

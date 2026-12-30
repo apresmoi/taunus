@@ -3,6 +3,42 @@ import { fetchFile } from '../../../data/files';
 import { FILES } from '../../../lang';
 import { fields } from '../fields';
 import { common, type lighting } from '../light';
+import { unpackRidges } from './horizon';
+
+// From the village the detail on the far side of the valley is mostly below
+// the roof line. Keep the original survey close to town and merge distant
+// vertices in plan, preserving the highest point in each cell for the skyline.
+function beyondTown(vertices: Float32Array, faces: Uint32Array) {
+  const representative = new Uint32Array(vertices.length / 3);
+  const summit = new Uint32Array(representative.length);
+  const cells = new Map<number, number>();
+  for (let i = 0; i < representative.length; i++) {
+    const x = vertices[i * 3], z = vertices[i * 3 + 2];
+    const distance = Math.max(Math.abs(x + 1300) - 790, Math.abs(z + 2880) - 330);
+    if (distance < 370) {
+      representative[i] = summit[i] = i;
+      continue;
+    }
+    const step = distance < 1550 ? 60 : distance < 3800 ? 120 : 240;
+    const key = step * 1000000 + Math.floor(x / step) * 1000 + Math.floor(z / step);
+    const first = cells.get(key);
+    if (first === undefined) {
+      cells.set(key, i);
+      representative[i] = summit[i] = i;
+    } else {
+      const high = summit[first];
+      if (vertices[3 * i + 1] > vertices[3 * high + 1]) summit[first] = i;
+      representative[i] = first;
+    }
+  }
+  for (let i = 0; i < representative.length; i++) representative[i] = summit[representative[i]];
+  const coarse = [];
+  for (let i = 0; i < faces.length; i += 3) {
+    const a = representative[faces[i]], b = representative[faces[i + 1]], c = representative[faces[i + 2]];
+    if (a !== b && b !== c && a !== c) coarse.push(a, b, c);
+  }
+  return coarse;
+}
 
 export async function reliefMap(phone: boolean, signal: AbortSignal) {
   async function read(name: string, extension: string) {
@@ -15,28 +51,21 @@ export async function reliefMap(phone: boolean, signal: AbortSignal) {
     read('ridges', '.bin').then(response => new Response(response.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
     read('fields', '.webp').then(response => response.blob()).then(blob => createImageBitmap(blob)),
   ]);
-  const count = new DataView(data).getUint32(0, true);
-  const packed = new Uint16Array(data, 4);
-  const vertices = new Float32Array(count * 3);
-  const faces = new Uint32Array(packed.length - vertices.length);
-  for (let i = 0; i < vertices.length; i += 3) {
-    vertices[i] = packed[i] / 2 - 10000;
-    vertices[i + 1] = packed[i + 2] / 50 - 80;
-    vertices[i + 2] = packed[i + 1] / 2 - 5000;
-  }
-  let first = 0;
-  for (let i = 0, j = vertices.length; i < faces.length; i += 3, j += 3) {
-    first += packed[j];
-    faces[i] = first;
-    faces[i + 1] = first + packed[j + 1];
-    faces[i + 2] = first + packed[j + 2];
-  }
+  const { vertices, faces } = unpackRidges(data);
   const terrain = new BufferGeometry();
   terrain.setAttribute('position', new BufferAttribute(vertices, 3));
-  terrain.setIndex(new BufferAttribute(faces, 1));
+  const coarse = beyondTown(vertices, faces);
+  const indices = new Uint32Array(faces.length + coarse.length);
+  indices.set(faces);
+  indices.set(coarse, faces.length);
+  terrain.setIndex(new BufferAttribute(indices, 1));
+  terrain.setDrawRange(0, faces.length);
   const texture = new Texture(image);
   texture.needsUpdate = true;
   return {
+    town(inside: boolean) {
+      terrain.setDrawRange(inside ? faces.length : 0, inside ? coarse.length : faces.length);
+    },
     attach(light: ReturnType<typeof lighting>) {
       light.uniforms.crops.value = texture;
       const material = new ShaderMaterial({
@@ -58,7 +87,7 @@ export async function reliefMap(phone: boolean, signal: AbortSignal) {
             vec3 normal = normalize(cross(dFdx(place), dFdy(place)));
             if (normal.y < 0.) normal = -normal;
             float light = .62 + .52 * max(0., dot(normal, sun));
-            vec3 soil = fieldAt(place.xz, d);
+            vec3 soil = fieldAt(place.xz, d, dFdx(place.xz), dFdy(place.xz));
             soil = mix(soil, vec3(.28,.27,.23) + .16 * noiseAt(place.xz * .045), smoothstep(.09, .36, 1. - normal.y));
             vec3 color = max(vec3(.025), soil * light * vec3(1.215,1.155,1.059) - .034);
             gl_FragColor = vec4(mix(color, air(ray), mistAt(d, ray)), 1.);

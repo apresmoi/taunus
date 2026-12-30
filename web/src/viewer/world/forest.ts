@@ -40,6 +40,8 @@ export async function forest(
   const uv = far.getAttribute('uv');
   for (let i = 0; i < 4; i++) uv.setXY(i, Number(i === 1 || i === 2) / 16, Number(i > 1) / 14);
   const distant = new InstancedMesh(far, light.material, trees.length + 1);
+  // A street wall can reject a whole crown before its alpha is sampled.
+  distant.renderOrder = 12;
   distant.frustumCulled = false;
   group.add(distant);
   let offset = 32 * 4;
@@ -53,6 +55,7 @@ export async function forest(
     const individuals = trees.filter((tree) => tree.variety === i);
     const levels = [near, middle].map((geometry) => {
       const mesh = new InstancedMesh(geometry, light.material, individuals.length + 1);
+      mesh.renderOrder = 10;
       mesh.boundingSphere = new Sphere();
       geometry.computeBoundingSphere();
       group.add(mesh);
@@ -90,8 +93,11 @@ export async function forest(
         const isInView = Math.abs(view[0] * x + view[2] * z) < (view[8] * x + view[10] * z) / lens + tree.height / 2;
         const hit = tree.name && damage.hits.has(tree.name);
         const range = hit ? Math.min(distance, 70) : distance / Math.min(1, Math.max(.52, tree.height / 7)) / (isInView ? closer : 1);
-        const near = phone ? 23 : 35,
-          far = phone ? 80 : 90;
+        // Beyond the first garden the crown is mostly hidden by the roofs. Keep
+        // real branches on fallen trees and those close enough to shade the road.
+        const town = tree.town && !hit;
+        const near = town ? (phone ? 9 : 14) : phone ? 23 : 35,
+          far = town ? (phone ? 29 : 41) : phone ? 80 : 90;
         const distanceToChange = range < near + 5 ? range - near : (range - far) * 0.44;
         const level = range < near + 5 ? 0 : 1;
         const fade = Math.min(1, Math.max(0, 0.5 + distanceToChange / 10));

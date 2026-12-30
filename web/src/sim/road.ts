@@ -1,3 +1,4 @@
+import { kerb } from './land/streets';
 import { dirt, surveyBends, unpaved } from './dirt';
 import type { Road } from './car';
 import { landAt, surfaceAt } from './land';
@@ -66,7 +67,7 @@ export function profile(metres: number, left: number) {
   const bottom = (margin.ditch || shoulder + 2) * (1 - t) + (after.ditch || shoulder + 2) * t;
   const town = windowAt(distance, village[0] - 5, village[1] + 5, 10);
   const water = windowAt(distance, bridge[0] - 7, bridge[1] + 7, 9);
-  const top = crown + .14 * town * ease((side - half) / .16) -
+  const top = crown + .14 * (town ? town * kerb(distance, left) : 0) * ease((side - half) / .16) -
     (1 - town) * (.095 * ease((side - half) / (shoulder - half)) + depth * windowAt(side, shoulder, bottom * 2 - shoulder, bottom - shoulder))
     - 3.5 * water * ease((side - 4.95) / 3.3);
   if (side < 9) return top;

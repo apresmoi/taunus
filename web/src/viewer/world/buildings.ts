@@ -41,17 +41,68 @@ function bicycle(tile: Tile, station: number, side = 1) {
 export function landmarks(tile: Tile) {
   scenery(tile);
   mappedLand(tile);
-  publicBuildings(tile);
   if (tile.begin === 6200) bicycle(tile, 6256.74);
   if (tile.begin === 6300) bicycle(tile, 6320.4, -1);
   if (tile.begin === 8300) bicycle(tile, 8316.2);
+  // The mapped houses come last so the front row can hide them as one batch.
+  publicBuildings(tile);
 }
 export const buildings = `
 void signPaint() {
   if (gl_FrontFacing) color = texture2D(atlas, coords).rgb * (.94 + .11 * mottling);
   else color = vec3(.49, .505, .501) + .066 * (mottling - .5) + .05 * grit.r;
 }
+// A course of common brick with half-brick bond. Fade the mortar before
+// the joints become narrower than one sample on the screen.
+void brickwork(vec2 wall, float sand) {
+  vec2 bond = wall / vec2(.277, .076);
+  vec2 blur = min(vec2(.48), .54 * fwidth(bond));
+  bond.x += .5 * mod(floor(bond.y), 2.);
+  vec2 edge = abs(fract(bond) - .5);
+  vec2 seam = smoothstep(vec2(.48, .432) - blur, vec2(.484, .449) + blur, edge);
+  float mortar = max(seam.x, seam.y) * (1. - smoothstep(.12, .64, blur.y));
+  float fired = textureLod(grain, (floor(bond) + .5) / 256., 0.).r;
+  color *= .78 + .37 * fired + .32 * (sand - .5);
+  color = mix(color, vec3(.53, .484, .405) * (.8 + .32 * sand), mortar);
+  bump *= 1. - .23 * mortar;
+}
+
+void house() {
+  vec3 normal = normalize(cross(dFdx(place), dFdy(place)));
+  vec2 wall = vec2(abs(normal.x) > abs(normal.z) ? place.z : place.x, place.y);
+  float sand = texture2D(masonry, wall * 1.47).g;
+  if (kind == SHEET) {
+    float rib = wall.x * 11.4;
+    float light = sin(6.283 * rib) * (1. - smoothstep(.15, .53, fwidth(rib)));
+    float rust = smoothstep(.72, .96, noiseAt(wall * vec2(7., .93)) + .22 * (sand - .5));
+    color *= 1. + .23 * light + .11 * (sand - .5);
+    color = mix(color, vec3(.482, .244, .12), rust * .42);
+    return;
+  }
+  float rain = noiseAt(wall * vec2(3.8, 1.2));
+  float wet = .52 * rain + .28 * noiseAt(wall * .78) + .2 * mottling;
+  float splash = 1. - smoothstep(.09, .6, coords.x - .42 * wet);
+  color *= vec3(1.04, 1.035, 1.016) + .17 * (sand - .5) + .057 * (rain - .5);
+  if (kind == BRICK) brickwork(wall, sand);
+  if (kind == PLASTER) {
+    float water = noiseAt(wall * vec2(17., .63));
+    float drip = smoothstep(.61, .91, .46 * water + .43 * rain + .24 * sand);
+    float chips = .43 * wet + .38 * noiseAt(wall * 8.) + .19 * sand + .071 * grit.r;
+    float flaked = smoothstep(.757, .804, chips + .114 * splash);
+    color *= 1. - .136 * drip - .102 * smoothstep(.59, .78, wet);
+    color = mix(color, vec3(.601, .533, .419) * (.84 + .29 * sand), flaked * .83);
+    // Whitewash over an older plinth, worn back by rain and street dust.
+    float plinth = 1. - smoothstep(.49, .51, coords.x + .095 * (chips - .5));
+    color *= 1. - .123 * plinth;
+    color += .037 * grit.g;
+  }
+  color *= 1. - vec3(.181, .209, .244) * splash;
+}
 void building() {
+  if (kind == SHRUB) {
+    color *= .72 + .51 * noiseAt(ground * 11.) + .47 * (mottling - .5) + .34 * grit.r;
+    return;
+  }
   if (kind == TIN || kind == TILES) {
     float ridge = station * (kind == TIN ? 12. : 5.2);
     float ridgeLight = sin(ridge * 6.283) * (1. - smoothstep(.13, .56, fwidth(ridge)));
@@ -79,13 +130,7 @@ void building() {
       color -= vec3(.11, .107, .085) * smoothstep(.72, 1., stain);
     }
     if (station >= ${village[0] - 70}. && station <= ${village[1] + 150}.) {
-      vec3 normal = normalize(cross(dFdx(place), dFdy(place)));
-      vec2 wall = vec2(abs(normal.x) > abs(normal.z) ? place.z : place.x, place.y);
-      float sand = texture2D(masonry, wall * 1.47).g;
-      float rain = noiseAt(wall * vec2(3.8, 1.2));
-      float splash = 1. - smoothstep(.08, .64, coords.x - .17 * rain);
-      color *= vec3(1.04, 1.035, 1.016) + .15 * (sand - .5) + .046 * (rain - .5);
-      color *= 1. - vec3(.17, .205, .25) * splash;
+      house();
       return;
     }
     if (station > 3400. && station < 3500. && left > 21.)

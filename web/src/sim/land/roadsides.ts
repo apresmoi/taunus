@@ -1,9 +1,8 @@
 import { bridge, ford, profile } from '../road';
-import { type Tile, type Point, scenerySurface, within } from '../scenery';
+import { burnt } from '../land';
+import { type Tile, type Point, randomSource, scenerySurface, within } from '../scenery';
+import { approach, gates, opening } from './streets';
 import { roll } from './farms';
-
-const gates = [[680, 1, 18], [1140, -1, 19], [2210, 1, 20], [3440, 1, 21], [4090, -1, 18],
-  [4810, 1, 19], [9590, -1, 20], [10020, 1, 21], [11770, -1, 19], [13190, 1, 20], [14510, 1, 18]];
 
 export function gate(tile: Tile, key: number, s: number, left: number, next: number, far: number) {
   const entry = gates.find(([station, side]) => station === key && side === Math.sign(left));
@@ -38,31 +37,56 @@ export function gate(tile: Tile, key: number, s: number, left: number, next: num
   return true;
 }
 
+// The diameter at the bumper also goes into the collision index. A pair of
+// steel straps holds the crossarm and brace to the cast taper.
+function concretePole(tile: Tile, station: number, left: number, y: number, height: number) {
+  tile.thing?.('pole', station, left, y - .2, .264, .264, height + .2);
+  const steps = tile.phone ? 8 : 14;
+  const point = (i: number, rise: number, band: number): Point => {
+    const turn = i * 2 * Math.PI / steps, radius = .136 - .0056 * rise + band;
+    return [station + Math.sin(turn) * radius, left + Math.cos(turn) * radius, y + rise];
+  };
+  for (const [low, high, band] of [[-.2, height, 0], [height - 1.73, height - 1.66, .012], [height - .66, height - .59, .012]]) {
+    for (let i = 0; i < steps; i++) {
+      const shade = .79 + .23 * Math.cos((i + .5) * 2 * Math.PI / steps + station);
+      tile.face([point(i, low, band), point(i + 1, low, band), point(i + 1, high, band), point(i, high, band)],
+        band ? 0x4c4a43 : 0xbab5a7, shade);
+    }
+  }
+}
+
+function poleStation(s: number, left: number) {
+  const entry = approach(s, left);
+  if (!entry) return s;
+  const clearance = opening(entry, Math.abs(left)) + .83;
+  return Math.abs(s - entry.centre) < clearance ? entry.centre + clearance * (s < entry.centre ? -1 : 1) : s;
+}
+
 function power(tile: Tile) {
   for (const [first, last, left, span] of [[23, 1947, 16, 52], [1947, 3302, -17, 61], [3310, 3408, -13, 49], [3751, 5780, -13, 49],
     [5925, 6086, 6, 32], [6152, 6416, -6.5, 33], [6702, 7497, 6.4, 36], [7807, 9043, -6.71, 39],
     [9110, 10654, -8, 45], [10736, 13314, 8.18, 66], [13314, 15064, -8.3, 58]]) {
-    if (first > tile.begin + 100 || last < tile.begin) continue;
-    const concrete = span === 49 || span < 40;
+    if (first > tile.begin + 108 || last < tile.begin - 8) continue;
+    const concrete = span === 49 || span < 40 || first === 13314;
     const height = concrete ? 9.6 : span < 50 ? 7.83 : 8.84;
-    for (let s = first; s <= last; s += span) {
+    for (let pole = first; pole <= last; pole += span) {
+      const s = poleStation(pole, left);
       if (!within(tile, s)) continue;
       const y = profile(s, left);
       tile.part?.('pole', s, left);
-      tile.box(s, left, y - .2, .24, .25, height + .2, concrete ? 0xa39e90 : 0x78604c,
-        concrete ? 1 : scenerySurface.TIMBER);
-      if (concrete) for (let j = 1; j < 15; j++)
-        tile.box(s, left, y + .52 * j, .27, .265, .034, 0x6d675e);
+      if (concrete) concretePole(tile, s, left, y, height);
+      else tile.box(s, left, y - .2, .24, .25, height + .2, 0x78604c, scenerySurface.TIMBER);
       tile.box(s, left, y + height - .78, .19, 2.85, .16, concrete ? 0x918e83 : 0x634e3e);
       for (const sign of [-1, 1])
         tile.beam([s, left, y + height - 1.69], [s, left + sign * .95, y + height - .76], .076, 0x53504b);
-      const next = profile(s + span, left);
+      const run = poleStation(pole + span, left) - s;
+      const next = profile(s + run, left);
       for (const offset of [-1.22, 0, 1.22]) {
         const top = height + (offset === 0 ? .19 : -.42);
         tile.rod([s, left + offset, y + top - .3], [s, left + offset, y + top], .09, 0x48403b);
-        if (s + span > last) continue;
-        const p = (t: number): Point => [s + t * span, left + offset, y + top + (next - y) * t - t * (1 - t) * span * .064];
-        tile.part?.('wires', s, left, span, top);
+        if (pole + span > last) continue;
+        const p = (t: number): Point => [s + t * run, left + offset, y + top + (next - y) * t - t * (1 - t) * run * .064];
+        tile.part?.('wires', s, left, run, top);
         for (let i = 0; i < 7; i++) tile.beam(p(i / 7), p((i + 1) / 7), .024, 0x332e27);
         tile.part?.('pole', s, left);
       }
@@ -138,8 +162,8 @@ function looseStone(tile: Tile, station: number, left: number) {
 
 export function roadsides(tile: Tile) {
   power(tile);
-  // Scattered paper, a few cans and a blackened patch of verge left after a fire.
-  for (const [x, d] of [[2548, -5.54], [3630, -7.2], [5508, -5.43], [9090, 4.86], [11349, -4.31]]) {
+  // Scattered paper and a few cans
+  for (const [x, d] of [[2548, -5.54], [burnt[0] + 31, -7.2], [5508, -5.43], [9090, 4.86], [11349, -4.31]]) {
     if (!within(tile, x)) continue;
     for (let i = 0; i < 11; i++) {
       const s = x + Math.sin(i * 6.78) * 6, left = d + Math.cos(i * 12) * .48, y = profile(s, left);
@@ -148,10 +172,20 @@ export function roadsides(tile: Tile) {
         [s + .2, left + .16, y + .031], [s + .06, left + .144, y + .082]], 0xd7cfb8);
     }
   }
-  if (within(tile, 3630)) for (let i = 0; i < 216; i++) {
-    const x = 3610 + i * .39, d = -6.3 - 5 * (1 + Math.sin(i * 47.1));
-    const y = profile(x, d);
-    tile.beam([x, d, y], [x + .08, d, y + .21 + .16 * Math.cos(i * 5)], .039, 0x3a3024);
+  const fire = (burnt[0] + burnt[1]) / 2;
+  if (within(tile, fire)) {
+    // All that a fire leaves of the tall grass is a hand's breadth of black stalks where a tussock stood.
+    const random = randomSource(fire);
+    for (let i = 0; i < (tile.phone ? 24 : 72); i++) {
+      const s = burnt[0] + 6 + 78 * random(), left = -6.4 - 11 * random() ** 1.3, size = .05 + .11 * random();
+      for (let j = 0; j < 7; j++) {
+        const turn = 2 * Math.PI * random(), out = size * Math.sqrt(random());
+        const x = s + out * Math.cos(turn), d = left + out * Math.sin(turn), y = profile(x, d);
+        const height = .05 + .17 * random() ** 2;
+        tile.beam([x, d, y - .02], [x + .5 * height * Math.cos(turn), d + .5 * height * Math.sin(turn), y + height],
+          .006 + .007 * random(), 0x2a241e);
+      }
+    }
   }
   guards(tile);
   if (within(tile, 2532)) shrine(tile, 2532, -6.7);

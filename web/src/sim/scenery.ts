@@ -1,23 +1,29 @@
 // The same seeded layout feeds the drawing tile and a collision index. All scenery dimensions are estimates in metres.
 import { bridge, crossings, ford, profile, position, length, village as town } from './road';
 import { landAt } from './land';
-import { corners, streets, wrap } from './land/alignment';
+import { corners, nearest, offset, streets, wrap } from './land/alignment';
 import groves from './land/groves.json' with { type: 'json' };
-import { flowers } from './land/flowers';
+import { foundations, insideCorner, rearHouses } from './land/delegation';
+import { atCorner, exits } from './land/corners';
+import { flowers, plants, type Plant } from './land/flowers';
 import { farms } from './land/farms';
 import { gate, roadsides } from './land/roadsides';
 import { village } from './land/town';
+import { approach, buildable, crossings as sideStreets, opening, portalFrame, postAt, property } from './land/streets';
 import { type Kind, nameOf } from './wreck';
 
 // Surface codes shared with the drawing tile. The collision index ignores them.
-export const scenerySurface = { RAIL: 1.25, ROCK: 4, TIMBER: 11, BANK: 12, TIN: 13, TILES: 14, ENAMEL: 15, WINDOW: 16, LAMP: 17, CHROME: 18, TYRE: 19 };
+export const scenerySurface = {
+  RAIL: 1.25, LEAF: 3, ROCK: 4, TIMBER: 11, BANK: 12, TIN: 13, TILES: 14, ENAMEL: 15, WINDOW: 16, LAMP: 17, CHROME: 18,
+  TYRE: 19, BRICK: 20, PLASTER: 21, SHRUB: 22, SHEET: 23, HERB: 24,
+};
 
 export type Point = [number, number, number];
 export interface Tile {
   begin: number;
   phone: boolean;
   random: () => number;
-  trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number }[];
+  trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number; town?: boolean }[];
   face(points: Point[], color: number, brightness?: number, kind?: number, card?: number): void;
   box(...values: number[]): void;
   rod(from: Point, to: Point, radius: number, color: number): void;
@@ -68,6 +74,15 @@ export function junction(station: number, distance: number) {
 export function planting(tile: Tile) {
   const random = randomSource(19231 + tile.begin);
   function tree(station: number, left: number, height: number, variety: number) {
+    const entry = approach(station, left);
+    if (entry && (!entry.drive || Math.abs(left) < 18)) {
+      const side = Math.abs(left);
+      const corner = exits.has(entry.centre) ? atCorner(entry.centre, station, side, position(station, left)) : undefined;
+      const across = Math.abs(station - entry.centre);
+      if ((corner?.across ?? across) < opening(entry, side) + .6 || (corner && side < 27 && across < 3.6)) return;
+    }
+    if (insideCorner(station, left)) return;
+    if (left < 0 && left > -9 && Math.abs(station - 6058) < 3.8) return;
     // The station forecourt is covered by a canopy over both pumps.
     if (left < 0 && left > -13 && Math.abs(station - 6206.25) < 6) left = -26;
     const base = profile(station, left) - .13;
@@ -79,7 +94,8 @@ export function planting(tile: Tile) {
     // Keep the three sparsest gums in the shelter belts beyond the fence.
     if (Math.abs(left) < 19 && (variety === 5 || variety === 7 || variety === 12))
       variety = angle < 2 ? 6 : angle < 4 ? 13 : 10;
-    tile.trees.push({ name: nameOf(kind, station, left), x: point.x, y: base, z: point.z, height, variety, angle });
+    tile.trees.push({ name: nameOf(kind, station, left), x: point.x, y: base, z: point.z, height, variety, angle,
+      town: station > town[0] && station < town[1] });
     tile.thing?.(kind, station, left, base, diameter, diameter, height);
     if (Math.abs(left) < 25) {
       tile.shadow(station, left, height * .63, height * .035);
@@ -93,9 +109,47 @@ export function planting(tile: Tile) {
     const height = 6 + random() * (water ? 10 : 14);
     tree(d, left, height, water ? (random() < .68 ? 1 : 2) : gums[Math.floor(random() * 8)]);
   }
+  if (tile.begin + 100 > town[0] && tile.begin < town[1]) {
+    for (const [s, , left, right] of sideStreets) {
+      if (!within(tile, s)) continue;
+      const arms = exits.get(s);
+      if (arms) {
+        const plant = randomSource(s * 34219);
+        for (const arm of arms) {
+          for (let i = 0; i < 9; i++) for (const side of [-1, 1]) {
+            if (plant() < .32) continue;
+            const d = 19 + i * 9 + plant() * 4.1, across = side * (5.67 + 2.1 * plant());
+            const x = arm.x + d * arm.dx - across * arm.dz, z = arm.z + d * arm.dz + across * arm.dx;
+            const station = nearest(x, z);
+            tree(station, offset(x, z, station), 5.81 + plant() * 6.9, s === 7771 ? 9 : plant() < .65 ? 0 : 3);
+          }
+        }
+        continue;
+      }
+      for (const side of [-1, 1]) {
+        if (!(side > 0 ? left : right)) continue;
+        const plant = randomSource(s * 34219 + side);
+        for (let d = 11; d < 117; d += 12) for (const sign of [-1, 1]) {
+          if (plant() < .29) continue;
+          const height = 4.9 + 6.1 * plant();
+          tree(s + sign * (5.21 + plant() * .72), side * (d + plant() * 6.9), height, plant() < .78 ? 0 : 3);
+        }
+      }
+    }
+    for (let s = tile.begin + 6.25; within(tile, s); s += 12.5) for (const side of [-1, 1]) {
+      if (!buildable(s, side)) continue;
+      const { empty, seed } = property(s, side);
+      const plant = randomSource(seed ^ 67291);
+      if (plant() < .73) tree(s + 4.67, side * 23.33, 5.4 + plant() * 4.3, plant() < .42 ? 8 : 2);
+      if (empty) {
+        tree(s - 4.42, side * 13.88, 4.2 + plant() * 2.9, plant() < .64 ? 2 : 0);
+        if (plant() < .51) tree(s - 5.79, side * 25.7, 8 + plant() * 5.9, 9);
+      }
+    }
+  }
   for (let station = tile.begin; within(tile, station); station++) {
     if (station > town[0] && station < town[1]) {
-      if (station % 7 === 0 && junction(station, 6)) {
+      if (station % 7 === 0 && corners.some(s => Math.abs(s - station) < 23)) {
         for (const side of [-1, 1]) {
           const inside = side * (position(station + 1).heading - position(station).heading);
           if (inside < .016 && !(station > 7720 && station < 7800 && side < 0))
@@ -104,10 +158,6 @@ export function planting(tile: Tile) {
       }
       if (station % 8 === 3 && station > 6351 && station < 6422) {
         for (const left of [-13, -26, -41]) tree(station, left - random() * 2, 8 + random() * 7, random() < .65 ? 3 : 0);
-      }
-      if (station % 9 === 6 && !junction(station, 11)) {
-        for (const side of [-1, 1]) if (random() < .58)
-          tree(station, side * (19 + random() * 7), 7 + random() * 7, random() < .5 ? 3 : 0);
       }
       if (station % 13 === 0 && !junction(station, 8))
         for (const side of [-1, 1]) if (random() < (station < 6670 ? .89 : .56))
@@ -171,9 +221,8 @@ export const WIRES = [.25, .41, .57, .74, .95, 1.17];
 export function fences(tile: Tile) {
   for (const sign of [-1, 1]) {
     const fence = (station: number) => (sign > 0 ? landAt(station).left : landAt(station).right).fence;
-    const post = (station: number) => station + Math.sin(wrap(station) * .27 + sign) * .97 + 1;
     for (let i = tile.begin; i < tile.begin + 100; i += 10) {
-      const station = post(i), next = post(i + 10);
+      const station = postAt(i, sign), next = postAt(i + 10, sign);
       if (!within(tile, station) || !fence(station)) continue;
       const left = sign * fence(station), end = sign * fence(next);
       const base = profile(station, left) - .06;
@@ -212,25 +261,64 @@ export function fences(tile: Tile) {
   }
 }
 
+// One seed chooses where a colony grows, another draws the plants. Neither the phone's
+// lighter sprays nor the tile worker's level of detail can move a root in the collision index.
 export function countryside(tile: Tile, grass?: Tile) {
-  for (let station = tile.begin; within(tile, station); station++) {
-    if (station % 4 !== 1) continue;
-    for (const side of [-1, 1]) {
-      const random = randomSource(721 + station * 3 + side);
-      const margin = side > 0 ? landAt(station).left : landAt(station).right;
+  const varieties: Plant[] = ['oat', 'thistle', 'echium', 'mustard'];
+  const used = new Set<string>();
+  const patch: { station: number; left: number; height: number; kind: Plant; seed: number }[] = [];
+  for (const side of [-1, 1]) {
+    const random = randomSource(Math.imul(tile.begin + 193 * side, 37391));
+    const count = 2 + Math.floor(8 * random() ** 1.25);
+    for (let i = 0; i < count; i++) {
+      const centre = tile.begin + random() * Math.min(100, length - tile.begin);
+      const land = landAt(centre);
+      const margin = side > 0 ? land.left : land.right;
       if (!margin.fence || margin.verge === 'bare') continue;
-      const d = station + random(), left = side * (margin.shoulder + random() * 2);
-      const base = profile(d, left);
-      tile.thing?.('tuft', d, left, base, .3, .3, .6);
-      grass?.part?.('tuft', d, left);
-      if (grass) for (let j = 0; j < (tile.phone ? 4 : 15); j++) {
-        const x = d + random() * 3, z = left + side * random() * 3;
-        const size = margin.verge === 'weeds' ? .89 : margin.verge === 'grazed' ? .36 : .61;
-        grass.card(x, z, profile(x, z) - .06, .52 + random() * .66, size * (.5 + random()), random() * Math.PI, 0, .89);
+      const cut = margin.verge === 'mown' || margin.verge === 'grazed';
+      const damp = land.damp > .51;
+      const spot = random();
+      const wire = (cut && spot < .79) || spot < .21;
+      const ditch = !wire && margin.ditch > 0 && (spot < .55 || damp);
+      const width = wire ? .51 : ditch ? .83 : .58 + 2.1 * random();
+      const offset = wire ? margin.fence - .34 : ditch ? margin.ditch :
+        margin.shoulder + 1.36 + random() ** 1.55 * (margin.fence - margin.shoulder - 1.89);
+      const reach = 1.1 + 9 * random() ** 2;
+      const crowd = margin.verge === 'weeds' || damp ? 1.6 : cut ? .53 : 1;
+      const roots = Math.ceil((2 + (4 + reach * 2.4) * random()) * crowd);
+      const district = Math.floor((centre + 37 * side) / 271);
+      const dominant = Math.floor(randomSource(Math.imul(district + side * 71, 31597))() * 4);
+      const species = damp && ditch ? 'plume' : varieties[random() < .72 ? dominant : Math.floor(random() * 4)];
+      const vigour = (.79 + .41 * random()) * (cut ? .76 : 1);
+      const seed = Math.floor(random() * 4294967296);
+      for (let j = 0; j < roots; j++) {
+        const station = centre + reach * (random() + random() - 1);
+        const distance = offset + width * (random() + random() - 1) + .31 * Math.sin(station * .98);
+        if (!within(tile, station)) continue;
+        const section = landAt(station);
+        const bank = side > 0 ? section.left : section.right;
+        if (bank.verge === 'bare' || distance > bank.fence - .08 || distance < bank.shoulder + .68) continue;
+        const left = side * distance;
+        const name = nameOf('tuft', station, left);
+        if (used.has(name)) continue;
+        used.add(name);
+        const kind = random() < .13 ? 'oat' : species;
+        const height = plants[kind].height * vigour * (.55 + .55 * random());
+        patch.push({ station, left, height, kind, seed: seed + j * 1531 });
       }
-      if (grass) flowers(grass, d, left);
-      grass?.part?.();
     }
+  }
+  // Keep neighbouring plants together so the renderer only submits the part within sight.
+  for (const { station, left, height, kind, seed } of patch.sort((a, b) => a.station - b.station)) {
+    const base = profile(station, left);
+    const { span } = plants[kind];
+    tile.thing?.('tuft', station, left, base, span, span, height);
+    if (!grass) continue;
+    grass.part?.('tuft', station, left);
+    const draw = randomSource(seed);
+    grass.card(station, left, base - .055, span * 1.5, Math.min(.48, height * .44), draw() * Math.PI, 0, .94);
+    flowers(grass, [station, left, base], height, kind, draw);
+    grass.part?.();
   }
 }
 
@@ -244,10 +332,26 @@ export function landmarks(tile: Tile) {
     for (const station of [6362, 6381, 6402, 6418])
       tile.thing?.('wall', station, -9, profile(station, -9), 2, .61, 1);
   }
-  if (within(tile, 7755)) tile.thing?.('wall', 7755, -16.4, profile(7755, -16.4), 29, 5, 16, -.79);
-  for (const [, , station, left, heading] of groves.lots) {
-    if (within(tile, station) && Math.abs(left) < 54)
-      tile.thing?.('wall', station, left, profile(station, left), 11, 10, 4, heading - position(station).heading);
+  if (within(tile, 6448)) foundations(tile);
+  if (within(tile, portalFrame.station) && tile.thing) {
+    // Project each straight wing, pillar and the iron gate back from the
+    // building axes. A single box on the bend reached into the crossing.
+    const { x, z, heading, station, left } = portalFrame;
+    const sin = Math.sin(heading), cos = Math.cos(heading);
+    const base = profile(station, left);
+    const wall = (along: number, across: number, depth: number, width: number, height: number) => {
+      const west = x + along * sin + across * cos, north = z + along * cos - across * sin;
+      const s = nearest(west, north);
+      tile.thing?.('wall', s, offset(west, north, s), base - 1, depth, width, height + 1, heading - position(s).heading);
+    };
+    for (const sign of [-1, 1]) {
+      wall(sign * 8.2, -1.7, 13.7, 4.6, 5.1);
+      wall(sign * 3, 1.1, 3.14, 1.9, 4.84);
+    }
+    wall(0, .6, 2.84, .12, 3.5);
+  }
+  if (tile.thing) for (const { station, left, heading, y, height } of rearHouses(tile)) {
+    tile.thing('wall', station, left, y - 1, 11, 10, height + 1, heading - position(station).heading);
   }
   if (within(tile, bridge[0])) {
     for (let station = bridge[0]; station < bridge[1]; station += 3) {
@@ -318,7 +422,10 @@ export interface Obstacle {
 const bins: Obstacle[][] = Array.from({ length: length / 5 }, () => []);
 const built = new Uint8Array(Math.ceil(length / 100));
 function thing(kind: Kind, station: number, left: number, base: number, depth: number, width: number, height: number, turn = 0, from = station, size?: number) {
-  if (Math.abs(left) > 54 + width / 2) return;
+  // The mapped village lots reach 190 m on either side, well beyond
+  // the farm fences which usually limit the collision index.
+  const limit = station >= 5800 && station < 9400 ? 190 : 54;
+  if (Math.abs(left) > limit + width / 2) return;
   const point = position(station, left);
   const item: Obstacle = {
     name: nameOf(kind, from, left),

@@ -6,7 +6,6 @@ export const Surface = {
   WALL: 1,
   WIRE: 1.05,
   TUFT: 2,
-  LEAF: 3,
   PLANE: 5,
   GUM: 6,
   PORTRAIT: 7,

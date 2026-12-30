@@ -110,48 +110,57 @@ function nearest(places: number[][], words: (place: number[]) => string): string
 
 /** Needs `grain`, `roadMap`, `sun`, `noiseAt` and `line`. */
 export const tarmac = (phone: boolean) => `
-  float closeNoise(vec2 p){
-    vec2 f=fract(p);
-    return textureLod(grain,(floor(p)+f*f*(3.-2.*f)+.5)/256.,0.).r;
-  }
-
   /** The stones at a place in the world. */
   vec4 stonesAt(vec2 spot,float patchy){
-    vec4 chips=texture(roadMap,vec3(spot*${(1 / (across(phone) * TEXEL)).toFixed(4)},0.));
+    // Once a stone is smaller than a pixel, only the mean tone of the bitumen remains.
+    if (footprint > .115 || min(roadWidth.x, roadWidth.y) > .038) return vec4(.5, .5, .5, .43);
+    const float scale = ${(1 / (across(phone) * TEXEL)).toFixed(4)};
     #ifndef PHONE
-    // Here and there the same square turned, or one would see it repeat itself
-    const mat2 turn=mat2(.8,.6,-.6,.8);
-    vec4 others=texture(roadMap,vec3(turn*spot*${(1.07 / (across(phone) * TEXEL)).toFixed(4)},0.));
-    others.gb=(others.gb-.5)*turn+.5;
-    chips=mix(chips,others,step(.5,patchy+.25*(others.a-chips.a)));
+    // Choose a rotation before looking up the aggregate. At grazing angles both
+    // orientations have already converged to the same filtered grey.
+    if (footprint < .024 && patchy > .5) {
+      const mat2 turn = mat2(.8, .6, -.6, .8);
+      vec4 chips = textureGrad(roadMap, vec3(turn * spot * (1.07 * scale), 0.),
+                              turn * pixelX.xz * (1.07 * scale), turn * pixelY.xz * (1.07 * scale));
+      chips.gb = (chips.gb - .5) * turn + .5;
+      return chips;
+    }
     #endif
-    return chips;
+    return textureGrad(roadMap, vec3(spot * scale, 0.), pixelX.xz * scale, pixelY.xz * scale);
   }
 
   // Where the wheels have worn it out, the tarmac has crazed. Elsewhere it has torn across, and some of the tears have been sealed.
   void age(vec2 road,vec2 spot,float tracks,float worn,inout vec3 color,inout vec4 chips,inout float tar){
-    float tired=smoothstep(.9-.55*worn,1.-.53*worn,noiseAt(road*vec2(.21,.083)+7.)+.16*(noiseAt(road*2.3)-.5)-.35*smoothstep(.2,.6,tracks));
+    if (roadWidth.y > .25) return;
+    float tired=smoothstep(.9-.55*worn,1.-.53*worn,closeNoise(road*vec2(.21,.083)+7.)+.16*(closeNoise(road*2.3)-.5)-.35*smoothstep(.2,.6,tracks));
     if(tired>0.){
-      vec4 pieces=texture(roadMap,vec3((spot+.03*(noiseAt(spot*13.)-.5))*${(1 / CRAZED.wide).toFixed(4)},1.));
-      float rim=pieces.r*${CRAZED.depth.toFixed(3)},blur=max(.0012,fwidth(rim));
+      const float scale = ${(1 / CRAZED.wide).toFixed(4)};
+      vec4 pieces = textureGrad(roadMap, vec3((spot + .03 * (closeNoise(spot * 13.) - .5)) * scale, 1.),
+                                pixelX.xz * scale, pixelY.xz * scale);
+      float rim=pieces.r*${CRAZED.depth.toFixed(3)},blur=max(.0012,.31*footprint);
       float crack=(1.-smoothstep(.0012,.0012+blur+.0025*tired,rim))*min(1.,.005/blur);
       color+=tired*(.03+.06*(pieces.g-.5));
       color*=1.-.62*crack*tired;
     }
     float cell=floor(road.y/9.);
+    // Even the most crooked tear stays inside the middle 5.61 metres of its cell.
+    if(abs(road.y-(cell+.5)*9.)>2.81)return;
     #define CHANCE(n) closeNoise(vec2(cell,n))
-    if(CHANCE(3.)<.87-worn)return;
-    float at=(cell+.25+.5*CHANCE(11.))*9.+.6*(noiseAt(vec2(road.x*.7,cell*5.))-.5)+.11*(noiseAt(vec2(road.x*5.,cell*9.))-.5);
+    float chance=CHANCE(3.);
+    if(chance<.87-worn)return;
+    float centre=(cell+.25+.5*CHANCE(11.))*9.;
+    if(abs(road.y-centre)>.56)return;
+    float at=centre+.6*(closeNoise(vec2(road.x*.7,cell*5.))-.5)+.11*(closeNoise(vec2(road.x*5.,cell*9.))-.5);
     float off=road.y-at;
     if(abs(off)>.2)return;
     float reach=smoothstep(0.,.2,road.x+bed.x+.25-2.6*CHANCE(23.))*smoothstep(0.,.2,bed.x+.25-3.4*CHANCE(37.)-road.x);
-    if(CHANCE(3.)>.62){
-      float sealed=line(off,.018+.03*noiseAt(road*vec2(3.1,1.)))*reach;
+    if(chance>.62){
+      float sealed=line(off,.018+.03*closeNoise(road*vec2(3.1,1.)),roadWidth.y)*reach;
       color=mix(color,vec3(.215,.212,.208),.8*sealed);
       chips=mix(chips,vec4(.5),.7*sealed);
       tar=max(tar,.6*sealed);
     }else{
-      float open=line(off+.03*(noiseAt(road*23.)-.5),.0032)*min(1.,.004/max(.001,fwidth(off)));
+      float open=line(off+.03*(closeNoise(road*23.)-.5),.0032,roadWidth.y)*min(1.,.004/max(.001,roadWidth.y));
       color*=1.-reach*(.6*open+.1*(1.-smoothstep(.0,.07,abs(off))));
     }
   }
@@ -160,18 +169,22 @@ export const tarmac = (phone: boolean) => `
   void patches(vec2 road, float worn, inout vec3 color, inout vec4 chips, inout float tar) {
     if (worn < .21) return;
     for (int year = 0; year < 2; year++) {
-      float cell = floor((road.y + float(year) * 5.3) / 13.);
+      float along = road.y + float(year) * 5.3;
+      float cell = floor(along / 13.);
+      if (abs(along - (cell + .5) * 13.) > 5.02) continue;
       vec4 chosen = textureLod(grain, (vec2(cell, 74. + float(year)) + .5) / 256., 0.);
       if (chosen.x > .68 * worn) continue;
       vec2 centre = vec2((chosen.y - .5) * 1.86 * bed.x, (cell + .34 + .32 * chosen.z) * 13. - float(year) * 5.3);
       vec2 local = road - centre;
       local.x += local.y * .047 * (chosen.y - .5);
       vec2 edge = abs(local) - vec2(.23 + chosen.w * .78, .55 + chosen.y * 2.24);
-      float border = max(edge.x, edge.y) + .12 * (noiseAt(road * 2.5) - .5) + .047 * (noiseAt(road * 21.) - .5);
-      float fill = 1. - smoothstep(-.012, .012 + fwidth(border), border);
-      float seal = line(border, .029) * smoothstep(.17, .52, noiseAt(road * 1.84));
+      if (max(edge.x, edge.y) > .14) continue;
+      float width = edge.x > edge.y ? roadWidth.x : roadWidth.y;
+      float border = max(edge.x, edge.y) + .12 * (closeNoise(road * 2.5) - .5) + .047 * (closeNoise(road * 21.) - .5);
+      float fill = 1. - smoothstep(-.012, .012 + width, border);
+      float seal = line(border, .029, width) * smoothstep(.17, .52, closeNoise(road * 1.84));
       float grey = .286 + .136 * chosen.z + .066 * (1. - float(year));
-      color = mix(color, vec3(grey) + .035 * (noiseAt(road * 3.) - .5), .89 * fill) - .118 * seal;
+      color = mix(color, vec3(grey) + .035 * (closeNoise(road * 3.) - .5), .89 * fill) - .118 * seal;
       chips = mix(chips, vec4(.5), .3 * fill + .53 * seal);
       tar = max(tar, .63 * seal);
     }
@@ -183,11 +196,11 @@ export const tarmac = (phone: boolean) => `
     vec2 within=abs(vec2(station,road.x)-(${nearest(repairs, ([at, left]) => `vec2(${at.toFixed(3)},${left.toFixed(2)})`)}));
     if(within.x>2.2||within.y>1.5)return;
     vec2 corner=within-vec2(1.52,.82);
-    float rim=length(max(corner,0.))+min(max(corner.x,corner.y),0.)-.18+.11*(noiseAt(road*1.9)-.5)+.036*(noiseAt(road*11.)-.5);
-    float filled=1.-smoothstep(-.006,.006+fwidth(rim),rim);
-    color=mix(color,vec3(.335,.333,.33)+.06*(broad-.5)+.03*(noiseAt(road*3.1)-.5),.86*filled);
+    float rim=length(max(corner,0.))+min(max(corner.x,corner.y),0.)-.18+.11*(closeNoise(road*1.9)-.5)+.036*(closeNoise(road*11.)-.5);
+    float filled=1.-smoothstep(-.006,.006+footprint,rim);
+    color=mix(color,vec3(.335,.333,.33)+.06*(broad-.5)+.03*(closeNoise(road*3.1)-.5),.86*filled);
     chips.r=mix(chips.r,.5+.55*(chips.r-.5),filled);
-    float brushed=line(rim+.008,.022+.036*noiseAt(road*3.7))*smoothstep(.12,.3,noiseAt(road*.83));
+    float brushed=line(rim+.008,.022+.036*closeNoise(road*3.7),footprint)*smoothstep(.12,.3,closeNoise(road*.83));
     color=mix(color,vec3(.2,.198,.195),.86*brushed);
     chips=mix(chips,vec4(.5),.8*brushed);
     tar=max(tar,.8*brushed);

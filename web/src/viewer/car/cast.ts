@@ -100,12 +100,17 @@ export class Cast {
     }
     if (slot === 'first') this.on.get('second')?.viewer?.goAlong(viewer);
     this.show();
-    clearTimeout(this.foreseeing);
-    this.foreseeing = setTimeout(() => this.foresee(), CALM);
+    this.foreseeSoon(viewer);
   }
 
   private foreseeing: ReturnType<typeof setTimeout> | undefined;
   private hasForeseen = false;
+
+  private foreseeSoon(viewer: CarViewer) {
+    clearTimeout(this.foreseeing);
+    // A road that somebody waits for comes first.
+    this.foreseeing = setTimeout(() => (viewer.running.state.getState().loading === null ? this.foresee() : this.foreseeSoon(viewer)), CALM);
+  }
 
   /** Has the browser fetch what is likely to be wanted next: what one sees first of the other cars, and of the road. */
   private async foresee() {

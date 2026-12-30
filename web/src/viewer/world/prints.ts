@@ -1,6 +1,7 @@
 // Two moving squares of ground. A layer holds one patch and a texel of its neighbours
 // on each edge, so a filtered sample never sees a seam. Only changed layers go to the GPU.
 import { DataArrayTexture, LinearFilter, Vector2 } from 'three';
+import { COVERS } from '../../sim/land';
 
 const TILES = 9;
 const NEAR = 1.28; // metres, giving one centimetre per texel
@@ -133,6 +134,9 @@ export class Prints {
     this.map.needsUpdate = true;
   }
 
+  get marked() {
+    return this.written.size > 0;
+  }
   private clear(layer: number) {
     if (!this.written.delete(layer)) return;
     const stride = this.size ** 2 * 4;
@@ -207,6 +211,7 @@ export class Prints {
 export const samplePrints = `
 uniform highp sampler2DArray prints;
 uniform vec2 printCentre;
+uniform bool marked;
 
 vec4 printAt(vec2 spot, bool fine) {
   vec2 block = spot / (fine ? ${NEAR} : ${FAR});
@@ -223,11 +228,16 @@ float printRange(vec2 spot) {
 `;
 
 export const foldStems = `
-  if (kind == BLADE || kind == TUFT) {
+  if (marked && (kind == BLADE || kind == TUFT)) {
     vec2 root = instanceMatrix[3].xz;
     float range = printRange(root);
     if (range < 30.) {
       vec4 mark = printAt(root, range < 5.);
+      if (instanceMatrix[1].w >= 12.) {
+        // A piece of a crop is wider than a tyre. It goes down where either end is run over too.
+        vec4 end = printAt(place.xz, range < 5.);
+        if (end.r > mark.r) mark = end;
+      }
       if (mark.r > .002) {
         float bend = smoothstep(.0, .023, mark.r) * (1. - smoothstep(23., 30., range));
         float angle = (mark.a - .5) * 6.2831853;
@@ -243,6 +253,7 @@ export const wheelPrints = `
 float cut(vec4 mark) { return .255 * (mark.r - mark.g); }
 
 void wheelPrints() {
+  if (!marked) return;
   float range = printRange(place.xz);
   if (range > 30.) return;
   float fine = 1. - smoothstep(3.57, 5., range);
@@ -252,11 +263,14 @@ void wheelPrints() {
   vec4 mark = mix(farMark, nearMark, fine);
   if (dot(mark, vec4(1.)) <= .0) return;
   float fade = 1. - smoothstep(23., 30., range);
+#ifndef MIDDLE
   if (mark.r + mark.g < .0001) {
+#endif
     // Rubber and the dirt carried back to the road wear off between the grains of aggregate.
     float grain = clamp(.89 + .27 * grit.r + .28 * grit.g + .16 * (mottling - .5), .36, 1.);
     color = mix(color, vec3(.091, .087, .083), .86 * mark.b * grain * fade);
     color = mix(color, vec3(.506, .402, .307) + .13 * grit.b, mark.a * grain * fade);
+#ifndef MIDDLE
     return;
   }
 #ifndef PHONE
@@ -288,7 +302,11 @@ void wheelPrints() {
   float pressure = mark.b * (.87 + .13 * mottling);
   float dark = (.135 + .11 * bed.w) * pressure + (.11 + .09 * bed.w) * shadow;
   vec3 turned = mix(color, vec3(.344, .265, .184) + .085 * grit.g, (.13 + .26 * bed.w) * pressure);
-  if (side > border.x) turned = mix(turned, vec3(.385, .356, .177) + .15 * grit.b, .49 * pressure);
+  // Grass that has been run over lies flat and shows its pale undersides. Bare and tilled soil only gets darker.
+  float cover = floor((border.y > .1 && side > border.y ? border.w : border.z) + .5);
+  if (side > border.x && (cover < ${COVERS.indexOf('bare')}. || cover > ${COVERS.indexOf('rock')}.))
+    turned = mix(turned, vec3(.385, .356, .177) + .15 * grit.b, .49 * pressure);
   color = mix(color, turned * (1. - dark + loose * (.09 * grit.r - .046)), fade);
+#endif
 }
 `;

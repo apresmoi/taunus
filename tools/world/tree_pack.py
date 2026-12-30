@@ -1,11 +1,11 @@
-"""Pack the Blender geometry, foliage, bark tiles and distant shelter belts."""
+"""Pack the Blender geometry, foliage and bark tiles."""
 from pathlib import Path
 import gzip
 import numpy as np
 import sys
 import json
 from random import Random
-from PIL import Image, ImageEnhance
+from PIL import Image
 from download import fetch
 
 out = Path(__file__).resolve().parents[2] / 'web/public/world'
@@ -27,7 +27,7 @@ def scans():
             fetch(files['Diffuse']['1k']['jpg']['url'], name + '.jpg')
         atlas.paste(Image.open(name + '.jpg'), (i%2*1024, i//2*1024))
     (out / 'credits.json').write_text(json.dumps(credits, ensure_ascii=False, indent=2) + '\n')
-    atlas.save(out / 'trunks.webp', quality=87)
+    atlas.save(out / 'trunks.webp', quality=78)
     atlas.resize((1024, 1024)).save(out / 'trunks-small.webp', quality=82)
 
 
@@ -47,6 +47,11 @@ def twigs():
         card = 1 + i//4
         atlas.paste(tile, (card%4*384+i%2*192, card//4*384+i//2%2*192))
     atlas.save(out / 'sprays.webp', quality=85)
+
+
+def thousandths(values):
+    """Millimetres and milliradians take half the space of floats, and fit a tree of 32 m."""
+    return np.round(np.asarray(values) * 1000).astype('<i2').tobytes()
 
 
 def lit_paths(stem):
@@ -77,10 +82,11 @@ def lit_paths(stem):
     for path in paths:
         result.append(len(path))
         for point in path:
-            result.extend(point.tobytes())
+            result.extend(thousandths(point))
             result.append(round(255*cover[cursor]))
             cursor += 1
-    result.extend(stem[offset:])
+    result.append(0)
+    result.extend(thousandths(sprays))
     return result
 
 
@@ -101,7 +107,6 @@ def limits():
 def pack():
     scans()
     twigs()
-    trees = []
     atlas = Image.new('RGBA', (4096, 3584))
     data = limits()
     for i in range(14):
@@ -111,36 +116,9 @@ def pack():
         for view in range(16):
             tree = Image.open(f'tree-{i}-{view}.png')
             atlas.paste(tree, (view*256, i*256))
-            trees.append(tree.crop(tree.getbbox()))
     (out / 'stems.bin').write_bytes(gzip.compress(data, mtime=0))
     atlas.save(out / 'portraits.webp', quality=86)
     atlas.resize((2048, 1792)).save(out / 'portraits-small.webp', quality=81)
-    belt_from(trees)
-
-def belt_from(trees):
-    random = Random(983)
-    belt = Image.new('RGBA', (4096, 128))
-    for layer in range(4):
-        x = random.randrange(120)
-        while x < belt.width:
-            stand = random.randrange(14)
-            top = random.uniform(16, 48 + 19*layer)
-            for i in range(random.randrange(4, 22)):
-                tree = trees[stand*16 + random.randrange(16)]
-                height = int(top*random.uniform(.68, 1.13))
-                width = int(tree.width*height/tree.height)
-                tree = tree.resize((width, height), Image.Resampling.LANCZOS)
-                tree = ImageEnhance.Brightness(tree).enhance(random.uniform(.74, 1.19))
-                for offset in [x, x-belt.width]:
-                    belt.alpha_composite(tree, (offset, 128-int(height*.87)))
-                if random.random() < .88:
-                    scrub = random.choice(trees[:48])
-                    shrub = scrub.resize((int(height*.62), int(height*.5)))
-                    for offset in [x, x-belt.width]:
-                        belt.alpha_composite(shrub, (offset, 128-int(height*.36)))
-                x += max(3, int(width * random.uniform(.22, .68)))
-            x += random.randrange(38, 418)
-    belt.save(out / 'windbreak.webp', quality=88)
 
 
 if __name__ == '__main__':

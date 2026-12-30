@@ -2,7 +2,6 @@
 import gzip
 import json
 import struct
-from base64 import b64decode
 
 import numpy as np
 import shapely
@@ -19,7 +18,7 @@ def fields():
         leaf = np.clip((infrared - red) / (infrared + red + 1), 0, 1)
         colour = np.stack([38 + .095 * red, 36 + .087 * green + 15 * leaf, 21 + .095 * blue], axis=2)
         canvas.paste(Image.fromarray(np.clip(colour, 14, 226).astype('u1')), (0, first))
-    canvas.save(world / 'fields.webp', quality=86)
+    canvas.save(world / 'fields.webp', quality=76, method=6)
     canvas.resize((1500, 1350), Image.Resampling.LANCZOS).save(world / 'fields-small.webp', quality=80)
 
 
@@ -29,7 +28,8 @@ def mesh(phone):
     x, z = np.meshgrid(np.arange(-8900, 20999, stride), np.arange(-4900, 21999, stride))
     far = (x < -2600) | (x > 1800) | (z < -3600) | (z > 3400)
     outer = np.column_stack((x[far], z[far], sample(heights, x[far], z[far]) - 250))
-    grid = np.frombuffer(b64decode(json.loads((simulation / 'heights.json').read_text())['grid']), '<i2').reshape(351, 221)
+    changes = np.array(json.loads((simulation / 'heights.json').read_text())['changes']).reshape(351, 221)
+    grid = changes.cumsum(axis=0).cumsum(axis=1)
     x, z = np.meshgrid(np.arange(-2600, 1801, 20), np.arange(-3600, 3401, 20))
     # Keep the ground below the finer road mesh, including at the bottom of the ditch.
     distance = np.full(x.shape, np.inf)
@@ -51,12 +51,14 @@ def mesh(phone):
         y = ((1 - b) * ((1 - a) * grid[v, u] + a * grid[v, u+1]) +
              b * ((1 - a) * grid[v+1, u] + a * grid[v+1, u+1])) * .01
         if abs(side) < 15:
-            y = grade - 1.48
+            # The deepest ditches reach a metre and a half below the crown.
+            y = grade - 2.68
         elif abs(side) < 20:
             y = (grade + y) / 2 - .94
         else:
             y -= .14
-        y[bridge[0]:bridge[1]+1] -= 3.2
+        # The banks of the stream already fall away before the deck begins.
+        y[bridge[0]-8:bridge[1]+9] -= 3.2
         centre.append(np.column_stack((px, pz, y))[::6 if phone else 4])
     cloud = np.vstack([outer, middle, *centre])
     # Integer half metres horizontally, centimetres vertically. Sort for delta coding.
@@ -74,8 +76,11 @@ def mesh(phone):
     faces[1:, 0] = np.diff(faces[:, 0])
     assert faces.max() < 65536
     path = world / ('ridges-small.bin' if phone else 'ridges.bin')
-    raw = struct.pack('<I', len(packed)) + packed.tobytes() + faces.astype('<u2').tobytes()
-    path.write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
+    # Every column by itself, that of the points as changes from one to the next, and the low bytes apart from the high ones
+    changes = np.diff(packed.astype('i8'), axis=0, prepend=0)
+    columns = [table[:, i] % 65536 for table in (changes, faces) for i in range(3)]
+    raw = struct.pack('<I', len(packed)) + b''.join((column >> shift & 255).astype('u1').tobytes() for column in columns for shift in (0, 8))
+    path.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
 
 
 if __name__ == '__main__':

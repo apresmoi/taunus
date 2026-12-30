@@ -18,7 +18,7 @@ def credit(name, use):
             'from': 'https://polyhaven.com/a/' + name, 'licence': 'CC0', 'used for': use}
 
 
-def save(image, name, quality=85):
+def save(image, name, quality=80):
     image.save(out / (name + '.webp'), quality=quality, method=6)
 
 
@@ -37,10 +37,10 @@ for name in materials[:3]:
 # Store the two tangent slopes alongside stone luminance.
 rock = Image.open('rock_face_03.jpg').convert('L')
 normal = Image.open('rock_normal.jpg').split()
-save(Image.merge('RGB', (rock, normal[0], normal[1])), 'rock_face_03', 90)
+save(Image.merge('RGB', (rock, normal[0], normal[1])), 'rock_face_03', 80)
 # Three scalar detail maps share a sampler and the same mip chain.
 channels = [Image.open(name + '.jpg').convert('L') for name in materials[4:]]
-save(Image.merge('RGB', channels), 'village', 95)
+save(Image.merge('RGB', channels), 'village', 84)
 uses = ['Bark', 'Road shoulder and gravel', 'Pasture', 'Rock cutting',
         'Pole and fence grain', 'Wall finish', 'Village paving']
 credits = [credit(sky, 'Sky and sunlight')] + [credit(name, use) for name, use in zip(materials, uses)]

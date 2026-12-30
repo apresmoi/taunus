@@ -124,4 +124,6 @@ if __name__ == '__main__':
     print('extreme curvature', np.max(np.abs(np.diff(angle))), 'max grade', np.max(abs(np.diff(grade))))
     print('profile', [(i, round(grade[i], 1)) for i in range(0, length, 250)])
     (simulation / 'survey.json').write_text(json.dumps(survey, separators=(',', ':')) + '\n')
-    (simulation / 'heights.json').write_text(json.dumps({'grid': packed(np.round(ground * 100), '<i2')}) + '\n')
+    # What differs from the slope of the three neighbours to the south and west. Most of it is less than ten centimetres.
+    changes = np.diff(np.diff(np.round(ground * 100).astype(int), axis=0, prepend=0), axis=1, prepend=0)
+    (simulation / 'heights.json').write_text(json.dumps({'changes': changes.ravel().tolist()}, separators=(',', ':')) + '\n')

@@ -1,4 +1,4 @@
-"""Pack side views and two long field strips, with transparent gutters for filtering."""
+"""Pack side views of single plants, a strip of pasture and the rows of the four crops, with transparent gutters for filtering."""
 from pathlib import Path
 import random
 import numpy as np
@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 
 random.seed(761)
 out = Path(__file__).resolve().parents[2] / 'web/public/world'
-atlas = Image.new('RGBA', (1024, 1024))
+atlas = Image.new('RGBA', (1024, 1536))
 plants = []
 for path in sorted(Path('meadow').glob('*.png')):
     if not path.name.startswith(('grass_medium_', 'weed_plant_', 'shrub_')):
@@ -64,22 +64,12 @@ for j in range(45):
     strip.alpha_composite(plant, (random.randint(-55, 995), 127 - height))
 atlas.paste(strip, (0, 768))
 
-# One row of maize. Alternate the broad leaves up the stalk, with a
-# narrow, branching tassel above the highest leaf.
-maize = Image.new('RGBA', (1024, 128))
-draw = ImageDraw.Draw(maize)
-for i in range(53):
-    x = i * 20 + random.randint(-4, 4)
-    top = random.randint(15, 36)
-    draw.line((x, 127, x, top), (106, 107, 43), width=3)
-    for branch in range(-2, 3):
-        draw.line((x, top + 3, x + branch * 2, top - random.randint(4, 11)), (199, 164, 94))
-    for j in range(10):
-        y = top + 11 + j * 8
-        reach = random.randint(12, 36) * (-1 if j % 2 else 1)
-        light = random.randint(79, 174) - 4 * j
-        draw.polygon([(x, y), (x + reach * .45, y - 12), (x + reach * .8, y - 13),
-                      (x + reach, y - 4), (x + reach * .68, y - 9), (x, y + 5)],
-                     (int(.83 * light), light, int(.42 * light)))
-atlas.paste(maize, (0, 896))
-atlas.save(out / 'meadow.webp', quality=72, method=4)
+# The rendered crops, from the ground up. The same light falls on all of them as on the grass.
+at = 896
+for name, height in [('stubble', 128), ('maize', 256), ('wheat', 128), ('soy', 128)]:
+    row = np.array(Image.open(Path('crops') / f'{name}.png').convert('RGBa').resize((1024, height), Image.Resampling.BOX).convert('RGBA'))
+    row[:, :, :3] = np.clip(row[:, :, :3] * 1.34, 0, 255)
+    row[0, :, 3] = 0
+    atlas.paste(Image.fromarray(row), (0, at))
+    at += height
+atlas.save(out / 'meadow.webp', quality=72, alpha_quality=70, method=6)

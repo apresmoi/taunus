@@ -1,4 +1,5 @@
-import { type Point, type Tile, scenerySurface } from '../scenery';
+import { hedge, spray } from './hedges';
+import { type Point, type Tile, randomSource, scenerySurface } from '../scenery';
 
 // Estimated dimensions of the openings and the garden walls in the village.
 // The ends of the houses face the driver for much longer than their fronts do.
@@ -60,23 +61,60 @@ export function rooftop(tile: Tile, x: number, z: number, y: number, tank: boole
   }
 }
 
+function bed(tile: Tile, x: number, z: number, colour: number) {
+  const random = randomSource(x * 23567 + z * 8291);
+  tile.box(x, z, -.04, 3.97, .56, .274, 0x694934);
+  for (const side of [-1, 1]) tile.box(x, z + side * .28, -.06, 4.08, .115, .35, 0x8e553c, scenerySurface.BRICK);
+  for (let j = 0; j < 13; j++) {
+    const a = x - 1.87 + .307 * j, h = .53 + random() * .28;
+    const b = z + random() * .34 - .17;
+    spray(tile, a, b, .19, .69, h, .6 - random() * 1.24, .13, 1.28, j);
+    if (tile.phone && j % 2) continue;
+    for (let i = 0; i < 4; i++) {
+      const off = a + random() * .19 - .095, tip = h + random() * .18;
+      const flower: Point[] = [[off - .061, b, tip], [off, b - .048, tip - .037],
+        [off + .052, b, tip + .011], [off, b + .03, tip + .052]];
+      tile.face(flower, colour, .87 + .36 * random());
+    }
+  }
+}
+
 export function garden(tile: Tile, x: number, side: number, wall: number, colour: number) {
   if (wall < 8.4) return;
-  tile.box(x, side * ((wall + 6.82) / 2), -.12, 1.36, wall - 6.82, .205, 0xb49e86);
+  const style = tile.random();
+  const rail = style < .28, wild = style > .73;
+  const brick = tile.random() < .48;
+  const high = (rail ? .14 : .32) + tile.random() * .37;
+  const top = Math.max(1.04, high + .46) + tile.random() * .36;
+  const finish = brick ? scenerySurface.BRICK : scenerySurface.PLASTER;
+  const paint = brick ? 0xb66c46 : colour;
+  const iron = tile.random() < .46 ? 0x394231 : 0x4e514f;
+  const path = tile.random() < .5 ? 0xa99c86 : 0xb88760;
+  const flowers = [0xc23c39, 0xebce75, 0xd292a8, 0xdbdeb9][Math.floor(tile.random() * 4)];
+  tile.box(x, side * ((wall + 6.82) / 2), -.12, 1.36, wall - 6.82, .241, path);
   for (const sign of [-1, 1]) {
-    tile.box(x + 3.16 * sign, side * 7.36, -.25, 4.75, .24, .68, colour);
+    const centre = x + 3.16 * sign, z = side * 7.36;
+    tile.box(centre, z, -.25, 4.75, .24, high + .25, paint, finish);
+    tile.box(centre, z, high, 4.81, .3, .061, brick ? 0xbf8e69 : 0xddd0b3);
     for (const post of [.82, 5.52]) {
-      tile.box(x + sign * post, side * 7.36, -.19, .31, .32, 1.31, 0xd2b99c);
-      tile.box(x + sign * post, side * 7.36, 1.09, .37, .38, .09, 0xebe4d3);
+      tile.box(x + sign * post, z, -.19, .31, .32, top + .19, brick ? 0xa55c41 : 0xd2b99c, finish);
+      tile.box(x + sign * post, z, top, .37, .38, .09, 0xebe4d3);
     }
-    for (let i = 0; i < 15; i++) {
-      const s = x + sign * (1.15 + .286 * i);
-      const h = .75 + .15 * Math.sin(s * 5) + .33 * Math.sin(s * 1.3);
-      tile.box(s, side * 7.9, .07, .34, .64, h, i % 3 ? 0x667035 : 0x535b30);
-      tile.card(s, side * 7.66, .08, .76, h + .27, .23 * Math.cos(s), 0);
-    }
+    if (rail) {
+      for (let k = -10; k <= 10; k++) {
+        const s = centre + k * .207;
+        tile.beam([s, z, high], [s, z, top - .11], .026, iron);
+      }
+      tile.box(centre, z, top - .19, 4.42, .048, .047, iron);
+      bed(tile, centre, side * 7.95, flowers);
+    } else hedge(tile, centre, side * 7.94, .1, 4.29, (wild ? 1.24 : .66) + tile.random() * .42, wild);
     for (let i = 1; i <= 5; i++) tile.beam([x + sign * i * .132, side * 7.34, .17],
-      [x + sign * i * .132, side * 7.34, 1.04], .03, 0x394231);
+      [x + sign * i * .132, side * 7.34, top - .11], .03, iron);
   }
-  for (const y of [.22, .92]) tile.beam([x - .78, side * 7.34, y], [x + .78, side * 7.34, y], .062, 0x353b34);
+  for (const y of [.22, top - .19]) tile.beam([x - .78, side * 7.34, y], [x + .78, side * 7.34, y], .062, iron);
+  if (style < .6) {
+    tile.box(x - .82, side * 7.15, top - .33, .32, .14, .21, iron);
+    tile.box(x - .82, side * 7.07, top - .19, .24, .028, .026, 0x24211e);
+    tile.box(x - .82, side * 7.14, top - .13, .38, .21, .032, 0xa6a18b);
+  }
 }

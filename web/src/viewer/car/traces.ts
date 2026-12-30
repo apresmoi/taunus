@@ -34,7 +34,6 @@ export class Traces {
   }
 
   reset() {
-    this.world.restoreGrass();
     this.world.prints.reset();
     this.dust.reset();
     this.time = this.placed = -1;

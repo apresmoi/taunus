@@ -1,3 +1,4 @@
+import { notices } from './land/notices';
 import { Surface } from './surfaces';
 export { countryside } from '../../sim/scenery';
 import { canvas } from './tile';
@@ -64,6 +65,7 @@ export function foliage(phone: boolean, sprays: ImageBitmap) {
     brush.fillText(String(147 + i), 64, 154, 115);
     brush.restore();
   }
+  notices(brush);
   return brush.canvas;
 }
 const heights = [12, 11, 10, 17, 20, 24, 16, 28, 19, 22, 12, 21, 25, 18];
@@ -77,8 +79,8 @@ export function crown(data: DataView, limits: DataView, variety: number, coarse:
   const repeat = [1.82, 1.81, 1.5, 1][wood];
   let cursor = 0;
   function read() {
-    cursor += 4;
-    return data.getFloat32(cursor - 4, true);
+    cursor += 2;
+    return data.getInt16(cursor - 2, true) / 1000;
   }
   function point() {
     const x = read(), y = read();
@@ -92,10 +94,10 @@ export function crown(data: DataView, limits: DataView, variety: number, coarse:
   for (;;) {
     const count = data.getUint8(cursor++);
     if (!count) break;
-    const radius = data.getFloat32(cursor + 12, true);
+    const radius = data.getInt16(cursor + 6, true) / 1000;
     const trunk = count > 10;
     if (radius < (coarse ? .035 : phone ? .018 : .008)) {
-      cursor += count * 17;
+      cursor += count * 9;
       continue;
     }
     const sides = trunk ? (coarse ? 9 : 20) : coarse || phone ? 3 : radius > .065 ? 8 : 4;
@@ -127,11 +129,11 @@ export function crown(data: DataView, limits: DataView, variety: number, coarse:
   }
 
   const gum = wood < 2;
-  const stride = coarse ? (phone ? 5 : gum ? 2 : 4) : phone ? 2 : 1;
+  const stride = coarse ? (gum ? (phone ? 5 : 2) : phone ? 8 : 6) : phone ? 2 : 1;
   const segments = coarse || phone ? 1 : 2;
   for (let i = 0; cursor < data.byteLength; i++) {
     const centre = point();
-    const angle = read(), size = read() * (coarse ? (gum && !phone ? 1.54 : 1.93) : phone ? 1.36 : 1);
+    const angle = read(), size = read() * (coarse ? (gum ? (phone ? 1.93 : 1.54) : phone ? 2.37 : 2.18) : phone ? 1.36 : 1);
     const template = read(), light = read();
     if (i % stride) continue;
     const spray = coarse ? 24 + template % 8 : template;

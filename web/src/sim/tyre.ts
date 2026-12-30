@@ -18,6 +18,7 @@ const roads = {
   grass: [0.46, 3.6, 2.2, 0.014],
   sand: [0.42, 9, 1.5, 0.045],
   mud: [0.31, 7, 1.7, 0.055],
+  tilled: [0.5, 6.5, 2, 0.028],
 };
 export type Surface = keyof typeof roads;
 export const SURFACES = Object.keys(roads) as Surface[];

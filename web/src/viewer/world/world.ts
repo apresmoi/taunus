@@ -1,7 +1,8 @@
 import { branches, photographs, type Photographs } from './files';
 import { shadows } from './shade';
 import { verge } from './verge';
-import { along, length } from '../../sim/road';
+import { crops } from './crops';
+import { along, length, village } from '../../sim/road';
 import { forest } from './forest';
 import { type Matrix4, type Texture, CanvasTexture, Color, Group, Mesh, Vector3, type WebGLRenderer } from 'three';
 import { canvas, Tile } from './tile';
@@ -31,6 +32,7 @@ export class World {
   }
   private sunlightMap?: ReturnType<typeof shadows>;
   private blades?: ReturnType<typeof verge>;
+  private crops?: ReturnType<typeof crops>;
   /** Where the trees let the sun through: a map of depths around the eye, and the way to it. */
   get treeShade() {
     return this.sunlightMap ? { map: this.sunlightMap.depth, matrix: this.sunlightMap.matrix } : null;
@@ -38,22 +40,20 @@ export class World {
   get prints() {
     return this.light!.prints;
   }
-  /** Bends the grass where a wheel has gone. */
-  press(station: number, left: number) {
-    this.blades?.press(station, left);
-  }
-  restoreGrass() {
-    this.blades?.reset();
-  }
   /** Says where the car is, for the wind that it makes. */
   setCar(x: number, z: number, speed: number) {
     this.light?.uniforms.wake.value.set(x, z, Math.abs(speed));
   }
   /** Draws the world for the paint and the chrome of the car, in which nobody can tell one blade of grass from the next. */
   mirrored(draw: () => void) {
-    if (this.blades) this.blades.group.visible = false;
-    draw();
-    if (this.blades) this.blades.group.visible = true;
+    const grass = this.blades?.group;
+    if (!grass?.visible) return draw();
+    grass.visible = false;
+    try {
+      draw();
+    } finally {
+      grass.visible = true;
+    }
   }
   sunAt(x: number, z: number) {
     return this.sunlightMap?.sunAt(x, z) ?? 1;
@@ -127,13 +127,15 @@ export class World {
     shadow.flipY = false;
     const light = lighting(this.phone, atlas, shadow, this.photos);
     this.light = light;
-    this.photos.roadTexture.anisotropy = this.phone ? 4 : this.renderer.capabilities.getMaxAnisotropy();
+    this.photos.roadTexture.anisotropy = this.phone ? 2 : 4;
     this.sunlightMap = shadows(this.renderer, this.phone, atlas);
     light.uniforms.depthMap.value = this.sunlightMap.depth;
     light.uniforms.sunMatrix.value = this.sunlightMap.matrix;
     this.blades = verge(this.phone, shade, light.material);
+    this.crops = crops(this.phone, light.material);
+    this.blades.group.add(this.crops.group);
     this.group.add(light.sky, this.blades.group, this.damage.prepare(light.material));
-    this.tiles.attach(light.material);
+    this.tiles.attach(light);
     this.terrain = this.map.attach(light);
     this.group.add(this.terrain);
     share = .72;
@@ -189,7 +191,15 @@ export class World {
     const eye = new Vector3().setFromMatrixPosition(view);
     this.cattle?.update(eye, this.clock);
     this.woods?.update(view, lens);
-    this.blades?.update(along(eye.x, eye.z).metres);
+    const { metres: station, left } = along(eye.x, eye.z);
+    // The crops extend 160 m each way. In town all their instances are empty.
+    // The gardens and their weeds live on the tiles.
+    const inside = station > village[0] + 164 && station < village[1] - 164;
+    if (!inside) {
+      this.blades?.update(station);
+      this.crops?.update(station, left);
+    }
+    this.map?.town(inside);
     this.light.sky.position.copy(eye);
     this.light.uniforms.eye.value.copy(eye);
     this.light.uniforms.time.value = this.clock;
@@ -201,7 +211,7 @@ export class World {
     this.sunlightMap?.update(this.group, eye);
     if (this.terrain) this.terrain.visible = true;
     this.light.sky.visible = true;
-    if (this.blades) this.blades.group.visible = true;
+    if (this.blades) this.blades.group.visible = !inside;
   }
   dispose() {
     this.disposed = true;
@@ -216,6 +226,8 @@ export class World {
     this.sunlightMap = undefined;
     this.blades?.dispose();
     this.blades = undefined;
+    this.crops?.dispose();
+    this.crops = undefined;
     if (this.photos) for (const photo of Object.values(this.photos)) photo.dispose();
     this.photos = undefined;
     this.cattle?.dispose();
@@ -228,6 +240,9 @@ export class World {
     if (!this.light) return;
     const { material, grain, sky, uniforms } = this.light;
     material.dispose();
+    this.light.road.dispose();
+    this.light.middle.dispose();
+    this.light.verge.dispose();
     grain.dispose();
     sky.material.dispose();
     sky.geometry.dispose();

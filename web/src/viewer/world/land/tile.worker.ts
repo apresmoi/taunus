@@ -6,8 +6,12 @@ function pack(tile: Tile) {
   const geometry = tile.geometry();
   const { center, radius } = geometry.boundingSphere!;
   return {
+    groups: geometry.groups,
+    fronts: tile.fronts,
+    rear: tile.rear,
     parts: tile.parts,
     skip: tile.skip,
+    horizon: tile.horizon,
     count: geometry.drawRange.count,
     centre: center.toArray(),
     radius,

@@ -19,7 +19,7 @@ import { Wreckage } from './wreckage';
 const ROUNDS = 10; // times that all pushes of a step are gone through
 const OFTEN = 8; // steps from one look around to the next
 /** Newtons for each square metre that the ground bears before it gives way under a blow. Estimated for dry firm soil from cone tests, less for what is loose. */
-const BEARS: Partial<Record<Surface, number>> = { earth: 700000, gravel: 800000, grass: 450000, sand: 250000, mud: 120000 };
+const BEARS: Partial<Record<Surface, number>> = { earth: 700000, gravel: 800000, grass: 450000, sand: 250000, mud: 120000, tilled: 300000 };
 /** Sheet metal on tarmac, and on earth, where it digs in. */
 const RUBS = { hard: 0.42, soft: 0.48 };
 const FOOTPRINT = 0.05; // square metres of a point's share of the skin

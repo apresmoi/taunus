@@ -1,11 +1,15 @@
 import { clods, grade, section } from './roadbed';
+import type { Front, House } from './land/frontages';
 import { Surface } from './surfaces';
+import { interruptions } from './roadmap';
 import { timber } from './timber';
 import { fences } from '../../sim/scenery';
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 import { angle, wrap } from '../../sim/land/alignment';
-import { landAt } from '../../sim/land';
-import { crossings, hump, length, position, profile, relief } from '../../sim/road';
+import { atCorner } from '../../sim/land/corners';
+import { approach } from '../../sim/land/streets';
+import { landAt, type Cover, type Side } from '../../sim/land';
+import { crossings, hump, length, position, profile, relief, village } from '../../sim/road';
 import { type Kind, nameOf } from '../../sim/wreck';
 import { randomSource, sunlight } from './light';
 
@@ -21,29 +25,53 @@ export function canvas(width: number, height: number) {
 const THIN = 0.035; // metres
 export const soil = profile;
 
+/** The materials that a tile is drawn in: what stands on the ground, the ground, the plain middle of sound tarmac and the grass beside it. */
+export const Material = { SURFACE: 0, GROUND: 1, MIDDLE: 2, VERGE: 3 };
+
+/** The corners of the triangles of one level of detail, by material. */
+class Level {
+  readonly middle: number[] = [];
+  readonly verge: number[] = [];
+  readonly ground: number[] = [];
+  readonly surface: number[] = [];
+}
+
 export class Tile {
   readonly animals: import('./herd').Animal[] = [];
   animal(station: number, left: number, index: number, size: number) {
     this.animals.push({ station, left, index, size });
   }
-  readonly trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number }[] = [];
+  readonly trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number; town?: boolean }[] = [];
   /** Which corners belong to which thing (sim/wreck.ts), and over how many metres that reaches. */
   readonly parts: { name: string; kind: Kind; station: number; left: number; span: number; attachment?: number | 'gate'; start: number; end: number }[] = [];
+  private root = 0;
   part(kind?: Kind, station = 0, left = 0, span = 0, attachment?: number | 'gate') {
     const start = this.positions.length / 3;
+    if (kind === 'tuft') this.root = profile(station, left);
     const last = this.parts.at(-1);
     if (last && last.end < 0) last.end = start;
     if (kind) this.parts.push({ name: nameOf(kind, station, left), kind, station, left, span, attachment, start, end: -1 });
   }
   // Mapped structures have their own straight axes even when the car is turning past them.
-  frame?: { x: number; z: number; heading: number; station: number; left: number };
+  frame?: { x: number; z: number; heading: number; station: number; left: number; paving?: 'earth' | 'asphalt' };
   private positions: number[] = [];
   private colors: number[] = [];
   private details: number[] = [];
   private coordinates: number[] = [];
-  private indices: number[] = [];
-  private distant: number[] = [];
+  // The same vertices serve all three. Between fields the distant view shares the fences with the near one.
+  // In the village each level has its own selection, down to the roofs that one sees over two blocks.
+  private readonly near = new Level();
+  private readonly distant = new Level();
+  private readonly skyline = new Level();
+  private town = false;
+  /** Where in the index the distant view begins, and in the village the one from two blocks away. */
   skip = 0;
+  horizon = 0;
+  readonly fronts: Front[] = [];
+  readonly rear: House[] = [];
+  backHouse(x: number, z: number, top: number) {
+    this.rear.push({ x, z, top, start: this.near.surface.length, middle: this.distant.surface.length });
+  }
   readonly random;
   constructor(
     readonly begin: number,
@@ -54,33 +82,66 @@ export class Tile {
     this.random = randomSource(1729 + begin);
   }
   // Adjacent triangles on the road share every attribute, including station and lateral offset.
-  groundRow(station: number, columns: number[]) {
+  groundRow(station: number, columns: number[], paved: boolean, green: boolean) {
     const base = this.positions.length / 3;
+    const one = approach(station, 1), other = approach(station, -1);
     for (const left of columns) {
       const point = position(station, left);
       this.positions.push(point.x, relief(station, left) - .18 * Math.max(0, Math.abs(left) - 29), point.z);
-      section(point.metres, left, point.heading, this.colors, this.coordinates);
+      // Outside the ruts the two slope channels are free to describe
+      // a side street whose axes no longer follow the curve.
+      const entry = left > 0 ? one : other;
+      const side = Math.abs(left);
+      const street = entry && side > 5 && atCorner(entry.centre, station, side, point);
+      if (street) {
+        this.colors.push(1, 1, 0);
+        this.coordinates.push(street.across, street.paving === 'earth' ? 2 : 3);
+      } else section(point.metres, left, point.heading, this.colors, this.coordinates);
       this.details.push(station, left, Surface.GROUND);
     }
     if (station === this.begin) return;
+    // The first four columns either side of the crown stop short of any damage at the edge.
+    const centre = (columns.length - 1) / 2;
     for (let i = 1; i < columns.length; i++) {
       const next = base + i;
       const last = next - columns.length;
-      this.indices.push(last - 1, last, next, last - 1, next, next - 1);
+      const { middle, verge, ground } = this.near;
+      const column = Math.abs(i - centre - .5);
+      // Leave both sides of the broken lip and the five outer field strips on the full material.
+      const strip = paved && column < 4 ? middle : green && column > 6 && column < centre - 5 ? verge : ground;
+      strip.push(last - 1, last, next, last - 1, next, next - 1);
     }
   }
-  // In the distance reuse the same vertices, including both boundary rows. The two
-  // index ranges overlap on the fences and buildings, which belong to both views.
-  finishGrade(columns: number) {
+  // In the distance reuse the same vertices, including both boundary rows.
+  finishGround(columns: number, dirt: boolean, town: boolean) {
+    this.town = town;
     const last = this.positions.length / 3 - columns;
-    for (let start = 0; start < last;) {
-      const end = Math.min(last, start + 8 * columns);
-      for (let i = 1; i < columns; i++)
-        this.distant.push(start + i - 1, start + i, end + i, start + i - 1, end + i, end + i - 1);
-      start = end;
+    const thin = (level: Level, stride: number, keep: number[]) => {
+      for (let start = 0; start < last;) {
+        const end = Math.min(last, start + stride * columns);
+        for (let i = 1; i < keep.length; i++) {
+          const a = keep[i - 1], b = keep[i];
+          level.ground.push(start + a, start + b, end + b, start + a, end + b, end + a);
+        }
+        start = end;
+      }
+    };
+    const all = Array.from({ length: columns }, (_, i) => i);
+    thin(this.distant, dirt ? 8 : town ? 3 : this.phone ? 2 : 4, all);
+    if (town) {
+      // At two blocks' distance keep both kerbs and the edge of the survey,
+      // but not the closely spaced columns needed to shape individual ruts.
+      const left = (i: number) => this.details[i * 3 + 1];
+      const keep = [0];
+      for (const i of all.slice(1)) {
+        const x = left(i);
+        if (x - left(keep.at(-1)!) > 1.5 || (Math.abs(x) >= 3.99 && Math.abs(x) <= 4.17) || i === columns - 1) keep.push(i);
+      }
+      thin(this.skyline, dirt ? 13 : 4, keep);
     }
-    clods(this);
-    this.skip = this.indices.length;
+    // The loose clods belong only to the near view.
+    if (dirt) clods(this);
+    this.skip = this.near.surface.length;
   }
   face(points: Point[], color: number, brightness = 1, kind = Surface.WALL, card = 0, normals?: Point[]) {
     const base = this.positions.length / 3;
@@ -100,9 +161,41 @@ export class Tile {
           (((color >> 8) & 255) * brightness) / 255,
           ((color & 255) * brightness) / 255,
         );
-      this.details.push(frame?.station ?? station, frame?.left ?? left, kind);
-      if (kind === Surface.WALL || kind === Surface.TIMBER) {
+      if (kind === Surface.HERB) {
+        // Coordinates across and along the leaf, height above its root and its botanical part.
+        this.details.push(i === 1 || i === 2 ? 1 : -1, i > 1 ? 1 : 0, kind);
+        this.coordinates.push(Math.max(0, height - this.root), card);
+        continue;
+      }
+      // On mapped side streets the material follows the new axes, even
+      // where projecting back onto the bend would stretch the paving.
+      const local = kind === Surface.TIN || kind === Surface.TILES || kind === Surface.GROUND;
+      this.details.push(frame ? frame.station + (local ? station : 0) : station,
+        frame ? frame.left + (kind === Surface.GROUND ? left : 0) : left, kind);
+      if (kind === Surface.GROUND && frame?.paving) {
+        this.coordinates.push(Math.abs(station), frame.paving === 'earth' ? 2 : 3);
+        continue;
+      }
+      if (kind === Surface.WALL || kind === Surface.TIMBER || kind === Surface.BRICK || kind === Surface.PLASTER || kind === Surface.SHEET) {
         this.coordinates.push(height - profile(frame?.station ?? station, 0), 0);
+        continue;
+      }
+      if (kind === Surface.LEAF) {
+        // The crown atlas has four different sprays in each square.
+        const square = 1 + Math.floor(card / 4);
+        const u = 2 * (square % 4) + card % 2, v = 2 * Math.floor(square / 4) + Math.floor(card / 2) % 2;
+        this.coordinates.push((u + (i === 1 || i === 2 ? .99 : .01)) / 8, (v + (i > 1 ? .01 : .99)) / 8);
+        continue;
+      }
+      if (card >= 40) {
+        const sign = card - 40;
+        this.coordinates.push((sign % 2 * 192 + (i === 1 || i === 2 ? 191 : 1)) / 1536,
+          (Math.floor(sign / 2) * 19 + (i > 1 ? 1 : 18)) / 1536);
+        continue;
+      }
+      if (card === 33 || card === 34) {
+        const left = card === 33 ? 1 : 257, right = card === 33 ? 255 : 383;
+        this.coordinates.push((i === 1 || i === 2 ? right : left) / 1536, i > 1 ? .188 : .249);
         continue;
       }
       if (card >= 24) {
@@ -120,7 +213,22 @@ export class Tile {
         (Math.floor(card / 4) + (i > 1 ? 0.002 : 0.998)) / 4,
       );
     }
-    this.indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    const corners = [base, base + 1, base + 2, base, base + 2, base + 3];
+    if (kind === Surface.GROUND) {
+      // A side street or a farm track goes on beyond the graded strip, at every distance.
+      for (const { ground } of [this.near, this.distant, this.skyline]) ground.push(...corners);
+      return;
+    }
+    this.near.surface.push(...corners);
+    if (!this.town || kind === Surface.LEAF || kind === Surface.TUFT) return;
+    // Keep openings, boundary walls and roof lines in the distance. A shutter
+    // slat or a hinge can be much longer than it is wide, so test both axes.
+    const edge = (i: number) => (points[i][0] - points[0][0]) ** 2 +
+      (points[i][1] - points[0][1]) ** 2 + (points[i][2] - points[0][2]) ** 2;
+    const width = edge(1), height = edge(3);
+    if (width <= .055 || height <= .055) return;
+    this.distant.surface.push(...corners);
+    if (width > 2.2 && height > 2.2 && width * height > 81) this.skyline.surface.push(...corners);
   }
   box(
     station: number,
@@ -141,6 +249,11 @@ export class Tile {
       right = left - width / 2,
       other = left + width / 2,
       top = base + height;
+    if (this.town && !this.frame && width >= 8 && depth >= 8 && height > 2.5 && Math.abs(left) < 21) {
+      const edge = left > 0 ? right : other;
+      const a = position(front, edge), b = position(back, edge);
+      this.fronts.push({ ax: a.x, az: a.z, bx: b.x, bz: b.z, top });
+    }
     const lower: Point[] = [
       [front, right, base],
       [front, other, base],
@@ -258,16 +371,55 @@ export class Tile {
     geometry.setAttribute('tint', new Float32BufferAttribute(this.colors, 3));
     geometry.setAttribute('detail', new Float32BufferAttribute(this.details, 3));
     geometry.setAttribute('uv', new Float32BufferAttribute(this.coordinates, 2));
-    geometry.setIndex(this.distant.length ? this.indices.concat(this.distant) : this.indices);
-    geometry.setDrawRange(0, this.indices.length);
+    // Sound tarmac, soil and banks are opaque. Their own materials need neither the coverage nor the
+    // discard tests of the plants and fences. A tile without any ground is all of one material.
+    const { near, distant, skyline, town } = this;
+    const graded = near.middle.length + near.verge.length + near.ground.length > 0;
+    const indices: number[] = [];
+    const add = (corners: number[], material: number) => {
+      if (graded && corners.length) geometry.addGroup(indices.length, corners.length, material);
+      for (const corner of corners) indices.push(corner);
+    };
+    add(near.middle, Material.MIDDLE);
+    add(near.verge, Material.VERGE);
+    add(near.ground, Material.GROUND);
+    const surface = indices.length;
+    add(near.surface, Material.SURFACE);
+    const count = indices.length;
+    geometry.setDrawRange(0, count);
+    if (graded) {
+      this.skip = town ? count : surface + this.skip;
+      add(distant.ground, Material.GROUND);
+      const middle = indices.length;
+      if (town) {
+        add(distant.surface, Material.SURFACE);
+        this.horizon = indices.length;
+        add(skyline.ground, Material.GROUND);
+        add(skyline.surface, Material.SURFACE);
+      }
+      for (const house of this.rear) {
+        house.start += surface;
+        house.middle += middle;
+      }
+    }
+    geometry.setIndex(indices);
     geometry.computeBoundingSphere();
     return geometry;
   }
 }
 
+function exposed(cover: Cover) {
+  return cover === 'bare' || cover === 'ploughed' || cover === 'stubble';
+}
+
+function covered(side: Side) {
+  return !exposed(side.verge) && !exposed(side.field);
+}
+
 export function surface(tile: Tile) {
   const span = Math.min(100, length - tile.begin);
   const { extra, interval } = grade(tile);
+  let previous = false, previousGreen = false;
   function row(station: number) {
     const land = landAt(station);
     const i = Math.floor(wrap(station));
@@ -277,11 +429,26 @@ export function surface(tile: Tile) {
       const width = .88 / Math.max(.001, sign * bend);
       const margin = sign > 0 ? land.left : land.right;
       const ditch = margin.ditch || margin.shoulder + 1.45;
-      return [1.08, 1.825, 2.55, land.half, land.half + .16, margin.shoulder, ditch,
-        ditch * 2 - margin.shoulder, 13, 17, 21, 25, 29, 32].map(x => sign * Math.min(width, x));
+      // Follow both curved faces down to the toe so the roots meet the same bank as the wheels.
+      const span = ditch - margin.shoulder;
+      const slope = tile.phone ? [-1, -.72, -.28, 0, .28, .72, 1] : [-1, -.8, -.6, -.4, -.2, 0, .2, .4, .6, .8, 1];
+      const lip = interval ? [] : [land.half - .56];
+      return [1.08, 1.825, 2.55, ...lip, land.half, land.half + .16, ...slope.map(t => ditch + t * span),
+        13, 17, 21, 25, 29, 32].map(x => sign * Math.min(width, x));
     }
     const columns = [...side(-1).reverse(), 0, ...side(1), ...extra];
-    tile.groundRow(station, extra.length ? columns.sort((a, b) => a - b) : columns);
+    let paved = false;
+    if (!interval && land.paving === 'asphalt' && land.half > 3.35 && !approach(station, 1) && !approach(station, -1)) {
+      const { damaged, crossing, distance } = interruptions(i);
+      paved = !damaged && crossing >= 32 && distance === 12;
+    }
+    // Keep the full soil material at both ends of a bare patch, including the field beyond the wire.
+    const inside = station > village[0] - 2 && station < village[1] + 2;
+    const green = paved && !inside && covered(land.left) && covered(land.right);
+    if (extra.length) columns.sort((a, b) => a - b);
+    tile.groundRow(station, columns, previous && paved, previousGreen && green);
+    previous = paved;
+    previousGreen = green;
     return columns.length;
   }
   const columns = row(tile.begin);
@@ -291,7 +458,8 @@ export function surface(tile: Tile) {
     i += close ? 1 : interval || (tile.phone ? 20 : 10);
     row(tile.begin + Math.min(span, i / 10));
   }
-  if (interval) tile.finishGrade(columns);
+  // The last cross streets leave the road some way beyond the sign at the end of the village.
+  tile.finishGround(columns, interval > 0, tile.begin + 100 > village[0] && tile.begin < village[1] + 200);
   fences(tile);
   // A separate seed keeps the collision layout unchanged. Loose stones and dead leaves sit on the shoulder.
   const scatter = randomSource(tile.begin + 489);

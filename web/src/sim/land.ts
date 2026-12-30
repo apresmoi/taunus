@@ -3,11 +3,18 @@
 // the picture of the ground all ask here, so that one drives on what one sees. Metres.
 
 import survey from './land/survey.json' with { type: 'json' };
-import { angle, bridge, crossings, ease, ford, gravel, length, unpack, village, windowAt, wrap } from './land/alignment';
+import { angle, bridge, crossings, ease, ford, gravel, length, position, unpack, village, windowAt, wrap } from './land/alignment';
+import { atCorner, exits } from './land/corners';
+import { approach as entrance, opening } from './land/streets';
 import { hollow, sandy, unpaved } from './dirt';
 import type { Surface } from './tyre';
 
 export { village, gravel, bridge };
+
+/** Where somebody's cigarette has burnt the right verge. */
+export const burnt = [4110, 4230] as const;
+/** What grows on ground that a plough has loosened. */
+const TILLED = new Set<Cover>(['stubble', 'ploughed', 'wheat', 'maize', 'soy', 'sunflower']);
 
 export type Paving = 'asphalt' | 'concrete' | 'cobbles' | 'gravel' | 'earth';
 /** What grows or lies on a verge or in a field. */
@@ -74,17 +81,19 @@ function section(station: number): Land {
     const cut = (data[i + 2] + (data[next + 2] - data[i + 2]) * (station % 10) / 10) / 16 - 8;
     const sway = Math.sin(station / 107 + 4 * index) + .58 * Math.cos(station / 37 - index);
     const shoulder = half + (1 - narrow) * 1.82 + narrow * .83 + .22 * sway + 1.58 * built;
-    const deep = open * (1.01 - .54 * narrow + .21 * sway + .13 * Math.max(-2, Math.min(2, cut)));
+    const street = station >= village[1] ? entrance(station, index ? 1 : -1) : undefined;
+    const inlet = street ? ease((Math.abs(station - street.centre) - (street.field ? 1.8 : 6)) / (street.field ? 2.1 : 6)) : 1;
+    const deep = inlet * open * (1.01 - .54 * narrow + .21 * sway + .13 * Math.max(-2, Math.min(2, cut)));
     const field = COVERS[data[i]];
     const verge = town ? 'yard' : rail < 6 || deck || water ? 'bare' : damp > .57 ? 'weeds'
-      : station > 3600 && station < 3720 && index === 0 ? 'bare' : sway > .94 ? 'grazed' : sway < -.99 ? 'bare' : station < 5700 && station > 5440 ? 'mown'
+      : station > burnt[0] && station < burnt[1] && index === 0 ? 'bare' : sway > .94 ? 'grazed' : sway < -.99 ? 'bare' : station < 5700 && station > 5440 ? 'mown'
       : cut > 3 ? 'rock' : sway < -.52 ? 'weeds' : 'tall';
     const fence = 24 + 2.4 * Math.sin(station / 318 + index * 2) - narrow * (13.8 + Math.sin(station / 318 + index * 2));
     return {
       shoulder,
       ditch: deep > .001 ? shoulder + 2.56 - .92 * narrow + .24 * sway : 0,
       deep,
-      fence: town || rail < 12 || deck || water || bend > .024 ? 0 : fence,
+      fence: town || (inlet < 1 && !street?.field) || rail < 12 || deck || water || bend > .024 ? 0 : fence,
       verge,
       field: town ? 'yard' : field,
     };
@@ -114,11 +123,18 @@ export function surfaceAt(station: number, left: number): Surface {
     if (damp > 0.6 || (damp > 0.29 && hollow(station, left, half) > 0.2)) return 'mud';
     return sandy(station, left, half, loose) ? 'sand' : paving;
   }
-  const { shoulder, verge } = left > 0 ? one : other;
-  if (verge === 'yard') return paving;
+  const { shoulder, verge, field, fence } = left > 0 ? one : other;
+  const entry = entrance(station, left);
+  if (entry && side > 5 && exits.has(entry.centre)) {
+    const street = atCorner(entry.centre, station, side, position(station, left))!;
+    if (street.across < opening(entry, side)) return street.paving;
+  } else if (entry && Math.abs(station - entry.centre) < opening(entry, side) && (!entry.drive || entry.field || side < 17)) return entry.paving;
+  if (verge === 'yard') return side <= shoulder ? paving : 'grass';
   if (side <= shoulder) {
     if (damp > 0.6) return 'mud';
     return loose > 0.8 || (unpaved(paving) && sandy(station, left, half, loose)) ? 'sand' : 'earth';
   }
-  return damp > .75 ? 'mud' : 'grass';
+  if (damp > .75) return 'mud';
+  const cover = fence && side > fence ? field : verge;
+  return TILLED.has(cover) ? 'tilled' : cover === 'bare' || cover === 'rock' ? 'earth' : 'grass';
 }
