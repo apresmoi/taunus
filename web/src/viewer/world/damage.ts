@@ -11,7 +11,7 @@ import { endpoints, fence, gate, line, type Span, tension } from './strands';
 import { splinters, split } from './splinters';
 import type { Tile } from './tile';
 
-export type Piece = Tile['parts'][number] & { geometry: BufferGeometry; shape?: Float32Array };
+export type Piece = Tile['parts'][number] & { geometry: BufferGeometry; shape?: Float32Array; ends?: Span };
 type Original = { position: Float32Array; tint?: Float32Array; uv?: Float32Array };
 
 function update(piece: Piece, channel: string, original?: Float32Array) {
@@ -192,9 +192,6 @@ export class Damage {
     for (const name of this.dirty) {
       if (this.spans.has(name) && this.pieces.get(name)?.[0].attachment === undefined) this.active.add(name);
     }
-    if (advancing) for (const name of this.hits.keys()) {
-      if (this.pieces.get(name)?.[0].attachment === 'gate') this.dirty.add(name);
-    }
     this.pull.clear();
     for (const name of this.active) {
       const span = this.spans.get(name)!;
@@ -214,8 +211,8 @@ export class Damage {
           if (this.changed.has(piece)) continue;
           this.remember(piece);
           piece.geometry.getAttribute('position').array.fill(0, piece.start * 3, piece.end * 3);
-        } else if (span && piece.attachment === 'gate') gate(piece, this.remember(piece), span, this);
-        else if (span) line(piece, this.remember(piece), span, this);
+        } else if (span) line(piece, this.remember(piece), span, this);
+        else if (piece.kind === 'gate') gate(piece, this.remember(piece), this);
         else if (piece.kind === 'rail') {
           rail(piece, this.remember(piece), this);
           update(piece, 'tint');

@@ -24,7 +24,7 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `rigid.ts`, `shell.ts` | the body as a mass that turns freely in space, and what happens when it touches the ground or a thing |
 | `skin.ts`, `skin.json` | some 340 points of the skin of the coupé and the saloon, measured on the models by `../../../tools/skin.py`, how much each holds before it is crushed, and the grid of displacements that the picture gets |
 | `solid.ts` | stiff bodies and how they push, hold and rub on each other. All pushes of a step are solved together |
-| `struck.ts`, `cow.ts`, `wreckage.ts` | what becomes of posts, trees, wires, guard rails, stones, parked cars and a cow of twelve pieces, and which of them are close enough to matter |
+| `struck.ts`, `cow.ts`, `wreckage.ts` | what becomes of posts, trees, wires, farm gates, guard rails, stones, parked cars and a cow of twelve pieces, and which of them are close enough to matter |
 | `wreck.ts` | what the picture is told about a crash: names, places, displacements, and what it was like |
 | `furrows.ts` | what the body digs into soft ground where it lands and slides, as strokes for the picture |
 | `trial.ts`, `stage.ts` | the crash tests: which there are, and how fast one still is at a cow that one sees too late; what stands where, and from where the car is let go |

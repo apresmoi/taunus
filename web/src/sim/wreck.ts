@@ -3,7 +3,7 @@
 // says so, in those of the thing itself.
 
 /** What stands beside the road, by how it behaves when something runs into it. */
-export type Kind = 'wall' | 'tree' | 'bush' | 'pole' | 'sign' | 'post' | 'wires' | 'rail' | 'rock' | 'cow' | 'car' | 'tuft';
+export type Kind = 'wall' | 'tree' | 'bush' | 'pole' | 'sign' | 'post' | 'wires' | 'gate' | 'rail' | 'rock' | 'cow' | 'car' | 'tuft';
 
 /** The name of something beside the road, by which the simulation and the picture both know it. */
 export function nameOf(kind: Kind, station: number, left: number): string {
@@ -21,7 +21,7 @@ export interface Hit {
   /** Where on it, and the push that it has got so far, in newton seconds. */
   at: [x: number, y: number, z: number];
   push: [x: number, y: number, z: number];
-  /** Which of its wires are cut, a bit for each from the lowest. */
+  /** Which of its wires are cut, a bit for each from the lowest, or which halves of a gate have come off. */
   strands?: number;
   /** Permanent crush of a parked car in metres, front, rear, left and right. */
   dents?: number[];
@@ -39,7 +39,8 @@ export interface Hit {
  * `place + turn * (p - foot)`. What has broken in two goes on by the name and `#1` for what came off, while the rest keeps
  * the name. The limbs of a cow go by its name and their number in COW, as in `cow/210.0/20.0#3`. The wires between two
  * posts go by the name of their first post and their number from below, `wires/210.0/13.0#0`, and their place is where the
- * car has pulled them to, as long as it does. A stretch of guard rail goes by its post, which bends over.
+ * car has pulled them to, as long as it does. The two halves of a farm gate, `gate/680.0/13.0#0` and `#1`, are measured at
+ * the feet of the posts that they hang on. A stretch of guard rail goes by its post, which bends over.
  */
 export interface Moves {
   names: string[];

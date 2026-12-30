@@ -5,7 +5,8 @@ import type { Road } from './car';
 import { Cow } from './cow';
 import { length, profile } from './road';
 import { nearby, type Obstacle, WIRES } from './scenery';
-import { Parked, Railing, Standing, Stone, type Struck, Wires } from './struck';
+import type { Solid } from './solid';
+import { Gate, Parked, Railing, Standing, Stone, type Struck, Wires } from './struck';
 import { type Hit, type Moves, nameOf, PLACE } from './wreck';
 
 const AROUND = 3.4; // metres from the middle of the car within which things are looked for
@@ -75,11 +76,14 @@ export class Wreckage {
   postsOf({ thing: { depth, name, posts } }: Wires): [number, number] {
     const [, station, left] = name.split('/').map(Number);
     const [one, two] = posts ?? [nameOf('post', station, left), nameOf('post', station + 2 * depth, left)];
-    const isGone = (post: string) => {
-      const known = this.known.get(post);
-      return known instanceof Standing && known.isBroken;
-    };
-    return [isGone(one) ? 2 * depth : 0, isGone(two) ? 2 * depth : 0];
+    return [this.postAt(one) === 'gone' ? 2 * depth : 0, this.postAt(two) === 'gone' ? 2 * depth : 0];
+  }
+
+  /** The body of a post, if it has been touched, or that it is down. */
+  private postAt(name: string): Solid | 'gone' | null {
+    const known = this.known.get(name);
+    if (!(known instanceof Standing)) return null;
+    return known.isBroken ? 'gone' : known.shapes[0].solid;
   }
 
   footOf({ thing }: Wires): number {
@@ -97,7 +101,10 @@ export class Wreckage {
   }
 
   before(dt: number, road: Road, contacts: { solve(): void }[]) {
-    for (const one of this.struck) if (!one.rests) one.before(dt, road, contacts);
+    for (const one of this.struck) {
+      if (one instanceof Gate) one.hang((one.thing.posts ?? []).map((name) => this.postAt(name)));
+      if (!one.rests) one.before(dt, road, contacts);
+    }
   }
 
   after(dt: number) {
@@ -185,6 +192,8 @@ function bodyOf(thing: Obstacle, closing: number): Struck {
       return new Railing(thing, foot);
     case 'wires':
       return new Wires(thing, WIRES);
+    case 'gate':
+      return new Gate(thing, foot);
     default:
       return new Standing(thing, foot);
   }

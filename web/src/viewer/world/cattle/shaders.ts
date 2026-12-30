@@ -98,18 +98,18 @@ void main() {
 
 export const fragmentShader = `
 ${varying}
-uniform sampler2D skin, views, panorama;
+uniform sampler2D skin, plain, views, panorama, grain;
 uniform vec3 eye, sun;
 uniform mat4 sunMatrix;
 uniform highp sampler2DShadow depthMap;
 uniform bool casting;
 
-vec3 lightCoat(vec3 pigment, vec3 normal, float wet) {
+vec3 lightCoat(vec3 pigment, vec3 normal, float wet, float hair) {
   vec3 ray = normalize(place-eye);
   vec3 location = (sunMatrix*vec4(place,1.)).xyz;
   float light = 1.;
   if (all(lessThan(abs(location.xy-.5),vec2(.495)))) light = texture(depthMap,location-vec3(0.,0.,.00075));
-  float direct = max(0.,dot(normal,sun))*light;
+  float direct = max(0.,dot(normal,sun))*light*(.6+.8*hair);
   vec3 sky = texture2D(panorama,vec2(.5,.62)).rgb;
   vec3 ambient = mix(vec3(.32,.27,.21),sky*.87,normal.y*.5+.5);
   float edge = pow(max(0.,1.-abs(dot(normal,ray))),3.)*(.035+.18*direct);
@@ -135,14 +135,31 @@ void main() {
     vec3 photo = texture2D(skin,hide).rgb;
   #endif
   float white = smoothstep(.39,.71,photo.g);
-  vec3 pigment = breed<2. ? vec3(.19,.178,.165) : vec3(.53,.245,.135);
-  pigment *= tint*(.61+.96*photo.r-.32*white);
+  // Hair lies from the neck to the tail, in locks. Farther away both fade into the mip levels of the noise.
+  #ifdef DISTANT
+    float hair = .5, lock = .5;
+    vec3 red = vec3(1.,.57,.42)*mix(photo.r,.43+.09*photo.r,white);
+  #else
+    float hair = texture2D(grain,hide*vec2(8.3,.9)).g, lock = texture2D(grain,hide*vec2(1.7,.5)).b;
+    // The photographed cow is pied. This is her coat without the white (tools/world/coat.py).
+    vec3 red = texture2D(plain,hide).rgb;
+  #endif
+  vec3 pigment = breed<2. || breed==5. ? vec3(.19,.178,.165)*(.5+1.05*red.r) : red*vec3(.95,.85,.78);
+  if (breed==5.) pigment *= .72;
+  pigment *= tint*(.72+.36*hair+.2*lock);
+  vec3 bright = photo*(.86+.2*hair);
   if (breed==1. || breed==3.) {
-    float bib = smoothstep(1.06,1.23,markings.x+.13*(1.-markings.y));
-    pigment = mix(pigment,photo,bib);
+    // Their white faces end in a ragged edge. A Hereford has white socks and a white belly as well.
+    float ragged = .13*(1.-markings.y)+.09*(lock-.5)+.05*(hair-.5);
+    float pale = smoothstep(1.1,1.17,markings.x+ragged);
+    if (breed==3.) {
+      float below = markings.y+.16*(lock-.5);
+      float belly = (1.-smoothstep(.17,.23,abs(markings.z)))*(1.-smoothstep(.6,.68,below));
+      pale = max(pale,max(belly,1.-smoothstep(.31,.38,below)));
+    }
+    pigment = mix(pigment,bright,breed==1. ? pale*white : pale);
   }
-  if (breed==4.) pigment = mix(pigment,photo,white);
-  if (breed==5.) pigment = mix(vec3(.10,.092,.09),photo,white);
+  if (breed>3.5) pigment = mix(pigment,bright,white);
   #ifndef DISTANT
     float nose = smoothstep(1.59,1.68,markings.x);
     float eyes = smoothstep(1.28,1.4,markings.x)*(1.-smoothstep(.025,.073,photo.g));
@@ -151,5 +168,5 @@ void main() {
     pigment *= .59+.41*smoothstep(.03,.42,markings.y);
     pigment += vec3(.068,.052,.039)*max(0.,normal.y)*smoothstep(.94,1.34,markings.y);
   #endif
-  gl_FragColor = vec4(lightCoat(pigment,normal,wet),1.);
+  gl_FragColor = vec4(lightCoat(pigment,normal,wet,hair),1.);
 }`;

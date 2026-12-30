@@ -401,20 +401,26 @@ test('The road closes in both lanes and the tyres follow the surveyed cross sect
 test('The two ends of the road share the collision index, with cattle on both sides of the fence', () => {
   expect(nearby(-.25)).toBe(nearby(length - .25));
   expect(nearby(0)).toBe(nearby(length));
-  const kinds = new Set<string>();
+  const kinds = new Set<string>(), fields = new Set<string>();
   let inside = 0, outside = 0;
   for (let station = 0; station < length; station += 5) {
     for (const item of nearby(station)) {
       kinds.add(item.kind);
       if (item.kind !== 'cow' || Math.floor(item.station / 5) !== station / 5) continue;
       const land = landAt(item.station);
-      if (Math.abs(item.left) < (item.left > 0 ? land.left : land.right).fence) inside++;
-      else outside++;
+      const { fence, field } = item.left > 0 ? land.left : land.right;
+      if (Math.abs(item.left) < fence) inside++;
+      else {
+        outside++;
+        fields.add(field);
+      }
     }
   }
   expect(inside).toBe(1);
   expect(outside).toBeGreaterThan(40);
-  expect([...kinds].sort()).toEqual(['bush', 'car', 'cow', 'pole', 'post', 'rail', 'rock', 'sign', 'tree', 'tuft', 'wall', 'wires']);
+  // No farmer lets them into the maize.
+  expect([...fields].sort()).toEqual(['grazed', 'stubble', 'tall']);
+  expect([...kinds].sort()).toEqual(['bush', 'car', 'cow', 'gate', 'pole', 'post', 'rail', 'rock', 'sign', 'tree', 'tuft', 'wall', 'wires']);
 });
 
 test('The places that one can go to are where the survey has them', () => {
@@ -436,8 +442,8 @@ test('The fence spans reach their posts and the straight on RP 72 stays open for
   for (let station = 0; station < length; station += 5) {
     for (const item of nearby(station)) {
       if (item.kind === 'post') posts.add(item.name);
-      else if (item.kind === 'wires') for (const name of item.posts!) ends.add(name);
-      else if (item.kind !== 'tuft' && item.station >= STATION - 200 && item.station <= STATION + 120 && Math.abs(item.left) <= 30)
+      else if (item.kind === 'wires' || item.kind === 'gate') for (const name of item.posts!) ends.add(name);
+      else if (item.kind !== 'tuft' && item.station >= STATION - 200 && item.station <= STATION + 120 && Math.abs(item.left) <= 22)
         obstacles.add(item.name);
     }
   }

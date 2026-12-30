@@ -23,6 +23,7 @@ export interface Animal {
   left: number;
   index: number;
   size: number;
+  breed: number;
 }
 
 // Sizes, temperaments and reaction distances are estimates. Positions and resting poses
@@ -37,14 +38,12 @@ export function herd(animals: Animal[], phone: boolean, damage: Damage) {
   group.add(shade);
   const matrix = new Matrix4();
   const scale = new Vector3();
-  const cattle = animals.map(({ station, left, index, size }) => {
+  const cattle = animals.map(({ station, left, index, size, breed }) => {
     const { x, z, heading } = position(station, left);
     const foot = new Vector3(x, profile(station, left) - 0.025, z);
     const angle = heading - Math.PI / 2 + cattleAngle(index);
     const down = index % 7 === 2;
     const seed = station * 3.7;
-    // Black Angus, careta, red Angus, Hereford, pied red and Holando.
-    const breed = station > 1000 && index % 4 === 1 ? 5 : [0, 3, 1, 2, 0, 4, 3][index % 7];
     return { name: nameOf('cow', station, left), foot, angle, index, down, seed, breed, heading, size };
   });
   let crossing = 0;
@@ -83,7 +82,7 @@ export function herd(animals: Animal[], phone: boolean, damage: Damage) {
         defines: distant ? { DISTANT: 1 } : {},
         uniforms: {
           bones: { value: bones.texture },
-          sun: light.sun, eye: light.eye, panorama: light.panorama, sunMatrix: light.sunMatrix,
+          sun: light.sun, eye: light.eye, panorama: light.panorama, grain: light.grain, sunMatrix: light.sunMatrix,
           depthMap: { value: null }, casting: { value: false },
           ...Object.fromEntries(Object.entries(assets.textures).map(([name, value]) => [name, { value }])),
         },

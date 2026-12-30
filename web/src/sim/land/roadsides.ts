@@ -15,11 +15,15 @@ export function gate(tile: Tile, key: number, s: number, left: number, next: num
     if (x === s) tile.box(x, offset, foot - .26, .27, .26, 2.3, wood);
     else tile.beam([x, offset, foot], [x, offset, foot + 2.04], .24, wood);
     tile.beam([x, offset, foot + 1.04], [x + (x === s ? -2 : 2), offset, foot], .124, wood);
-    roll(tile, x, offset - sign * .85, foot + .14, .54, .25, 0xddd7bf, true);
+    // A painted tyre, half in the ground, keeps wheels away from the post.
+    const beside = offset - sign * .85;
+    tile.part?.('rock', x, beside);
+    tile.thing?.('rock', x, beside, foot - .4, 1.08, .25, 1.08);
+    roll(tile, x, beside, foot + .14, .54, .25, 0xddd7bf, true);
   }
   tile.part?.();
-  tile.part?.('wires', s, left, width, 'gate');
-  tile.thing?.('wires', s + width / 2, left, (y + other) / 2 + .19, width, .13, 1.21, 0, s);
+  tile.part?.('gate', s, left, width);
+  tile.thing?.('gate', s + width / 2, left, (y + other) / 2 + .19, width, .13, 1.21, 0, s);
   const point = (t: number, height: number): Point =>
     [s + t * width, left + t * (far - left), y + t * (other - y) + height];
   for (const start of [0, .5]) {
@@ -28,7 +32,8 @@ export function gate(tile: Tile, key: number, s: number, left: number, next: num
     for (const x of [start + .13 / width, end - .13 / width]) tile.beam(point(x, .14), point(x, 1.48), .14, wood);
     tile.beam(point(start, start ? 1.37 : .21), point(end, start ? .21 : 1.37), .11, wood);
   }
-  tile.card(s + width * .5, (left + far) / 2 - sign * .132, (y + other) / 2 + 1.13, 3.74 * sign, .73, 0, entry[2]);
+  const [at, aside, high] = point(.75, 1.13);
+  tile.card(at, aside - sign * .132, high, 3.74 * sign, .73, 0, entry[2]);
   tile.part?.();
   for (let i = 0; i < 17; i++) {
     const d = left - sign * (2 + i * .13);

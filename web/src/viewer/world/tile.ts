@@ -38,14 +38,14 @@ class Level {
 
 export class Tile {
   readonly animals: import('./herd').Animal[] = [];
-  animal(station: number, left: number, index: number, size: number) {
-    this.animals.push({ station, left, index, size });
+  animal(station: number, left: number, index: number, size: number, breed: number) {
+    this.animals.push({ station, left, index, size, breed });
   }
   readonly trees: { name?: string; x: number; y: number; z: number; height: number; variety: number; angle: number; town?: boolean }[] = [];
   /** Which corners belong to which thing (sim/wreck.ts), and over how many metres that reaches. */
-  readonly parts: { name: string; kind: Kind; station: number; left: number; span: number; attachment?: number | 'gate'; start: number; end: number }[] = [];
+  readonly parts: { name: string; kind: Kind; station: number; left: number; span: number; attachment?: number; start: number; end: number }[] = [];
   private root = 0;
-  part(kind?: Kind, station = 0, left = 0, span = 0, attachment?: number | 'gate') {
+  part(kind?: Kind, station = 0, left = 0, span = 0, attachment?: number) {
     const start = this.positions.length / 3;
     if (kind === 'tuft') this.root = profile(station, left);
     const last = this.parts.at(-1);

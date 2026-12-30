@@ -34,7 +34,7 @@ const PATCH = 4;
 /** So many metres around the eye single pieces stand. */
 const REACH = 18;
 const PIECES = 6;
-/** What the shader takes for a single plant, plus its square in the grass picture. A piece of a row comes after those. */
+/** What the shader takes for a pair of plants, plus the square of the first in the grass picture. A piece of a row comes after those. */
 const SINGLE = 20;
 
 /** Cards on their feet, one metre high. Each is so long, turned so far, and has its middle there. */
@@ -144,9 +144,9 @@ export function crops(phone: boolean, material: ShaderMaterial) {
         // Cattle leave the odd tussock standing in the short grass.
         const height = crop.height * (single ? 0.3 + 0.95 * scatter() ** 2.2 : 0.9 + 0.2 * scatter());
         matrix.makeRotationY(point.heading + (crossing ? 0.7 + 1.7 * scatter() : 2 * crop.turn * (scatter() - 0.5)))
-          .scale(scale.set(1, height, single ? 0.45 + 0.9 * height : 1))
+          .scale(scale.set(1, height, single ? 0.3 + 1.2 * height : 1))
           .setPosition(point.x, profile(at, left) - 0.04, point.z);
-        matrix.elements[7] = SINGLE + (single ? (scatter() < 0.12 ? 10 : Math.floor(scatter() * 8)) : crop.strip);
+        matrix.elements[7] = SINGLE + (single ? (scatter() < 0.12 ? 10 : 2 * Math.floor(scatter() * 4)) : crop.strip);
         near.setMatrixAt(count++, matrix);
       }
     }

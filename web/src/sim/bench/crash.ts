@@ -5,6 +5,7 @@ import { Car, level, type Road } from '../car';
 import { cars } from '../cars';
 import { length, position, route } from '../road';
 import { type Obstacle, randomSource } from '../scenery';
+import { Standing } from '../struck';
 import type { Faults } from '../types';
 import { type Crash, type Kind, nameOf } from '../wreck';
 import { pedals } from './driving';
@@ -29,6 +30,8 @@ export interface Run {
   yaw: number;
   roll: number;
   spin: number;
+  /** Radians a second that a post or a trunk turned about its own length at most. */
+  whirl: number;
   /** m/s along its first way, before and after. */
   before: number;
   after: number;
@@ -66,7 +69,7 @@ export function crash(kmh: number, things: Obstacle[], { turn = 0, x = 0, z = 0,
   };
   const [ux, uz] = [Math.sin(turn + sideways), Math.cos(turn + sideways)];
   let least = Infinity;
-  const run: Run = { car, crash: null, gained: 0, rose: 0, yaw: 0, roll: 0, spin: 0, before: speed, after: 0, sideways: 0, frames: [] };
+  const run: Run = { car, crash: null, gained: 0, rose: 0, yaw: 0, roll: 0, spin: 0, whirl: 0, before: speed, after: 0, sideways: 0, frames: [] };
   const height = car.y;
   let last = speed;
   const every = Math.round(0.001 / dt);
@@ -86,6 +89,11 @@ export function crash(kmh: number, things: Obstacle[], { turn = 0, x = 0, z = 0,
     run.yaw = Math.abs(car.yaw - turn) > Math.abs(run.yaw) ? car.yaw - turn : run.yaw;
     run.roll = Math.max(run.roll, Math.abs(car.roll));
     run.spin = Math.max(run.spin, Math.abs(car.yawRate), Math.abs(car.rollRate), Math.abs(car.pitchRate));
+    for (const one of car.wreckage.struck) {
+      if (!(one instanceof Standing)) continue; // wires have no body
+      const { wx, wy, wz, yx, yy, yz } = one.shapes[0].solid;
+      run.whirl = Math.max(run.whirl, Math.abs(wx * yx + wy * yy + wz * yz));
+    }
     run.frames.push({ time: i * dt, speed: now, x: car.x, z: car.z, g: (last - now) / 0.001 / 9.81 });
     last = now;
   }
@@ -136,12 +144,14 @@ const tests: { name: string; known: string; run: () => Run }[] = [
   { name: 'stone of 0.4 m at 50 km/h', known: '', run: () => crash(50, [thing('rock', 6, 0.3, 0.68, 0.4, 0.4)]) },
   { name: 'fence at 80 km/h', known: 'goes through', run: () => crash(80, fence()) },
   { name: 'fence at 30 km/h', known: 'is held', run: () => crash(30, fence()) },
+  { name: 'farm gate at 15 km/h', known: 'swings open', run: () => crash(15, gate()) },
+  { name: 'farm gate at 60 km/h', known: 'comes off its hinges', run: () => crash(60, gate()) },
   { name: 'guard rail at 80 km/h and 20°', known: 'led back, 0.4 to 0.8 m', run: () => crash(80, rail(), { turn: (20 * Math.PI) / 180, x: -4.6 }) },
   { name: 'guard rail at 100 km/h and 25°', known: 'led back, 1 m', run: () => crash(100, rail(), { turn: (25 * Math.PI) / 180, x: -4.6 }) },
 ];
 
 /** A fence across the way. */
-function fence(): Obstacle[] {
+export function fence(): Obstacle[] {
   const things: Obstacle[] = [];
   for (let across = -10; across <= 10; across += 5) {
     things.push(thing('post', 6, across, 0.125, 0.13, 1.3));
@@ -150,8 +160,14 @@ function fence(): Obstacle[] {
   return things;
 }
 
+/** A farm gate across the way, between its two posts. */
+export function gate(): Obstacle[] {
+  const one = thing('post', 6, -4.95, 0.26, 0.27, 2.04), two = thing('post', 6, 4.95, 0.125, 0.13, 1.3);
+  return [one, two, { ...thing('gate', 6, 0, 9.9, 0.13, 1.21, Math.PI / 2, 0.19), posts: [one.name, two.name] }];
+}
+
 /** A guard rail along the way, to the left of it. */
-function rail(): Obstacle[] {
+export function rail(): Obstacle[] {
   return Array.from({ length: 20 }, (_, i) => ({ ...thing('rail', 4 * i + 2, 0, 4, 0.11, 0.37, 0, 0.39), name: nameOf('rail', 4 * i, 0) }));
 }
 

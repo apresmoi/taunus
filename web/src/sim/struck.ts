@@ -8,7 +8,7 @@
 import type { Ground, Road } from './car';
 import type { Obstacle } from './scenery';
 import { Contact, Push, Solid } from './solid';
-import type { Hit } from './wreck';
+import type { Hit, Kind } from './wreck';
 
 const WEIGHT = 9.81;
 const SLOW = 0.12; // m/s below which something comes to rest
@@ -79,6 +79,11 @@ export abstract class Struck {
     this.news = true;
   }
 
+  /** What it stands on or hangs on has changed. */
+  protected stir() {
+    this.still = 0;
+  }
+
   /** Gravity and what holds it, before all pushes of a step are worked out. Adds what else has to be solved. */
   abstract before(dt: number, road: Road, contacts: { solve(): void }[]): void;
   /** Moves on by a step. */
@@ -127,6 +132,13 @@ function wood({ kind, width, depth, bottom, top }: Obstacle) {
   };
 }
 
+/** What a crossarm, the plate of a sign and the wires that run through a fence post add to how hard it is to spin them about themselves, in kg m². */
+const BESIDE: Partial<Record<Kind, number>> = { pole: 24, sign: 0.3, post: 1.5 };
+/** How much of such a spin the wires on a pole or a post take from it in a second, even when they are torn. */
+const WOUND: Partial<Record<Kind, number>> = { pole: 4, post: 4 };
+/** The same for the branches of trees and bushes: how far most of their weight is from the trunk, for each metre of height and at most. */
+const SPREADS = 0.14;
+const SPREADS_MOST = 1.1;
 /** How much more a trunk holds against a car, since the part above the blow is too heavy to go along at once. */
 const STEADIES = 1.4;
 
@@ -142,7 +154,7 @@ export class Standing extends Struck {
   private readonly mass: number;
   private readonly thick: number;
   private isLoose = false;
-  /** The crown of a tree keeps its trunk off the ground. */
+  /** The branches of a tree or a bush keep its trunk off the ground. */
   private readonly crown: number;
   private readonly foot: [number, number, number];
 
@@ -152,12 +164,14 @@ export class Standing extends Struck {
     const { kind } = thing;
     const height = (this.height = thing.top - foot);
     this.thick = about.thick;
-    this.mass = kind === 'post' ? 26 : kind === 'sign' ? 19 : about.mass;
+    // The posts of a gate are twice as thick as those of a fence.
+    const stout = about.thick / 0.125;
+    this.mass = kind === 'post' ? 26 * stout ** 2 : kind === 'sign' ? 19 : about.mass;
     // Soil lets go of a fence post before that breaks. A sign stands on a thin tube.
-    this.holds = kind === 'post' ? 9000 : kind === 'sign' ? 5500 : kind === 'wall' ? Infinity : about.foot;
+    this.holds = kind === 'post' ? 9000 * stout : kind === 'sign' ? 5500 : kind === 'wall' ? Infinity : about.foot;
     if (kind === 'tree' || kind === 'pole') this.holds *= STEADIES;
     this.breaks = kind === 'post' ? 0.45 : kind === 'sign' ? 1.35 : about.breaks;
-    this.crown = kind === 'tree' ? Math.min(1.6, height * 0.12) : 0;
+    this.crown = kind === 'tree' || kind === 'bush' ? Math.min(1.6, height * 0.12) : 0;
     this.foot = [thing.x, foot, thing.z];
     const { solid } = this;
     solid.x = thing.x;
@@ -200,9 +214,11 @@ export class Standing extends Struck {
       const drag = Math.exp(-dt * (this.crown ? 0.5 : 0.1));
       solid.vx *= drag;
       solid.vz *= drag;
-      solid.wx *= drag;
-      solid.wy *= drag;
-      solid.wz *= drag;
+      const { yx, yy, yz } = solid;
+      const wound = (solid.wx * yx + solid.wy * yy + solid.wz * yz) * Math.min(1, dt * (WOUND[this.thing.kind] ?? 0));
+      solid.wx = solid.wx * drag - wound * yx;
+      solid.wy = solid.wy * drag - wound * yy;
+      solid.wz = solid.wz * drag - wound * yz;
       return this.drift([solid], dt);
     }
     const leans = Math.hypot(solid.wx, solid.wz) * dt;
@@ -219,7 +235,7 @@ export class Standing extends Struck {
 
   /** From now on it flies, about its middle. */
   private breakOff() {
-    const { solid, height, mass, thing: { kind } } = this;
+    const { solid, height, mass, crown, thing: { kind } } = this;
     this.isLoose = true;
     const half = height / 2;
     const rx = half * solid.yx,
@@ -231,7 +247,8 @@ export class Standing extends Struck {
     solid.wx = solid.wy = solid.wz = 0;
     solid.ease = 1 / mass;
     solid.spinX = solid.spinZ = 12 / (mass * height * height);
-    solid.spinY = 1 / (mass * Math.max(0.004, 0.125 * this.thick ** 2 + 0.2 * this.crown ** 2));
+    const spread = crown ? Math.min(SPREADS_MOST, height * SPREADS) : 0;
+    solid.spinY = 1 / (mass * Math.max(0.004, 0.125 * this.thick ** 2 + spread ** 2) + (BESIDE[kind] ?? 0));
     this.shapes[0].from = [0, -half, 0];
     this.shapes[0].to = [0, half, 0];
     this.pieces[0].at = [0, -half, 0];
@@ -470,3 +487,177 @@ export class Wires extends Struck {
   }
 }
 const TEARS = 0.95; // metres that thirty of such wire get longer before it tears
+
+/** One half of a farm gate: kilograms, how high its wood begins and ends, half of how thick it is, and how far from the middle of the post it hangs. */
+const LEAF = { mass: 120, low: 0.17, high: 1.42, thick: 0.08, gap: 0.16 };
+const HINGES = [0.3, 1.3]; // metres above the foot of the post
+const TEARS_OUT = 14000; // newtons at which one of them comes out of the wood
+const CHAIN = 2600; // newtons that the chain between the two halves holds
+const OPENS = 1.9; // radians that it opens before the fence is in its way
+const PULLS_BACK = 0.2; // of how far a hinge has got out of place, in each step
+
+type Three = [Push, Push, Push];
+const three = (): Three => [new Push(), new Push(), new Push()];
+const load = ([x, y, z]: Three, dt: number) => Math.hypot(x.sum, y.sum, z.sum) / dt;
+
+interface Half {
+  solid: Solid;
+  /** The body of its post, once that has been touched, and where the foot of that is otherwise. */
+  post: Solid | null;
+  foot: [number, number, number];
+  /** Along the fence from its post. */
+  way: 1 | -1;
+  hangs: boolean;
+  hinges: Three[];
+}
+
+/** A farm gate: two halves, each on the post beside it, chained to each other in the middle. */
+export class Gate extends Struck {
+  private readonly halves: Half[] = [];
+  private readonly solids: Solid[] = [];
+  private readonly chain = three();
+  private isChained = true;
+  /** Half the length of one of them. */
+  private readonly reach: number;
+
+  constructor(thing: Obstacle, foot: number) {
+    super(thing);
+    const { x, z, depth, sine, cosine, feet = [foot, foot] } = thing;
+    const { mass, low, high, thick, gap } = LEAF;
+    const reach = (this.reach = (depth - gap - 0.05) / 2);
+    const tall = high - low;
+    for (const way of [1, -1] as const) {
+      const base = feet[way > 0 ? 0 : 1];
+      const solid = new Solid();
+      // Both have their own z along the fence, from the first post to the second.
+      solid.real = Math.sqrt((1 + cosine) / 2);
+      solid.j = Math.sign(sine || 1) * Math.sqrt((1 - cosine) / 2);
+      solid.axes();
+      const out = way * (gap + reach - depth);
+      solid.x = x + out * sine;
+      solid.y = base + (low + high) / 2;
+      solid.z = z + out * cosine;
+      solid.ease = 1 / mass;
+      solid.spinX = 12 / (mass * (tall ** 2 + 4 * reach ** 2));
+      solid.spinY = 12 / (mass * 4 * (thick ** 2 + reach ** 2));
+      solid.spinZ = 12 / (mass * (tall ** 2 + 4 * thick ** 2));
+      this.solids.push(solid);
+      this.halves.push({ solid, post: null, foot: [x - way * depth * sine, base, z - way * depth * cosine], way, hangs: true, hinges: HINGES.map(three) });
+      this.shapes.push({ solid, box: true, from: [thick, tall / 2, reach], to: [0, 0, 0], radius: 0, holds: Infinity, grip: 0.35 });
+      this.pieces.push({ name: `${this.name}#${way > 0 ? 0 : 1}`, solid, at: [0, base - solid.y, -way * (gap + reach)] });
+    }
+  }
+
+  /** The two posts as they are now: a body once one of them has been touched, or that it has been knocked over. */
+  hang(posts: (Solid | 'gone' | null)[]) {
+    for (let i = 0; i < 2; i++) {
+      const half = this.halves[i];
+      if (!half.hangs) continue;
+      const post = posts[i];
+      if (post === 'gone') {
+        half.post = null;
+        this.tearOff(i);
+        continue;
+      }
+      half.post = post;
+      if (!post || !this.rests) continue;
+      this.measure(half, 1);
+      if (Math.abs(this.off[0]) + Math.abs(this.off[1]) + Math.abs(this.off[2]) > 0.02) this.stir();
+    }
+  }
+
+  /** Where one of its hinges is on it, and how far from there it is on the post. */
+  private readonly place = [0, 0, 0];
+  private readonly off = [0, 0, 0];
+  private measure({ solid, post, foot, way }: Half, hinge: number) {
+    const { place, off, reach, thing: { sine, cosine } } = this;
+    const out = way * LEAF.gap,
+      high = HINGES[hinge],
+      up = high - (LEAF.low + LEAF.high) / 2,
+      along = -way * reach;
+    place[0] = solid.x + up * solid.yx + along * solid.zx;
+    place[1] = solid.y + up * solid.yy + along * solid.zy;
+    place[2] = solid.z + up * solid.yz + along * solid.zz;
+    const [x, y, z] = [out * sine, high, out * cosine];
+    off[0] = (post ? post.x + x * post.xx + y * post.yx + z * post.zx : foot[0] + x) - place[0];
+    off[1] = (post ? post.y + x * post.xy + y * post.yy + z * post.zy : foot[1] + y) - place[1];
+    off[2] = (post ? post.z + x * post.xz + y * post.yz + z * post.zz : foot[2] + z) - place[2];
+  }
+
+  /** Keeps the place that has been measured where it belongs. */
+  private hold(pushes: Three, one: Solid, other: Solid | null, most: number, dt: number, contacts: { solve(): void }[]) {
+    const { place: [x, y, z], off } = this;
+    for (let axis = 0; axis < 3; axis++) {
+      const push = pushes[axis];
+      push.at(one, other, x, y, z, axis === 0 ? 1 : 0, axis === 1 ? 1 : 0, axis === 2 ? 1 : 0);
+      push.aim = Math.max(-1, Math.min(1, (off[axis] * PULLS_BACK) / dt));
+      push.most = most * dt;
+      push.least = -push.most;
+      contacts.push(push);
+    }
+  }
+
+  before(dt: number, road: Road, contacts: { solve(): void }[]) {
+    const { reach, halves, place, off } = this;
+    const tall = (LEAF.high - LEAF.low) / 2;
+    for (let i = 0; i < 2; i++) {
+      const half = halves[i];
+      const { solid, post, hangs, hinges } = half;
+      if (!hangs) {
+        solid.vy -= WEIGHT * dt;
+        for (let k = 0; k < 4; k++) this.lie(solid, 4 * i + k, 0, k % 2 ? tall : -tall, k < 2 ? reach : -reach, LEAF.thick, dt, road, 0.6, contacts);
+        continue;
+      }
+      // Its post carries it, so that only what is more than its weight has to be worked out.
+      for (let k = 0; k < 2; k++) {
+        this.measure(half, k);
+        this.hold(hinges[k], solid, post, TEARS_OUT, dt, contacts);
+      }
+    }
+    if (!this.isChained) return;
+    const [{ solid: one }, { solid: two }] = halves;
+    const far = reach + 0.05;
+    place[0] = one.x + far * one.zx;
+    place[1] = one.y + far * one.zy;
+    place[2] = one.z + far * one.zz;
+    off[0] = two.x - far * two.zx - place[0];
+    off[1] = two.y - far * two.zy - place[1];
+    off[2] = two.z - far * two.zz - place[2];
+    this.hold(this.chain, one, two, CHAIN, dt, contacts);
+  }
+
+  after(dt: number) {
+    const { halves, reach, thing: { sine, cosine } } = this;
+    if (this.isChained && load(this.chain, dt) > 0.98 * CHAIN) {
+      this.isChained = false;
+      this.become('bent');
+    }
+    for (let i = 0; i < 2; i++) {
+      const { solid, hangs, hinges, way } = halves[i];
+      const drag = Math.exp(-dt * (hangs ? 0.7 : 0.3));
+      solid.wx *= drag;
+      solid.wy *= drag;
+      solid.wz *= drag;
+      if (!hangs) continue;
+      const open = Math.atan2(solid.zx * cosine - solid.zz * sine, solid.zz * cosine + solid.zx * sine);
+      const strikes = Math.abs(open) > OPENS && solid.wy * open > 0; // the fence, which is in its way
+      if (load(hinges[0], dt) > 0.98 * TEARS_OUT || load(hinges[1], dt) > 0.98 * TEARS_OUT || (strikes && Math.abs(solid.wy) > 1.2)) this.tearOff(i);
+      else if (strikes) {
+        solid.wy *= -0.2;
+        solid.vx = solid.wy * way * reach * solid.zz;
+        solid.vz = -solid.wy * way * reach * solid.zx;
+      }
+    }
+    this.drift(this.solids, dt);
+  }
+
+  private tearOff(i: number) {
+    const half = this.halves[i];
+    half.hangs = this.isChained = false;
+    this.strands |= 1 << i;
+    this.stir();
+    // It may have come down with its post, without having been touched itself.
+    if (!this.push.some(Boolean)) this.hit(half.solid.x, half.solid.y, half.solid.z, 0, -1, 0);
+    this.become('broken');
+  }
+}

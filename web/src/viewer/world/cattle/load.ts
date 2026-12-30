@@ -8,10 +8,9 @@ export async function loadCattle(signal: AbortSignal) {
     if (!response.ok) throw new Error(response.statusText);
     return response;
   }
-  const [data, skin, portraits] = await Promise.all([
+  const [data, skin, plain, portraits] = await Promise.all([
     file('movement.bin').then(response => new Response(response.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
-    file('coat.webp').then(response => response.blob()),
-    file('views.webp').then(response => response.blob()),
+    ...['coat', 'plain', 'views'].map(name => file(name + '.webp').then(response => response.blob())),
   ]);
   const [count, full, reduced] = new Uint32Array(data, 0, 3);
   const uv = new BufferAttribute(new Float32Array(data, 12, count * 2), 2);
@@ -44,13 +43,10 @@ export async function loadCattle(signal: AbortSignal) {
     return shape;
   }
   signal.throwIfAborted();
-  const coat = await createImageBitmap(skin);
-  const views = await createImageBitmap(portraits).catch(error => {
-    coat.close();
-    throw error;
-  });
+  const [coat, red, views] = await Promise.all([skin, plain, portraits].map(picture => createImageBitmap(picture)));
   const textures = {
     skin: new Texture(coat),
+    plain: new Texture(red),
     views: new Texture(views),
     poses: new DataTexture(places, count, 48, RGBAFormat, HalfFloatType),
     directions: new DataTexture(directions, count, 48),
@@ -61,8 +57,7 @@ export async function loadCattle(signal: AbortSignal) {
     shapes: [geometry(start, full), geometry(start + full * 2, reduced)],
     textures,
     dispose() {
-      coat.close();
-      views.close();
+      for (const picture of [coat, red, views]) picture.close();
       for (const texture of Object.values(textures)) texture.dispose();
     },
   };

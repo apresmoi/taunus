@@ -250,6 +250,8 @@ ${foldStems}
       float from = 37. * fract(dot(instanceMatrix[3].xz, vec2(.273, .681)));
       coords = vec2((uv.x + from) / row.z, row.x + row.y * (.012 + 3.95 * uv.y));
     } else {
+      // A piece of pasture is a card for a crop, 1.15 metres long. It shows two plants side by side.
+      if (info.x < 0.) coords.x *= .43478;
       coords += vec2(.25, .16667) * vec2(mod(variety, 4.), floor(variety * .25));
     }
   }
@@ -493,6 +495,8 @@ void main() {
   color = paint;
   // Alpha-to-coverage shares samples across levels without a screen-space pattern.
   coverage = fade == 0. ? 1. : floor(fade * 4. + .5) * .25;
+  // The camera rides through what comes down behind the car. Branches and leaves right in front of it give way.
+  if (kind == LEAF || kind == GUM || kind == PLANE || kind == OAK) coverage *= floor(4. * smoothstep(.7, 2.3, depth) + .5) * .25;
   if (kind == PORTRAIT) {
     portrait();
     return;
@@ -501,6 +505,7 @@ void main() {
     blade();
     return;
   }
+  if (coverage == 0.) discard;
   if (kind == LEAF) {
     leaves();
     return;

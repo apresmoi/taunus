@@ -83,9 +83,11 @@ float grassDryness() {
 void tuft() {
   vec4 leaf = texture2D(meadowMap, coords, -.42);
   coverage = smoothstep(.065, .49, leaf.a) * smoothstep(.15, .56, depth);
-  if (station < -1.5) coverage *= 1. - smoothstep(.83, 1., abs(left > 2. ? left - 4. : left) + .3 * (noiseAt(place.xz * 7. + place.y * 13.) - .5));
-  if (coverage < .01) discard;
   float tip = info.z;
+  if (station < -1.5) coverage *= 1. - smoothstep(.83, 1., abs(left > 2. ? left - 4. : left) + .3 * (noiseAt(place.xz * 7. + place.y * 13.) - .5));
+  // The pictures end in a straight line at the soil. Here some stems come out of it higher than others.
+  else coverage *= smoothstep(.0, .07, tip - .11 * noiseAt(place.xz * 31.));
+  if (coverage < .01) discard;
   if (station < 0.) {
     vec3 stalk = leaf.rgb / max(.25, leaf.a);
     float light = .56 + .47 * tip + .19 * noiseAt(place.xz * .49);

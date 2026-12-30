@@ -2,14 +2,13 @@
 // reports say about cars of that time and size. No browser is needed.
 
 import { expect, test } from '@playwright/test';
-import { crash, type Run, stray, thing } from '../src/sim/bench/crash';
+import { crash, fence, gate, rail, type Run, stray, thing } from '../src/sim/bench/crash';
 import { level, type Road } from '../src/sim/car';
 import { STROKE } from '../src/sim/furrows';
-import { nameOf, rubbedAt } from '../src/sim/wreck';
+import { rubbedAt } from '../src/sim/wreck';
 
 const wall = (across = 0, width = 8) => thing('wall', 6, across, 1, width, 2.5);
 const cow = (turn = Math.PI / 2) => thing('cow', 6, 0, 1.88, 0.82, 1.39, turn);
-const rail = () => Array.from({ length: 20 }, (_, i) => ({ ...thing('rail', 4 * i + 2, 0, 4, 0.11, 0.37, 0, 0.39), name: nameOf('rail', 4 * i, 0) }));
 const degrees = Math.PI / 180;
 
 /** Nothing comes from nowhere: no energy, no height, no spin. */
@@ -149,10 +148,6 @@ test('a guard rail leads the car back', () => {
 });
 
 test('wires and posts of a fence hold a slow car, and tear for a fast one', () => {
-  const fence = () => [-10, -5, 0, 5, 10].flatMap((across) => [
-    thing('post', 6, across, 0.125, 0.13, 1.3),
-    { ...thing('wires', 6, across + 2.5, 5, 0.014, 0.7, Math.PI / 2, 0.28), name: nameOf('wires', across, 6) },
-  ]);
   expect(Math.abs(crash(30, fence()).after)).toBeLessThan(1);
   const fast = crash(80, fence());
   expect(fast.after).toBeGreaterThan(0.6 * fast.before);
@@ -163,6 +158,35 @@ test('wires and posts of a fence hold a slow car, and tear for a fast one', () =
   expect(through!.into).toBe('wires');
   expect(through!.lost).toBeGreaterThan(0.5);
   expect(through!.lost).toBeLessThan(4);
+});
+
+test('a farm gate swings open for a slow car and comes off its hinges for a fast one', () => {
+  const halves = ({ car }: Run) => car.wreckage.struck.find(({ name }) => name.startsWith('gate/'))!.pieces.map(({ solid }) => solid);
+  const slow = crash(15, gate(), { seconds: 4 });
+  for (const { y, yy, xz } of halves(slow)) {
+    // As high above the ground and as upright as before, but no longer across the way
+    expect(y).toBeGreaterThan(0.75);
+    expect(y).toBeLessThan(0.85);
+    expect(yy).toBeGreaterThan(0.98);
+    expect(Math.abs(xz)).toBeLessThan(0.8);
+  }
+  const fast = crash(60, gate(), { seconds: 6 });
+  expect(fast.after).toBeGreaterThan(0.6 * fast.before);
+  for (const { y, wx, wy, wz } of halves(fast)) {
+    expect(y).toBeLessThan(0.4);
+    expect(Math.hypot(wx, wy, wz)).toBeLessThan(0.5);
+  }
+  isCalm(slow);
+  isCalm(fast);
+});
+
+test('nothing that is knocked over whirls about itself like a top', () => {
+  const round = (kind: 'tree' | 'bush' | 'pole', thick: number, height: number) => [thing(kind, 6, 0, thick, thick, height)];
+  for (const x of [0.2, 0.45, 0.7]) {
+    // Wires hold posts and poles, and their branches the others.
+    expect(crash(90, fence(), { x }).whirl).toBeLessThan(20);
+    for (const things of [round('bush', 0.1, 3.5), round('tree', 0.17, 5), round('pole', 0.24, 9)]) expect(crash(90, things, { x }).whirl, things[0].kind).toBeLessThan(8);
+  }
 });
 
 test('whoever drives off the road blindly gains nothing from it', () => {

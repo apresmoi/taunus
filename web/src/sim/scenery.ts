@@ -30,9 +30,9 @@ export interface Tile {
   beam(from: Point, to: Point, width: number, color: number): void;
   card(...values: number[]): void;
   shadow(...values: number[]): void;
-  animal?(station: number, left: number, index: number, size: number): void;
+  animal?(station: number, left: number, index: number, size: number, breed: number): void;
   /** What is drawn from now on belongs to the thing of that name, which stands at `station` and `left`, and reaches from there over a span of so many metres. */
-  part?(kind?: Kind, station?: number, left?: number, span?: number, attachment?: number | 'gate'): void;
+  part?(kind?: Kind, station?: number, left?: number, span?: number, attachment?: number): void;
   /** Something that a car can run into: metres along the road, across it and up. Trees and poles are as thick as `depth`. */
   thing?(
     kind: Kind,
@@ -69,6 +69,15 @@ export function junction(station: number, distance: number) {
   return corners.some(x => Math.abs(x - station) < distance + 17) ||
     streets.some(x => Math.abs(x - station) < distance);
 }
+
+/**
+ * Where cattle graze, on which side, how many and of which breeds: black Angus 0, careta 1, red Angus 2,
+ * Hereford 3, pied red 4, Holando 5. Behind these fences the survey has pasture or stubble (land.ts).
+ */
+const herds: [number, -1 | 1, number, number[]][] = [
+  [1500, -1, 13, [0, 0, 1, 0, 0, 0, 1]], [2900, 1, 12, [3, 3, 1, 3, 3]], [5500, 1, 22, [2, 0, 2, 1, 2, 0]],
+  [9900, -1, 16, [5, 5, 5, 4, 5, 5]], [12600, -1, 9, [0, 2, 0, 0, 3]],
+];
 
 // The tree and cattle lists are light enough to keep for the horizon and for collisions.
 export function planting(tile: Tile) {
@@ -195,7 +204,7 @@ export function planting(tile: Tile) {
     }
   }
   const adults: { x: number; z: number }[] = [];
-  function cow(station: number, left: number, index: number) {
+  function cow(station: number, left: number, index: number, breed: number) {
     const here = position(station, left);
     const down = index % 7 === 2;
     const fixed = index === 6 || index === 4;
@@ -203,16 +212,16 @@ export function planting(tile: Tile) {
     // A calf stands beside a grown animal. Both the coat and the mass follow this estimate.
     if (!fixed && !down && adults.some(({ x, z }) => Math.hypot(x - here.x, z - here.z) < 3.8)) size *= 0.69;
     if (!down && size > 0.8) adults.push(here);
-    tile.animal?.(station, left, index, size);
+    tile.animal?.(station, left, index, size, breed);
     tile.thing?.('cow', station, left, profile(station, left), 1.88 * size, .82 * size, (down ? .89 : 1.39) * size, cattleAngle(index), station, size);
   }
-  for (const [begin, sign, count] of [[4000, -1, 13], [4600, 1, 22], [9900, 1, 16], [12700, -1, 9]])
+  for (const [begin, sign, count, breeds] of herds)
     if (begin === tile.begin) for (let i = 0; i < count; i++) {
       const station = begin + 3 + random() * 92;
       const side = sign > 0 ? landAt(station).left : landAt(station).right;
-      cow(station, sign * (side.fence + 3 + random() * 22), i);
+      cow(station, sign * (side.fence + 3 + random() * 22), i, breeds[i % breeds.length]);
     }
-  if (within(tile, 12667)) cow(12667, -5.1, 0);
+  if (within(tile, 12667)) cow(12667, -5.1, 0, 0);
 }
 
 /** Estimated heights of the six wires above the ground at the posts, in metres. */
@@ -247,8 +256,7 @@ export function fences(tile: Tile) {
         tile.beam(point(.5, rise), point(1, rise), .012, 0x514737);
       }
       // A barbed strand at the top of the stock paddocks.
-      if (!tile.phone && (Math.abs(station - 4050) < 94 || Math.abs(station - 4650) < 117 ||
-        Math.abs(station - 9950) < 98 || Math.abs(station - 12750) < 123)) {
+      if (!tile.phone && herds.some(([begin, side]) => side === sign && Math.abs(station - begin - 50) < 94)) {
         const top = WIRES.at(-1)!;
         for (let at = .18; at < span; at += .24) {
           const t = at / span, delta = .022 / span;
@@ -418,6 +426,8 @@ export interface Obstacle {
   foot?: number;
   size?: number;
   posts?: [string, string];
+  /** How high the ground is at both of them. */
+  feet?: [number, number];
 }
 const bins: Obstacle[][] = Array.from({ length: length / 5 }, () => []);
 const built = new Uint8Array(Math.ceil(length / 100));
@@ -443,7 +453,7 @@ function thing(kind: Kind, station: number, left: number, base: number, depth: n
     depth: depth / 2,
   };
   // The boundary can wander across the road reserve. Join the actual posts, even across the end of the loop.
-  if (kind === 'wires') {
+  if (kind === 'wires' || kind === 'gate') {
     const next = wrap(from + depth);
     const end = left > 0 ? landAt(next).left.fence : -landAt(next).right.fence;
     const a = position(from, left), b = position(next, end);
@@ -454,7 +464,8 @@ function thing(kind: Kind, station: number, left: number, base: number, depth: n
     item.sine = (b.x - a.x) / span;
     item.cosine = (b.z - a.z) / span;
     item.depth = span / 2;
-    item.foot = (profile(from, left) + profile(next, end)) / 2;
+    item.feet = [profile(from, left), profile(next, end)];
+    item.foot = (item.feet[0] + item.feet[1]) / 2;
   }
   const reach = depth / 2 + 8;
   for (let i = Math.floor((station - reach) / 5); i <= Math.floor((station + reach) / 5); i++)

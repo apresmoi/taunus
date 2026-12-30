@@ -8,7 +8,8 @@ import type { Damage, Piece } from './damage';
 import type { Fragments } from './fragments';
 
 const { clamp, smoothstep } = MathUtils;
-const turn = new Quaternion();
+const turn = new Quaternion(), still = new Quaternion();
+const up = new Vector3(0, 1, 0);
 const offset = new Vector3();
 const pulled = new Vector3(), point = new Vector3(), last = new Vector3();
 const first = new Vector3(), second = new Vector3(), batten = new Vector3();
@@ -86,26 +87,24 @@ export function line(piece: Piece, original: Float32Array, { one, two }: Span, d
   }
 }
 
-// At farm gates the solver uses the fence strands too. Keep each wooden half on its own hinge.
-export function gate(piece: Piece, original: Float32Array, { one, two }: Span, damage: Damage) {
+// The two halves of a farm gate are bodies of their own. Each is measured at the foot of the post on which it hangs.
+export function gate(piece: Piece, original: Float32Array, damage: Damage) {
   const { geometry, start, end, span, station, name } = piece;
   const points = geometry.getAttribute('position'), detail = geometry.getAttribute('detail');
-  const hit = damage.hits.get(name);
-  const age = hit ? Math.max(0, damage.time - hit.time) : 0;
-  const swing = (hit?.strands ? 1.4 : 0.27) * smoothstep(age, 0, hit?.strands ? 0.45 : 0.17);
-  const direction = hit && (two.foot.z - one.foot.z) * hit.push[0] < (two.foot.x - one.foot.x) * hit.push[2] ? -1 : 1;
+  const { one, two } = (piece.ends ??= endpoints(piece));
+  // The simulation turns them from how they stand along the fence.
+  still.setFromAxisAngle(up, Math.atan2(one.foot.x - two.foot.x, two.foot.z - one.foot.z));
+  const halves = [one, two].map(({ foot }, half) => {
+    const place = damage.places.get(`${name}#${half}`);
+    return place && { foot, to: new Vector3().fromArray(place), turn: new Quaternion().fromArray(place, 3).multiply(still) };
+  });
   for (let i = start; i < end; i++) {
     // Assign the whole face, including both corners on the join, to the same half.
     const face = i - i % 4;
     const middle = (detail.getX(face) + detail.getX(face + 2)) / 2;
-    const post = middle < station + span / 2 ? one : two;
-    const angle = direction * swing * (post === one ? 1 : -1);
-    point.fromArray(original, (i - start) * 3).sub(post.foot);
-    const x = point.x * Math.cos(angle) + point.z * Math.sin(angle);
-    point.z = point.z * Math.cos(angle) - point.x * Math.sin(angle);
-    point.x = x;
-    point.add(post.foot);
-    point.add(delta(damage, post, point, first));
+    const half = halves[middle < station + span / 2 ? 0 : 1];
+    point.fromArray(original, (i - start) * 3);
+    if (half) point.sub(half.foot).applyQuaternion(half.turn).add(half.to);
     points.setXYZ(i, point.x, point.y, point.z);
   }
 }
