@@ -20,7 +20,7 @@ interface Tile {
   animal?(station: number, left: number, index: number): void;
   /** What is drawn from now on belongs to the thing of that name, which stands at `station` and `left`, and reaches from there over a span of so many metres. */
   part?(kind?: Kind, station?: number, left?: number, span?: number): void;
-  /** Something that a car can run into: metres along the road, across it and up. Trees and poles are as thick as `depth`. */
+  /** Something that a car can run into: metres along the road, across it and up. Trees and poles are as thick as `depth`. What hangs between two posts has the name of the first, which stands at `from`. */
   thing?(
     kind: Kind,
     station: number,
@@ -30,6 +30,7 @@ interface Tile {
     width: number,
     height: number,
     turn?: number,
+    from?: number,
   ): void;
 }
 
@@ -251,7 +252,7 @@ export function countryside(tile: Tile, grass?: Tile) {
           -4.6 + fold[index][1],
           profile(station + offset, -4.6) + fold[index][0],
         ];
-        tile.thing?.('rail', station + 2, -4.47, (base + profile(station + 4, -4.6)) / 2 + 0.39, 4, 0.11, 0.37);
+        tile.thing?.('rail', station + 2, -4.47, (base + profile(station + 4, -4.6)) / 2 + 0.39, 4, 0.11, 0.37, 0, station);
         for (let j = 1; j < fold.length; j++)
           tile.face(
             [corner(0, j - 1), corner(4, j - 1), corner(4, j), corner(0, j)],
@@ -797,16 +798,18 @@ export interface Obstacle {
   cosine: number;
   width: number;
   depth: number;
-  energy: number;
+  /** Metres of its foot, if that isn't on the ground beside the road. */
+  foot?: number;
+  /** The names of the two posts between which wires hang, if those don't tell it themselves. */
+  posts?: [string, string];
 }
-// Estimated fracture work in joules. What is not named here never gives way.
-const holds: Partial<Record<Kind, number>> = { tuft: 60, wires: 400, post: 900, sign: 4500, pole: 28000 };
 const bins: Obstacle[][] = [];
-function thing(kind: Kind, station: number, left: number, base: number, depth: number, width: number, height: number, turn = 0) {
+/** Things between two posts go by the name of the first one, so that `from` is where that stands. */
+function thing(kind: Kind, station: number, left: number, base: number, depth: number, width: number, height: number, turn = 0, from = station) {
   if (Math.abs(left) > 54 + width / 2) return;
   const point = position(station, left);
   const item = {
-    name: nameOf(kind, station, left),
+    name: nameOf(kind, from, left),
     kind,
     station,
     left,
@@ -818,7 +821,6 @@ function thing(kind: Kind, station: number, left: number, base: number, depth: n
     cosine: Math.cos(point.heading + turn),
     width: width / 2,
     depth: depth / 2,
-    energy: holds[kind] ?? Infinity,
   };
   const reach = depth / 2 + 8;
   for (let i = Math.floor((station - reach) / 5); i <= Math.floor((station + reach) / 5); i++)
@@ -851,7 +853,7 @@ export function nearby(station: number) {
         },
         beam(from, _to, width) {
           if (from[0] % 5 === 2.5 && Math.abs(from[1]) === 13 && width === 0.014 && from[2] < profile(from[0], from[1]) + 0.5)
-            thing('wires', from[0] + 2.5, from[1], from[2], 5, width, 0.7);
+            thing('wires', from[0] + 2.5, from[1], from[2], 5, width, 0.7, 0, from[0]);
         },
       };
       fences(tile);

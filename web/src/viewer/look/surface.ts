@@ -388,41 +388,17 @@ void main() {
     int damage = int(-8. * texelFetch(homes, ivec2(3,vPiece), 0).w);
     float milk = 0.;
     if (damage > 0 && damage < 7) {
-      int last = textureSize(homes, 0).y - 1;
-      int count = int(texelFetch(homes, ivec2(0,last), 0).x);
-      for (int i = 0; i < count; i++) {
-        int row = last - 1 - i;
-        vec4 hit = texelFetch(homes, ivec2(0,row), 0);
-        vec4 axis = texelFetch(homes, ivec2(1,row), 0);
-        vec2 type = texelFetch(homes, ivec2(2,row), 0).xy;
-        vec3 delta = vPart - hit.xyz;
-        float along = dot(delta,axis.xyz);
-        float radius = length((delta - axis.xyz * along) * vec3(1.,mix(.55,1.,type.y),1.)) / axis.w;
-        if (damage == 3 && hit.w > .09 && (length(hit.xyz - vec3(0.,1.1,.48)) < 1.25 || (hit.w > .29 && axis.z < -.8) || hit.w > .54)) {
-          vec2 at = vPart.xy - vec2(clamp(hit.x * .78,-.52,.52),clamp(hit.y, 1.01,1.23));
-          at.y *= 1.45;
-          float distanceToHit = length(at);
-          float angle = atan(at.y,at.x);
-          float spoke = angle * 9. + .72*sin(5.*angle) + .11*sin(62.*distanceToHit+angle*3.) + .045*sin(181.*distanceToHit);
-          float ray = abs(sin(spoke)) * distanceToHit / 9.;
-          float ring = abs(fract(distanceToHit * 21. + .22*sin(7.*angle) + .11*sin(21.*angle)) - .5) / 21.;
-          float crack = min(ray, ring + max(0.,distanceToHit-.16));
-          float edge = 1. - smoothstep(.00025,.0008 + pixel,crack);
-          milk = max(milk,(.68 * edge + .6 * exp(-22.*distanceToHit)) * (1.-smoothstep(.10,.27+hit.w,distanceToHit)));
-          continue;
-        }
-        if (radius > 1. || along > hit.w+.22) continue;
-        vec3 share = normal * normal;
-        float grain = 2. * (laidOver(0.,vPart*12.,share,dx*12.,dy*12.).w - .5);
-        float patchiness = laidOver(0.,vPart*1.75,share,dx*1.75,dy*1.75).w;
-        float contact = (1.-smoothstep(.04,.54,radius)) * (1.-smoothstep(.035,.16+hit.w*.32,abs(along)));
-        float scratch = smoothstep(.22,.74,contact * (patchiness + .12 + .43*grain)) * smoothstep(.005,.08,hit.w);
-        vec3 stain = mix(vec3(.29,.27,.23),vec3(.13,.062,.022),type.x);
-        color = mix(color,mix(stain,vec3(.43,.41,.36),smoothstep(.55,.95,contact*patchiness+.33*grain)),scratch);
-        metalness = mix(metalness,.73,scratch);
-        roughness = mix(roughness,.62,scratch);
-        shine.z *= 1.-scratch;
-        normal = normalize(normal + vec3(.1,.14,.08)*grain*contact);
+      if (damage == 3) {
+        vec2 at = vPart.xy - vec2(.2, 1.1);
+        at.y *= 1.45;
+        float distanceToHit = length(at);
+        float angle = atan(at.y,at.x);
+        float spoke = angle * 9. + .72*sin(5.*angle) + .11*sin(62.*distanceToHit+angle*3.) + .045*sin(181.*distanceToHit);
+        float ray = abs(sin(spoke)) * distanceToHit / 9.;
+        float ring = abs(fract(distanceToHit * 21. + .22*sin(7.*angle) + .11*sin(21.*angle)) - .5) / 21.;
+        float crack = min(ray, ring + max(0.,distanceToHit-.16));
+        float edge = 1. - smoothstep(.00025,.0008 + pixel,crack);
+        milk = max(milk,(.68 * edge + .6 * exp(-22.*distanceToHit)) * (1.-smoothstep(.10,.9,distanceToHit)));
       }
       if (damage == 4) {
         // Only a few granules stay in the channel at the foot of the window.

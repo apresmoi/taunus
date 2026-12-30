@@ -26,7 +26,7 @@ export class Sections {
   private readonly picture = new WebGLRenderTarget(1, 1, { format: RGBAFormat, type: HalfFloatType, samples: 4, depthBuffer: false, minFilter: NearestFilter, magFilter: NearestFilter, generateMipmaps: false });
 
   /** `rows` tells where the pieces are and how they look, and `cut` is the plane: the way that it faces, and how far along that it lies. */
-  constructor(rows: Record<'homes' | 'looks', IUniform>, private readonly cut: { value: Vector4 }, shared: Record<string, IUniform>) {
+  constructor(rows: Record<'homes' | 'looks' | 'bend', IUniform>, private readonly cut: { value: Vector4 }, shared: Record<string, IUniform>) {
     this.count = new ShaderMaterial({
       uniforms: { ...rows, cut },
       side: DoubleSide,

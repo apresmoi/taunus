@@ -1,10 +1,10 @@
 // The thread that runs the car, always a little ahead of what is heard.
 
-import type { Car } from '../sim/car';
 import { Machine, makeVoices } from '../sim/machine';
 import type { Spot } from '../sim/road';
 import { AT, Film, look, WIDTH } from '../sim/sight';
 import { succeed } from '../sim/succession';
+import { stage, type Trial } from '../sim/trial';
 import type { Faults, Voices } from '../sim/types';
 import { Driver, NO_WISHES } from './driver';
 import { type Hunger, type News, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
@@ -35,7 +35,7 @@ let pace = 1;
 /** What the page has made wrong with it. A crash adds to that. */
 let chosen: Faults = {};
 /** What is to happen to it once the sound has faded: another version takes its place, or it is put down somewhere. */
-let next: { version?: string; spot?: Spot | null } | null = null;
+let next: { version?: string; spot?: Spot | null; trial?: { trial: Trial; station: number } } | null = null;
 let hold: number | null = null;
 /** How far the pedal is down for that. */
 let pressed = 0;
@@ -70,7 +70,10 @@ self.onmessage = ({ data }: MessageEvent<Order>) => {
       if (driver) driver.wishes = { ...data.wishes };
       break;
     case 'go':
-      next = { ...next, spot: data.spot };
+      next = { ...next, spot: data.spot, trial: undefined };
+      break;
+    case 'try':
+      next = { ...next, spot: undefined, trial: data };
       break;
     case 'become':
       next = { ...next, version: data.version };
@@ -119,18 +122,24 @@ function start({ version, start: heat, faults }: Start) {
 function go(spot: Spot | null) {
   rescue.put(spot, { ...chosen });
   driver = driver!.relieve();
-  post({ about: 'scenery', frame: frame + RATE / PICTURES - sinceLook, blow: null });
-  machine!.car.onBreak = tellOfBlows;
+  post({ about: 'hit', frame: frame + RATE / PICTURES - sinceLook, hit: null });
 }
 
-const tellOfBlows: Car['onBreak'] = ({ station, left }, vx, vz) => post({ about: 'scenery', frame, blow: { station, left, vx, vz, time: machine!.time } });
+/** Lets it go in front of something. */
+function launch(trial: Trial, station: number) {
+  const { from, things } = stage(trial, station);
+  go({ metres: from, back: false });
+  const { car } = machine!;
+  car.wreckage.extra.push(...things);
+  car.launch(trial.speed);
+}
 
 /** Another version goes on in its place. */
 function become(version: string) {
-  const { onBreak, dents } = machine!.car;
+  const { wreckage } = machine!.car;
   machine = succeed(machine!, version, { ...chosen });
-  machine.car.onBreak = onBreak;
-  machine.car.dentsChanged = dents.length > 0; // it has none
+  // It is whole, but what the one before it has knocked over still lies there.
+  machine.car.takeOver(wreckage);
   driver = driver!.relieve(machine);
   rescue = new Rescue(machine);
   film = new Film();
@@ -184,12 +193,11 @@ function work(frames: number): Float32Array<ArrayBuffer> {
       look(machine!, row);
       PEAKS.forEach((at, k) => (row[at] = Math.max(row[at], strongest[k])));
       strongest.fill(0);
-      const { car } = machine!;
-      if (car.dentsChanged) {
-        post({ about: 'dents', frame, dents: car.dents });
-        car.dentsChanged = false;
-      }
-      post({ about: 'look', frame, row }, [row.buffer]);
+      const { hits, moves, bent, crash } = machine!.car.tell(machine!.time);
+      for (const hit of hits) post({ about: 'hit', frame, hit });
+      if (bent) post({ about: 'bent', frame, bent }, [bent.buffer]);
+      if (crash) post({ about: 'crash', frame, crash });
+      post({ about: 'look', frame, row, moves }, moves ? [row.buffer, moves.places.buffer] : [row.buffer]);
     }
   }
   if ((sinceKept += frames) >= RATE) {
@@ -201,9 +209,10 @@ function work(frames: number): Float32Array<ArrayBuffer> {
   hasArrived = next !== null;
   if (next) {
     fade(sound, frames, (i) => 1 - i / frames);
-    const { version, spot } = next;
+    const { version, spot, trial } = next;
     if (version !== undefined) become(version);
     if (spot !== undefined) go(spot);
+    if (trial) launch(trial.trial, trial.station);
     next = null;
   }
   busy.worked += performance.now() - started;

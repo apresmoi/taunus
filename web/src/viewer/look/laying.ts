@@ -129,6 +129,7 @@ function makePass(homes: { value: unknown }, fragment: string, position: string)
       uniform highp sampler2D looks;
       uniform mat4 onto;
       ${passed}
+      #define UNDAMAGED
       ${CORNERS}
       void main() {
         int number = NUMBER;

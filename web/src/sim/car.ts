@@ -14,6 +14,7 @@ import type { Controls, Faults, Voices } from './types';
 const BODY_INTERVAL = 1 / 800; // s, chosen to resolve wheel hop
 const WHEEL_INERTIA = 1.15; // kg m², estimated including hub
 const MASTER_RADIUS = 0.0103; // m, half the Ford master cylinder bore
+const WHEELS = 158; // kg of all four with their hubs, brakes and the rear axle, estimated
 
 export interface Ground {
   height: number;
@@ -110,9 +111,11 @@ export class Car extends Shell {
     public road: Road = level,
     payload = 75,
   ) {
-    super();
+    super(spec.coupe ? 'coupe' : 'saloon', spec.height, (spec.frontShare - 0.5) * wheelbase);
     if (road === route) nearby(0);
     this.mass = spec.mass + payload;
+    this.sprung = this.mass - WHEELS;
+    this.weigh(this.mass, halfTrack, wheelbase);
     this.drive = new Drivetrain(spec);
     const outer = spec.circle / 2;
     this.lock = Math.atan(wheelbase / (Math.sqrt(outer * outer - wheelbase * wheelbase) - halfTrack));
@@ -156,6 +159,13 @@ export class Car extends Shell {
     this.placed++;
   }
 
+  /** Goes as fast as that at once, straight ahead and out of gear, as in a crash test. */
+  launch(speed: number) {
+    this.speed = speed;
+    for (const wheel of this.wheels) wheel.speed = speed / wheel.radius;
+    this.drive.goAlong(speed / this.wheels[2].radius, 0);
+  }
+
   /** Stands where another car is, and moves as that does. Nobody shall see it being put down. */
   takePlaceOf(other: Car) {
     const { wheels, drive } = this;
@@ -171,15 +181,6 @@ export class Car extends Shell {
       Object.assign(wheel, { speed: (turns * radius) / wheel.radius, angle, lift, compression, vertical: rises, ground: { ...ground }, brakeHeat });
     });
     drive.goAlong((wheels[2].speed + wheels[3].speed) / 2, other.drive.gear);
-  }
-
-  /** Straightens what a crash has bent, and sets up again what it has knocked over. */
-  repair() {
-    Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });
-    this.broken.clear();
-    this.dentsChanged ||= this.dents.length > 0;
-    this.dents.length = 0;
-    this.sumpSplit = false;
   }
 
   /** Returns resisting Nm to subtract from crank torque. Call once per audio sample. */
@@ -243,7 +244,7 @@ export class Car extends Shell {
     this.fx = left * cosine + forward * sine;
     this.fz = forward * cosine - left * sine;
     this.fy = this.tx = this.ty = this.tz = 0;
-    const sprung = this.mass - 158;
+    const { sprung } = this;
     const rearLeft = this.wheels[2],
       rearRight = this.wheels[3];
     // The heavier rear axle puts the sprung centre slightly ahead of the whole car's.
@@ -349,10 +350,11 @@ export class Car extends Shell {
     this.fx += extra * this.yx;
     this.fy += extra * this.yy;
     this.fz += extra * this.yz;
-    this.contacts(this.road, spec.height, (spec.frontShare - 0.5) * wheelbase, faults, dt, bump);
     const oldRoll = this.rollRate,
       oldPitch = this.pitchRate;
-    this.advance(dt, this.mass, halfTrack, wheelbase);
+    this.accelerate(dt);
+    this.collide(this.road, this.road === route, faults, dt, bump);
+    this.move(dt);
     const bounce = (rearLeft.acceleration + rearRight.acceleration) / 2;
     const rotation = (rearLeft.acceleration - rearRight.acceleration) / 1.2;
     rearLeft.acceleration = bounce + rotation;
@@ -360,7 +362,7 @@ export class Car extends Shell {
     for (let i = 0; i < 4; i++) {
       const wheel = this.wheels[i];
       wheel.vertical +=
-        dt * (wheel.acceleration - verticalForce / sprung) - (this.rollRate - oldRoll) * wheel.x - (this.pitchRate - oldPitch) * wheel.z;
+        dt * (wheel.acceleration - verticalForce / sprung) - this.knock - (this.rollRate - oldRoll) * wheel.x - (this.pitchRate - oldPitch) * wheel.z;
       wheel.compression += dt * wheel.vertical;
     }
   }

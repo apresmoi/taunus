@@ -37,6 +37,7 @@ function version(id: string, variant: Variant, mass: number, dragArea: number) {
     pinionTeeth: axle === 3.73 ? 11 : 13,
     steeringRatio: id.includes('sp5') ? 17.7 : steeringRatio,
     id,
+    coupe,
     variant,
     year,
     mass,

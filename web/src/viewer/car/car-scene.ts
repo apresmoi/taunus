@@ -4,7 +4,7 @@
 import { Box3, type BufferGeometry, Color, MathUtils, Matrix4, Mesh, Object3D, PerspectiveCamera, Plane, Quaternion, Ray, Raycaster, Scene, Sphere, Vector2, Vector3, Vector4, type WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Road } from '../../sim/car';
-import type { Dent } from '../../sim/shell';
+import { type Bent, bentAt } from '../../sim/wreck';
 import { halfTrack, wheelbase } from '../../sim/cars';
 import type { Sight as Moment } from '../../sim/sight';
 import { beltRunner } from './motion.mjs';
@@ -429,7 +429,7 @@ export class CarScene {
       uniforms: { ...lamps.uniforms, ...reliefs.uniforms, ...this.photos.uniforms, ...this.paintwork.uniforms, ...this.skin.uniforms, ...this.trimwork.cloths.uniforms, ...this.outdoorLight, sitsInside: this.sitsInside, eye: this.eye, cut: this.cut },
     });
     this.seat = new Seat(this.renderer, this.scene, this.crowd, this.outdoorLight);
-    this.daylight = new Light(this.renderer, this.crowd.rows.homes, this.crowd.rows.looks, this.cut, PHONE ? 1 : 2);
+    this.daylight = new Light(this.renderer, this.crowd.rows, this.cut, PHONE ? 1 : 2);
     this.floor = new Floor(this.daylight);
     this.sections = new Sections(this.crowd.rows, this.cut, { ...lamps.uniforms, eye: this.eye });
     this.scene.add(this.sections.mesh);
@@ -621,23 +621,24 @@ export class CarScene {
     }
   }
 
-  /** What a crash has bent. */
-  private dents: Dent[] = [];
+  /** How crashes have bent the body, or null while it is straight. */
+  private bent: Bent | null = null;
 
   /** Metres that the front has been pushed back for good. */
   get frontSet() {
-    return this.dents.reduce((depth, dent) => dent.nz < -.9 ? Math.max(depth, dent.depth) : depth, 0);
+    return this.bent ? Math.max(0, -bentAt(this.bent, 0, 0.5, 1.85)[2]) : 0;
   }
 
   get damaged() {
-    return this.dents.length > 0;
+    return this.bent !== null;
   }
 
-  /** Bends the sheets, and breaks what is brittle. The shaders do it: `crushed` in look/corners.ts, and look/surface.ts for scratches and cracks. */
-  setDents(dents: Dent[]) {
-    if (this.dents === dents || (!dents.length && !this.dents.length)) return;
-    this.dents = dents;
-    this.crowd.setDents(dents, this.frontSet);
+  /** Bends the sheets, and breaks what is brittle. The shaders do it: `crushed` in look/corners.ts, and look/surface.ts for cracks. */
+  setBent(bent: Bent | null) {
+    if (this.bent === bent) return;
+    this.bent = bent;
+    // Estimated travel after the radiator has reached the fan and the mounts give.
+    this.crowd.setBent(bent, Math.max(0, this.frontSet - 0.24) * 0.94);
     this.seat?.forget();
     this.changed = true;
     for (const { part: { group, like }, patches } of this.pieces.values()) {
@@ -649,18 +650,19 @@ export class CarScene {
         let kind = mounted ? 7 : like === 'hood' ? 2 : 1;
         const window = material === 'glass' && name.includes('window');
         const lamp = /^(headlamp|tail-lamp|fog-lamp|indicator)-/.test(name);
-        if (material === 'glass' && name.startsWith('windscreen')) kind = 3;
-        if (window || lamp || like === 'grille') {
+        const isScreen = material === 'glass' && name.startsWith('windscreen');
+        if (bent && (window || lamp || isScreen || like === 'grille')) {
+          // Glass breaks when its frame does not keep its shape, a lens when it is hit.
           const { middle, half } = roomOf(patch);
-          // Estimated failure of a lens or tempered pane when the surround distorts.
-          for (const dent of dents) {
-            const gap = Math.hypot(...[dent.x, dent.y, dent.z].map((at, i) => Math.max(0, Math.abs(at - middle.getComponent(i)) - half[i])));
-            if (dent.depth > (window ? 0.085 : 0.045) && (gap < dent.reach * 0.65 + dent.depth || (window && dent.depth > 0.52))) {
-              kind = window ? 4 : like === 'grille' ? 6 : 5;
-            }
-          }
+          const corners = [-1, 0, 1].flatMap((i) => [-1, 1].map((j) => bentAt(bent, middle.x + i * half[0], middle.y + j * half[1], middle.z + ((i + j) / 2) * half[2])));
+          const spread = Math.max(...[0, 1, 2].map((axis) => Math.max(...corners.map((at) => at[axis])) - Math.min(...corners.map((at) => at[axis]))));
+          const most = Math.max(...corners.map((at) => Math.hypot(...at)));
+          if (isScreen && spread > 0.02) kind = 3;
+          else if (window && spread > 0.035) kind = 4;
+          else if (lamp && most > 0.045) kind = 5;
+          else if (like === 'grille' && most > 0.05) kind = 6;
         }
-        this.crowd.setDamage(number, dents.length ? kind : 0);
+        this.crowd.setDamage(number, bent ? kind : 0);
       }
     }
   }
@@ -1287,7 +1289,7 @@ export class CarScene {
     this.outside = world;
     this.crowd.setExtra('OUTSIDE', world !== null);
     if (world) {
-      this.outdoors ??= new Outdoors(this.renderer, this.outdoorLight, this.crowd.rows.homes, PHONE);
+      this.outdoors ??= new Outdoors(this.renderer, this.outdoorLight, this.crowd.rows, PHONE);
       world.group.matrixAutoUpdate = false;
       this.ground.add(world.group);
     }

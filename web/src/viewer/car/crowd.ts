@@ -6,6 +6,7 @@ import {
   BufferGeometry,
   type Camera,
   Color,
+  Data3DTexture,
   DataTexture,
   DataUtils,
   DoubleSide,
@@ -14,6 +15,7 @@ import {
   HalfFloatType,
   InstancedBufferAttribute,
   type IUniform,
+  LinearFilter,
   LineSegments,
   Matrix4,
   Mesh,
@@ -28,7 +30,7 @@ import {
   type WebGLRenderer,
   WebGLRenderTarget,
 } from 'three';
-import { MAX_DENTS, type Dent } from '../../sim/shell';
+import { type Bent, KNOTS } from '../../sim/wreck';
 import { CORNERS, fold, unfold } from '../look/corners';
 import type { Casters, Light } from '../look/light';
 import { type Extra, type Look, makeSurface, NUMBERS, numbersOf, PLAIN } from '../look/surface';
@@ -127,11 +129,12 @@ export interface CrowdOptions {
 export class Crowd {
   /** The levels that the last picture would have liked for something in it but that are not there yet, each with the share that it is in. */
   readonly wanted = new Set<string>();
-  readonly rows: { homes: { value: DataTexture }; looks: { value: DataTexture } };
+  readonly rows: { homes: { value: DataTexture }; looks: { value: DataTexture }; bend: { value: Data3DTexture } };
 
   private readonly many: number;
   private readonly homes: DataTexture;
   private readonly looks: DataTexture;
+  private readonly crumpled = new Data3DTexture(new Uint16Array(4 * KNOTS.across * KNOTS.up * KNOTS.along), KNOTS.across, KNOTS.up, KNOTS.along);
   private readonly passes: Uint8Array;
   private readonly edged: Uint8Array;
   private readonly sawn: Uint8Array;
@@ -156,11 +159,12 @@ export class Crowd {
 
   constructor(private readonly light: () => Light, private readonly options: CrowdOptions) {
     this.many = options.shapes.length;
-    // Four rows for the tyres, then one per impact and a count at the end.
-    const rows = this.many + 4 + MAX_DENTS + 1;
+    // Four rows for the tyres, and one that says how far a crash has pushed the engine back.
+    const rows = this.many + 4 + 1;
     this.homes = new DataTexture(new Float32Array(rows * 16), 4, rows, RGBAFormat, FloatType);
     this.looks = new DataTexture(new Uint16Array(this.many * NUMBERS * 4), NUMBERS, this.many, RGBAFormat, HalfFloatType);
-    this.rows = { homes: { value: this.homes }, looks: { value: this.looks } };
+    Object.assign(this.crumpled, { format: RGBAFormat, type: HalfFloatType, minFilter: LinearFilter, magFilter: LinearFilter, needsUpdate: true });
+    this.rows = { homes: { value: this.homes }, looks: { value: this.looks }, bend: { value: this.crumpled } };
     this.passes = new Uint8Array(this.many);
     this.edged = new Uint8Array(this.many);
     this.sawn = new Uint8Array(this.many);
@@ -264,16 +268,16 @@ export class Crowd {
     return bunch && (level === FAR || this.light().isLit(bunch.number)) ? bunch : undefined;
   }
 
-  setDents(dents: Dent[], front: number) {
+  /** Bends the body as a crash has left it, and puts the engine so many metres back. Null is straight. */
+  setBent(bent: Bent | null, engine: number) {
+    const knots = this.crumpled.image.data as Uint16Array;
+    knots.fill(0);
+    if (bent) for (let i = 0; i < bent.length; i++) knots[4 * Math.floor(i / 3) + (i % 3)] = DataUtils.toHalfFloat(bent[i] / 1000);
+    this.crumpled.needsUpdate = true;
     const rows = this.homes.image.data as Float32Array;
-    rows[rows.length - 16] = dents.length;
-    // Estimated travel after the radiator has reached the fan and the mounts give.
-    rows[rows.length - 15] = Math.max(0, front - .24) * .94;
-    dents.forEach(({ x, y, z, nx, ny, nz, depth, reach, sharp, ground }, i) => {
-      rows.set([x, y, z, depth, nx, ny, nz, reach, Number(sharp), Number(ground)], rows.length - 16 * (2 + i));
-    });
+    rows[rows.length - 16] = engine;
     this.homes.needsUpdate = true;
-    this.setExtra('DAMAGED', dents.length > 0);
+    this.setExtra('DAMAGED', bent !== null);
   }
 
   // Negative fractions leave the tyre row numbers free. As on a tyre the matrix gives the step.
@@ -500,7 +504,7 @@ export class Crowd {
       for (const one of [places, geometry, ...[...runs, casting, edges].flatMap((run) => (run ? [run.object.geometry] : []))]) giveUp(one);
       for (const run of runs) run.object.material.dispose();
     }
-    for (const thing of [this.homes, this.looks, this.picture, this.veil, this.edge, this.number]) thing.dispose();
+    for (const thing of [this.homes, this.looks, this.crumpled, this.picture, this.veil, this.edge, this.number]) thing.dispose();
   }
 }
 

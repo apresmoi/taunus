@@ -10,6 +10,7 @@ import {
   AddEquation,
   type BufferGeometry,
   CustomBlending,
+  type Data3DTexture,
   type DataTexture,
   DepthTexture,
   DoubleSide,
@@ -138,8 +139,7 @@ export class Light {
    */
   constructor(
     private readonly renderer: WebGLRenderer,
-    homes: { value: DataTexture },
-    looks: { value: DataTexture },
+    { homes, looks, bend }: { homes: { value: DataTexture }; looks: { value: DataTexture }; bend: { value: Data3DTexture } },
     cut: { value: Vector4 },
     private readonly atOnce: number,
   ) {
@@ -152,7 +152,7 @@ export class Light {
 
     const plain = { depthTest: false, depthWrite: false, blending: NoBlending } as const;
     this.depth = new ShaderMaterial({
-      uniforms: { homes, looks, cut, ball: this.ball, across: { value: new Vector3() }, up: { value: new Vector3() }, towards: { value: new Vector3() } },
+      uniforms: { homes, looks, bend, cut, ball: this.ball, across: { value: new Vector3() }, up: { value: new Vector3() }, towards: { value: new Vector3() } },
       side: DoubleSide,
       colorWrite: false,
       vertexShader: /* glsl */ `
@@ -183,7 +183,7 @@ export class Light {
     this.find = new ShaderMaterial({
       ...plain,
       glslVersion: GLSL3,
-      uniforms: { homes, looks, ball: this.ball, rows: { value: 1 } },
+      uniforms: { homes, looks, bend, ball: this.ball, rows: { value: 1 } },
       vertexShader: /* glsl */ `
         uniform highp sampler2D looks;
         uniform vec4 ball;
@@ -254,7 +254,7 @@ export class Light {
     this.voteFloor = new ShaderMaterial({ ...voting, uniforms: { ...shared, spots: { value: null } }, vertexShader: WHOLE, fragmentShader: voteShader(true) });
     this.tell = new ShaderMaterial({
       ...plain,
-      uniforms: { homes, votes: { value: null }, rows: { value: 1 }, many: { value: WAYS } },
+      uniforms: { homes, bend, votes: { value: null }, rows: { value: 1 }, many: { value: WAYS } },
       vertexShader: /* glsl */ `
         uniform highp sampler2D votes;
         uniform float rows, many;

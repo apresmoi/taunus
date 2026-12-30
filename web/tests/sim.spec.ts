@@ -3,9 +3,9 @@
 
 import { expect, test } from '@playwright/test';
 import { manoeuvre } from '../src/sim/bench/body';
+import { crash, stray, thing } from '../src/sim/bench/crash';
 import { dt, pedals, rolling } from '../src/sim/bench/driving';
 import { along, lane, route } from '../src/sim/road';
-import { nearby } from '../src/sim/scenery';
 import { AT, WIDTH, blend, look } from '../src/sim/sight';
 import { Driver, NO_WISHES } from '../src/running/driver';
 import { Rescue } from '../src/running/rescue';
@@ -138,7 +138,7 @@ test('after a crash the engine runs on, and the car goes straight on in its lane
     rescue.put({ metres: along(car.x, car.z).metres, back }, {});
     driver = driver.relieve();
     driver.wishes = { ...NO_WISHES, gear: null, throttle: 1 };
-    expect(car.dents).toHaveLength(0);
+    expect(car.skin.deepest('bumper', 'grille', 'door', 'roof')).toBe(0);
     run(6);
     expect(least).toBeGreaterThan(400);
     expect(car.crashed).toBe(false);
@@ -227,7 +227,8 @@ test('the body flies, lands, crosses a kerb and can roll over in a ditch', () =>
   const kerb = manoeuvre('kerb');
   expect(kerb.load).toBeGreaterThan(10000);
   expect(kerb.sound).toBeGreaterThan(0.1);
-  expect(manoeuvre('ditch').roll).toBeGreaterThan(Math.PI);
+  // At 122 km/h across the ditch, with the wheels turned away
+  expect(stray(277).roll).toBeGreaterThan(Math.PI);
   expect(manoeuvre('rail').sound).toBeGreaterThan(0.01);
   expect(manoeuvre('joint').sound).toBeGreaterThan(0.005);
 });
@@ -252,37 +253,33 @@ test('a parapet crushes the nose and ruptures the radiator while a sign snaps', 
   expect(faults.fanBelt).toBe(0);
   expect(Math.abs(car.speed)).toBeLessThan(3);
   expect(sound).toBeGreaterThan(1);
-  expect(car.dents).toContainEqual(expect.objectContaining({ sharp: false, depth: car.crushed.front }));
+  expect(car.skin.deepest('bumper')).toBe(car.crushed.front);
   const depth = car.crushed.front;
   car.put(0, 20, 0);
   expect(car.crushed.front).toBe(depth);
-  expect(car.dents.length).toBeGreaterThan(0);
+  expect(car.tell(0).bent!.some(Boolean)).toBe(true);
   car.repair();
-  expect(car.dents).toEqual([]);
+  expect(car.tell(0).bent!.some(Boolean)).toBe(false);
   expect(car.crushed.front).toBe(0);
-  expect(manoeuvre('post').car.broken.size).toBeGreaterThan(0);
+  const { how } = manoeuvre('post').car.wreckage.struck.find(({ thing }) => thing.kind === 'sign')!;
+  expect(['bent', 'broken']).toContain(how);
 });
 
 test('an offset strike on the same tree reverses spin when mirrored', () => {
-  const tree = nearby(100).find(item => item.top - item.bottom > 7 && item.energy === Infinity)!;
-  function strike(offset: number) {
-    const car = rolling(cars[9], 0);
-    const controls = pedals();
-    controls.gear = 'N';
-    car.road = route;
-    car.put(tree.x + offset, tree.z - 4, 0);
-    car.speed = 14;
-    const faults = {};
-    for (let i = 0; i < 0.5 / dt; i++) car.step(dt, 0, controls, faults);
+  function strike(across: number) {
+    const { car, yaw } = crash(50, [thing('tree', 6, across, 0.4, 0.4, 12)], { seconds: 1.5 });
     expect(car.crushed.front).toBeGreaterThan(0.2);
-    const nose = car.dents.find(mark => mark.nz < -0.99)!;
-    expect(nose.sharp).toBe(true);
-    expect(nose.z).toBeGreaterThan(1.95);
-    expect(nose.depth).toBeGreaterThan(0.2);
-    return car.yaw;
+    // Deepest where the tree is, and less at the ends of the bumper
+    const bumper = [...car.skin.part.keys()].filter(i => car.skin.part[i] === 'bumper');
+    const deepest = bumper.reduce((one, two) => (car.skin.crush[two] > car.skin.crush[one] ? two : one));
+    expect(Math.abs(car.skin.rest[3 * deepest] - across)).toBeLessThan(0.21);
+    expect(Math.min(...bumper.map(i => car.skin.crush[i]))).toBeLessThan(car.crushed.front - 0.1);
+    return yaw;
   }
   expect(Math.abs(strike(0))).toBeLessThan(0.02);
-  expect(strike(-0.4) * strike(0.4)).toBeLessThan(-0.01);
+  const [left, right] = [strike(0.4), strike(-0.4)];
+  expect(left).toBeGreaterThan(0.3);
+  expect(left + right).toBeCloseTo(0, 1);
 });
 
 test('the roof supports the car, the driver cuts ignition and put restores the attitude', () => {
@@ -297,9 +294,9 @@ test('the roof supports the car, the driver cuts ignition and put restores the a
     car.step(dt, 0, controls, faults);
     driver.step(dt);
   }
-  expect(car.dents.some(mark => mark.ground && mark.y > 1.2 && mark.ny < 0)).toBe(true);
-  expect(car.dents.length).toBeLessThanOrEqual(12);
-  expect(car.yy).toBeLessThan(-0.99);
+  expect(car.skin.deepest('roof', 'window', 'windscreen')).toBeGreaterThan(0.02);
+  // Its roof has not been crushed evenly.
+  expect(car.yy).toBeLessThan(-0.9);
   expect(Math.abs(car.rollRate)).toBeLessThan(0.01);
   expect(controls.key).toBe('off');
   car.put(0, 0, 0);
@@ -355,12 +352,12 @@ test('a high stone tears the sump and the oil keeps draining until repair', () =
   };
   for (let i = 0; i < 0.05 / dt; i++) car.step(dt, 0, controls, faults);
   expect(car.sumpSplit).toBe(true);
-  expect(car.dents.filter(mark => mark.y < 0.15)).toHaveLength(1);
+  expect(car.skin.crush[car.skin.sump]).toBeGreaterThan(0.025);
   const remaining = faults.oilLevel;
   car.road = (_x, _z, ground) => { ground.height = 0; };
   for (let i = 0; i < 0.05 / dt; i++) car.step(dt, 0, controls, faults);
   expect(faults.oilLevel).toBeLessThan(remaining);
   car.repair();
   expect(car.sumpSplit).toBe(false);
-  expect(car.dents).toEqual([]);
+  expect(car.skin.crush[car.skin.sump]).toBe(0);
 });

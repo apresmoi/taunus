@@ -155,7 +155,7 @@ export class Outdoors {
   private readonly set = new Scene();
 
   /** `homes` tells where each piece of the car is. */
-  constructor(private readonly renderer: WebGLRenderer, private readonly uniforms: ReturnType<typeof outdoorUniforms>, homes: { value: Texture }, private readonly phone: boolean) {
+  constructor(private readonly renderer: WebGLRenderer, private readonly uniforms: ReturnType<typeof outdoorUniforms>, { homes, bend }: { homes: { value: Texture }; bend: { value: Texture } }, private readonly phone: boolean) {
     this.sheet = new Sheet(renderer);
     this.stage.matrixWorldAutoUpdate = false;
     this.sides = new WebGLCubeRenderTarget(phone ? 64 : 160, { generateMipmaps: true, minFilter: LinearMipmapLinearFilter });
@@ -179,7 +179,7 @@ export class Outdoors {
     this.shade = new WebGLRenderTarget(pixels, pixels, { format: RedFormat, depthTexture });
     this.uniforms.ownShade.value = depthTexture;
     this.depth = new ShaderMaterial({
-      uniforms: { homes },
+      uniforms: { homes, bend },
       side: DoubleSide,
       colorWrite: false,
       vertexShader: `${CORNERS}\nvoid main() { gl_Position = projectionMatrix * viewMatrix * vec4(placeIn(homeOf(NUMBER), position), 1.0); }`,

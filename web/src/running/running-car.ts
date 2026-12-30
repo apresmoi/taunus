@@ -2,13 +2,13 @@
 // tells what is to be seen at the very moment at which something is heard.
 
 import type { Spot } from '../sim/road';
-import type { Dent } from '../sim/shell';
 import { blend, Sight, WIDTH } from '../sim/sight';
+import type { Trial } from '../sim/trial';
 import type { Controls, Faults } from '../sim/types';
 import { type Bent, type Crash, type Hit, Whereabouts } from '../sim/wreck';
 import type { Wishes } from './driver';
 import { type Muffle, NOTHING_BETWEEN } from './muffles';
-import { type Blow, type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RATE, type Start } from './orders';
+import { type Heard, type News, type Order, type Place, PLACE_NAMES, PLACES, RATE, type Start } from './orders';
 import { Countryside } from './place';
 // oxlint-disable-next-line import/default
 import speakerModule from './speaker.worklet.ts?worker&url';
@@ -34,22 +34,16 @@ export interface Film {
 export class RunningCar {
   /** Which share of the time this computer needs to keep up. */
   load = 0;
-  /** Something beside the road has given way, or for null all of it stands again. */
-  onScenery: (blow: Blow | null) => void = () => {};
-  /** The same with what has become of it (sim/wreck.ts). */
+  /** Something beside the road has been hit (sim/wreck.ts), or for null all of it stands again. */
   onHit: (hit: Hit | null) => void = () => {};
   onCrash: (crash: Crash) => void = () => {};
   onFilm: (film: Film) => void = () => {};
-  /** What a crash has bent, as far as one sees it already. */
-  dents: Dent[] = [];
-  /** The same as a whole. Null while its body is straight. */
+  /** How far crashes have pushed the body out of its shape, as far as one sees it already. Null while it is straight. */
   bent: Bent | null = null;
   /** Where the things are that a crash has moved. */
   readonly whereabouts = new Whereabouts();
   /** What has happened that is not to be seen yet, the oldest first. */
   private readonly events: Extract<News, { about: 'hit' | 'bent' | 'crash' }>[] = [];
-  private readonly impacts: Extract<News, { about: 'dents' }>[] = [];
-  private readonly blows: Extract<News, { about: 'scenery' }>[] = [];
   /** What comes out of the thread, the oldest first. */
   private readonly looks: Extract<News, { about: 'look' }>[] = [];
   private readonly row = new Float32Array(WIDTH);
@@ -99,9 +93,7 @@ export class RunningCar {
     if (news.about === 'look') {
       if (this.looks.push(news) === 1) this.reach();
       while (this.looks.length > MOST) this.pass();
-    } else if (news.about === 'dents') this.impacts.push(news);
-    else if (news.about === 'film') this.onFilm(news);
-    else if (news.about === 'scenery') this.blows.push(news);
+    } else if (news.about === 'film') this.onFilm(news);
     else if (news.about === 'load') this.load = news.load;
     else this.events.push(news);
   }
@@ -118,7 +110,7 @@ export class RunningCar {
   }
 
   private happen(news: Extract<News, { about: 'hit' | 'bent' | 'crash' }>) {
-    if (news.about === 'bent') this.bent = news.bent;
+    if (news.about === 'bent') this.bent = news.bent.some(Boolean) ? news.bent : null;
     else if (news.about === 'crash') this.onCrash(news.crash);
     else {
       if (!news.hit) this.whereabouts.clear();
@@ -146,6 +138,11 @@ export class RunningCar {
   /** Puts it down on the road, or back into the workshop. */
   go(spot: Spot | null) {
     this.tell({ to: 'go', spot });
+  }
+
+  /** Lets it go in front of something at a station of the road (sim/trial.ts). */
+  try(trial: Trial, station: number) {
+    this.tell({ to: 'try', trial, station });
   }
 
   /** Is another version from now on, whose id that is, where it is and while it runs. */
@@ -198,8 +195,6 @@ export class RunningCar {
   now(time: number): Sight | null {
     const { looks } = this;
     const frame = this.keepUp(time);
-    while (this.impacts.length && this.impacts[0].frame <= frame) this.dents = this.impacts.shift()!.dents;
-    while (this.blows.length && this.blows[0].frame <= frame) this.onScenery(this.blows.shift()!.blow);
     // The things have to stand again before they are moved anew.
     while (this.events.length && this.events[0].frame <= frame) {
       while (looks.length > 1 && looks[1].frame <= this.events[0].frame) this.pass();

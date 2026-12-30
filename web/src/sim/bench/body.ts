@@ -79,7 +79,7 @@ if (process.argv[1].endsWith('/body.ts')) {
     const { car, air, roll, load, spin, sound, lateral, gradient } = manoeuvre(kind);
     console.log(
       kind,
-      ...[lateral, gradient, car.x, air, roll, load, spin, sound, car.yy, car.speed, car.crushed.front, car.broken.size].map((value) =>
+      ...[lateral, gradient, car.x, air, roll, load, spin, sound, car.yy, car.speed, car.crushed.front, car.wreckage.struck.filter(({ how }) => how !== 'shaken').length].map((value) =>
         value.toFixed(3),
       ),
     );

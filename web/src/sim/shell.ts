@@ -1,110 +1,86 @@
-import { Rigid } from './rigid';
-import { nearest, route } from './road';
-import { nearby, type Obstacle } from './scenery';
-import type { Ground, Road } from './car';
-import type { Faults } from './types';
+// The body of the car when it touches anything but the road under its wheels: a wall, a tree, a cow, the bank of a ditch,
+// or the ground with its roof. Each point of its skin (skin.ts) pushes back as far as it holds, and is crushed beyond that.
+// All pushes of a step are worked out together (solid.ts), eight hundred times a second.
 
-// Reduced from body/measurements.py, with estimated sump and exhaust clearances.
-const skin = [
-  [0, 0.14, 1.3],
-  [-0.42, 0.13, -1.4],
-  ...[-1, 1].flatMap((side) => [
-    [side * 0.735, 0.447, 1.984],
-    [side * 0.775, 0.539, -2.252],
-    [side * 0.82, 0.22, 0.91],
-    [side * 0.82, 0.22, -0.91],
-    [side * 0.84, 0.75, -1.63],
-    [side * 0.81, 0.75, 1.52],
-    [side * 0.61, 1.32, -0.92],
-    [side * 0.61, 1.32, 0.36],
-  ]),
-];
-function clamp(value: number, extent: number) {
-  return Math.max(-extent, Math.min(extent, value));
-}
-/** Where a blow has bent the sheets for good: metres in the parked model, with a normal of length one into the car. */
-export interface Dent {
-  x: number;
-  y: number;
-  z: number;
+import type { Ground, Road } from './car';
+import { nearest } from './road';
+import { Rigid } from './rigid';
+import type { Obstacle } from './scenery';
+import { type PartName, Skin } from './skin';
+import { Contact, Push, Solid } from './solid';
+import { Parked, Railing, type Shape, type Struck, Wires } from './struck';
+import type { Surface } from './tyre';
+import type { Faults } from './types';
+import { type Bent, type Crash, type Hit, type Kind, type Moves } from './wreck';
+import { Wreckage } from './wreckage';
+
+const ROUNDS = 10; // times that all pushes of a step are gone through
+const OFTEN = 8; // steps from one look around to the next
+/** Newtons for each square metre that the ground bears before it gives way under a blow. Estimated for dry firm soil from cone tests, less for what is loose. */
+const BEARS: Partial<Record<Surface, number>> = { earth: 700000, gravel: 800000, grass: 450000, sand: 250000, mud: 120000 };
+/** Sheet metal on tarmac, and on earth, where it digs in. */
+const RUBS = { hard: 0.42, soft: 0.6 };
+const FOOTPRINT = 0.05; // square metres of a point's share of the skin
+const DEEPEST = 0.06; // metres that a point gives way in a step
+/** m/s and radians a second below which it comes to rest within about so many seconds, once its body lies on something. */
+const SETTLES = { speed: 0.6, spin: 0.9, seconds: 0.12 };
+const FLAT = 1.4; // metres from which on there is nothing left of it to be crushed
+const TOUCHES = 0.004; // metres from which on something is as good as touched
+/** m/s² that a passenger feels as a crash, and seconds of quiet after which it is over. */
+const CRASH = { from: 3 * 9.81, quiet: 0.25, longest: 6 };
+const FRONT: PartName[] = ['bumper', 'valance', 'grille', 'lip'];
+const REAR: PartName[] = ['tail', 'apron', 'panel'];
+const SIDES: PartName[] = ['sill', 'wheel', 'door', 'belt'];
+/** The four corners of the car over which it looks for the ground, in metres of its models. */
+const CORNERS = [[0.72, 1.95], [-0.72, 1.95], [0.72, -2.2], [-0.72, -2.2]];
+
+/** A point of the skin that touches something in this step. */
+interface Touch {
+  point: number;
+  /** The next one, if it is between two of them, and how much of the push that gets. */
+  next: number;
+  share: number;
+  contact: Contact;
+  /** What it touches: a thing that moves or has given way, something that stands fast, or the ground. */
+  struck: Struck | null;
+  shape: Shape | null;
+  /** Newtons that the other side holds. */
+  other: number;
+  /** The way of the push in the axes of the car. */
   nx: number;
   ny: number;
   nz: number;
-  depth: number;
-  /** Metres from its middle to where the sheet is straight again. */
-  reach: number;
-  /** Whether that was a post and not a wall. */
-  sharp: boolean;
-  /** Or the ground. */
-  ground: boolean;
-}
-
-export const MAX_DENTS = 12;
-
-/** How far two of them lie apart. Even at a corner those on the same face belong together. */
-function separation(one: Dent, two: Dent) {
-  const away = (one.x - two.x) ** 2 + (one.y - two.y) ** 2 + (one.z - two.z) ** 2;
-  return away + 1 - (one.nx * two.nx + one.ny * two.ny + one.nz * two.nz);
+  isGround: boolean;
 }
 
 export class Shell extends Rigid {
-  readonly dents: Dent[] = [];
-  /** Whether the page has to hear of them again. */
-  dentsChanged = false;
+  readonly skin: Skin;
+  wreckage = new Wreckage();
   sumpSplit = false;
-  /** Metres from the origin of the models up and back to the centre of gravity. */
-  private heightAboveRoad = 0;
-  private ahead = 0;
-
-  // Estimated local yield, spread and permanent set. Keep the deepest imprint during unloading.
-  private dent(x: number, y: number, z: number, nx: number, ny: number, nz: number, depth: number, item?: Obstacle) {
-    if (depth < 0.003) return;
-    const sharp = !!item && Math.max(item.width, item.depth) < 0.65;
-    const reach = sharp ? 0.38 + depth : item ? 1.15 + depth : 0.38 + 1.6 * depth;
-    const hit = { x, y, z, nx, ny, nz, depth, reach, sharp, ground: !item };
-    let nearest: Dent | undefined;
-    let distance = Infinity;
-    for (const mark of this.dents) {
-      const apart = separation(mark, hit);
-      if (apart < distance) {
-        nearest = mark;
-        distance = apart;
-      }
-    }
-    if (nearest && distance < 0.09) {
-      if (nearest.depth >= depth) return;
-      nearest.depth = depth;
-      nearest.reach = Math.max(nearest.reach, reach);
-    } else {
-      this.dents.push(hit);
-      if (this.dents.length > MAX_DENTS) {
-        // Combine the nearest pair, retaining the deeper centre. A later blow on
-        // the opposite face must not deepen an unrelated old dent.
-        let keep = hit;
-        let lose = nearest!;
-        for (const one of this.dents) {
-          for (const two of this.dents) {
-            if (one === two || separation(one, two) >= distance) continue;
-            distance = separation(one, two);
-            keep = one;
-            lose = two;
-          }
-        }
-        if (lose.depth > keep.depth) [keep, lose] = [lose, keep];
-        keep.reach = Math.max(keep.reach, lose.reach);
-        this.dents.splice(this.dents.indexOf(lose), 1);
-      }
-    }
-    this.dentsChanged = true;
-  }
-
+  /** Whether the windscreen has burst. */
+  glassBroken = false;
+  /** Metres that each side has been pushed in at most. */
   readonly crushed = { front: 0, rear: 0, left: 0, right: 0 };
-  /** Called when something beside the road gives way, with the speed in the world of what hit it. */
-  onBreak?: (item: Obstacle, vx: number, vz: number) => void;
-  readonly broken = new Set<Obstacle>();
   touching = false;
   crashed = false;
+  /** The last crash, once it is over. */
+  crash: Crash | null = null;
+  /** How much the pushes of the last step have changed its speed along its own way up. */
+  protected knock = 0;
+  private readonly self = new Solid();
   private readonly ground: Ground = { height: 0, nx: 0, ny: 1, nz: 0, surface: 'asphalt' };
+  private readonly heights = [0, 0, 0, 0];
+  /** Where the middle of each ball under the skin is in the world. */
+  private readonly places: Float64Array;
+  private readonly pool: Touch[] = [];
+  private readonly touches: Touch[] = [];
+  private readonly solving: { solve(): void }[] = [];
+  /** Newtons that each point bears that touches something. */
+  private readonly bearing = new Float64Array(2048);
+  private steps = 0;
+  private turn = 0;
+  /** What the running crash is like so far. */
+  private record: (Crash & { quiet: number; vx: number; vz: number; felt: number[]; turned: number }) | null = null;
   private scrape = 0;
   private impact = 0;
   private previous = 0;
@@ -114,6 +90,12 @@ export class Shell extends Rigid {
   private low = 0;
   private middle = 0;
   private high = 0;
+
+  constructor(body: 'coupe' | 'saloon', private readonly heightAboveRoad: number, private readonly ahead: number) {
+    super();
+    this.skin = new Skin(body, heightAboveRoad, ahead);
+    this.places = new Float64Array(3 * this.skin.count);
+  }
 
   // Estimated damped panel modes at 68, 420 and 3100 Hz. Excite them with changes in load and sliding work.
   protected metal(dt: number, noise: number) {
@@ -128,68 +110,503 @@ export class Shell extends Rigid {
     return this.thud + 0.35 * this.panel + 0.035 * this.glass;
   }
 
-  protected contacts(road: Road, height: number, back: number, faults: Faults, dt: number, bump: number) {
-    this.heightAboveRoad = height;
-    this.ahead = back;
-    this.touching = false;
+  /** Works out all that it touches, and what that does to its speed. */
+  protected collide(road: Road, isRoute: boolean, faults: Faults, dt: number, bump: number) {
+    const { self, solving, touches, wreckage } = this;
+    this.enter();
     this.impact = bump;
     this.scrape = 0;
-    const ground = this.ground;
-    for (let i = 0; i < skin.length; i++) {
-      const point = skin[i];
-      const x = point[0],
-        y = point[1] - height,
-        z = point[2] - back;
-      const worldY = this.y + height + x * this.xy + y * this.yy + z * this.zy;
-      if (road === route && worldY > this.y + 0.32 && this.yy > 0.96) continue;
-      road(this.x + x * this.xx + y * this.yx + z * this.zx, this.z + x * this.xz + y * this.yz + z * this.zz, ground);
-      if (worldY < ground.height) this.hit(x, y, z, ground.nx, ground.ny, ground.nz, (ground.height - worldY) * ground.ny, dt);
+    this.touching = false;
+    solving.length = touches.length = 0;
+    this.turn = 0;
+    const [vx, vy, vz] = [self.vx, self.vy, self.vz];
+    this.reachGround(road);
+    if (isRoute || this.wreckage.extra.length) this.reachThings(road, isRoute, dt);
+    if (touches.length || solving.length) {
+      this.bear(dt);
+      for (const { contact } of touches) solving.push(contact);
+      for (let round = 0; round < ROUNDS; round++) for (let i = 0; i < solving.length; i++) solving[i].solve();
+      this.giveWay(dt);
+      wreckage.after(dt);
+      if (this.touching) this.settle(dt);
     }
-    if (road === route) {
-      const objects = nearby(nearest(this.x, this.z));
-      for (let i = 0; i < objects.length; i++) {
-        const item = objects[i];
-        if (this.broken.has(item)) continue;
-        const dx = this.x - item.x,
-          dz = this.z - item.z;
-        const across = dx * item.cosine - dz * item.sine,
-          along = dz * item.cosine + dx * item.sine;
-        if (Math.abs(across) > item.width + 3 || Math.abs(along) > item.depth + 3) continue;
-        const centre = this.y + height;
-        if (centre - 0.42 > item.top || centre + 0.85 < item.bottom) continue;
-        // Alternate closest points on the upright obstacle and on the shell. The last projection
-        // inside the shell gives a signed distance, retaining the moment arm of a narrow post.
-        let x = 0,
-          y = 0,
-          z = 0;
-        for (let pass = 0; pass < 3; pass++) {
-          const rx = x * this.xx + y * this.yx + z * this.zx,
-            rz = x * this.xz + y * this.yz + z * this.zz;
-          const side = clamp(across + rx * item.cosine - rz * item.sine, item.width);
-          const end = clamp(along + rz * item.cosine + rx * item.sine, item.depth);
-          const wx = side * item.cosine + end * item.sine - dx;
-          const wz = end * item.cosine - side * item.sine - dz;
-          const wy = Math.max(item.bottom - centre, Math.min(item.top - centre, x * this.xy + y * this.yy + z * this.zy));
-          x = wx * this.xx + wy * this.xy + wz * this.xz;
-          y = wx * this.yx + wy * this.yy + wz * this.yz;
-          z = wx * this.zx + wy * this.zy + wz * this.zz;
-          if (pass < 2) {
-            x = clamp(x, 0.82);
-            z = clamp(z + back + 0.15, 2.19) - back - 0.15;
-          }
-        }
-        const station = z + back;
-        const width = y > 0.46 ? 0.62 : (station < -1 ? 0.84 : 0.822) - 0.09 * Math.max(0, station - 1.3);
-        const side = width - Math.abs(x);
-        // The bumper curves back at each corner, especially ahead of the front wheels.
-        const end =
-          y > 0.46 ? 0.93 - Math.abs(station + 0.28) : station > 0 ? 2.045 - 0.112 * x * x - station : 2.264 - 0.02 * x * x + station;
-        if (side <= 0 || end <= 0 || y < 0.18 - height || y > 1.34 - height) continue;
-        const sign = side < end ? -Math.sign(x) : -Math.sign(station + 0.15);
-        if (side < end) this.hit(x, y, z, sign * this.xx, sign * this.xy, sign * this.xz, side, dt, item);
-        else this.hit(x, y, z, sign * this.zx, sign * this.zy, sign * this.zz, end, dt, item);
+    this.knock = (self.vx - vx) * this.yx + (self.vy - vy) * this.yy + (self.vz - vz) * this.yz;
+    this.leave();
+    this.write(Math.hypot(self.vx - vx, self.vy - vy, self.vz - vz) / dt, vx, vz, dt);
+    this.drain(faults, dt);
+    this.steps++;
+  }
+
+  /** The stiff body for the pushes, as the car is now. */
+  private enter() {
+    const { self } = this;
+    self.x = this.x;
+    self.y = this.y + this.heightAboveRoad;
+    self.z = this.z;
+    self.xx = this.xx;
+    self.xy = this.xy;
+    self.xz = this.xz;
+    self.yx = this.yx;
+    self.yy = this.yy;
+    self.yz = this.yz;
+    self.zx = this.zx;
+    self.zy = this.zy;
+    self.zz = this.zz;
+    self.vx = this.vx;
+    self.vy = this.vertical;
+    self.vz = this.vz;
+    const x = -this.pitchRate,
+      y = this.yawRate,
+      z = this.rollRate;
+    self.wx = x * this.xx + y * this.yx + z * this.zx;
+    self.wy = x * this.xy + y * this.yy + z * this.zy;
+    self.wz = x * this.xz + y * this.yz + z * this.zz;
+    // The wheels hang on their springs, so that the body goes up and down without them.
+    self.ease = 1 / this.weight;
+    self.easeUp = 1 / this.sprung - 1 / this.weight;
+    self.spinX = 1 / this.pitchInertia;
+    self.spinY = 1 / this.yawInertia;
+    self.spinZ = 1 / this.rollInertia;
+  }
+
+  /** Kilograms of the body without the wheels. */
+  protected sprung = 1;
+
+  private leave() {
+    const { self } = this;
+    this.vx = self.vx;
+    this.vertical = self.vy;
+    this.vz = self.vz;
+    this.pitchRate = -(self.wx * this.xx + self.wy * this.xy + self.wz * this.xz);
+    this.yawRate = self.wx * this.yx + self.wy * this.yy + self.wz * this.yz;
+    this.rollRate = self.wx * this.zx + self.wy * this.zy + self.wz * this.zz;
+  }
+
+  private touch(point: number, struck: Struck | null, shape: Shape | null, isGround: boolean): Touch {
+    let one = this.pool[this.turn];
+    if (!one) this.pool.push((one = { point: 0, next: 0, share: 0, contact: new Contact(), struck: null, shape: null, other: 0, nx: 0, ny: 0, nz: 0, isGround: false }));
+    this.turn++;
+    one.point = one.next = point;
+    one.share = 0;
+    one.struck = struck;
+    one.shape = shape;
+    one.isGround = isGround;
+    one.other = Infinity;
+    this.touches.push(one);
+    return one;
+  }
+
+  /** Where the points of the skin are in the world. */
+  private spread() {
+    const { places, self, skin: { rest, pushed, count } } = this;
+    for (let i = 0; i < 3 * count; i += 3) {
+      const x = rest[i] + pushed[i],
+        y = rest[i + 1] + pushed[i + 1],
+        z = rest[i + 2] + pushed[i + 2];
+      places[i] = self.x + x * self.xx + y * self.yx + z * self.zx;
+      places[i + 1] = self.y + x * self.xy + y * self.yy + z * self.zy;
+      places[i + 2] = self.z + x * self.xz + y * self.yz + z * self.zz;
+    }
+  }
+
+  /** Metres that a point may come closer to something within a step. */
+  private get margin(): number {
+    const { self } = this;
+    return TOUCHES + (Math.abs(self.vx) + Math.abs(self.vy) + Math.abs(self.vz) + 2.4 * (Math.abs(self.wx) + Math.abs(self.wy) + Math.abs(self.wz))) / 800;
+  }
+
+  // The ground
+
+  private reachGround(road: Road) {
+    const { self, skin, heights, ground, steps } = this;
+    const { rest, pushed, radius, sunk, count } = skin;
+    for (let i = 0; i < 4; i++) {
+      const x = CORNERS[i][0],
+        z = CORNERS[i][1] - this.ahead;
+      road(self.x + x * self.xx + z * self.zx, self.z + x * self.xz + z * self.zz, ground);
+      heights[i] = ground.height;
+    }
+    const upright = self.yy > 0.9;
+    const top = Math.max(...heights) + 0.35;
+    // What lies between the corners is hardly higher than what lies between their heights.
+    const slack = this.margin + 0.03;
+    for (let i = 0; i < count; i++) {
+      const at = 3 * i;
+      const x = rest[at] + pushed[at],
+        y = rest[at + 1] + pushed[at + 1],
+        z = rest[at + 2] + pushed[at + 2];
+      const wy = self.y + x * self.xy + y * self.yy + z * self.zy;
+      let floor = top;
+      if (upright) {
+        const left = (x / 0.72 + 1) / 2,
+          front = (z + this.ahead + 2.2) / 4.15;
+        floor = front * (left * heights[0] + (1 - left) * heights[1]) + (1 - front) * (left * heights[2] + (1 - left) * heights[3]) + slack;
+      }
+      // Some are looked at in turn whatever the corners say, and the sump always: it hangs the lowest.
+      if (wy - radius[i] > floor && i !== skin.sump && (y > -0.1 || (i + steps) % 23)) {
+        sunk[i] = 0;
+        continue;
+      }
+      const wx = self.x + x * self.xx + y * self.yx + z * self.zx,
+        wz = self.z + x * self.xz + y * self.yz + z * self.zz;
+      road(wx, wz, ground);
+      const bears = BEARS[ground.surface];
+      const depth = (ground.height - sunk[i] - wy) * ground.ny + radius[i];
+      if (depth < -this.margin) {
+        if (depth < -0.06) sunk[i] = 0;
+        continue;
+      }
+      const one = this.touch(i, null, null, true);
+      const { nx, ny, nz } = ground;
+      // Earth holds more the deeper something is in it, as more of that touches it.
+      one.other = bears ? bears * Math.min(FOOTPRINT, 6.3 * radius[i] * (0.012 + sunk[i] + Math.max(0, depth))) : Infinity;
+      const digs = bears ? RUBS.soft + 1.6 * Math.min(0.25, sunk[i]) : RUBS.hard;
+      one.contact.set(self, null, wx - radius[i] * nx, wy - radius[i] * ny, wz - radius[i] * nz, nx, ny, nz, depth, digs);
+    }
+  }
+
+  // Things beside the road
+
+  private reachThings(road: Road, isRoute: boolean, dt: number) {
+    const { self, wreckage, steps } = this;
+    if (steps % OFTEN === 0) {
+      wreckage.look(isRoute ? nearest(self.x, self.z) : null, self.x, self.z);
+      if (steps % 800 === 0) wreckage.tidy(self.x, self.z);
+    }
+    wreckage.wake(self.x, self.z, Math.hypot(self.vx, self.vz));
+    wreckage.before(dt, road, this.solving);
+    if (!wreckage.fixed.length && !wreckage.struck.length) return;
+    this.spread();
+    for (const thing of wreckage.fixed) this.meetWall(thing);
+    for (const struck of wreckage.struck) {
+      if (struck instanceof Wires) this.meetWires(struck, dt);
+      else if (struck instanceof Railing) this.meetRail(struck, dt);
+      else for (const shape of struck.shapes) if (shape.box) this.meetBox(struck, shape, dt);
+        else this.meetRod(struck, shape, dt);
+    }
+  }
+
+  private meetWall(thing: Obstacle) {
+    const { self, places, skin: { radius, count }, margin } = this;
+    const { x, z, sine, cosine, width, depth, bottom, top } = thing;
+    for (let i = 0; i < count; i++) {
+      const px = places[3 * i],
+        py = places[3 * i + 1],
+        pz = places[3 * i + 2];
+      const reach = radius[i] + margin;
+      if (py > top + reach || py < bottom - reach) continue;
+      const dx = px - x,
+        dz = pz - z;
+      const across = dx * cosine - dz * sine;
+      if (Math.abs(across) > width + reach) continue;
+      const along = dz * cosine + dx * sine;
+      if (Math.abs(along) > depth + reach) continue;
+      const cx = Math.max(-width, Math.min(width, across)),
+        cz = Math.max(-depth, Math.min(depth, along)),
+        cy = Math.max(bottom, Math.min(top, py));
+      let nx = across - cx,
+        ny = py - cy,
+        nz = along - cz;
+      let away = Math.sqrt(nx * nx + ny * ny + nz * nz);
+      if (away > reach) continue;
+      if (away > 1e-5) {
+        nx /= away;
+        ny /= away;
+        nz /= away;
+      } else {
+        // It has got inside. The nearest way out is the one that it came.
+        const sideways = width - Math.abs(across),
+          endways = depth - Math.abs(along);
+        nx = ny = nz = 0;
+        if (sideways < endways) nx = Math.sign(across) || 1;
+        else nz = Math.sign(along) || 1;
+        away = -Math.min(sideways, endways);
+      }
+      const wx = nx * cosine + nz * sine,
+        wz = nz * cosine - nx * sine;
+      const one = this.touch(i, null, null, false);
+      one.contact.set(self, null, px - radius[i] * wx, py - radius[i] * ny, pz - radius[i] * wz, wx, ny, wz, radius[i] - away, 0.4);
+    }
+  }
+
+  private meetRod(struck: Struck, shape: Shape, dt: number) {
+    const { self, places, skin: { radius, links } } = this;
+    const { solid, from, to } = shape;
+    const margin = this.margin + (Math.abs(solid.vx) + Math.abs(solid.vy) + Math.abs(solid.vz)) * dt;
+    const ax = solid.x + from[0] * solid.xx + from[1] * solid.yx + from[2] * solid.zx,
+      ay = solid.y + from[0] * solid.xy + from[1] * solid.yy + from[2] * solid.zy,
+      az = solid.z + from[0] * solid.xz + from[1] * solid.yz + from[2] * solid.zz;
+    const bx = solid.x + to[0] * solid.xx + to[1] * solid.yx + to[2] * solid.zx - ax,
+      by = solid.y + to[0] * solid.xy + to[1] * solid.yy + to[2] * solid.zy - ay,
+      bz = solid.z + to[0] * solid.xz + to[1] * solid.yz + to[2] * solid.zz - az;
+    const long = bx * bx + by * by + bz * bz;
+    // Far from all of the car?
+    const mx = self.x - ax,
+      my = self.y - ay,
+      mz = self.z - az;
+    const near = long ? Math.max(0, Math.min(1, (mx * bx + my * by + mz * bz) / long)) : 0;
+    if (Math.hypot(mx - near * bx, my - near * by, mz - near * bz) > 2.6 + shape.radius + margin) return;
+    // Each rod between two points of the skin, and where the two rods are closest to each other
+    for (let k = 0; k < links.length; k++) {
+      const { one, two, goesOn } = links[k];
+      const px = places[3 * one] - ax,
+        py = places[3 * one + 1] - ay,
+        pz = places[3 * one + 2] - az;
+      const dx = places[3 * two] - ax - px,
+        dy = places[3 * two + 1] - ay - py,
+        dz = places[3 * two + 2] - az - pz;
+      const own = dx * dx + dy * dy + dz * dz;
+      const reach = Math.max(radius[one], radius[two]) + shape.radius + margin;
+      // Its middle is too far away?
+      const hx = px + dx / 2,
+        hy = py + dy / 2,
+        hz = pz + dz / 2;
+      const over = long ? Math.max(0, Math.min(1, (hx * bx + hy * by + hz * bz) / long)) : 0;
+      if ((hx - over * bx) ** 2 + (hy - over * by) ** 2 + (hz - over * bz) ** 2 > (reach + Math.sqrt(own) / 2) ** 2) continue;
+      const between = dx * bx + dy * by + dz * bz;
+      const ahead = px * dx + py * dy + pz * dz,
+        along = px * bx + py * by + pz * bz;
+      const spread = own * long - between * between;
+      let share = own < 1e-9 ? 0 : spread > 1e-9 ? Math.max(0, Math.min(1, (between * along - ahead * long) / spread)) : 0.5;
+      let where = long ? (along + share * between) / long : 0;
+      if (where < 0 || where > 1 || !long) {
+        where = Math.max(0, Math.min(1, where));
+        if (own > 1e-9) share = Math.max(0, Math.min(1, (where * between - ahead) / own));
+      }
+      if (share > 0.999 && goesOn) continue; // the next one begins there
+      let nx = px + share * dx - where * bx,
+        ny = py + share * dy - where * by,
+        nz = pz + share * dz - where * bz;
+      const thick = radius[one] + share * (radius[two] - radius[one]);
+      const away = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1e-6;
+      if (away > thick + shape.radius + margin) continue;
+      nx /= away;
+      ny /= away;
+      nz /= away;
+      const touch = this.meet(one, struck, shape, ax + px + share * dx - thick * nx, ay + py + share * dy - thick * ny, az + pz + share * dz - thick * nz, nx, ny, nz, thick + shape.radius - away);
+      touch.next = two;
+      touch.share = share;
+    }
+  }
+
+  private meetBox(struck: Struck, shape: Shape, dt: number) {
+    const { self, places, skin: { radius, count } } = this;
+    const { solid, from: half, to } = shape;
+    const margin = this.margin + (Math.abs(solid.vx) + Math.abs(solid.vz)) * dt;
+    const ox = solid.x + to[0] * solid.xx + to[1] * solid.yx + to[2] * solid.zx,
+      oy = solid.y + to[0] * solid.xy + to[1] * solid.yy + to[2] * solid.zy,
+      oz = solid.z + to[0] * solid.xz + to[1] * solid.yz + to[2] * solid.zz;
+    if (Math.hypot(self.x - ox, self.z - oz) > 2.6 + Math.hypot(...half) + margin) return;
+    for (let i = 0; i < count; i++) {
+      const dx = places[3 * i] - ox,
+        dy = places[3 * i + 1] - oy,
+        dz = places[3 * i + 2] - oz;
+      const reach = radius[i] + margin;
+      const x = dx * solid.xx + dy * solid.xy + dz * solid.xz;
+      if (Math.abs(x) > half[0] + reach) continue;
+      const y = dx * solid.yx + dy * solid.yy + dz * solid.yz;
+      if (Math.abs(y) > half[1] + reach) continue;
+      const z = dx * solid.zx + dy * solid.zy + dz * solid.zz;
+      if (Math.abs(z) > half[2] + reach) continue;
+      const cx = Math.max(-half[0], Math.min(half[0], x)),
+        cy = Math.max(-half[1], Math.min(half[1], y)),
+        cz = Math.max(-half[2], Math.min(half[2], z));
+      let nx = x - cx,
+        ny = y - cy,
+        nz = z - cz;
+      let away = Math.sqrt(nx * nx + ny * ny + nz * nz);
+      if (away > reach) continue;
+      if (away > 1e-5) {
+        nx /= away;
+        ny /= away;
+        nz /= away;
+      } else {
+        const sideways = half[0] - Math.abs(x),
+          endways = half[2] - Math.abs(z);
+        nx = ny = nz = 0;
+        if (sideways < endways) nx = Math.sign(x) || 1;
+        else nz = Math.sign(z) || 1;
+        away = -Math.min(sideways, endways);
+      }
+      const wx = nx * solid.xx + ny * solid.yx + nz * solid.zx,
+        wy = nx * solid.xy + ny * solid.yy + nz * solid.zy,
+        wz = nx * solid.xz + ny * solid.yz + nz * solid.zz;
+      this.meet(i, struck, shape, places[3 * i] - radius[i] * wx, places[3 * i + 1] - radius[i] * wy, places[3 * i + 2] - radius[i] * wz, wx, wy, wz, radius[i] - away);
+    }
+  }
+
+  /** A guard rail runs on without an end, however its posts have given way. */
+  private meetRail(struck: Railing, dt: number) {
+    const { places, skin: { radius, count }, self } = this;
+    const [shape] = struck.shapes;
+    const { solid, from: [half, thick, tall] } = shape;
+    const margin = this.margin + Math.hypot(solid.vx, solid.vz) * dt;
+    if (Math.hypot(self.x - solid.x, self.z - solid.z) > 2.6 + half + margin) return;
+    const [before, behind] = this.wreckage.besideRail(struck);
+    const side = (struck.side ||= Math.sign((self.x - solid.x) * solid.yx + (self.z - solid.z) * solid.yz) || 1);
+    for (let i = 0; i < count; i++) {
+      const dx = places[3 * i] - solid.x,
+        dz = places[3 * i + 2] - solid.z;
+      const along = dx * solid.xx + dz * solid.xz;
+      if (Math.abs(along) > half) continue;
+      const over = Math.max(0, Math.abs(places[3 * i + 1] - solid.y) - tall);
+      if (over >= radius[i]) continue;
+      const bow = along > 0 ? ((behind - struck.away) / 2) * (along / half) : ((before - struck.away) / 2) * (-along / half);
+      const across = dx * solid.yx + dz * solid.yz - bow;
+      const depth = Math.sqrt(radius[i] * radius[i] - over * over) + thick - side * across;
+      if (depth < -margin || depth > 0.6) continue;
+      const nx = side * solid.yx,
+        nz = side * solid.yz;
+      this.meet(i, struck, shape, places[3 * i] - radius[i] * nx, places[3 * i + 1], places[3 * i + 2] - radius[i] * nz, nx, 0, nz, depth);
+    }
+  }
+
+  private meet(i: number, struck: Struck, shape: Shape, x: number, y: number, z: number, nx: number, ny: number, nz: number, depth: number) {
+    const one = this.touch(i, struck, shape, false);
+    one.other = shape.holds;
+    one.contact.set(this.self, shape.solid, x, y, z, nx, ny, nz, depth, shape.grip);
+    return one;
+  }
+
+  /** Each wire of a fence holds the point that has pushed it the farthest. */
+  private meetWires(fence: Wires, dt: number) {
+    const { places, self, skin: { radius, count } } = this;
+    const { thing: { x, z, sine, cosine, depth: half }, heights, torn } = fence;
+    const across = (px: number, pz: number) => (px - x) * cosine - (pz - z) * sine;
+    fence.side ||= Math.sign(across(self.x, self.z)) || 1;
+    const { side } = fence;
+    const [one, two] = this.wreckage.postsOf(fence);
+    const foot = this.wreckage.footOf(fence);
+    for (let strand = 0; strand < heights.length; strand++) {
+      if (torn[strand]) continue;
+      const y = foot + heights[strand];
+      let deepest = 0,
+        point = -1,
+        where = 0;
+      for (let i = 0; i < count; i++) {
+        if (Math.abs(places[3 * i + 1] - y) > radius[i] + 0.05) continue;
+        const along = (places[3 * i] - x) * sine + (places[3 * i + 2] - z) * cosine;
+        if (Math.abs(along) > half) continue;
+        const beyond = radius[i] - side * across(places[3 * i], places[3 * i + 2]);
+        if (beyond <= deepest) continue;
+        deepest = beyond;
+        point = i;
+        where = along;
+      }
+      if (point < 0) continue;
+      const pull = fence.pull(deepest, half + where + one, half - where + two);
+      if (pull < 0) {
+        fence.tear(strand);
+        continue;
+      }
+      const nx = side * cosine,
+        nz = -side * sine;
+      const px = places[3 * point] - radius[point] * nx,
+        pz = places[3 * point + 2] - radius[point] * nz;
+      const hold = new Push();
+      hold.at(self, null, px, places[3 * point + 1], pz, nx, 0, nz);
+      hold.most = pull * dt;
+      this.solving.push(hold);
+      fence.drag(strand, px, y, pz);
+      if (!fence.push[0]) fence.hit(px, y, pz, -nx, 0, -nz);
+      this.touching = true;
+      this.scrape += 0.4;
+    }
+  }
+
+  // What gives way
+
+  /** How much each point bears at most before it is crushed. */
+  private bear(dt: number) {
+    const { touches, bearing, skin } = this;
+    touches.forEach((one, p) => {
+      const { contact, point, next, share, other, shape } = one;
+      one.nx = contact.nx * this.xx + contact.ny * this.xy + contact.nz * this.xz;
+      one.ny = contact.nx * this.yx + contact.ny * this.yy + contact.nz * this.yz;
+      one.nz = contact.nx * this.zx + contact.ny * this.zy + contact.nz * this.zz;
+      let holds = skin.holds(point, one.nx, one.ny, one.nz);
+      // Halfway between two points both of them have to go along as far.
+      if (share) holds = ((1 - share) * holds + share * skin.holds(next, one.nx, one.ny, one.nz)) / ((1 - share) ** 2 + share ** 2);
+      bearing[p] = holds * skin.factor[share > 0.5 ? next : point];
+      const most = Math.min(bearing[p], other);
+      const stiffness = skin.stiffness(most);
+      const soft = shape?.soft;
+      if (soft) contact.bear(dt, (soft[0] * stiffness) / (soft[0] + stiffness), soft[1], most);
+      else contact.bear(dt, stiffness, 0, most);
+    });
+  }
+
+  private giveWay(dt: number) {
+    const { touches, bearing, skin } = this;
+    for (let p = 0; p < touches.length; p++) {
+      const { point, next, share, contact, struck, shape, other, nx, ny, nz, isGround } = touches[p];
+      const force = contact.force(dt);
+      if (isGround && other < Infinity && skin.sunk[point] > 0) {
+        // It climbs out of the furrow that it draws as far as nothing keeps it down.
+        skin.sunk[point] = Math.max(0, skin.sunk[point] - 0.25 * contact.slip * dt * (1 - Math.min(1, force / other)));
+      }
+      if (force <= 0) continue;
+      this.touching = true;
+      if (force > 25000 || (this.record && force > 6000)) this.crashed = true;
+      this.impact += force / 110000;
+      this.scrape += Math.sqrt((contact.rub / dt) * contact.slip) / 150;
+      if (struck) {
+        const { normal } = contact;
+        struck.hit(contact.x, contact.y, contact.z, -normal.sum * contact.nx, -normal.sum * contact.ny, -normal.sum * contact.nz);
+      }
+      // What has got deep into something at once, such as over the edge of a bank, comes out of it bit by bit.
+      const flow = Math.min(DEEPEST, contact.flow(dt));
+      if (flow <= 0 || skin.crush[point] > FLAT) continue;
+      if (bearing[p] <= other) {
+        const both = (1 - share) ** 2 + share ** 2;
+        let work = share < 1 ? skin.yield(point, nx, ny, nz, ((1 - share) * flow) / both) : 0;
+        if (share) work += skin.yield(next, nx, ny, nz, (share * flow) / both);
+        skin.pay(share > 0.5 ? next : point, work, force * flow);
+        const part = skin.part[point];
+        if (part === 'windscreen' && skin.crush[point] > 0.012) this.glassBroken = true;
+        if (point === skin.sump && skin.crush[point] > 0.025) this.sumpSplit = true;
+      } else if (isGround) skin.sunk[point] += flow;
+      else if (struck instanceof Parked && shape) {
+        const { solid } = shape;
+        const x = contact.x - solid.x,
+          y = contact.y - solid.y,
+          z = contact.z - solid.z;
+        struck.dent(x * solid.xx + y * solid.xy + z * solid.xz, x * solid.zx + y * solid.zy + z * solid.zz, flow);
       }
     }
+    if (skin.hasChanged) {
+      skin.settle();
+      this.measure();
+    }
+  }
+
+  /** Bent sheets rub on each other, so that a wreck does not rock for long. */
+  private settle(dt: number) {
+    const { self } = this;
+    if (Math.abs(self.vx) + Math.abs(self.vy) + Math.abs(self.vz) > SETTLES.speed || Math.abs(self.wx) + Math.abs(self.wy) + Math.abs(self.wz) > SETTLES.spin) return;
+    const stays = Math.exp(-dt / SETTLES.seconds);
+    self.wx *= stays;
+    self.wy *= stays;
+    self.wz *= stays;
+    self.vx *= stays;
+    self.vy *= stays;
+    self.vz *= stays;
+  }
+
+  private measure() {
+    const { skin, crushed } = this;
+    crushed.front = skin.deepest(...FRONT);
+    crushed.rear = skin.deepest(...REAR);
+    crushed.left = crushed.right = 0;
+    for (let i = 0; i < skin.count; i++) {
+      if (!SIDES.includes(skin.part[i])) continue;
+      const side = skin.rest[3 * i] > 0 ? 'left' : 'right';
+      crushed[side] = Math.max(crushed[side], Math.abs(skin.pushed[3 * i]));
+    }
+  }
+
+  /** What leaks out of it. */
+  private drain(faults: Faults, dt: number) {
     // Estimated time to drain through a torn pan.
     if (this.sumpSplit) faults.oilLevel = Math.max(0, (faults.oilLevel ?? 1) - dt / 32);
     // Estimated radiator setback and drain time after rupture.
@@ -199,64 +616,70 @@ export class Shell extends Rigid {
     }
   }
 
-  private hit(x: number, y: number, z: number, nx: number, ny: number, nz: number, depth: number, dt: number, item?: Obstacle) {
-    const ax = this.yawRate * z - this.rollRate * y,
-      ay = this.rollRate * x + this.pitchRate * z,
-      az = -this.pitchRate * y - this.yawRate * x;
-    const vx = this.vx + this.xx * ax + this.yx * ay + this.zx * az;
-    const vy = this.vertical + this.xy * ax + this.yy * ay + this.zy * az;
-    const vz = this.vz + this.xz * ax + this.yz * ay + this.zz * az;
-    const closing = -(vx * nx + vy * ny + vz * nz);
-    // Estimated steel on earth. CRASH3 loading envelope for obstacles, stiff elastic unloading
-    // from permanent set, with a soft initial bumper stroke.
-    let force = Math.max(0, depth * 450000 + closing * 13500);
-    let set = 0;
-    if (item) {
-      const face = Math.abs(nx * this.zx + ny * this.zy + nz * this.zz) > 0.5 ? (z > 0 ? 'front' : 'rear') : x > 0 ? 'left' : 'right';
-      const limit = 65000 + depth * (face === 'front' ? 1100000 : 850000);
-      force = Math.min(limit, Math.max(0, (depth - this.crushed[face]) * 26000000 + closing * 12000));
-      if (closing > 0 && 450 * closing * closing > item.energy) {
-        force = Math.min(item.energy / (dt * closing), 880000);
-        this.broken.add(item);
-        set = Math.min(0.08, item.energy / 120000);
-        this.onBreak?.(item, vx, vz);
-      } else if (force === limit) {
-        set = Math.min(face === 'front' || face === 'rear' ? 0.85 : 0.43, depth - limit / 26000000);
-        this.crushed[face] = Math.max(this.crushed[face], set);
-      }
+  // What it was like
+
+  /** Keeps a record of a crash from the first blow until nothing more happens. `vx` and `vz` are how fast it was before this step. */
+  private write(felt: number, vx: number, vz: number, dt: number) {
+    let { record } = this;
+    if (!record) {
+      if (felt < CRASH.from || Math.hypot(vx, vz) < 1.5) return;
+      record = this.record = { into: this.into, speed: Math.hypot(vx, vz), lost: 0, lasted: 0, peak: 0, crush: 0, rolled: 0, time: 0, quiet: 0, vx, vz, felt: [0, 0, 0], turned: this.roll };
     }
-    if (force <= 0) return;
-    const leftward = nx * this.xx + ny * this.xy + nz * this.xz;
-    const upward = nx * this.yx + ny * this.yy + nz * this.yz;
-    const ahead = nx * this.zx + ny * this.zy + nz * this.zz;
-    // The upright box gives a point inside the shell. Project it back to the undamaged skin.
-    const inset = item ? depth : 0;
-    if (!item) {
-      set = Math.min(0.32, depth * 0.7 + (force - 35000) / 950000);
-      if (x === 0 && z > 0 && set > 0.025) this.sumpSplit = true;
+    record.felt[this.steps % 3] = felt;
+    record.peak = Math.max(record.peak, Math.min(...record.felt) / 9.81);
+    record.time += dt;
+    record.quiet = felt > 9.81 ? 0 : record.quiet + dt;
+    if (felt > 9.81) {
+      record.lasted = record.time;
+      record.lost = record.speed - (this.vx * record.vx + this.vz * record.vz) / record.speed;
     }
-    this.dent(x - leftward * inset, y + this.heightAboveRoad - upward * inset, z + this.ahead - ahead * inset,
-      leftward, upward, ahead, set, item);
-    this.touching = true;
-    if (force > 35000) this.crashed = true;
-    const sx = vx + nx * closing,
-      sy = vy + ny * closing,
-      sz = vz + nz * closing;
-    const slip = Math.sqrt(sx * sx + sy * sy + sz * sz);
-    const friction = Math.min((force * 0.48) / Math.max(0.08, slip), 85 / dt);
-    const fx = force * nx - friction * sx,
-      fy = force * ny - friction * sy,
-      fz = force * nz - friction * sz;
-    this.fx += fx;
-    this.fy += fy;
-    this.fz += fz;
-    const left = fx * this.xx + fy * this.xy + fz * this.xz;
-    const up = fx * this.yx + fy * this.yy + fz * this.yz;
-    const forward = fx * this.zx + fy * this.zy + fz * this.zz;
-    this.tx += y * forward - z * up;
-    this.ty += z * left - x * forward;
-    this.tz += x * up - y * left;
-    this.impact += force / 110000;
-    this.scrape += Math.sqrt(friction * slip * slip) / 150;
+    record.rolled = Math.max(record.rolled, Math.abs(this.roll - record.turned));
+    if (record.quiet < CRASH.quiet && record.time < CRASH.longest) return;
+    const { into, speed, lost, lasted, peak, rolled, time } = record;
+    const { front, rear, left, right } = this.crushed;
+    this.crash = { into, speed, lost, lasted, peak, crush: Math.max(front, rear, left, right), rolled, time };
+    this.record = null;
+  }
+
+  /** What it pushes the hardest. */
+  private get into(): Kind | 'ground' {
+    let most = 0;
+    let into: Kind | 'ground' = 'ground';
+    for (const { contact, struck, isGround } of this.touches) {
+      if (contact.normal.sum <= most) continue;
+      most = contact.normal.sum;
+      into = struck ? struck.thing.kind : isGround ? 'ground' : 'wall';
+    }
+    return into;
+  }
+
+  /** Whether a crash is going on. */
+  get isCrashing(): boolean {
+    return this.record !== null;
+  }
+
+  // For the picture
+
+  /** What has happened to things since this was asked last, where those are that move, and how the body is bent now. */
+  tell(time: number): { hits: Hit[]; moves?: Moves; bent?: Bent; crash: Crash | null } {
+    const { crash, skin } = this;
+    this.crash = null;
+    return { hits: this.wreckage.news(time), moves: this.wreckage.moves(), bent: skin.hasChanged ? skin.bend() : undefined, crash: crash && { ...crash, time } };
+  }
+
+  /** Goes on where another car has left all this behind. */
+  takeOver(wreckage: Wreckage) {
+    this.wreckage = wreckage;
+    this.skin.hasChanged = true; // the picture shows how the one before was bent
+  }
+
+  /** Straightens what a crash has bent, and sets up again what it has knocked over. */
+  repair() {
+    this.skin.repair();
+    this.wreckage.clear();
+    this.sumpSplit = this.glassBroken = this.crashed = false;
+    this.record = this.crash = null;
+    Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });
+    this.steps = 0;
   }
 }

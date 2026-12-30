@@ -1,6 +1,7 @@
 // What the shaders of everything that is drawn from the car's triangles have in common.
 
 import { Vector3 } from 'three';
+import { KNOTS } from '../../sim/wreck';
 
 /** How many corners stand side by side in a picture that holds something about each of them. */
 export const ACROSS = 2048;
@@ -88,42 +89,10 @@ vec3 loaded(vec3 point, vec4 hub, vec4 axle, vec4 down, vec4 road) {
   return point - road.xyz * min(0.0, dot(point, road.xyz) + road.w);
 }
 #ifndef UNDAMAGED
-// Estimated folds in metres. The outer skin travels furthest. Fade through a longer
-// distance than the crush so the layers behind the bumper stay in their original order.
-vec3 crushed(vec3 point, int kind, int last, int count) {
-  vec3 shift = vec3(0.);
-  for (int i = 0; i < count; i++) {
-    mat3x4 mark = homeOf(last - 1 - i);
-    vec3 offset = point - mark[0].xyz, inward = mark[1].xyz;
-    float depth = mark[0].w, reach = mark[1].w;
-    float behind = dot(offset, inward);
-    float run = .24 + 1.55 * depth;
-    if (behind > run || behind < -.38) continue;
-    vec3 across = offset - behind * inward;
-    across.y *= mix(.55, 1., mark[2].y);
-    float radius = length(across) / reach;
-    if (radius >= 1.) continue;
-    float hollow = 1. - smoothstep(mix(.40, .095, mark[2].x), 1., radius);
-    float weight = hollow * (1. - smoothstep(0., run, behind));
-    float crease = abs(sin(19.*behind + dot(across, vec3(4.,7.,3.))));
-    float set = depth * weight * (1. + .16 * (1. - weight) * (.5 - crease));
-    // A ridge just outside the hollow takes up excess sheet at the shoulders.
-    float ridgeHeight = max(0., 1. - abs(radius - .73 + .06*crease) * 7.);
-    vec3 move = inward * (set - depth * ridgeHeight * .085 * (1. - smoothstep(0.,run,behind)));
-    vec3 outwards = vec3(point.x, point.y - .48, .16 * point.z);
-    outwards -= inward * dot(outwards, inward);
-    move += outwards * (set * (1. - weight) * (.48 - crease) * .72);
-    // The edge of the wing folds down as the wheel arch shortens.
-    if (inward.z < -.8 && kind != 2) {
-      move.y -= set * smoothstep(.54,.76,abs(point.x)) * smoothstep(.55,.76,point.y) * .23;
-    }
-    if (kind == 2 && inward.z < -.8) {
-      float ridge = max(0., 1. - abs(point.z - 1.32 + point.x * .09) / .49);
-      move.y += depth * hollow * ridge * .54;
-    }
-    if (dot(move,move) > dot(shift,shift)) shift = move;
-  }
-  return point + shift;
+uniform highp sampler3D bend; // how far crashes have pushed what is at a place in the car, in metres
+vec3 crushed(vec3 point) {
+  vec3 knot = (point - vec3(${KNOTS.from.map((metres) => metres.toFixed(2)).join()})) / ${KNOTS.step.toFixed(2)};
+  return point + textureLod(bend, (knot + .5) / vec3(${KNOTS.across}., ${KNOTS.up}., ${KNOTS.along}.), 0.).xyz;
 }
 #endif
 mat3 facingChange;
@@ -134,16 +103,13 @@ vec3 placeIn(mat3x4 home, vec3 at) {
   int row = -int(stepOrRow);
   #ifndef UNDAMAGED
   if (stepOrRow < 0. && row == 0) {
-    int kind = int(-8. * stepOrRow);
-    int last = textureSize(homes, 0).y - 1;
-    vec4 damage = texelFetch(homes, ivec2(0, last), 0);
-    if (kind == 7) return point - vec3(0.,0.,damage.y);
-    int count = int(damage.x);
-    vec3 placed = crushed(point, kind, last, count);
-    const float delta = .0003;
-    vec3 x = crushed(point + vec3(delta,0,0), kind, last, count) - placed;
-    vec3 y = crushed(point + vec3(0,delta,0), kind, last, count) - placed;
-    vec3 z = crushed(point + vec3(0,0,delta), kind, last, count) - placed;
+    // The engine goes back as a whole.
+    if (int(-8. * stepOrRow) == 7) return point - vec3(0., 0., texelFetch(homes, ivec2(0, textureSize(homes, 0).y - 1), 0).x);
+    vec3 placed = crushed(point);
+    const float delta = .003;
+    vec3 x = crushed(point + vec3(delta,0,0)) - placed;
+    vec3 y = crushed(point + vec3(0,delta,0)) - placed;
+    vec3 z = crushed(point + vec3(0,0,delta)) - placed;
     facingChange = mat3(cross(y,z), cross(z,x), cross(x,y));
     bent = true;
     return placed;

@@ -11,6 +11,7 @@ import type { Place } from '../../running/orders';
 import { blend, Film as Pictures, KEYS, Sight, WIDTH } from '../../sim/sight';
 import { pressures } from '../../sim/cars';
 import type { Spot } from '../../sim/road';
+import type { Trial } from '../../sim/trial';
 import { fileOf } from '../../cars/car';
 import type { Sold } from '../../data/family';
 import { type FaultsChosen, faultsFrom, shownWith } from '../../data/faults';
@@ -309,6 +310,15 @@ export class Running {
     this.viewer.redraw();
   }
 
+  /** Lets it go in front of something at a station of the road (sim/trial.ts), whole again. */
+  try(trial: Trial, station: number) {
+    this.spot = { metres: station, back: false };
+    this.drive(NO_WISHES);
+    this.set({ handbrake: 0 });
+    this.awake?.try(trial, station);
+    this.viewer.redraw();
+  }
+
   /** Puts it back in its lane beside where it is, facing the way that somebody was going, for whoever has crashed or left the road. */
   putBack() {
     if (this.ride && this.last) this.put({ metres: this.ride.location(this.last).metres, back: this.spot.back });
@@ -386,9 +396,9 @@ export class Running {
     if (this.state.getState().life !== 'waking') return car.stop();
     this.car = car;
     if (this.version !== version) car.become(this.version);
-    car.onScenery = (blow) => {
-      if (!blow) this.ride?.traces.reset();
-      this.ride?.world.damage.receive(blow);
+    car.onHit = (hit) => {
+      if (!hit) this.ride?.traces.reset();
+      this.ride?.world.damage.receive(hit);
     };
     car.onFilm = (film) => this.develop(film);
     car.setVolume(volume);
@@ -513,7 +523,7 @@ export class Running {
     scene.goOut(null);
     scene.road = null;
     scene.rig.matrix.identity();
-    scene.setDents([]);
+    scene.setBent(null);
     scene.follow(null);
     this.viewer.redraw();
   }
@@ -538,7 +548,8 @@ export class Running {
     const { car } = this;
     const sight = car?.now(time);
     if (!car || !sight) return this.waitOutside(seconds);
-    this.viewer.scene.setDents(car.dents);
+    this.viewer.scene.setBent(car.bent);
+    this.ride?.world.damage.follow(car.whereabouts);
     const key = KEYS[sight.get('key')];
     if (key !== this.key) this.state.setState(({ controls }) => ({ controls: { ...controls, key: (this.key = key) } }));
     this.judge(sight, seconds);

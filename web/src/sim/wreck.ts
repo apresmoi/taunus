@@ -113,13 +113,30 @@ export const COW: readonly Limb[] = [
 ];
 
 /**
- * How far the body of the car has been pushed out of its shape: a grid of knots around it, in the metres of its models (x
- * to the left, y up from the road, z ahead from midway between the wheels). What lies between knots goes along with them.
+ * How far the body of the car has been pushed out of its shape: a grid of knots around it, so many metres apart, in the
+ * axes of its models (x to the left, y up from the road, z ahead from midway between the wheels). What lies between knots
+ * goes along with them.
  */
-export const KNOTS = { across: 7, up: 6, along: 15, from: [-0.96, 0, -2.38], step: [0.32, 0.28, 0.32] } as const;
+export const KNOTS = { across: 13, up: 10, along: 30, step: 0.16, from: [-0.96, 0, -2.4] } as const;
 
 /** Three numbers for each knot, in millimetres: across, up and along. They run across first, then up, then along. */
 export type Bent = Int16Array<ArrayBuffer>;
+
+/** Metres by which what was at a place in the car has been pushed: across, up and along. */
+export function bentAt(bent: Bent, x: number, y: number, z: number): [number, number, number] {
+  const { across, up, along, step, from } = KNOTS;
+  const clamp = (value: number, most: number) => Math.max(0, Math.min(most - 1.001, value));
+  const [i, j, k] = [clamp((x - from[0]) / step, across), clamp((y - from[1]) / step, up), clamp((z - from[2]) / step, along)];
+  const [a, b, c] = [Math.floor(i), Math.floor(j), Math.floor(k)];
+  const out: [number, number, number] = [0, 0, 0];
+  for (let corner = 0; corner < 8; corner++) {
+    const [one, two, three] = [corner & 1, (corner >> 1) & 1, corner >> 2];
+    const share = (one ? i - a : 1 - i + a) * (two ? j - b : 1 - j + b) * (three ? k - c : 1 - k + c);
+    const at = 3 * (((c + three) * up + b + two) * across + a + one);
+    for (let axis = 0; axis < 3; axis++) out[axis] += (share * bent[at + axis]) / 1000;
+  }
+  return out;
+}
 
 /** What a crash was like, once it is over. */
 export interface Crash {

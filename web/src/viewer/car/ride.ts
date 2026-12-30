@@ -113,7 +113,6 @@ export class Ride {
     const { scene, wanted } = this;
     this.world.setCar(sight.get('x'), sight.get('z'), sight.get('roadSpeed'));
     this.traces.follow(sight);
-    this.world.damage.update(sight.get('time'));
     if (sight.get('placed') !== this.placed) this.sit(this.seat);
     this.placed = sight.get('placed');
     if (this.seat === 'behind') this.goBehind(sight, seconds);

@@ -1,7 +1,7 @@
 // What the page, the thread that runs the car and the loudspeaker say to each other.
 
 import type { Spot } from '../sim/road';
-import type { Dent } from '../sim/shell';
+import type { Trial } from '../sim/trial';
 import type { Controls, Faults, Voice } from '../sim/types';
 import type { Bent, Crash, Hit, Moves } from '../sim/wreck';
 import type { Wishes } from './driver';
@@ -44,6 +44,8 @@ export type Order =
   | { to: 'drive'; wishes: Wishes }
   /** Puts it down on the road, or for null in the workshop, whole again and with its engine running if it has run before. */
   | { to: 'go'; spot: Spot | null }
+  /** Lets it go in front of something at a station of the road (sim/trial.ts), whole again and with nobody at the wheel. */
+  | { to: 'try'; trial: Trial; station: number }
   /** It becomes another version, wherever it is and while it runs. */
   | { to: 'become'; version: string }
   /** Keeps the engine at so many revolutions with the pedal. Null gives that back to the driver. */
@@ -57,25 +59,12 @@ export type Order =
   | { to: 'rest'; rests: boolean }
   | { to: 'stop' };
 
-/** What the car has broken beside the road, how fast it went in the world, and when. */
-export interface Blow {
-  station: number;
-  left: number;
-  vx: number;
-  vz: number;
-  time: number;
-}
-
 /** From the car's thread to the page. */
 export type News =
-  /** Something beside the road has given way. Null: all of it stands again by this frame. */
-  | { about: 'scenery'; frame: number; blow: Blow | null }
   /** What is to be seen when the loudspeaker has come to this frame, and where the things are by then that a crash has moved, as far as they still move. */
   | { about: 'look'; frame: number; row: Float32Array<ArrayBuffer>; moves?: Moves }
-  /** What a crash has bent by then, all of it. */
-  | { about: 'dents'; frame: number; dents: Dent[] }
-  /** The same as a whole: how far the body has been pushed out of its shape. Null: it is straight again. */
-  | { about: 'bent'; frame: number; bent: Bent | null }
+  /** How far crashes have pushed the body out of its shape by then. All zeros: it is straight again. */
+  | { about: 'bent'; frame: number; bent: Bent }
   /** Something beside the road has been hit. Null: all of it stands again as it always did. */
   | { about: 'hit'; frame: number; hit: Hit | null }
   /** A crash is over. */

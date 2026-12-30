@@ -64,18 +64,37 @@ export class Rigid {
     this.zz = 1 - 2 * (i * i + j * j);
   }
 
-  protected advance(dt: number, mass: number, track: number, base: number) {
+  /** Kilograms, and moments of inertia in kg m² about the ways to the left, up and ahead. */
+  protected weight = 1;
+  protected pitchInertia = 1;
+  protected yawInertia = 1;
+  protected rollInertia = 1;
+
+  protected weigh(mass: number, track: number, base: number) {
     // NHTSA SAE 1999-01-1336, figures 7–9. Estimated normalized radii squared for light cars.
     // Here X is pitch, Y yaw and Z roll. Remove the independently moving wheel masses from pitch and roll.
-    const pitch = ((mass * 0.86 - 158) * base * base) / 4;
-    const yaw = (mass * 0.94 * base * base) / 4;
-    const roll = (mass * 0.65 - 158) * track * track;
+    this.weight = mass;
+    this.pitchInertia = ((mass * 0.86 - 158) * base * base) / 4;
+    this.yawInertia = (mass * 0.94 * base * base) / 4;
+    this.rollInertia = (mass * 0.65 - 158) * track * track;
+  }
+
+  /** What the forces of a step do to its speed. */
+  protected accelerate(dt: number) {
+    const { weight, pitchInertia: pitch, yawInertia: yaw, rollInertia: roll } = this;
     const wx = -this.pitchRate,
       wy = this.yawRate,
       wz = this.rollRate;
     this.pitchRate -= (dt * (this.tx + (yaw - roll) * wy * wz)) / pitch;
     this.yawRate += (dt * (this.ty + (roll - pitch) * wz * wx)) / yaw;
     this.rollRate += (dt * (this.tz + (pitch - yaw) * wx * wy)) / roll;
+    this.vx += (dt * this.fx) / weight;
+    this.vz += (dt * this.fz) / weight;
+    this.vertical += dt * (this.fy / weight - 9.81);
+  }
+
+  /** Goes on as fast as it is. */
+  protected move(dt: number) {
     const x = (-this.pitchRate * dt) / 2,
       y = (this.yawRate * dt) / 2,
       z = (this.rollRate * dt) / 2;
@@ -94,9 +113,6 @@ export class Rigid {
     this.roll = near(this.roll, Math.atan2(this.xy, this.yy) + flip);
     const tilt = Math.asin(Math.max(-1, Math.min(1, this.zy)));
     this.pitch = near(this.pitch, inverted ? Math.PI - tilt : tilt);
-    this.vx += (dt * this.fx) / mass;
-    this.vz += (dt * this.fz) / mass;
-    this.vertical += dt * (this.fy / mass - 9.81);
     this.x += dt * this.vx;
     this.y += dt * this.vertical;
     this.z += dt * this.vz;
