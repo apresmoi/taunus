@@ -31,6 +31,14 @@ test('the website greets in Argentine Spanish, and says every page in both langu
   await expect(page).toHaveURL(`${SPANISH}/diagnose/runs-hot/`);
 });
 
+test('an address without a file of its own keeps its language', async ({ page }) => {
+  for (const [path, lang, says] of [[`${CAR}/run/workshop`, 'en', 'Running'], [`${SPANISH}/run/workshop`, 'es-AR', 'En marcha']]) {
+    expect((await page.goto(path))!.status()).toBe(404);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.getByRole('banner').getByRole('link', { name: says, exact: true })).toHaveAttribute('aria-current', 'page', { timeout: 60_000 });
+  }
+});
+
 test('no English is left on the Spanish pages', async ({ page }) => {
   test.setTimeout(180_000);
   const left: string[] = [];

@@ -1,7 +1,7 @@
 // GitHub Pages only hands out files. So every address of the website gets one, in each language: the app's own
 // index.html, with what a search engine and those without scripts want to know about that address, and with all that the
-// page is going to need, so that a browser fetches it at once and not one after the other. 404.html is the same again, for
-// the few addresses that are not known here.
+// page is going to need, so that a browser fetches it at once and not one after the other. The few addresses that are not
+// known here get 404.html, of which GitHub Pages wants a single one for the whole website.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,6 +27,27 @@ interface Page {
 }
 
 const LONGEST = 300; // letters of a description
+/** It is no page itself, but goes on with the app in the language of the address. */
+const onward = (root: string, says: string[]) => `<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ford Taunus</title>
+    <link rel="icon" href="${root}icon.svg" />
+    <script>
+      fetch(location.pathname.startsWith('${root}en/') ? '${root}en/' : '${root}').then((page) => page.text()).then((page) => {
+        document.open();
+        document.write(page);
+        document.close();
+      });
+    </script>
+  </head>
+  <body>
+    <noscript>${says.map((one) => `<p>${plain(one)}</p>`).join('')}</noscript>
+  </body>
+</html>
+`;
 
 /** The address of the website with its languages needs `SITE`, such as https://apresmoi.github.io, to be complete. */
 export function staticPages(lang: Lang): Plugin {
@@ -76,7 +97,9 @@ export function staticPages(lang: Lang): Plugin {
       for (const page of new Map(pages.map((one) => [one.path, one])).values()) {
         this.emitFile({ type: 'asset', fileName: `${page.path}/index.html`, source: draw(page) });
       }
-      for (const fileName of [...(lang === 'es' ? Object.keys(MOVED) : []), '404.html']) this.emitFile({ type: 'asset', fileName, source: draw(home) });
+      if (lang !== 'es') return;
+      for (const fileName of Object.keys(MOVED)) this.emitFile({ type: 'asset', fileName, source: draw(home) });
+      this.emitFile({ type: 'asset', fileName: '404.html', source: onward(root, [say, sayIn(web, 'en')].map((words) => wordsOutside(words).needsScripts)) });
     },
   };
 }
@@ -147,6 +170,7 @@ function pagesAbout(web: string, car: Car, lang: Lang, say: (text: string) => st
   if (has.tuning) {
     const program = read(CONTENTS.tuning, base);
     add('tune', `${say('Tune-up')} · ${say('2.3 SP · Two-barrel Solex')}`, program.intro[0], program.stages.map((stage: { title: string }) => stage.title));
+    for (const { steps } of program.stages) for (const { id: step, title, why, instructions, care } of steps) add(`tune/${step}`, title, why, [...instructions, care].filter(Boolean));
   }
   if (has.plans) {
     const { plans, units, parts } = read(has.ownModels ? 'private/models/apart.json' : CONTENTS.plans);

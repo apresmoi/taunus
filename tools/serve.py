@@ -2,9 +2,11 @@
 
 Usage: python3 tools/serve.py [port] [folder]        http://localhost:4180 from web/dist
 
-An address without a file of its own gets the website's 404.html, which is the website too. Only this computer
-can reach it. That is also why the website may write one file here: where the owner says the microphones were.
+An address without a file of its own gets the website's 404.html, which is the website too, whatever its language.
+Only this computer can reach it. That is also why the website may write one file here: where the owner says the
+microphones were.
 """
+import io
 import json
 import sys
 from functools import partial
@@ -20,11 +22,15 @@ PLACED = f"/cars/{CAR}/private/noise/placed.json"
 class Site(SimpleHTTPRequestHandler):
     def send_head(self):
         path = Path(self.translate_path(self.path))
-        if not path.exists() and path.suffix in ("", ".html"):
-            folder = next((folder for folder in path.parents if (folder / "404.html").exists()), None)
-            if folder:
-                self.path = "/" + str((folder / "404.html").relative_to(self.directory))
-        return super().send_head()
+        lost = Path(self.directory) / "404.html"
+        if path.is_file() or (path / "index.html").is_file() or not lost.exists():
+            return super().send_head()
+        page = lost.read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(page)))
+        self.end_headers()
+        return io.BytesIO(page)
 
     def do_GET(self):
         if self.path != PLACED:

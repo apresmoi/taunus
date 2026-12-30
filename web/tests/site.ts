@@ -10,8 +10,11 @@ export const test = base.extend<{ errors: string[] }>({
   errors: [
     async ({ page }, use) => {
       const errors: string[] = [];
+      // An address without a file of its own gets the website all the same, but as a 404.
+      const lost = new Set<string>();
+      page.on('response', (response) => response.status() === 404 && response.request().isNavigationRequest() && lost.add(response.url()));
       page.on('pageerror', (error) => errors.push(error.message));
-      page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+      page.on('console', (message) => message.type() === 'error' && !lost.has(message.location().url) && errors.push(message.text()));
       await use(errors);
       expect(errors).toEqual([]);
     },
