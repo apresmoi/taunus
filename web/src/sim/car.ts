@@ -290,7 +290,10 @@ export class Car extends Shell {
           ? 0
           : Math.max(0, gap * wheel.stiffness + Math.max(0, gap - spec.sidewall * 0.85) * 800000 - 190 * normalSpeed);
       bump += Math.abs(wheel.load - load) / 65000 + Math.abs(stop) / 90000;
+      const { back, in: inwards } = this.knocked[i];
       wheel.steer = front ? Math.atan((wheelbase * curvature) / (1 - wheel.x * curvature)) : 0;
+      // A corner that has been hit turns its wheel out, on bent arms.
+      if (back || inwards) wheel.steer += Math.sign(wheel.x) * Math.max(-0.5, Math.min(0.5, (front ? 1.9 : 0.5) * back - 0.8 * inwards));
       const steerCosine = Math.cos(wheel.steer),
         steerSine = Math.sin(wheel.steer);
       // The rolling direction is the intersection of the wheel plane with the road.
@@ -374,6 +377,9 @@ export class Car extends Shell {
     const leverage = front ? 2 * Math.PI * 0.026985 ** 2 * 0.0969 * 0.36 : 2 * Math.PI * 0.0095 ** 2 * 0.1143 * 0.36 * 3.35;
     const fade = 1 / Math.max(1, 1 + (wheel.brakeHeat - 570) * 0.006);
     wheel.brake = (this.brakePressure * leverage * (1 + variation) + (front ? 0 : controls.handbrake * 900)) * fade;
+    // It rubs on the wing that has been bent against it.
+    const { back, in: inwards } = this.knocked[i];
+    if (back > 0.06 || inwards > 0.05) wheel.brake += 7000 * (Math.max(0, back - 0.06) + Math.max(0, inwards - 0.05));
     const power = Math.abs(wheel.speed) * wheel.brake;
     wheel.brakeHeat += (dt * (power - (wheel.brakeHeat - 293.15) * (10 + Math.abs(along)))) / (front ? 3400 : 4300);
     this.brakeNoise += Math.min(0.025, power * 0.000001);

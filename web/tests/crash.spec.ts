@@ -40,6 +40,10 @@ test('a wall that meets four tenths of the nose turns the car', () => {
   const run = crash(56, [wall(-3.67, 7)]);
   expect(run.car.crushed.front).toBeGreaterThan(0.65);
   expect(run.yaw).toBeLessThan(-15 * degrees);
+  // The wheel of that corner has gone back and rubs, the other one still turns.
+  const [left, right] = run.car.knocked;
+  expect(right.back).toBeGreaterThan(0.08);
+  expect(right.back).toBeGreaterThan(2 * left.back);
   isCalm(run);
 });
 
@@ -96,7 +100,8 @@ test('a cow that is nudged stays on her legs', () => {
 
 test('a guard rail leads the car back', () => {
   for (const [kmh, angle] of [[80, 20], [100, 25]]) {
-    const run = crash(kmh, rail(), { turn: angle * degrees, x: -4.6 });
+    // Later the wheel that has been knocked aside may lead it into the rail once more.
+    const run = crash(kmh, rail(), { turn: angle * degrees, x: -4.6, seconds: 1.15 });
     const { car } = run;
     // Away from it again, at a small angle, and as fast as two thirds of before
     const leaves = Math.atan2(-car.vx, car.vz) / degrees;

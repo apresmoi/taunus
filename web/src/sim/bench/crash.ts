@@ -155,7 +155,7 @@ function rail(): Obstacle[] {
 export function stray(seed: number): Run & { from: string } {
   const random = randomSource(9001 * seed + 77);
   const station = random() * length;
-  const left = (random() - 0.5) * 6;
+  const left = (random() - 0.5) * 3; // or its tail could begin inside a guard rail
   const kmh = 20 + 110 * random();
   const turn = (random() < 0.5 ? -1 : 1) * (0.05 + 1.2 * random() ** 2);
   const { x, z, heading } = position(station, left);

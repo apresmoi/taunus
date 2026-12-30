@@ -64,6 +64,8 @@ export class Shell extends Rigid {
   glassBroken = false;
   /** Metres that each side has been pushed in at most. */
   readonly crushed = { front: 0, rear: 0, left: 0, right: 0 };
+  /** Metres that the place of each wheel has been pushed back and in, front left, front right, rear left and rear right. */
+  readonly knocked = [0, 1, 2, 3].map(() => ({ back: 0, in: 0 }));
   touching = false;
   crashed = false;
   /** The last crash, once it is over. */
@@ -629,10 +631,17 @@ export class Shell extends Rigid {
     crushed.front = skin.deepest(...FRONT);
     crushed.rear = skin.deepest(...REAR);
     crushed.left = crushed.right = 0;
+    for (const one of this.knocked) one.back = one.in = 0;
     for (let i = 0; i < skin.count; i++) {
       if (!SIDES.includes(skin.part[i])) continue;
-      const side = skin.rest[3 * i] > 0 ? 'left' : 'right';
+      const isLeft = skin.rest[3 * i] > 0;
+      const side = isLeft ? 'left' : 'right';
       crushed[side] = Math.max(crushed[side], Math.abs(skin.pushed[3 * i]));
+      if (skin.part[i] !== 'wheel') continue;
+      // Three points stand around each of them.
+      const one = this.knocked[(skin.rest[3 * i + 2] > 0 ? 0 : 2) + (isLeft ? 0 : 1)];
+      one.back -= skin.pushed[3 * i + 2] / 3;
+      one.in += ((isLeft ? -1 : 1) * skin.pushed[3 * i]) / 3;
     }
   }
 
@@ -645,6 +654,8 @@ export class Shell extends Rigid {
       faults.coolant = Math.max(0, (faults.coolant ?? 1) - dt / 18);
       faults.fanBelt = 0;
     }
+    // The coil sits beside the engine, which has come up against what was in front of it by then.
+    if (this.crushed.front > 0.55) faults.weakCoil = 0;
   }
 
   // What it was like
@@ -712,6 +723,7 @@ export class Shell extends Rigid {
     this.sumpSplit = this.glassBroken = this.crashed = false;
     this.record = this.crash = null;
     Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });
+    for (const one of this.knocked) one.back = one.in = 0;
     this.steps = 0;
   }
 }
