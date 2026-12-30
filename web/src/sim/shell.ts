@@ -623,7 +623,7 @@ export class Shell extends Rigid {
     let { record } = this;
     if (!record) {
       if (felt < CRASH.from || Math.hypot(vx, vz) < 1.5) return;
-      record = this.record = { into: this.into, speed: Math.hypot(vx, vz), lost: 0, lasted: 0, peak: 0, crush: 0, rolled: 0, time: 0, quiet: 0, vx, vz, felt: [0, 0, 0], turned: this.roll };
+      record = this.record = { into: this.into, speed: Math.hypot(vx, vz), lost: 0, lasted: 0, peak: 0, crush: 0, roof: 0, glass: false, rolled: 0, time: 0, quiet: 0, vx, vz, felt: [0, 0, 0], turned: this.roll };
     }
     record.felt[this.steps % 3] = felt;
     record.peak = Math.max(record.peak, Math.min(...record.felt) / 9.81);
@@ -637,7 +637,7 @@ export class Shell extends Rigid {
     if (record.quiet < CRASH.quiet && record.time < CRASH.longest) return;
     const { into, speed, lost, lasted, peak, rolled, time } = record;
     const { front, rear, left, right } = this.crushed;
-    this.crash = { into, speed, lost, lasted, peak, crush: Math.max(front, rear, left, right), rolled, time };
+    this.crash = { into, speed, lost, lasted, peak, crush: Math.max(front, rear, left, right), roof: this.skin.deepest('roof'), glass: this.glassBroken, rolled, time };
     this.record = null;
   }
 

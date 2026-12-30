@@ -11,6 +11,7 @@ import { useGo, useViewer } from '../viewer';
 import { Accelerator } from './Accelerator';
 import { Bang } from './Bang';
 import { useCalm } from './calm';
+import { BlowSeen, CrashTest, Outcome } from './Crashing';
 import { Driving, KeysToDrive } from './Driving';
 import { FaultPanel } from './FaultPanel';
 import { Gears } from './Gears';
@@ -41,7 +42,7 @@ export function Run() {
   const go = useGo();
   const params = useParams();
   const view = [...VIEWS, ...SYSTEM_VIEWS].find(({ id }) => id === (params.view ?? '')) ?? VIEWS[0];
-  const { life, faults, hasSound, place } = useStore(running.state);
+  const { life, faults, hasSound, place, trial } = useStore(running.state);
   const isOnRoad = view === VIEWS[0];
   const system = SYSTEMS.find(({ id }) => id === view.id);
   const { state: arrival } = useLocation();
@@ -70,7 +71,8 @@ export function Run() {
       <Dock
         above={
           <>
-            {isOnRoad && <KeysToDrive covered={panels.length > 0} />}
+            {isOnRoad && <KeysToDrive covered={panels.length > 0 || trial !== null} />}
+            {isOnRoad && <BlowSeen />}
             {!isOnRoad && place === 'road' && (
               <Note>
                 <p>{t('It is out on the road, and drives by itself.')}</p>
@@ -110,6 +112,7 @@ export function Run() {
             <Driving />
             <Switches />
             <Tyres />
+            <CrashTest />
             <Menu name={t('Look inside')}>
               <Views of={[...VIEWS.slice(1), ...SYSTEM_VIEWS]} onLook={look} />
             </Menu>
@@ -147,15 +150,16 @@ function Views({ of, onLook }: { of: typeof VIEWS; onLook: (id: string) => void 
 /** What lies over the road: the instruments, what there is to do before one can go on, and a wheel and pedals for fingers. */
 function OnTheRoad({ beside, busy }: { beside: boolean; busy: boolean }) {
   const { running, family } = useViewer();
-  const { place } = useStore(running.state);
+  const { place, trial } = useStore(running.state);
   const hands = useHands(useNextCar(family));
-  useCalm(running, !busy);
+  useCalm(running, !busy && !trial);
   return (
     <>
-      {place === 'road' && <Instruments hands={hands} beside={beside} />}
+      {place === 'road' && !trial?.end && <Instruments hands={hands} beside={beside} />}
+      <Outcome />
       <Prompt />
       <NowIn />
-      {place === 'road' && !(busy && isNarrow()) && <Thumbs hands={hands} />}
+      {place === 'road' && !trial && !(busy && isNarrow()) && <Thumbs hands={hands} />}
     </>
   );
 }

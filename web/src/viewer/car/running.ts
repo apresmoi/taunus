@@ -10,8 +10,9 @@ import { type Muffle, NOTHING_BETWEEN, SHUT_IN, SHUT_OUT } from '../../running/m
 import type { Place } from '../../running/orders';
 import { blend, Film as Pictures, KEYS, Sight, WIDTH } from '../../sim/sight';
 import { pressures } from '../../sim/cars';
-import type { Spot } from '../../sim/road';
-import type { Trial } from '../../sim/trial';
+import { at, lane, type Spot } from '../../sim/road';
+import { STATION, type Trial } from '../../sim/trial';
+import type { Crash } from '../../sim/wreck';
 import { fileOf } from '../../cars/car';
 import type { Sold } from '../../data/family';
 import { type FaultsChosen, faultsFrom, shownWith } from '../../data/faults';
@@ -21,7 +22,7 @@ import { isInCabin } from './cabin';
 import type { CarViewer } from './car-viewer';
 import type { Gear } from './drive';
 import type { Flows, Kind } from './flows';
-import type { Ride, Seat } from './ride';
+import type { Angle, Ride, Seat } from './ride';
 
 const { clamp } = MathUtils;
 
@@ -69,6 +70,10 @@ export interface RunningState {
   place: 'workshop' | 'road';
   loading: number | null;
   seat: Seat;
+  /** The crash test that one looks at, and what came of it, once that is known: how many metres were left if it stopped before. */
+  trial: { trial: Trial; end: null | Crash | { left: number } } | null;
+  /** From where one looks at it. */
+  angle: Angle;
   /** What has become of the drive: it has hit something and still goes, or stands or lies there, or it is somewhere in the fields. */
   trouble: null | 'bent' | 'stuck' | 'astray';
 }
@@ -77,7 +82,7 @@ export type Tyres = [number, number, number, number];
 /** What Ford says for a light load. */
 export const AS_FORD_SAYS: Tyres = [pressures[0][0], pressures[0][0], pressures[0][1], pressures[0][1]];
 
-const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off', wipers: false, horn: false, indicators: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, tyres: AS_FORD_SAYS, bang: null, place: 'workshop', loading: null, seat: 'behind', trouble: null };
+const ASLEEP: RunningState = { life: null, hasSound: true, volume: 0.8, controls: { key: 'off', choke: 0, handbrake: 1, headlamps: 'off', wipers: false, horn: false, indicators: 'off' }, wishes: NO_WISHES, held: null, pace: 'life', faults: {}, tyres: AS_FORD_SAYS, bang: null, place: 'workshop', loading: null, seat: 'behind', trial: null, angle: 'side', trouble: null };
 
 /** Something that is drawn over the running car, such as the gas in its cylinders. */
 export interface Show {
@@ -303,6 +308,8 @@ export class Running {
 
   /** Puts it down on the road, standing still, with nothing left of a crash. An engine that has run before runs on. */
   private put(spot: Spot) {
+    if (this.state.getState().trial) this.state.setState(({ seat }) => ({ trial: null, seat: seat === 'blow' ? 'behind' : seat }));
+    this.ride!.sit(this.state.getState().seat);
     this.spot = spot;
     this.parked = this.ride!.parked(spot);
     this.awake?.go(spot);
@@ -310,13 +317,42 @@ export class Running {
     this.viewer.redraw();
   }
 
-  /** Lets it go in front of something at a station of the road (sim/trial.ts), whole again. */
-  try(trial: Trial, station: number) {
-    this.spot = { metres: station, back: false };
+  /** Lets it go in front of something on the road (sim/trial.ts), whole again. Has to be called while a click is handled, or it stays silent. */
+  async try(trial: Trial) {
+    await this.wake();
+    if (!this.isOutside) await this.goOut();
+    if (!this.car || !this.ride) return;
+    this.spot = { metres: STATION, back: false };
+    this.parked = null;
     this.drive(NO_WISHES);
     this.set({ handbrake: 0 });
-    this.awake?.try(trial, station);
-    this.viewer.redraw();
+    this.tries = { since: this.last?.get('placed') ?? 0, stands: 0 };
+    this.state.setState({ trial: { trial, end: null }, trouble: null });
+    this.awake!.try(trial, STATION);
+    if (this.state.getState().seat !== 'wheel') this.watchBlow(this.state.getState().angle);
+  }
+
+  /** Looks at the blow of a crash test from one side. Whoever is at the wheel stays there. */
+  watchBlow(angle: Angle) {
+    this.state.setState({ angle });
+    this.ride?.watchBlow(angle, STATION);
+    this.sit('blow');
+  }
+
+  /** How often the car had been put down somewhere when a crash test began, and for how many seconds it has stood since. */
+  private tries = { since: 0, stands: 0 };
+
+  /** Sees whether a crash test has ended without a crash. */
+  private judgeTrial(sight: Sight, seconds: number) {
+    const { trial } = this.state.getState();
+    const { tries } = this;
+    if (!trial || trial.end || sight.get('placed') <= tries.since) return;
+    tries.stands = Math.abs(sight.get('roadSpeed')) < 0.15 ? tries.stands + seconds : 0;
+    if (tries.stands < 0.6 || sight.get('crashed')) return;
+    const { x, z } = at(STATION, lane);
+    // From its bumper
+    const left = Math.max(0, Math.hypot(sight.get('x') - x, sight.get('z') - z) - 2.5);
+    this.state.setState({ trial: { ...trial, end: { left } } });
   }
 
   /** Puts it back in its lane beside where it is, facing the way that somebody was going, for whoever has crashed or left the road. */
@@ -327,7 +363,8 @@ export class Running {
   /** Looks at how the drive goes, so many seconds after the last time. */
   private judge(sight: Sight, seconds: number) {
     const { ride, wrong, spot } = this;
-    const { place, trouble: before } = this.state.getState();
+    const { place, trial, trouble: before } = this.state.getState();
+    if (trial) return this.judgeTrial(sight, seconds);
     if (!ride || place !== 'road') return;
     const { left, heading } = ride.location(sight);
     const [speed, hasCrashed] = [sight.get('roadSpeed'), sight.get('crashed') > 0];
@@ -400,6 +437,7 @@ export class Running {
       if (!hit) this.ride?.traces.reset();
       this.ride?.world.damage.receive(hit);
     };
+    car.onCrash = (crash) => this.state.setState(({ trial }) => ({ trial: trial && { ...trial, end: crash } }));
     car.onFilm = (film) => this.develop(film);
     car.setVolume(volume);
     this.state.setState({ life: 'awake', hasSound: car.hasSound });
@@ -518,7 +556,7 @@ export class Running {
     this.loads?.abort();
     this.isOutside = false;
     const { volume, faults, tyres, seat } = this.state.getState();
-    this.state.setState({ ...ASLEEP, volume, faults, tyres, seat: seat === 'tyre' ? 'behind' : seat });
+    this.state.setState({ ...ASLEEP, volume, faults, tyres, seat: seat === 'tyre' || seat === 'blow' ? 'behind' : seat });
     const { scene } = this.viewer;
     scene.goOut(null);
     scene.road = null;

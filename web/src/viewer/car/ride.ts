@@ -4,7 +4,7 @@
 import { MathUtils, Matrix4, Quaternion, Vector3 } from 'three';
 import type { Ground } from '../../sim/car';
 import { halfTrack, wheelbase } from '../../sim/cars';
-import { along, position, relief, route, type Spot, standing } from '../../sim/road';
+import { along, lane, position, relief, route, type Spot, standing } from '../../sim/road';
 import { nearby } from '../../sim/scenery';
 import { AT, type Field, Sight, WIDTH } from '../../sim/sight';
 import type { Orbit, Side } from '../camera/orbit';
@@ -15,13 +15,23 @@ import type { CarScene } from './car-scene';
 const { clamp, degToRad, lerp } = MathUtils;
 const TURN = 2 * Math.PI;
 
-/** `tyre` is close to one of the wheels, and goes along with the car. */
-export type Seat = 'behind' | 'wheel' | 'roadside' | 'tyre';
+/** `tyre` is close to one of the wheels, and goes along with the car. `blow` is where something stands in its way in a crash test. */
+export type Seat = 'behind' | 'wheel' | 'roadside' | 'tyre' | 'blow';
+/** From where one sees the blow. */
+export type Angle = 'side' | 'front' | 'above';
 
 /** Where somebody of middle height has their eyes. The headrest and the steering wheel say where the head is. */
 const EYES = new Vector3(0.365, 1.115, -0.2);
 const FROM_BEHIND = { target: new Vector3(0, 0.5, 0.2), azimuth: Math.PI, polar: degToRad(80), distance: 7 };
-const FIELDS = { behind: degToRad(62), wheel: degToRad(74), tyre: degToRad(50) };
+const FIELDS = { behind: degToRad(62), wheel: degToRad(74), tyre: degToRad(50), blow: degToRad(42) };
+/** Of the blow, from the side that the sun lights. */
+const ANGLES: Record<Angle, { azimuth: number; polar: number; distance: number }> = {
+  side: { azimuth: Math.PI / 2, polar: degToRad(82), distance: 9 },
+  front: { azimuth: degToRad(28), polar: degToRad(78), distance: 8.5 },
+  above: { azimuth: degToRad(75), polar: degToRad(28), distance: 10 },
+};
+/** Once the car has gone past, the look goes along with it, this far behind its middle, and catches up with it within so many seconds. */
+const PAST = { behind: 0.2, seconds: 0.09 };
 /** Seconds in which the camera behind the car comes round after it, rises with it, and leans after the road. */
 const LAGS = { heading: 0.28, level: 0.16, slope: 0.6 };
 /** Of the nodding and swaying of the body the driver's neck takes this share, and gives it up in so many seconds. */
@@ -91,6 +101,7 @@ export class Ride {
     if (seat === 'behind') this.orbit.standBeside(FROM_BEHIND, FIELDS.behind);
     else if (seat === 'tyre') this.orbit.standAt(this.beside.at, this.beside.radius, this.beside.side, FIELDS.tyre);
     else if (seat === 'wheel') this.orbit.sit(EYES, { azimuth: Math.PI, polar: degToRad(85) }, FIELDS.wheel);
+    else if (seat === 'blow') this.watchBlow(this.angle);
     else this.orbit.sit(new Vector3(), { azimuth: 0, polar: Math.PI / 2 }, degToRad(40));
   }
 
@@ -101,6 +112,31 @@ export class Ride {
   }
 
   private beside = { at: new Vector3(), radius: 1, side: { azimuth: 0, polar: 0 } };
+
+  private angle: Angle = 'side';
+  /** Where the blow comes, which way the road goes there, and how far past that the look has gone. */
+  private readonly blow = { x: 0, y: 0, z: 0, heading: 0, along: 0 };
+
+  /** Looks at a station of the road, where something stands in the way of the car. */
+  watchBlow(angle: Angle, station?: number) {
+    this.angle = angle;
+    if (station !== undefined) {
+      const { x, z, heading, metres } = position(station, lane);
+      Object.assign(this.blow, { x, y: relief(metres, lane), z, heading, along: 0 });
+    }
+    const { azimuth, polar, distance } = ANGLES[angle];
+    const { heading } = this.blow;
+    const isLitFromLeft = this.world.sun.dot(new Vector3(Math.cos(heading), 0, -Math.sin(heading))) > 0;
+    this.orbit.standBeside({ target: new Vector3(0, 0.75, 0), azimuth: isLitFromLeft ? azimuth : -azimuth, polar, distance }, FIELDS.blow);
+  }
+
+  private goToBlow(sight: Sight, seconds: number) {
+    const { blow, wanted } = this;
+    const [sine, cosine] = [Math.sin(blow.heading), Math.cos(blow.heading)];
+    const past = Math.max(0, (sight.get('x') - blow.x) * sine + (sight.get('z') - blow.z) * cosine + PAST.behind);
+    blow.along = lerp(past, blow.along, Math.exp(-seconds / PAST.seconds));
+    wanted.makeRotationY(blow.heading).setPosition(blow.x + blow.along * sine, blow.y, blow.z + blow.along * cosine);
+  }
 
   private readonly wanted = new Matrix4();
   private readonly back = new Matrix4();
@@ -118,6 +154,7 @@ export class Ride {
     if (this.seat === 'behind') this.goBehind(sight, seconds);
     else if (this.seat === 'roadside') this.watchFrom(sight);
     else if (this.seat === 'wheel') return this.look(seconds);
+    else if (this.seat === 'blow') this.goToBlow(sight, seconds);
     else wanted.copy(scene.standing);
     scene.rig.matrix.copy(this.back.copy(scene.standing).invert()).multiply(wanted);
     scene.rig.updateMatrixWorld(true);

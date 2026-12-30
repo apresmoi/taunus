@@ -4,7 +4,7 @@ import { Machine, makeVoices } from '../sim/machine';
 import type { Spot } from '../sim/road';
 import { AT, Film, look, WIDTH } from '../sim/sight';
 import { succeed } from '../sim/succession';
-import { stage, type Trial } from '../sim/trial';
+import { APPROACH, coasts, REACTS, stage, type Trial } from '../sim/trial';
 import type { Faults, Voices } from '../sim/types';
 import { Driver, NO_WISHES } from './driver';
 import { type Hunger, type News, type Order, PLACE_NAMES, PLACES, RATE, type Sound, type Start } from './orders';
@@ -36,6 +36,10 @@ let pace = 1;
 let chosen: Faults = {};
 /** What is to happen to it once the sound has faded: another version takes its place, or it is put down somewhere. */
 let next: { version?: string; spot?: Spot | null; trial?: { trial: Trial; station: number } } | null = null;
+/** The crash test that goes on: where the car was let go and how far it is to the blow, when the driver brakes, and when it first touched something. */
+let trying: { x: number; z: number; metres: number; brakes: number | null; touched: number | null } | null = null;
+/** How much slower the blow of a crash test is shown, for so many of its seconds, and in how many more it comes back to life. */
+const SLOWED = { by: 1 / 14, seconds: 0.36, eases: 1.1 };
 let hold: number | null = null;
 /** How far the pedal is down for that. */
 let pressed = 0;
@@ -120,6 +124,7 @@ function start({ version, start: heat, faults }: Start) {
 
 /** Puts the car down somewhere, where nothing is left of a crash. */
 function go(spot: Spot | null) {
+  trying = null;
   rescue.put(spot, { ...chosen });
   driver = driver!.relieve();
   post({ about: 'hit', frame: frame + RATE / PICTURES - sinceLook, hit: null });
@@ -127,11 +132,27 @@ function go(spot: Spot | null) {
 
 /** Lets it go in front of something. */
 function launch(trial: Trial, station: number) {
-  const { from, things } = stage(trial, station);
+  const { from, metres, things } = stage(trial, station);
   go({ metres: from, back: false });
-  const { car } = machine!;
+  const { car, time } = machine!;
   car.wreckage.extra.push(...things);
-  car.launch(trial.speed);
+  car.launch(trial.speed + coasts(trial.speed));
+  driver!.wishes = { ...NO_WISHES };
+  trying = { x: car.x, z: car.z, metres, brakes: trial.sees === null ? null : time + APPROACH + REACTS, touched: null };
+}
+
+/** How fast its time runs now. In a crash test it is slowed down for the blow. */
+function tempo(): number {
+  if (!trying) return pace;
+  const { car, time } = machine!;
+  if (trying.touched === null) {
+    if (car.touching) trying.touched = time;
+    const left = trying.metres - Math.hypot(car.x - trying.x, car.z - trying.z);
+    return left < 0.1 * Math.abs(car.speed) + 0.15 && car.speed > 1 ? SLOWED.by : pace;
+  }
+  const since = time - trying.touched;
+  if (since > SLOWED.seconds + SLOWED.eases) trying = null;
+  return since < SLOWED.seconds ? SLOWED.by : pace * SLOWED.by ** Math.max(0, 1 - (since - SLOWED.seconds) / SLOWED.eases);
 }
 
 /** Another version goes on in its place. */
@@ -179,8 +200,9 @@ function feed(room: number) {
 function work(frames: number): Float32Array<ArrayBuffer> {
   const started = performance.now();
   const sound = new Float32Array(frames * PLACE_NAMES.length);
+  const goes = tempo() * steps;
   for (let i = 0; i < frames; i++) {
-    between += pace * steps;
+    between += goes;
     while (between >= 1) {
       between -= 1;
       step();
@@ -231,6 +253,7 @@ function fade(sound: Float32Array, frames: number, share: (frame: number) => num
 function step() {
   const car = machine!;
   if (hold !== null) govern(car, hold);
+  if (trying?.brakes && car.time > trying.brakes) driver!.wishes = { ...NO_WISHES, brake: 1 };
   driver!.step(car.dt);
   car.step(voices, 0);
   [before, after] = [after, before];

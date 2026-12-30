@@ -149,8 +149,11 @@ export interface Crash {
   lasted: number;
   /** The most that held on for three thousandths of a second, in g. */
   peak: number;
-  /** Metres that the body gave way at most. */
+  /** Metres that the body gave way at most, and its roof by itself. */
   crush: number;
+  roof: number;
+  /** Whether the windscreen has burst. */
+  glass: boolean;
   /** Whether it came to lie on its roof or its side, and how often it turned over, in radians. */
   rolled: number;
   time: number;
