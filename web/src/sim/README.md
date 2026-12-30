@@ -21,7 +21,13 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `carburettor.ts`, `petrol.ts` | four carburettor configurations, tank, pump, filter, bowl, and the petrol on the walls of the manifold |
 | `belt.ts`, `oil.ts`, `cooling.ts`, `noises.ts` | timing belt, oil and lash adjusters, water and thermostat, what is struck, and how it rings |
 | `drivetrain.ts`, `tyre.ts`, `car.ts` | clutch, gears, shafts, differential, tyres with their air, springs, dampers, brakes and steering |
-| `rigid.ts`, `shell.ts` | the body as a mass that turns freely in space, and what its sheets do when they meet the ground or an obstacle |
+| `rigid.ts`, `shell.ts` | the body as a mass that turns freely in space, and what happens when it touches the ground or a thing |
+| `skin.ts`, `skin.json` | some 340 points of the skin of the coupé and the saloon, measured on the models by `../../../tools/skin.py`, how much each holds before it is crushed, and the grid of displacements that the picture gets |
+| `solid.ts` | stiff bodies and how they push, hold and rub on each other. All pushes of a step are solved together |
+| `struck.ts`, `cow.ts`, `wreckage.ts` | what becomes of posts, trees, wires, guard rails, stones, parked cars and a cow of twelve pieces, and which of them are close enough to matter |
+| `wreck.ts` | what the picture is told about a crash: names, places, displacements, and what it was like |
+| `trial.ts` | the crash tests: what stands where, from where the car is let go, and how fast one still is at a cow that one sees too late |
+| `clatter.ts` | glass, wood, wires and heavy bodies, each of which rings once |
 | `horns.ts` | the two horns behind the grille |
 | `flasher.ts`, `dash.ts` | the can with the hot wire that makes the turn signals flash, and what one hears from behind the dashboard: its contact and the wipers |
 | `rolling.ts` | the sound of rubber on the road, of a sliding or flat tyre, of stones, and of the air around the body |
@@ -65,6 +71,7 @@ Run `node run.mjs src/sim/bench/<name>.ts`. Optional arguments are in the file h
 | Does the car start, idle and recover from faults? | `starting` isolates the choke. `cold`, `idle-stop`, `machine`, `change` and `half-rate` use the complete car. |
 | Does a part agree with its reference? | `flow`, `belt`, `carburettor`, `petrol`, `ignition`, `electrics`, `flasher`, `oil`, `cooling` and `tyre`. |
 | Does the car follow the road? | `driver` uses the full machine. `straight` lets it go on with nobody steering, and gives the wheel a push. `road` checks the surface and lap. `driving`, `driving-faults` and `driving-speed` isolate the chassis. |
+| Does a crash go as it does in life? | `crash` lets the car go into walls, poles, trees, a cow, a parked car, a fence and a guard rail, and prints speed, force, crush and what gives way beside what laboratories report. `crash drives 1 200` drives off the road blindly two hundred times and looks for energy that comes from nowhere. |
 | How loud is it at the wheel? | `inside` gives dB(A) at steady speeds, and what of it comes from where. |
 | What reaches the ear? | `listen` measures the engine alone. `noises` compares its spectrum with that of a recorded engine, where `mine/noise/idle-bands.json` has one, at 128 Pa full scale. `record` writes individual voices at 20 Pa full scale. All share `wave.ts`. Give them an output folder outside the project. |
 
@@ -133,13 +140,25 @@ Run `body.ts` for these SP5 fixtures. The skidpad holds 16 m/s through the centr
 | Right rear on gravel | 44.1 rad/s faster than left | Open differential |
 | Abrupt 140 mm kerb | 65 kN peak left front | Ideal step exaggerates peak force |
 | Synthetic crest at 32 m/s | 1.20 s unloaded | Includes any bounce after landing |
-| Ditch at 40 m/s | 7.70 rad peak roll | Includes subsequent roadside contacts |
-| Bridge parapet at 16 m/s | 453 mm permanent set | Coolant leaks and fan belt stops |
+| Bridge parapet at 16 m/s | 0.6 m permanent set | Coolant leaks and fan belt stops |
 | Rail / bridge joint | 0.028 / 0.020 Pa | Peak of body voice alone |
 
 [Measured Vehicle Inertial Parameters, figures 7–9](https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/sae1999-01-1336.pdf) gives light passenger car data. Multiply mass by 0.65 times half track squared for roll, and by 0.86 and 0.94 times half wheelbase squared for pitch and yaw. At 1130 kg these give about 372, 1615 and 1765 kg m². The shell excludes the 158 kg moving on the springs from roll and pitch. Products of inertia and gyroscopic coupling to the spinning engine are neglected. The rear four links constrain the axle to bounce and roll, with estimated roll centre and beam inertia. The front ball joint arcs use the measured pivots. Link compliance, camber thrust and the friction ellipse are estimates.
 
-[Vehicle Crash Mechanics, section 7.11 and tables 7.14–15](https://roadsafellc.com/NCHRP22-24/Literature/Papers/Vehicle_Crash_Mechanics.pdf) describes the 1970s CRASH3 categories and later Ford barrier tests. The latter's 193 lbf/in and 70 lbf/in² across 1.70 m imply about 57 kN and 0.82 MN/m for residual crush. The dynamic envelope here is estimated at 65 kN plus 1.1 MN/m in front and 0.85 MN/m elsewhere. Elastic unloading, break energies, fluid loss and sound modes are estimates. The four crush depths apply to entire faces. Boxes approximate scenery, and broken objects remain visible. The model cannot predict injury or reconstruct a real crash.
+[Vehicle Crash Mechanics, section 7.11 and tables 7.14–15](https://roadsafellc.com/NCHRP22-24/Literature/Papers/Vehicle_Crash_Mechanics.pdf) describes the 1970s CRASH3 categories and later Ford barrier tests, in which the force of a nose grows in a straight line with its crush. The skin follows that idea point by point, a little softer than those later cars.
+
+A point holds so many newtons, then gives way for good and springs back by 11 mm. What presses on it takes along what is around it and pays for that. So a crash can only take energy out of a car, never add any, whatever it hits and however deep. `tests/crash.spec.ts` holds it to that, and to these figures:
+
+| Crash | Reading | Comparison |
+| --- | --- | --- |
+| Wall at 48 km/h | 0.6 m, 31 g, comes back with a tenth of its speed | Barrier tests of cars of that time, about 0.5 to 0.65 m and 25 to 35 g |
+| Pole of 0.28 m at 48 km/h | 0.67 m | A little more than against a wall |
+| Pole into the door at 29 km/h | 0.42 m | 0.4 to 0.5 m in cars without door beams |
+| Guard rail at 100 km/h and 25° | goes on at 72 km/h, away from it at 9° | Rails have to lead a car back at less than about 14° |
+| Tree of 0.15 m at 80 km/h | breaks, 5 km/h lost | |
+| Cow of 500 kg at 100 km/h | a quarter of the speed lost, windscreen burst, over the roof | Momentum gives 29 % if she went along. The road safety agency of Argentina [describes the same course](https://argentina.gob.ar/sites/default/files/2021/05/ansv_ov_investigacion_aplicada_atropello_animales.pdf): legs first, then the body on the hood and against the windscreen |
+
+Strengths of posts, trunks, wires, soil and joints are estimates from their size and the usual figures for their material. The comparisons are typical values from memory of the literature on cars of that size, not tests of a Taunus. The model cannot predict injury or reconstruct a real crash.
 
 The viewer and collision index call the same layout functions. Desktop and phone geometry hashes before and after the extraction matched across all 60 tiles, including vertex positions, indices, colours, texture coordinates, detail attributes and tree records. This checks the drawing inputs without measuring final pixels. Both sound and position have a shared contract with the worker. The body voice plays at the existing road source and the angles interpolate on their shortest arc.
 

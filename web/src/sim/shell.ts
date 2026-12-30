@@ -3,6 +3,7 @@
 // All pushes of a step are worked out together (solid.ts), eight hundred times a second.
 
 import type { Ground, Road } from './car';
+import { Clatter } from './clatter';
 import { nearest } from './road';
 import { Rigid } from './rigid';
 import type { Obstacle } from './scenery';
@@ -24,6 +25,7 @@ const FOOTPRINT = 0.05; // square metres of a point's share of the skin
 const DEEPEST = 0.06; // metres that a point gives way in a step
 /** m/s and radians a second below which it comes to rest within about so many seconds, once its body lies on something. */
 const SETTLES = { speed: 0.6, spin: 0.9, seconds: 0.12 };
+const CRACKS = 0.016; // pascals that a joule of folding sheet makes, times its root, tried out by ear
 const FLAT = 1.4; // metres from which on there is nothing left of it to be crushed
 const TOUCHES = 0.004; // metres from which on something is as good as touched
 /** m/s² that a passenger feels as a crash, and seconds of quiet after which it is over. */
@@ -56,6 +58,7 @@ interface Touch {
 export class Shell extends Rigid {
   readonly skin: Skin;
   wreckage = new Wreckage();
+  private readonly clatter = new Clatter();
   sumpSplit = false;
   /** Whether the windscreen has burst. */
   glassBroken = false;
@@ -87,6 +90,8 @@ export class Shell extends Rigid {
   private thud = 0;
   private panel = 0;
   private glass = 0;
+  /** Joules that have gone into folding sheets lately. */
+  private folding = 0;
   private low = 0;
   private middle = 0;
   private high = 0;
@@ -105,9 +110,14 @@ export class Shell extends Rigid {
     this.thud += dt * 427 * this.low;
     this.middle += dt * (2640 * (noise * this.scrape - this.panel) - 92 * this.middle) + drive;
     this.panel += dt * 2640 * this.middle;
-    this.high += dt * (19478 * (noise * Math.max(0, this.impact - 0.6) - this.glass) - 230 * this.high);
+    // Sheets that fold crack some thousand times a second, the louder the more of them do.
+    this.folding *= 1 - dt / 0.018;
+    const crack = Math.abs(noise) > 0.95 ? noise * Math.sqrt(this.folding) * CRACKS : 0;
+    this.low += 0.35 * crack;
+    this.middle += 1.3 * crack;
+    this.high += dt * (19478 * (noise * Math.max(0, this.impact - 0.6) - this.glass) - 230 * this.high) + 6 * crack;
     this.glass += dt * 19478 * this.high;
-    return this.thud + 0.35 * this.panel + 0.035 * this.glass;
+    return this.thud + 0.35 * this.panel + 0.035 * this.glass + this.clatter.step(dt, noise);
   }
 
   /** Works out all that it touches, and what that does to its speed. */
@@ -128,6 +138,7 @@ export class Shell extends Rigid {
       for (let round = 0; round < ROUNDS; round++) for (let i = 0; i < solving.length; i++) solving[i].solve();
       this.giveWay(dt);
       wreckage.after(dt);
+      this.listen();
       if (this.touching) this.settle(dt);
     }
     this.knock = (self.vx - vx) * this.yx + (self.vy - vy) * this.yy + (self.vz - vz) * this.yz;
@@ -562,8 +573,12 @@ export class Shell extends Rigid {
         let work = share < 1 ? skin.yield(point, nx, ny, nz, ((1 - share) * flow) / both) : 0;
         if (share) work += skin.yield(next, nx, ny, nz, (share * flow) / both);
         skin.pay(share > 0.5 ? next : point, work, force * flow);
+        this.folding += force * flow;
         const part = skin.part[point];
-        if (part === 'windscreen' && skin.crush[point] > 0.012) this.glassBroken = true;
+        if (part === 'windscreen' && skin.crush[point] > 0.012 && !this.glassBroken) {
+          this.glassBroken = true;
+          this.clatter.burst();
+        }
         if (point === skin.sump && skin.crush[point] > 0.025) this.sumpSplit = true;
       } else if (isGround) skin.sunk[point] += flow;
       else if (struck instanceof Parked && shape) {
@@ -577,6 +592,22 @@ export class Shell extends Rigid {
     if (skin.hasChanged) {
       skin.settle();
       this.measure();
+    }
+  }
+
+  /** What breaks beside the road is heard, too. */
+  private listen() {
+    for (const one of this.wreckage.struck) {
+      const { heard, how, strands, thing } = one;
+      if (heard === how + strands) continue;
+      const isFirst = !heard;
+      if (how === 'cut') this.clatter.snap();
+      else if (how === 'broken') this.clatter.splinter(2 * Math.min(thing.width, thing.depth));
+      else if (thing.kind === 'cow') {
+        if (Math.hypot(...one.push) < 250) continue; // until she lands on it
+        if (isFirst) this.clatter.thud(Math.hypot(this.vx, this.vz) * 160);
+      }
+      one.heard = how + strands;
     }
   }
 
@@ -677,6 +708,7 @@ export class Shell extends Rigid {
   repair() {
     this.skin.repair();
     this.wreckage.clear();
+    this.clatter.hush();
     this.sumpSplit = this.glassBroken = this.crashed = false;
     this.record = this.crash = null;
     Object.assign(this.crushed, { front: 0, rear: 0, left: 0, right: 0 });

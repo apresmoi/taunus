@@ -43,6 +43,8 @@ export abstract class Struck {
   /** Whether what has become of it has to be told. */
   news = false;
   strands = 0;
+  /** What of that has been heard. */
+  heard = '';
   readonly at: [number, number, number] = [0, 0, 0];
   readonly push: [number, number, number] = [0, 0, 0];
   private still = 0;
