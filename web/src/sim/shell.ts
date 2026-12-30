@@ -302,6 +302,9 @@ export class Shell extends Rigid {
   private meetWall(thing: Obstacle) {
     const { self, places, skin: { radius, count }, margin } = this;
     const { x, z, sine, cosine, width, depth, bottom, top } = thing;
+    // Whoever has been put down inside of something gets out without a crash.
+    const [mx, mz] = [self.x - x, self.z - z];
+    if (Math.abs(mx * cosine - mz * sine) < width && Math.abs(mz * cosine + mx * sine) < depth && self.y < top) return;
     for (let i = 0; i < count; i++) {
       const px = places[3 * i],
         py = places[3 * i + 1],
