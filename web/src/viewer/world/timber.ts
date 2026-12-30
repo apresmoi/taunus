@@ -1,5 +1,5 @@
 import { position } from '../../sim/road';
-import { randomSource } from '../../sim/scenery';
+import { randomSource, WIRES } from '../../sim/scenery';
 import { Surface } from './surfaces';
 import type { Point, Tile } from './tile';
 
@@ -35,12 +35,11 @@ export function timber(tile: Tile, station: number, left: number, base: number, 
     tile.face([upper[i], upper[next], [station + lean, left, base + length], upper[i]], tint, 1.1);
   }
   if (pole) {
-    for (const side of [-1, 1])
-      tile.beam([station, left, base + 7.83], [station, left + side * 0.92, base + 8.61], 0.053, 0x554f48);
     tile.box(station, left + 0.119, base + 1.77, 0.115, 0.022, 0.19, 0xbbb9a7);
     for (const rise of [1.81, 1.9]) tile.box(station, left + 0.132, base + rise, 0.076, 0.009, 0.016, 0x363937);
   } else {
-    for (const rise of [0.28, 0.6, 0.89, 1.16]) {
+    for (const wire of WIRES) {
+      const rise = wire + .06;
       const x = station + (lean * rise) / length;
       tile.beam(
         [x - 0.03, left, base + rise],
@@ -57,6 +56,6 @@ void timber() {
   vec2 grainAt = vec2(station + left * .83, place.y);
   float fibres = texture2D(masonry, grainAt * vec2(1.46, .43)).r;
   color *= .26 + 1.82 * fibres;
-  color *= .54 + .46 * smoothstep(.0, .48, place.y + .13 * broad);
+  color *= .54 + .46 * smoothstep(.0, .48, coords.x + .13 * broad);
 }
 `;

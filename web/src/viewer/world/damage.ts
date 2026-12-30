@@ -11,16 +11,33 @@ type Piece = Tile['parts'][number] & { geometry: BufferGeometry };
 export class Damage {
   constructor(private readonly invalidate: () => void) {}
   private readonly pieces = new Map<string, Piece[]>();
+  private readonly byGeometry = new Map<BufferGeometry, Piece[]>();
   /** Where the corners of what has been moved belong. */
   private readonly changed = new Map<Piece, Float32Array>();
   private readonly shown = new Map<string, string>();
 
   register(tile: Tile, geometry: BufferGeometry) {
+    const pieces: Piece[] = [];
+    this.byGeometry.set(geometry, pieces);
     for (const part of tile.parts) {
       const list = this.pieces.get(part.name) ?? [];
-      list.push({ ...part, geometry });
+      const piece = { ...part, geometry };
+      pieces.push(piece);
+      list.push(piece);
+      this.shown.delete(part.name);
       this.pieces.set(part.name, list);
     }
+  }
+
+  unregister(geometry: BufferGeometry) {
+    for (const piece of this.byGeometry.get(geometry) ?? []) {
+      const list = this.pieces.get(piece.name)!;
+      list.splice(list.indexOf(piece), 1);
+      if (!list.length) this.pieces.delete(piece.name);
+      this.shown.delete(piece.name);
+      this.changed.delete(piece);
+    }
+    this.byGeometry.delete(geometry);
   }
 
   receive(hit: Hit | null) {
@@ -64,5 +81,6 @@ export class Damage {
   clear() {
     this.receive(null);
     this.pieces.clear();
+    this.byGeometry.clear();
   }
 }

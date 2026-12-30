@@ -4,7 +4,7 @@
 import { MathUtils, Matrix4, Quaternion, Vector3 } from 'three';
 import type { Ground } from '../../sim/car';
 import { halfTrack, wheelbase } from '../../sim/cars';
-import { along, lane, position, relief, route, type Spot, standing } from '../../sim/road';
+import { along, bridge, lane, position, relief, route, type Spot, standing, village } from '../../sim/road';
 import { nearby } from '../../sim/scenery';
 import { AT, type Field, Sight, WIDTH } from '../../sim/sight';
 import type { Orbit, Side } from '../camera/orbit';
@@ -188,7 +188,7 @@ export class Ride {
       this.spots++;
       const ahead = here.metres + Math.sign(speed || 1) * (BESIDE.ahead + BESIDE.seconds * Math.abs(speed));
       // Keep the lens on the road side of the parapet, rail or village trees.
-      const narrow = (ahead > 2020 && ahead < 3010) || (ahead > 3535 && ahead < 3615) || (ahead > 3990 && ahead < 4310);
+      const narrow = [bridge, village].some(([from, to]) => ahead > from - 15 && ahead < to + 15);
       const left = (this.spots % 2 ? 1 : -1) * (narrow ? 3.94 : BESIDE.left);
       const { x, z, metres } = [0, 4, -4, 8, -8, 12, 16].map((step) => position(ahead + step, left)).find(isOpen) ?? position(ahead, left);
       const [low, high] = BESIDE.up;

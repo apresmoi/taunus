@@ -18,7 +18,7 @@ export interface Trial {
 }
 
 /** Where on the road these tests are made: straight and open. */
-export const STATION = 300;
+export const STATION = 3620;
 /** Seconds from where the car is let go to the blow, or to where the driver sees what is in the way. */
 export const APPROACH = 1.2;
 /** Seconds from seeing something to the foot on the brake (ANSV, Dossier de investigación 8, 2022). */

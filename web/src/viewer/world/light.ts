@@ -1,3 +1,4 @@
+import { village } from '../../sim/road';
 import {
   BackSide,
   Matrix4,
@@ -23,6 +24,8 @@ import { bark } from './bark';
 import { buildings } from './buildings';
 
 import { randomSource } from '../../sim/scenery';
+import { Prints, samplePrints, foldStems, wheelPrints } from './prints';
+import { roadVaryings, readRoad } from './roadmap';
 import { tarmac } from './tarmac';
 import type { Photographs } from './files';
 
@@ -30,7 +33,7 @@ import type { Photographs } from './files';
 // so the painted atlas, aerial perspective and sky use the same colour scale.
 export const sunlight = new Vector3(-0.67, 0.742, 0.025).normalize();
 export { randomSource };
-const common = `
+export const common = `
 uniform sampler2D grain, panorama;
 uniform vec3 sun, eye;
 varying vec3 place;
@@ -50,12 +53,13 @@ export function lighting(phone: boolean, atlas: CanvasTexture, shadow: CanvasTex
   grain.minFilter = LinearMipmapLinearFilter;
   grain.generateMipmaps = true;
   grain.needsUpdate = true;
-  const { aggregate, crazed } = photos;
+  const prints = new Prints(phone);
   const uniforms = {
-    aggregate: { value: aggregate },
-    crazed: { value: crazed },
+    prints: { value: prints.map },
+    printCentre: { value: prints.centre },
+    roadMap: { value: photos.roadTexture },
     panorama: { value: photos.sky },
-    windbreak: { value: photos.windbreak },
+    crops: { value: null as Texture | null },
     bluegum: { value: photos.bark },
     gravelMap: { value: photos.gravel },
     pastureMap: { value: photos.pasture },
@@ -94,49 +98,14 @@ void main() {
 `,
       fragmentShader:
         common +
-        fields +
         `
-uniform sampler2D windbreak;
+
 void main() {
   vec3 ray = normalize(place);
   vec2 sky = vec2(atan(ray.x, ray.z) / 6.2831853, asin(max(0., ray.y)) * .63661977);
   vec3 color = textureLod(panorama, sky, 0.).rgb;
   // Retain the bright cloud tops while deepening the blue overhead.
   color *= mix(vec3(1.), vec3(.81, .92, 1.04), smoothstep(.02, .34, color.b - color.r));
-  if (ray.y > .09) {
-    gl_FragColor = vec4(color, 1.);
-    return;
-  }
-  float ridge = noiseAt(ray.xz * 6.) * .069 + noiseAt(ray.xz * 23.) * .012 + noiseAt(ray.xz * 110.) * .003;
-  ridge *= smoothstep(1450., 2200., eye.z);
-
-  float crest = ridge * .64 + .022 * noiseAt(ray.xz * 17. + 9.) * smoothstep(1450., 2200., eye.z);
-  float ravine = noiseAt(ray.xz * 77. + ray.y * 19.);
-  float scree = noiseAt(ray.xz * 390. + ray.y * 231.);
-  vec3 hills = mix(vec3(.32, .346, .272), air(ray), .51) + .074 * (ravine - .5) + .046 * (scree - .5);
-  color = mix(hills, color, smoothstep(ridge, ridge + .0013, ray.y));
-  color = mix(hills * vec3(.83, .88, .84), color, smoothstep(crest, crest + .001, ray.y));
-  if (ray.y >= 0. && ray.y < .028) {
-    float bearing = sky.x * 7. + dot(eye.xz, vec2(ray.z, -ray.x)) * .00087;
-    vec4 trees = textureLod(windbreak, vec2(bearing, ray.y * 36.), 0.);
-    vec3 canopy = mix(trees.rgb, air(ray), .43);
-    color = mix(color, canopy, trees.a * smoothstep(.0, .0008, ray.y));
-  }
-  if (ray.y < 0. && eye.y > -.15) {
-    float distanceToField = (-.15 - eye.y) / ray.y;
-    vec2 field = eye.xz + ray.xz * distanceToField;
-#ifdef PHONE
-    float parcel = noiseAt(floor(field * vec2(.007, .011)));
-    vec3 crops = mix(vec3(.25, .34, .145), vec3(.72, .59, .32), smoothstep(.23, .68, parcel));
-    if (parcel > .75) crops = vec3(.39, .30, .21);
-    crops += .11 * (noiseAt(field * .09) - .5);
-    crops +=
-        .09 * (noiseAt(field * 1.4) - .5) + .04 * sin(field.x * 6.) * (1. - smoothstep(32., 100., distanceToField));
-    color = mix(crops, vec3(.58, .59, .49), 1. - exp(-distanceToField * .0025));
-#else
-    color = fieldAt(field, distanceToField);
-#endif
-  }
   gl_FragColor = vec4(color, 1.);
 }
 `,
@@ -159,13 +128,20 @@ attribute vec3 tint;
 attribute vec3 detail;
 varying vec2 coords;
 varying vec3 place, paint, info;
+${readRoad}
+${samplePrints}
 void main() {
   kind = detail.z;
   place = position;
+  if (kind == GROUND) readRoad(detail.xy);
+#ifndef USE_INSTANCING
+  if (kind == TUFT) readRoad(detail.xy);
+#endif
   fade = 0.;
 #ifdef USE_INSTANCING
   fade = instanceMatrix[0].w;
   place = (instanceMatrix * vec4(position, 1.)).xyz;
+${foldStems}
   if (kind == BLADE || kind == TUFT) {
     float range = distance(instanceMatrix[3].xyz, eye);
     float fall = instanceMatrix[1].w >= 12. ? smoothstep(98., 149., range) : smoothstep(22., 34., range);
@@ -193,6 +169,8 @@ void main() {
 #ifdef USE_INSTANCING
   if (kind == TUFT) {
     info.y = instanceMatrix[2].w;
+    readRoad(vec2(instanceMatrix[0].w, info.y));
+    fade = 0.;
     float variety = instanceMatrix[1].w;
     if (variety >= 12.) {
       coords = vec2(uv.x * 4., .75 + .125 * (variety - 12.) + .5 * uv.y);
@@ -200,6 +178,10 @@ void main() {
     } else {
       coords += .25 * vec2(mod(variety, 4.), floor(variety * .25));
     }
+  }
+  if (kind == LEAF || kind == PORTRAIT) {
+    float warmth = fract(dot(instanceMatrix[3].xz, vec2(.357, .143))) - .5;
+    paint *= 1. + vec3(.37, .18, -.19) * warmth;
   }
   if (kind == PORTRAIT) {
     float view = instanceMatrix[1].w;
@@ -231,7 +213,7 @@ ${surfaces}
 varying float fade;
 varying vec2 coords;
 flat in float kind;
-uniform sampler2D atlas, shade, portraits, aggregate, crazed, bluegum, gravelMap, pastureMap, cliff, masonry, meadowMap;
+uniform sampler2D atlas, shade, portraits, bluegum, gravelMap, pastureMap, cliff, masonry, meadowMap;
 uniform vec3 wake;
 uniform bool withCar;
 uniform highp sampler2DShadow depthMap;
@@ -282,14 +264,17 @@ float line(float d, float width) {
   float blur = max(.001, fwidth(d) * .55);
   return 1. - smoothstep(width - blur, width + blur, abs(d));
 }
+${roadVaryings}
 ${tarmac(phone)}
 vec3 ray, color, grit;
 vec2 ground;
 float depth, station, left, side, broad, mottling;
 float baked = 1., bump = 1., coverage = 1.;
-${leaves}
 ${fields}
+${leaves}
 ${grass}
+${samplePrints}
+${wheelPrints}
 ${earth}
 ${bark}
 ${wood}
@@ -306,9 +291,15 @@ void materialAtPoint() {
   broad = noiseAt(ground * .32);
   mottling = noiseAt(ground * 2.7);
   grit = texture2D(grain, ground * .41).rgb - .5;
-  if (kind == GROUND)
+  if (kind == GROUND) {
     earth();
-  else if (kind == SIGN)
+    if (station > 3590. && station < 3730. && left < -5.) {
+      float charcoal = length(vec2((station - 3660.) * .015, (left + 12.) * .14));
+      float ash = smoothstep(.57, .82, .59 * mottling + .41 * noiseAt(ground * 6.) + .24 * grit.r);
+      vec3 burnt = vec3(.149, .122, .097) + .12 * (broad - .5) + .29 * ash + .09 * grit.g;
+      color = mix(burnt, color, smoothstep(.57, 1., charcoal + .46 * (broad - .5)));
+    }
+  } else if (kind == SIGN)
     signPaint();
   else if (kind == OAK || kind == PLANE || kind == GUM)
     barkSkin();
@@ -329,13 +320,11 @@ void illuminate() {
   if (kind == TUFT) light *= carOnGrass();
   light *= bump;
 
-  if (kind == GROUND && station >= 4000. && station < 4300.) {
-    float trunk = length(vec2(mod(station - 3.5, 12.5) - 6.25, side - 4.86));
-    color *= .56 + .44 * smoothstep(.23, .93, trunk);
-    color *= 1. - .18 * exp(-abs(side - 4.) * 12.);
+  if (kind == GROUND && station >= ${village[0]}. && station < ${village[1]}.) {
+    color *= 1. - .18 * exp(-abs(side - bed.x) * 12.);
   }
   float sky = 1.;
-  if (withCar && kind == GROUND && dot(place.xz - wake.xy, place.xz - wake.xy) < 100.) {
+  if (withCar && (kind == GROUND || kind == RAIL) && dot(place.xz - wake.xy, place.xz - wake.xy) < 100.) {
     light *= pastCar(place);
     sky = underCar(place);
   }
@@ -362,13 +351,11 @@ void main() {
   }
   materialAtPoint();
   illuminate();
-  // The densest haze lies in the hollows below the road.
-  float mist = mix(.00196, .00105, smoothstep(0., 32., place.y + eye.y));
-  mist *= 1. + .7 * pow(max(0., dot(ray, sun)), 3.);
   color = max(vec3(.025), color * 1.075 - .034);
-  gl_FragColor = vec4(mix(color, air(ray), 1. - exp(-depth * mist)), coverage);
+  gl_FragColor = vec4(mix(color, air(ray), mistAt(depth, ray)), coverage);
 }
 `,
   });
-  return { sky, material, grain, aggregate, crazed, uniforms };
+  material.addEventListener('dispose', () => prints.map.dispose());
+  return { sky, material, grain, uniforms, prints };
 }

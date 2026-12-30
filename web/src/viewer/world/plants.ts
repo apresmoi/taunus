@@ -8,7 +8,20 @@ export function foliage(phone: boolean, sprays: ImageBitmap) {
   const brush = canvas(size * 4, size * 4);
   brush.drawImage(sprays, 0, 0);
   brush.scale(size / 384, size / 384);
-  for (let card = 9; card < 16; card++) {
+  const names = ['SALDUNGARAY', 'R P   72', 'LA ELVIRA', 'SAN PEDRO', 'EL CARMEN', 'EL SAUCE', 'VADO', 'PASO A NIVEL'];
+  for (let i = 0; i < names.length; i++) {
+    brush.save();
+    brush.translate(384, 768 + i * 48);
+    brush.fillStyle = i >= 6 ? '#f0af31' : i < 2 ? '#154932' : '#5a3524';
+    brush.fillRect(0, 0, 384, 48);
+    brush.fillStyle = brush.strokeStyle = i >= 6 ? '#27241c' : '#fbf2db';
+    brush.strokeRect(5, 3, 374, 42);
+    brush.textAlign = 'center';
+    brush.font = 'bold 36px sans-serif';
+    brush.fillText(names[i], 192, 37, 351);
+    brush.restore();
+  }
+  for (let card = 11; card < 16; card++) {
     brush.save();
     brush.translate((card % 4) * 384, Math.floor(card / 4) * 384);
     brush.fillStyle = ['#18543c', '#f1b52f', '#e3dbbd', '#884332', '#f1e6cb', '#296254', '#d4b981'][card - 9];
@@ -21,6 +34,34 @@ export function foliage(phone: boolean, sprays: ImageBitmap) {
     brush.font = 'bold 86px sans-serif';
     brush.fillText(['km', '↰', 'SERVICIO', 'KIOSCO', 'ALMACÉN', 'EL SOL', 'TALLER'][card - 9], 192, 160, 340);
     brush.fillText(['147', 'CURVA', 'ESTACIÓN', 'HELADOS', 'DE CAMPO', 'CAFÉ', 'MECÁNICO'][card - 9], 192, 284, 330);
+    brush.restore();
+  }
+  for (let i = 0; i < 7; i++) {
+    brush.save();
+    brush.translate(768 + i % 3 * 128, 768 + Math.floor(i / 3) * 128);
+    if (i === 6) {
+      brush.fillStyle = '#ecac2b';
+      brush.fillRect(0, 0, 128, 128);
+      brush.strokeStyle = brush.fillStyle = '#272924';
+      brush.lineWidth = 4;
+      brush.strokeRect(5, 5, 118, 118);
+      brush.font = 'bold 86px sans-serif';
+      brush.fillText('↰', 27, 92, 87);
+      brush.restore();
+      continue;
+    }
+    brush.scale(1, 2 / 3);
+    brush.fillStyle = '#e3dfcf';
+    brush.fillRect(0, 0, 128, 192);
+    brush.fillStyle = '#28584b';
+    brush.fillRect(0, 0, 128, 72);
+    brush.fillStyle = '#eeeade';
+    brush.textAlign = 'center';
+    brush.font = 'bold 52px sans-serif';
+    brush.fillText('RP72', 64, 56, 112);
+    brush.fillStyle = '#26261d';
+    brush.font = 'bold 72px sans-serif';
+    brush.fillText(String(147 + i), 64, 154, 115);
     brush.restore();
   }
   return brush.canvas;
@@ -85,11 +126,12 @@ export function crown(data: DataView, limits: DataView, variety: number, coarse:
     }
   }
 
-  const stride = coarse ? (phone ? 5 : 4) : phone ? 2 : 1;
+  const gum = wood < 2;
+  const stride = coarse ? (phone ? 5 : gum ? 2 : 4) : phone ? 2 : 1;
   const segments = coarse || phone ? 1 : 2;
   for (let i = 0; cursor < data.byteLength; i++) {
     const centre = point();
-    const angle = read(), size = read() * (coarse ? 1.93 : phone ? 1.36 : 1);
+    const angle = read(), size = read() * (coarse ? (gum && !phone ? 1.54 : 1.93) : phone ? 1.36 : 1);
     const template = read(), light = read();
     if (i % stride) continue;
     const spray = coarse ? 24 + template % 8 : template;

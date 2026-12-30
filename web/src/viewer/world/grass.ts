@@ -31,11 +31,12 @@ void tuft() {
   }
   broad = noiseAt(ground * .32);
   mottling = noiseAt(ground * 2.7);
-  float ditch = 1. - smoothstep(1., 3., abs(side - 8.));
-  float wire = 1. - smoothstep(.4, 2., abs(side - 13.));
+  float ditch = 1. - smoothstep(.6, 2.3, abs(side - border.x - mix(2.56, 1.64, surfaceType.w)));
+  float wire = 1. - smoothstep(.4, 2., abs(side - border.y));
   float drying = smoothstep(.13, .86, .52 * broad + .48 * noiseAt(place.xz * .064) + .24 * wire - .18 * ditch);
   vec3 stem = leaf.rgb / max(.19, leaf.a);
   color *= stem * mix(vec3(.74, .87, .57), vec3(1.19, 1.01, .92), drying);
+  if (station > 3600. && station < 3720. && left < -5.) color *= vec3(.77, 1.16, .72);
   color *= .52 + .58 * tip + .21 * mottling;
 }
 `;

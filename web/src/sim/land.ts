@@ -2,8 +2,12 @@
 // each side of it as far as the fence and behind that. The wheels (road.ts), the things that stand there (scenery.ts) and
 // the picture of the ground all ask here, so that one drives on what one sees. Metres.
 
-import { bridge, gravel, village } from './road';
+import survey from './land/survey.json' with { type: 'json' };
+import { angle, bridge, crossings, ease, ford, gravel, length, unpack, village, windowAt, wrap } from './land/alignment';
+import { hollow, sandy, unpaved } from './dirt';
 import type { Surface } from './tyre';
+
+export { village, gravel, bridge };
 
 export type Paving = 'asphalt' | 'concrete' | 'cobbles' | 'gravel' | 'earth';
 /** What grows or lies on a verge or in a field. */
@@ -41,27 +45,80 @@ export interface Land {
   right: Side;
 }
 
-const verge: Side = { shoulder: 5.5, ditch: 8.2, fence: 13, deep: 0.83, verge: 'tall', field: 'grazed' };
-const paved: Land = { paving: 'asphalt', half: 3.65, worn: 0.5, line: 'dashed', edged: true, loose: 0, damp: 0, pale: 0.4, left: verge, right: verge };
-const pavement: Side = { ...verge, shoulder: 7.4, ditch: 0, fence: 0, deep: 0, verge: 'yard', field: 'yard' };
-const street: Land = { ...paved, paving: 'cobbles', half: 4, line: 'none', edged: false, left: pavement, right: pavement };
-const dirt: Land = { ...paved, paving: 'earth', line: 'none', edged: false, loose: 0.6, pale: 0.7 };
-const span: Land = { ...paved, paving: 'concrete' };
+// The widths, maintenance and drainage are estimates. The crop, brightness and
+// difference of level across the road come from the two Copernicus surveys.
+const margins = [unpack(survey.right), unpack(survey.left)];
+function section(station: number): Land {
+  const dirt = station >= gravel[0] && station < gravel[1];
+  const town = station >= village[0] && station < village[1];
+  const deck = station >= bridge[0] && station <= bridge[1];
+  const water = station >= ford[0] && station <= ford[1];
+  const narrow = windowAt(station, gravel[0], gravel[1], 42);
+  const built = windowAt(station, village[0] - 6, village[1] + 6, 13);
+  const stream = Math.max(windowAt(station, bridge[0] - 95, bridge[1] + 87, 76),
+    windowAt(station, ford[0] - 110, ford[1] + 93, 90));
+  const rail = Math.min(Math.abs(station - crossings[0]), Math.abs(station - crossings[1]));
+  const open = (1 - built) * (1 - stream) * ease((rail - 5) / 9);
+  const half = 3.65 + built * .35 - narrow * (.48 + .21 * Math.sin(station / 73) + .14 * Math.sin(station / 23));
+  const i = Math.floor(station / 10) * 3;
+  const pale = (margins[0][i + 1] + margins[1][i + 1]) / 510;
+  // The estimated gravel approaches to the ford drain above the saturated banks.
+  // Water still stands in the hollows, but a tyre can climb out on the compacted crown.
+  const approach = dirt && stream > 0;
+  const damp = Math.min(approach ? .58 : 1, .09 + .67 * stream + .28 * (1 - pale) + .07 * Math.cos(station / 49));
+  const bend = Math.abs(angle[station + 1] - angle[station]);
+  const worn = Math.max(.05, Math.min(1, .43 + .22 * Math.sin(station / 177) + .14 * Math.sin(station / 42) + .18 * narrow));
+  function margin(index: number): Side {
+    const data = margins[index];
+    const next = (i + 3) % data.length;
+    const cut = (data[i + 2] + (data[next + 2] - data[i + 2]) * (station % 10) / 10) / 16 - 8;
+    const sway = Math.sin(station / 107 + 4 * index) + .58 * Math.cos(station / 37 - index);
+    const shoulder = half + (1 - narrow) * 1.82 + narrow * .83 + .22 * sway + 1.58 * built;
+    const deep = open * (1.01 - .54 * narrow + .21 * sway + .13 * Math.max(-2, Math.min(2, cut)));
+    const field = COVERS[data[i]];
+    const verge = town ? 'yard' : rail < 6 || deck || water ? 'bare' : damp > .57 ? 'weeds'
+      : station > 3600 && station < 3720 && index === 0 ? 'bare' : sway > .94 ? 'grazed' : sway < -.99 ? 'bare' : station < 5700 && station > 5440 ? 'mown'
+      : cut > 3 ? 'rock' : sway < -.52 ? 'weeds' : 'tall';
+    const fence = 24 + 2.4 * Math.sin(station / 318 + index * 2) - narrow * (13.8 + Math.sin(station / 318 + index * 2));
+    return {
+      shoulder,
+      ditch: deep > .001 ? shoulder + 2.56 - .92 * narrow + .24 * sway : 0,
+      deep,
+      fence: town || rail < 12 || deck || water || bend > .024 ? 0 : fence,
+      verge,
+      field: town ? 'yard' : field,
+    };
+  }
+  const paving = deck || water || rail < 2 ? 'concrete' : town ? (station < 6690 ? 'cobbles' : station < 7770 ? 'gravel' : 'asphalt')
+    : dirt ? (station < 9360 || rail < 94 || approach ? 'gravel' : 'earth') : 'asphalt';
+  return {
+    paving, half, worn, damp, pale,
+    line: town || dirt ? 'none' : stream > .3 || bend > .001 || rail < 120 ? 'double'
+      : station > 1490 && station < 1780 ? 'left' : station >= 1780 && station < 2070 ? 'right' : 'dashed',
+    edged: !town && !dirt && rail > 7,
+    loose: paving === 'earth' || paving === 'gravel' ? .43 + .52 * worn : .13 * worn,
+    left: margin(1), right: margin(0),
+  };
+}
+const sections = Array.from({ length }, (_, station) => section(station));
 
-/** The wheels ask some thousand times a second, so that this gives the same objects each time. */
 export function landAt(station: number): Land {
-  if (station >= village[0] && station < village[1]) return street;
-  if (station >= gravel[0] && station < gravel[1]) return dirt;
-  return station >= bridge[0] && station <= bridge[1] ? span : paved;
+  return sections[Math.floor(wrap(station))];
 }
 
-/** What a wheel rolls on. */
 export function surfaceAt(station: number, left: number): Surface {
   const { paving, half, loose, damp, left: one, right: other } = landAt(station);
   const side = Math.abs(left);
-  if (side <= half) return paving === 'earth' && damp > 0.6 ? 'mud' : paving;
+  if (side <= half) {
+    if (!unpaved(paving)) return paving;
+    if (damp > 0.6 || (damp > 0.29 && hollow(station, left, half) > 0.2)) return 'mud';
+    return sandy(station, left, half, loose) ? 'sand' : paving;
+  }
   const { shoulder, verge } = left > 0 ? one : other;
   if (verge === 'yard') return paving;
-  if (side <= shoulder) return loose > 0.8 ? 'sand' : 'earth';
-  return damp > 0.75 ? 'mud' : 'grass';
+  if (side <= shoulder) {
+    if (damp > 0.6) return 'mud';
+    return loose > 0.8 || (unpaved(paving) && sandy(station, left, half, loose)) ? 'sand' : 'earth';
+  }
+  return damp > .75 ? 'mud' : 'grass';
 }

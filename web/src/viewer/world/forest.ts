@@ -1,3 +1,4 @@
+import { treeSpread } from '../../sim/scenery';
 import { Surface } from './surfaces';
 import { Group, InstancedMesh, Matrix4, Sphere, Vector3 } from 'three';
 import { crown } from './plants';
@@ -20,7 +21,7 @@ export async function forest(
   group.name = 'Road trees';
   const stands: { individuals: Tile['trees']; levels: InstancedMesh[] }[] = [];
   // All distant trees share one draw, including in the car's reflections.
-  const flat = new Tile(0, phone, shade);
+  const flat = new Tile(0, phone, shade, true);
   flat.face(
     [
       [30, -5, 0],
@@ -79,8 +80,9 @@ export async function forest(
       for (const tree of individuals) {
         const x = view[12] - tree.x,
           z = view[14] - tree.z;
-        const distance = Math.hypot(x, z);
-        if (distance > (phone ? 460 : 950)) continue;
+        const square = x * x + z * z;
+        if (square > (phone ? 460 * 460 : 950 * 950)) continue;
+        const distance = Math.sqrt(square);
         // Small shrubs occupy fewer pixels than the avenue at the same distance.
         const isInView = Math.abs(view[0] * x + view[2] * z) < (view[8] * x + view[10] * z) / lens + tree.height / 2;
         const range = distance / Math.min(1, Math.max(.52, tree.height / 7)) / (isInView ? closer : 1);
@@ -97,13 +99,17 @@ export async function forest(
           const portrait = level + i === 2;
           const mesh = portrait ? distant : levels[level + i];
           const mirrored = tree.angle > Math.PI;
-          const bearing = Math.atan2(x, z);
+          const bearing = portrait ? Math.atan2(x, z) : 0;
           // The reflection plane contains the vertical and the fixed sun direction.
           const turn = mirrored ? 2 * Math.atan2(-.67, .025) : 0;
           const sign = mirrored ? -1 : 1;
           matrix.makeRotationY(portrait ? bearing : turn);
           const span = portrait ? width * (tree.variety < 3 ? 2.4 : 1.8) : width;
-          matrix.scale(scale.set(sign * span, span, span)).setPosition(tree.x, tree.y + 5 * (width - span), tree.z);
+          const spread = treeSpread(tree.angle);
+          matrix.scale(scale.set(sign * span * spread, span, span * spread)).setPosition(tree.x, tree.y + 5 * (width - span), tree.z);
+          const lean = .061 * Math.sin(tree.angle * 3);
+          matrix.elements[4] = lean * span;
+          matrix.elements[12] -= 5 * lean * (span - width);
           // Compute bounds before filling the last row with shader data.
           if (!portrait) mesh.boundingSphere!.union(bounds.copy(mesh.geometry.boundingSphere!).applyMatrix4(matrix));
           matrix.elements[3] = share === 1 ? 0 : share;

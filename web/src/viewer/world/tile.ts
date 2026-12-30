@@ -1,8 +1,11 @@
+import { clods, grade, section } from './roadbed';
 import { Surface } from './surfaces';
 import { timber } from './timber';
 import { fences } from '../../sim/scenery';
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
-import { position, profile, relief } from '../../sim/road';
+import { angle, wrap } from '../../sim/land/alignment';
+import { landAt } from '../../sim/land';
+import { crossings, hump, length, position, profile, relief } from '../../sim/road';
 import { type Kind, nameOf } from '../../sim/wreck';
 import { randomSource, sunlight } from './light';
 
@@ -16,16 +19,7 @@ export function canvas(width: number, height: number) {
 }
 /** The sun is wider than a wire some metres up, so that it casts no shadow to be seen. */
 const THIN = 0.035; // metres
-// Interpolate the same cross sections as the ground triangles in the ditch.
-export function soil(distance: number, left: number) {
-  const side = Math.abs(left);
-  if (side <= 5.5 || side >= 11) return profile(distance, left);
-  const start = side < 8 ? 5.5 : 8;
-  const end = side < 8 ? 8 : 11;
-  return (
-    profile(distance, start) + ((profile(distance, end) - profile(distance, start)) * (side - start)) / (end - start)
-  );
-}
+export const soil = profile;
 
 export class Tile {
   readonly animals: import('./herd').Animal[] = [];
@@ -41,16 +35,21 @@ export class Tile {
     if (last && last.end < 0) last.end = start;
     if (kind) this.parts.push({ name: nameOf(kind, station, left), kind, station, left, span, start, end: -1 });
   }
+  // Mapped structures have their own straight axes even when the car is turning past them.
+  frame?: { x: number; z: number; heading: number; station: number; left: number };
   private positions: number[] = [];
   private colors: number[] = [];
   private details: number[] = [];
   private coordinates: number[] = [];
   private indices: number[] = [];
+  private distant: number[] = [];
+  skip = 0;
   readonly random;
   constructor(
     readonly begin: number,
     readonly phone: boolean,
-    readonly shade: CanvasRenderingContext2D,
+    readonly shade?: CanvasRenderingContext2D,
+    readonly local = false,
   ) {
     this.random = randomSource(1729 + begin);
   }
@@ -59,10 +58,9 @@ export class Tile {
     const base = this.positions.length / 3;
     for (const left of columns) {
       const point = position(station, left);
-      this.positions.push(point.x, relief(station % 6000, left), point.z);
-      this.colors.push(1, 1, 1);
+      this.positions.push(point.x, relief(station, left) - .18 * Math.max(0, Math.abs(left) - 29), point.z);
+      section(point.metres, left, point.heading, this.colors, this.coordinates);
       this.details.push(station, left, Surface.GROUND);
-      this.coordinates.push(0, 0);
     }
     if (station === this.begin) return;
     for (let i = 1; i < columns.length; i++) {
@@ -71,11 +69,28 @@ export class Tile {
       this.indices.push(last - 1, last, next, last - 1, next, next - 1);
     }
   }
+  // In the distance reuse the same vertices, including both boundary rows. The two
+  // index ranges overlap on the fences and buildings, which belong to both views.
+  finishGrade(columns: number) {
+    const last = this.positions.length / 3 - columns;
+    for (let start = 0; start < last;) {
+      const end = Math.min(last, start + 8 * columns);
+      for (let i = 1; i < columns; i++)
+        this.distant.push(start + i - 1, start + i, end + i, start + i - 1, end + i, end + i - 1);
+      start = end;
+    }
+    clods(this);
+    this.skip = this.indices.length;
+  }
   face(points: Point[], color: number, brightness = 1, kind = Surface.WALL, card = 0, normals?: Point[]) {
     const base = this.positions.length / 3;
     for (let i = 0; i < 4; i++) {
       const [station, left, height] = points[i];
-      const point = position(station, left);
+      const frame = this.frame;
+      const point = frame ? {
+        x: frame.x + station * Math.sin(frame.heading) + left * Math.cos(frame.heading),
+        z: frame.z + station * Math.cos(frame.heading) - left * Math.sin(frame.heading),
+      } : this.local ? { x: left, z: station } : position(station, left);
       this.positions.push(point.x, height, point.z);
       // Tree vertices carry local normals in the colour channels.
       if (normals) this.colors.push(...normals[i]);
@@ -85,7 +100,21 @@ export class Tile {
           (((color >> 8) & 255) * brightness) / 255,
           ((color & 255) * brightness) / 255,
         );
-      this.details.push(station, left, kind);
+      this.details.push(frame?.station ?? station, frame?.left ?? left, kind);
+      if (kind === Surface.WALL || kind === Surface.TIMBER) {
+        this.coordinates.push(height - profile(frame?.station ?? station, 0), 0);
+        continue;
+      }
+      if (card >= 24) {
+        this.coordinates.push(.5 + ((card - 24) % 3 + (i === 1 || i === 2 ? .99 : .01)) / 12,
+          .5 + (Math.floor((card - 24) / 3) + (i > 1 ? .01 : .99)) / 12);
+        continue;
+      }
+      if (card >= 16) {
+        this.coordinates.push((1 + (i === 1 || i === 2 ? .995 : .005)) / 4,
+          (card + (i > 1 ? .03 : .97)) / 32);
+        continue;
+      }
       this.coordinates.push(
         ((card % 4) + (i === 1 || i === 2 ? 0.998 : 0.002)) / 4,
         (Math.floor(card / 4) + (i > 1 ? 0.002 : 0.998)) / 4,
@@ -119,7 +148,7 @@ export class Tile {
       [back, right, base],
     ];
     const upper: Point[] = lower.map(([x, z]) => [x, z, top]);
-    const heading = position(station).heading;
+    const heading = this.frame?.heading ?? position(station).heading;
     for (let i = 0; i < 4; i++) {
       const next = (i + 1) % 4;
       const normal = heading + Math.PI - (i * Math.PI) / 2;
@@ -190,18 +219,19 @@ export class Tile {
     );
   }
   shadow(station: number, left: number, height: number, width: number, depth = width, alpha = 0.88) {
-    const heading = position(station).heading;
+    const heading = this.frame?.heading ?? position(station).heading;
     const x = (-(sunlight.x * Math.cos(heading) - sunlight.z * Math.sin(heading)) * height) / sunlight.y;
     const z = (-(sunlight.x * Math.sin(heading) + sunlight.z * Math.cos(heading)) * height) / sunlight.y;
     const context = this.shade;
-    const scale = context.canvas.width / 256;
+    if (!context) return;
+    const scale = context.canvas.width / 512;
     for (
       let i = Math.max(0, Math.floor((station + Math.min(z, 0) - depth) / 100));
-      i <= Math.min(59, Math.floor((station + Math.max(z, 0) + depth) / 100));
+      i <= Math.min(Math.ceil(length / 100) - 1, Math.floor((station + Math.max(z, 0) + depth) / 100));
       i++
     ) {
       context.save();
-      context.setTransform(scale, 0, 0, scale, scale * (32 * (i % 8) + 16), scale * 100 * Math.floor(i / 8));
+      context.setTransform(scale, 0, 0, scale, scale * (32 * (i % 16) + 16), scale * 100 * Math.floor(i / 16));
       context.beginPath();
       context.rect(-16, 0, 32, 100);
       context.clip();
@@ -223,30 +253,47 @@ export class Tile {
     geometry.setAttribute('tint', new Float32BufferAttribute(this.colors, 3));
     geometry.setAttribute('detail', new Float32BufferAttribute(this.details, 3));
     geometry.setAttribute('uv', new Float32BufferAttribute(this.coordinates, 2));
-    geometry.setIndex(this.indices);
+    geometry.setIndex(this.distant.length ? this.indices.concat(this.distant) : this.indices);
+    geometry.setDrawRange(0, this.indices.length);
     geometry.computeBoundingSphere();
     return geometry;
   }
 }
 
 export function surface(tile: Tile) {
-  const columns = [
-    -32, -26, -21, -16, -11, -8, -5.5, -5, -4.15, -4, -3.65, -1.8, 0, 1.8, 3.65, 4, 4.15, 5, 5.5, 8, 11, 16, 21, 26, 32,
-  ];
-  tile.groundRow(tile.begin, columns);
-  for (let i = 0; i < 1000; ) {
-    const station = tile.begin + i / 10;
-    const close = Math.abs(station - 4190) < 3 || Math.abs(station - 3925) < 3;
-    i += close ? 1 : tile.phone ? 20 : 10;
-    tile.groundRow(tile.begin + Math.min(1000, i) / 10, columns);
+  const span = Math.min(100, length - tile.begin);
+  const { extra, interval } = grade(tile);
+  function row(station: number) {
+    const land = landAt(station);
+    const i = Math.floor(wrap(station));
+    const bend = angle[i + 1] - angle[i];
+    // A normal offset folds over at the radius of a corner.
+    function side(sign: number) {
+      const width = .88 / Math.max(.001, sign * bend);
+      const margin = sign > 0 ? land.left : land.right;
+      const ditch = margin.ditch || margin.shoulder + 1.45;
+      return [1.08, 1.825, 2.55, land.half, land.half + .16, margin.shoulder, ditch,
+        ditch * 2 - margin.shoulder, 13, 17, 21, 25, 29, 32].map(x => sign * Math.min(width, x));
+    }
+    const columns = [...side(-1).reverse(), 0, ...side(1), ...extra];
+    tile.groundRow(station, extra.length ? columns.sort((a, b) => a - b) : columns);
+    return columns.length;
   }
+  const columns = row(tile.begin);
+  for (let i = 0; i < span * 10;) {
+    const station = tile.begin + i / 10;
+    const close = Math.abs(station - hump) < 4 || crossings.some(rail => Math.abs(station - rail) < 4);
+    i += close ? 1 : interval || (tile.phone ? 20 : 10);
+    row(tile.begin + Math.min(span, i / 10));
+  }
+  if (interval) tile.finishGrade(columns);
   fences(tile);
   // A separate seed keeps the collision layout unchanged. Loose stones and dead leaves sit on the shoulder.
   const scatter = randomSource(tile.begin + 489);
   for (let i = 0; i < (tile.phone ? 48 : 166); i++) {
-    const station = tile.begin + scatter() * 100;
-    const leaf = (station > 4000 && station < 4300) || scatter() < 0.14;
-    const left = (i % 2 ? -1 : 1) * (3.61 + scatter() * 0.63 - (leaf ? scatter() * 0.87 : 0));
+    const station = tile.begin + scatter() * span;
+    const leaf = landAt(station).left.verge === 'yard' || scatter() < 0.14;
+    const left = (i % 2 ? -1 : 1) * (landAt(station).half - .04 + scatter() * 0.63 - (leaf ? scatter() * 0.87 : 0));
     const base = relief(station, left) + 0.009;
     const length = 0.018 + scatter() * (leaf ? 0.11 : 0.044);
     const tip = (scatter() - 0.5) * length;

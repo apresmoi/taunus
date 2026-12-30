@@ -5,7 +5,10 @@ import { expect, test } from '@playwright/test';
 import { manoeuvre } from '../src/sim/bench/body';
 import { crash, stray, thing } from '../src/sim/bench/crash';
 import { dt, pedals, rolling } from '../src/sim/bench/driving';
-import { along, lane, route } from '../src/sim/road';
+import { landAt } from '../src/sim/land';
+import { along, at, bridge, crossings, ford, hump, lane, length, nearest, position, profile, route, start } from '../src/sim/road';
+import { nearby } from '../src/sim/scenery';
+import { STATION } from '../src/sim/trial';
 import { AT, WIDTH, blend, look } from '../src/sim/sight';
 import { Driver, NO_WISHES } from '../src/running/driver';
 import { Rescue } from '../src/running/rescue';
@@ -83,6 +86,7 @@ test('every version pulls away with the pedal on the floor', () => {
 test('another version drives on where the one before was, as fast and with its engine running', () => {
   const { machine, driver, run } = startCar();
   machine.car.road = route;
+  machine.car.put(start.x, start.z, start.heading);
   machine.controls.handbrake = 0;
   driver.wishes = { ...NO_WISHES, gear: null, steers: true, pace: 22 };
   run(12);
@@ -123,7 +127,7 @@ test('after a crash the engine runs on, and the car goes straight on in its lane
       least = Math.min(least, (engine.motion.speed * 30) / Math.PI);
     }
   }
-  rescue.put({ metres: 100, back: false }, {});
+  rescue.put({ metres: 1380, back: false }, {});
   controls.handbrake = 0;
   driver.startUp();
   run(4);
@@ -227,8 +231,8 @@ test('the body flies, lands, crosses a kerb and can roll over in a ditch', () =>
   const kerb = manoeuvre('kerb');
   expect(kerb.load).toBeGreaterThan(10000);
   expect(kerb.sound).toBeGreaterThan(0.1);
-  // At 122 km/h across the ditch, with the wheels turned away
-  expect(stray(277).roll).toBeGreaterThan(Math.PI);
+  // This takes the ditch at 2,267 m at 104 km/h, thirty degrees off the road.
+  expect(stray(139).roll).toBeGreaterThan(Math.PI);
   expect(manoeuvre('rail').sound).toBeGreaterThan(0.01);
   expect(manoeuvre('joint').sound).toBeGreaterThan(0.005);
 });
@@ -255,7 +259,7 @@ test('a parapet crushes the nose and ruptures the radiator while a sign snaps', 
   expect(sound).toBeGreaterThan(1);
   expect(car.skin.deepest('bumper')).toBe(car.crushed.front);
   const depth = car.crushed.front;
-  car.put(0, 20, 0);
+  car.put(start.x, start.z, start.heading);
   expect(car.crushed.front).toBe(depth);
   expect(car.tell(0).bent!.some(Boolean)).toBe(true);
   car.repair();
@@ -360,4 +364,75 @@ test('a high stone tears the sump and the oil keeps draining until repair', () =
   car.repair();
   expect(car.sumpSplit).toBe(false);
   expect(car.skin.crush[car.skin.sump]).toBe(0);
+});
+
+test('The road closes in both lanes and the tyres follow the surveyed cross section', () => {
+  for (const station of [-.01, 0, .17, ...bridge, ...crossings, hump, ...ford, length - .001, length]) {
+    expect(landAt(station)).toBe(landAt(station + length));
+    for (const left of [-4.6, lane, 0, -lane, 4.6]) {
+      const spot = at(station, left);
+      const under = along(spot.x, spot.z);
+      expect(under.left).toBeCloseTo(left, 3);
+      expect(under.y).toBeCloseTo(spot.y, 3);
+      expect(Math.abs(under.metres - spot.metres)).toBeLessThan(.002);
+    }
+  }
+  let worst = 0;
+  const crossfall = (s: number) => profile(s, lane) - profile(s, 0);
+  for (let i = 0; i < length; i++) worst = Math.max(worst, Math.abs(crossfall(i + 1) - crossfall(i)));
+  expect(worst).toBeLessThan(.01);
+  for (const station of [...crossings, ...bridge, ...ford]) expect(landAt(station).paving).toBe('concrete');
+  expect(landAt(hump).paving).toBe('cobbles');
+  for (let station = 0; station < length; station += 131) {
+    const { x, z } = position(station, 187 * Math.sin(station));
+    const found = position(nearest(x, z));
+    const distance = Math.hypot(x - found.x, z - found.z);
+    let best = Infinity;
+    for (let i = 0; i < length; i += 4) {
+      const p = position(i);
+      best = Math.min(best, Math.hypot(x - p.x, z - p.z));
+    }
+    expect(distance).toBeLessThanOrEqual(best + .001);
+  }
+});
+
+test('The two ends of the road share the collision index, with cattle on both sides of the fence', () => {
+  expect(nearby(-.25)).toBe(nearby(length - .25));
+  expect(nearby(0)).toBe(nearby(length));
+  const kinds = new Set<string>();
+  let inside = 0, outside = 0;
+  for (let station = 0; station < length; station += 5) {
+    for (const item of nearby(station)) {
+      kinds.add(item.kind);
+      if (item.kind !== 'cow' || Math.floor(item.station / 5) !== station / 5) continue;
+      const land = landAt(item.station);
+      if (Math.abs(item.left) < (item.left > 0 ? land.left : land.right).fence) inside++;
+      else outside++;
+    }
+  }
+  expect(inside).toBe(1);
+  expect(outside).toBeGreaterThan(40);
+  expect([...kinds].sort()).toEqual(['bush', 'car', 'cow', 'pole', 'post', 'rail', 'rock', 'sign', 'tree', 'tuft', 'wall', 'wires']);
+});
+
+test('The fence spans reach their posts and the straight on RP 72 stays open for crash trials', () => {
+  const posts = new Set<string>();
+  const ends = new Set<string>();
+  const obstacles = new Set<string>();
+  for (let station = 0; station < length; station += 5) {
+    for (const item of nearby(station)) {
+      if (item.kind === 'post') posts.add(item.name);
+      else if (item.kind === 'wires') for (const name of item.posts!) ends.add(name);
+      else if (item.kind !== 'tuft' && item.station >= STATION - 200 && item.station <= STATION + 120 && Math.abs(item.left) <= 30)
+        obstacles.add(item.name);
+    }
+  }
+  expect(ends.size).toBeGreaterThan(2000);
+  expect([...ends].filter(name => !posts.has(name))).toEqual([]);
+  expect([...obstacles]).toEqual([]);
+  expect(crossings.some(station => station >= STATION - 200 && station <= STATION + 120)).toBe(false);
+  for (let station = STATION - 200; station <= STATION + 120; station++) {
+    expect(at(station).curvature).toBe(0);
+    expect(Math.abs(profile(station + 1, 0) - profile(station, 0))).toBeLessThan(.006);
+  }
 });

@@ -28,22 +28,23 @@ for (const point of points) {
   error = Math.max(error, Math.abs(point.y - height));
 }
 
+const begin = at(0);
 const end = at(length - 1e-6);
 console.log(
   'seam m, rad',
-  Math.hypot(end.x, end.z),
-  Math.PI * 2 - end.heading,
+  Math.hypot(end.x - begin.x, end.z - begin.z),
+  begin.heading + Math.PI * 2 - end.heading,
   '10 µm step max m, normal change, registration m',
   jump,
   tilt,
   error,
 );
-if (!(jump < 0.001 && tilt < 0.01 && error < 0.001 && Math.hypot(end.x, end.z) < 2e-6 && Math.abs(Math.PI * 2 - end.heading) < 1e-6))
+if (!(jump < 0.001 && tilt < 0.01 && error < 0.001 && Math.hypot(end.x - begin.x, end.z - begin.z) < 2e-6 && Math.abs(begin.heading + Math.PI * 2 - end.heading) < 1e-6))
   throw Error('Road discontinuity');
 // Hann periodograms of 100 m sections at 5 cm spacing.
 for (const frequency of [0.05, 0.1, 0.2, 0.5, 1, 2, 4]) {
   let power = 0;
-  for (let section = 0; section < 60; section++) {
+  for (let section = 0; section < Math.floor(length / 100); section++) {
     let real = 0;
     let imaginary = 0;
     for (let i = 0; i < 2000; i++) {
@@ -51,7 +52,7 @@ for (const frequency of [0.05, 0.1, 0.2, 0.5, 1, 2, 4]) {
       real += value * Math.cos((Math.PI * i * frequency) / 10);
       imaginary += value * Math.sin((Math.PI * i * frequency) / 10);
     }
-    power += ((real * real + imaginary * imaginary) * 0.1) / 750 / 60;
+    power += ((real * real + imaginary * imaginary) * 0.1) / 750 / Math.floor(length / 100);
   }
   const reference = power * 1e6 * (frequency / 0.1) ** 2;
   if (!(reference >= 64 && reference <= 256)) throw Error('Asphalt spectrum outside B to C');
@@ -61,10 +62,8 @@ for (const frequency of [0.05, 0.1, 0.2, 0.5, 1, 2, 4]) {
 const car = new Car(cars[9], route);
 const controls = pedals();
 const faults = {};
-car.x = -1.825;
-car.z = 1;
-car.y = at(1, -1.825).y;
-for (const wheel of car.wheels) wheel.lift = car.y;
+const start = at(1, -1.825);
+car.put(start.x, start.z, start.heading);
 let crank = 200;
 let previous = 0;
 let elapsed = 0;
@@ -74,10 +73,10 @@ let maxLoad = 0;
 let roll = 0;
 let slip = 0;
 console.log('m s km/h advised peak slip m/s roll deg load range N lane error m');
-for (let i = 0; i < 700 / dt; i++) {
+for (let i = 0; i < 1450 / dt; i++) {
   if (i % 120 === 0) {
     const point = along(car.x, car.z);
-    if (previous > 5900 && point.metres >= 1 && point.metres < 100) break;
+    if (previous > length - 100 && point.metres >= 1 && point.metres < 100) break;
     const look = Math.max(5, car.speed * 0.57);
     const target = at(point.metres + look, -1.825);
     const bearing = Math.atan2(target.x - car.x, target.z - car.z) - car.yaw;
@@ -98,7 +97,7 @@ for (let i = 0; i < 700 / dt; i++) {
       console.log(
         ...[point.metres, elapsed, car.speed * 3.6, point.speed * 3.6, slip, roll, minLoad, maxLoad, deviation].map((value) => value.toFixed(2)),
       );
-    if (previous < 5900 || point.metres > 5900) previous = point.metres;
+    if (previous < length - 100 || point.metres > length - 100) previous = point.metres;
   }
   // Estimated torque envelope and inertia as in the driving bench.
   crank +=
@@ -119,4 +118,4 @@ console.log(
   maxLoad,
   deviation,
 );
-if (!(previous > 5900 && elapsed < 699 && deviation < 1.8)) throw Error('Driver left lane or stalled');
+if (!(previous > length - 100 && elapsed < 1449 && deviation < 1.8)) throw Error('Driver left lane or stalled');

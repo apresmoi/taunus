@@ -1,5 +1,5 @@
 // Repeatable manoeuvres at the audio rate. The kerb and vertical curve are synthetic test fixtures.
-import { at, route } from '../road';
+import { at, bridge, crossings, route } from '../road';
 import { cars, wheelbase } from '../cars';
 import { pedals, rolling } from './driving';
 import { makeVoices } from '../machine';
@@ -30,7 +30,7 @@ export function manoeuvre(kind: 'circle' | 'limit' | 'change' | 'split' | 'kerb'
       ground.ny = Math.sqrt(1 - ground.nz ** 2);
     };
   if (kind === 'ditch' || kind === 'wall' || kind === 'post' || kind === 'rail' || kind === 'joint') {
-    const spot = at(kind === 'ditch' ? 103 : kind === 'wall' ? 3565 : kind === 'post' ? 131 : kind === 'rail' ? 3917 : 3543, 0);
+    const spot = at(kind === 'ditch' ? 103 : kind === 'wall' ? bridge[0] + 15 : kind === 'post' ? 131 : kind === 'rail' ? crossings[0] - 7 : bridge[0] - 7, 0);
     const speed = car.speed;
     car.road = route;
     car.put(spot.x, spot.z, spot.heading + (kind === 'ditch' ? -0.5 : kind === 'wall' ? Math.PI / 2 : kind === 'post' ? -Math.PI / 2 : 0));

@@ -8,6 +8,7 @@ cd "$(mktemp -d)"
 python3 "$tools/download.py"
 blender -b --python-exit-code 1 --python "$tools/render.py"
 python3 "$tools/pack.py"
+python3 "$tools/roadbed.py"
 cp kloofendal_48d_partly_cloudy_puresky.hdr sky.hdr
 python3 "$tools/tree_pack.py" --scans
 blender -b --python-exit-code 1 --python "$tools/portraits.py"

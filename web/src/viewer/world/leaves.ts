@@ -15,7 +15,7 @@ void portrait() {
 #endif
   float opacity = treeCoverage(tree.a, coords * vec2(textureSize(portraits, 0)));
   if (tree.a < .035) discard;
-  gl_FragColor = vec4(mix(tree.rgb / max(.08, tree.a), air(ray), 1. - exp(-depth * .00089)),
+  gl_FragColor = vec4(mix(paint * tree.rgb / max(.08, tree.a), air(ray), mistAt(depth, ray)),
                       floor(coverage * opacity * 4. + .5) * .25);
 }
 void leaves() {
@@ -31,6 +31,6 @@ void leaves() {
   vec3 reflected = leaf.rgb / max(.09, leaf.a);
   color *= reflected * (1. + glow * info.y);
   color *= vec3(1.07, 1.04, .84);
-  gl_FragColor = vec4(mix(color, air(ray), 1. - exp(-depth * .00089)), floor(coverage * opacity * 4. + .5) * .25);
+  gl_FragColor = vec4(mix(color, air(ray), mistAt(depth, ray)), floor(coverage * opacity * 4. + .5) * .25);
 }
 `;

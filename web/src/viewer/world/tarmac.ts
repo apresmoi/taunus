@@ -108,7 +108,7 @@ function nearest(places: number[][], words: (place: number[]) => string): string
     .join('');
 }
 
-/** Needs `grain`, `aggregate`, `crazed`, `sun`, `noiseAt` and `line`. */
+/** Needs `grain`, `roadMap`, `sun`, `noiseAt` and `line`. */
 export const tarmac = (phone: boolean) => `
   float closeNoise(vec2 p){
     vec2 f=fract(p);
@@ -117,11 +117,11 @@ export const tarmac = (phone: boolean) => `
 
   /** The stones at a place in the world. */
   vec4 stonesAt(vec2 spot,float patchy){
-    vec4 chips=texture2D(aggregate,spot*${(1 / (across(phone) * TEXEL)).toFixed(4)});
+    vec4 chips=texture(roadMap,vec3(spot*${(1 / (across(phone) * TEXEL)).toFixed(4)},0.));
     #ifndef PHONE
     // Here and there the same square turned, or one would see it repeat itself
     const mat2 turn=mat2(.8,.6,-.6,.8);
-    vec4 others=texture2D(aggregate,turn*spot*${(1.07 / (across(phone) * TEXEL)).toFixed(4)});
+    vec4 others=texture(roadMap,vec3(turn*spot*${(1.07 / (across(phone) * TEXEL)).toFixed(4)},0.));
     others.gb=(others.gb-.5)*turn+.5;
     chips=mix(chips,others,step(.5,patchy+.25*(others.a-chips.a)));
     #endif
@@ -129,10 +129,10 @@ export const tarmac = (phone: boolean) => `
   }
 
   // Where the wheels have worn it out, the tarmac has crazed. Elsewhere it has torn across, and some of the tears have been sealed.
-  void age(vec2 road,vec2 spot,float tracks,float depth,inout vec3 color,inout vec4 chips,inout float tar){
-    float tired=smoothstep(.6,.72,noiseAt(road*vec2(.21,.083)+7.)+.16*(noiseAt(road*2.3)-.5)-.35*smoothstep(.2,.6,tracks));
+  void age(vec2 road,vec2 spot,float tracks,float worn,inout vec3 color,inout vec4 chips,inout float tar){
+    float tired=smoothstep(.9-.55*worn,1.-.53*worn,noiseAt(road*vec2(.21,.083)+7.)+.16*(noiseAt(road*2.3)-.5)-.35*smoothstep(.2,.6,tracks));
     if(tired>0.){
-      vec4 pieces=texture2D(crazed,(spot+.03*(noiseAt(spot*13.)-.5))*${(1 / CRAZED.wide).toFixed(4)});
+      vec4 pieces=texture(roadMap,vec3((spot+.03*(noiseAt(spot*13.)-.5))*${(1 / CRAZED.wide).toFixed(4)},1.));
       float rim=pieces.r*${CRAZED.depth.toFixed(3)},blur=max(.0012,fwidth(rim));
       float crack=(1.-smoothstep(.0012,.0012+blur+.0025*tired,rim))*min(1.,.005/blur);
       color+=tired*(.03+.06*(pieces.g-.5));
@@ -140,11 +140,11 @@ export const tarmac = (phone: boolean) => `
     }
     float cell=floor(road.y/9.);
     #define CHANCE(n) closeNoise(vec2(cell,n))
-    if(CHANCE(3.)<.36)return;
+    if(CHANCE(3.)<.87-worn)return;
     float at=(cell+.25+.5*CHANCE(11.))*9.+.6*(noiseAt(vec2(road.x*.7,cell*5.))-.5)+.11*(noiseAt(vec2(road.x*5.,cell*9.))-.5);
     float off=road.y-at;
     if(abs(off)>.2)return;
-    float reach=smoothstep(0.,.2,road.x+3.9-2.6*CHANCE(23.))*smoothstep(0.,.2,3.9-3.4*CHANCE(37.)-road.x);
+    float reach=smoothstep(0.,.2,road.x+bed.x+.25-2.6*CHANCE(23.))*smoothstep(0.,.2,bed.x+.25-3.4*CHANCE(37.)-road.x);
     if(CHANCE(3.)>.62){
       float sealed=line(off,.018+.03*noiseAt(road*vec2(3.1,1.)))*reach;
       color=mix(color,vec3(.215,.212,.208),.8*sealed);
@@ -156,10 +156,31 @@ export const tarmac = (phone: boolean) => `
     }
   }
 
+  // Successive gangs cut to different widths. An old repair oxidises and cracks with the road.
+  void patches(vec2 road, float worn, inout vec3 color, inout vec4 chips, inout float tar) {
+    if (worn < .21) return;
+    for (int year = 0; year < 2; year++) {
+      float cell = floor((road.y + float(year) * 5.3) / 13.);
+      vec4 chosen = textureLod(grain, (vec2(cell, 74. + float(year)) + .5) / 256., 0.);
+      if (chosen.x > .68 * worn) continue;
+      vec2 centre = vec2((chosen.y - .5) * 1.86 * bed.x, (cell + .34 + .32 * chosen.z) * 13. - float(year) * 5.3);
+      vec2 local = road - centre;
+      local.x += local.y * .047 * (chosen.y - .5);
+      vec2 edge = abs(local) - vec2(.23 + chosen.w * .78, .55 + chosen.y * 2.24);
+      float border = max(edge.x, edge.y) + .12 * (noiseAt(road * 2.5) - .5) + .047 * (noiseAt(road * 21.) - .5);
+      float fill = 1. - smoothstep(-.012, .012 + fwidth(border), border);
+      float seal = line(border, .029) * smoothstep(.17, .52, noiseAt(road * 1.84));
+      float grey = .286 + .136 * chosen.z + .066 * (1. - float(year));
+      color = mix(color, vec3(grey) + .035 * (noiseAt(road * 3.) - .5), .89 * fill) - .118 * seal;
+      chips = mix(chips, vec4(.5), .3 * fill + .53 * seal);
+      tar = max(tar, .63 * seal);
+    }
+  }
+
   // A repair has been cut out by hand and filled with fresh, finer tarmac. Its joint has been brushed over with bitumen.
   void repair(vec2 road,float broad,inout vec3 color,inout vec4 chips,inout float tar){
     float station=road.y;
-    vec2 within=abs(vec2(station,road.x)-(${nearest(repairs, ([at, left]) => `vec2(${at}.,${left.toFixed(2)})`)}));
+    vec2 within=abs(vec2(station,road.x)-(${nearest(repairs, ([at, left]) => `vec2(${at.toFixed(3)},${left.toFixed(2)})`)}));
     if(within.x>2.2||within.y>1.5)return;
     vec2 corner=within-vec2(1.52,.82);
     float rim=length(max(corner,0.))+min(max(corner.x,corner.y),0.)-.18+.11*(noiseAt(road*1.9)-.5)+.036*(noiseAt(road*11.)-.5);
@@ -220,7 +241,7 @@ export const tarmac = (phone: boolean) => `
     bump=open*clamp((1.+dot(fall,toSun))/sqrt(1.+dot(fall,fall)),.1,2.);
     // Its sides show the layer of tarmac cut through, its floor the crushed stone below that, with dust in it.
     float side=smoothstep(.5,1.3,length(fall));
-    vec4 rubble=textureLod(aggregate,at*.47,0.),dust=vec4(closeNoise(at*11.));
+    vec4 rubble=textureLod(roadMap,vec3(at*.47,0.),0.),dust=vec4(closeNoise(at*11.));
     bump*=clamp(1.-1.1*dot((rubble.gb-.5)*along,toSun),.25,1.7);
     vec3 bed=mix(vec3(.47,.45,.425)*(1.+1.3*(rubble.r-.5)),vec3(.52,.475,.42),smoothstep(.35,.75,dust.r+.4*(.6-rubble.a)));
     color=mix(bed,vec3(.3,.293,.285)*(1.+.9*(rubble.r-.5)),side)*(1.-.4*smoothstep(0.,deep,down));

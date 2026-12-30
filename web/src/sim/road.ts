@@ -1,105 +1,87 @@
+import { dirt, surveyBends, unpaved } from './dirt';
 import type { Road } from './car';
-import { surfaceAt } from './land';
+import { landAt, surfaceAt } from './land';
+import survey from './land/survey.json' with { type: 'json' };
+import { angle, bridge, crossings, ease, elevation, ford, gravel, hump, length, nearest, offset, position,
+  rails, unpack, village, windowAt, wrap } from './land/alignment';
 
-// Estimated alignment in metres. Two identical half laps rotated by pi close exactly.
-// Integrating a linear curvature ramp gives a clothoid. The last ramp absorbs rounding.
-export const length = 6000;
-export const village = [4000, 4300];
-export const gravel = [4400, 4900];
-export const hump = 4190;
-const turn = Math.PI - 196 / 250 - 94 / 120 - 47 / 60;
-const bends = [
-  [2030, 250, 216, 20],
-  [2400, 120, 114, 20],
-  [2720, 60, 67, 20],
-  [2956, 35, 44, 44 - turn * 35],
+export { bridge, crossings, ford, gravel, hump, length, nearest, position, rails, village };
+
+export const places = [
+  { id: 'ruta', name: 'Provincial Route 72', es: 'Ruta Provincial 72', at: 20 },
+  { id: 'mill', name: 'Windmill', es: 'Molino', at: 1017 },
+  { id: 'hills', name: 'The climb', es: 'La subida', at: 648 },
+  { id: 'crest', name: 'The crest', es: 'La lomada', at: 1750 },
+  { id: 'bridge', name: 'San Teófilo bridge', es: 'Puente San Teófilo', at: bridge[0] - 48 },
+  { id: 'rail', name: 'Railway crossing', es: 'Paso a nivel', at: Math.round(crossings[0]) - 52 },
+  { id: 'village', name: 'Saldungaray', es: 'Saldungaray', at: 6205 },
+  { id: 'gravel', name: 'Dirt road 106-10', es: 'Camino de tierra 106-10', at: 9550 },
 ];
-function curvature(distance: number) {
-  for (const [begin, radius, span, ramp] of bends) {
-    const local = (distance % 3000) - begin;
-    if (local >= 0 && local <= span) return Math.min(1, local / ramp, (span - local) / ramp) / radius;
-  }
-  return 0;
-}
-const east = new Float64Array(length + 1);
-const north = new Float64Array(length + 1);
-const angle = new Float64Array(length + 1);
+
+// Estimated station, left offset and depth in metres. The shader reads the same repairs.
+export const repairs = [
+  [93, -2, .006], [427, -1.5, .008], [844, 2, .007], [1521, -2, .006],
+  [2462, -1.4, .01], [2610, 2, .009], [3547, -.94, .006], [4650, -2, .008],
+  [4691, 1.2, .009], [5359, -2.3, .006], [5654, -1.8, .01], [5831, 2, .008],
+];
+export const holes = [
+  [377, -2.61, -.04], [379, -2.86, -.023], [1220, -.92, -.035], [2245, 2.4, -.026],
+  [2246.4, 2.9, -.034], [3193, -3.4, -.029], [3839, -2.58, -.031], [3842, -2.36, -.044],
+  [4723, 1.1, -.035], [4728, 1.26, -.026], [5403, -2.85, -.049], [5404.2, -2.56, -.022],
+];
+
+const levels = new Int32Array(unpack(survey.heights).buffer);
+const height = new Float64Array(length + 1);
+const bank = new Float64Array(length + 1);
 const speed = new Float64Array(length);
-for (let i = 0; i < length; i++) {
-  const change = curvature(i + 0.5);
-  angle[i + 1] = angle[i] + change;
-  if (i % 3000 === 2999) angle[i + 1] = Math.PI * ((i + 1) / 3000);
-  east[i + 1] = east[i] + Math.sin((angle[i] + angle[i + 1]) / 2);
-  north[i + 1] = north[i] + Math.cos((angle[i] + angle[i + 1]) / 2);
-  // Estimate comfortable lateral acceleration at 2.4 m/s².
-  speed[i] = Math.min(
-    Math.sqrt(2.4 / change),
-    i < 2000
-      ? 35
-      : i >= 3900 && i < 3950
-        ? 6
-        : i >= village[0] && i < village[1]
-          ? Math.abs(i - hump) < 6
-            ? 4
-            : 8
-          : i >= gravel[0] && i < gravel[1]
-            ? 4.25
-            : 22,
-  );
+for (let i = 0; i <= length; i++) {
+  const index = Math.floor(i / 5) % levels.length, t = (i % 5) / 5;
+  const a = levels[(index + levels.length - 1) % levels.length], b = levels[index];
+  const c = levels[(index + 1) % levels.length], d = levels[(index + 2) % levels.length];
+  height[i] = .001 * (b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a))));
+  if (i === length) break;
+  const change = angle[i + 1] - angle[i];
+  const town = i >= village[0] && i < village[1];
+  const dirt = i >= gravel[0] && i < gravel[1];
+  // Run the crossfall out before reaching the level kerbs at either end of town.
+  const approach = windowAt(i, village[0] - 42, village[1] + 42, 42);
+  bank[i] = -.046 * Math.tanh(change * 105) * (1 - approach);
+  // Estimated cornering at up to 2.3 m/s², with less grip on loose soil.
+  const slow = Math.min(Math.abs(i - crossings[0]), Math.abs(i - crossings[1])) < 7 || (i >= ford[0] && i <= ford[1]);
+  speed[i] = Math.min(Math.sqrt((dirt ? 1.45 : 2.3) / Math.abs(change)),
+    slow ? 5 : town ? Math.abs(i - hump) < 5 ? 4 : 8.5 : dirt ? 14 : i < 325 ? 21 : 33);
 }
+bank[length] = bank[0];
+surveyBends(angle);
 // Allow 2 m/s² braking and 1 m/s² acceleration, including across the seam.
 for (let i = length * 2 - 1; i >= 0; i--)
   speed[i % length] = Math.min(speed[i % length], Math.sqrt(speed[(i + 1) % length] ** 2 + 4));
 for (let i = 0; i < length * 2; i++)
   speed[(i + 1) % length] = Math.min(speed[(i + 1) % length], Math.sqrt(speed[i % length] ** 2 + 2));
 
-export const places = [
-  { id: 'ruta', name: 'Open road', at: 20 },
-  { id: 'mill', name: 'Windmill', at: 605 },
-  { id: 'hills', name: 'The climb', at: 1980 },
-  { id: 'crest', name: 'Rock cutting', at: 2380 },
-  { id: 'bridge', name: 'Stream', at: 3520 },
-  { id: 'rail', name: 'Railway crossing', at: 3890 },
-  { id: 'village', name: 'Village', at: 4020 },
-  { id: 'gravel', name: 'Gravel road', at: 4440 },
-];
-export const bridge = [3550, 3600];
-export const rails = [3924, 3925.676];
-// Station, left offset and relief in metres, estimated.
-export const repairs = [
-  [250, -2, 0.006],
-  [805, -1.5, 0.008],
-  [1830, -2, 0.006],
-  [3870, -2, 0.01],
-];
-export const holes = [
-  [377, -2.91, -0.04],
-  [1220, -0.72, -0.035],
-  [3903, -2.85, -0.049],
-];
-function wrap(distance: number) {
-  const local = distance - length * Math.floor(distance / length);
-  return local === length ? 0 : local;
-}
-function ease(value: number) {
-  return value <= 0 ? 0 : value >= 1 ? 1 : value * value * (3 - 2 * value);
-}
-function windowAt(distance: number, begin: number, end: number, fade: number) {
-  return ease(Math.min(distance - begin, end - distance) / fade);
-}
-// A cosine vertical curve peaks at 7.3% grade. The bridge spans a shallow channel.
-export function profile(distance: number, left: number) {
+export function profile(metres: number, left: number) {
+  const distance = wrap(metres), i = Math.floor(distance), t = distance - i;
   const side = Math.abs(left);
-  const hill = distance > 1900 && distance < 3100 ? 14 * (1 - Math.cos(((distance - 1900) * Math.PI) / 600)) : 0;
-  const street = windowAt(distance, 3990, 4310, 10);
-  const stream = windowAt(distance, bridge[0] - 6, bridge[1] + 6, 7) * ease((side - 5) / 3);
-  return (
-    hill -
-    2.9 * stream -
-    0.035 * ease(side / 3.65) -
-    (1 - street) * (0.11 * ease((side - 3.65) / 2) + (1 - stream) * 0.83 * windowAt(side, 5.5, 11, 2.7)) +
-    0.14 * street * ease((side - 4) / 0.15)
-  );
+  const level = height[i] + t * (height[i + 1] - height[i]);
+  const slope = bank[i] + t * (bank[i + 1] - bank[i]);
+  const land = landAt(i), next = landAt(i + 1);
+  const half = land.half + t * (next.half - land.half);
+  const edge = Math.min(1, side / half);
+  const crown = level + slope * Math.sign(left) * edge * half - .044 * ease(edge) * (1 - Math.abs(slope) * 20);
+  if (side <= half) return crown;
+  const margin = left > 0 ? land.left : land.right;
+  const after = left > 0 ? next.left : next.right;
+  const shoulder = margin.shoulder + t * (after.shoulder - margin.shoulder);
+  const depth = margin.deep + t * (after.deep - margin.deep);
+  const bottom = (margin.ditch || shoulder + 2) * (1 - t) + (after.ditch || shoulder + 2) * t;
+  const town = windowAt(distance, village[0] - 5, village[1] + 5, 10);
+  const water = windowAt(distance, bridge[0] - 7, bridge[1] + 7, 9);
+  const top = crown + .14 * town * ease((side - half) / .16) -
+    (1 - town) * (.095 * ease((side - half) / (shoulder - half)) + depth * windowAt(side, shoulder, bottom * 2 - shoulder, bottom - shoulder))
+    - 3.5 * water * ease((side - 4.95) / 3.3);
+  if (side < 9) return top;
+  const point = position(distance, left);
+  return top + (elevation(point.x, point.z) - top) * ease((side - 9) / (town ? 9 : 16));
 }
 
 // ISO 8608, estimated Gd(0.1) = 128e-6 m³ between B and C. Integrating spatial
@@ -128,63 +110,55 @@ export function rough(distance: number) {
         fraction * (2 * before - 5 * here + 4 * next - after + fraction * (3 * (here - next) + after - before)))
   );
 }
-export function relief(distance: number, left: number) {
-  const side = Math.abs(left);
-  if (side >= 32) return -0.15;
-  let height = profile(distance, left);
-  if (distance >= 3549 && distance <= 3601) {
-    for (let i = 0; i < bridge.length; i++) height -= 0.011 * ease(1 - Math.abs(distance - bridge[i]) / 0.095);
-  }
-  if (distance > 3923 && distance < 3927) {
-    for (let i = 0; i < rails.length; i++) height += 0.014 * ease(1 - Math.abs(distance - rails[i]) / 0.115);
-  }
-  if (distance > village[0] && distance < village[1]) {
-    height += 0.005 * Math.cos((distance * Math.PI) / 0.085) * windowAt(distance, village[0], village[1], 0.25);
-    if (Math.abs(distance - hump) < 1.75) height += 0.04 * (1 + Math.cos(((distance - hump) * Math.PI) / 1.75));
-  }
-  if (distance > gravel[0] && distance < gravel[1])
-    height += 0.012 * Math.sin((distance * Math.PI) / 0.35 + left * 0.4) * windowAt(distance, gravel[0], gravel[1], 3);
-  for (let i = 0; i < holes.length; i++) {
-    const hole = holes[i];
-    if (Math.abs(distance - hole[0]) < 0.4)
-      height += hole[2] * ease(1 - ((distance - hole[0]) / 0.38) ** 2 - ((left - hole[1]) / 0.26) ** 2);
-  }
-  for (let i = 0; i < repairs.length; i++) {
-    const patch = repairs[i];
-    if (Math.abs(distance - patch[0]) < 2)
-      height +=
-        patch[2] * ease((1.7 - Math.abs(distance - patch[0])) * 10) * ease((1 - Math.abs(left - patch[1])) * 10);
-  }
-  // Fade onto a common plain before the inside offsets of the tightest turn converge.
-  const plain = ease((side - 18) / 14);
-  return (
-    -0.15 * plain +
-    (1 - plain) *
-      (height +
-        rough(wrap(distance + 0.16 * Math.sin(left)) * 20) *
-          (1 + ease((side - 3.65) / 1.5) + windowAt(distance, 3880, 3940, 15)))
-  );
-}
+// Index small defects by metre so the tyre's five samples do not search the lap.
+const defects: number[][][] = Array.from({ length }, () => []);
+for (const spot of [...repairs, ...holes])
+  for (let i = Math.floor(spot[0]) - 2; i <= spot[0] + 2; i++) defects[i].push(spot);
 
-export function position(metres: number, left = 0) {
+export function relief(metres: number, left: number) {
   const distance = wrap(metres);
-  const i = Math.floor(distance);
-  const fraction = distance - i;
-  const heading = angle[i] + fraction * (angle[i + 1] - angle[i]);
-  const correction = left - 0.5 * fraction * (1 - fraction) * (angle[i + 1] - angle[i]);
-  return {
-    x: east[i] + fraction * (east[i + 1] - east[i]) + correction * Math.cos(heading),
-    z: north[i] + fraction * (north[i + 1] - north[i]) - correction * Math.sin(heading),
-    heading,
-    metres: distance,
-  };
+  const side = Math.abs(left);
+  let y = profile(distance, left);
+  if (side >= 12) return y;
+  const land = landAt(distance);
+  if (unpaved(land.paving)) y += dirt(distance, left);
+  const town = windowAt(distance, village[0], 6690, .5);
+  const fordDeck = windowAt(distance, ford[0], ford[1], 2);
+  const span = windowAt(distance, bridge[0], bridge[1], 1);
+  const crossing = Math.min(Math.abs(distance - crossings[0]), Math.abs(distance - crossings[1]));
+  let defectsHere = 0;
+  if (distance > bridge[0] - 1 && distance < bridge[1] + 1)
+    for (const joint of bridge) defectsHere -= .011 * ease(1 - Math.abs(distance - joint) / .095);
+  if (crossing < 5) {
+    const skew = distance < village[0] ? .04 : -.203;
+    for (const rail of rails) defectsHere += .014 * ease(1 - Math.abs(distance - rail - left * skew) / .115);
+  }
+  if (town) {
+    defectsHere += .005 * Math.cos((distance * Math.PI) / .085) * town;
+    if (Math.abs(distance - hump) < 1.75) defectsHere += .04 * (1 + Math.cos(((distance - hump) * Math.PI) / 1.75));
+  }
+  if (fordDeck) defectsHere += .009 * fordDeck * ease(1 - Math.abs((distance - ford[0]) % 4.5 - 2.25) / .11);
+  if (distance < village[0]) {
+    for (const [station, offset, rise] of defects[Math.floor(distance)]) {
+      const x = distance - station, z = left - offset;
+      defectsHere += rise * (rise < 0 ? ease(1 - (x / .38) ** 2 - (z / .26) ** 2)
+        : ease((1.7 - Math.abs(x)) * 10) * ease((1 - Math.abs(z)) * 10));
+    }
+    const settlement = Math.min(Math.abs(distance - 830), Math.abs(distance - 3107), Math.abs(distance - 5036));
+    defectsHere -= .023 * ease(1 - settlement / 1.84);
+    defectsHere -= .039 * ease((side - 3.25) / .5) * windowAt(distance, 3185, 3204, 4);
+    defectsHere += .007 * Math.sin(distance * 12) * windowAt(distance, 5801, 5860, 10);
+  }
+  y += defectsHere * ease((land.half + .6 - side) / .6);
+  return y + rough(wrap(distance + .16 * Math.sin(left)) * 20) * (1 + ease((side - 3.65) / 1.5) - .62 * (fordDeck + span)) *
+    (1 - ease((side - 5) / 7));
 }
 export function at(metres: number, left = 0) {
   const point = position(metres, left);
   return {
     ...point,
     y: relief(point.metres, left),
-    curvature: curvature(point.metres),
+    curvature: angle[Math.floor(point.metres) + 1] - angle[Math.floor(point.metres)],
     speed: speed[Math.floor(point.metres)],
     left,
   };
@@ -202,59 +176,6 @@ export function standing({ metres, back }: Spot) {
   return { x, z, heading: back ? heading + Math.PI : heading };
 }
 export const start = at(places[0].at, lane);
-
-// Seed the closest-point iteration from a sparse grid. Outside it search every eighth metre.
-const grid = new Map<number, number>();
-const key = (x: number, z: number) => Math.floor(x / 12) * 65536 + Math.floor(z / 12);
-for (let i = 0; i < length; i += 4) {
-  for (let x = -2; x <= 2; x++)
-    for (let z = -2; z <= 2; z++) {
-      const centreX = 12 * (Math.floor(east[i] / 12) + x + 0.5);
-      const centreZ = 12 * (Math.floor(north[i] / 12) + z + 0.5);
-      const cell = key(centreX, centreZ);
-      const old = grid.get(cell);
-      if (
-        old === undefined ||
-        (east[i] - centreX) ** 2 + (north[i] - centreZ) ** 2 < (east[old] - centreX) ** 2 + (north[old] - centreZ) ** 2
-      )
-        grid.set(cell, i);
-    }
-}
-export function nearest(x: number, z: number) {
-  let index = grid.get(key(x, z));
-  if (index === undefined) {
-    let best = Infinity;
-    index = 0;
-    for (let i = 0; i < length; i += 8) {
-      const square = (east[i] - x) ** 2 + (north[i] - z) ** 2;
-      if (square < best) {
-        best = square;
-        index = i;
-      }
-    }
-  }
-  let distance = index;
-  for (let i = 0; i < 4; i++) {
-    const dx = x - east[index],
-      dz = z - north[index];
-    const sin = Math.sin(angle[index]),
-      cos = Math.cos(angle[index]);
-    const step = (dx * sin + dz * cos) / Math.max(0.35, 1 - (dx * cos - dz * sin) * (angle[index + 1] - angle[index]));
-    distance = wrap(index + step);
-    if (Math.abs(step) < 0.51) break;
-    index = Math.round(distance) % length;
-  }
-  return distance;
-}
-function offset(x: number, z: number, distance: number) {
-  const i = Math.round(distance) % length;
-  const delta = distance - Math.round(distance);
-  return (
-    (x - east[i]) * Math.cos(angle[i]) -
-    (z - north[i]) * Math.sin(angle[i]) -
-    0.5 * delta * delta * (angle[i + 1] - angle[i])
-  );
-}
 export function along(x: number, z: number, _hint?: number) {
   const distance = nearest(x, z);
   const point = at(distance, offset(x, z, distance));

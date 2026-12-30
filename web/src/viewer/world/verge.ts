@@ -1,12 +1,14 @@
 import { Surface } from './surfaces';
 import { Group, InstancedMesh, Matrix4, Vector3, type ShaderMaterial } from 'three';
-import { position } from '../../sim/road';
+import { landAt } from '../../sim/land';
+import { wrap } from '../../sim/land/alignment';
+import { length, position } from '../../sim/road';
 import { soil, Tile, type Point } from './tile';
 import { randomSource } from './light';
 
 // Estimated widths in metres. A tuft shares one transform but each stem bends separately.
 export function verge(phone: boolean, shade: CanvasRenderingContext2D, material: ShaderMaterial) {
-  const tuft = new Tile(0, phone, shade);
+  const tuft = new Tile(0, phone, shade, true);
   const random = randomSource(584);
   for (let i = 0; i < (phone ? 6 : 12); i++) {
     const x = random() * 0.19,
@@ -39,11 +41,11 @@ export function verge(phone: boolean, shade: CanvasRenderingContext2D, material:
   }
   const geometry = tuft.geometry().translate(0, 0, -30);
   const group = new Group();
-  const mesh = new InstancedMesh(geometry, material, phone ? 1300 : 3600);
+  const mesh = new InstancedMesh(geometry, material, 80 * (phone ? 12 : 34));
   mesh.frustumCulled = false;
   group.add(mesh);
   // A broader stand of short stems fills the spaces between individual blades.
-  const stand = new Tile(0, phone, shade);
+  const stand = new Tile(0, phone, shade, true);
   stand.card(30, 0, 0, 0.94, 0.49, 0, 0);
   const meadow = new InstancedMesh(stand.geometry().translate(0, 0, -30), material, phone ? 0 : 80 * 2 * 44);
   meadow.frustumCulled = false;
@@ -71,88 +73,116 @@ export function verge(phone: boolean, shade: CanvasRenderingContext2D, material:
       pool.instanceMatrix.needsUpdate = true;
     }
   }
+  // Each metre owns a fixed slice. Crossing its boundary only replaces the strip that fell behind.
+  const ring = (n: number) => ((n % 80) + 80) % 80;
+  function finish(pool: InstancedMesh, start: number, end: number, size: number, cells?: Int32Array) {
+    const attribute = pool.instanceMatrix;
+    attribute.array.fill(0, end * 16, (start + size) * 16);
+    cells?.fill(-2147483648, end, start + size);
+    attribute.addUpdateRange(start * 16, size * 16);
+    attribute.needsUpdate = true;
+  }
   let previous = Infinity;
   function update(station: number) {
-    const middle = Math.floor(station / 5) * 5;
+    const middle = Math.floor(station) + (Number.isFinite(previous) ? length * Math.round((previous - station) / length) : 0);
     if (middle === previous) return;
-    previous = middle;
-    mesh.count = meadow.count = pasture.count = 0;
     if (!phone) {
       const start = Math.floor(middle / 4) * 4 - 160;
+      const old = Math.floor(previous / 4) * 4 - 160;
       for (let i = start; i < start + 320; i += 4) {
-        const local = (i + 6000) % 6000;
-        if ((local > 1890 && local < 3110) || (local >= 3540 && local < 3610) || (local >= 3990 && local < 4310)) continue;
+        if (i >= old && i < old + 320) continue;
+        const slot = ring(i / 4) * 70;
+        let count = slot;
+        const local = wrap(i);
+        const section = landAt(local);
         const scatter = randomSource(local * 273 + 73);
         for (const side of [-1, 1]) {
-          const maize = side < 0 && ((local >= 360 && local < 568) || (local >= 1256 && local < 1512) || (local >= 4456 && local < 4652));
+          const { field, fence } = side > 0 ? section.left : section.right;
+          if (!fence || field === 'ploughed' || field === 'woods') continue;
+          const maize = field === 'maize';
           for (let row = 0; row < 35; row++) {
-            const offset = maize ? 16 + row * 1.12 + scatter() * 0.33 : 14 + (row + scatter()) ** 1.37;
+            const offset = fence + .9 + (maize ? row * 1.12 + scatter() * .33 : (row + scatter()) ** 1.25);
             const distance = local + scatter() * 4;
             const point = position(distance, offset * side);
-            const grazed = side > 0 && ((local >= 200 && local < 300) || (local >= 1100 && local < 1200));
+            const grazed = field === 'grazed' || field === 'stubble';
             const height = maize ? 2.54 + scatter() * 0.69 + 0.18 * Math.sin(distance * 0.43) : (grazed ? 0.37 : 0.88) * (0.54 + scatter() * 0.91);
             matrix
               .makeRotationY(point.heading + (maize ? scatter() * 0.16 - 0.08 : scatter() * 1.8 - 0.9))
               .scale(scale.set(1, height, 5.6 + scatter() * 2))
-              .setPosition(point.x, -0.21, point.z);
+              .setPosition(point.x, soil(distance, offset * side) - .07, point.z);
             matrix.elements[7] = maize ? 13 : 12;
-            matrix.elements[11] = offset;
-            pasture.setMatrixAt(pasture.count++, matrix);
+            matrix.elements[3] = wrap(distance);
+            matrix.elements[11] = offset * side;
+            pasture.setMatrixAt(count++, matrix);
           }
         }
+        finish(pasture, slot, count, 70);
       }
-      pasture.instanceMatrix.needsUpdate = true;
     }
+    const stems = phone ? 12 : 34;
     for (let i = middle - 40; i < middle + 40; i++) {
-      const local = (i + 6000) % 6000;
-      if ((local >= 4000 && local < 4300) || (local >= 3550 && local < 3600)) continue;
+      if (Math.abs(i - previous + .5) < 40) continue;
+      const slot = ring(i);
+      let patch = slot * 88, blade = slot * stems;
+      const local = wrap(i);
+      const section = landAt(local);
+      if (!section.left.fence) {
+        finish(mesh, slot * stems, blade, stems, blades);
+        if (!phone) finish(meadow, slot * 88, patch, 88, patches);
+        continue;
+      }
       const seed = randomSource(local * 771);
       if (!phone) {
         const scatter = randomSource(local * 173 + 411);
         for (const side of [-1, 1]) {
+          const { shoulder, fence, verge } = side > 0 ? section.left : section.right;
+          const vigour = verge === 'bare' ? .18 : verge === 'mown' || verge === 'grazed' ? .42 : verge === 'weeds' ? 1.36 : 1;
           for (let j = 0; j < 44; j++) {
             const distance = local + scatter();
-            const offset = 4.62 + scatter() ** 1.29 * 13.8;
+            const offset = shoulder - .57 + scatter() ** 1.29 * (fence - shoulder + 2);
             const left = side * offset;
             const point = position(distance, left);
             const island = Math.sin(distance * 0.41 + left) + Math.cos(distance * 0.17 - left * 0.67);
-            const wire = Math.max(0, 1 - Math.abs(offset - 13) * 0.58);
+            if (verge === 'bare' && island < .57) continue;
+            const wire = Math.max(0, 1 - Math.abs(offset - fence) * 0.58);
             const growth = 0.73 + 0.25 * island + 0.61 * wire;
-            const track = Math.abs(offset - 14.6 - 0.51 * Math.sin(distance * 0.22));
-            const edge = offset - 4.58 + 0.26 * island;
-            const height = (0.46 + scatter()) * growth * Math.min(1, edge * 0.84, track * 2);
+            const track = Math.abs(offset - fence - 1.6 - 0.51 * Math.sin(distance * 0.22));
+            const edge = offset - shoulder + .52 + 0.26 * island;
+            const height = vigour * (0.46 + scatter()) * growth * Math.min(1, edge * 0.84, track * 2);
             if (height < 0.11) continue;
             const flat = pressed.has(cell(distance, left));
             matrix
               .makeRotationY(scatter() * Math.PI)
               .scale(scale.set(1, flat ? 0.14 * height : height, 0.62 + scatter() * 0.68))
               .setPosition(point.x, soil(distance, left) - 0.043, point.z);
-            matrix.elements[11] = offset;
+            matrix.elements[3] = wrap(distance);
+            matrix.elements[11] = offset * side;
             matrix.elements[7] = island > 0.84 && scatter() < 0.32 ? 8 + Math.floor(scatter() * 3) : Math.floor(scatter() * 8);
-            patches[meadow.count] = cell(distance, left);
-            meadow.setMatrixAt(meadow.count++, matrix);
+            patches[patch] = cell(distance, left);
+            meadow.setMatrixAt(patch++, matrix);
           }
         }
       }
       for (const side of [-1, 1])
         for (let j = 0; j < (phone ? 6 : 17); j++) {
+          const { shoulder, verge } = side > 0 ? section.left : section.right;
+          if (verge === 'bare' || verge === 'mown') continue;
           const distance = local + seed(),
-            left = side * (4.97 + seed() ** 0.8 * 3.8);
+            left = side * (shoulder - .32 + seed() ** .8 * 3.8);
           const point = position(distance, left);
-          const height = (0.47 + seed() ** 2 * 0.98) * Math.min(1, (Math.abs(left) - 4.9) * 1.4);
+          const height = (0.47 + seed() ** 2 * 0.98) * Math.min(1, (Math.abs(left) - shoulder + .35) * 1.4);
           const flat = pressed.has(cell(distance, left));
           matrix
             .makeRotationY(seed() * 6.28)
             .scale(scale.set(1, flat ? 0.14 * height : height, flat ? 1.74 : 1))
             .setPosition(point.x, soil(distance, left) - 0.036, point.z);
-          blades[mesh.count] = cell(distance, left);
-          mesh.setMatrixAt(mesh.count++, matrix);
+          blades[blade] = cell(distance, left);
+          mesh.setMatrixAt(blade++, matrix);
         }
+      finish(mesh, slot * stems, blade, stems, blades);
+      if (!phone) finish(meadow, slot * 88, patch, 88, patches);
     }
-    mesh.instanceMatrix.clearUpdateRanges();
-    meadow.instanceMatrix.clearUpdateRanges();
-    mesh.instanceMatrix.needsUpdate = true;
-    meadow.instanceMatrix.needsUpdate = true;
+    previous = middle;
   }
   return {
     group,

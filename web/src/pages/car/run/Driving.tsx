@@ -1,3 +1,4 @@
+import { places } from '../../../sim/road';
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { localised, type Named, t } from '../../../lang';
@@ -10,15 +11,7 @@ import styles from './Driving.module.css';
 import { BY_HAND, BY_ITSELF, SEATS } from './hands';
 
 /** The places along the road, by their names in sim/road.ts. */
-const PLACES = localised<Named & { id: string; at: number }>([
-  { id: 'ruta', at: 20, name: 'Open road', es: 'ruta abierta' },
-  { id: 'mill', at: 605, name: 'Windmill', es: 'molino' },
-  { id: 'hills', at: 1980, name: 'The climb', es: 'la subida' },
-  { id: 'bridge', at: 3480, name: 'Bridge', es: 'puente' },
-  { id: 'rail', at: 3860, name: 'Railway crossing', es: 'paso a nivel' },
-  { id: 'village', at: 4005, name: 'Village', es: 'pueblo' },
-  { id: 'gravel', at: 4420, name: 'Gravel road', es: 'camino de ripio' },
-]);
+const PLACES = localised<Named & { id: string; at: number }>(places);
 
 /** In the bar while the car is on the road: from where one sees it, who drives it, and where to. */
 export function Driving() {

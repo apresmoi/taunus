@@ -1,12 +1,14 @@
 import { branches, photographs, type Photographs } from './files';
 import { shadows } from './shade';
 import { verge } from './verge';
-import { along } from '../../sim/road';
+import { along, length } from '../../sim/road';
 import { forest } from './forest';
-import { type Matrix4, type Texture, CanvasTexture, Color, Group, Mesh, Vector3, type WebGLRenderer } from 'three';
-import { canvas, surface, Tile } from './tile';
-import { countryside, foliage } from './plants';
-import { landmarks } from './buildings';
+import { type Matrix4, type Texture, CanvasTexture, Color, Group, Vector3, type WebGLRenderer } from 'three';
+import { canvas, Tile } from './tile';
+import { foliage } from './plants';
+import { planting } from '../../sim/scenery';
+import { reliefMap } from './land/ridges';
+import { stream } from './land/stream';
 import { lighting, sunlight } from './light';
 import { herd } from './herd';
 import { Damage } from './damage';
@@ -31,6 +33,9 @@ export class World {
   get treeShade() {
     return this.sunlightMap ? { map: this.sunlightMap.depth, matrix: this.sunlightMap.matrix } : null;
   }
+  get prints() {
+    return this.light!.prints;
+  }
   /** Bends the grass where a wheel has gone. */
   press(station: number, left: number) {
     this.blades?.press(station, left);
@@ -47,7 +52,9 @@ export class World {
   }
   readonly haze = new Color(0xc5caca);
   readonly phone: boolean;
-  private readonly tiles: Mesh[] = [];
+  private tiles?: ReturnType<typeof stream>;
+  private map?: Awaited<ReturnType<typeof reliefMap>>;
+  private terrain?: ReturnType<Awaited<ReturnType<typeof reliefMap>>['attach']>;
   private light?: ReturnType<typeof lighting>;
   private photos?: Photographs;
   private disposed = false;
@@ -61,15 +68,15 @@ export class World {
   async load(onProgress: (share: number) => void, signal: AbortSignal) {
     const animals: Tile['animals'] = [];
     const trees: Tile['trees'] = [];
-    const scale = this.phone ? 2 : 4;
-    const shade = canvas(256 * scale, 800 * scale);
+    const scale = this.phone ? 1 : 2;
+    const shade = canvas(512 * scale, 1600 * scale);
     shade.fillStyle = 'white';
     shade.fillRect(0, 0, shade.canvas.width, shade.canvas.height);
     let start = performance.now();
     let share = 0;
     const { scheduler } = window as Window & { scheduler?: { yield?(): Promise<void> } };
     const pause = async () => {
-      if (performance.now() - start < 12) return;
+      if (performance.now() - start < 4) return;
       onProgress(share);
       if (scheduler?.yield) await scheduler.yield();
       else await new Promise((resolve) => setTimeout(resolve, 0));
@@ -81,28 +88,26 @@ export class World {
     const stems = branches(signal);
     void stems.catch(() => {});
     void pending.catch(() => {});
-    const geometries = [];
-    for (let i = 0; i < 60; i++) {
-      if (signal.aborted || this.disposed) break;
-      share = i / 60;
-      const tile = new Tile(i * 100, this.phone, shade);
-      const grass = new Tile(i * 100, this.phone, shade);
-      surface(tile);
+    this.tiles = stream(this.group, this.phone, this.damage, () => this.sunlightMap?.invalidate());
+    const map = reliefMap(this.phone, signal);
+    void map.catch(() => {});
+    void this.tiles.ready.catch(() => {});
+    for (let begin = 0; begin < length; begin += 100) {
+      const layout = new Tile(begin, this.phone, shade);
+      planting(layout);
+      animals.push(...layout.animals);
+      trees.push(...layout.trees);
+      share = .4 * begin / length;
       await pause();
-      countryside(tile, grass);
-      await pause();
-      landmarks(tile);
-      animals.push(...tile.animals);
-      trees.push(...tile.trees);
-      for (const part of [tile, grass]) {
-        const geometry = part.geometry();
-        this.damage.register(part, geometry);
-        geometries.push(geometry);
-        await pause();
-      }
     }
-    await pause();
-    this.photos = await pending;
+    try {
+      this.photos = await pending;
+      this.map = await map;
+      await this.tiles.ready;
+    } catch (error) {
+      this.dispose();
+      throw error;
+    }
     if (signal.aborted || this.disposed) {
       this.dispose();
       return;
@@ -114,18 +119,16 @@ export class World {
     shadow.flipY = false;
     const light = lighting(this.phone, atlas, shadow, this.photos);
     this.light = light;
-    light.aggregate.anisotropy = light.crazed.anisotropy = this.phone ? 4 : this.renderer.capabilities.getMaxAnisotropy();
+    this.photos.roadTexture.anisotropy = this.phone ? 4 : this.renderer.capabilities.getMaxAnisotropy();
     this.sunlightMap = shadows(this.renderer, this.phone, atlas);
     light.uniforms.depthMap.value = this.sunlightMap.depth;
     light.uniforms.sunMatrix.value = this.sunlightMap.matrix;
     this.blades = verge(this.phone, shade, light.material);
     this.group.add(light.sky, this.blades.group);
-    for (const geometry of geometries) {
-      const mesh = new Mesh(geometry, light.material);
-      this.group.add(mesh);
-      this.tiles.push(mesh);
-    }
-    share = 0.992;
+    this.tiles.attach(light.material);
+    this.terrain = this.map.attach(light);
+    this.group.add(this.terrain);
+    share = .72;
     await pause();
     if (signal.aborted || this.disposed) {
       this.dispose();
@@ -141,6 +144,12 @@ export class World {
     shadow.needsUpdate = true;
     onProgress(1);
   }
+  prepare(station: number) {
+    return this.tiles?.prepare(station);
+  }
+  cancelVisit() {
+    this.tiles?.cancel();
+  }
   /** For wind and cattle. It goes on while one car takes the place of another. */
   private clock = 0;
   /** `view` is where the camera stands and how it is turned, and `lens` 1 / tan(half the angle of the picture). So many seconds have gone by. */
@@ -154,25 +163,24 @@ export class World {
     this.light.sky.position.copy(eye);
     this.light.uniforms.eye.value.copy(eye);
     this.light.uniforms.time.value = this.clock;
-    for (let i = 0; i < this.tiles.length; i++) {
-      const mesh = this.tiles[i];
-      const sphere = mesh.geometry.boundingSphere!;
-      const range = i % 2 ? (this.phone ? 45 : 95) : this.phone ? 355 : 750;
-      const visible = sphere.center.distanceTo(eye) < sphere.radius + range;
-      // Keep the CPU copy for the return trip, but release the buffers behind the car.
-      if (mesh.visible && !visible) mesh.geometry.dispose();
-      mesh.visible = visible;
-    }
+    this.tiles?.update(eye);
     if (!this.woods) return;
     this.light.sky.visible = false;
     if (this.blades) this.blades.group.visible = false;
+    if (this.terrain) this.terrain.visible = false;
     this.sunlightMap?.update(this.group, eye);
+    if (this.terrain) this.terrain.visible = true;
     this.light.sky.visible = true;
     if (this.blades) this.blades.group.visible = true;
   }
   dispose() {
     this.disposed = true;
-    for (const mesh of this.tiles) mesh.geometry.dispose();
+    this.tiles?.dispose();
+    this.tiles = undefined;
+    this.map?.dispose();
+    this.map = undefined;
+    this.terrain?.material.dispose();
+    this.terrain = undefined;
     this.sunlightMap?.dispose();
     this.sunlightMap = undefined;
     this.blades?.dispose();
@@ -184,7 +192,7 @@ export class World {
     this.woods?.dispose();
     this.woods = undefined;
     this.damage.clear();
-    this.tiles.length = 0;
+
     this.group.clear();
     if (!this.light) return;
     const { material, grain, sky, uniforms } = this.light;

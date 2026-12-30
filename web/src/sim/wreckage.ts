@@ -4,7 +4,7 @@
 import type { Road } from './car';
 import { Cow } from './cow';
 import { length, profile } from './road';
-import { nearby, type Obstacle } from './scenery';
+import { nearby, type Obstacle, WIRES } from './scenery';
 import { Parked, Railing, Standing, Stone, type Struck, Wires } from './struck';
 import { type Hit, type Moves, nameOf, PLACE } from './wreck';
 
@@ -13,8 +13,6 @@ const HEAVY = 900; // kilograms of a stone from which on it stays where it is
 const THIN = 0.3; // metres to each side up to which a pillar is as good as round
 /** Metres that one stretch of guard rail gives way more than the next one. */
 const BOW = 0.42;
-/** Heights of the wires above the foot of their posts. */
-const WIRES = [0.28, 0.6, 0.89, 1.16];
 
 export class Wreckage {
   /** What stands close to the car and doesn't move, and what does or has given way. */

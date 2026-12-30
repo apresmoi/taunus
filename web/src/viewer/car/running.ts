@@ -294,6 +294,10 @@ export class Running {
     // Another car may have taken its place meanwhile.
     if (scene !== this.viewer.scene) return this.goOut(station);
     if (isThere && this.isOutside && station === undefined) return;
+    if (station !== undefined || !isThere) {
+      const ready = await ride.world.prepare(station ?? START);
+      if (!ready || this.ride !== ride || scene !== this.viewer.scene) return;
+    }
     if (!isThere) this.arrives = this.car && this.last ? this.last.get('placed') : 0;
     scene.road = ride.road;
     scene.goOut(ride.world);
@@ -320,8 +324,9 @@ export class Running {
   /** Lets it go in front of something on the road (sim/trial.ts), whole again. Has to be called while a click is handled, or it stays silent. */
   async try(trial: Trial) {
     await this.wake();
-    if (!this.isOutside) await this.goOut();
-    if (!this.car || !this.ride) return;
+    if (!this.isOutside) await this.goOut(STATION);
+    const ride = this.ride;
+    if (!this.car || !ride || !(await ride.world.prepare(STATION)) || this.ride !== ride || !this.isOutside) return;
     this.spot = { metres: STATION, back: false };
     this.parked = null;
     this.drive(NO_WISHES);
@@ -380,6 +385,7 @@ export class Running {
   lookInside(from = this.viewer) {
     if (!this.isOutside || from !== this.viewer) return;
     this.isOutside = false;
+    this.ride?.world.cancelVisit();
     this.car?.surroundings(null);
     this.viewer.scene.goOut(null);
     this.viewer.scene.rig.matrix.identity();

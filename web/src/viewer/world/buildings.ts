@@ -1,13 +1,15 @@
-import { landmarks as scenery, randomSource } from '../../sim/scenery';
+import { landmarks as scenery } from '../../sim/scenery';
+import { mappedLand } from './land/railway';
+import { landmarks as publicBuildings } from './land/saldungaray';
 import { profile } from '../../sim/road';
 import type { Point, Tile } from './tile';
-import { Surface } from './surfaces';
+import { village, bridge } from '../../sim/road';
 
-export { village } from '../../sim/scenery';
+export { village } from '../../sim/land/town';
 
 // Estimated dimensions in metres for a roadster leaning against the shop.
-function bicycle(tile: Tile, station: number) {
-  const point = (x: number, y: number, z = 0): Point => [station + x, 6.89 + y * 0.19 + z, 0.106 + y];
+function bicycle(tile: Tile, station: number, side = 1) {
+  const point = (x: number, y: number, z = 0): Point => [station + x, side * (6.89 + y * 0.19 + z), profile(station, side * 6.89) + y];
   const enamel = 0x55332b;
   const steel = 0x989791;
   const tyre = 0x292727;
@@ -33,60 +35,53 @@ function bicycle(tile: Tile, station: number) {
   tile.beam(point(-0.39, 0.98), point(-0.15, 0.98), 0.071, tyre);
   tile.beam(stem, point(0.36, 1.07), 0.026, steel);
   tile.beam(point(0.36, 1.07, -0.23), point(0.36, 1.07, 0.23), 0.031, steel);
-  tile.shadow(station, 6.89, 0.1, 0.16, 1, 0.4);
+  tile.shadow(station, side * 6.89, 0.1, 0.16, 1, 0.4);
 }
 
 export function landmarks(tile: Tile) {
   scenery(tile);
-  if (tile.begin === 4100) bicycle(tile, 4156.74);
-  if (tile.begin < 2000 || tile.begin >= 3000) return;
-  // Follow the two faces of the simulated bank without consuming its random stream.
-  const random = randomSource(tile.begin + 915);
-  for (let i = 0; i < (tile.phone ? 72 : 284); i++) {
-    const station = tile.begin + random() * 100;
-    if (station < 2030 || station > 2999) continue;
-    const left = 9.5 + random() * 9;
-    const share = left < 16 ? (left - 9) / 7 : (25 - left) / 9;
-    const rise = 6.1 + 2.5 * Math.sin(station * 0.027) + 0.64 * Math.sin(station * 0.071);
-    const end = Math.min(1, (station - 2030) / 14, (3000 - station) / 14);
-    const base = profile(station, left) + rise * share * end - 0.29;
-    const scrub = random() < 0.26;
-    const size = scrub ? 0.86 + random() ** 2 * 1.28 : 0.49 + random() * 0.58;
-    for (const angle of [0.38, -0.76]) {
-      const x = size * Math.cos(angle) * (scrub ? 0.82 : 1.19);
-      const z = size * Math.sin(angle) * 0.52;
-      tile.face([
-        [station - x, left - z, base], [station + x, left + z, base],
-        [station + x, left + z, base + size], [station - x, left - z, base + size],
-      ], scrub ? 0x96aa80 : 0xe2d59c, 0.91, Surface.TUFT, scrub ? 11 : i % 8);
-    }
-  }
+  mappedLand(tile);
+  publicBuildings(tile);
+  if (tile.begin === 6200) bicycle(tile, 6256.74);
+  if (tile.begin === 6300) bicycle(tile, 6320.4, -1);
+  if (tile.begin === 8300) bicycle(tile, 8316.2);
 }
 export const buildings = `
-void signPaint() { color = texture2D(atlas, coords).rgb * (.94 + .11 * mottling); }
+void signPaint() {
+  if (gl_FrontFacing) color = texture2D(atlas, coords).rgb * (.94 + .11 * mottling);
+  else color = vec3(.49, .505, .501) + .066 * (mottling - .5) + .05 * grit.r;
+}
 void building() {
+  if (kind == TIN || kind == TILES) {
+    float ridge = station * (kind == TIN ? 12. : 5.2);
+    float ridgeLight = sin(ridge * 6.283) * (1. - smoothstep(.13, .56, fwidth(ridge)));
+    float overlap = kind == TIN ? 0. : smoothstep(.77, .98, fract(place.y * 12.));
+    color *= 1. + .19 * ridgeLight - .16 * overlap + .054 * (mottling - .5);
+    return;
+  }
   if (kind == RAIL) {
     float scratch = noiseAt(vec2(station * .85, place.y * 163.));
     color -= vec3(.22, .26, .28) * smoothstep(.73, .86, scratch) * smoothstep(.57, .82, mottling);
     color += .055 * (noiseAt(place.xy * 91.) - .5);
   }
   if (kind != RAIL) {
-    color *= .76 + .24 * smoothstep(-.2, 1., place.y);
-    if (station > 3549. && station < 3601.) {
+    color *= .84 + .16 * smoothstep(-.2, .85, coords.x);
+    if (station > ${bridge[0]}. && station < ${bridge[1]}.) {
       float stain = noiseAt(vec2(station * 5., place.y * .78)) + .29 * mottling;
-      color *= .77 + .23 * smoothstep(.08, .83, place.y - .28 * stain);
+      color *= .77 + .23 * smoothstep(.08, .83, coords.x - .28 * stain);
       color -= vec3(.11, .107, .085) * smoothstep(.72, 1., stain);
     }
-    if (station >= 4000. && station <= 4300.) {
-      vec2 wall = vec2(station + left, place.y);
-      vec3 finish = texture2D(masonry, wall * .34).rgb;
-      color *= .58 + .84 * finish.g;
-      if (side > 7.25 && paint.r < .39) color *= .59 + .88 * finish.r;
-      float stain = noiseAt(vec2(station * 4., place.y * 1.2));
-      color *= .63 + .37 * smoothstep(.1, 1.04, place.y - .47 * stain);
-      color -= .14 * smoothstep(.66, .82, mottling * .4 + stain * .6);
+    if (station >= ${village[0] - 70}. && station <= ${village[1] + 150}.) {
+      vec3 normal = normalize(cross(dFdx(place), dFdy(place)));
+      vec2 wall = vec2(abs(normal.x) > abs(normal.z) ? place.z : place.x, place.y);
+      float sand = texture2D(masonry, wall * 1.47).g;
+      float rain = noiseAt(wall * vec2(3.8, 1.2));
+      float splash = 1. - smoothstep(.08, .64, coords.x - .17 * rain);
+      color *= vec3(1.04, 1.035, 1.016) + .15 * (sand - .5) + .046 * (rain - .5);
+      color *= 1. - vec3(.17, .205, .25) * splash;
+      return;
     }
-    if (station > 750. && station < 795. && left > 21.)
+    if (station > 3400. && station < 3500. && left > 21.)
       color *= .89 + .11 * cos(place.y * 38.) * (1. - smoothstep(.04, .14, fwidth(place.y)));
   }
   color += .086 * (mottling - .5) + .08 * grit.r + .12 * (broad - .5);

@@ -1,5 +1,26 @@
 [
   {
+    "name": "Sierra de la Ventana and Saldungaray",
+    "by": "© OpenStreetMap contributors",
+    "from": "https://www.openstreetmap.org/copyright",
+    "licence": "ODbL https://opendatacommons.org/licenses/odbl/1-0/",
+    "used for": "Roads, railway, waterways and landmarks"
+  },
+  {
+    "name": "Copernicus DEM GLO-30",
+    "by": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "from": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "licence": "Copernicus DEM",
+    "used for": "Terrain and road elevations"
+  },
+  {
+    "name": "Sentinel-2 L2A",
+    "by": "Contains modified Copernicus Sentinel data 2026",
+    "from": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2",
+    "licence": "Copernicus",
+    "used for": "Fields and tree cover"
+  },
+  {
     "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
     "by": "Greg Zaal, Jarod Guest",
     "from": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
@@ -12,13 +33,6 @@
     "from": "https://polyhaven.com/a/bark_bluegum",
     "licence": "CC0",
     "used for": "Bark"
-  },
-  {
-    "name": "Gravel Road",
-    "by": "Amal Kumar",
-    "from": "https://polyhaven.com/a/gravel_road",
-    "licence": "CC0",
-    "used for": "Road shoulder and gravel"
   },
   {
     "name": "Sparse Grass",
@@ -110,5 +124,33 @@
     "from": "https://polyhaven.com/a/bark_willow",
     "licence": "CC0",
     "used for": "Bark"
+  },
+  {
+    "name": "Gravel Road",
+    "by": "Amal Kumar",
+    "from": "https://polyhaven.com/a/gravel_road",
+    "licence": "CC0",
+    "used for": "Packed earth"
+  },
+  {
+    "name": "Gravelly Sand",
+    "by": "Dario Barresi",
+    "from": "https://polyhaven.com/a/gravelly_sand",
+    "licence": "CC0",
+    "used for": "Loose sand and gravel"
+  },
+  {
+    "name": "Dry Ground 01",
+    "by": "Rob Tuytel",
+    "from": "https://polyhaven.com/a/dry_ground_01",
+    "licence": "CC0",
+    "used for": "Dried mud"
+  },
+  {
+    "name": "Stony Dirt Path",
+    "by": "eye-candy.xyz",
+    "from": "https://polyhaven.com/a/stony_dirt_path",
+    "licence": "CC0",
+    "used for": "Stony shoulders and grader banks"
   }
 ]

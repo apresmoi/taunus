@@ -12,7 +12,7 @@ The worker calculates pressure, motion and sound from the same car. Disconnect a
 | `machine.ts` | assembles one version, advances the parts in order and applies changes to the fault settings |
 | `cars.ts` | mass, gearing, tyres, steering and suspension by version |
 | `mounts.ts` | motion of the engine and gearbox under torque |
-| `road.ts`, `scenery.ts` | the closed route, road normals, seeded layout and collision index |
+| `road.ts`, `scenery.ts` | the 15.33 km route on RP 72 and 106-10 through Saldungaray, road normals, roadside layout and collisions. `../../../tools/land` smooths OpenStreetMap geometry and Copernicus heights for both the tyres and the viewer |
 | `sight.ts` | packs instrument and gas readings into a row, interpolates rows and keeps recent cycles |
 | `gas.ts` | the gases and their flow through an opening |
 | `builds.ts` | bore, compression ratio, runners and exhaust dimensions by engine and year |
@@ -112,7 +112,9 @@ Each cell gives the old flat model, the spatial model and the Corsa reference, i
 | Simulation tests | 8 passed | 15 passed |
 | 48 kHz idle / 35% throttle, seconds per second | 0.325 / 0.347 | 0.319 / 0.305 |
 
-Run `driver.ts ar-1983-gt-sp5-coupe 425` to cross the start again. Both runs crossed the seam and passed the starting point at station 20 m. Timing varies with other work on the Mac, including a run at 0.357 / 0.363 s. The warmed chassis alone used about 0.47 microseconds per sample.
+Both laps in the table used the former 6 km circuit. Timing varies with other work on the Mac, including a run at 0.357 / 0.363 s. The warmed chassis alone used about 0.47 microseconds per sample.
+
+On the 15.33 km Saldungaray route, `node run.mjs src/sim/bench/driver.ts ar-1983-gt-sp5-coupe 1180` took the full machine over both railway crossings, across the concrete ford and past the start at 20 m again between 1096 and 1101 s. The chassis bench in `road.ts` used an estimated torque curve and took 1084 s, with a peak deviation of 0.67 m from the lane centre. At quarter-metre intervals, the tyre contact height and the height from road coordinates agreed to 0.14 mm. The roughness spectrum at 0.1 cycles/m was 116 × 10⁻⁶ m³, between the ISO 8608 B and C reference levels.
 
 ## Loudness at the wheel
 
@@ -160,7 +162,7 @@ A point holds so many newtons, then gives way for good and springs back by 11 mm
 
 Strengths of posts, trunks, wires, soil and joints are estimates from their size and the usual figures for their material, and so are those of the sides and the roof. No crash test of a Taunus was found. The model cannot predict injury or reconstruct a real crash.
 
-The viewer and collision index call the same layout functions. Desktop and phone geometry hashes before and after the extraction matched across all 60 tiles, including vertex positions, indices, colours, texture coordinates, detail attributes and tree records. This checks the drawing inputs without measuring final pixels. Both sound and position have a shared contract with the worker. The body voice plays at the existing road source and the angles interpolate on their shortest arc.
+The viewer and collision index call the same layout functions. Both sound and position have a shared contract with the worker. The body voice plays at the existing road source and the angles interpolate on their shortest arc.
 
 Use `at(metres, -1.825)` from `road.ts`, then `car.put(point.x, point.z, point.heading)` to right the car. This preserves damage. The sight row transforms the model origin below and behind the centre of gravity with the full orientation.
 
