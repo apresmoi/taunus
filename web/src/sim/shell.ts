@@ -20,7 +20,7 @@ const OFTEN = 8; // steps from one look around to the next
 /** Newtons for each square metre that the ground bears before it gives way under a blow. Estimated for dry firm soil from cone tests, less for what is loose. */
 const BEARS: Partial<Record<Surface, number>> = { earth: 700000, gravel: 800000, grass: 450000, sand: 250000, mud: 120000 };
 /** Sheet metal on tarmac, and on earth, where it digs in. */
-const RUBS = { hard: 0.42, soft: 0.6 };
+const RUBS = { hard: 0.42, soft: 0.48 };
 const FOOTPRINT = 0.05; // square metres of a point's share of the skin
 const DEEPEST = 0.06; // metres that a point gives way in a step
 /** m/s and radians a second below which it comes to rest within about so many seconds, once its body lies on something. */
@@ -273,7 +273,7 @@ export class Shell extends Rigid {
       const { nx, ny, nz } = ground;
       // Earth holds more the deeper something is in it, as more of that touches it.
       one.other = bears ? bears * Math.min(FOOTPRINT, 6.3 * radius[i] * (0.012 + sunk[i] + Math.max(0, depth))) : Infinity;
-      const digs = bears ? RUBS.soft + 1.6 * Math.min(0.25, sunk[i]) : RUBS.hard;
+      const digs = bears ? RUBS.soft + 0.9 * Math.min(0.2, sunk[i]) : RUBS.hard;
       one.contact.set(self, null, wx - radius[i] * nx, wy - radius[i] * ny, wz - radius[i] * nz, nx, ny, nz, depth, digs);
     }
   }
